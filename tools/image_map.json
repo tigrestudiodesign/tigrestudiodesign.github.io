@@ -3,12 +3,15 @@
 "": {
 "img/stripe-hero.webp": 3840,
 "img/hk__hero.webp": 1416,
-"img/ta__key1.webp": 1416,
+"img/ta__key1.webp": 1074,
 "img/bc2__hero-crop.webp": 602,
+"img/sel__robot-perforation.webp": 1416,
 "img/ml__board_vz.webp": 1074,
 "img/sel__ohm.webp": 1074,
 "img/sel__pantera.webp": 1074,
-"img/bc2__hero.webp": 1074,
+"img/bc2__hero.webp": 1416,
+"img/sel__found-forms.webp": 1416,
+"img/sel__attractor-systems.webp": 1416,
 "img/imgw__hd_012_nike-alphafly-4-1.webp": 551,
 "img/imgw__hd_008_nike-air-liquid-max-8.webp": 551,
 "img/imgw__hd_005_nike-air-max-95000-1.webp": 551,
@@ -383,15 +386,6 @@
 "img/bm__p05_2x.webp": 1851,
 "img/stripe-band.webp": 3840
 },
-"sy-5000": {
-"img/sy__a.webp": 1074,
-"img/sy__b.webp": 1074,
-"img/sy__c.webp": 1074,
-"img/sy__wiring.webp": 2880,
-"img/sy__hw_hero.webp": 2880,
-"img/sy__hw_exploded.webp": 1690,
-"img/stripe-band.webp": 3840
-},
 "pneuma": {
 "img/pn__hero.webp": 2880,
 "img/pn__sequence.webp": 2880,
@@ -401,6 +395,15 @@
 "img/pn__control.webp": 2880,
 "img/pn__top_open.webp": 1295,
 "img/pn__top.webp": 3840,
+"img/stripe-band.webp": 3840
+},
+"sy-5000": {
+"img/sy__a.webp": 1074,
+"img/sy__b.webp": 1074,
+"img/sy__c.webp": 1074,
+"img/sy__wiring.webp": 2880,
+"img/sy__hw_hero.webp": 2880,
+"img/sy__hw_exploded.webp": 1690,
 "img/stripe-band.webp": 3840
 },
 "parametric-keypad": {
@@ -1384,8 +1387,11 @@
 "img/rst__10.webp": 864,
 "img/rst__hero.webp": 1600,
 "img/rst__row.webp": 1600,
+"img/sel__attractor-systems.webp": 1416,
+"img/sel__found-forms.webp": 1416,
 "img/sel__ohm.webp": 1074,
 "img/sel__pantera.webp": 1074,
+"img/sel__robot-perforation.webp": 1416,
 "img/spc__c46.webp": 320,
 "img/spc__shelf.webp": 320,
 "img/spc__t120.webp": 320,
@@ -1416,7 +1422,7 @@
 "img/ta__02.webp": 972,
 "img/ta__04.webp": 972,
 "img/ta__06.webp": 972,
-"img/ta__key1.webp": 1416,
+"img/ta__key1.webp": 1326,
 "img/ta__key2.webp": 1074,
 "img/tb__4view.webp": 1800,
 "img/tb__hero.webp": 1408,
