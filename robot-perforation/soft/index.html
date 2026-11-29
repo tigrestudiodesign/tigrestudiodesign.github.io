@@ -383,7 +383,7 @@ html[data-theme=dark]{--teal:#e98a3e;--teal-d:#f0a15e;--hot:#e98a3e}
 .spin img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .spin:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .spin-hud{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(19,38,48,.88);color:#fff;padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.12em}
-.steps8{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps8{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .steps8 li{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:16px}
 .steps8 .n{font-family:var(--mono);font-size:12px;color:var(--teal-d);letter-spacing:.1em}
 .steps8 h3{margin:6px 0 8px;font-size:18px;letter-spacing:.02em}
@@ -411,7 +411,7 @@ html[data-theme=dark] .caught b{color:#fff}
 <body>
 <nav class="nav" aria-label="HOME SOFT sections"><div class="wrap">
  <a class="lg" href="https://tigrestudiodesign.github.io/" aria-label="Tigre Studio portfolio, Robot Perforation"><svg class="lg-m" viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><rect width="28" height="28" rx="7"/><circle cx="4.60" cy="4.60" r="0.55"/><circle cx="7.73" cy="4.60" r="0.73"/><circle cx="10.86" cy="4.60" r="0.90"/><circle cx="13.99" cy="4.60" r="0.64"/><circle cx="17.12" cy="4.60" r="0.81"/><circle cx="20.25" cy="4.60" r="0.55"/><circle cx="23.38" cy="4.60" r="0.73"/><circle cx="4.60" cy="7.73" r="0.81"/><circle cx="7.73" cy="7.73" r="1.25" class="h"/><circle cx="10.86" cy="7.73" r="1.25" class="h"/><circle cx="13.99" cy="7.73" r="0.90"/><circle cx="17.12" cy="7.73" r="0.64"/><circle cx="20.25" cy="7.73" r="0.81"/><circle cx="23.38" cy="7.73" r="0.55"/><circle cx="4.60" cy="10.86" r="0.64"/><circle cx="7.73" cy="10.86" r="0.81"/><circle cx="10.86" cy="10.86" r="1.25" class="h"/><circle cx="13.99" cy="10.86" r="1.25" class="h"/><circle cx="17.12" cy="10.86" r="0.90"/><circle cx="20.25" cy="10.86" r="0.64"/><circle cx="23.38" cy="10.86" r="0.81"/><circle cx="4.60" cy="13.99" r="0.90"/><circle cx="7.73" cy="13.99" r="0.64"/><circle cx="10.86" cy="13.99" r="0.81"/><circle cx="13.99" cy="13.99" r="1.25" class="h"/><circle cx="17.12" cy="13.99" r="1.25" class="h"/><circle cx="20.25" cy="13.99" r="0.90"/><circle cx="23.38" cy="13.99" r="0.64"/><circle cx="4.60" cy="17.12" r="0.73"/><circle cx="7.73" cy="17.12" r="0.90"/><circle cx="10.86" cy="17.12" r="1.25" class="h"/><circle cx="13.99" cy="17.12" r="1.25" class="h"/><circle cx="17.12" cy="17.12" r="0.55"/><circle cx="20.25" cy="17.12" r="0.73"/><circle cx="23.38" cy="17.12" r="0.90"/><circle cx="4.60" cy="20.25" r="0.55"/><circle cx="7.73" cy="20.25" r="1.25" class="h"/><circle cx="10.86" cy="20.25" r="1.25" class="h"/><circle cx="13.99" cy="20.25" r="0.64"/><circle cx="17.12" cy="20.25" r="0.81"/><circle cx="20.25" cy="20.25" r="0.55"/><circle cx="23.38" cy="20.25" r="0.73"/><circle cx="4.60" cy="23.38" r="0.81"/><circle cx="7.73" cy="23.38" r="0.55"/><circle cx="10.86" cy="23.38" r="0.73"/><circle cx="13.99" cy="23.38" r="0.90"/><circle cx="17.12" cy="23.38" r="0.64"/><circle cx="20.25" cy="23.38" r="0.81"/><circle cx="23.38" cy="23.38" r="0.55"/></svg><span class="lg-t"><b>ROBOT PERFORATION</b><i>TIGRE STUDIO · UNIT 1024</i></span></a>
- <ul><li><a href="#film">Film</a></li><li><a href="#compare">Before / after</a></li><li><a href="#why">Why soft</a></li><li><a href="#zones">Zones</a></li><li><a href="#library">Library</a></li><li><a href="#upclose">Up close</a></li><li><a href="#spin">360°</a></li><li><a href="#process">Process</a></li><li><a href="#ruled-out">Ruled out</a></li><li><a href="../">Part 01 ↗</a></li></ul>
+ <ul><li><a href="#film">Film</a></li><li><a href="#compare">Before / after</a></li><li><a href="#why">Why soft</a></li><li><a href="#zones">Zones</a></li><li><a href="#library">Library</a></li><li><a href="#upclose">Up close</a></li><li><a href="#spin">360°</a></li><li><a href="#process">Process</a></li><li><a href="../">Part 01 ↗</a></li></ul>
  <button type="button" class="thm" id="thm" aria-pressed="false" aria-label="Dark mode"><i aria-hidden="true"></i><span>DARK</span></button>
 </div></nav>
 <div class="stripe"></div>
@@ -434,12 +434,12 @@ html[data-theme=dark] .caught b{color:#fff}
    <li><div><b>The problem</b><p>A warehouse robot is built from powder-coated steel and hard plastic. At home it shares a hallway with kids, pets, door frames and wood floors. The parts people touch first are the hardest ones.</p></div></li>
    <li><div><b>The idea</b><p>Footwear solved this decades ago. Shoes touch skin all day and floors all day. So every human-contact zone of the robot borrows a shoe material: foam where it bumps, textile where it is touched, gum rubber where it rolls.</p></div></li>
    <li><div><b>The method</b><p>I built a nine-material library first, as swatches, then mapped it onto 11 zones of the real Rhino model. Same 334 parts, same cameras. The materials are written as procedural shaders, so they hold up from a full view down to a macro.</p></div></li>
-   <li><div><b>The result</b><p>A before and after on the same geometry, an annotated CMF board, five macro studies, a 360° turntable and a short film. Below that: every step, and the versions I threw away.</p></div></li>
+   <li><div><b>The result</b><p>A before and after on the same geometry, an annotated CMF board, five macro studies, a 360° turntable and a short film. Below that: every step, and what I caught along the way.</p></div></li>
   </ol>
   <div>
    <div class="pics">
     <figure class="w"><img src="../img/rp__soft_anatomy.webp?v=1" alt="CMF anatomy board: the front of the HOME SOFT robot with eleven labelled zones from the iridescent visor down to the non-marking tracks" width="2200" height="1375" loading="lazy"><figcaption>01 · ELEVEN CONTACT ZONES</figcaption></figure>
-    <figure><img src="../img/rp__soft_library.webp?v=1" alt="Swatch board UNIT 1024 SOFT CONTACT CMF: nine material chips on a paper grid board with a pneumatic line and a webbing strap" width="1600" height="1600" loading="lazy"><figcaption>02 · NINE MATERIALS</figcaption></figure>
+    <figure><img src="../img/rp__soft_library.webp?v=2" alt="Swatch board UNIT 1024 SOFT CONTACT CMF: nine material chips on a paper grid board with a pneumatic line and a webbing strap" width="1600" height="1600" loading="lazy"><figcaption>02 · NINE MATERIALS</figcaption></figure>
     <figure><img src="../img/rp__soft_m_shoulder.webp?v=1" alt="Macro of the shoulder: ink RF-welded diamond quilt over the joint, perforated white EVA sleeve below" width="1200" height="1200" loading="lazy"><figcaption>03 · UP CLOSE</figcaption></figure>
    </div>
    <div class="cta"><a class="p" href="#film">▶ Watch the film</a><a href="#zones">See the zones</a><a href="#spin">Spin it 360°</a><a href="../">Back to Part 01 ↗</a></div>
@@ -448,8 +448,8 @@ html[data-theme=dark] .caught b{color:#fff}
 </div></section>
 
 <section class="sec" id="film"><div class="wrap">
- <div class="sec-h"><h2>THE FILM: <em>HOME SOFT</em></h2><span class="mono">38 s · 1280 × 720 · no sound · every frame rendered from the Rhino model</span></div>
- <figure class="film"><video id="softFilm" src="../img/rp__soft_film.mp4?v=1" poster="../img/rp__soft_film_poster.webp?v=1" controls muted playsinline loop preload="metadata" aria-label="HOME SOFT film: the robot turns 360 degrees, the industrial skin wipes into the soft one, then five macro studies"></video></figure>
+ <div class="sec-h"><h2>THE FILM: <em>HOME SOFT</em></h2><span class="mono">38 s · 1280 × 720 · British English narration (synthetic voice: Kokoro, bf_emma) · captions on · every frame rendered from the Rhino model</span></div>
+ <figure class="film"><video id="softFilm" src="../img/rp__soft_film.mp4?v=2" poster="../img/rp__soft_film_poster.webp?v=2" controls playsinline preload="metadata" crossorigin="anonymous" aria-label="HOME SOFT film: the robot turns 360 degrees, the industrial skin wipes into the soft one, then five macro studies, with a narrated walkthrough"><track kind="captions" src="../img/rp__soft_film.vtt?v=1" srclang="en-GB" label="English" default></video></figure>
 </div></section>
 
 <section class="sec grid" id="why"><div class="wrap">
@@ -493,7 +493,7 @@ html[data-theme=dark] .caught b{color:#fff}
 <section class="sec grid" id="library"><div class="wrap">
  <div class="sec-h"><h2>THE <em>MATERIAL LIBRARY</em></h2><span class="mono">SPEC-03 · nine chips · built as swatches before touching the robot</span></div>
  <div class="lib">
-  <button class="shot lib-board" type="button" aria-label="Enlarge: SPEC-03 swatch board"><img src="../img/rp__soft_library.webp?v=1" alt="SPEC-03 swatch board: nine chips on a paper grid board, each with an orange number tab, a zone name and a material name, plus a webbing strap with a D-ring and a silicone pneumatic line with push-fit fittings" loading="lazy" width="1600" height="1600"></button>
+  <button class="shot lib-board" type="button" aria-label="Enlarge: SPEC-03 swatch board"><img src="../img/rp__soft_library.webp?v=2" alt="SPEC-03 swatch board: nine chips on a paper grid board, each with an orange number tab, a zone name and a material name, plus a webbing strap with a D-ring and a silicone pneumatic line with push-fit fittings" loading="lazy" width="1600" height="1600"></button>
   <div class="chips">
    <article class="chip-c"><img src="../img/rp__soft_chip_01.webp?v=1" alt="Swatch 01, Graded Perf Eva: Skin-smooth EVA, holes graded from 2 mm to 9 mm." loading="lazy" width="640" height="420"><div><span class="mono">01 · FOREARM PAD</span><h3>GRADED PERF EVA</h3><p>Skin-smooth EVA, holes graded from 2 mm to 9 mm.</p><p class="src">From: perforated sockliners and vamp ventilation.</p></div></article>
    <article class="chip-c"><img src="../img/rp__soft_chip_02.webp?v=1" alt="Swatch 02, Tpu Air Cell: Hex pods of translucent orange TPU on a paper backer." loading="lazy" width="640" height="420"><div><span class="mono">02 · PALM GRIP</span><h3>TPU AIR CELL</h3><p>Hex pods of translucent orange TPU on a paper backer.</p><p class="src">From: visible air units and cushioning pods.</p></div></article>
@@ -502,7 +502,7 @@ html[data-theme=dark] .caught b{color:#fff}
    <article class="chip-c"><img src="../img/rp__soft_chip_05.webp?v=1" alt="Swatch 05, Iridescent Tpu: Stepped terraces in a thin-film finish." loading="lazy" width="640" height="420"><div><span class="mono">05 · VISOR SURROUND</span><h3>IRIDESCENT TPU</h3><p>Stepped terraces in a thin-film finish.</p><p class="src">From: iridescent TPU overlays and heel clips.</p></div></article>
    <article class="chip-c"><img src="../img/rp__soft_chip_06.webp?v=1" alt="Swatch 06, Ice Gum Wave-Siping: Translucent pale gum, sine-wave sipes cut in." loading="lazy" width="640" height="420"><div><span class="mono">06 · FOOT PAD</span><h3>ICE GUM WAVE-SIPING</h3><p>Translucent pale gum, sine-wave sipes cut in.</p><p class="src">From: boat-shoe siping and non-marking soles.</p></div></article>
    <article class="chip-c"><img src="../img/rp__soft_chip_07.webp?v=1" alt="Swatch 07, Regrind Terrazzo Eva: Recycled foam chunks in the palette, set in a paper matrix." loading="lazy" width="640" height="420"><div><span class="mono">07 · KNEE GUARD</span><h3>REGRIND TERRAZZO EVA</h3><p>Recycled foam chunks in the palette, set in a paper matrix.</p><p class="src">From: regrind midsoles.</p></div></article>
-   <article class="chip-c"><img src="../img/rp__soft_chip_08.webp?v=1" alt="Swatch 08, 3D Spacer Mesh: Hex-perforated face over an orange backer, pile visible." loading="lazy" width="640" height="420"><div><span class="mono">08 · BACK VENT</span><h3>3D SPACER MESH</h3><p>Hex-perforated face over an orange backer, pile visible.</p><p class="src">From: spacer-mesh collars and tongues.</p></div></article>
+   <article class="chip-c"><img src="../img/rp__soft_chip_08.webp?v=2" alt="Swatch 08, 3D Spacer Mesh: Hex-perforated face over an orange backer, pile visible." loading="lazy" width="640" height="420"><div><span class="mono">08 · BACK VENT</span><h3>3D SPACER MESH</h3><p>Hex-perforated face over an orange backer, pile visible.</p><p class="src">From: spacer-mesh collars and tongues.</p></div></article>
    <article class="chip-c"><img src="../img/rp__soft_chip_09.webp?v=1" alt="Swatch 09, Machined Anodized: Orange anodized aluminium, three finger pockets." loading="lazy" width="640" height="420"><div><span class="mono">09 · HAND RAIL</span><h3>MACHINED ANODIZED</h3><p>Orange anodized aluminium, three finger pockets.</p><p class="src">From: metal eyelets, lace hardware and heel counters.</p></div></article>
   </div>
  </div>
@@ -514,9 +514,9 @@ html[data-theme=dark] .caught b{color:#fff}
   <button class="shot" type="button" aria-label="Enlarge: quilted shoulder"><img src="../img/rp__soft_m_shoulder.webp?v=1" alt="Macro: ink RF-welded diamond quilt on the shoulder joint, amber marker light, perforated white EVA sleeve below and the ripstop torso behind" loading="lazy" width="1200" height="1200"><span class="cap"><b>QUILTED SHOULDER</b><i>RF-welded TPU quilt</i></span></button>
   <button class="shot" type="button" aria-label="Enlarge: air-cell grip"><img src="../img/rp__soft_m_gripper.webp?v=1" alt="Macro: the gripper with orange translucent TPU air-cell pads on both fingers and the bridge" loading="lazy" width="1200" height="1200"><span class="cap"><b>AIR-CELL GRIP</b><i>Orange TPU pods on the fingers</i></span></button>
   <button class="shot" type="button" aria-label="Enlarge: non-marking track"><img src="../img/rp__soft_m_track.webp?v=1" alt="Macro: pale ice-gum track around the sprocket, wave-shaped sipes cut across each tread block" loading="lazy" width="1200" height="1200"><span class="cap"><b>NON-MARKING TRACK</b><i>Ice gum · wave siping</i></span></button>
-  <button class="shot" type="button" aria-label="Enlarge: back vent"><img src="../img/rp__soft_m_back.webp?v=1" alt="Macro: the back of the torso in 3D spacer mesh, hexagonal openings over an orange backer, the red e-stop in the middle" loading="lazy" width="1200" height="1200"><span class="cap"><b>BACK VENT</b><i>3D spacer mesh · orange backer</i></span></button>
+  <button class="shot" type="button" aria-label="Enlarge: back vent"><img src="../img/rp__soft_m_back.webp?v=2" alt="Macro: the back of the torso in 3D spacer mesh, hexagonal openings over an orange backer, the red e-stop in the middle" loading="lazy" width="1200" height="1200"><span class="cap"><b>BACK VENT</b><i>3D spacer mesh · orange backer</i></span></button>
   <button class="shot" type="button" aria-label="Enlarge: thin-film visor"><img src="../img/rp__soft_m_face.webp?v=1" alt="Macro: the head with the white light ring around a dark visor carrying a violet thin-film tint, camera eyes behind" loading="lazy" width="1200" height="1200"><span class="cap"><b>THIN-FILM VISOR</b><i>Iridescent film over dark glass</i></span></button>
-  <button class="shot" type="button" aria-label="Enlarge: back view"><img src="../img/rp__soft_back.webp?v=1" alt="Back three-quarter view: spacer-mesh back panel, quilted shoulders, terrazzo fenders and the green status bar on the base" loading="lazy" width="1600" height="1200"><span class="cap"><b>FROM BEHIND</b><i>Mesh back · status bar stays visible</i></span></button>
+  <button class="shot" type="button" aria-label="Enlarge: back view"><img src="../img/rp__soft_back.webp?v=2" alt="Back three-quarter view: spacer-mesh back panel, quilted shoulders, terrazzo fenders and the green status bar on the base" loading="lazy" width="1600" height="1200"><span class="cap"><b>FROM BEHIND</b><i>Mesh back · status bar stays visible</i></span></button>
  </div>
 </div></section>
 
@@ -529,22 +529,20 @@ html[data-theme=dark] .caught b{color:#fff}
 </div></section>
 
 <section class="sec grid" id="process"><div class="wrap">
- <div class="sec-h"><h2>THE <em>PROCESS</em></h2><span class="mono">Eight steps · swatch to robot</span></div>
+ <div class="sec-h"><h2>THE <em>PROCESS</em></h2><span class="mono">Six steps · swatch to robot</span></div>
  <ol class="steps8">
-  <li><span class="n">01</span><h3>BRIEF</h3><p>Seven footwear CMF details from my own reference library: pebbled foam lugs, smoked TPU, embossed pills with twin stitch, a ribbed collar, a braided lace, ripstop with binding. The rule: learn from them, never copy them.</p></li>
-  <li><span class="n">02</span><h3>STACK · V1</h3><p>A tower of round tiers. It looked like a cake and the logic broke: a tube lock with no bore, a tube that didn't pass through it. Ruled out.</p></li>
-  <li><span class="n">03</span><h3>BOARD · V2</h3><p>Flat swatches on a sample board. Better, but the materials were still the references, the lace read fake and the oblique camera felt off. Ruled out.</p></li>
-  <li><span class="n">04</span><h3>LIBRARY · V3</h3><p>Nine new materials written for robot contact zones, perforation as the thread, an Agility-like ink, steel and orange palette, a top-down camera with real perspective.</p></li>
-  <li><span class="n">05</span><h3>MODEL</h3><p>The real Robot_Perforation.3dm: 334 Breps on 11 layers, in centimetres. Their cached Rhino render meshes are read directly, so nothing is remeshed or rebuilt.</p></li>
-  <li><span class="n">06</span><h3>ZONE MAP</h3><p>Named parts (Shoulder, Torso, Gripper, TrackBelt, BasePod…) and layers become 11 contact zones. First check: re-render the teal version and match Part 01.</p></li>
-  <li><span class="n">07</span><h3>SHADERS</h3><p>Each material is a procedural shader in real-world units: a hex lattice for perforations and air cells, a diamond field for the quilt, sine sipes for the tracks, a mask that turns the torso into ripstop in front and mesh at the back.</p></li>
-  <li><span class="n">08</span><h3>RENDER + QA</h3><p>Blender Cycles: hero, front, back, five macros, a 36-frame turntable. Every frame is checked by eye before it ships. The list of what I caught is below.</p></li>
+  <li><span class="n">01</span><h3>BRIEF</h3><p>A mood of footwear CMF details (foam, smoked TPU, ripstop, binding) set the era and the feel. Those references stay off this page: every material here was written from scratch for the robot.</p></li>
+  <li><span class="n">02</span><h3>LIBRARY</h3><p>Nine materials written for robot contact zones, perforation as the thread, an Agility-like ink, steel and orange palette, a top-down camera with real perspective.</p></li>
+  <li><span class="n">03</span><h3>MODEL</h3><p>The real Robot_Perforation.3dm: 334 Breps on 11 layers, in centimetres. Their cached Rhino render meshes are read directly, so nothing is remeshed or rebuilt.</p></li>
+  <li><span class="n">04</span><h3>ZONE MAP</h3><p>Named parts (Shoulder, Torso, Gripper, TrackBelt, BasePod…) and layers become 11 contact zones. First check: re-render the teal version and match Part 01.</p></li>
+  <li><span class="n">05</span><h3>SHADERS</h3><p>Each material is a procedural shader in real-world units: a hex lattice for perforations and air cells, a diamond field for the quilt, sine sipes for the tracks, a mask that turns the torso into ripstop in front and mesh at the back.</p></li>
+  <li><span class="n">06</span><h3>RENDER + QA</h3><p>Blender Cycles: hero, front, back, five macros, a 36-frame turntable. Every frame is checked by eye before it ships. The list of what I caught is below.</p></li>
  </ol>
  <div class="qa">
   <pre class="logic"><b>SOURCE</b>   Robot_Perforation.3dm · 334 Breps · cached render meshes · rhino3dm
 <b>UNITS</b>    cm → m · every pattern sized in millimetres on the real part
 <b>PROJECT</b>  dominant-axis planar mapping · seams only at 45°
-<b>LATTICE</b>  hex pitch 9 mm (arms) · 7 mm (grips) · 11 mm (back mesh)
+<b>LATTICE</b>  hex pitch 9 mm (arms) · 7 mm (grips) · 18 mm (back mesh, with crossing pile)
 <b>QUILT</b>    diamond pillows · 33 mm pitch · seams darkened
 <b>SIPES</b>    6 mm pitch · 35 mm sine wobble · across the belt
 <b>RENDER</b>   Cycles · AgX · 64 samples · denoised · same lights both skins</pre>
@@ -555,20 +553,13 @@ html[data-theme=dark] .caught b{color:#fff}
     <li><b>Quilt came out as stripes.</b> It was projected on the wrong plane. Switched to dominant-axis mapping.</li>
     <li><b>Pyramids, not pillows.</b> The first quilt had sharp creases. Rebuilt as a smooth product of two sine fields.</li>
     <li><b>Visor on a hidden part.</b> The film landed on an internal plane. Moved to the visor glass.</li>
-    <li><b>Wrong word on a chip.</b> Raised pills were labelled "deboss". Re-rendered as EMBOSS.</li>
+    <li><b>Spacer mesh read as a print.</b> The back vent looked like orange dots on white. Rebuilt it as real layers: open cells, a shadow under each rim, an orange backer below and pile filaments crossing the gap.</li>
     <li><b>A tube through a strap.</b> On the swatch board the pneumatic line crossed the webbing. Ended it in a blanking plug.</li>
    </ul>
   </div>
  </div>
 </div></section>
 
-<section class="sec" id="ruled-out"><div class="wrap">
- <div class="sec-h"><h2>RULED OUT, <em>AND WHY</em></h2><span class="mono">Two swatch directions before the one that worked</span></div>
- <div class="ro">
-  <figure><button class="shot" type="button" aria-label="Enlarge: SPEC-01 CMF stack"><img src="../img/rp__soft_v1.webp?v=1" alt="Ruled out: SPEC-01, a stacked tower of round tiers, each a different finish, with a clear tube and a coral lock collar" loading="lazy" width="1000" height="1250"></button><figcaption><span class="mono">V1 · SPEC-01 · CMF STACK</span><b>Everything was round, and the logic failed.</b> The lock collar had no bore and the tube never passed through it. Fun object, wrong study.</figcaption></figure>
-  <figure><button class="shot" type="button" aria-label="Enlarge: SPEC-02 CMF study"><img src="../img/rp__soft_v2.webp?v=1" alt="Ruled out: SPEC-02, nine rectangular swatches on a white board over a coral floor, shot from an oblique orthographic camera" loading="lazy" width="1200" height="1200"></button><figcaption><span class="mono">V2 · SPEC-02 · CMF STUDY</span><b>Right format, borrowed materials.</b> The chips were still my references, the braided lace read fake and the camera angle felt off. It became the layout for V3.</figcaption></figure>
- </div>
-</div></section>
 
 </main>
 <footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>ROBOT PERFORATION · PART 02</h3><p class="mono" style="margin-top:10px">Unofficial CMF study · not affiliated with Agility · 2026</p></div><a class="btn hot" href="../">Back to Part 01</a></div></footer>

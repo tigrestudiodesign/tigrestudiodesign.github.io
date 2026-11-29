@@ -582,5 +582,15 @@
    "robot-perforation/img/soft360/*",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-11-29",
+  "page": "robot-perforation/soft/",
+  "changes": [
+   "British English female narration (Kokoro bf_emma) + captions added to the HOME SOFT film",
+   "Back spacer mesh rebuilt as layered open mesh (rim shadow, orange backer, crossing pile) on robot macro, back view and SPEC-03 chip 08",
+   "Removed the Ruled out section and SPEC-01/SPEC-02 images; process trimmed to six steps",
+   "Copy polish: brief no longer cites the reference set; lattice spec updated"
+  ]
  }
 ]
