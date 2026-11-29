@@ -9,6 +9,7 @@
 <meta property="og:description" content="Every robot gets its own mark. A brand system, two narrated films and a live perception view for a humanoid robot. Unofficial concept by Tigre Studio.">
 <meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://tigrestudiodesign.github.io/robot-perforation/img/rp__og.jpg?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23132630'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%232FA39E'/%3E%3C/svg%3E">
+<script>(function(){var t="light";try{t=localStorage.getItem("rp-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
 <link rel="stylesheet" href="case.css">
 <style>
 /* ===== Light, plain-spoken theme (my read of a teal / ink / pale-steel humanoid system) ===== */
@@ -291,6 +292,37 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:900px){.orb-key{grid-template-columns:1fr 1fr}}
 .orb-key div{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;line-height:1.45;color:#2c3f48}
 .orb-key div b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#17625f;text-transform:uppercase;margin-bottom:4px}
+
+/* ===== DARK THEME (switch in the nav; choice saved per browser) ===== */
+html[data-theme=dark]{--ink:#e6ecee;--paper:#0c161b;--steel:#18282f;--mute:#94a6ae;--line:#26383f;--hot:#3fbab4;--teal-d:#7fd3cd;color-scheme:dark}
+html[data-theme=dark]{--card:#122128;--body:#bccad0}
+html[data-theme=dark] .grid{background-image:linear-gradient(rgba(230,236,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(230,236,238,.045) 1px,transparent 1px)}
+html[data-theme=dark] .nav{background:rgba(12,22,27,.92)}
+html[data-theme=dark] .nav ul a{color:#b9c7cd}
+html[data-theme=dark] .stripe{background:linear-gradient(90deg,#26383f 0 72%,var(--teal) 72% 100%)}
+html[data-theme=dark] :is(.lede,.ot p,.bb .read,.left,.rail p,.rg p,.brief-map td:first-child,.tour span.d,.sys-list div,.dl2 p,.s60 ol p,.s60 .pics figcaption,.ko p,.orb-key div,.disclaim,.step p,.note,.pc span,.lgrid .mono,.pill,.vpick button){color:var(--body)}
+html[data-theme=dark] :is(.spec div,.logic,.disclaim,.pill,.bb article,.pal2 div,.rail,.rule,.vpick button,.brief-map,.tour a,.sys a.shot2,.s60 .pics figure,.ko article,.pc){background-color:var(--card)}
+html[data-theme=dark] .chk{background-color:#1b2d34;background-image:linear-gradient(45deg,#24383f 25%,transparent 25%),linear-gradient(-45deg,#24383f 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#24383f 75%),linear-gradient(-45deg,transparent 75%,#24383f 75%)}
+html[data-theme=dark] :is(.tour a,.sys a.shot2,.sys-list b,.film-meta b){color:var(--ink)}
+html[data-theme=dark] .sys-cta a.go2{border-color:var(--ink);color:var(--ink)}
+html[data-theme=dark] .sys-list div{border-top-color:var(--ink)}
+html[data-theme=dark] .won{background:var(--steel)}
+html[data-theme=dark] .step{background:rgba(230,236,238,.03)}
+html[data-theme=dark] :is(.pill[aria-pressed="true"],.vpick button[aria-pressed="true"],.s60 .cta a.p){background:var(--teal);border-color:var(--teal);color:#0b1317}
+html[data-theme=dark] .s60 .start{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+html[data-theme=dark] .idgen{border:1px solid var(--line)}
+html[data-theme=dark] .sw{box-shadow:0 0 0 1px rgba(230,236,238,.3)}
+html[data-theme=dark] .dark{background-color:#071015;color:var(--ink)}
+html[data-theme=dark] .dark .sec-h{border-bottom-color:var(--ink)}
+html[data-theme=dark] .foot{background:#071015;color:var(--ink)}
+html[data-theme=dark] [style*="color:#2c3f48"],html[data-theme=dark] [style*="color:#33464f"]{color:var(--body)!important}
+html[data-theme=dark] [style*="color:#17625f"]{color:var(--teal)!important}
+html[data-theme=dark] [style*="color:#146c30"]{color:#39d353!important}
+html[data-theme=dark] [style*="color:#8a6a00"]{color:#f2c230!important}
+html[data-theme=dark] [style*="color:#b42318"]{color:#ff6b5e!important}
+.thm{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.thm:hover{background:var(--steel)}@media(max-width:760px){.thm span{display:none}.thm{width:34px;padding:0;justify-content:center}.nav .wrap{gap:8px}.nav ul a{padding:8px 6px}}.thm:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.thm i{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:0 0 0 1.5px var(--ink)}
 </style>
 </head>
 <body>
@@ -298,6 +330,7 @@ body{background:var(--paper);color:var(--ink)}
 <nav class="nav" aria-label="ROBOT PERFORATION sections"><div class="wrap">
  <a href="https://tigrestudiodesign.github.io/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ ROBOT PERFORATION</span></a>
  <ul><li><a href="#film">Film</a></li><li><a href="#turntable">Turntable</a></li><li><a href="#vision">Robot vision</a></li><li><a href="#brief">Brand brief</a></li><li><a href="#identity">Identity</a></li><li><a href="#system">System</a></li><li><a href="#details">Details</a></li><li><a href="#onrobot">On the robot</a></li><li><a href="#upclose">Up close</a></li><li><a href="#onsite">On site</a></li><li><a href="#inuse">In use</a></li><li><a href="#livery">Livery</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#set">The set</a></li><li><a href="https://tigrestudiodesign.github.io/">Portfolio ↗</a></li></ul>
+ <button type="button" class="thm" id="thm" aria-pressed="false" aria-label="Dark mode"><i aria-hidden="true"></i><span>DARK</span></button>
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
@@ -905,5 +938,6 @@ var w=document.getElementById('koW');if(w){var x=w.getContext('2d');UnitMark.dra
 <script>(function(){var v=document.getElementById('orbv'),b=document.getElementById('orbp');if(!v||!b)return;function set(p){if(p){v.pause();b.textContent='Play';b.setAttribute('aria-pressed','true')}else{v.play();b.textContent='Pause';b.setAttribute('aria-pressed','false')}}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');set(true)}b.addEventListener('click',function(){set(!v.paused)})})();</script>
 <script>(function(){[].forEach.call(document.querySelectorAll('video'),function(v){function fail(){if(v.dataset.f)return;v.dataset.f=1;var u=v.dataset.full||v.currentSrc||v.getAttribute('src');if(!u)return;var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.className='vfb';a.textContent='▶ OPEN THE FILM';v.parentNode.style.position='relative';v.parentNode.appendChild(a)}v.addEventListener('error',fail);var ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',fail);if(v.error)fail()})})();</script>
 <style>.vfb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FF5A1F;color:#0B0B0C;font:700 13px var(--mono,monospace);letter-spacing:.08em;padding:12px 16px;border-radius:999px;text-decoration:none;z-index:3}</style>
+<script>(function(){var b=document.getElementById('thm'),h=document.documentElement;if(!b)return;function sync(){var d=h.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',d?'true':'false');b.querySelector('span').textContent=d?'LIGHT':'DARK';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}sync();b.addEventListener('click',function(){var d=h.getAttribute('data-theme')!=='dark';h.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('rp-theme',d?'dark':'light')}catch(e){}sync()})})();</script>
 </body>
 </html>
