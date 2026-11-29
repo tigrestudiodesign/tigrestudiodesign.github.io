@@ -1440,6 +1440,19 @@ button.btn{cursor:pointer}
 .bc-parts{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--rule)}
 .bc-parts li{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--grid);padding:10px 0;font-size:17px}
 .bc-parts b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--yellow)}
+.bcx{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.bcx>figure{position:sticky;top:72px}
+.bcx-pic{position:relative}
+.bcx-pin{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:22px;padding:0 6px;border:1.5px solid #0B0B0C;border-radius:3px;background:#F2EEE6;color:#0B0B0C;font:700 11px/19px var(--mono);letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 0 rgba(11,11,12,.25);transition:background .15s,color .15s,transform .15s}
+.bcx-pin:hover,.bcx-pin.on,.bcx-pin:focus-visible{background:#FF5A1F;border-color:#FF5A1F;color:#0B0B0C;transform:translate(-50%,-50%) scale(1.18);z-index:2;outline:none}
+.bcx-cap{display:flex;gap:12px;align-items:center;margin-top:14px;font:400 11px var(--mono);letter-spacing:.1em;color:#0B0B0C;border-top:1.5px solid #0B0B0C;padding-top:8px}
+.bcx-cap b{background:#FF5A1F;color:#0B0B0C;padding:2px 7px;font-weight:700}
+.bcx .bc-parts li{cursor:pointer;transition:background .15s;padding:9px 8px;margin:0 -8px}
+.bcx .bc-parts li span{display:flex;flex-direction:column;gap:2px}
+.bcx .bc-parts small{font:400 11.5px/1.35 var(--mono);letter-spacing:.02em;opacity:.62}
+.bcx .bc-parts li.on,.bcx .bc-parts li:focus-visible{background:rgba(255,90,31,.14);outline:none}
+.bcx .bc-parts li.on b{color:#FF5A1F}
+@media (max-width:820px){.bcx>figure{position:static}.bcx-pin{min-width:24px;height:18px;font-size:9px;line-height:15px;padding:0 3px}.bcx-cap{font-size:10px}}
 .bc-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:32px}
 .bc-duo figure,.bc-label figure{margin:0;min-width:0}
 .bc-duo img,.bc-label img{display:block;width:100%;height:auto}
@@ -2169,6 +2182,8 @@ const BC={id:'basecamp',title:'BASECAMP',
   exp:['img/bc2__exploded.webp',1500,1200],dial:['img/bc2__dial.webp',1200,1200],spk:['img/bc2__speaker.webp',1200,1200],top:['img/bc2__top.webp',1200,1200],
   elBlock:['img/bc2__el-block.webp',1600,1060],elStates:['img/bc2__el-states.webp',1600,1180],elProto:['img/bc2__el-proto.webp',1600,1340],elSch:['img/bc2__el-schematic.webp',1315,1156],elCode:['img/bc2__el-code.webp',819,1207]},
  parts:['Tune / dim dial, light and radio buttons, band slider','Front Torx T10 screws','Perforated speaker plate','Printed faceplate','Speaker driver','Main board','Shell','Two 18650 cells','Back plate with spec label, 4 × T10','Fold-out crank','Pop-up lantern','SOS button'],
+ pins:[[4.2,63.5],[14.4,42],[12.8,57],[20.5,48],[27.5,53.5],[40,45],[55,51],[73,65.5],[79.5,45],[69.2,82],[57.5,21.5],[49,26.5]],
+ pspec:['6061 aluminium, diamond knurl · PC/ABS keys','Stainless Torx, bead blast · 8 at the front','66 × 66 × 2.2 mm · 150 holes, Ø 2.0 → 1.1 mm','PC/ABS graphite · pad-printed scales','Sits behind the orange plate · class-D amp','MCU, radio receiver, charger, lantern driver','Glass-filled PA, moulded in sand · VDI 33','2 × 18650 in parallel · user-replaceable','Stainless Torx T10 · label printed on the part','Graphite anodised arm · geared DC motor, ~1–3 W','Frosted PC diffuser · lifts 40 mm to light a room','Red silicone, raised ring · alone on top'],
  cmf:[['#DDD4C2','Shell · sand'],['#222326','Faceplate · graphite'],['#FF5A1F','Signal · orange'],['#E8321A','SOS · red'],['#F1ECE1','Radio · cream'],['#C9CBCD','Knurled aluminium'],['#3A3C40','Crank arm · graphite'],['#1A1A1C','Print · ink']]
 };
 const CARD_BC={id:BC.id,isNew:true,kind:'Industrial Design',title:'BASECAMP',meta:'Emergency radio + lantern · Parametric grille · Python',imgs:[BC.img.crop]};
@@ -3684,10 +3699,11 @@ function bcPage(){
   <div class="grl env" data-env></div>
  </div></section>
 
- <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Product Architecture</h2><p class="sh-sub">Twelve parts / One stack / Screws you can reach</p>
-  <div class="bc-arch"><figure class="bc-bg">${im(I.exp,'BASECAMP exploded assembly')}</figure>
-  <div><p class="intro" style="margin-top:0">The exploded view is the spec. Each layer is a real part with its own material, from the controls and the perforated plate at the front, through the board and shell, to the cells and the back plate.</p>
-  <ol class="bc-parts">${BC.parts.map((t,i)=>`<li><b>${n2(i)}</b>${esc(t)}</li>`).join('')}</ol></div></div>
+ <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">PRODUCT ARCHITECTURE</h2><p class="sh-sub">Twelve parts / One stack / Screws you can reach</p>
+  <div class="bc-arch bcx"><figure class="bc-bg"><div class="bcx-pic">${im(I.exp,'BASECAMP exploded assembly, twelve parts numbered front to back')}${BC.pins.map((q,i)=>`<button type="button" class="bcx-pin" data-i="${i}" style="left:${q[0]}%;top:${q[1]}%" aria-label="${n2(i)} ${esc(BC.parts[i])}">${n2(i)}</button>`).join('')}</div>
+  <figcaption class="bcx-cap"><b>FIG · EXPLODED</b><span data-cap>FRONT TO BACK · TAP A NUMBER</span></figcaption></figure>
+  <div><p class="intro" style="margin-top:0">The exploded view is the spec. Each layer is a real part with its own material, from the controls and the perforated plate at the front, through the board and shell, to the cells and the back plate. Point at a number or a row to find it.</p>
+  <ol class="bc-parts">${BC.parts.map((t,i)=>`<li data-i="${i}" tabindex="0"><b>${n2(i)}</b><span>${esc(t)}<small>${esc(BC.pspec[i])}</small></span></li>`).join('')}</ol></div></div>
  </div></section>
 
 
@@ -5551,6 +5567,10 @@ function mountGrille(){document.querySelectorAll('.grl[data-grl]:not([data-on])'
  el.querySelectorAll('input[data-k]').forEach(i=>{const k=i.dataset.k;i.value=S[k];i.oninput=()=>{S[k]=+i.value;draw()}});
  el.querySelector('[data-r]').onclick=()=>{Object.assign(S,D);el.querySelectorAll('input[data-k]').forEach(i=>i.value=S[i.dataset.k]);draw()};
  draw()})}
+function mountBcx(){document.querySelectorAll('.bcx:not([data-on])').forEach(el=>{el.dataset.on=1;
+ const cap=el.querySelector('[data-cap]'),dft=cap.textContent,its=el.querySelectorAll('[data-i]');
+ const set=i=>{its.forEach(x=>x.classList.toggle('on',x.dataset.i===i));const li=el.querySelector('li[data-i="'+i+'"]');cap.textContent=i==null?dft:(li.querySelector('b').textContent+' · '+li.querySelector('span').firstChild.textContent).toUpperCase()};
+ its.forEach(x=>{x.addEventListener('mouseenter',()=>set(x.dataset.i));x.addEventListener('focus',()=>set(x.dataset.i));x.addEventListener('click',()=>set(x.dataset.i));x.addEventListener('mouseleave',()=>set(null))})})}
 function mountEnv(){document.querySelectorAll('.env[data-env]:not([data-on])').forEach(el=>{el.dataset.on=1;
  /* BASECAMP envelope: every number from tools/basecamp_manual_renders.py (mm). Front X=x,Y=-z · right side X=SX+y · top X=x,Y=TO-y (third-angle) */
  const SX=190,TO=-262,G=Math.PI*(3-Math.sqrt(5)),f=v=>+v.toFixed(1);
@@ -5661,7 +5681,7 @@ function route(){
  else if(h===KP.id){html=keypadPage();title=KP.title+' · Henry Ortega'}
  else if((i=RH.findIndex(p=>p.id===h))>=0){html=CS[RH[i].id]?casePage(RH,i,'rhino','Rhino Workflow'):galleryPage(RH,i,'rhino','Rhino Workflow');title=RH[i].title+' · Henry Ortega'}
  document.body.classList.remove('gm-lock');
- if(html){app.innerHTML=html;app.dataset.view='project';scrollTo(0,0);mountGame();mountTT();mountRK();mountVX();mountSPC();mountKN();mountHKN();mountPN();mountTA();mountKH();mountBM();mountTZ();mountKA();mountSim();mountGrille();mountEnv();mountPV();mountFB();window.TigreFigures&&TigreFigures.mountAll(app)}
+ if(html){app.innerHTML=html;app.dataset.view='project';scrollTo(0,0);mountGame();mountTT();mountRK();mountVX();mountSPC();mountKN();mountHKN();mountPN();mountTA();mountKH();mountBM();mountTZ();mountKA();mountSim();mountGrille();mountEnv();mountBcx();mountPV();mountFB();window.TigreFigures&&TigreFigures.mountAll(app)}
  else{
   if(app.dataset.view!=='home'){app.innerHTML=home();app.dataset.view='home';window.TigreFigures&&TigreFigures.mountAll(app)}
   const t=h&&document.getElementById(h); if(t) t.scrollIntoView({behavior:'instant',block:'start'}); else if(!h||h==='top') scrollTo({top:0,behavior:'instant'});

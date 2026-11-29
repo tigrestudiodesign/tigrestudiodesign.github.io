@@ -561,5 +561,14 @@
    "index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-11-29",
+  "project": "basecamp",
+  "change": "PRODUCT ARCHITECTURE rebuilt as a keyed exploded view: twelve numbered pins placed on the parts in the render, synced both ways with the 12-row parts list (hover, tap or keyboard focus lights the pin, the row and a FIG caption). Each row now carries a one-line material/spec note taken from the page's own CMF spec, elevations and block diagram. Wider figure column, sticky on desktop so the list no longer leaves an empty block under the image; stacks on mobile with no overflow at 390.",
+  "files": [
+   "index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
