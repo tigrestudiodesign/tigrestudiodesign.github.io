@@ -570,5 +570,17 @@
    "index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-11-29",
+  "project": "robot-perforation / part 02 home soft",
+  "change": "New page robot-perforation/soft/: HOME SOFT, a soft-contact CMF study on the real Robot_Perforation.3dm (334 parts, cached render meshes). Nine-material swatch library (SPEC-03), eleven contact zones mapped onto the robot, before/after compare (industrial vs soft, same Blender cameras), annotated CMF anatomy board, five macro renders, a 36-frame drag turntable, a 30 s film, research with sources, eight-step process, QA list and two ruled-out swatch directions. Part 01 page gets a Part 02 nav link, a tour card and a teaser section.",
+  "files": [
+   "robot-perforation/soft/index.html",
+   "robot-perforation/index.html",
+   "robot-perforation/img/rp__soft_*",
+   "robot-perforation/img/soft360/*",
+   "data/improve-log.json"
+  ]
  }
 ]

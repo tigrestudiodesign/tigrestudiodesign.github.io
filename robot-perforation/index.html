@@ -166,7 +166,17 @@ body{background:var(--paper);color:var(--ink)}
 .idboards .shot img{border-radius:12px}
 
 /* TOUR + SYSTEM */
-.tour{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.tour a.t2{background:#132630;color:#fff;border-color:#132630}.tour a.t2 .n{color:#f0a15e}.tour a.t2 .d{color:#c9d5da}
+.p2{display:grid;grid-template-columns:1.6fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff}
+.p2 img{display:block;width:100%;height:100%;object-fit:cover;background:var(--steel)}
+.p2t{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px}
+.p2t b{font-family:var(--disp);font-size:clamp(24px,2.6vw,36px);line-height:1.05;letter-spacing:-.01em}
+.p2t span{font-size:15px;line-height:1.55;color:#33464f}.p2t u{color:#a9561a;font-weight:700;text-underline-offset:4px}
+.p2:hover{border-color:#d9772b}
+html[data-theme=dark] .p2{background:#122128}html[data-theme=dark] .p2t span{color:#bccad0}html[data-theme=dark] .p2t u{color:#f0a15e}
+@media(max-width:820px){.p2{grid-template-columns:1fr}}
+
 @media(max-width:1200px){.tour{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tour a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;text-decoration:none;color:#132630;transition:border-color .14s,transform .14s}
@@ -337,7 +347,7 @@ html[data-theme=dark] .lg-m rect{fill:#1b2f37}
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="ROBOT PERFORATION sections"><div class="wrap">
  <a class="lg" href="https://tigrestudiodesign.github.io/" aria-label="Tigre Studio portfolio, Robot Perforation"><svg class="lg-m" viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><rect width="28" height="28" rx="7"/><circle cx="4.60" cy="4.60" r="0.55"/><circle cx="7.73" cy="4.60" r="0.73"/><circle cx="10.86" cy="4.60" r="0.90"/><circle cx="13.99" cy="4.60" r="0.64"/><circle cx="17.12" cy="4.60" r="0.81"/><circle cx="20.25" cy="4.60" r="0.55"/><circle cx="23.38" cy="4.60" r="0.73"/><circle cx="4.60" cy="7.73" r="0.81"/><circle cx="7.73" cy="7.73" r="1.25" class="h"/><circle cx="10.86" cy="7.73" r="1.25" class="h"/><circle cx="13.99" cy="7.73" r="0.90"/><circle cx="17.12" cy="7.73" r="0.64"/><circle cx="20.25" cy="7.73" r="0.81"/><circle cx="23.38" cy="7.73" r="0.55"/><circle cx="4.60" cy="10.86" r="0.64"/><circle cx="7.73" cy="10.86" r="0.81"/><circle cx="10.86" cy="10.86" r="1.25" class="h"/><circle cx="13.99" cy="10.86" r="1.25" class="h"/><circle cx="17.12" cy="10.86" r="0.90"/><circle cx="20.25" cy="10.86" r="0.64"/><circle cx="23.38" cy="10.86" r="0.81"/><circle cx="4.60" cy="13.99" r="0.90"/><circle cx="7.73" cy="13.99" r="0.64"/><circle cx="10.86" cy="13.99" r="0.81"/><circle cx="13.99" cy="13.99" r="1.25" class="h"/><circle cx="17.12" cy="13.99" r="1.25" class="h"/><circle cx="20.25" cy="13.99" r="0.90"/><circle cx="23.38" cy="13.99" r="0.64"/><circle cx="4.60" cy="17.12" r="0.73"/><circle cx="7.73" cy="17.12" r="0.90"/><circle cx="10.86" cy="17.12" r="1.25" class="h"/><circle cx="13.99" cy="17.12" r="1.25" class="h"/><circle cx="17.12" cy="17.12" r="0.55"/><circle cx="20.25" cy="17.12" r="0.73"/><circle cx="23.38" cy="17.12" r="0.90"/><circle cx="4.60" cy="20.25" r="0.55"/><circle cx="7.73" cy="20.25" r="1.25" class="h"/><circle cx="10.86" cy="20.25" r="1.25" class="h"/><circle cx="13.99" cy="20.25" r="0.64"/><circle cx="17.12" cy="20.25" r="0.81"/><circle cx="20.25" cy="20.25" r="0.55"/><circle cx="23.38" cy="20.25" r="0.73"/><circle cx="4.60" cy="23.38" r="0.81"/><circle cx="7.73" cy="23.38" r="0.55"/><circle cx="10.86" cy="23.38" r="0.73"/><circle cx="13.99" cy="23.38" r="0.90"/><circle cx="17.12" cy="23.38" r="0.64"/><circle cx="20.25" cy="23.38" r="0.81"/><circle cx="23.38" cy="23.38" r="0.55"/></svg><span class="lg-t"><b>ROBOT PERFORATION</b><i>TIGRE STUDIO · UNIT 1024</i></span></a>
- <ul><li><a href="#film">Film</a></li><li><a href="#turntable">Turntable</a></li><li><a href="#vision">Robot vision</a></li><li><a href="#brief">Brand brief</a></li><li><a href="#identity">Identity</a></li><li><a href="#system">System</a></li><li><a href="#details">Details</a></li><li><a href="#onrobot">On the robot</a></li><li><a href="#upclose">Up close</a></li><li><a href="#onsite">On site</a></li><li><a href="#inuse">In use</a></li><li><a href="#livery">Livery</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#set">The set</a></li><li><a href="https://tigrestudiodesign.github.io/">Portfolio ↗</a></li></ul>
+ <ul><li><a href="#film">Film</a></li><li><a href="#turntable">Turntable</a></li><li><a href="#vision">Robot vision</a></li><li><a href="#brief">Brand brief</a></li><li><a href="#identity">Identity</a></li><li><a href="#system">System</a></li><li><a href="#details">Details</a></li><li><a href="#onrobot">On the robot</a></li><li><a href="#upclose">Up close</a></li><li><a href="#onsite">On site</a></li><li><a href="#inuse">In use</a></li><li><a href="#livery">Livery</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#set">The set</a></li><li><a href="soft/">Part 02 · Soft ↗</a></li><li><a href="https://tigrestudiodesign.github.io/">Portfolio ↗</a></li></ul>
  <button type="button" class="thm" id="thm" aria-pressed="false" aria-label="Dark mode"><i aria-hidden="true"></i><span>DARK</span></button>
 </div></nav>
 <div class="stripe"></div>
@@ -389,6 +399,7 @@ html[data-theme=dark] .lg-m rect{fill:#1b2f37}
   <a href="system/"><span class="n">02 · DESIGN SYSTEM ↗</span><b>Unit System v1.0</b><span class="d">Tokens, icons, components, a live fleet console, contrast checks, governance.</span></a>
   <a href="#inuse"><span class="n">03 · IN USE</span><b>29 formats</b><span class="d">Booth, wayfinding, slides, social, motion, web, email, each mapped to the job description.</span></a>
   <a href="#vision"><span class="n">04 · ROBOT VISION</span><b>How it sees</b><span class="d">An interactive perception HUD. Drag the person and watch the robot slow down.</span></a>
+  <a href="soft/" class="t2"><span class="n">05 · PART 02 · NEW ↗</span><b>HOME SOFT</b><span class="d">The same robot in footwear materials for the home: 9 materials, 11 contact zones, macros, a 360° spin and a film.</span></a>
  </div>
 </div></section>
 
@@ -604,6 +615,15 @@ html[data-theme=dark] .lg-m rect{fill:#1b2f37}
   </div>
  <p class="mono" style="margin-top:14px;max-width:900px;line-height:1.6">How these were made: macro cameras placed on the Rhino model itself, at the distance a technician would look (the inset shows where). Each frame is rendered in the studio, run through Vizcom's Instant render, then cleaned with the model's material map, the same way as the turntable. Visualizations of a concept, not photos of a built robot.</p>
 </div></section>
+
+<section class="sec" id="part02"><div class="wrap">
+ <div class="sec-h"><h2>PART 02: <em>HOME SOFT</em></h2><span class="mono">New · soft-contact CMF study · its own page</span></div>
+ <a class="p2" href="soft/">
+  <img src="img/rp__soft_before_after.webp?v=1" alt="The same UNIT 1024 twice: left in the industrial teal and black livery, right in the HOME SOFT materials with quilted shoulders, perforated arm sleeves, a ripstop vest and pale non-marking tracks" width="1600" height="600" loading="lazy">
+  <span class="p2t"><b>SAME ROBOT. SOFTER SKIN.</b><span>What if UNIT 1024 came home? Every place a person can touch it gets a footwear material instead of a hard shell. Rendered from the same Rhino model, nothing moved. <u>Open Part 02 ↗</u></span></span>
+ </a>
+</div></section>
+
 
 <section class="sec" id="onsite"><div class="wrap">
  <div class="sec-h"><h2>ON SITE: <em>ONE SHIFT, FOUR MOMENTS</em></h2><span class="mono">The same unit, the same print kit · working · waiting · slowing · charging · visualized in Vizcom</span></div>
