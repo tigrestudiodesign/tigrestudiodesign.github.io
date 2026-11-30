@@ -611,5 +611,15 @@
    "Translucent ice-gum tracks, perforations with depth, satin quilt, raking key + warm/cool rims",
    "New hero, back, front, 5 macros, anatomy board, before/after, 36-frame 360 and narrated film"
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "page": "robot-perforation/soft/",
+  "changes": [
+   "Real perforations on the arms (displaced 3.5 mm holes on smoothed sleeves)",
+   "Seamless sleeves (cylindrical wrap) and a 3D diamond quilt that runs over every shoulder edge",
+   "Chest is now padded ripstop with stitched channels; new chest macro",
+   "Back spacer panel ends cleanly with piping; all renders, 360 and film redone"
+  ]
  }
 ]
