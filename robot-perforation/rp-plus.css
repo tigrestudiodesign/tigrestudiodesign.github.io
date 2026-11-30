@@ -1,0 +1,79 @@
+/* ROBOT PERFORATION · shared components for Part 01 + Part 02: one-system table, material explorer, macro captions */
+/* ---------- ONE ROBOT, ONE SYSTEM ---------- */
+.sys-intro{max-width:72ch;font-size:17px;line-height:1.55;color:var(--body,#33464f);margin:0 0 26px}
+.sys-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px}
+.sys-card{border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.sys-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--steel)}
+.sys-card .h{display:flex;align-items:center;gap:10px;padding:14px 16px 0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.sys-card .h b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#0c161b;font-weight:600}
+.sys-card.p1 .h b{background:#2fa39e}.sys-card.p2 .h b{background:#d9772b}
+.sys-card h3{margin:6px 16px 4px;font-size:22px;letter-spacing:.01em}
+.sys-card p{margin:0 16px 16px;font-size:14.5px;line-height:1.5;color:var(--body,#33464f)}
+.sys-tab{width:100%;border-collapse:collapse;font-size:14.5px}
+.sys-tab th,.sys-tab td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sys-tab thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);font-weight:400;border-bottom:1.5px solid var(--ink)}
+.sys-tab tbody th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:600;white-space:nowrap;color:var(--ink)}
+.sys-tab td{color:var(--body,#33464f);line-height:1.45}
+.tagp{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.tagp.sh{background:var(--ink);color:var(--paper)}
+.tagp.ch{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.tagp.cx{background:#f2c230;color:#132630}
+.sys-wrap{border:1.5px solid var(--ink);border-radius:18px;overflow:auto;background:var(--paper)}
+@media(max-width:760px){.sys-grid{grid-template-columns:1fr}.sys-tab{font-size:13.5px}.sys-tab th,.sys-tab td{padding:10px}}
+/* ---------- MATERIAL EXPLORER ---------- */
+.xpl{display:grid;grid-template-columns:230px minmax(0,1fr) 340px;gap:16px;align-items:start}
+.xpl-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:124px}
+.xpl-list button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+.xpl-list button:hover{background:var(--steel)}
+.xpl-list button[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.xpl-list .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;opacity:.7;min-width:18px}
+.xpl-list .dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.xpl-list .t{font-family:var(--mono);font-size:11px;letter-spacing:.08em;line-height:1.3}
+.xpl-view{position:relative;border-radius:20px;overflow:hidden;background:#aeb6ba;aspect-ratio:1/1;border:1.5px solid var(--ink);cursor:zoom-in;touch-action:pan-y}
+.xpl-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.xpl-view.zoom{cursor:zoom-out}
+.xpl-view.zoom img{transform:scale(2.4)}
+.xpl-lens{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--ink),0 12px 30px rgba(0,0,0,.35);background-repeat:no-repeat;opacity:0;transition:opacity .15s;transform:translate(-50%,-50%)}
+.xpl-view:hover .xpl-lens{opacity:1}.xpl-view.zoom .xpl-lens{opacity:0!important}
+.xpl-hud{position:absolute;left:14px;top:14px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.xpl-hud span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;background:rgba(12,22,27,.72);color:#fff;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.xpl-hint{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;background:rgba(244,245,245,.9);color:#132630;padding:6px 10px;border-radius:999px}
+.xpl-card{border:1.5px solid var(--ink);border-radius:20px;background:var(--paper);padding:20px}
+.xpl-card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--teal-d)}
+.xpl-card h3{margin:6px 0 8px;font-size:28px;line-height:1.02;letter-spacing:.005em}
+.xpl-card p.d{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--body,#33464f)}
+.xpl-spec{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+.xpl-spec th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute);font-weight:400;text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);white-space:nowrap;vertical-align:top}
+.xpl-spec td{padding:8px 0;border-top:1px solid var(--line);color:var(--ink);line-height:1.4}
+.xpl-spec .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.xpl-on{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.xpl-on img{width:88px;height:88px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.xpl-on span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mute);display:block}
+.xpl-on b{display:block;font-size:14px;margin-top:3px}
+.xpl-nav{display:flex;gap:8px;margin-top:14px}
+.xpl-nav button{flex:1;height:38px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;cursor:pointer}
+.xpl-nav button:hover{background:var(--ink);color:var(--paper)}
+.xpl-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);margin:10px 0 0}
+.xpl-board{margin-top:18px;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:center}
+.xpl-board p{font-size:15px;line-height:1.5;color:var(--body,#33464f);max-width:56ch}
+.xpl-list button:focus-visible,.xpl-nav button:focus-visible,.xpl-view:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:1180px){.xpl{grid-template-columns:200px minmax(0,1fr)}.xpl-card{grid-column:1/-1}}
+@media(max-width:760px){.xpl{grid-template-columns:1fr}.xpl-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.xpl-list button{width:auto;flex:none}.xpl-list .t{white-space:nowrap}.xpl-board{grid-template-columns:1fr}}
+/* ---------- MACRO CAPTIONS (below the image, never on it) ---------- */
+.macros2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.macros2 figure{margin:0;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.macros2 .shot{display:block;border:0;padding:0;margin:0;border-radius:0;aspect-ratio:1/1;overflow:hidden}
+.macros2 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.macros2 figure:hover .shot img{transform:scale(1.04)}
+.macros2 figcaption{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:14px 16px 16px;border-top:1.5px solid var(--ink)}
+.macros2 figcaption .n{grid-row:1/3;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--teal-d);padding-top:3px}
+.macros2 figcaption b{font-size:16px;letter-spacing:.02em}
+.macros2 figcaption i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
+@media(max-width:900px){.macros2{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.macros2{grid-template-columns:1fr}}
+.xpl-list button[aria-selected="true"] .dot{box-shadow:0 0 0 2px var(--paper)}
+/* Part 01 macro cards: same caption card as Part 02 (id-scoped so it beats the page's inline styles) */
+#upclose .mac figure{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:18px}
+#upclose .mac figcaption{border-top:1.5px solid var(--ink);padding:14px 16px 16px;background:var(--paper)}
+#upclose .mac b{font-size:16px;letter-spacing:.02em;color:var(--ink)}
+#upclose .mac span{color:var(--mute);font-size:11px}

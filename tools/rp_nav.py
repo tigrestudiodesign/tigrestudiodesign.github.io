@@ -2,13 +2,15 @@
 into Part 01 (robot-perforation/index.html) and Part 02 (robot-perforation/soft/index.html).
 Usage: python3 tools/rp_nav.py [page ...]   (no args = both pages). Safe to re-run."""
 import re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rp_shared import shared_section
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'robot-perforation')
 P1 = [('sixty', '60 SEC'), ('film', 'FILM'), ('turntable', 'TURNTABLE'), ('vision', 'ROBOT VISION'), ('brief', 'BRAND BRIEF'),
-      ('identity', 'THE MARK'), ('system', 'SYSTEM'), ('details', 'DETAILS'), ('onrobot', 'ON THE ROBOT'), ('upclose', 'UP CLOSE'),
+      ('identity', 'THE MARK'), ('system', 'SYSTEM'), ('details', 'DETAILS'), ('onrobot', 'ON THE ROBOT'), ('upclose', 'UP CLOSE'), ('shared', 'ONE SYSTEM'),
       ('onsite', 'ON SITE'), ('inuse', 'IN USE'), ('livery', 'LIVERY'), ('pipeline', 'PIPELINE'), ('set', 'THE SET')]
-P2 = [('compare', 'BEFORE / AFTER'), ('sixty', '60 SEC'), ('film', 'FILM'), ('why', 'WHY SOFT'), ('zones', 'ZONES'),
-      ('library', 'LIBRARY'), ('upclose', 'UP CLOSE'), ('spin', '360°'), ('process', 'PROCESS')]
-V = '1'
+P2 = [('compare', 'BEFORE / AFTER'), ('sixty', '60 SEC'), ('film', 'FILM'), ('why', 'WHY SOFT'), ('shared', 'ONE SYSTEM'), ('zones', 'ZONES'),
+      ('library', 'EXPLORER'), ('upclose', 'UP CLOSE'), ('spin', '360°'), ('process', 'PROCESS')]
+V = '2'
 
 def build(part, logo):
     me, other = (P1, P2) if part == 1 else (P2, P1)
@@ -58,6 +60,15 @@ def run(path, part):
         s = re.sub(r'(<link rel="stylesheet" href="(?:\.\./)?case\.css[^"]*">)', r'\1\n<link rel="stylesheet" href="' + css + '">', s, count=1)
     if 'nav.js' not in s:
         s = s.replace('</body>', f'<script src="{js}"></script>\n</body>', 1)
+    s = re.sub(r'<section class="sec" id="shared">.*?</div></section>\n', '', s, flags=re.S)
+    anchor = '<section class="sec" id="onsite">' if part == 1 else '<section class="sec" id="zones">'
+    assert anchor in s, anchor
+    s = s.replace(anchor, shared_section(part) + anchor, 1)
+    pre = '' if part == 1 else '../'
+    if 'rp-plus.css' not in s:
+        s = s.replace(f'<link rel="stylesheet" href="{pre}nav.css?v={V}">', f'<link rel="stylesheet" href="{pre}nav.css?v={V}">\n<link rel="stylesheet" href="{pre}rp-plus.css?v={V}">', 1)
+    if 'rp-plus.js' not in s:
+        s = s.replace('</body>', f'<script src="{pre}rp-plus.js?v={V}"></script>\n</body>', 1)
     if 'id="top"' not in s:
         s = s.replace('<body>', '<body id="top">', 1)
     open(path, 'w').write(s)

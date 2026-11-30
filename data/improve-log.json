@@ -630,5 +630,17 @@
    "index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "page": "robot-perforation/ + robot-perforation/soft/",
+  "changes": [
+   "HOME SOFT: 3D spacer mesh now wraps the whole torso (seamless arc-length mapping); ripstop + binding on yoke and hem",
+   "Shoulders: matte satin quilt with real 4.5 mm loft, continuous over edges",
+   "Chest screen matches Part 01 state UI (WORKING); invented orange eyes removed, twin cameras restored; yellow e-stop ring",
+   "Part 01: rounded screen-glass corners on all state stills, square crops, poster and the state loop video",
+   "New Material Explorer: nine 120 mm swatch renders with the robot's shaders, loupe + zoom, spec cards, keyboard nav",
+   "New ONE ROBOT, ONE SYSTEM section on both pages; caption cards unified; film labels redesigned; VO line updated"
+  ]
  }
 ]
