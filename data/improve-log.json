@@ -600,5 +600,16 @@
    "New shared nav on Part 01 and Part 02: PART 01 / PART 02 switch, a section row that follows you as you scroll (numbered, active section, prev/next, progress line) and an ALL SECTIONS side index listing both parts",
    "tools/rp_nav.py injects it; nav.css + nav.js"
   ]
+ },
+ {
+  "date": "2026-11-29",
+  "page": "robot-perforation/soft/",
+  "changes": [
+   "HOME SOFT CMF v2: every robot render redone",
+   "Back spacer mesh is real displaced geometry (14 mm), torso ripstop gets a twill weave",
+   "Visor: smoked glass with varying thin film, reflection card, orange LED eyes; head now pebbled soft-touch ink",
+   "Translucent ice-gum tracks, perforations with depth, satin quilt, raking key + warm/cool rims",
+   "New hero, back, front, 5 macros, anatomy board, before/after, 36-frame 360 and narrated film"
+  ]
  }
 ]
