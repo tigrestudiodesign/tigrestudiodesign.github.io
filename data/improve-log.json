@@ -592,5 +592,13 @@
    "Removed the Ruled out section and SPEC-01/SPEC-02 images; process trimmed to six steps",
    "Copy polish: brief no longer cites the reference set; lattice spec updated"
   ]
+ },
+ {
+  "date": "2026-11-29",
+  "page": "robot-perforation/ + robot-perforation/soft/",
+  "changes": [
+   "New shared nav on Part 01 and Part 02: PART 01 / PART 02 switch, a section row that follows you as you scroll (numbered, active section, prev/next, progress line) and an ALL SECTIONS side index listing both parts",
+   "tools/rp_nav.py injects it; nav.css + nav.js"
+  ]
  }
 ]
