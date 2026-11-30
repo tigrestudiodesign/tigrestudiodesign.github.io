@@ -56,6 +56,19 @@ table.spc-t td{vertical-align:middle}.spc-chip{display:inline-flex;align-items:c
 .oo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px;margin-top:36px}
 .oo-c .media{aspect-ratio:5/4}.oo-c h3{margin:6px 0 8px}.oo-c p{margin:0 0 8px}.oo-when{color:var(--ink,#111)}.oo-when b{font:700 11px var(--mono);letter-spacing:.12em;color:#FF5A1F;margin-right:6px}.oo-how{font:500 12px var(--mono);color:var(--muted);letter-spacing:.02em}
 @media(max-width:760px){.oo-grid{grid-template-columns:1fr}}
+.oo-pk-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;margin-top:36px;border-top:2px solid #FF5A1F;padding-top:24px}
+.oo-q{border:0;margin:0 0 22px;padding:0;min-width:0}.oo-q legend,.oo-lg{padding:0;margin:0 0 10px;font:700 13px var(--mono,monospace);letter-spacing:.1em;color:#F2EEE6}.oo-q legend b,.oo-lg b{color:#FF5A1F;margin-right:6px}.oo-q small{display:block;font:500 12px var(--mono,monospace);letter-spacing:.02em;opacity:.6;margin-top:4px;text-transform:none}
+.oo-seg{display:flex;flex-wrap:wrap;gap:6px}.oo-seg button{font:700 11px var(--mono,monospace);letter-spacing:.08em;color:#F2EEE6;background:repeating-linear-gradient(45deg,rgba(242,238,230,.05) 0 2px,transparent 2px 5px),#141416;border:1px solid rgba(242,238,230,.22);border-radius:4px;padding:9px 11px;cursor:pointer;min-height:36px}
+.oo-seg button:hover{border-color:#FF5A1F}.oo-seg button[aria-pressed="true"]{background:#FF5A1F;border-color:#FF5A1F;color:#0B0B0C}.oo-seg button:focus-visible{outline:2px solid #F2EEE6;outline-offset:2px}
+.oo-lock{border:1px dashed rgba(242,238,230,.3);border-radius:6px;padding:14px 16px;margin:0}.oo-lock ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.oo-lock li{font:600 11px var(--mono,monospace);letter-spacing:.06em;padding:6px 9px;border:1px solid rgba(242,238,230,.18);border-radius:4px;opacity:.85}.oo-lock li::before{content:"\25A0 ";color:#FF5A1F}
+.oo-win{margin:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}.oo-win .media{position:relative;aspect-ratio:5/4;border-radius:10px;overflow:hidden}.oo-win .media img{width:100%;height:100%;object-fit:cover;display:block}
+.oo-tag{position:absolute;right:10px;bottom:10px;font:700 11px var(--mono,monospace);letter-spacing:.1em;background:#0B0B0C;color:#FF5A1F;padding:5px 8px;border-radius:3px}
+.oo-win h3{font-size:26px;letter-spacing:.02em;margin:0 0 6px}.oo-win p{margin:0 0 12px;font-size:15px;opacity:.85}
+.oo-why{list-style:none;margin:0;padding:0}.oo-why li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 8px;padding:8px 0;border-top:1px solid rgba(242,238,230,.14)}.oo-why b{grid-row:span 2;font:700 15px var(--mono,monospace);color:#FF5A1F}.oo-why span{font:700 11px var(--mono,monospace);letter-spacing:.08em}.oo-why em{font-size:13px;opacity:.7}
+.oo-rank{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 24px}.oo-rank li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 1.6em;gap:8px;align-items:center;font:600 11px var(--mono,monospace);letter-spacing:.06em;opacity:.6}.oo-rank li.on{opacity:1;color:#FF5A1F}
+.oo-rank span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oo-rank i{height:6px;background:rgba(242,238,230,.1);border-radius:3px;overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),rgba(11,11,12,.9) calc(12.5% - 1px) 12.5%)}.oo-rank u{display:block;height:100%;background:currentColor;transition:width .35s}.oo-rank b{text-align:right}
+@media(max-width:980px){.oo-pk-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.oo-win{grid-template-columns:minmax(0,1fr)}.oo-rank{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 
 /* PRESS PLAY deck */
 .vx-sec{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px}
@@ -2412,6 +2425,40 @@ const OO=[
  ['aurora','AURORA','A clean object in front of soft, glowing gradient light.','Calm tech, sleep and wellness, AI products.','Blender: blurred emissive fields, shallow depth of field'],
  ['swiss','SWISS','Grid, flush-left type, one colour, asymmetry, nothing extra.','Spec sheets, B2B, design press and museum shops.','Python: 12-column grid layout, Inter Display, front elevation'],
  ['collage','COLLAGE','Torn paper, a halftone ghost, tape and typed labels.','Heritage and outdoor storytelling, zines, behind the scenes.','Python: torn-edge shapes, halftone copy, sticker cut-out']];
+/* HOW I CHOOSE: a live brief. My working rules from the USE IT FOR notes, scored per answer. */
+const OO_Q=[
+ ['who','01','WHO','Who has to stop scrolling?',[
+  ['kids','KIDS · FAMILIES',{clay:3,pop:2,aurora:1,collage:1},'friendly to touch'],
+  ['young','YOUTH · HYPE',{y2k:3,pop:2,cyber:2,glass:1},'built for drops and collabs'],
+  ['night','GAMERS · NIGHT',{cyber:3,y2k:1,glass:1},'reads in a dark room'],
+  ['calm','CALM · WELLNESS',{aurora:3,clay:2,glass:1},'quiet, soft light'],
+  ['pro','PROS · B2B',{swiss:3,glass:1,aurora:1},'facts first, nothing extra'],
+  ['heritage','HERITAGE · OUTDOOR',{collage:3,swiss:1,pop:1},'tells a story with texture']]],
+ ['where','02','WHERE','Where will it be seen?',[
+  ['feed','PHONE FEED',{y2k:2,cyber:2,pop:2,clay:1,glass:1},'stops a thumb at phone size'],
+  ['window','SHOP WINDOW · PRINT',{pop:3,collage:2,swiss:1},'carries across a street, prints flat'],
+  ['spec','SPEC SHEET · PRESS',{swiss:3,collage:1,clay:1},'survives a grid and a caption'],
+  ['launch','LAUNCH PAGE · UI',{glass:3,aurora:2,clay:1},'sits next to interface'],
+  ['wall','TRADE SHOW WALL',{cyber:2,swiss:2,pop:1,y2k:1},'reads from ten metres']]],
+ ['cost','03','WHAT IT COSTS','How much production?',[
+  ['print','ONE RENDER + PRINT',{pop:2,swiss:2,collage:2},'2D pass on one render'],
+  ['few','A FEW RENDERS',{clay:1,aurora:1,glass:1,swiss:1},'simple light, fast to iterate'],
+  ['full','FULL 3D CAMPAIGN',{y2k:2,cyber:2,glass:1},'materials worth animating']]]];
+const OO_MAX=8;
+function ooScore(a){const k=OO.map(o=>o[0]);return OO.map((o,i)=>{let sc=0,why=[];OO_Q.forEach((q,qi)=>{const opt=q[4][a[qi]],v=opt[2][o[0]]||0;sc+=v;if(v)why.push([q[2],opt[1],opt[3],v])});return {i,k:o[0],t:o[1],sc,why}}).sort((x,y)=>y.sc-x.sc||x.i-y.i)}
+function ooOut(a){const R=ooScore(a),w=R[0],o=OO[w.i],pct=v=>Math.round(v/OO_MAX*100);
+ return `<figure class="oo-win"><div class="media">${im(['img/oo__'+w.k+'.webp',1200,960],'BASECAMP radio in the '+w.t.toLowerCase()+' style, the pick for this brief')}<span class="oo-tag">PICK · ${String(w.i+1).padStart(2,'0')}</span></div>
+  <figcaption><h3>${w.t}</h3><p>${esc(o[2])}</p>
+  <ul class="oo-why">${w.why.map(x=>`<li><b>+${x[3]}</b><span>${x[0]} · ${x[1]}</span><em>${esc(x[2])}</em></li>`).join('')}</ul></figcaption></figure>
+ <ol class="oo-rank" aria-label="All eight styles scored for this brief">${R.map((r,n)=>`<li class="${n?'':'on'}"><span>${String(r.i+1).padStart(2,'0')} ${r.t}</span><i aria-hidden="true"><u style="width:${pct(r.sc)}%"></u></i><b>${r.sc}</b></li>`).join('')}</ol>`}
+function ooPick(){const a0=[4,2,1];
+ return `<section class="band dark section oo-pk" id="oo-pick"><div class="wrap"><h2 class="sh-title" style="font-size:32px">HOW I CHOOSE</h2><p class="sh-sub">Answer three questions. The fourth never moves.</p>
+ <div class="oo-pk-g" data-a="${a0.join(',')}"><div class="oo-qs">${OO_Q.map((q,qi)=>`<fieldset class="oo-q"><legend><b>${q[1]}</b> ${q[2]}<small>${esc(q[3])}</small></legend><div class="oo-seg" data-q="${qi}">${q[4].map((o,oi)=>`<button type="button" data-o="${oi}" aria-pressed="${oi===a0[qi]}">${o[1]}</button>`).join('')}</div></fieldset>`).join('')}
+  <div class="oo-q oo-lock"><p class="oo-lg"><b>04</b> WHAT STAYS<small>Locked in every style</small></p><ul><li>BASECAMP geometry · 1:1</li><li>Proportions · camera-true</li><li>Orange plate · #FF5A1F</li></ul></div></div>
+  <div class="oo-res" aria-live="polite">${ooOut(a0)}</div></div>
+ <p class="fine" style="margin-top:18px;color:rgba(242,238,230,.72)">The scores are my own rules of thumb, written down from how I briefed each style above: up to 3 points for the audience, 3 for the channel and 2 for the budget. They start the conversation with a brand team; they do not replace it. Ties go to the earlier style.</p></div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.oo-seg button');if(!b)return;const g=b.closest('.oo-pk-g'),a=g.dataset.a.split(',').map(Number);
+ a[+b.parentNode.dataset.q]=+b.dataset.o;g.dataset.a=a.join(',');b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.querySelector('.oo-res').innerHTML=ooOut(a)});
 function ooPage(){
  return head('product','New')+`<main>
  <section class="band dark"><div class="wrap case"><p class="num">New · Art direction study</p><h1>ONE OBJECT · EIGHT STYLES</h1><p class="meta">The same radio, art-directed eight ways</p>
@@ -2421,9 +2468,7 @@ function ooPage(){
   <div class="oo-grid">${OO.map(([k,t,what,when,how],i)=>`<article class="oo-c"><div class="media ${i%2?'bl':'tr'}">${im(['img/oo__'+k+'.webp',1200,960],'BASECAMP radio in the '+t.toLowerCase()+' style')}</div><p class="kind">${String(i+1).padStart(2,'0')} · Style</p><h3>${t}</h3><p>${esc(what)}</p><p class="oo-when"><b>USE IT FOR</b> ${esc(when)}</p><p class="oo-how">${esc(how)}</p></article>`).join('')}</div>
  </div></section>
  ${cmfSec('one-object-eight-styles','alt')}
- <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">HOW I CHOOSE</h2><p class="sh-sub">Four questions before any style</p>
-  <ol class="rl-flow"><li><b>01</b><h3>WHO</h3><p>Who has to stop scrolling, and what do they already like?</p></li><li><b>02</b><h3>WHERE</h3><p>A phone screen, a shop window, a spec sheet or a trade show wall?</p></li><li><b>03</b><h3>WHAT IT COSTS</h3><p>Two renders and a print file, or a full campaign in 3D?</p></li><li><b>04</b><h3>WHAT STAYS</h3><p>The product, its proportions and the brand colour never move.</p></li></ol>
- </div></section>
+ ${ooPick()}
  ${nextLink('product',{id:'standard-play',title:'Standard Play'})}</main>`+foot();
 }
 

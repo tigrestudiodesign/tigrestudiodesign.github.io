@@ -621,5 +621,14 @@
    "Chest is now padded ripstop with stitched channels; new chest macro",
    "Back spacer panel ends cleanly with piping; all renders, 360 and film redone"
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "project": "one-object-eight-styles",
+  "change": "HOW I CHOOSE turned from four static text cards into a live brief: pick WHO (6 audiences), WHERE (5 channels) and WHAT IT COSTS (3 budgets) on knurled segmented controls, and the page scores all eight styles with my written rules of thumb (max 3+3+2), shows the winning render with a PICK tag and a +points breakdown of why, and ranks all eight on a bar chart. WHAT STAYS is a locked card (geometry 1:1, proportions, orange plate). Reuses the existing eight renders, no new images.",
+  "files": [
+   "index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
