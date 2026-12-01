@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OHM-01 · Pitch · Henry Ortega</title>
+<meta name="description" content="OHM-01, an unofficial women's puffer high-top concept for lululemon: the story from insight to CMF lab, in 14 slides.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter Display";src:url(../../fonts/InterDisplay-Black.woff2) format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"Inter Display";src:url(../../fonts/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(../../fonts/JetBrainsMono-400.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(../../fonts/JetBrainsMono-700.woff2) format("woff2");font-weight:700;font-display:block}
+:root{--ink:#0b0b0c;--paper:#f4f2ee;--mute:#8f8f95;--hot:#ff4a1c;--lime:#c8ff3a;--acc:#ffc21a;--line:#2a2a2e;
+ --disp:"Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--ser:"Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050506;overflow:hidden;color:var(--paper);font-family:var(--disp);font-weight:700;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--ink);overflow:hidden;
+ background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px}
+.s{position:absolute;inset:0;padding:96px 112px 112px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.s.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.mono{font-family:var(--mono);font-weight:400;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.it{font-family:var(--ser);font-style:italic;font-weight:400}
+h1,h2,h3{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+h2{font-size:112px}
+h3{font-size:44px}
+p{margin:0}
+.lede{font-family:Inter,Arial,sans-serif;font-weight:400;font-size:30px;line-height:1.45;color:#d6d6da}
+.hot{color:var(--hot)}.lime{color:var(--lime)}
+.kick{display:flex;justify-content:space-between;border-bottom:2px solid var(--paper);padding-bottom:18px;margin-bottom:44px}
+.frame{border-radius:6px;overflow:hidden;background:#e7e5e0}
+.frame img{width:100%;height:100%;object-fit:cover}
+/* chrome */
+.stripe{position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#59c0e6,#0036f9 20%,#7a3cff 38%,#e50000 56%,#ff8a00 76%,#ffc21a);z-index:5}
+.foot{position:absolute;left:112px;right:112px;bottom:40px;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+.dial{width:54px;height:54px;border-radius:50%;position:relative;background:repeating-conic-gradient(#1b1b1f 0 4deg,#3a3a40 4deg 8deg);box-shadow:0 0 0 3px var(--hot)}
+.dial::after{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4a52,#141416 70%)}
+.dial i{position:absolute;left:50%;top:50%;width:4px;height:20px;margin-left:-2px;background:var(--hot);transform-origin:50% 0;z-index:2;border-radius:2px}
+.pbar{position:absolute;left:0;bottom:0;height:6px;background:var(--hot);z-index:5;transition:width .35s}
+/* slide specifics */
+.title h1{font-size:236px;line-height:.8;margin-top:40px}.title h1 span{color:var(--hot)}
+.title .tag{font-size:84px;margin-top:22px}
+.title .img{position:absolute;right:112px;top:150px;width:700px;height:820px;border-radius:8px 72px 8px 8px;overflow:hidden;background:#e9e6e1}
+.title .img img{width:100%;height:100%;object-fit:cover}
+.title .who{position:absolute;left:112px;bottom:132px;font-size:34px;line-height:1.25}
+.big{font-size:84px;line-height:.98;text-transform:uppercase;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:2px solid var(--line);margin-top:72px}
+.stats div{background:var(--ink);padding:30px 32px}
+.stats b{display:block;font-size:76px;font-weight:900;line-height:1}
+.stats span{display:block;margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.def{border-left:4px solid var(--hot);padding-left:28px}
+.def h3{font-size:64px}.def p{margin-top:12px}
+.spec{display:grid;grid-template-columns:1fr;gap:0}
+.spec div{display:flex;align-items:baseline;gap:28px;border-bottom:1px solid #333;padding:20px 0}
+.spec b{font-size:72px;font-weight:900;min-width:300px;line-height:1}
+.spec span{font-family:Inter,Arial;font-weight:400;font-size:28px;color:#d6d6da}
+.flow{display:flex;align-items:center;gap:0;margin-top:70px}
+.node{border:2px solid #555;border-radius:10px;padding:26px 28px;min-width:250px;background:#111113}
+.node b{display:block;font-size:34px;font-weight:900;text-transform:uppercase}
+.node span{display:block;margin-top:8px;font-family:Inter,Arial;font-weight:400;font-size:22px;color:#bdbdc3}
+.node.acc{border-color:var(--hot);background:rgba(255,74,28,.1)}
+.arr{flex:1;height:2px;background:#777;position:relative;min-width:40px}
+.arr::after{content:"";position:absolute;right:-2px;top:-8px;border-left:16px solid #777;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.loop{margin:26px 0 0 140px;width:1450px;height:70px;border:2px solid #777;border-top:0;border-radius:0 0 24px 24px;position:relative}
+.loop span{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);background:var(--ink);padding:0 16px}
+.code{margin-top:96px;font-family:var(--mono);font-size:28px;line-height:1.7;color:#d6d6da;border-left:4px solid var(--lime);padding-left:28px}
+.code em{font-style:normal;color:var(--lime)}
+.rounds{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.rounds figure{margin:0}
+.rounds .frame{aspect-ratio:4/3}
+.rounds figcaption{margin-top:10px;font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#cfcfd4;line-height:1.35}
+.rounds figcaption b{color:var(--hot);font-weight:700}
+.tp{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.tp .frame{aspect-ratio:4/3}
+.tp h3{margin:26px 0 14px;font-size:46px}
+.tp p{font-family:Inter,Arial;font-weight:400;font-size:26px;line-height:1.45;color:#d0d0d4}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.moods .frame{aspect-ratio:16/10}
+.moods figure{margin:0}.moods figcaption{margin-top:14px}
+.ns{display:grid;grid-template-columns:720px 1fr;gap:80px;align-items:center}
+.ns .frame{height:860px;position:relative;background:#1a1b1e;border-top-right-radius:64px}
+.ns .frame img{transition:opacity .25s}
+.lsw{position:absolute;left:24px;bottom:24px;display:flex;border:2px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;background:rgba(11,11,12,.7)}
+.lsw button{font-family:var(--mono);font-size:22px;letter-spacing:.14em;color:#fff;background:transparent;border:0;padding:18px 28px;cursor:pointer}
+.lsw button[aria-pressed="true"]{background:var(--lime);color:var(--ink);font-weight:700}
+.ns h2{font-size:150px}
+#nsCap{font-size:40px;line-height:1.3;color:#fff;margin:34px 0 40px;min-height:160px;font-family:Inter,Arial;font-weight:400}
+.pts{list-style:none;margin:0;padding:0}
+.pts li{font-family:Inter,Arial;font-weight:400;font-size:27px;line-height:1.45;color:#d0d0d4;padding:14px 0;border-top:1px solid #333}
+.pts b{color:#fff}
+.au{display:grid;grid-template-columns:1.55fr 1fr;gap:48px}
+.au .main{height:700px}
+.callout{border:2px solid var(--lime);padding:24px 28px;margin-top:24px;background:rgba(200,255,58,.05)}
+.callout h3{font-size:42px}
+.callout p{font-family:Inter,Arial;font-weight:400;font-size:26px;line-height:1.45;color:#d6d6da;margin-top:12px}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.pair2 .frame{height:520px}
+.pair2 h3{font-size:64px;margin-top:28px}
+.pair2 .ln{font-size:30px;color:#fff;margin:8px 0 14px}
+.pair2 p.d{font-family:Inter,Arial;font-weight:400;font-size:25px;line-height:1.45;color:#d0d0d4}
+table{width:100%;border-collapse:collapse;font-family:Inter,Arial;font-weight:400;font-size:27px}
+th,td{text-align:left;padding:17px 16px;border-bottom:1px solid #333;color:#d6d6da;vertical-align:middle}
+thead th{font-family:var(--mono);font-size:17px;letter-spacing:.12em;color:var(--mute);font-weight:400}
+tbody th{color:#fff;font-weight:700;white-space:nowrap}
+.chip{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:-4px;margin-right:14px;border:1px solid #666}
+.role{font-family:var(--mono);font-size:17px;letter-spacing:.12em;padding:6px 14px;border-radius:999px;border:1.5px solid #666;white-space:nowrap}
+.r-core{color:#fff}.r-seasonal{color:var(--acc);border-color:var(--acc)}.r-statement{color:var(--lime);border-color:var(--lime)}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:20px}
+.next div{border-top:6px solid var(--hot);padding-top:24px}
+.next b{font-family:var(--mono);font-size:22px;color:var(--hot);letter-spacing:.1em}
+.next h3{font-size:46px;margin:12px 0 12px}
+.next p{font-family:Inter,Arial;font-weight:400;font-size:25px;line-height:1.45;color:#d0d0d4}
+.close{margin-top:110px;font-size:86px;line-height:1.02;text-transform:uppercase;font-weight:900;max-width:1500px}
+.links{margin-top:40px;display:flex;gap:56px}
+.hint{transition:opacity 1s;position:fixed;right:16px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#55555b;text-transform:uppercase;z-index:9}
+@media (prefers-reduced-motion:reduce){.s,.s.on,.pbar{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+<div class="stripe"></div>
+
+<!-- 01 -->
+<section class="s title" data-t="Title"><span class="mono">Unofficial concept · lululemon women's footwear · 2026</span>
+ <h1>OHM<span>-</span>01</h1><p class="tag">ZERO RESISTANCE.</p>
+ <div class="img"><img src="../img/vz_pair_punch.webp" alt="OHM-01 pair in PUNCH: orange quilted puffer uppers, violet heel counters, perforated cream midsoles."></div>
+ <p class="who">HENRY ORTEGA<br><span class="mono" style="font-size:22px">Senior Creative for Technical Products · Tigre Studio</span></p>
+</section>
+
+<!-- 02 -->
+<section class="s" data-t="Who I am"><div class="kick"><span class="mono">02 · Who I am</span><span class="mono">Tigre Studio</span></div>
+ <p class="big">I've spent 16.5 years turning footwear innovation into something a <span class="hot">factory can build.</span></p>
+ <p class="lede" style="margin-top:40px;max-width:1500px">Writing the technical manuals behind new footwear technology taught me how an idea becomes a spec. Tigre Studio is me doing the creative side too: technical, but fun.</p>
+ <div class="stats"><div><b>16.5</b><span class="mono">Years · Nike footwear innovation</span></div><div><b>SEP 26</b><span class="mono">Founded Tigre Studio</span></div><div><b>CMF</b><span class="mono">Rhino · Grasshopper · Blender · Vizcom</span></div></div>
+</section>
+
+<!-- 03 -->
+<section class="s" data-t="The insight"><div class="kick"><span class="mono">03 · The insight</span><span class="mono">Why this shoe</span></div>
+ <p class="big" style="font-size:110px;max-width:1600px">She owns a great puffer jacket. <span class="hot">Nothing on her feet feels like it.</span></p>
+ <div class="two" style="margin-top:90px;max-width:1500px">
+  <div class="def"><h3>OM</h3><p class="lede">The breath. The calm between the studio and the street.</p></div>
+  <div class="def"><h3>OHM</h3><p class="lede">The unit of resistance. A shoe with <b style="color:#fff">zero</b>: slip in, cinch, go.</p></div>
+ </div>
+</section>
+
+<!-- 04 -->
+<section class="s" data-t="The brief"><div class="kick"><span class="mono">04 · The brief I set myself</span><span class="mono">Soft hardware</span></div>
+ <div class="two" style="grid-template-columns:780px 1fr;align-items:start">
+  <div class="frame" style="height:780px"><img src="../img/vz_detail.webp" alt="Heel close-up: quilted ripstop, soft-touch counter, knurled dial in an anodised bezel, perforated foam midsole."></div>
+  <div><h2 style="font-size:96px">COSY LIKE A PUFFER. <span class="hot">BUILT LIKE HARDWARE.</span></h2>
+   <div class="spec" style="margin-top:36px">
+    <div><b>32 cm</b><span>collar opening: step in, no struggle</span></div>
+    <div><b>1 dial</b><span>at the heel to tune lockdown, gloves on</span></div>
+    <div><b>393</b><span>graded perforations over a colour core</span></div>
+    <div><b>4.2 mm</b><span>parametric lugs, ready for a short trail</span></div>
+   </div></div>
+ </div>
+</section>
+
+<!-- 05 -->
+<section class="s" data-t="How I work"><div class="kick"><span class="mono">05 · How I work</span><span class="mono">No factory, no samples</span></div>
+ <h2>A shoe built <span class="hot">from numbers.</span></h2>
+ <div class="flow">
+  <div class="node"><b>Feedback</b><span>a note, a sample, a gut call</span></div><div class="arr"></div>
+  <div class="node acc"><b>Parameter</b><span>the note becomes a number</span></div><div class="arr"></div>
+  <div class="node"><b>Model</b><span>Python geometry, every part</span></div><div class="arr"></div>
+  <div class="node"><b>Render</b><span>Blender Cycles, headless</span></div><div class="arr"></div>
+  <div class="node"><b>Review</b><span>keep, cut or push</span></div>
+ </div>
+ <div class="loop"><span class="mono">A round takes hours, not weeks</span></div>
+ <div class="code">collar_opening = <em>32 cm</em> · perforations = <em>393</em> · lug_height = <em>4.2 mm</em><br>thin_film = <em>260–1050 nm</em> · reflective_dots = <em>4.8 → 0 mm</em></div>
+</section>
+
+<!-- 06 -->
+<section class="s" data-t="Eleven rounds"><div class="kick"><span class="mono">06 · The process</span><span class="mono">Feedback → diagnosis → decision, every round</span></div>
+ <h2 style="font-size:96px;margin-bottom:40px">Eleven rounds, <span class="hot">all documented.</span></h2>
+ <div class="rounds">
+  <figure><div class="frame"><img src="../img/v1.webp" alt=""></div><figcaption><b>01</b> Low-top signal</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v2.webp" alt=""></div><figcaption><b>02</b> High-top, punchier</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v3.webp" alt=""></div><figcaption><b>03</b> CMF + modelling</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v4.webp" alt=""></div><figcaption><b>04</b> Sole refined</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v4b.webp" alt="" style="object-position:50% 70%"></div><figcaption><b>04.1</b> Heel fix</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v5.webp" alt=""></div><figcaption><b>05</b> Outsole + lockup</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v6.webp" alt=""></div><figcaption><b>06</b> Collar, researched</figcaption></figure>
+  <figure><div class="frame"><img src="../img/v7.webp" alt=""></div><figcaption><b>07</b> Pair + colourways</figcaption></figure>
+  <figure><div class="frame"><img src="../img/vz_studio.webp" alt=""></div><figcaption><b>08</b> Photoreal pass</figcaption></figure>
+  <figure><div class="frame"><img src="../img/pair_punch.webp" alt=""></div><figcaption><b>09</b> CMF, mapped</figcaption></figure>
+  <figure><div class="frame"><img src="../img/vz_pair_obsidian.webp" alt=""></div><figcaption><b>10</b> Across the range</figcaption></figure>
+  <figure><div class="frame" style="background:#0b0b0c"><img src="../img/r11/aurora_hero.webp" alt="" style="object-position:50% 60%"></div><figcaption><b class="lime">11</b> CMF lab</figcaption></figure>
+ </div>
+</section>
+
+<!-- 07 -->
+<section class="s" data-t="Turning points"><div class="kick"><span class="mono">07 · Three turning points</span><span class="mono">Judgment, not just output</span></div>
+ <div class="tp">
+  <div><div class="frame"><img src="../img/v2.webp" alt="Round 02: the high-top with a Voronoi pattern."></div><span class="mono" style="display:block;margin-top:24px">Round 02</span><h3>Delete to move forward</h3><p>The air-like windows read as another brand's language. Punch comes from scale and contrast, not part count, so I cut them.</p></div>
+  <div><div class="frame"><img src="../img/v4b.webp" alt="Round 04.1: the corrected heel." style="object-position:50% 70%"></div><span class="mono" style="display:block;margin-top:24px">Round 04.1</span><h3>Fix the geometry, not the render</h3><p>The heel looked wrong. Two rows of holes were overlapping. No material would have hidden it.</p></div>
+  <div><div class="frame"><img src="../img/v6.webp" alt="Round 06: the researched gathered collar."></div><span class="mono" style="display:block;margin-top:24px">Round 06</span><h3>Research the category</h3><p>The collar only worked once I studied how puffer booties are built: a gathered elastic opening, a toggle, a pull loop.</p></div>
+ </div>
+</section>
+
+<!-- 08 -->
+<section class="s" data-t="Form locked"><div class="kick"><span class="mono">08 · The form, locked</span><span class="mono">Round 10</span></div>
+ <h2 style="font-size:96px;margin-bottom:44px">One form, <span class="hot">three moods.</span></h2>
+ <div class="moods">
+  <figure><div class="frame"><img src="../img/vz_pair_punch.webp" alt="PUNCH pair."></div><figcaption class="mono">Punch · the loud one</figcaption></figure>
+  <figure><div class="frame"><img src="../img/vz_pair_obsidian.webp" alt="OBSIDIAN pair."></div><figcaption class="mono">Obsidian · the night one</figcaption></figure>
+  <figure><div class="frame"><img src="../img/vz_pair_manga.webp" alt="MANGA pair."></div><figcaption class="mono">Manga · the graphic one</figcaption></figure>
+ </div>
+ <p class="lede" style="margin-top:48px">Then I asked the question I really wanted to answer.</p>
+</section>
+
+<!-- 09 -->
+<section class="s" data-t="The CMF question"><div class="kick"><span class="mono">09 · Round 11 · CMF lab</span><span class="mono">Same last · same 17 components</span></div>
+ <h2 style="font-size:100px">What can the <span class="lime">surfaces</span> do?</h2>
+ <div class="frame" style="margin-top:40px;height:640px;background:#0b0b0c"><img src="../img/r11/range.webp" alt="Seven OHM-01 colourways on one last: Obsidian, Manga, Punch, Solstice, Terrain, Nightshift, Aurora." style="object-fit:contain"></div>
+</section>
+
+<!-- 10 -->
+<section class="s" data-t="Nightshift"><div class="ns">
+ <div class="frame"><img id="nsImg" src="../img/r11/nightshift_hero.webp" alt="NIGHTSHIFT in daylight: graphite puffer with a subtle grey dot print.">
+  <div class="lsw" role="group" aria-label="Lighting"><button type="button" aria-pressed="true" data-l="day">DAY</button><button type="button" aria-pressed="false" data-l="flash">FLASH</button><button type="button" aria-pressed="false" data-l="dark">DARK</button></div></div>
+ <div><span class="mono lime">10 · One shoe, three lights</span><h2 style="margin-top:16px">NIGHT<br>SHIFT</h2>
+  <p id="nsCap">By day the reflective print almost disappears: grey dots on graphite.</p>
+  <ul class="pts">
+   <li><b>Glass-bead halftone.</b> Dots 4.8 mm at the heel, where headlights hit, shrinking to 0 by the vamp so the flex zone stays soft.</li>
+   <li><b>Photoluminescent core.</b> Charges in daylight, glows through all 393 perforations.</li>
+   <li><b>No battery.</b> Two passive materials, nothing to charge.</li>
+  </ul>
+  <p class="mono" style="margin-top:22px;font-size:16px">Flash render: camera-axis light, as a phone or headlight would</p></div>
+</div></section>
+
+<!-- 11 -->
+<section class="s" data-t="Aurora"><div class="kick"><span class="mono">11 · Aurora · structural colour</span><span class="mono">The halo product</span></div>
+ <div class="au">
+  <div class="frame main"><img src="../img/r11/aurora_pair.webp" alt="AURORA pair: holographic thin-film puffer uppers shifting violet, teal and gold."></div>
+  <div><h2 style="font-size:70px">Colour from a film, <span class="lime">not a dye.</span></h2>
+   <div class="callout"><h3>SPEC THE BEHAVIOUR, NOT THE COLOUR</h3><p>A hex can't describe a colour that shifts. Spec it as a film-thickness range, <b style="color:#fff">260–1050 nm</b>, and approve it at <b style="color:#fff">0°, 45° and 75°</b>.</p></div>
+   <div class="two" style="gap:20px;margin-top:24px"><div class="frame" style="height:220px"><img src="../img/r11/aurora_detail.webp" alt="AURORA heel close-up." style="object-position:50% 35%"></div><div class="frame" style="height:220px"><img src="../img/r11/aurora_sole.webp" alt="AURORA ice-clear outsole."></div></div>
+   <p class="mono" style="margin-top:14px;font-size:16px">Mirror-polished dial · ice-clear outsole, lugs visible through it</p></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="s" data-t="Solstice + Terrain"><div class="kick"><span class="mono">12 · Every finish has a job</span><span class="mono">Story · lower impact</span></div>
+ <div class="pair2">
+  <div><div class="frame"><img src="../img/r11/solstice_hero.webp" alt="SOLSTICE: ember-to-blush ombre puffer." style="object-position:50% 58%"></div><h3>SOLSTICE</h3><p class="ln it">Ember to blush, streaked</p><p class="d">A three-stop space-dyed ombre. Each stop carries a ±8 mm height tolerance, so the left and right shoes match while the streaks stay unique.</p></div>
+  <div><div class="frame"><img src="../img/r11/terrain_hero.webp" alt="TERRAIN: olive ripstop, cork-flecked midsole, gum outsole." style="object-position:50% 58%"></div><h3>TERRAIN</h3><p class="ln it">Solution-dyed, cork, gum</p><p class="d">Colour goes into the fibre, so there's no dye bath. Cork regrind you can see in a bio-based midsole, on a translucent natural-gum outsole.</p></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="s" data-t="Range plan"><div class="kick"><span class="mono">13 · Range plan</span><span class="mono">A line, not one shoe</span></div>
+ <table><thead><tr><th>Colourway</th><th>Role</th><th>Why it's in the line</th><th>Hero technique</th><th>Cost / risk</th></tr></thead><tbody>
+  <tr><th><i class="chip" style="background:#16161A"></i>OBSIDIAN</th><td><span class="role r-core">CORE</span></td><td>All-year black; carries volume</td><td>Tonal blacks, violet regrind</td><td>Low</td></tr>
+  <tr><th><i class="chip" style="background:#F3F1EC"></i>MANGA</th><td><span class="role r-core">CORE</span></td><td>Graphic white, easy to style</td><td>Screentone perforation</td><td>Low</td></tr>
+  <tr><th><i class="chip" style="background:#FF4A1C"></i>PUNCH</th><td><span class="role r-seasonal">SEASONAL</span></td><td>Launch colour, photographs well</td><td>Saturated colour blocking</td><td>Low</td></tr>
+  <tr><th><i class="chip" style="background:#FF7A6B"></i>SOLSTICE</th><td><span class="role r-seasonal">SEASONAL</span></td><td>Spring / summer story</td><td>Space-dyed ombre</td><td>Medium · L/R matching</td></tr>
+  <tr><th><i class="chip" style="background:#5E6444"></i>TERRAIN</th><td><span class="role r-seasonal">SEASONAL</span></td><td>Autumn trail, lower impact</td><td>Solution dye, cork bio-EVA, gum</td><td>Medium · gum UV</td></tr>
+  <tr><th><i class="chip" style="background:#2B2C31"></i>NIGHTSHIFT</th><td><span class="role r-statement">STATEMENT</span></td><td>Dark-commute safety, with a reveal</td><td>Reflective halftone, glow core</td><td>Medium · wash, adhesion</td></tr>
+  <tr><th><i class="chip" style="background:#B9B6C8"></i>AURORA</th><td><span class="role r-statement">STATEMENT</span></td><td>Holiday halo product</td><td>Thin film, clear outsole</td><td>High · film cost, crazing</td></tr>
+ </tbody></table>
+ <p class="lede" style="margin-top:32px;font-size:26px">Expensive finishes start in small statement runs and prove themselves before they reach the core.</p>
+</section>
+
+<!-- 14 -->
+<section class="s" data-t="Next"><div class="kick"><span class="mono">14 · What's next, with your team</span><span class="mono">Henry Ortega</span></div>
+ <div class="next">
+  <div><b>01</b><h3>Raise the shaft</h3><p>About 2.5 cm. It sits near 3.5″ above the footbed; the category runs 4.5–6.5″.</p></div>
+  <div><b>02</b><h3>Pull real swatches</h3><p>Thin-film laminate, glass-bead transfer and clear rubber, side by side with the renders.</p></div>
+  <div><b>03</b><h3>Run the test plan</h3><p>Angle approval, wash and adhesion, glow time and UV yellowing, with your lab.</p></div>
+ </div>
+ <p class="close">Ideas that are fun to look at, taken all the way to a <span class="hot">spec someone can build.</span></p>
+ <div class="links"><span class="mono" style="color:#fff">tigrestudiodesign.github.io/ohm</span><span class="mono">Henry Ortega · Senior Creative for Technical Products</span></div>
+</section>
+
+<div class="foot"><span class="mono" id="sl">01 / 14</span><span class="mono" id="st">OHM-01 · Tigre Studio</span><div class="dial" aria-hidden="true"><i id="dn"></i></div></div>
+<div class="pbar" id="pb"></div>
+</div>
+<div class="hint">← → · F full screen</div>
+<script>
+(function(){
+const S=[...document.querySelectorAll('.s')],N=S.length,stage=document.getElementById('stage');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='50% 50%';stage.style.left='50%';stage.style.top='50%'}
+function go(n,push){i=Math.max(0,Math.min(N-1,n));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i)});
+ document.getElementById('sl').textContent=String(i+1).padStart(2,'0')+' / '+N;
+ document.getElementById('st').textContent='OHM-01 · '+S[i].dataset.t;
+ document.getElementById('pb').style.width=((i+1)/N*100)+'%';
+ document.getElementById('dn').style.transform=`rotate(${-150+300*i/(N-1)}deg)`;
+ if(push!==false)history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n)&&n-1!==i)go(n-1,false)});
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+ else if(S[i].dataset.t==='Nightshift'&&['1','2','3'].includes(e.key))light(['day','flash','dark'][+e.key-1]);
+});
+document.addEventListener('click',e=>{if(e.target.closest('button,a'))return;go(e.clientX>innerWidth*0.33?i+1:i-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+const NS={day:['../img/r11/nightshift_hero.webp','By day the reflective print almost disappears: grey dots on graphite.','NIGHTSHIFT in daylight: graphite puffer with a subtle grey dot print.'],
+ flash:['../img/r11/nightshift_hero_flash.webp','Under a phone flash or headlights, the glass beads send light straight back. The heel lights up; the toe stays quiet.','NIGHTSHIFT under flash: the reflective halftone lights up white, largest at the heel.'],
+ dark:['../img/r11/nightshift_hero_dark.webp','Lights off. The core glows through all 393 perforations, with the pull loop and the dial dot.','NIGHTSHIFT in the dark: lime glow through the perforations, pull loop and dial dot.']};
+Object.values(NS).forEach(v=>{const p=new Image();p.src=v[0]});
+function light(k){const v=NS[k],im=document.getElementById('nsImg');im.src=v[0];im.alt=v[2];document.getElementById('nsCap').textContent=v[1];document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k))}
+document.querySelectorAll('.lsw button').forEach(b=>b.addEventListener('click',()=>light(b.dataset.l)));
+setTimeout(()=>{const t=document.querySelector('.hint');if(t)t.style.opacity=0},5000);
+const h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>
