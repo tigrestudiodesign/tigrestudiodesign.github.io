@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs>
+ <linearGradient id="ptrimb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ced4da"/><stop offset=".55" stop-color="#868e96"/><stop offset="1" stop-color="#495057"/></linearGradient>
+ <radialGradient id="ptrimg" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ptrimf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+ <linearGradient id="ptrims" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dbe3"/><stop offset="1" stop-color="#aab3be"/></linearGradient>
+ <linearGradient id="ptrimh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e63a10"/></linearGradient>
+ <linearGradient id="ptrima" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ced4da"/><stop offset="1" stop-color="#495057"/></linearGradient>
+ <filter id="ptrimd" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="ptrimc"><path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z"/></clipPath>
+</defs>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#ptrimb)"/>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#ptrimg)"/>
+<g clip-path="url(#ptrimc)" opacity=".09" stroke="#fff" stroke-width="1"><path d="M16 0V128"/><path d="M32 0V128"/><path d="M48 0V128"/><path d="M64 0V128"/><path d="M80 0V128"/><path d="M96 0V128"/><path d="M112 0V128"/><path d="M0 16H128"/><path d="M0 32H128"/><path d="M0 48H128"/><path d="M0 64H128"/><path d="M0 80H128"/><path d="M0 96H128"/><path d="M0 112H128"/></g>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" transform="translate(64 64) scale(.975) translate(-64 -64)"/>
+<g filter="url(#ptrimd)" stroke="#1d2126" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 22c0 14 10 18 10 30M88 22c0 14-10 18-10 30" fill="none" stroke="#ff4a1c" stroke-width="7"/>
+  <path d="M40 22c0 14 10 18 10 30M88 22c0 14-10 18-10 30" fill="none" stroke="#1d2126" stroke-width="1.6" stroke-dasharray="2 4" opacity=".55"/>
+  <rect x="40" y="48" width="48" height="50" rx="22" fill="url(#ptrimf)"/>
+  <circle cx="64" cy="70" r="10" fill="url(#ptrima)"/><circle cx="64" cy="70" r="4" fill="#fff" stroke-width="2"/>
+  <path d="M50 102c0 8 4 12 6 16M78 102c0 8-4 12-6 16" fill="none" stroke="#ff4a1c" stroke-width="7"/>
+  <path d="M48 58c3-4 8-6 14-6" fill="none" stroke="#fff" stroke-width="3.2" opacity=".95"/></g>
+</svg>

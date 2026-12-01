@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs>
+ <linearGradient id="pmouldb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#fcc419"/><stop offset="1" stop-color="#e67700"/></linearGradient>
+ <radialGradient id="pmouldg" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pmouldf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+ <linearGradient id="pmoulds" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dbe3"/><stop offset="1" stop-color="#aab3be"/></linearGradient>
+ <linearGradient id="pmouldh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e63a10"/></linearGradient>
+ <linearGradient id="pmoulda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#e67700"/></linearGradient>
+ <filter id="pmouldd" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="pmouldc"><path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z"/></clipPath>
+</defs>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#pmouldb)"/>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#pmouldg)"/>
+<g clip-path="url(#pmouldc)" opacity=".09" stroke="#fff" stroke-width="1"><path d="M16 0V128"/><path d="M32 0V128"/><path d="M48 0V128"/><path d="M64 0V128"/><path d="M80 0V128"/><path d="M96 0V128"/><path d="M112 0V128"/><path d="M0 16H128"/><path d="M0 32H128"/><path d="M0 48H128"/><path d="M0 64H128"/><path d="M0 80H128"/><path d="M0 96H128"/><path d="M0 112H128"/></g>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" transform="translate(64 64) scale(.975) translate(-64 -64)"/>
+<g filter="url(#pmouldd)" stroke="#1d2126" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M16 74l48-22 48 22-48 22z" fill="url(#pmouldf)"/>
+  <path d="M16 74v20l48 22V96z" fill="url(#pmoulds)"/><path d="M112 74v20L64 116V96z" fill="url(#pmoulda)"/>
+  <path d="M38 74c6-6 18-10 30-8 10 2 16 6 20 10-6 6-18 9-30 7-10-1-16-5-20-9z" fill="url(#pmouldh)" stroke-width="2.8"/>
+  <path d="M48 72c6-3 14-4 22-2" fill="none" stroke="#fff" stroke-width="2.6" opacity=".8"/>
+  <path d="M16 30l48-22 48 22-48 22z" fill="url(#pmouldf)" opacity=".98"/>
+  <path d="M16 30v10l48 22V52z" fill="url(#pmoulds)"/><path d="M112 30v10L64 62V52z" fill="url(#pmoulda)"/>
+  <path d="M90 48v10m-5-4l5 5 5-5" fill="none" stroke="#fff" stroke-width="3.2"/></g>
+</svg>

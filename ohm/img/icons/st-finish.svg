@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs>
+ <linearGradient id="stfinishb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset=".55" stop-color="#fd7e14"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+ <radialGradient id="stfinishg" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stfinishf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+ <linearGradient id="stfinishs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dbe3"/><stop offset="1" stop-color="#aab3be"/></linearGradient>
+ <linearGradient id="stfinishh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e63a10"/></linearGradient>
+ <linearGradient id="stfinisha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+ <filter id="stfinishd" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="stfinishc"><path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z"/></clipPath>
+</defs>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#stfinishb)"/>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#stfinishg)"/>
+<g clip-path="url(#stfinishc)" opacity=".09" stroke="#fff" stroke-width="1"><path d="M16 0V128"/><path d="M32 0V128"/><path d="M48 0V128"/><path d="M64 0V128"/><path d="M80 0V128"/><path d="M96 0V128"/><path d="M112 0V128"/><path d="M0 16H128"/><path d="M0 32H128"/><path d="M0 48H128"/><path d="M0 64H128"/><path d="M0 80H128"/><path d="M0 96H128"/><path d="M0 112H128"/></g>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" transform="translate(64 64) scale(.975) translate(-64 -64)"/>
+<g filter="url(#stfinishd)" stroke="#1d2126" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="64" cy="66" r="36" fill="url(#stfinishs)"/>
+  <g stroke-width="2.6"><path d="M100.0 66.0L94.0 66.0"/><path d="M98.8 75.3L93.0 73.8"/><path d="M95.2 84.0L90.0 81.0"/><path d="M89.5 91.5L85.2 87.2"/><path d="M82.0 97.2L79.0 92.0"/><path d="M73.3 100.8L71.8 95.0"/><path d="M64.0 102.0L64.0 96.0"/><path d="M54.7 100.8L56.2 95.0"/><path d="M46.0 97.2L49.0 92.0"/><path d="M38.5 91.5L42.8 87.2"/><path d="M32.8 84.0L38.0 81.0"/><path d="M29.2 75.3L35.0 73.8"/><path d="M28.0 66.0L34.0 66.0"/><path d="M29.2 56.7L35.0 58.2"/><path d="M32.8 48.0L38.0 51.0"/><path d="M38.5 40.5L42.8 44.8"/><path d="M46.0 34.8L49.0 40.0"/><path d="M54.7 31.2L56.2 37.0"/><path d="M64.0 30.0L64.0 36.0"/><path d="M73.3 31.2L71.8 37.0"/><path d="M82.0 34.8L79.0 40.0"/><path d="M89.5 40.5L85.2 44.8"/><path d="M95.2 48.0L90.0 51.0"/><path d="M98.8 56.7L93.0 58.2"/></g>
+  <circle cx="64" cy="66" r="26" fill="url(#stfinishf)"/>
+  <path d="M46 56a22 22 0 0 1 28-12" fill="none" stroke="#fff" stroke-width="4" opacity=".95"/>
+  <circle cx="64" cy="50" r="5" fill="#ff4a1c" stroke-width="2.6"/></g>
+</svg>

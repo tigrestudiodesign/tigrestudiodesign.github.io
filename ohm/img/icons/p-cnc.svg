@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs>
+ <linearGradient id="pcncb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset=".55" stop-color="#fd7e14"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+ <radialGradient id="pcncg" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pcncf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+ <linearGradient id="pcncs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dbe3"/><stop offset="1" stop-color="#aab3be"/></linearGradient>
+ <linearGradient id="pcnch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e63a10"/></linearGradient>
+ <linearGradient id="pcnca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+ <filter id="pcncd" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="pcncc"><path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z"/></clipPath>
+</defs>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#pcncb)"/>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#pcncg)"/>
+<g clip-path="url(#pcncc)" opacity=".09" stroke="#fff" stroke-width="1"><path d="M16 0V128"/><path d="M32 0V128"/><path d="M48 0V128"/><path d="M64 0V128"/><path d="M80 0V128"/><path d="M96 0V128"/><path d="M112 0V128"/><path d="M0 16H128"/><path d="M0 32H128"/><path d="M0 48H128"/><path d="M0 64H128"/><path d="M0 80H128"/><path d="M0 96H128"/><path d="M0 112H128"/></g>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" transform="translate(64 64) scale(.975) translate(-64 -64)"/>
+<g filter="url(#pcncd)" stroke="#1d2126" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M52 14h24v34H52z" fill="url(#pcncs)"/>
+  <path d="M50 48h28l-4 8H54z" fill="url(#pcncf)"/>
+  <path d="M55 56h18v26c0 4-4 8-9 8s-9-4-9-8z" fill="url(#pcncf)"/>
+  <path d="M55 62l18 8M55 72l18 8M57 82l14 6" fill="none" stroke-width="2.6"/>
+  <path d="M18 96h92v14H18z" fill="url(#pcncs)"/><path d="M48 96c4-6 28-6 32 0" fill="url(#pcncf)"/>
+  <path d="M86 84c6-6 12-4 10 2M90 72c5-2 8 2 5 5M30 84c-4-5-1-9 4-8" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M58 18v26" stroke="#fff" stroke-width="3" opacity=".8"/></g>
+</svg>

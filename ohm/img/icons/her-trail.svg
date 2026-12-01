@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs>
+ <linearGradient id="hertrailb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0eb75"/><stop offset=".55" stop-color="#82c91e"/><stop offset="1" stop-color="#5c940d"/></linearGradient>
+ <radialGradient id="hertrailg" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hertrailf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+ <linearGradient id="hertrails" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dbe3"/><stop offset="1" stop-color="#aab3be"/></linearGradient>
+ <linearGradient id="hertrailh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e63a10"/></linearGradient>
+ <linearGradient id="hertraila" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0eb75"/><stop offset="1" stop-color="#5c940d"/></linearGradient>
+ <filter id="hertraild" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="hertrailc"><path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z"/></clipPath>
+</defs>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#hertrailb)"/>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#hertrailg)"/>
+<g clip-path="url(#hertrailc)" opacity=".09" stroke="#fff" stroke-width="1"><path d="M16 0V128"/><path d="M32 0V128"/><path d="M48 0V128"/><path d="M64 0V128"/><path d="M80 0V128"/><path d="M96 0V128"/><path d="M112 0V128"/><path d="M0 16H128"/><path d="M0 32H128"/><path d="M0 48H128"/><path d="M0 64H128"/><path d="M0 80H128"/><path d="M0 96H128"/><path d="M0 112H128"/></g>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" transform="translate(64 64) scale(.975) translate(-64 -64)"/>
+<g filter="url(#hertraild)" stroke="#1d2126" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="92" cy="34" r="10" fill="#ffe066"/>
+  <path d="M14 98l30-46 16 22 14-18 40 42z" fill="url(#hertrailf)"/>
+  <path d="M44 52l-8 14 8-4 6 6z" fill="url(#hertrails)" stroke-width="2.4"/><path d="M74 56l-6 10 7-3 5 5z" fill="url(#hertrails)" stroke-width="2.4"/>
+  <path d="M30 112c10-10 30-6 40-16 8-8 18-6 26-12" fill="none" stroke="#ff4a1c" stroke-width="4" stroke-dasharray="1 7"/></g>
+</svg>

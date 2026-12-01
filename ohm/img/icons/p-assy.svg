@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs>
+ <linearGradient id="passyb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0eb75"/><stop offset=".55" stop-color="#82c91e"/><stop offset="1" stop-color="#5c940d"/></linearGradient>
+ <radialGradient id="passyg" cx=".3" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="passyf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+ <linearGradient id="passys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dbe3"/><stop offset="1" stop-color="#aab3be"/></linearGradient>
+ <linearGradient id="passyh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e63a10"/></linearGradient>
+ <linearGradient id="passya" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0eb75"/><stop offset="1" stop-color="#5c940d"/></linearGradient>
+ <filter id="passyd" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="passyc"><path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z"/></clipPath>
+</defs>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#passyb)"/>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="url(#passyg)"/>
+<g clip-path="url(#passyc)" opacity=".09" stroke="#fff" stroke-width="1"><path d="M16 0V128"/><path d="M32 0V128"/><path d="M48 0V128"/><path d="M64 0V128"/><path d="M80 0V128"/><path d="M96 0V128"/><path d="M112 0V128"/><path d="M0 16H128"/><path d="M0 32H128"/><path d="M0 48H128"/><path d="M0 64H128"/><path d="M0 80H128"/><path d="M0 96H128"/><path d="M0 112H128"/></g>
+<path d="M64 4C22 4 4 22 4 64s18 60 60 60 60-18 60-60S106 4 64 4z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" transform="translate(64 64) scale(.975) translate(-64 -64)"/>
+<g filter="url(#passyd)" stroke="#1d2126" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M22 84c0-4 3-6 8-6h64c8 0 14 3 14 8v4c0 4-3 6-8 6H30c-5 0-8-2-8-6z" fill="url(#passys)"/>
+  <path d="M26 78c8 3 70 3 78 0" fill="none" stroke="url(#passya)" stroke-width="5"/>
+  <path d="M34 66V48c0-10 8-16 18-16h10c4 0 6 4 6 8 0 6 6 10 14 12l14 4c6 2 10 6 10 10z" fill="url(#passyf)"/>
+  <path d="M40 46c2-6 6-8 12-8" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M64 10v14m-7-6l7 7 7-7" fill="none" stroke="#fff" stroke-width="3.6"/></g>
+</svg>
