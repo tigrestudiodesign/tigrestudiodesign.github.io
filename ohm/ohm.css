@@ -521,3 +521,9 @@ img.zoomable{cursor:zoom-in}
 .th-sc{display:grid!important;grid-template-columns:1fr 1fr 1fr}.th-sc span:nth-child(2){text-align:center}.th-sc span:nth-child(3){text-align:right}
 .h3-wire{width:6px;box-shadow:0 0 10px rgba(255,74,28,.8)}
 @media(max-width:900px){.h3-fit{top:60%}}
+/* dial on the back of the heel, facing rearward */
+.h3-dial{left:-18px;top:80px;transform-origin:50% 50%;transform:translateZ(calc(var(--zm) + 40px)) rotateY(-90deg)}
+.hw.closed .h3-dial{transform:translateZ(calc(var(--zm) + 24px)) rotateY(-90deg)}
+.h3-mod{left:22px;top:60px;width:100px;height:104px}
+.hw{--rz:-58deg}
+.h3-fit{left:50%;top:50%}

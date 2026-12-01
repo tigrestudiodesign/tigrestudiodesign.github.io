@@ -9,7 +9,7 @@
 <meta property="og:description" content="A puffer high-top built like soft hardware. A CMF lab of new finishes, seven colourways, full specs and a 12-round process.">
 <meta property="og:image" content="https://tigrestudiodesign.github.io/ohm/img/r11/range.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="ohm.css?v=20261201h">
+<link rel="stylesheet" href="ohm.css?v=20261201k">
 </head>
 <body>
 <nav class="nav" aria-label="OHM-01 sections"><div class="wrap">
@@ -423,10 +423,10 @@ const set=k=>{LV=k;const v=L[k];bs.forEach(b=>b.setAttribute('aria-checked',b.da
  if(hw){hw.style.setProperty('--heat',v.h);hw.style.setProperty('--spd',v.sp);hw.style.setProperty('--ang',v.a+'deg');hw.classList.toggle('off',k===0);document.getElementById('thM').style.left=(k?(v.m*.0+((parseInt(v.t)-20)/20*100)):0)+'%'}};
 bs.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.l)));set(1);
 const v=document.getElementById('h3v'),st=document.getElementById('h3s'),fit=v&&v.querySelector('.h3-fit');
-if(v){let rz=-24,rx=58,dn=null;const ap=()=>{st.style.setProperty('--rz',rz+'deg');st.style.setProperty('--rx',rx+'deg')};
- const sc=()=>{fit.style.setProperty('--fit',Math.min(1,v.clientWidth/600))};sc();addEventListener('resize',sc);
+if(v){let rz=-58,rx=56,dn=null;const ap=()=>{st.style.setProperty('--rz',rz+'deg');st.style.setProperty('--rx',rx+'deg')};
+ const sc=()=>{fit.style.setProperty('--fit',Math.min(1,v.clientWidth/600)*.8)};sc();addEventListener('resize',sc);
  v.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dn=[e.clientX,e.clientY,rz,rx];v.setPointerCapture(e.pointerId);v.classList.add('drag')});
- v.addEventListener('pointermove',e=>{if(!dn)return;rz=Math.max(-80,Math.min(30,dn[2]+(e.clientX-dn[0])*.35));rx=Math.max(30,Math.min(75,dn[3]-(e.clientY-dn[1])*.25));ap()});
+ v.addEventListener('pointermove',e=>{if(!dn)return;rz=Math.max(-80,Math.min(80,dn[2]+(e.clientX-dn[0])*.35));rx=Math.max(30,Math.min(75,dn[3]-(e.clientY-dn[1])*.25));ap()});
  const up=()=>{dn=null;v.classList.remove('drag')};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
  const x=document.getElementById('h3x');const ex=o=>{hw.classList.toggle('closed',!o);x.setAttribute('aria-pressed',o);x.textContent=o?'Collapse':'Explode'};
  x.addEventListener('click',()=>ex(hw.classList.contains('closed')));
