@@ -416,3 +416,5 @@ img.zoomable{cursor:zoom-in}
 .lb-p:hover,.lb-n:hover,.lb-x:hover{border-color:var(--hot)}
 .lb-c{position:absolute;top:22px;left:22px;color:#8f8f95}
 @media(max-width:700px){.lb{padding:56px 10px}.lb-p,.lb-n{top:auto;bottom:14px;transform:none}}
+@media(max-width:700px){.phases li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:901px){.r12-3 figure.wide:last-child{grid-column:1/-1}}
