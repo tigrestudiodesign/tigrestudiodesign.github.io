@@ -51,7 +51,7 @@
 "img/bc2__hero.webp": 2880,
 "img/bc2__front.webp": 1416,
 "img/bc2__back.webp": 1416,
-"img/bc2__exploded.webp": 1288,
+"img/bc2__exploded.webp": 1495,
 "img/bc2__el-block.webp": 2880,
 "img/bc2__el-proto.webp": 1490,
 "img/bc2__el-schematic.webp": 1416,
@@ -72,8 +72,8 @@
 "img/ml__blue_knit.webp": 0,
 "img/mlr__blue_knit.webp": 344,
 "img/mlvz__sculpt_knit.webp": 1074,
-"img/ml__sculpt_knit.webp": 0,
-"img/mlr__sculpt_knit.webp": 344,
+"img/ml__sculpt_knit.webp": 683,
+"img/mlr__sculpt_knit.webp": 683,
 "img/mlvz__iri_knit.webp": 1074,
 "img/ml__iri_knit.webp": 0,
 "img/mlr__iri_knit.webp": 344,
@@ -115,6 +115,7 @@
 "img/mlvz__nu_foam.webp": 1074,
 "img/mlvz__nu_metal.webp": 1074,
 "img/mlvz__nu_regrind.webp": 1074,
+"img/mlc__sculpt_knit.webp": 683,
 "img/stripe-band.webp": 3840
 },
 "standard-play": {
@@ -822,6 +823,42 @@
 "img/cb__co03.webp": 1074,
 "img/cb__co04.webp": 1074,
 "img/stripe-band.webp": 3840
+},
+"bm-flip": {
+"img/bm__p08.webp": 2880,
+"img/bm__p01.webp": 2880,
+"img/bm__p02.webp": 2880,
+"img/bm__p03.webp": 2880,
+"img/bm__p04.webp": 2880,
+"img/bm__p05.webp": 2880,
+"img/bm__p06.webp": 2880,
+"img/bm__p07.webp": 2880,
+"img/bm__p09.webp": 2880,
+"img/bm__p10.webp": 2880,
+"img/bm__p11.webp": 2880,
+"img/bm__p12.webp": 2880,
+"img/bm__p05_2x.webp": 1851,
+"img/stripe-band.webp": 3840
+},
+"fg-geometry": {
+"img/stripe-hero.webp": 3840,
+"img/stripe-band.webp": 3840
+},
+"fg-data": {
+"img/stripe-hero.webp": 3840,
+"img/stripe-band.webp": 3840
+},
+"fg-pattern": {
+"img/stripe-hero.webp": 3840,
+"img/stripe-band.webp": 3840
+},
+"fg-fabrication": {
+"img/stripe-hero.webp": 3840,
+"img/stripe-band.webp": 3840
+},
+"fg-render": {
+"img/stripe-hero.webp": 3840,
+"img/stripe-band.webp": 3840
 }
 },
 "need": {
@@ -892,7 +929,7 @@
 "img/bc2__el-proto.webp": 1490,
 "img/bc2__el-schematic.webp": 1315,
 "img/bc2__el-states.webp": 1600,
-"img/bc2__exploded.webp": 1288,
+"img/bc2__exploded.webp": 1495,
 "img/bc2__front.webp": 1416,
 "img/bc2__hero-crop.webp": 1600,
 "img/bc2__hero.webp": 1800,
@@ -1296,10 +1333,11 @@
 "img/ml__pastel_knit.webp": 320,
 "img/ml__pink_knit.webp": 320,
 "img/ml__pink_sole.webp": 320,
-"img/ml__sculpt_knit.webp": 320,
+"img/ml__sculpt_knit.webp": 683,
 "img/ml__trans_sole.webp": 320,
 "img/ml__volt_wave.webp": 320,
 "img/ml__white_rib.webp": 320,
+"img/mlc__sculpt_knit.webp": 683,
 "img/mlr__black_perf.webp": 344,
 "img/mlr__black_sole.webp": 344,
 "img/mlr__blue_knit.webp": 344,
@@ -1311,7 +1349,7 @@
 "img/mlr__pastel_knit.webp": 344,
 "img/mlr__pink_knit.webp": 344,
 "img/mlr__pink_sole.webp": 222,
-"img/mlr__sculpt_knit.webp": 344,
+"img/mlr__sculpt_knit.webp": 436,
 "img/mlr__trans_sole.webp": 344,
 "img/mlr__volt_wave.webp": 344,
 "img/mlr__white_rib.webp": 344,

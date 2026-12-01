@@ -653,5 +653,17 @@
    "tools/link_audit.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-01",
+  "project": "material-library",
+  "change": "HOW THEY WERE BUILT rebuilt from four text columns into a live ONE SAMPLE, FOUR STAGES strip: pick any of the 15 rebuilt samples and follow it from 01 READ (Henry's photo crop) to 02 REBUILD (new Blender Cycles clay pass of the exact same geometry, colour and gloss stripped so only the modelled yarn loops, tows, struts and lugs show) to 03 RENDER (Blender) to 04 MATERIALISE (Vizcom). 15 new clay renders from tools/ml_render.py (new ML_CLAY=1 mode). THE SAMPLES grid moved to 4 columns so the 20 cards fill five full rows (no empty slot).",
+  "files": [
+   "index.html",
+   "tools/ml_render.py",
+   "img/mlc__*.webp (15)",
+   "tools/image_map.json",
+   "data/improve-log.json"
+  ]
  }
 ]

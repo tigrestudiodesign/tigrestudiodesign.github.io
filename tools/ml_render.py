@@ -266,7 +266,25 @@ if KEY == 'board':
     studio(); lights()
     cam((0.02, -0.46, 0.40), (0.0, -0.008, 0.0), 54, fstop=11)
 else:
+    before = set(bpy.data.materials)
     BUILD[KEY]()
+    if os.environ.get('ML_CLAY'):
+        # clay pass: same geometry and displacement, colour, gloss and transparency stripped to one matte clay
+        CLAY = {'Base Color': lin('#A8A196'), 'Roughness': 0.55, 'Metallic': 0.0, 'Transmission Weight': 0.0, 'Coat Weight': 0.0,
+                'Sheen Weight': 0.0, 'Subsurface Weight': 0.0, 'Emission Strength': 0.0, 'Alpha': 1.0, 'Specular IOR Level': 0.4}
+        for m in set(bpy.data.materials) - before:
+            if not m.use_nodes: continue
+            nt = m.node_tree
+            for nd in [x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED']:
+                for k, v in CLAY.items():
+                    if k in nd.inputs:
+                        for l in list(nd.inputs[k].links): nt.links.remove(l)
+                        nd.inputs[k].default_value = v
+            for nd in [x for x in nt.nodes if x.type in ('BSDF_TRANSPARENT', 'BSDF_TRANSLUCENT', 'BSDF_GLASS', 'EMISSION')]:
+                for o in nd.outputs:
+                    for l in list(o.links):
+                        to = l.to_socket; nt.links.remove(l)
+                        p = next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'); nt.links.new(p.outputs[0], to)
     studio(); lights()
     cam((0.03, -0.088, 0.082), (0.0, 0.002, 0.0), 68, fstop=18)
 render(OUT, SPP, RX, RY)
