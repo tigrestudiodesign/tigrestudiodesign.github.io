@@ -5691,7 +5691,7 @@ function route(){
  if(location.hash==='#factory-floor-2013')history.replaceState(null,'','#factory-floor');
  if(location.hash==='#work')history.replaceState(null,'','#product');
  {const ext={'robot-perforation':'robot-perforation/','ohm-01':'ohm/','ohm':'ohm/','pantera':'pantera/','found-forms':'found-forms/','attractor-systems':'attractor-systems/'}[location.hash.slice(1)];if(ext){location.replace(ext);return}}
- const h=location.hash.slice(1)==='grimlotch-peak'?'rise':location.hash.slice(1), app=document.getElementById('app');
+ const h0=location.hash.slice(1)==='grimlotch-peak'?'rise':location.hash.slice(1), sub=h0==='bm-flip'?'basecamp-manual':/^fg-/.test(h0)?'figures-index':'', h=sub||h0, app=document.getElementById('app');
  let i, html=null, title='Henry Ortega · Computational Product Designer · Footwear, Soft Goods & Wearables';
  if((i=GAMES.findIndex(g=>g.id===h))>=0){html=gamePage(i);title=GAMES[i].title+' · Henry Ortega'}
  else if(h===CB.id){html=cookbookPage();title='Fold / Bake · Henry Ortega'}
@@ -5726,7 +5726,7 @@ function route(){
  else if(h===KP.id){html=keypadPage();title=KP.title+' · Henry Ortega'}
  else if((i=RH.findIndex(p=>p.id===h))>=0){html=CS[RH[i].id]?casePage(RH,i,'rhino','Rhino Workflow'):galleryPage(RH,i,'rhino','Rhino Workflow');title=RH[i].title+' · Henry Ortega'}
  document.body.classList.remove('gm-lock');
- if(html){app.innerHTML=html;app.dataset.view='project';scrollTo(0,0);mountGame();mountTT();mountRK();mountVX();mountSPC();mountKN();mountHKN();mountPN();mountTA();mountKH();mountBM();mountTZ();mountKA();mountSim();mountGrille();mountEnv();mountBcx();mountPV();mountFB();window.TigreFigures&&TigreFigures.mountAll(app)}
+ if(html){app.innerHTML=html;app.dataset.view='project';scrollTo(0,0);mountGame();mountTT();mountRK();mountVX();mountSPC();mountKN();mountHKN();mountPN();mountTA();mountKH();mountBM();mountTZ();mountKA();mountSim();mountGrille();mountEnv();mountBcx();mountPV();mountFB();window.TigreFigures&&TigreFigures.mountAll(app);if(sub){const t=document.getElementById(h0);t&&requestAnimationFrame(()=>t.scrollIntoView({behavior:'instant',block:'start'}))}}
  else{
   if(app.dataset.view!=='home'){app.innerHTML=home();app.dataset.view='home';window.TigreFigures&&TigreFigures.mountAll(app)}
   const t=h&&document.getElementById(h); if(t) t.scrollIntoView({behavior:'instant',block:'start'}); else if(!h||h==='top') scrollTo({top:0,behavior:'instant'});

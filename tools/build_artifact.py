@@ -78,16 +78,21 @@ for g, fs in sorted(groups.items()):
 # ---------- page code ----------
 # CSS background sprites stay real files; downloads, films and full-size links open on the live site
 s = re.sub(r'href="(downloads/[^"]+\.pdf)" download', lambda m: 'href="' + LIVE + m.group(1) + '" target="_blank" rel="noopener"', s)
-s = s.replace('<video class="ta-v" src="${f}" poster="${po}" width="${w}" height="${h}" muted loop playsinline autoplay preload="auto" aria-label="${esc(c)}"></video>',
- '<a class="ta-pl" href="' + LIVE + '#p11" target="_blank" rel="noopener"><img ${pkA(po)} width="${w}" height="${h}" alt="${esc(c)}"><span>▶ Play film</span></a>')
-s = s.replace('.ta-films video{', '.ta-pl{position:relative;display:block}.ta-pl img{display:block;width:100%;height:100%;object-fit:cover}.ta-pl span{position:absolute;left:12px;bottom:12px;background:#FF5A1F;color:#0B0B0C;font:700 12px var(--mono);padding:6px 10px;letter-spacing:.06em}.ta-films video{')
-s = re.sub(r'"(img/[^"]+\.mp4)"', lambda m: '"' + LIVE + m.group(1) + '"', s)
+# short films referenced from index.html ship inside the artifact (the viewer blocks media from other sites); long ones open on the live site
+MP4 = sorted(f for f in set(re.findall(r'["\'](img/[^"\'?]+\.mp4)', s)) if os.path.exists(f) and os.path.getsize(f) < 4 * 1024 * 1024)
+POSTERS = {f for f in set(re.findall(r"['\"](img/[^'\"?]*poster[^'\"?]*\.webp)", s)) if os.path.exists(f)}   # <video poster> is not filled from the bundles
+s = re.sub(r'"(img/[^"?]+\.mp4)(\?v=\d+)?"', lambda m: '"' + (m.group(1) if m.group(1) in MP4 else LIVE + m.group(1)) + '"', s)
 s = re.sub(r"'(downloads/[^']+\.pdf)'", lambda m: "'" + LIVE + m.group(1) + "'", s)
 s = re.sub(r'(href="\$\{[A-Za-z_.]+\}") download', r'\1 target="_blank" rel="noopener"', s)
 s = re.sub(r'(<a\b[^>]*?)\sdownload(?=[\s>])(?![^>]*target=)', r'\1 target="_blank" rel="noopener"', s)
 s = re.sub(r'(<a\b[^>]*?)\sdownload(?=[\s>])', r'\1', s)
 # microsites (own folders) live only on the live site
-for _m in ('ohm/','pantera/','found-forms/','attractor-systems/'): s = s.replace("'" + _m + "'", "'" + LIVE + _m + "'").replace('href="' + _m + '"', 'href="' + LIVE + _m + '" target="_blank" rel="noopener"')
+_a = "if(ext){location.replace(ext);return}"
+assert _a in s, 'route() microsite redirect changed'
+s = s.replace(_a, "if(ext){window.open(ext,'_blank','noopener');history.replaceState(null,'',location.pathname+location.search)}", 1)
+MICRO = r'(?:ohm|pantera|found-forms|attractor-systems|robot-perforation|synth|controlmad|pattern-book|play)/'
+s = re.sub(r'href="(' + MICRO + r'[^"]*)"(?![^>]*target=)', lambda m: 'href="' + LIVE + m.group(1) + '" target="_blank" rel="noopener"', s)
+s = re.sub(r"'(" + MICRO + r"[^'\s]*)'", lambda m: "'" + LIVE + m.group(1) + "'", s)
 s = re.sub(r'<a href="(img/[^"]+)"', lambda m: '<a href="' + LIVE + m.group(1) + '" target="_blank" rel="noopener"', s)
 # literal <img src="img/..."> in templates -> filled from the bundle
 BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -111,6 +116,8 @@ async function pkFill(e){const p=e.dataset.pk;if(!p||!pkW[p])return;const r=pkPi
  try{const j=await pkGet(PKB[r].f[PKB[r].i[p]]);if(e.dataset.pk===p&&j[p]){e.src=j[p];e.removeAttribute('data-pk')}}catch(x){}}
 const pkSrc=e=>{const v=e.getAttribute('src')||'';if(!e.dataset.pk&&pkW[v]){e.dataset.pk=v;e.src=PKZ}if(e.dataset.pk)pkFill(e)};
 const pkScan=n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')pkSrc(n);n.querySelectorAll&&n.querySelectorAll('img').forEach(pkSrc)};
+/* links that leave the artifact (live-site microsites, downloads, socials) open in a new tab instead of inside the viewer */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||!/^https?:/.test(a.href)||a.origin===location.origin)return;e.preventDefault();window.open(a.href,'_blank','noopener')},true);
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const e=m.target,v=e.getAttribute('src')||'';if(e.tagName==='IMG'&&pkW[v]){e.dataset.pk=v;e.src=PKZ;pkFill(e)}}else m.addedNodes.forEach(pkScan)}})
  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 """
@@ -131,7 +138,7 @@ open(_ix, 'w').write(s)
 
 # ---------- the artifact's file list ----------
 files = ['index.html'] + sorted(n for b in BUN.values() for n in b['f'])
-for f in sorted(set(re.findall(r'url\((fonts/[^)]+)\)', s)) | css | {'data/ka_atlas.json', 'figures.js'} | set(glob.glob('games/*.html'))):
+for f in sorted(set(re.findall(r'url\((fonts/[^)]+)\)', s)) | css | {'data/ka_atlas.json', 'figures.js'} | set(glob.glob('games/*.html')) | set(MP4) | POSTERS):
     if os.path.exists(f):
         os.makedirs(os.path.dirname(OUT + '/' + f) or OUT, exist_ok=True)
         if f != 'index.html':
