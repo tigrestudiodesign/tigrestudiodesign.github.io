@@ -203,3 +203,4 @@ footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:
 .lab-cw{grid-template-columns:1fr}
 .lab-img{aspect-ratio:5/4;align-self:auto}.lab-img img{object-fit:cover;object-position:50% 62%}
 @media(max-width:700px){.nav ul{flex-wrap:nowrap;overflow-x:auto;gap:18px;max-width:100%;padding-bottom:6px;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}.nav ul a{white-space:nowrap}}
+section.sec{scroll-margin-top:58px}@media(max-width:700px){section.sec{scroll-margin-top:92px}}

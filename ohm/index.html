@@ -263,5 +263,8 @@ Object.values(NS).forEach(v=>{const p=new Image();p.src=v[0]});
 document.querySelectorAll('.lsw button').forEach(b=>b.addEventListener('click',()=>{const v=NS[b.dataset.l];im.src=v[0];im.alt=v[2];cp.textContent=v[1];document.querySelectorAll('.lsw button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 document.querySelectorAll('button[data-lsw]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.lsw;document.querySelectorAll('.labsw').forEach(m=>m.hidden=m.dataset.cw!==k);document.querySelectorAll('button[data-lsw]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));}
 </script>
+<script>(function(){if(!location.hash)return;try{history.scrollRestoration='manual'}catch(e){}var moved=false;addEventListener('wheel',function(){moved=true},{passive:true});addEventListener('touchmove',function(){moved=true},{passive:true});
+function land(){if(moved)return;var el=document.getElementById(location.hash.slice(1));if(el){document.documentElement.style.scrollBehavior='auto';el.scrollIntoView({block:'start'});document.documentElement.style.scrollBehavior=''}}
+addEventListener('load',land);if(document.fonts)document.fonts.ready.then(land);setTimeout(land,600)})();</script>
 </body>
 </html>
