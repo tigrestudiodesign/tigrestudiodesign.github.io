@@ -329,3 +329,14 @@ details.astbl[open] summary{color:var(--acc)}
 .agal2 .asole{margin:0}.agal2 .asole img{aspect-ratio:1176/630}
 .ct-sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 @media(max-width:760px){.agal2{grid-template-columns:1fr}}
+/* material maps: compact 2-column cards */
+.mapset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2a2a2e;border:1px solid #2a2a2e}
+.mat{grid-template-columns:150px minmax(0,1fr);gap:18px;border-top:0;padding:18px;background:#0f0f11;align-items:start}
+.mat .sw{border-radius:0 0 0 16px;width:150px;height:150px;object-fit:cover}
+.mat-t h3{font-size:18px;margin:4px 0 6px}
+.mat-t p{font-size:14px;line-height:1.45;margin-bottom:10px}
+.maps{grid-template-columns:repeat(3,minmax(0,64px));gap:8px}
+.maps figure{margin:0}.maps figure img{border-radius:6px}
+.maps figcaption{font-size:9.5px!important;letter-spacing:.06em}
+@media (max-width:900px){.mapset{grid-template-columns:1fr}}
+@media (max-width:480px){.mat{grid-template-columns:96px minmax(0,1fr)}.mat .sw{width:96px;height:96px}}
