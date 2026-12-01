@@ -396,3 +396,23 @@ details.astbl[open] summary{color:var(--acc)}
 .why-tag{align-self:flex-start;margin-top:auto;font-size:10px!important;color:#0b0b0c!important;background:var(--lime);padding:4px 9px;border-radius:999px}
 @media(max-width:1000px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.whys{grid-template-columns:1fr}}
+/* collapsible rounds */
+.rd-tg{background:transparent;border:1px solid #444;color:#f4f2ee;border-radius:999px;padding:8px 14px;cursor:pointer;margin:0 0 14px;display:inline-flex;gap:10px;align-items:center;font-size:11px!important}
+.rd-tg i{font-style:normal;color:var(--hot);font-size:15px;line-height:1}
+.rd-tg:hover{border-color:var(--hot)}
+.rd-more[hidden]{display:none}
+.rd-all{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:-8px 0 22px}
+.rd-all button{background:var(--hot);color:#0b0b0c;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+/* lightbox */
+img.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,6,.94);display:flex;align-items:center;justify-content:center;padding:56px 72px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-width:min(1600px,100%);max-height:calc(100vh - 140px);object-fit:contain;border-radius:4px;background:#e9e6e1}
+.lb figcaption{color:#cfcfd4;font-size:12px;max-width:900px;text-align:center;line-height:1.5}
+.lb-x{position:absolute;top:16px;right:18px;background:transparent;border:1px solid #555;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.lb-p,.lb-n{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #555;background:#111113;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.lb-p{left:14px}.lb-n{right:14px}
+.lb-p:hover,.lb-n:hover,.lb-x:hover{border-color:var(--hot)}
+.lb-c{position:absolute;top:22px;left:22px;color:#8f8f95}
+@media(max-width:700px){.lb{padding:56px 10px}.lb-p,.lb-n{top:auto;bottom:14px;transform:none}}
