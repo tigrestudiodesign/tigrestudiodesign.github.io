@@ -541,3 +541,13 @@ img.zoomable{cursor:zoom-in}
 .tk-prev img:nth-child(1){transform:rotate(-2deg)}.tk-prev img:nth-child(2){transform:rotate(2deg) translateY(10px)}
 .tk-prev:hover img{transform:none}
 @media(max-width:900px){.tk{grid-template-columns:1fr;padding:20px}}
+/* dial positions */
+.dl-main{position:relative}
+.dl-main img{width:100%;height:auto;border-radius:6px;display:block;background:#e6e4e0}
+.dl-badge{position:absolute;left:12px;top:12px;background:var(--hot);color:#0b0b0c;border-radius:999px;padding:6px 12px;font-size:11px!important;font-weight:700}
+.dl-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.dl-thumbs button{background:#121214;border:1px solid #2a2a2e;border-radius:8px;padding:4px;cursor:pointer;color:#bdbdc3;transition:border-color .15s}
+.dl-thumbs button img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 55%;border-radius:5px;display:block}
+.dl-thumbs button span{display:block;font-size:10px!important;padding:5px 0 2px;text-align:center}
+.dl-thumbs button:hover{border-color:#666}
+.dl-thumbs button[aria-current]{border-color:var(--hot);color:var(--hot)}
