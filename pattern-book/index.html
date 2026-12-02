@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pattern Engineering Book · Tigre Studio</title>
+
 <style>
 @font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -355,6 +356,64 @@ footer .stripe-rule{height:14px}
   .plate{padding:10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ================= UPGRADE · v2 (Dec 2026) ================= */
+:root{--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--hot:#ff3d00;--plate-bg:#fff;--plate-g1:#eeeeec;--plate-g2:#dcdcd8;--paper:#fafaf8}
+html[data-theme=dark]{--ground:#0b0b0b;--ink:#f2f2f2;--ink-muted:#9a9a9a;--surface-alt:#151515;--grid-line:#2a2a2a;--focus:var(--spectrum-sky);--plate-bg:#0f0f0f;--plate-g1:#171717;--plate-g2:#222;--paper:#111;color-scheme:dark}
+html[data-theme=dark] body{background:var(--ground);color:var(--ink)}
+/* figure plates: technical sheet */
+.plate{background-color:var(--plate-bg);background-image:linear-gradient(var(--plate-g2) 1px,transparent 1px),linear-gradient(90deg,var(--plate-g2) 1px,transparent 1px),linear-gradient(var(--plate-g1) 1px,transparent 1px),linear-gradient(90deg,var(--plate-g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;padding:34px 22px 22px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.plate:hover{border-color:var(--ink);box-shadow:6px 6px 0 var(--hot);transform:translate(-2px,-2px)}
+.plate .cmk{position:absolute;inset:8px;pointer-events:none;--c:var(--hot);background:
+ linear-gradient(var(--c),var(--c)) 0 0/14px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 14px,
+ linear-gradient(var(--c),var(--c)) 100% 0/14px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 14px,
+ linear-gradient(var(--c),var(--c)) 0 100%/14px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 14px,
+ linear-gradient(var(--c),var(--c)) 100% 100%/14px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 14px;background-repeat:no-repeat;opacity:.9}
+.plate .ftag{position:absolute;left:28px;top:9px;font:700 10px/1 var(--mono);letter-spacing:.06em;color:var(--ink);background:var(--plate-bg);padding:3px 6px;border:1px solid var(--ink)}
+.plate .ftag em{font-style:normal;color:var(--hot);margin-left:4px}
+.plate .zoom{font-family:var(--mono);background:var(--hot)}
+.platesgrid .plate{padding:22px 8px 8px}.platesgrid .plate .ftag{display:none}
+/* dark: line art becomes white on black */
+html[data-theme=dark] .plate img,html[data-theme=dark] .pl-fig img,html[data-theme=dark] .lb-stage img{filter:invert(1) hue-rotate(180deg) contrast(1.1);mix-blend-mode:screen}
+html[data-theme=dark] .pl-stage{background-color:#0f0f0f;background-image:radial-gradient(#2c2c2c 1px,transparent 1.2px)}
+html[data-theme=dark] .lb{background:#0b0b0b}
+html[data-theme=dark] .lb-stage{background-image:radial-gradient(#2c2c2c 1px,transparent 1.2px)}
+html[data-theme=dark] .lb-aside{background:#111;border-left-color:#333;color:var(--ink)}
+html[data-theme=dark] .notes textarea{background:#141414;color:var(--ink)}
+html[data-theme=dark] .spec,html[data-theme=dark] table{color:var(--ink)}
+html[data-theme=dark] .tablewrap,html[data-theme=dark] .refband{background-color:transparent}
+/* theme button: knurled hardware */
+.thbtn{position:relative;width:62px;height:32px;flex:none;border:1px solid #444;border-radius:16px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,#1b1b1b 0 2px,#0c0c0c 2px 4px);color:#8c8c8c;font:15px/1 var(--font-sans);display:flex;align-items:center;justify-content:space-between;padding:0 9px}
+.thbtn::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);box-shadow:0 0 0 1px #000 inset,0 2px 4px #000a;transition:left .22s cubic-bezier(.4,1.4,.6,1)}
+html[data-theme=dark] .thbtn::after{left:33px;background:radial-gradient(circle at 35% 30%,#ffd27a,#ffb000 50%,#b36b00)}
+.thbtn:hover{border-color:var(--hot)}
+/* knurled play / controls */
+.pl-ctrl button.play{background:repeating-linear-gradient(90deg,var(--spectrum-sky) 0 3px,#7fd0ef 3px 5px);font-family:var(--mono);letter-spacing:.04em}
+.pl-ctrl button.play:hover{background:repeating-linear-gradient(90deg,var(--hot) 0 3px,#ff6a3a 3px 5px);border-color:var(--hot);color:#000}
+.pl-head{font-family:var(--mono)!important}
+/* chapter cards: line-art from each chapter */
+.chapters a{overflow:hidden;isolation:isolate}
+.chapters .cart{position:absolute;right:-6%;bottom:16px;width:78%;max-height:62%;object-fit:contain;object-position:right bottom;opacity:.22;z-index:-1;transition:opacity .25s,transform .35s ease;pointer-events:none}
+.chapters a:hover .cart{opacity:.5;transform:translate(-4px,-4px) scale(1.03)}
+.chapters a[aria-current="true"] .cart{filter:invert(1);opacity:.22}
+.chapters a:hover{box-shadow:inset 0 -3px 0 var(--hot)}
+.chapters .cn{font-family:var(--mono);letter-spacing:.04em}
+/* hero HUD */
+.hero::before,.hero::after{content:"";position:absolute;width:28px;height:28px;border:2px solid var(--hot);z-index:1;pointer-events:none}
+.hero::before{left:calc(var(--side) - 14px);top:72px;border-right:0;border-bottom:0}
+.hero::after{right:calc(var(--side) - 14px);top:72px;border-left:0;border-bottom:0}
+.hero .eyebrow{font-family:var(--mono);letter-spacing:.06em}
+/* loupe */
+.loupe{position:fixed;z-index:60;width:220px;height:220px;border-radius:50%;pointer-events:none;border:2px solid var(--hot);box-shadow:0 0 0 6px #0002,0 18px 40px #0005;background-color:#fff;background-repeat:no-repeat;display:none}
+.loupe::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--hot),var(--hot)) center/14px 1px no-repeat,linear-gradient(var(--hot),var(--hot)) center/1px 14px no-repeat}
+.loupe.on{display:block}
+html[data-theme=dark] .loupe{filter:invert(1) hue-rotate(180deg);border-color:#00c2ff}
+.loupe-hint{font:700 10px var(--mono);letter-spacing:.06em;color:var(--ink-muted)}
+/* top button: never sit on controls */
+.totop{font-family:var(--mono);transition:opacity .2s,bottom .2s}
+.totop.lift{bottom:88px}.totop.hide{opacity:0!important;pointer-events:none!important}
+@media (max-width:760px){.thbtn{width:52px}.thbtn::after{width:20px;height:20px;top:5px}html[data-theme=dark] .thbtn::after{left:27px}.thbtn span{display:none}.hero::before,.hero::after{display:none}.plate .ftag{left:20px}}
+@media (prefers-reduced-motion:reduce){.plate,.chapters .cart,.thbtn::after{transition:none}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 </head>
@@ -368,6 +427,7 @@ footer .stripe-rule{height:14px}
   <div class="crumbs" id="crumbs"></div>
   <div class="langsw viewsw" role="group" aria-label="Figure style"><button data-view="vec" aria-pressed="true">VECTOR</button><button data-view="scan" aria-pressed="false">SCAN</button></div>
   <div class="langsw langbtns" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="es" aria-pressed="false">ES</button></div><select class="langsel" id="langsel" aria-label="Language"><option value="en">EN</option><option value="es">ES</option></select>
+  <button class="thbtn" id="thbtn" type="button" aria-label="Switch to dark mode" title="Light / dark (D)"><span class="sun">☀</span><span class="moon">☾</span></button>
   <select class="chsel" id="chsel" aria-label="Jump to chapter"></select>
   <div class="prog" id="prog"></div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="toc">Contents</button>
@@ -448,6 +508,7 @@ footer .stripe-rule{height:14px}
 
 
 
+
 <div id="gate" style="position:fixed;inset:0;z-index:1000;background:#000;color:#fff;display:grid;place-items:center;padding:24px;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:48px 48px">
  <div style="width:min(420px,100%)">
   <div style="font:700 11px var(--font-sans);letter-spacing:.12em;color:#8c8c8c;text-transform:uppercase">Private study edition</div>
@@ -460,7 +521,7 @@ footer .stripe-rule{height:14px}
  </div></div>
 <script>
 (function(){
-const SALT=Uint8Array.from(atob('B1wNVNcndAiY9VplL6O/VQ=='),c=>c.charCodeAt(0)),ITER=310000;
+const SALT=Uint8Array.from(atob('JhgDfGYaRrRorSZ/tfV/rg=='),c=>c.charCodeAt(0)),ITER=310000;
 const gate=document.getElementById('gate'),msg=document.getElementById('gm');
 document.documentElement.style.overflow='hidden';
 const dec=(key,buf)=>{buf=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))};
@@ -481,7 +542,7 @@ async function unlock(key){const code=new TextDecoder().decode(await dec(key,awa
   gate.remove();document.documentElement.style.overflow='';}
 async function derive(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:SALT,iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['decrypt'])}
-const KS='pb-key-'+'B1wNVNcndAiY9VplL6O/VQ=='.slice(0,8);
+const KS='pb-key-'+'JhgDfGYaRrRorSZ/tfV/rg=='.slice(0,8);
 (async()=>{try{const raw=sessionStorage.getItem(KS);if(raw){const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),'AES-GCM',true,['decrypt']);await unlock(k);return}}catch(e){}
   document.getElementById('gpw').focus()})();
 document.getElementById('gf').onsubmit=async e=>{e.preventDefault();msg.textContent='Unlocking…';
