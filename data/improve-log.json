@@ -665,5 +665,14 @@
    "tools/image_map.json",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-02",
+  "project": "p11",
+  "change": "AT A GLANCE spec strip added under the Nike Tuned Air title: five numbered micro-type cells (ROLE, PROGRAMS, DELIVERED, WORKED WITH, PUBLIC) so a recruiter reads Henry's role, scope and the public timeline in the first viewport before any paragraph. Knurled ink panel with an orange index bar; 5 across on desktop, 2+2+1 on mobile with no overflow. Public-level facts only, all already stated on the page.",
+  "files": [
+   "index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
