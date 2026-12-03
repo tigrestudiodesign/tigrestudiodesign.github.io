@@ -420,7 +420,7 @@ kbd{font:700 10.5px/1 var(--mono);border:1px solid #444;border-bottom-width:2px;
 .os-arch>summary b{font:400 clamp(22px,2.4vw,30px)/1.05 var(--disp);color:#f1f0ec}.os-arch>summary em{font-style:normal;color:#9c9b96}
 .os-arch>summary::after{content:"+ ABRIR";font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--hot);margin-top:6px}.os-arch[open]>summary::after{content:"− CERRAR"}
 .os [data-g]{cursor:zoom-in}
-@media(max-width:700px){.os-sub{top:58px;border-radius:14px}.os-sub a{padding:8px 10px}}
+@media(max-width:700px){.os-sub{top:58px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.os-sub a{padding:8px 10px;white-space:nowrap;flex:none}}
 .os-strip.os-gap img{aspect-ratio:1800/977;object-fit:contain;background:#0a0a0a}
 @media(max-width:900px){.os-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.os-duo{grid-template-columns:minmax(0,1fr)}}
 .os-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
