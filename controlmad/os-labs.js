@@ -14,6 +14,7 @@ function bbox(P){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of P){a=Math.min(a,
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
 function arcLen(P){const s=[0];for(let i=1;i<P.length;i++)s.push(s[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return s}
 function atLen(P,l){const s=arcLen(P);l=Math.max(0,Math.min(l,s[s.length-1]));let i=1;while(i<s.length-1&&s[i]<l)i++;const t=(l-s[i-1])/((s[i]-s[i-1])||1);return[P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t]}
+const nz=v=>{const m=Math.hypot(v[0],v[1])||1;return[v[0]/m,v[1]/m]};
 function nearestI(P,q){let b=0,bd=1e18;P.forEach((p,i)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;b=i}});return b}
 function onVisible(el,fn){let last=null;const chk=()=>{const r=el.getBoundingClientRect(),v=r.bottom>0&&r.top<innerHeight&&r.width>0;if(v!==last){last=v;fn(v)}};addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);setInterval(chk,500);chk()}
 
@@ -175,6 +176,65 @@ function labOrbit(root){
  layout();addEventListener('resize',layout);
  onVisible(cv,v=>{const was=vis;vis=v;if(v&&!was){layout();requestAnimationFrame(frame)}});
 }
+
+/* ---------------- LAB D · STRAPS (2D truss, Karamba-style) ---------------- */
+function labStraps(root){
+ const cv=root.querySelector('canvas'),ctrl=root.querySelector('.ctrl');
+ const sol=D.solW,fcl=D.fclW,bcl=D.bclC;const [bx0,by0,bx1,by1]=bbox(sol.concat(fcl,bcl));
+ const sT=mkSlider(ctrl,'ossT','Tensión por ojal (N)',2,80,1,35);
+ const sW=mkSlider(ctrl,'ossW','Ancho del tirante (mm)',2,20,.5,8,v=>v.toFixed(1));
+ const sF=mkSlider(ctrl,'ossF','Ángulo de los tirantes (°)',0,40,1,18);
+ mkBtns(ctrl,[['ossType','Tipo: V','hot'],['ossDef','Deformada ×3']]);
+ const rd=mkRead(ctrl);
+ let x,W,H,sc,ox,oy,type=0,showDef=true,vis=false,t=0;
+ const toS=p=>[ox+(p[0]-bx0)*sc,oy+(by1-p[1])*sc];
+ function layout(){[x,W,H]=cvFit(cv);sc=Math.min((W-40)/(bx1-bx0),(H-40)/(by1-by0));ox=(W-(bx1-bx0)*sc)/2;oy=(H-(by1-by0)*sc)/2}
+ const E=30,fy=25,thick=1.0; // TPU: E≈30 MPa, fy≈25 MPa, line height 1 mm
+ function model(){const N=[],M=[],sup=[];const eye=D.holes.map(h=>[h[0],h[1]]);
+  eye.forEach(p=>N.push(p));const ne=eye.length;const ang=(+sF.value)*Math.PI/180;
+  const solAt=(p,dx)=>{let b=0,bd=1e9;sol.forEach((q,i)=>{const d=Math.abs(q[0]-(p[0]+dx));if(d<bd){bd=d;b=i}});return sol[b]};
+  const addN=q=>{const k=N.length;N.push([q[0],q[1]]);sup.push(k);return k};
+  for(let i=0;i<ne-1;i++)M.push([i,i+1,'eye']);
+  eye.forEach((p,i)=>{const h=p[1]-solAt(p,0)[1];const off=Math.tan(ang)*h;
+   if(type===0){M.push([i,addN(solAt(p,-off-12)),'s']);M.push([i,addN(solAt(p,off-12)),'s'])}
+   else if(type===1){M.push([i,addN(solAt(p,-12-(i-(ne-1)/2)*off*.35)),'s'])}
+   else{M.push([i,addN(solAt(p,-off-12)),'s']);M.push([i,addN(solAt(p,off-12)),'s']);if(i<ne-1)M.push([i,addN(solAt(eye[i+1],-12)),'s'])}});
+  // heel counter anchor: first eyelet to heel top
+  const G=atLen(bcl,61);const kg=addN(G);M.push([ne-1,kg,'s']);
+  return{N,M,sup,ne}}
+ function solve(m){const n=m.N.length,dof=2*n,K=new Float64Array(dof*dof),Fv=new Float64Array(dof);const A=(+sW.value)*thick;
+  const info=m.M.map(([a,b])=>{const dx=m.N[b][0]-m.N[a][0],dy=m.N[b][1]-m.N[a][1],L=Math.hypot(dx,dy),c=dx/L,s_=dy/L,k=E*A/L;
+   const kk=[[c*c,c*s_],[c*s_,s_*s_]];const id=[2*a,2*a+1,2*b,2*b+1];
+   for(let i=0;i<4;i++)for(let j=0;j<4;j++){const sg=((i<2)==(j<2))?1:-1;K[id[i]*dof+id[j]]+=sg*k*kk[i%2][j%2]}return{c,s:s_,L,k}});
+  // lace load: each eyelet pulled toward the centre line (perpendicular to it)
+  for(let i=0;i<m.ne;i++){const p=m.N[i];const q=fcl[nearestI(fcl,p)];let d=nz([q[0]-p[0],q[1]-p[1]]);Fv[2*i]+=d[0]*(+sT.value);Fv[2*i+1]+=d[1]*(+sT.value)}
+  const free=[];for(let i=0;i<n;i++)if(!m.sup.includes(i)){free.push(2*i,2*i+1)}
+  const f=free.length,Kf=new Float64Array(f*(f+1));for(let i=0;i<f;i++){for(let j=0;j<f;j++)Kf[i*(f+1)+j]=K[free[i]*dof+free[j]];Kf[i*(f+1)+f]=Fv[free[i]]}
+  for(let i=0;i<f;i++){let p=i;for(let r=i+1;r<f;r++)if(Math.abs(Kf[r*(f+1)+i])>Math.abs(Kf[p*(f+1)+i]))p=r;if(p!==i)for(let c=0;c<=f;c++){const tmp=Kf[i*(f+1)+c];Kf[i*(f+1)+c]=Kf[p*(f+1)+c];Kf[p*(f+1)+c]=tmp}
+   const pv=Kf[i*(f+1)+i]||1e-12;for(let r=0;r<f;r++){if(r===i)continue;const fac=Kf[r*(f+1)+i]/pv;if(!fac)continue;for(let c=i;c<=f;c++)Kf[r*(f+1)+c]-=fac*Kf[i*(f+1)+c]}}
+  const U=new Float64Array(dof);for(let i=0;i<f;i++)U[free[i]]=Kf[i*(f+1)+f]/(Kf[i*(f+1)+i]||1e-12);
+  const Nf=m.M.map(([a,b],k)=>{const I=info[k];return I.k*((U[2*b]-U[2*a])*I.c+(U[2*b+1]-U[2*a+1])*I.s)});
+  const util=Nf.map(v=>Math.abs(v)/(A*fy));return{U,Nf,util,A}}
+ const col=u=>{u=Math.min(1.2,u);const k=Math.min(1,Math.sqrt(u));return u>1?'#ffd0bf':`rgb(${Math.round(60+195*k)},${Math.round(60+(k>.5?(1-k)*80:k*40))},${Math.round(60*(1-k))})`};
+ function draw(){if(!x)return;x.clearRect(0,0,W,H);const m=model(),r=solve(m);t+=.03;
+  x.lineWidth=1.1;x.strokeStyle='#3a3936';[sol,fcl,bcl].forEach(P=>{x.beginPath();P.forEach((p,i)=>{const[X,Y]=toS(p);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()});
+  const amp=showDef?3*(.75+.25*Math.sin(t*2)):0;const P=(i)=>{const p=m.N[i];return toS([p[0]+r.U[2*i]*amp,p[1]+r.U[2*i+1]*amp])};
+  m.M.forEach(([a,b,ty],k)=>{const u=r.util[k];x.strokeStyle=col(u);x.lineWidth=Math.max(1.5,(+sW.value)*sc*.45)+(ty==='eye'?1:0);x.lineCap='round';const A_=P(a),B_=P(b);x.beginPath();x.moveTo(A_[0],A_[1]);x.lineTo(B_[0],B_[1]);x.stroke()});
+  m.sup.forEach(i=>{const[X,Y]=toS(m.N[i]);x.fillStyle=MUT;x.beginPath();x.moveTo(X,Y);x.lineTo(X-5,Y+8);x.lineTo(X+5,Y+8);x.fill()});
+  for(let i=0;i<m.ne;i++){const[X,Y]=P(i);x.beginPath();x.arc(X,Y,3.6,0,7);x.fillStyle=HOT;x.fill();
+   const q=fcl[nearestI(fcl,m.N[i])];const d=nz([q[0]-m.N[i][0],q[1]-m.N[i][1]]);const L=6+(+sT.value)*.12;x.strokeStyle=HOT;x.lineWidth=1.4;x.beginPath();x.moveTo(X,Y);x.lineTo(X+d[0]*L*sc/2,Y-d[1]*L*sc/2);x.stroke()}
+  const mu=Math.max(...r.util),dm=Math.max(...m.N.map((_,i)=>Math.hypot(r.U[2*i],r.U[2*i+1])));
+  // legend bar
+  for(let i=0;i<120;i++){x.fillStyle=col(i/100);x.fillRect(20+i,H-24,1,8)}x.fillStyle=MUT;x.font='700 10px ui-monospace,monospace';x.fillText('0 %',20,H-30);x.fillText('100 %',118,H-30);
+  rd.innerHTML=`${T('utilización máx.')} <b style="color:${mu>1?'#ff3d00':'inherit'}">${(mu*100).toFixed(0)} %</b>${mu>1?' · '+T('más ancho o más tirantes'):''}\n${T('flecha máx.')} <b>${dm.toFixed(2)} mm</b> · ${T('barras')} <b>${m.M.length}</b>\nTPU E ${E} MPa · fy ${fy} MPa · ${T('sección')} <b>${(+sW.value).toFixed(1)}×${thick} mm</b>\n${T('Donde la barra se calienta, la línea tiene que apretarse.')}`;
+  if(vis&&showDef)requestAnimationFrame(draw)}
+ [sT,sW,sF].forEach(s_=>s_.addEventListener('input',()=>{if(!showDef)draw()}));
+ const TN=['Tipo: V','Tipo: abanico','Tipo: celosía'];
+ $('#ossType').onclick=e=>{type=(type+1)%3;e.target.textContent=T(TN[type]);if(!showDef)draw()};
+ $('#ossDef').onclick=e=>{showDef=!showDef;e.target.textContent=T(showDef?'Deformada ×3':'Sin deformada');if(showDef&&vis)requestAnimationFrame(draw);else draw()};
+ layout();addEventListener('resize',()=>{layout();draw()});
+ onVisible(cv,v=>{const was=vis;vis=v;if(v){layout();if(!was)requestAnimationFrame(draw)}});
+}
 const g=$('#osLabGrow'),d=$('#osLabDerby'),o=$('#osLabOrbit');
-if(g)labGrow(g);if(d)labDerby(d);if(o)labOrbit(o);
+if(g)labGrow(g);if(d)labDerby(d);if(o)labOrbit(o);const st=$('#osLabStraps');if(st)labStraps(st);
 })();
