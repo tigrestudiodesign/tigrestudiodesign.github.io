@@ -185,6 +185,59 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:700px){#viewer{aspect-ratio:4/4.2}.vmodes{left:8px;right:8px;bottom:8px;gap:4px}.vmodes button{flex:1;padding:7px 4px;font-size:9.5px;letter-spacing:.06em}
  .race{overflow-x:auto}#raceSvg{min-width:640px}}
 .grid2>*{min-width:0}@media(max-width:700px){#heat{gap:2px;font-size:8px;grid-template-columns:30px repeat(13,1fr)}#heat .c{font-size:0}#heat .c.best{font-size:8px}}
+
+/* summary boxes equal */
+.grid2.eq{align-items:stretch}.grid2.eq>.box{height:100%}
+/* card controls + interactivity */
+.dtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:30px}
+.dtools .mono{font:700 11px JB;letter-spacing:.14em;color:var(--mut);margin-right:4px}
+.dtools button{font:700 11px JB;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.dtools button:hover{border-color:var(--hot)}
+.dtools button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--ink-on-hot)}
+.dtools .dsp{flex:1}
+.deck{margin-top:18px!important}
+.cc .in{transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fy,0deg)));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cc.flip .in{--fy:180deg;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + 180deg))}
+.cc.tilt .in{transition:transform .12s linear}
+.cc .fa::after,.cc .ba::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 55%);opacity:0;transition:opacity .3s}
+.cc.tilt .fa::after,.cc.tilt .ba::after{opacity:1}
+.cc .ba polyline{stroke-dasharray:1;stroke-dashoffset:1}
+.cc.flip .ba polyline{animation:draw 1.1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cc.flip .ba polyline:nth-child(3n){animation-delay:.15s}.cc.flip .ba polyline:nth-child(3n+1){animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){.cc .ba polyline{stroke-dashoffset:0!important;animation:none!important}}
+
+/* how the lamp works */
+.howl{margin-top:24px}
+.howl-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:10px}
+.howl-svg{width:100%;height:auto;display:block}
+.hw-l{transform:translateY(calc(var(--d) * -14px));transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d) * 80ms)}
+.howl.in .hw-l{transform:none}
+.howl.in.exploded .hw-l{transform:translateY(calc(var(--d) * 6px))}
+.hw-glow{animation:hwp 2.6s ease-in-out infinite}.hw-shade{animation:hwp 2.6s ease-in-out infinite}
+.hw-beam{animation:hwb 2.6s ease-in-out infinite}
+@keyframes hwp{50%{opacity:.6}}@keyframes hwb{50%{opacity:.55}}
+.hw-lab text{fill:var(--fg);font:700 12px JB;letter-spacing:.08em}.hw-lab .hot{fill:var(--hot)}.hw-lab .sm{fill:var(--mut);font-weight:400;font-size:11px}
+.howl-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.howl-steps li{border-top:1px solid var(--line);padding-top:10px}
+.howl-steps b{display:block;font:700 11px JB;letter-spacing:.14em;color:var(--hot);margin-bottom:4px}
+.howl-steps span{font-size:14px;line-height:1.5}
+@media(max-width:900px){.howl-g{grid-template-columns:1fr}}@media(max-width:700px){.howl-g>svg{min-width:620px}.howl-g{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.hw-glow,.hw-shade,.hw-beam{animation:none}.hw-l{transition:none}}
+
+/* lamp close-ups */
+.lx-close{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070708}
+.lx-tabs{position:absolute;right:12px;top:12px;display:flex;gap:4px;z-index:2}
+.lx-tabs button{font:700 10.5px JB;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border:1px solid #3a3a40;background:rgba(10,10,12,.7);color:#F4F1E9;cursor:pointer}
+.lx-tabs button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0A0A0C}
+.lgal{margin-top:18px}.lx-name,.lx-view{z-index:2}
+.lgal-g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.lgal-g button{position:relative;padding:0;border:1px solid var(--line);background:#070708;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+.lgal-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.lgal-g button:hover img{transform:scale(1.08)}
+.lgal-g span{position:absolute;left:6px;bottom:5px;font:700 9.5px JB;letter-spacing:.1em;color:#F4F1E9;text-shadow:0 1px 3px #000}
+.lgal-g button[aria-current=true]{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
+@media(max-width:760px){.lgal-g{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -266,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="box" style="margin-top:20px"><span class="tag">HONEST NOTE</span><p>With the teacher's concrete setup (30 cm eccentric ribs, 5 cm shell) the Nervi model is over-stressed: utilisation about 1.6–1.7. A thicker shell or lighter ribs fixes it. That's what the next iteration tests.</p></div>
    </div>
   </div>
-  <div class="fig" style="margin-top:28px"><img src="img/nervi.webp" alt="Render of the Nervi rib model seen from above through the frosted shell" loading="lazy"><div class="cap"><b>FIG 3.2</b> Nervi model · ribs read through the frosted skin</div></div>
+  <div class="fig" style="margin-top:28px"><img src="img/nervi.webp?v=2" alt="Render of the Nervi rib model seen from above through the frosted shell" loading="lazy"><div class="cap"><b>FIG 3.2</b> Nervi model · ribs read through the frosted skin</div></div>
  </div>
 </section>
 
@@ -279,8 +332,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
    <svg id="raceSvg" viewBox="0 0 900 380" role="img" aria-label="Scatter chart: each city's mass in tonnes against how hard its ribs work (rib utilisation). Dot size is the number of crossings."></svg>
    <div class="race-note">Dot size = number of crossings. <b>NERVI · 7.23 t</b> sits far off the chart to the left: ribs on the force lines (timber in that model, so not like-for-like), still the clearest proof that where you put the ribs matters more than how many.</div>
   </div>
+  <div class="dtools" role="toolbar" aria-label="Card controls"><span class="mono">SORT</span>
+   <button type="button" data-s="order" aria-pressed="true">By region</button><button type="button" data-s="mass" aria-pressed="false">Lightest first</button><button type="button" data-s="x" aria-pressed="false">Most crossings</button><button type="button" data-s="ur" aria-pressed="false">Ribs work hardest</button>
+   <span class="dsp"></span><button type="button" id="flipAll">Flip all ↻</button><button type="button" id="shuffle">Shuffle</button></div>
   <div class="deck" id="deck"></div>
-  <div class="grid2" style="margin-top:36px">
+  <div class="grid2 eq" style="margin-top:36px">
    <div class="box"><span class="tag">WHAT THE 12 SAY</span><ul class="dots"><li>More street length means more rib concrete, so more mass: São Paulo is lightest (16.68 t), New York heaviest (19.47 t, 164 crossings).</li><li>Deflection barely moves (0.11–0.13 cm): the curved shell carries the load, and the streets add mass more than stiffness.</li></ul></div>
    <div class="box"><span class="tag">RING-RADIAL CITIES</span><ul class="dots"><li>Moscow, Mexico City and Beijing work their ribs hardest: radials collect the load and carry it to the supports like real arches.</li><li>Nervi's ribs follow the forces and do the same job with far less material than any street map.</li></ul></div>
   </div>
@@ -301,7 +357,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <p class="lead">Same geometry at 1 : 25. The optimised shell becomes a 40 cm pendant diffuser, frosted and thin, and each city's ribs become the structure underneath. When the light is on, you read the city through the shade. A product family that comes straight out of the analysis model.</p>
 
   <div class="lampx" id="lampx">
-   <div class="lx-stage"><canvas id="lampCv" width="1040" height="1040" aria-label="Interactive city lamp seen from below: the frosted shade glows and the city's street ribs show through it."></canvas><span class="lx-name mono" id="lxName">TOKYO</span><span class="lx-view mono">VIEW FROM BELOW · 1 : 25</span></div>
+   <div class="lx-stage"><canvas id="lampCv" width="1040" height="1040" aria-label="Interactive city lamp seen from below: the frosted shade glows and the city's street ribs show through it."></canvas><span class="lx-name mono" id="lxName">TOKYO</span><span class="lx-view mono" id="lxView">VIEW FROM BELOW · 1 : 25</span>
+    <img class="lx-close" id="lxClose" alt="" hidden>
+    <div class="lx-tabs" role="group" aria-label="Lamp view"><button type="button" data-v="live" aria-pressed="true">Light it</button><button type="button" data-v="close" aria-pressed="false">Close-up</button></div></div>
    <div class="lx-ctl">
     <span class="tag">BUILD YOUR CITY LAMP</span>
     <div class="lx-cities" id="lxCities" role="radiogroup" aria-label="City"></div>
@@ -315,6 +373,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
      <div><dt>Made by</dt><dd>One SLA print per city, straight from the analysis model</dd></div>
     </dl>
     <p class="lx-note">Concept spec: sizes come from the model; materials and light are my proposal, not tested.</p>
+   </div>
+  </div>
+
+  <div class="lgal" id="lgal"><span class="tag">12 LAMPS · CLOSE-UPS · CLICK ONE</span><div class="lgal-g" id="lgalG"></div></div>
+  <div class="howl box" id="howl"><span class="tag">HOW THE LAMP WORKS · EXPLODED</span>
+   <div class="howl-g">
+   <svg viewBox="0 0 900 520" class="howl-svg" role="img" aria-label="Exploded side view of the city lamp: ceiling canopy and cord, aluminium cap, LED disc, the 2 mm frosted shade, and the 12 mm city ribs printed on its underside. Light spreads down and out through the shade.">
+    <defs><linearGradient id="hwbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC58A" stop-opacity="0"/></linearGradient>
+    <radialGradient id="hwled" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#FFC58A" stop-opacity="0"/></radialGradient></defs>
+    <g class="hw-l" style="--d:0"><rect x="400" y="10" width="100" height="14" rx="3" fill="#2a2a30" stroke="#55555c"/><line x1="450" y1="24" x2="450" y2="92" stroke="#8C8A84" stroke-width="2"/></g>
+    <g class="hw-l" style="--d:1"><rect x="434" y="92" width="32" height="22" rx="3" fill="#c9cbd1"/></g>
+    <g class="hw-l" style="--d:2"><ellipse cx="450" cy="168" rx="70" ry="10" fill="#FFE2BF" stroke="#FFC58A"/><circle class="hw-glow" cx="450" cy="168" r="90" fill="url(#hwled)"/></g>
+    <g class="hw-l" style="--d:3"><path d="M270.0,300 C310.0,180 590.0,180 630.0,300" fill="none" stroke="#F4F1E9" stroke-width="5" stroke-linecap="round"/><path d="M270.0,300 C310.0,180 590.0,180 630.0,300" fill="none" stroke="#FFC58A" stroke-width="12" stroke-opacity=".18" class="hw-shade"/></g>
+    <g class="hw-l" style="--d:4"><path d="M270.0,390 C310.0,270 590.0,270 630.0,390" fill="none" stroke="#FF591F" stroke-width="2" stroke-dasharray="4 6" opacity=".6"/>
+     <g fill="#FF591F"><rect x="300" y="358" width="7" height="22" rx="2" transform="rotate(-28 303.5 358)"/><rect x="345" y="330" width="7" height="22" rx="2" transform="rotate(-16 348.5 330)"/><rect x="395" y="316" width="7" height="22" rx="2" transform="rotate(-6 398.5 316)"/><rect x="447" y="313" width="7" height="22" rx="2" transform="rotate(0 450.5 313)"/><rect x="500" y="316" width="7" height="22" rx="2" transform="rotate(6 503.5 316)"/><rect x="550" y="330" width="7" height="22" rx="2" transform="rotate(16 553.5 330)"/><rect x="595" y="358" width="7" height="22" rx="2" transform="rotate(28 598.5 358)"/></g></g>
+    <path class="hw-beam" d="M300,400 L230,515 L670,515 L600,400 Z" fill="url(#hwbeam)"/>
+    <g class="hw-lab" font-size="12">
+     <text x="520" y="22">CEILING CANOPY + 1.2 m CORD</text>
+     <text x="480" y="108">ALUMINIUM CAP · HANGS FROM THE CROWN</text>
+     <text x="540" y="172" class="hot">LED DISC · DIMMABLE · 2200–4000 K</text>
+     <text x="600" y="262">SHADE · 2 mm FROSTED RESIN</text><text x="600" y="278" class="sm">the optimised shell at 1 : 25</text>
+     <text x="600" y="372" class="hot">CITY RIBS · 12 mm</text><text x="600" y="388" class="sm">printed underneath, in one piece</text>
+     <text x="450" y="505" text-anchor="middle" class="sm">LIGHT SPREADS DOWN AND OUT THROUGH THE SHADE</text>
+    </g>
+   </svg>
+   <ol class="howl-steps">
+    <li><b>01 · LIGHT</b><span>The LED sits under the crown, where the shell is highest, so the light has room to spread.</span></li>
+    <li><b>02 · GLOW</b><span>The 2 mm shade diffuses it evenly: the same thinness that makes the roof light makes the lamp glow.</span></li>
+    <li><b>03 · READ THE CITY</b><span>The ribs block a little light. From across the room the city reads as lines through the glow; from below you see the ribs lit.</span></li>
+   </ol>
    </div>
   </div>
   <div class="fig" style="margin-top:36px"><img src="img/lamps.webp" alt="Three pendant lamps: the shell as a glowing diffuser with Tokyo, Paris and New York street ribs in orange" loading="lazy"><div class="cap"><b>FIG 5.1</b> CITY LAMPS · TOKYO · PARIS · NEW YORK · concept render</div></div>
@@ -446,12 +534,39 @@ const SWEEP=[[0.0,0.0,10.876,0,4.439,4.49,1.14],[0.0,0.5,6.872,0,4.452,4.49,1.19
   el.innerHTML=`<div class="in"><div class="fa"><div class="top"><span>${String(i+1).padStart(2,'0')} / 12 · ${c[2]}</span><span class="rank">#${rank} LIGHTEST</span></div>
    <div class="ph"><img src="img/under_${c[0]}.webp" alt="${c[1]} street ribs seen from below, with the street map glowing on the floor" loading="lazy"></div><h3>${c[1]}</h3><div class="lab">${c[8]}</div>
    <div class="sv"><div>MASS<b>${c[3].toFixed(2)} t</b></div><div>DEFLECTION<b>${c[4].toFixed(2)} cm</b></div><div>SHELL UTIL<b>${c[5].toFixed(2)}</b></div><div>RIB UTIL<b>${c[6].toFixed(2)}</b></div></div><div class="flipb">FLIP FOR THE MAP ↻</div></div>
-   <div class="ba"><div class="top"><span>${c[1]} · PLAN 10 × 10 M</span><span class="rank">${c[7]} NODES</span></div><svg viewBox="-0.4 -0.4 10.8 10.8" aria-label="${c[1]} street network plan"></svg><div class="strl"></div><div class="flipb">FLIP BACK ↻</div></div></div>`;
+   <div class="ba"><div class="top"><span>${c[1]} · 10 × 10 M</span><span class="rank">${c[7]} NODES</span></div><svg viewBox="-0.4 -0.4 10.8 10.8" aria-label="${c[1]} street network plan"></svg><div class="strl"></div><div class="flipb">FLIP BACK ↻</div></div></div>`;
   const flip=()=>el.classList.toggle('flip');el.onclick=flip;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};deck.appendChild(el);
   fetch('data/'+c[0]+'.json').then(r=>r.json()).then(d=>{const svg=el.querySelector('svg');let s='<rect x="0" y="0" width="10" height="10" fill="none" stroke="var(--line)" stroke-width=".05"/>';
    d.streets.forEach((st,k)=>{const p=st.p;let pts=[];for(let j=0;j<p.length;j+=2)pts.push((p[j]/100).toFixed(2)+','+(10-p[j+1]/100).toFixed(2));
-    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${/link to support/i.test(st.n)?'var(--sky)':'var(--hot)'}" stroke-width=".11" stroke-linecap="round"><title>${st.n}</title></polyline>`});
+    s+=`<polyline pathLength="1" points="${pts.join(' ')}" fill="none" stroke="${/link to support/i.test(st.n)?'var(--sky)':'var(--hot)'}" stroke-width=".11" stroke-linecap="round"><title>${st.n}</title></polyline>`});
    svg.innerHTML=s;el.querySelector('.strl').textContent=d.streets.filter(s=>!/link to support/i.test(s.n)).map(s=>s.n).join(' · ')}).catch(()=>{})})})();
+
+
+(function(){const h=$('#howl');if(!h)return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();h.classList.add('in')}},{threshold:.35}).observe(h)})();
+
+/* ---------- lamp close-ups ---------- */
+(function(){const g=$('#lgalG'),img=$('#lxClose'),cv=$('#lampCv');if(!g)return;let view='live';
+ const setView=v=>{view=v;document.querySelectorAll('.lx-tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));img.hidden=v!=='close';$('#lxView').textContent=v==='close'?'RENDER · BLENDER CYCLES':'VIEW FROM BELOW · 1 : 25'};
+ const cur=()=>(document.querySelector('#lxCities [aria-checked=true]')||{}).dataset?.c||'tokyo';
+ const sync=()=>{const c=cur();img.src='img/lamp_'+c+'.webp';img.alt=c+' city lamp close-up render, lit';g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.c===c))};
+ document.querySelectorAll('.lx-tabs button').forEach(b=>b.onclick=()=>{setView(b.dataset.v);sync()});
+ CITIES.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.c=c[0];b.innerHTML=`<img src="img/lamp_${c[0]}.webp" alt="${c[1]} lamp close-up" loading="lazy"><span>${c[1]}</span>`;
+  b.onclick=()=>{const t=document.querySelector(`#lxCities [data-c="${c[0]}"]`);t&&t.click();setView('close');sync();$('#lampx').scrollIntoView({behavior:'smooth',block:'center'})};g.appendChild(b)});
+ $('#lxCities').addEventListener('click',()=>setTimeout(sync,0));sync()})();
+/* ---------- card tilt, sorting, flip all ---------- */
+(function(){const deck=$('#deck');if(!deck)return;const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wire=()=>deck.querySelectorAll('.cc').forEach((el,i)=>{if(el.dataset.w)return;el.dataset.w=1;el.dataset.i=i;const c=CITIES[i];el.dataset.c=c[0];
+  if(fine&&!reduce){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.classList.add('tilt');
+    el.style.setProperty('--ry',((px-.5)*16)+'deg');el.style.setProperty('--rx',((.5-py)*12)+'deg');el.style.setProperty('--gx',(el.classList.contains('flip')?(1-px):px)*100+'%');el.style.setProperty('--gy',py*100+'%')});
+   el.addEventListener('pointerleave',()=>{el.classList.remove('tilt');el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')})}});
+ wire();
+ const key={order:c=>CITIES.indexOf(c),mass:c=>c[3],x:c=>-c[7],ur:c=>-c[6]};
+ const arrange=list=>{const els=[...deck.children];const first=new Map(els.map(e=>[e,e.getBoundingClientRect()]));list.forEach(slug=>deck.appendChild(deck.querySelector(`.cc[data-c="${slug}"]`)));
+  if(reduce)return;els.forEach(e=>{const a=first.get(e),b=e.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy)return;e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})})};
+ document.querySelectorAll('.dtools [data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dtools [data-s]').forEach(z=>z.setAttribute('aria-pressed',z===b));arrange([...CITIES].sort((p,q)=>key[b.dataset.s](p)-key[b.dataset.s](q)).map(c=>c[0]))});
+ $('#shuffle').onclick=()=>{document.querySelectorAll('.dtools [data-s]').forEach(z=>z.setAttribute('aria-pressed',false));const a=CITIES.map(c=>c[0]);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}arrange(a)};
+ $('#flipAll').onclick=()=>{const any=[...deck.querySelectorAll('.cc')].some(e=>!e.classList.contains('flip'));deck.querySelectorAll('.cc').forEach((e,i)=>setTimeout(()=>e.classList.toggle('flip',any),reduce?0:i*60))};
+})();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
