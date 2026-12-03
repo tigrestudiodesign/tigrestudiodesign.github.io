@@ -679,7 +679,7 @@ kbd{font:700 10.5px/1 var(--mono);border:1px solid #444;border-bottom-width:2px;
 <section class="band dark film" id="film" aria-labelledby="filmH">
   <div class="wrap">
     <div class="sec-h" style="border-color:#f1f0ec"><h2 id="filmH" style="font-size:clamp(34px,5vw,72px)">EL MÁSTER EN <em>58 SEGUNDOS</em></h2><p class="lab">Cierre · todas las unidades</p></div>
-    <div class="filmbox"><video id="filmV" src="media/reel.mp4?v=4" poster="media/reel-poster.webp?v=4" muted loop playsinline preload="none" aria-label="Vídeo resumen del máster: las piezas de cada unidad"></video>
+    <div class="filmbox"><video id="filmV" src="media/reel.mp4?v=5" poster="media/reel-poster.webp?v=4" muted loop playsinline preload="none" aria-label="Vídeo resumen del máster: las piezas de cada unidad"></video>
       <button class="filmbtn" id="filmB" type="button" aria-label="Reproducir o pausar el vídeo"><span>▶</span></button><div class="filmbar" aria-hidden="true"><i id="filmP"></i></div></div>
     <div class="filmch" id="filmCh"></div>
   </div>
@@ -1019,7 +1019,7 @@ $('#units').innerHTML=UNITS.map(u=>{
 /* ================= FILM ================= */
 {const v=$('#filmV'),b=$('#filmB');const set=()=>{b.querySelector('span').textContent=v.paused?'▶':'❚❚'};
  b.onclick=()=>{v.paused?v.play():v.pause()};
- const CH=[['u1',2.6],['u2',11.8],['u3',21.0],['u3b',26.2],['u3c',43.4],['final',50.6]];const UM=Object.fromEntries(UNITS.map(u=>[u.id,u]));UM.final={n:'06',name:'ONE STROKE',c:'var(--hot)'};
+ const CH=[['u1',2.6],['u2',11.8],['u3',21.0],['u3b',26.2],['u3c',43.4],['final',56.6]];const UM=Object.fromEntries(UNITS.map(u=>[u.id,u]));UM.final={n:'06',name:'ONE STROKE',c:'var(--hot)'};
  $('#filmCh').innerHTML=CH.map(([id,t])=>`<button type="button" data-t="${t}" style="--c:${UM[id].c}"><i></i>${UM[id].n} · ${esc(UM[id].name)} <em>0:${String(Math.floor(t)).padStart(2,'0')}</em></button>`).join('');
  $('#filmCh').onclick=e=>{const k=e.target.closest('button');if(!k)return;const t=+k.dataset.t;const go=()=>{v.currentTime=t;v.play().catch(()=>{})};v.preload='auto';if(v.readyState>=1)go();else{v.addEventListener('loadedmetadata',go,{once:true});v.load()}};
  v.addEventListener('timeupdate',()=>{$('#filmP').style.width=(v.currentTime/(v.duration||58)*100)+'%';let on=-1;CH.forEach(([,t],i)=>{if(v.currentTime>=t)on=i});$('#filmCh').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i===on))});v.addEventListener('play',set);v.addEventListener('pause',set);
