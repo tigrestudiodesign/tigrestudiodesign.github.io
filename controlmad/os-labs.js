@@ -20,16 +20,15 @@ function onVisible(el,fn){let last=null;const chk=()=>{const r=el.getBoundingCli
 /* ---------------- LAB A · GROW ---------------- */
 function labGrow(root){
  const cv=root.querySelector('canvas'),ctrl=root.querySelector('.ctrl');
- const REG=D.region; const [bx0,by0,bx1,by1]=bbox(REG);
- // boundary samples
- const B=[];for(let i=0;i<REG.length;i++){const a=REG[i],b=REG[(i+1)%REG.length];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.2));for(let k=0;k<n;k++)B.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
+ let REG=D.region,side=0; let [bx0,by0,bx1,by1]=bbox(D.region.concat(D.regionMed||[]));
+ let B=[];function mkB(){B=[];for(let i=0;i<REG.length;i++){const a=REG[i],b=REG[(i+1)%REG.length];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.2));for(let k=0;k<n;k++)B.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}}mkB();
  const heel=atLen(D.bclC,32); heel[0]+=14;
  let ATT=[{p:heel,R:42,w:1,lab:'TALÓN'}].concat(D.holes.map((h,i)=>({p:[h[0],h[1]],R:15,w:.9,lab:i==0?'OJALES':''})));
  ATT.push({p:[D.A[0]-30,D.A[1]-8],R:30,w:.55,lab:'PUNTERA'});
  const sMin=mkSlider(ctrl,'osgMin','Separación mínima (mm)',.6,2.5,.1,1.0,v=>v.toFixed(1));
  const sMax=mkSlider(ctrl,'osgMax','Separación máxima (mm)',2.5,7,.1,4.2,v=>v.toFixed(1));
  const sCap=mkSlider(ctrl,'osgCap','Nodos máximos',600,4000,100,2600);
- mkBtns(ctrl,[['osgPlay','Pausa','hot'],['osgReset','Reiniciar'],['osgHeat','Mapa'],['osgAdd','+ Atractor']]);
+ mkBtns(ctrl,[['osgPlay','Pausa','hot'],['osgReset','Reiniciar'],['osgHeat','Mapa'],['osgAdd','+ Atractor'],['osgSide','Cara interna'],['osgSvg','Exportar SVG']]);
  const rd=mkRead(ctrl);
  let x,W,H,sc,ox,oy,heat=true,run=true,it=0,P,heatImg=null,drag=-1,vis=false,raf=0;
  const toS=(p)=>[ox+(p[0]-bx0)*sc, oy+(by1-p[1])*sc], toW=(X,Y)=>[(X-ox)/sc+bx0, by1-(Y-oy)/sc];
@@ -69,6 +68,11 @@ function labGrow(root){
  $('#osgPlay').onclick=e=>{run=!run;e.target.textContent=T(run?'Pausa':'Seguir')};
  $('#osgReset').onclick=()=>{seed()};
  $('#osgHeat').onclick=()=>{heat=!heat};
+ if(!D.regionMed)$('#osgSide').style.display='none';
+ $('#osgSide').onclick=e=>{side=1-side;REG=side?D.regionMed:D.region;mkB();heatImg=null;seed();e.target.textContent=T(side?'Cara externa':'Cara interna')};
+ $('#osgSvg').onclick=()=>{const f=v=>v.toFixed(2);const d='M'+P.map(p=>f(p[0])+' '+f(-p[1])).join(' L')+' Z';const o='M'+REG.map(p=>f(p[0])+' '+f(-p[1])).join(' L')+' Z';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(bx0-5)} ${f(-by1-5)} ${f(bx1-bx0+10)} ${f(by1-by0+10)}" width="${f(bx1-bx0+10)}mm" height="${f(by1-by0+10)}mm"><path d="${o}" fill="none" stroke="#ff3d00" stroke-width=".4"/><path d="${d}" fill="none" stroke="#111" stroke-width=".35" stroke-linejoin="round"/></svg>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download='one-stroke-'+(side?'interna':'externa')+'.svg';document.body.appendChild(a);a.click();a.remove()};
  $('#osgAdd').onclick=()=>{ATT.push({p:[(bx0+bx1)/2+(Math.random()-.5)*60,(by0+by1)/2+(Math.random()-.5)*30],R:22,w:.85,lab:''});heatImg=null};
  [sMin,sMax].forEach(s=>s.addEventListener('input',()=>{heatImg=null}));
  seed();layout();addEventListener('resize',()=>{layout()});
