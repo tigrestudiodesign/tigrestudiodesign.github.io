@@ -110,6 +110,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .btn{display:inline-block;border:1.5px solid var(--hot);color:var(--hot);padding:10px 18px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px}
 .btn:hover{background:var(--hot);color:#0A0A0C}
 @media (prefers-reduced-motion:reduce){.cc .in{transition:none}}
+
+/* analysis modes */
+.vmodes{position:absolute;left:14px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.vmodes button{font:700 11px JB;letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;backdrop-filter:blur(6px)}
+.vmodes button:hover{border-color:var(--hot)}
+.vmodes button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--ink-on-hot)}
+#viewer .hint{bottom:auto;top:14px}
+.swr{grid-row:span 2}.vleg{grid-column:1;padding:14px 16px;align-self:start}
+.vleg b{font:700 12px JB;letter-spacing:.14em;color:var(--hot);margin-right:10px}
+.vleg span{font-size:14px;line-height:1.5}
+.vleg .rmp{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;font-size:10px;letter-spacing:.12em;color:var(--mut)}
+.vleg .rmp i{grid-column:1/-1;height:8px;background:linear-gradient(90deg,#2D7BEF,#58BEE6,#F4F1E9,#FFB08F,#FF591F);margin-bottom:4px}
+.vleg .rmp em{font-style:normal}.vleg .rmp .hi{text-align:right}
+.vleg small{display:block;margin-top:10px;font-size:11px;line-height:1.5;color:var(--mut)}
+@media(max-width:960px){.vleg{grid-column:auto;margin-top:0}}
 </style>
 </head>
 <body>
@@ -135,8 +150,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <img class="fallback" id="fallback" src="img/rcp_berlin.webp" alt="Berlin street ribs seen from below" style="object-fit:contain;background:#0A0A0C">
     <div class="hud"><span id="hudK">CITY SWITCH · EUROPE</span><b id="hudN">BERLIN</b></div>
     <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM</div>
+    <div class="vmodes" id="vmodes" role="group" aria-label="Analysis view"><button type="button" data-m="geo" aria-pressed="true">Geometry</button><button type="button" data-m="force" aria-pressed="false">Forces</button><button type="button" data-m="defl" aria-pressed="false">Deflection</button><button type="button" data-m="path" aria-pressed="false">Load path</button></div>
    </div>
-   <div>
+   
+   <div class="swr">
     <div class="cities" id="cities"></div>
     <div class="readout box" style="margin-top:16px"><span class="tag">KARAMBA · GRAVITY</span>
      <div class="lab">Mass [t]</div><div style="font-family:ID;font-size:34px;font-weight:900" id="rM">17.08</div><div class="bar"><i id="bM"></i></div>
@@ -145,6 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
      <div class="lab">Crossings = shared nodes</div><div style="font-family:ID;font-size:24px;font-weight:900" id="rX">28</div>
     </div>
    </div>
+   <div class="vleg box" id="vleg"><b>GEOMETRY</b><span>Orange ribs = the city streets as 30 cm concrete beams · blue = the 8 supports</span><div class="rmp" style="display:none"><i></i><em class="lo">RELAXED</em><em class="hi">MOST STRESSED</em></div><small>Forces, deflection shape and load path come from a simplified membrane model I ran on these same meshes for this page. Karamba's results on the right stay the reference.</small></div>
   </div>
  </div>
 </header>
@@ -289,32 +307,62 @@ const SWEEP=[[0.0,0.0,10.876,0,4.439,4.49,1.14],[0.0,0.5,6.872,0,4.452,4.49,1.19
     s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${/link to support/i.test(st.n)?'var(--sky)':'var(--hot)'}" stroke-width=".11" stroke-linecap="round"><title>${st.n}</title></polyline>`});
    svg.innerHTML=s;el.querySelector('.strl').textContent=d.streets.filter(s=>!/link to support/i.test(s.n)).map(s=>s.n).join(' · ')}).catch(()=>{})})})();
 </script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
-/* ---------- live 3D city switch (three.js); the rendered image stays as fallback ---------- */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/controls/OrbitControls.js';
+/* ---------- live 3D city switch (three.js) with analysis modes ---------- */
+import * as THREE from 'three';
+import {OrbitControls} from './vendor/OrbitControls.js';
 const host=document.getElementById('viewer');
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(renderer){
  renderer.setPixelRatio(Math.min(2,devicePixelRatio));host.appendChild(renderer.domElement);
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1.6,.1,200);cam.up.set(0,0,1);cam.position.set(-11,-14,9);
  const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(0,0,.7);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=.6;ctl.maxPolarAngle=Math.PI*.62;ctl.minDistance=8;ctl.maxDistance=40;
- scene.add(new THREE.HemisphereLight(0xfff3e8,0x202024,1.1));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(-8,-10,14);scene.add(dl);const rl=new THREE.DirectionalLight(0xffa070,.8);rl.position.set(10,6,3);scene.add(rl);
+ scene.add(new THREE.HemisphereLight(0xfff3e8,0x202024,1.1));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(-8,-10,14);scene.add(dl);const rl=new THREE.DirectionalLight(0xffa070,.8);rl.position.set(10,8,4);scene.add(rl);
  const grid=new THREE.GridHelper(40,40,0x34343a,0x222226);grid.rotation.x=Math.PI/2;grid.position.z=-.17;scene.add(grid);
  const g=new THREE.Group();scene.add(g);
- const ribM=new THREE.MeshStandardMaterial({color:0xFF591F,roughness:.35,metalness:.05,flatShading:true});
- const shM=new THREE.MeshPhysicalMaterial({color:0xF4F1E9,roughness:.5,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
+ const ribM=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.35,metalness:.05,flatShading:true});
+ const shM=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.5,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
  const supM=new THREE.MeshStandardMaterial({color:0x58BEE6,emissive:0x1b4a5a});
- function geo(v,f){const G=new THREE.BufferGeometry();const a=new Float32Array(v.length);for(let i=0;i<v.length;i++)a[i]=v[i]/100-(i%3===2?0:5);G.setAttribute('position',new THREE.BufferAttribute(a,3));G.setIndex(f);G.computeVertexNormals();return G}
- const cache={};
+ const HOT=new THREE.Color(0xFF591F),SHELL=new THREE.Color(0xF4F1E9);
+ // colour ramp: blue → sky → bone → peach → hot (same as the 169-shell heatmap, reversed so hot = high)
+ const RAMP=[[45,123,239],[88,190,230],[244,241,233],[255,176,143],[255,89,31]].map(c=>c.map(v=>v/255));
+ const ramp=(t,o,i)=>{t=Math.min(1,Math.max(0,t));const x=t*4,k=Math.min(3,Math.floor(x)),f=x-k;for(let j=0;j<3;j++)o[i+j]=RAMP[k][j]+(RAMP[k+1][j]-RAMP[k][j])*f};
+ function geo(v,f){const G=new THREE.BufferGeometry();const a=new Float32Array(v.length);for(let i=0;i<v.length;i++)a[i]=v[i]/100-(i%3===2?0:5);G.setAttribute('position',new THREE.BufferAttribute(a,3));G.setAttribute('color',new THREE.BufferAttribute(new Float32Array(v.length),3));G.setIndex(f);G.computeVertexNormals();return G}
+ const cache={};let C=null;let mode='geo';
+ const LEG={geo:['GEOMETRY','Orange ribs = the city streets as 30 cm concrete beams · blue = the 8 supports'],
+  force:['FORCES','Where the shell and ribs work hardest: blue = relaxed, orange = most stressed. Bands collect at the free edges and the supports'],
+  defl:['DEFLECTION','The roof sagging under its own weight + 2 kN/m², exaggerated so you can see it. Free edges between supports move most'],
+  path:['LOAD PATH','Pulses travel the shortest way down to the supports. Ribs are fast lanes, so a well-connected city drains its load quickly']};
+ function paint(t){if(!C)return;const {sh,rb,d}=C,fe=d.fe;const sc=sh.geometry.attributes.color.array,rc=rb.geometry.attributes.color.array,rm=fe.rm;
+  if(mode==='geo'){for(let i=0;i<sc.length;i+=3){sc[i]=SHELL.r;sc[i+1]=SHELL.g;sc[i+2]=SHELL.b}for(let i=0;i<rc.length;i+=3){rc[i]=HOT.r;rc[i+1]=HOT.g;rc[i+2]=HOT.b}}
+  else if(mode==='force'){for(let i=0;i<fe.s.length;i++)ramp(fe.s[i]/255,sc,i*3);for(let i=0;i<rm.length;i++){const r=fe.r[rm[i]];ramp(r?r/255:fe.s[rm[i]]/255*.6,rc,i*3)}}
+  else if(mode==='defl'){for(let i=0;i<fe.dz.length;i++)ramp(fe.dz[i]/255,sc,i*3);for(let i=0;i<rm.length;i++)ramp(fe.dz[rm[i]]/255,rc,i*3)}
+  else if(mode==='path'){const ph=t*.55;const val=i=>{const x=(fe.lp[i]/255)*3+ph;const f=x-Math.floor(x);return Math.pow(f,6)};
+   for(let i=0;i<fe.lp.length;i++){const v=val(i);sc[i*3]=.13+.87*v;sc[i*3+1]=.13+.22*v;sc[i*3+2]=.15+.0*v}
+   for(let i=0;i<rm.length;i++){const v=val(rm[i]);rc[i*3]=.35+.65*v;rc[i*3+1]=.14+.25*v;rc[i*3+2]=.08}}
+  sh.geometry.attributes.color.needsUpdate=true;rb.geometry.attributes.color.needsUpdate=true}
+ function sag(t){if(!C)return;const {sh,rb,d,sb,rbb}=C,fe=d.fe;const amp=mode==='defl'?.42*(.5-.5*Math.cos(t*1.6)):0;
+  const sp=sh.geometry.attributes.position.array,rp=rb.geometry.attributes.position.array;
+  for(let i=0;i<fe.dz.length;i++)sp[i*3+2]=sb[i*3+2]-amp*fe.dz[i]/255;
+  for(let i=0;i<fe.rm.length;i++)rp[i*3+2]=rbb[i*3+2]-amp*fe.dz[fe.rm[i]]/255;
+  sh.geometry.attributes.position.needsUpdate=true;rb.geometry.attributes.position.needsUpdate=true;return amp}
  window.loadCity=async slug=>{const d=cache[slug]||(cache[slug]=await (await fetch('data/'+slug+'.json')).json());
-  g.clear();g.add(new THREE.Mesh(geo(d.ribs.v,d.ribs.f),ribM));const sh=new THREE.Mesh(geo(d.shell.v,d.shell.f),shM);sh.renderOrder=2;g.add(sh);
+  g.clear();const rb=new THREE.Mesh(geo(d.ribs.v,d.ribs.f),ribM);g.add(rb);const sh=new THREE.Mesh(geo(d.shell.v,d.shell.f),shM);sh.renderOrder=2;g.add(sh);
   for(let i=0;i<d.sup.length;i+=3){const s=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),supM);s.position.set(d.sup[i]/100-5,d.sup[i+1]/100-5,d.sup[i+2]/100);g.add(s)}
+  C={d,sh,rb,sb:sh.geometry.attributes.position.array.slice(),rbb:rb.geometry.attributes.position.array.slice()};paint(0);
   document.getElementById('fallback').style.display='none'};
+ const bar=document.getElementById('vmodes'),leg=document.getElementById('vleg');
+ window.setMode=m=>{mode=m;shM.opacity=m==='geo'?.42:.9;shM.depthWrite=m!=='geo';
+  bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  leg.querySelector('b').textContent=LEG[m][0];leg.querySelector('span').textContent=LEG[m][1];leg.querySelector('.rmp').style.display=(m==='force'||m==='defl')?'':'none';
+  leg.querySelector('.lo').textContent=m==='defl'?'NO MOVE':'RELAXED';leg.querySelector('.hi').textContent=m==='defl'?'MOST':'MOST STRESSED';
+  if(C){sag(0);paint(0)}};
+ bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>window.setMode(b.dataset.m)));
  const rs=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(host);rs();
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotate=!reduce;
- renderer.setAnimationLoop(()=>{if(!vis)return;ctl.update();renderer.render(scene,cam)});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotate=!reduce;const clk=new THREE.Clock();
+ renderer.setAnimationLoop(()=>{if(!vis)return;const t=reduce?1.9:clk.getElapsedTime();if(mode==='defl')sag(t);if(mode==='path')paint(t);ctl.update();renderer.render(scene,cam)});
  window.loadCity('berlin').catch(()=>{});
 }
 </script>
