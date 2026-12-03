@@ -143,7 +143,7 @@ function labOrbit(root){
  const Z=new Float32Array(1),cell=6;
  function proj(Arr,i,cy,sy,cp,sp,s){const X=Arr[i]/10,Y=Arr[i+1]/10,Zz=Arr[i+2]/10;const x1=X*cy-Y*sy,y1=X*sy+Y*cy;const y2=y1*cp-Zz*sp,z2=y1*sp+Zz*cp;return[W/2+x1*s,H*.44-z2*s,y2]}
  function frame(){if(!vis)return;if(spin&&!drag)yaw+=.004;if(printing){const v=Math.min(100,+sP.value+.35);sP.value=v;sP.dispatchEvent(new Event('input'));if(v>=100)printing=false}
-  x.clearRect(0,0,W,H);const s=Math.min(W,H)/300*1.55*zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  x.clearRect(0,0,W,H);const s=Math.min(W/330,H/215)*zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const gw=Math.ceil(W/cell)+1,gh=Math.ceil(H/cell)+1,zb=new Float32Array(gw*gh).fill(1e9);
   const L=[.45,-.55,.7];const ord=new Array(np);const P2=new Float32Array(np*3);
   for(let i=0;i<np;i++){const p=proj(C,3*i,cy,sy,cp,sp,s);P2[3*i]=p[0];P2[3*i+1]=p[1];P2[3*i+2]=p[2];ord[i]=i;const gx=p[0]/cell|0,gy=p[1]/cell|0;
