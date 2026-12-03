@@ -204,11 +204,64 @@ table.spc-t td{vertical-align:middle}.spc-chip{display:inline-flex;align-items:c
 :root{--or-ink:#C2410C}
 .band.light .sel-o,.band.light .pov-c>b,.band.light .arch li b,.arch li b,.band.light .ff-feat small,.band.light .ff-feat .go,.ff-feat small,.ff-feat .go{color:var(--or-ink)}
 .badge,.media>.badge{color:#0B0B0C}
-</style><title>Henry Ortega · Senior Creative for Technical Products</title><meta name="description" content="Senior creative for technical products: CMF, material systems, technical documentation and computational design. 16+ years in footwear innovation. Tigre Studio, Portland, OR · open to senior IC roles.">
+
+/* ===== Tigre System v2: part tags, codes, filter, system band ===== */
+.v19h-m a{position:relative;overflow:hidden}
+.ptag{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#F2EEE6;background:rgba(11,11,12,.86);padding:7px 9px 7px 7px;pointer-events:none;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptag b{color:#0B0B0C;background:#FF5A1F;padding:3px 5px;font-weight:700}
+.v19h .role .rl-s{display:block;font-size:.62em;font-weight:600;opacity:.72;margin-top:8px;letter-spacing:0}
+.lead .bng{font-weight:700;color:#FF5A1F}
+.pcode{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-l,#595959)}
+.pcode b{color:#FF5A1F;font-weight:700;border:1px solid #FF5A1F;padding:4px 6px;letter-spacing:.08em}
+.pcode+.kind{margin-top:8px}
+.self{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.self button{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.self button i{font-style:normal;opacity:.55}
+.self button:hover{border-color:#FF5A1F;color:#D9410B}
+.self button[aria-pressed="true"]{background:#0B0B0C;color:#F2EEE6;border-color:#0B0B0C}
+.self button[aria-pressed="true"] i{color:#FF5A1F;opacity:1}
+.sel6.flt .sel-c{grid-column:span 2}
+.sel6 .sel-c[hidden]{display:none!important}
+.sel6 .sel-c{animation:selin .35s ease both}
+@keyframes selin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tsys{background-image:radial-gradient(rgba(242,238,230,.09) 1px,transparent 1px);background-size:24px 24px}
+.tsys-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;margin-top:40px;align-items:start}
+.tsys-v{position:sticky;top:96px}
+.tsys-t{width:100%;max-width:440px;display:block;margin:0 auto;overflow:visible}
+.tsys-t .g line{stroke:rgba(242,238,230,.13);stroke-width:.04}
+.tsys-t .t{fill:#F2EEE6;transition:fill .4s}
+.tsys-t .dm{fill:none;stroke:#FF5A1F;stroke-width:.09;opacity:.35;transition:opacity .4s}
+.tsys-t .dm circle{stroke-dasharray:.3 .25}
+.tsys-t .dt text{font:700 1.15px var(--mono);fill:#FF5A1F;text-anchor:middle;opacity:.45;transition:opacity .4s;letter-spacing:.04em}
+.tsys-v:hover .tsys-t .t{fill:rgba(242,238,230,.16)}
+.tsys-v:hover .tsys-t .dm,.tsys-v:hover .tsys-t .dt text{opacity:1}
+.tsys-v:hover .tsys-t .g line{stroke:rgba(242,238,230,.22)}
+.tsys-cap{font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8c8c8c;margin:20px 0 0;text-align:center}
+.tsys-cap b{color:#FF5A1F;margin-right:10px}
+.tsys-l{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tsys-l li{border-top:1px solid rgba(242,238,230,.18);padding:22px 0 26px}
+.tsys-l li:last-child{border-bottom:1px solid rgba(242,238,230,.18)}
+.tsys-l .k{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#FF5A1F}
+.tsys-l h3{font-size:clamp(22px,2.3vw,30px);margin:14px 0 8px;letter-spacing:-.01em;text-transform:uppercase}
+.tsys-l p{margin:0;max-width:56ch;color:rgba(242,238,230,.78);font-size:16px;line-height:1.45}
+.tsys-l a{display:inline-block;margin-top:12px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#F2EEE6;text-decoration:none;border-bottom:1px solid #FF5A1F;padding-bottom:3px}
+.tsys-l a:hover{color:#FF5A1F}
+.tsys-sp{display:block;margin-top:14px;max-width:320px}
+.tsys-sw{display:flex;gap:4px;margin-top:14px}.tsys-sw u{display:block;width:44px;height:22px;text-decoration:none}
+.tsys-sw u:nth-child(1){background:#0B0B0C;outline:1px solid rgba(242,238,230,.25)}.tsys-sw u:nth-child(2){background:#3A3A3C}.tsys-sw u:nth-child(3){background:#F2EEE6}.tsys-sw u:nth-child(4){background:#FF5A1F;width:22px}
+.tsys-codes{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0!important;font:600 10px/1 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:#8c8c8c!important}
+.tsys-codes b{color:#FF5A1F;border:1px solid #FF5A1F;padding:3px 5px;margin-right:6px}
+.tsys-tools{margin-top:40px}
+.tsys-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+@media (max-width:900px){.tsys-g{grid-template-columns:1fr;gap:32px}.tsys-v{position:static}.tsys-t{max-width:300px}.sel6.flt .sel-c{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.sel6 .sel-c{animation:none}}
+@media (max-width:480px){.wrap.case h1{font-size:min(52px,11.5vw);overflow-wrap:break-word}}
+@media (max-width:600px){.ptag{font-size:0;padding:0;gap:0;background:none;left:8px;bottom:8px}.ptag b{font-size:9.5px;padding:4px 6px}.tsys-t .dt text{font-size:1.6px}.tsys-t .dm{stroke-width:.14}}
+</style><title>Henry Ortega · Footwear Designer &amp; Developer · Tigre Studio</title><meta name="description" content="Footwear designer and developer: computational design, CMF and pattern engineering in Rhino, Grasshopper and Blender. 16 years in footwear innovation. Tigre Studio, Portland, OR · open to roles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tigrestudiodesign.github.io/">
-<meta property="og:title" content="Henry Ortega · Senior Creative for Technical Products">
-<meta property="og:description" content="Senior creative for technical products: CMF, material systems, technical documentation and computational design. 16+ years in footwear innovation. Tigre Studio, Portland, OR · open to senior IC roles.">
+<meta property="og:title" content="Henry Ortega · Footwear Designer &amp; Developer">
+<meta property="og:description" content="Footwear designer and developer: computational design, CMF and pattern engineering in Rhino, Grasshopper and Blender. 16 years in footwear innovation. Tigre Studio, Portland, OR · open to roles.">
 <meta property="og:image" content="https://tigrestudiodesign.github.io/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -2209,7 +2262,7 @@ const foot=()=>`<div class="band dark rel stripey foot-b"><img class="stripes" s
 const head=(sec,num)=>`<div class="band dark"><div class="wrap rh"><a href="#${sec}" style="text-decoration:none">← Back to portfolio</a><span class="hide-s" style="display:inline-flex;align-items:center"><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Tigre Studio · Henry Ortega</span><span class="hide-s">Computational Product Design · Concept → Production</span><span class="num">${num}</span></div></div>`;
 
 /* ---------- v19: recruiter-first home, BASECAMP ---------- */
-const NAV=[['selected','Work'],['pov','Point of View'],['nike','Nike'],['documentation','Documentation'],['product','Archive'],['resume','Résumé'],['contact','Contact']];
+const NAV=[['selected','Work'],['system','The System'],['nike','Nike'],['documentation','Documentation'],['product','Archive'],['resume','Résumé'],['contact','Contact']];
 const nav=()=>`<header class="nav band"><div class="wrap"><a class="brand" href="#top"><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Henry Ortega<span> · Tigre Studio</span></a><nav aria-label="Sections"><ul>${NAV.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></nav><div class="nav-r">${socials('mini nav-soc')}<a class="nav-cta" href="mailto:${EMAIL}">Email me</a></div></div></header>`;
 
 const BC={id:'basecamp',title:'BASECAMP',
@@ -2737,14 +2790,17 @@ function mountKH(){
  draw(+rng.value);
 }
 
+const SELN={footwear:'Footwear',cmf:'CMF',computational:'Computational',robotics:'Robotics',product:'Product & brand'};
+const SELF=[['all','All work'],['footwear','Footwear'],['cmf','CMF'],['computational','Computational'],['robotics','Robotics'],['product','Product & brand']];
+const SELX={'ohm/':['FW-01',['footwear','cmf']],'pantera/':['FW-02',['footwear','computational']],'p11':['FW-03',['footwear']],'city-shells/':['CD-01',['computational']],'material-library':['CM-01',['cmf']],'hestia-knit-nodes':['CM-02',['cmf','robotics']],'robot-perforation/':['RB-01',['robotics','product']],'basecamp':['ID-01',['product']],'found-forms/':['CD-02',['computational','cmf']],'attractor-systems/':['CD-03',['computational']]};
 const SEL6=[
- ['robot-perforation/',['img/sel__robot-perforation.webp?v=6',1800,1013],'Robot Perforation · UNIT 1024','Robotics · Brand system','Every robot gets its own mark: a perforated identity generated per unit, a full design system, signage for the floor and two narrated films that explain how it sees.','2 films · 1 design system · on-site print kit','Me: the Rhino model, the mark system, the brand and every keep-or-bin call · Tools: Rhino 9, C#, Vizcom, Python, canvas and ffmpeg, built with Claude'],
- ['city-shells/',['img/sel__city-shells.webp',1800,1013],'City Shells · 12 Cities, One Roof','Computational design · Structure','A concrete shell found by a 169-shell Galapagos sweep, Nervi ribs on the moment lines, then the streets of 12 world cities as ribs, each one analysed in Karamba3D, and a lamp family made from the same geometry.','169 shells · 12 cities · live 3D city switch','Me: the Grasshopper definition, the Karamba analysis, the study and the design system · Tools: Rhino 9, Grasshopper, Karamba3D, Galapagos, Blender renders, built with Claude'],
- ['hestia-knit-nodes',['img/hk__hero.webp?v=4',1600,1000],'HESTIA × Knit Nodes','Art direction · CMF · Robotics','A soft-goods identity for a home humanoid, from concept and colourways to a data engine that picks the knit for every zone.','Concept · 3 colourways · 11 zones × 10 knits','Me: concept, CMF, the knit-selection rules, art direction · Tools: Blender, Python scripts written with Claude, Vizcom finish'],
- ['p11',['img/ta__key1.webp',2000,1333],'Nike Tuned Air','Nike · My last program','Technical manuals and tech packs for two of the first Tuned Air programs, a new digital method of making Nike Air.','Announced Nov 2026 · Air development time down 70% (Nike)','Me: the manuals and tech packs, end to end · Tools: Nike’s own CAD and documentation pipeline'],
- ['material-library',['img/ml__board_vz.webp',2000,1600],'Material Library','CMF · Material library','Twenty material samples: fifteen read from my prototype photos and rebuilt as physical swatches, five new families specified from scratch.','20 samples · 9 families · full CMF spec','Me: read and specified every material, built the rebuilds, picked 20 from nearly 90 Vizcom outputs · Tools: Blender, Python with Claude, Vizcom'],
- ['ohm/',['img/sel__ohm.webp',1800,1005],'OHM-01 Puffer High-Top','Concept · Footwear CMF','An unofficial women’s puffer high-top concept, taken through thirteen design rounds to a CMF lab: iridescent, reflective, glow-in-the-dark, ombre and bio-based finishes across seven colourways.','12 rounds · 7 colourways · CMF lab','Me: concept, CMF, every design decision across twelve rounds · Tools: Blender, Python with Claude, Vizcom'],
+ ['ohm/',['img/sel__ohm.webp',1800,1005],'OHM-01 Puffer High-Top','Concept · Footwear CMF','An unofficial women’s puffer high-top concept, taken through thirteen design rounds to a CMF lab: iridescent, reflective, glow-in-the-dark, ombre and bio-based finishes across seven colourways.','13 rounds · 7 colourways · CMF lab','Me: concept, CMF, every design decision across thirteen rounds · Tools: Blender, Python with Claude, Vizcom'],
  ['pantera/',['img/sel__pantera.webp',1760,902],'PANTERA Basketball Boot','Pattern engineering','A basketball boot patterned on a real last with Frank Jones’s method, from standard to flattened pieces.','Last to pattern · piece breakdown','Me: the pattern engineering on the last · Tools: Rhino, Python with Claude'],
+ ['p11',['img/ta__key1.webp',2000,1333],'Nike Tuned Air','Nike · My last program','Technical manuals and tech packs for two of the first Tuned Air programs, a new digital method of making Nike Air.','Announced Nov 2026 · Air development time down 70% (Nike)','Me: the manuals and tech packs, end to end · Tools: Nike’s own CAD and documentation pipeline'],
+ ['city-shells/',['img/sel__city-shells.webp',1800,1013],'City Shells · 12 Cities, One Roof','Computational design · Structure','A concrete shell found by a 169-shell Galapagos sweep, Nervi ribs on the moment lines, then the streets of 12 world cities as ribs, each one analysed in Karamba3D, and a lamp family made from the same geometry.','169 shells · 12 cities · live 3D city switch','Me: the Grasshopper definition, the Karamba analysis, the study and the design system · Tools: Rhino 9, Grasshopper, Karamba3D, Galapagos, Blender renders, built with Claude'],
+ ['material-library',['img/ml__board_vz.webp',2000,1600],'Material Library','CMF · Material library','Twenty material samples: fifteen read from my prototype photos and rebuilt as physical swatches, five new families specified from scratch.','20 samples · 9 families · full CMF spec','Me: read and specified every material, built the rebuilds, picked 20 from nearly 90 Vizcom outputs · Tools: Blender, Python with Claude, Vizcom'],
+ ['hestia-knit-nodes',['img/hk__hero.webp?v=4',1600,1000],'HESTIA × Knit Nodes','Art direction · CMF · Robotics','A soft-goods identity for a home humanoid, from concept and colourways to a data engine that picks the knit for every zone.','Concept · 3 colourways · 11 zones × 10 knits','Me: concept, CMF, the knit-selection rules, art direction · Tools: Blender, Python scripts written with Claude, Vizcom finish'],
+ ['robot-perforation/',['img/sel__robot-perforation.webp?v=6',1800,1013],'Robot Perforation · UNIT 1024','Robotics · Brand system','Every robot gets its own mark: a perforated identity generated per unit, a full design system, signage for the floor and two narrated films that explain how it sees.','2 films · 1 design system · on-site print kit','Me: the Rhino model, the mark system, the brand and every keep-or-bin call · Tools: Rhino 9, C#, Vizcom, Python, canvas and ffmpeg, built with Claude'],
  ['basecamp',['img/bc2__hero.webp',1800,1440],'BASECAMP Emergency Radio','Product concept · Documentation system','A hand-crank radio and lantern built to be repaired, documented end to end in my own manual system.','Product architecture · CMF · 8-chapter manual','Me: concept, industrial design, CMF, the manual · Tools: Blender, Python with Claude, Tinkercad, Arduino'],
  ['found-forms/',['img/sel__found-forms.webp',1800,1012],'Found Forms','Computational design · CMF','Eight objects found by a Grasshopper solver, not drawn: growth, relaxed shells, glass clusters, ripples and loops, each finished as a CMF study.','8 objects · 12 materials · viewport vs render','Me: every definition, the CMF and the Vizcom direction · Tools: Rhino 9, Grasshopper, Kangaroo, Anemone, Vizcom'],
  ['attractor-systems/',['img/sel__attractor-systems.webp',1800,1012],'Attractor Systems','Computational design · Fabrication','Distance as a design input: drilled halftone panels and a pavilion whose openings and columns follow a curve, snapped to real part sizes.','2 systems · live field · Gene Pool sizing','Me: the definitions, the fabrication logic and the renders · Tools: Rhino 9, Grasshopper, Vizcom']];
@@ -2776,18 +2832,18 @@ function home(){
   const media=f.doc?`<div class="media ${i%2?'bl-l':'tr-l'} fr-doc"><div class="pages">${CAPS.slice(0,4).map(c=>sil(c.p[0][0])).join('')}</div></div>`:`<div class="media ${i%2?'bl-l':'tr-l'}">${f.id==='basecamp'||f.isNew?'<span class="badge">New</span>':''}${im(img,f.t)}</div>`;
   return `<a class="fr${i%2?' rev':''}" href="${f.href||href(f.id)}">${media}<div class="fr-t"><p class="fr-k">${esc(f.k)}</p><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><ul class="tags">${f.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="go">Read the case study →</span></div></a>`}).join('');
  const lane=l=>`<div class="lane"><p class="lane-k">${l.k}</p><h3>${esc(l.t)}</h3><p class="lane-b">${esc(l.b)}</p><ul class="lane-p">${l.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="lane-e">See it in</p><div class="lane-l">${l.ev.map(([id,t])=>`<a href="${href(id)}">${esc(t)} →</a>`).join('')}</div></div>`;
- const heroImgs=[['img/hk__hero.webp?v=4',1600,1000],NK('p11').hero,BC.img.crop];
+ const heroImgs=[['ohm/img/dial/lv2.webp',800,1000],NK('p11').hero,['img/sel__pantera.webp',1760,902]];
  return nav()+`<main id="top">
  <section class="band dark rel stripey"><img class="stripes" src="img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap hero v19h">
   <div class="v19h-t">
-   <p class="avail">Available now · Senior individual contributor · Computational design, CMF &amp; design technology · Footwear, soft goods, wearables &amp; hardware · Remote (US) or Portland, OR</p>
+   <p class="avail">Available now · Footwear design &amp; development · CMF · Computational design · Portland, OR · Remote (US)</p>
    <h1 class="name">Henry Ortega</h1>
-   <p class="role">Footwear Innovation &amp; Computational Product Designer · Concept → Production</p>
-   <p class="lead">I take footwear and product innovation from concept to production. For 16 years at Nike I turned new footwear technology into the images, manuals and visual systems that more than 50 launches were built from, ending with Nike Tuned Air. Today I'm completing a Master in Parametric Design at Controlmad, using Rhino and Grasshopper to design parametric systems and take them through digital fabrication, and at Tigre Studio I make the whole picture myself: the concept, the colour and materials, the 3D and the system behind them. Bold, but buildable.</p>
+   <p class="role">Footwear Designer &amp; Developer <span class="rl-s">/ Computational design · CMF · Pattern engineering</span></p>
+   <p class="lead">I design and develop footwear from concept to production, and I use computational design to go faster and further. Sixteen years in footwear innovation at Nike gave me the factory side: the manuals, tech packs and CMF specs more than 50 launches were built from. At Tigre Studio I take a shoe from sketch to last to pattern to colourway in Rhino, Grasshopper and Blender. <b class="bng">Built, not generated.</b></p>
    <div class="ctas"><a class="btn inv" href="mailto:${EMAIL}">Email me</a><a class="btn" href="downloads/Henry-Ortega-Resume.pdf" download>Download résumé (PDF)</a><a class="btn" href="#selected">Selected work</a><a class="btn" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div>
    <div class="hero-soc"><span>Follow</span>${socials()}</div>
   </div>
-  <div class="v19h-m" aria-hidden="true"><a class="media tr-l a" href="#hestia-knit-nodes" tabindex="-1">${im(heroImgs[0],'')}</a><a class="media bl b" href="#p11" tabindex="-1">${im(heroImgs[1],'')}</a><a class="media tr c" href="#basecamp" tabindex="-1">${im(heroImgs[2],'')}</a></div>
+  <div class="v19h-m" aria-hidden="true"><a class="media tr-l a" href="ohm/" tabindex="-1">${im(heroImgs[0],'')}<span class="ptag"><b>FW-01</b>OHM-01 · Warmth dial</span></a><a class="media bl b" href="#p11" tabindex="-1">${im(heroImgs[1],'')}<span class="ptag"><b>FW-03</b>Tuned Air · Tech packs</span></a><a class="media tr c" href="pantera/" tabindex="-1">${im(heroImgs[2],'')}<span class="ptag"><b>FW-02</b>PANTERA · Pattern on the last</span></a></div>
   <div class="stats v19s"><div><b>16+</b><span>Years concept to production</span></div><div><b>50+</b><span>Launches built from my visual systems</span></div><div><b>5,000+</b><span>Pages art-directed and drawn</span></div><div><b>10</b><span>Programs, concept to factory floor</span></div></div>
  </div>${lines()}</section>
  <section class="band dark rpf" aria-labelledby="rpf-h"><div class="wrap rpf-g">
@@ -2804,19 +2860,27 @@ function home(){
  <span class="spectrum thin"></span>
 
  <section id="selected" class="band light section"><div class="wrap">
-  <p class="eyebrow">Selected Work · Start here</p><h2 class="sh-title">SIX PROJECTS, TWO MINUTES</h2><p class="sh-sub">The fastest way to see what I do. Each card says what I did and what the tools did.</p>
-  <div class="sel6">${SEL6.map((x,i)=>`<a class="sel-c${i<2||i>=6?' big':''}" href="${x[0].endsWith('/')?x[0]:'#'+x[0]}"><div class="media ${i%2?'bl':'tr'}">${im(x[1],x[2])}</div><p class="kind">${x[3]}</p><h3>${esc(x[2])}</h3><p>${esc(x[4])}</p><p class="sel-o">${esc(x[5])}</p>${x[6]?`<p class="sel-d">${esc(x[6])}</p>`:''}</a>`).join('')}</div>
+  <p class="eyebrow">Selected Work · Start here</p><h2 class="sh-title">FOOTWEAR FIRST, THEN THE SYSTEMS BEHIND IT</h2><p class="sh-sub">Ten projects, filed like parts. Each card says what I did and what the tools did.</p>
+  <div class="self" role="group" aria-label="Filter selected work">${SELF.map(([k,t],i)=>`<button type="button" data-f="${k}" aria-pressed="${i?'false':'true'}">${t}<i>${k==='all'?SEL6.length:SEL6.filter(x=>SELX[x[0]][1].includes(k)).length}</i></button>`).join('')}</div>
+  <div class="sel6">${SEL6.map((x,i)=>`<a class="sel-c${i<2||i>=6?' big':''}" data-d="${SELX[x[0]][1].join(' ')}" href="${x[0].endsWith('/')?x[0]:'#'+x[0]}"><div class="media ${i%2?'bl':'tr'}">${im(x[1],x[2])}</div><p class="pcode"><b>${SELX[x[0]][0]}</b>${x[3]}</p><h3>${esc(x[2])}</h3><p>${esc(x[4])}</p><p class="sel-o">${esc(x[5])}</p>${x[6]?`<p class="sel-d">${esc(x[6])}</p>`:''}</a>`).join('')}</div>
  </div></section>
 
- <section id="pov" class="band light section"><div class="wrap">
-  <p class="eyebrow">Point Of View · How I work</p><h2 class="sh-title">THREE RULES I WORK BY</h2><p class="sh-sub">What a team gets with me on it</p>
-  <div class="pov">${[
-   ['01','CLARITY FIRST','If a factory, a buyer or a customer has to work to understand it, the design isn\'t finished. Sixteen years of manuals taught me to make the complex obvious, then make it beautiful.',[['documentation','The manual library'],['basecamp','BASECAMP manual']]],
-   ['02','SYSTEMS, NOT ONE-OFFS','Every project ships with the rules behind it: a colour and material spec, a type system, a parametric model, so the next hundred pieces stay on brand without me in the room.',[['standard-play','Standard Play'],['material-library','Material Library']]],
-   ['03','TECHNICAL, BUT FUN','Precise enough for engineering, playful enough to stop the scroll: hot accent colour, technical micro-type, knurled hardware, grid backdrops.',[['one-object-eight-styles','One Object · Eight Styles'],['hestia','HESTIA']]]
-  ].map(([n,t,b,ev])=>`<div class="pov-c"><b>${n}</b><h3>${t}</h3><p>${b}</p><div class="lane-l">${ev.map(([id,x])=>`<a href="${href(id)}">${x} →</a>`).join('')}</div></div>`).join('')}</div>
-  <div class="tools"><span>Tools</span><ul><li>Rhino 9</li><li>Grasshopper 2</li><li>Blender · KeyShot</li><li>Adobe Creative Cloud</li><li>Figma</li><li>Python</li><li>Claude · ComfyUI</li><li>Smartsheet · Airtable</li></ul></div>
+
+ <section id="system" class="band dark section tsys" aria-labelledby="tsys-h"><span id="pov"></span><div class="wrap">
+  <p class="eyebrow">The Tigre System · How to read this portfolio</p><h2 class="sh-title" id="tsys-h">BUILT, NOT GENERATED.</h2><p class="sh-sub">My studio's identity is a working spec. Every part of it says something about how I'll work on your team.</p>
+  <div class="tsys-g">
+   <div class="tsys-v"><svg class="tsys-t" viewBox="-7 -7 40 42" role="img" aria-label="The Tigre Studio T drawn on its 24 by 28 unit grid, with dimensions: a 7.5 unit stem, a 7 unit bar and one 3.25 unit radius"><g class="g"><line x1="0" y1="0" x2="0" y2="28"/><line x1="1" y1="0" x2="1" y2="28"/><line x1="2" y1="0" x2="2" y2="28"/><line x1="3" y1="0" x2="3" y2="28"/><line x1="4" y1="0" x2="4" y2="28"/><line x1="5" y1="0" x2="5" y2="28"/><line x1="6" y1="0" x2="6" y2="28"/><line x1="7" y1="0" x2="7" y2="28"/><line x1="8" y1="0" x2="8" y2="28"/><line x1="9" y1="0" x2="9" y2="28"/><line x1="10" y1="0" x2="10" y2="28"/><line x1="11" y1="0" x2="11" y2="28"/><line x1="12" y1="0" x2="12" y2="28"/><line x1="13" y1="0" x2="13" y2="28"/><line x1="14" y1="0" x2="14" y2="28"/><line x1="15" y1="0" x2="15" y2="28"/><line x1="16" y1="0" x2="16" y2="28"/><line x1="17" y1="0" x2="17" y2="28"/><line x1="18" y1="0" x2="18" y2="28"/><line x1="19" y1="0" x2="19" y2="28"/><line x1="20" y1="0" x2="20" y2="28"/><line x1="21" y1="0" x2="21" y2="28"/><line x1="22" y1="0" x2="22" y2="28"/><line x1="23" y1="0" x2="23" y2="28"/><line x1="24" y1="0" x2="24" y2="28"/><line x1="0" y1="0" x2="24" y2="0"/><line x1="0" y1="1" x2="24" y2="1"/><line x1="0" y1="2" x2="24" y2="2"/><line x1="0" y1="3" x2="24" y2="3"/><line x1="0" y1="4" x2="24" y2="4"/><line x1="0" y1="5" x2="24" y2="5"/><line x1="0" y1="6" x2="24" y2="6"/><line x1="0" y1="7" x2="24" y2="7"/><line x1="0" y1="8" x2="24" y2="8"/><line x1="0" y1="9" x2="24" y2="9"/><line x1="0" y1="10" x2="24" y2="10"/><line x1="0" y1="11" x2="24" y2="11"/><line x1="0" y1="12" x2="24" y2="12"/><line x1="0" y1="13" x2="24" y2="13"/><line x1="0" y1="14" x2="24" y2="14"/><line x1="0" y1="15" x2="24" y2="15"/><line x1="0" y1="16" x2="24" y2="16"/><line x1="0" y1="17" x2="24" y2="17"/><line x1="0" y1="18" x2="24" y2="18"/><line x1="0" y1="19" x2="24" y2="19"/><line x1="0" y1="20" x2="24" y2="20"/><line x1="0" y1="21" x2="24" y2="21"/><line x1="0" y1="22" x2="24" y2="22"/><line x1="0" y1="23" x2="24" y2="23"/><line x1="0" y1="24" x2="24" y2="24"/><line x1="0" y1="25" x2="24" y2="25"/><line x1="0" y1="26" x2="24" y2="26"/><line x1="0" y1="27" x2="24" y2="27"/><line x1="0" y1="28" x2="24" y2="28"/></g><path class="t" d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/><g class="dm"><path d="M0 -3.2H24M0 -4.2V-2.2M24 -4.2V-2.2"/><path d="M8.25 31.2H15.75M8.25 30.2V32.2M15.75 30.2V32.2"/><path d="M27.2 0V7M26.2 0H28.2M26.2 7H28.2"/><path d="M-3.2 0V28M-4.2 0H-2.2M-4.2 28H-2.2"/><circle cx="20.75" cy="3.25" r="3.25"/></g><g class="dt"><text x="12" y="-4.4">24</text><text x="12" y="34.4">7.5</text><text x="29" y="4.1" text-anchor="start">7</text><text x="-4.4" y="14.5" text-anchor="end">28</text><text x="25.6" y="-1.2" text-anchor="start" class="o">R 3.25</text></g></svg><p class="tsys-cap"><b>TS-00</b>The T · drawn on a 24 × 28 grid · hover to measure</p></div>
+   <ol class="tsys-l">
+    <li><span class="k">01 · The T · 24 × 28 grid</span><h3>EVERY LINE IS A NUMBER</h3><p>The mark is drawn like a part: a 7.5-unit stem, a 7-unit bar, one soft corner. It's how I draw shoes too, so a factory, a pattern maker or an engineer can build from it without asking.</p><a href="#documentation">See the manuals and tech packs →</a></li>
+    <li><span class="k">02 · The stripe · 11 stops, mirrored</span><i class="spectrum thin tsys-sp"></i><h3>ONE SPECTRUM, HELD IN BALANCE</h3><p>Concept on one end, production on the other, mirrored around the middle. Sketch to last to pattern to colourway, footwear to code: I work across the whole stripe, not just one end.</p><a href="pantera/">See a pattern taken from the last →</a></li>
+    <li><span class="k">03 · Tigre Orange · once per surface</span><i class="tsys-sw" aria-hidden="true"><u></u><u></u><u></u><u></u></i><h3>CLARITY FIRST</h3><p>Ink and paper do the work. Orange is the one signal, used once, on the thing that matters. That's the CMF rule I bring to a colourway and the hierarchy rule I bring to a page.</p><a href="ohm/">See seven colourways in a CMF lab →</a></li>
+    <li><span class="k">04 · Part codes · FW · CM · CD · RB · ID</span><p class="tsys-codes"><b>FW</b>Footwear<b>CM</b>CMF<b>CD</b>Computational<b>RB</b>Robotics<b>ID</b>Product</p><h3>SYSTEMS, NOT ONE-OFFS</h3><p>Every project here is filed like a part, so you can pull exactly what your team needs. Each one ships with the rules behind it, so the next hundred pieces stay on brand without me in the room.</p><a href="#selected">Filter the work →</a></li>
+   </ol>
+  </div>
+  <div class="tools tsys-tools"><span>Tools</span><ul><li>Rhino 9</li><li>Grasshopper 2</li><li>Blender · KeyShot</li><li>Adobe Creative Cloud</li><li>Figma</li><li>Python</li><li>Claude · ComfyUI</li><li>Smartsheet · Airtable</li></ul></div>
+  <div class="tsys-cta"><a class="btn inv" href="#tigre-studio-brand">Open the 30-page brand book</a><a class="btn" href="downloads/Tigre-Studio-Brand-Book.pdf" download>Download it (PDF)</a></div>
  </div></section>
+
 
  <section id="nike" class="band light section"><div class="wrap">
   <p class="eyebrow">Nike · 2010 – 2026</p><h2 class="sh-title">Ten Programs, Concept To Factory Floor</h2><p class="sh-sub">Ten product programs, including powered hardware with Hyperice · my role on each</p>
@@ -5727,7 +5791,7 @@ function route(){
  if(location.hash==='#work')history.replaceState(null,'','#product');
  {const ext={'city-shells':'city-shells/','robot-perforation':'robot-perforation/','ohm-01':'ohm/','ohm':'ohm/','pantera':'pantera/','found-forms':'found-forms/','attractor-systems':'attractor-systems/'}[location.hash.slice(1)];if(ext){location.replace(ext);return}}
  const h0=location.hash.slice(1)==='grimlotch-peak'?'rise':location.hash.slice(1), sub=h0==='bm-flip'?'basecamp-manual':/^fg-/.test(h0)?'figures-index':'', h=sub||h0, app=document.getElementById('app');
- let i, html=null, title='Henry Ortega · Computational Product Designer · Footwear, Soft Goods & Wearables';
+ let i, html=null, title='Henry Ortega · Footwear Designer & Developer · Tigre Studio';
  if((i=GAMES.findIndex(g=>g.id===h))>=0){html=gamePage(i);title=GAMES[i].title+' · Henry Ortega'}
  else if(h===CB.id){html=cookbookPage();title='Fold / Bake · Henry Ortega'}
  else if(h===GB2.id){html=gb2Page();title='The Sorting Tray · Brick by Brick Vol. 02 · Henry Ortega'}
@@ -5778,4 +5842,9 @@ addEventListener('hashchange',route); route();
 {let moved=false;const mark=()=>moved=true;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,mark,{once:true,passive:true}));const reland=()=>{if(moved)return;const h=location.hash.slice(1),t=h&&h!=='top'&&document.getElementById(h);if(t&&document.getElementById('app').dataset.view==='home')t.scrollIntoView({behavior:'instant',block:'start'})};addEventListener('load',()=>{reland();setTimeout(reland,400);setTimeout(reland,1500)});document.fonts&&document.fonts.ready.then(reland)}
 </script>
 
-</body></html>
+<script>
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.self button');if(!b)return;var f=b.getAttribute('data-f'),wrap=b.parentNode,grid=wrap.nextElementSibling;
+[].forEach.call(wrap.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+grid.classList.toggle('flt',f!=='all');
+[].forEach.call(grid.querySelectorAll('.sel-c'),function(c){var on=f==='all'||(' '+c.getAttribute('data-d')+' ').indexOf(' '+f+' ')>-1;c.hidden=!on;if(on){c.style.animation='none';void c.offsetWidth;c.style.animation=''}});});})();
+</script></body></html>

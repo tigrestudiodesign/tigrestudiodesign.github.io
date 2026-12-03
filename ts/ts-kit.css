@@ -1,0 +1,29 @@
+/* Tigre System kit v2 · shared across every project page */
+.tsk-m{display:inline-block;width:.86em;height:1em;vertical-align:-.12em;margin-right:.42em;flex:none}
+.tsk-m path{fill:#FF5A1F}
+.tsk-code{display:inline-block;font:700 10px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#FF5A1F;border:1px solid #FF5A1F;padding:3px 5px;margin-left:.6em;vertical-align:.12em;text-transform:uppercase}
+.tsk{--i:#0B0B0C;--p:#F2EEE6;--o:#FF5A1F;background:var(--i);color:var(--p);font:15px/1.4 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;position:relative;border-top:1px solid rgba(242,238,230,.14)}
+.tsk::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#59c0e6,#0036f9 20%,#e50000 36.5%,#ffb000 50%,#e50000 63.5%,#0036f9 80%,#59c0e6)}
+.tsk-w{max-width:1440px;margin:0 auto;padding:40px clamp(16px,4vw,64px) 36px;background-image:radial-gradient(rgba(242,238,230,.08) 1px,transparent 1px);background-size:24px 24px}
+.tsk-k{font:600 10.5px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8c8c8c;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.tsk-k b{color:var(--o)}
+.tsk-h{font:800 clamp(30px,4.4vw,60px)/.95 "Inter Display","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:14px 0 0}
+.tsk-h i{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0;color:var(--o)}
+.tsk-n{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.tsk-n a{display:block;text-decoration:none;color:var(--p);border:1px solid rgba(242,238,230,.22);padding:16px 18px;transition:border-color .2s,background .2s}
+.tsk-n a:hover{border-color:var(--o);background:rgba(255,90,31,.07)}
+.tsk-n small{display:block;font:600 10px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8c8c8c}
+.tsk-n small b{color:var(--o);margin-right:8px}
+.tsk-n strong{display:block;font:800 clamp(17px,1.7vw,22px)/1.1 "Inter Display","Inter","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin-top:10px;letter-spacing:-.01em}
+.tsk-n a.nx{text-align:right}
+.tsk-r{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;align-items:center;font:600 11px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.tsk-r a{color:var(--p);text-decoration:none;border-bottom:1px solid var(--o);padding-bottom:3px}
+.tsk-r a:hover{color:var(--o)}
+.tsk-r a.cta{background:var(--o);color:var(--i);border:0;padding:9px 12px}
+.tsk-r a.cta:hover{background:var(--p);color:var(--i)}
+.tsk-r span{color:#8c8c8c;margin-left:auto}
+@media (max-width:640px){.tsk-n{grid-template-columns:1fr}.tsk-n a.nx{text-align:left}.tsk-r span{margin-left:0;width:100%}}
+@media print{.tsk{display:none}}
+[data-ts-brand] .knurl{display:none!important}
+.tsk-tog{font:700 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#FF5A1F;background:transparent;border:1px solid #FF5A1F;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;flex:none}
+.tsk-tog:hover{background:#FF5A1F;color:#0B0B0C}
