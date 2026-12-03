@@ -1744,6 +1744,24 @@ a:focus-visible{outline-color:var(--or)}
  .hk-flow li:not(:last-child)::before{right:auto;left:20px;top:auto;bottom:-19px;border:5px solid transparent;border-top:6px solid #FF5A1F;border-bottom:0}
  .hk-join{display:none}.hk-flow li.join .hk-io::after{content:' · THE JOIN'}}
 .hk-two{display:grid;grid-template-columns:1fr 60px 1fr;gap:20px;align-items:center;margin-top:28px}.hk-src{display:block;text-decoration:none;color:inherit;border:1px solid rgba(0,0,0,.15);padding:14px}.hk-src img{display:block;width:100%;height:220px;object-fit:cover}.hk-src small{display:block;font:11px var(--mono);letter-spacing:.08em;color:#FF5A1F;margin:12px 0 4px}.hk-src h3{font-family:var(--head);text-transform:uppercase;margin:0 0 6px}.hk-src p{margin:0}.hk-plus{font:900 64px var(--display);color:#FF5A1F;text-align:center}
+.hk-cds{margin-top:28px;border-top:1px solid rgba(242,238,230,.25);padding-top:14px}
+.hk-cds-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 11px var(--mono);letter-spacing:.08em;color:#FF5A1F;margin:0 0 14px}.hk-cds-h span+span{color:#F2EEE6}
+.hk-cdl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.hk-cd{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;cursor:pointer;border:1px solid rgba(242,238,230,.16);border-top:3px solid rgba(242,238,230,.22);background:rgba(242,238,230,.03);color:#F2EEE6;transition:border-color .15s,background .15s}
+.hk-cd.on{border-top-color:#FF5A1F}.hk-cd:hover{background:rgba(242,238,230,.07)}.hk-cd:focus-visible{outline:2px solid #FF5A1F;outline-offset:2px}
+.hk-cd[aria-pressed="true"]{border-color:#FF5A1F;background:rgba(255,90,31,.10)}
+.hk-cd-i{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:#151517}.hk-cd-i img{display:block;width:100%;height:100%;object-fit:cover}
+.hk-cd:not(.on) .hk-cd-i img{filter:grayscale(1) brightness(.62)}
+.hk-cd-i em{position:absolute;left:0;top:0;font:700 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;background:#0B0B0C;color:#F2EEE6;padding:5px 6px}.hk-cd.on .hk-cd-i em{background:#FF5A1F;color:#0B0B0C}
+.hk-cd-n{display:block;padding:10px 10px 0;font:800 15px/1.15 var(--sans,inherit);letter-spacing:-.005em;text-transform:uppercase}
+.hk-cd-m{display:flex;justify-content:space-between;gap:6px;padding:6px 10px 0;font:10.5px/1 var(--mono);letter-spacing:.06em;opacity:.7;font-variant-numeric:tabular-nums}
+.hk-cd-b{display:block;margin:7px 10px 0;height:3px;background:rgba(242,238,230,.12)}.hk-cd-b i{display:block;height:100%;background:#F2EEE6}.hk-cd.on .hk-cd-b i{background:#FF5A1F}
+.hk-cd-s{display:block;padding:10px 10px 12px;margin-top:auto;font:11.5px/1.4 var(--mono);color:rgba(242,238,230,.78)}.hk-cd-s b{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:4px;color:rgba(242,238,230,.55)}.hk-cd.on .hk-cd-s b{color:#FF5A1F}
+.hk-cds-f{font:11px/1.5 var(--mono);color:rgba(242,238,230,.6);margin:12px 0 0;max-width:820px}
+.hk-mx .col-on{box-shadow:inset 2px 0 0 #FF5A1F,inset -2px 0 0 #FF5A1F}.hk-mx thead th.col-on{color:#FF5A1F}
+@media (max-width:1100px){.hk-cdl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (max-width:640px){.hk-cdl{grid-template-columns:1fr;gap:8px}.hk-cd{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:12px}
+ .hk-cd-i{grid-row:1/-1;aspect-ratio:auto;height:100%;min-height:96px}.hk-cd-n{padding:10px 10px 0 0;font-size:14px}.hk-cd-m{padding:5px 10px 0 0;justify-content:flex-start;gap:12px}.hk-cd-b{margin:6px 10px 0 0}.hk-cd-s{padding:8px 10px 10px 0;font-size:11px}}
 .hk-mx-wrap{overflow-x:auto;margin-top:28px;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(242,238,230,.25)}
 @media (max-width:900px){.hk-mx-wrap::before{content:"SWIPE THE MATRIX →";display:block;font:700 11px var(--mono);letter-spacing:.08em;color:#FF5A1F;margin:8px 0;position:sticky;left:0}}
 .hk-mx{border-collapse:separate;border-spacing:0;width:100%;min-width:1040px;font:12px/1 var(--mono);font-variant-numeric:tabular-nums;color:#F2EEE6}
@@ -2955,6 +2973,20 @@ function hknTable(sel,L){
  <thead><tr><th scope="col" class="hm-z">Zone<small>Job</small></th><th scope="col" class="hm-dm">Demand<small>Stretch asked</small></th>${K.map(k=>`<th scope="col">${HKN.names[k]}<small>Rated ${KB[k][1]}%</small></th>`).join('')}<th scope="col" class="hm-sel">Selected<small>Knit · use</small></th></tr></thead><tbody>
  ${sel.map(([z,d,job,pick,gus],r)=>{const grp=job==='flex'?'Flex joints':'Cover · brace · grip · open',sep=grp!==last;last=grp;const u=hknUtil(d,pick);
   return `${sep?`<tr class="hm-grp"><th colspan="${K.length+3}">${grp}</th></tr>`:''}<tr data-r="${r}"><th scope="row" class="hm-z">${z}<small>${job}</small></th><td class="hm-dm"><span>${d}%</span><i style="width:${Math.min(100,d/1.5)}%"></i></td>${K.map(k=>cell(hknUtil(d,k),k===pick,k===gus)).join('')}<td class="hm-sel"><b>${HKN.names[pick]}</b> ${u}%${gus?`<small>+ ${HKN.names[gus]} gusset</small>`:job==='flex'&&u>L?'<small>pleated</small>':''}</td></tr>`}).join('')}</tbody></table>`}
+const hknCands=(sel,L)=>{const K=Object.keys(KB),fx=sel.filter(r=>r[2]==='flex');let used=0;
+ const cards=K.map((k,j)=>{const at=sel.filter(r=>r[3]===k).map(r=>r[0]),gu=sel.filter(r=>r[4]===k).map(r=>r[0]+' gusset'),on=at.length+gu.length>0;if(on)used++;
+  let st;if(on)st=`<b>WORN AT</b>${[...at,...gu].join(' · ')}`;
+  else{const pass=fx.filter(r=>hknUtil(r[1],k)<=L);
+   if(!pass.length)st=`<b>OUT · TOO STIFF</b>Rated ${KB[k][1]} %: over the ${L} % line at all ${fx.length} flex joints`;
+   else{const r=pass.find(r=>hknUtil(r[1],r[3])<=L)||pass[0],p=r[3];
+    st=KB[k][3]<KB[p][3]?`<b>OUT · LESS DENSE</b>Passes ${pass.length} of ${fx.length} flex joints, but knits ${KB[k][3]} rounds per sleeve to ${HKN.names[p]}’s ${KB[p][3]}`
+     :`<b>OUT · RUNS HOTTER</b>Ties ${HKN.names[p]} at ${KB[k][3]} rounds, but rated ${KB[k][1]} % vs ${KB[p][1]} %: ${hknUtil(r[1],k)} % vs ${hknUtil(r[1],p)} % at the ${r[0].toLowerCase()}`}}
+  return `<li><button type="button" class="hk-cd${on?' on':''}" data-k="${k}" aria-pressed="false" aria-label="${HKN.names[k]}: ${on?'in use':'not used'}. Show its column in the matrix"><span class="hk-cd-i">${im(['img/kn__lib_'+k+'.webp',900,900],HKN.names[k]+' knit swatch')}<em>K${n2(j)}</em></span><span class="hk-cd-n">${HKN.names[k]}</span><span class="hk-cd-m"><span>RATED ${KB[k][1]} %</span><span>${KB[k][3]} RNDS</span></span><span class="hk-cd-b" aria-hidden="true"><i style="width:${Math.min(100,KB[k][1]/1.6)}%"></i></span><span class="hk-cd-s">${st}</span></button></li>`}).join('');
+ return {used,cards}};
+function hknCandBlock(){const c=hknCands(hknRun(85),85);
+ return `<div class="hk-cds"><p class="hk-cds-h"><span>THE TEN CANDIDATES · FROM KNIT NODES</span><span id="hkCdN">${c.used} OF 10 IN USE AT 85 %</span></p>
+ <ol class="hk-cdl" id="hkCd">${c.cards}</ol>
+ <p class="hk-cds-f">Rated = the stretch Knit Nodes measured for each knit on its robotic X-joint. Rnds = rounds per sleeve: on a moving joint the engine takes the most rounds, the densest closed knit, under the line. Tap a knit to find its column in the matrix.</p></div>`}
 function hknMatrix(){
  return `<div class="hk-rule" role="group" aria-labelledby="hkRuleL">
   <div class="hk-rule-h"><span class="hk-rule-t" id="hkRuleL">MOVE THE RULE</span><span class="hk-rule-s">The engine re-runs on every step: same Knit Nodes table, same HESTIA joints, your limit</span></div>
@@ -2965,12 +2997,15 @@ function hknMatrix(){
  <div class="hk-mx-wrap" id="hkMx">${hknTable(HKN.sel,85)}</div>
  <div class="hk-note" id="hkNote" aria-live="polite"></div>
  <div class="hm-key"><span><b class="k-ok"></b><i id="hkK1">Within the 85 % rule</i> <em>(darker = more relaxed)</em></span><span><b class="k-lim"></b><i id="hkK2">85–100 % · at limit</i></span><span><b class="k-ov"></b>Over 100 % · overstretched</span><span><b class="k-pick"></b>Chosen knit</span><span><b class="k-gus"></b>Lace gusset</span></div>`}
-function mountHKN(){const w=document.getElementById('hkMx');if(!w)return;const n=document.getElementById('hkNote'),inp=document.getElementById('hkRule'),o=document.getElementById('hkRuleO'),f=document.getElementById('hkRuleF'),dd=document.getElementById('hkRuleD');
+function mountHKN(){const w=document.getElementById('hkMx');if(!w)return;const cdl=document.getElementById('hkCd'),cdn=document.getElementById('hkCdN');let colK=null;
+ const hl=()=>{const j=colK?Object.keys(KB).indexOf(colK)+3:0;w.querySelectorAll('.col-on').forEach(x=>x.classList.remove('col-on'));if(j)w.querySelectorAll(`thead tr>:nth-child(${j}),tbody tr[data-r]>:nth-child(${j})`).forEach(x=>x.classList.add('col-on'));cdl&&cdl.querySelectorAll('.hk-cd').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===colK?'true':'false'))};
+ const bindCd=()=>cdl&&cdl.querySelectorAll('.hk-cd').forEach(b=>b.addEventListener('click',()=>{colK=colK===b.dataset.k?null:b.dataset.k;hl();if(colK){const c=w.querySelector('thead .col-on');if(c){const wr=w.getBoundingClientRect(),cr=c.getBoundingClientRect();if(cr.left<wr.left+130||cr.right>wr.right)w.scrollLeft+=cr.left-wr.left-140}const r=w.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}));const n=document.getElementById('hkNote'),inp=document.getElementById('hkRule'),o=document.getElementById('hkRuleO'),f=document.getElementById('hkRuleF'),dd=document.getElementById('hkRuleD');
  let sel=HKN.sel,L=85,cur=3,hold=0;const base=hknRun(85);
  const show=r=>{cur=r;const[z,d,job,pick,gus,note,pinch,pl]=sel[r];w.querySelectorAll('tbody tr[data-r]').forEach((x,i)=>x.classList.toggle('on',i===r));
   n.innerHTML=`<b>${z.toUpperCase()}</b> needs ${d}% → <b>${HKN.names[pick]}</b> at ${hknUtil(d,pick)}% of its stretch${gus?` + <b>${HKN.names[gus]} gusset</b>`:''}${pl?` · ${pl} pleats`:''}${pinch!=null?` · pinch margin ${pinch} mm`:''}<span>${note}</span>`};
  const bind=()=>w.querySelectorAll('tbody tr[data-r]').forEach((x,i)=>{x.addEventListener('click',()=>show(i));x.addEventListener('mouseenter',()=>{if(Date.now()>hold)show(i)})});
  const run=v=>{L=+v;sel=hknRun(L);const sx=w.scrollLeft;w.innerHTML=hknTable(sel,L);w.scrollLeft=sx;bind();show(cur);
+  if(cdl){const c=hknCands(sel,L);cdl.innerHTML=c.cards;cdn.textContent=`${c.used} OF 10 IN USE AT ${L} %`;bindCd()}hl();
   o.textContent=L+' %';inp.setAttribute('aria-valuetext',L+' percent');inp.style.setProperty('--p',((L-60)/40*100)+'%');
   document.getElementById('hkK1').textContent=`Within the ${L} % rule`;document.getElementById('hkK2').textContent=L<100?`${L}–100 % · at limit`:'At limit';
   const fx=sel.filter(r=>r[2]==='flex'),flat=fx.filter(r=>hknUtil(r[1],r[3])<=L).length,gus=sel.filter(r=>r[4]).length,knits=new Set(sel.flatMap(r=>[r[3],r[4]]).filter(Boolean)).size;
@@ -3004,6 +3039,7 @@ function hknPage(){
  </div></section>
 
  <section class="band dark section" style="padding-top:0"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Selection Matrix</h2><p class="sh-sub">${S.length} zones × 10 knits / Each cell: % of a knit's rated stretch the zone would use / Rule: densest closed knit at or under the limit (85 % ships)</p>
+  ${hknCandBlock()}
   ${hknMatrix()}
  </div></section>
 

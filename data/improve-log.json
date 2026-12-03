@@ -674,5 +674,15 @@
    "index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-03",
+  "project": "hestia-knit-nodes",
+  "change": "THE TEN CANDIDATES strip added above the selection matrix: all ten Knit Nodes swatches (K01-K10) with rated stretch, rounds per sleeve and a verdict computed live by the same engine: WORN AT (zones and gussets) for the five knits in use, and for the five left out the reason it lost (OUT · LESS DENSE, OUT · RUNS HOTTER, OUT · TOO STIFF with the real numbers). Unused swatches go grey. Moving the rule slider re-runs the verdicts (e.g. 74 %: garter comes in at the knee, 6 of 10 in use). Tapping a knit outlines its column in the matrix and scrolls it into view. 5 across on desktop, a compact list on phones; no overflow at 390.",
+  "files": [
+   "index.html",
+   "data/improve-log.json",
+   "tools/image_map.json"
+  ]
  }
 ]
