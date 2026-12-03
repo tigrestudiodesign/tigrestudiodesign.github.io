@@ -125,5 +125,5 @@ html[data-theme=light] .cmf td{color:#1d1d20;border-bottom-color:#d6d2ca}
 html[data-theme=light] .rel a{background:#ebe8e1;border-color:#d6d2ca}
 html[data-theme=light] .rel p{color:#3d3d42}
 html[data-theme=light] .hero-img,html[data-theme=light] .shot{background:#e2ded6}
-html[data-theme=light] [style*="background:#111113"] h3{color:#f4f2ee}
+html[data-theme=light] [style*="background:#111113"] h3{color:#f4f2ee!important}
 html[data-theme=light] .rel a,html[data-theme=light] .rel h3{color:var(--ink)}
