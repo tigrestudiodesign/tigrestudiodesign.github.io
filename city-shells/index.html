@@ -125,6 +125,66 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .vleg .rmp em{font-style:normal}.vleg .rmp .hi{text-align:right}
 .vleg small{display:block;margin-top:10px;font-size:11px;line-height:1.5;color:var(--mut)}
 @media(max-width:960px){.vleg{grid-column:auto;margin-top:0}}
+
+/* steps */
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:s}
+.steps a{display:grid;gap:4px;border:1px solid var(--line);background:var(--card);padding:14px 16px;color:var(--fg);text-decoration:none;position:relative;transition:border-color .2s,transform .2s}
+.steps a:hover{border-color:var(--hot);transform:translateY(-2px)}
+.steps li:not(:last-child) a::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--hot);font:700 16px JB;z-index:1}
+.steps .sn{font:700 11px JB;letter-spacing:.14em;color:var(--hot)}
+.steps b{font-family:ID;font-size:36px;line-height:1}
+.steps span:last-child{font-size:13px;color:var(--mut);line-height:1.4}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps li:not(:last-child) a::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+/* replay */
+.replay{float:right;margin:-4px 0 8px;font:700 11px JB;letter-spacing:.12em;padding:7px 11px;border:1px solid var(--hot);background:transparent;color:var(--hot);cursor:pointer}
+.replay:hover{background:var(--hot);color:var(--ink-on-hot)}
+.sweepbar{clear:both;font:700 11px JB;letter-spacing:.1em;color:var(--mut);min-height:16px;margin-bottom:6px}
+.sweepbar b{color:var(--hot)}
+#heat .c{transition:opacity .25s,transform .25s}
+#heat.run .c{opacity:.08}
+#heat.run .c.on{opacity:1}
+#heat .c.scan{transform:scale(1.25);z-index:2;box-shadow:0 0 0 2px var(--hot)}
+#heat .c.best.win{animation:win 1s ease 3}
+@keyframes win{50%{transform:scale(1.35);box-shadow:0 0 0 3px var(--hot),0 0 20px var(--hot)}}
+/* race */
+.race{margin:36px 0 28px}
+#raceSvg{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
+#raceSvg .ax{stroke:var(--line)}#raceSvg .gl{stroke:var(--line);stroke-dasharray:2 4}
+#raceSvg text{fill:var(--mut);font:10px JB;letter-spacing:.08em}
+#raceSvg .lbl{fill:var(--fg);font:700 11px JB;pointer-events:none}
+#raceSvg .dot{cursor:pointer;transition:transform .7s cubic-bezier(.2,.9,.3,1.3),opacity .5s;transform-box:fill-box;transform-origin:center}
+#raceSvg .dot circle{fill:var(--hot);fill-opacity:.85;stroke:var(--bg);stroke-width:2}
+#raceSvg .dot:hover circle,#raceSvg .dot:focus circle{fill:var(--sky)}
+#raceSvg .dot.cur circle{stroke:var(--fg);stroke-width:2.5}
+.race-note{font-size:13px;color:var(--mut);margin-top:6px}.race-note b{color:var(--hot);font:700 12px JB;letter-spacing:.1em}
+
+/* city lamp */
+.lampx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
+.lx-stage{position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#17171b,#09090b 75%);aspect-ratio:1}
+:root[data-theme=light] .lx-stage{background:radial-gradient(ellipse at 50% 40%,#2a2a2e,#141416 75%)}
+#lampCv{width:100%;height:100%;display:block}
+.lx-name{position:absolute;left:16px;top:14px;font:900 30px ID;color:#F4F1E9;letter-spacing:0}
+.lx-view{position:absolute;right:14px;bottom:12px;font:700 10px JB;letter-spacing:.14em;color:#8C8A84}
+.lx-ctl{border:1px solid var(--line);background:var(--card);padding:20px}
+.lx-cities{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 16px}
+.lx-cities button{font:700 10.5px JB;letter-spacing:.08em;padding:9px 4px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.lx-cities button:hover{border-color:var(--hot)}
+.lx-cities button[aria-checked=true]{background:var(--hot);border-color:var(--hot);color:var(--ink-on-hot)}
+.lx-row{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.lx-pow{font:700 12px JB;letter-spacing:.12em;padding:12px 16px;border:1px solid var(--hot);background:var(--hot);color:var(--ink-on-hot);cursor:pointer;border-radius:999px}
+.lx-pow[aria-pressed=false]{background:transparent;color:var(--hot)}
+.lx-k{display:grid;gap:6px}.lx-k span{font:700 10px JB;letter-spacing:.12em;color:var(--mut)}.lx-k b{color:var(--fg)}
+.lx-k input{width:100%;accent-color:var(--hot)}
+.lx-spec{margin:18px 0 0;display:grid;gap:0}
+.lx-spec div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.lx-spec dt{font:700 10px JB;letter-spacing:.12em;color:var(--hot);text-transform:uppercase;padding-top:2px}
+.lx-spec dd{margin:0;font-size:14px;line-height:1.45}
+.lx-note{font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:900px){.lampx{grid-template-columns:1fr}.lx-cities{grid-template-columns:repeat(3,1fr)}}
+
+@media(max-width:700px){#viewer{aspect-ratio:4/4.2}.vmodes{left:8px;right:8px;bottom:8px;gap:4px}.vmodes button{flex:1;padding:7px 4px;font-size:9.5px;letter-spacing:.06em}
+ .race{overflow-x:auto}#raceSvg{min-width:640px}}
+.grid2>*{min-width:0}@media(max-width:700px){#heat{gap:2px;font-size:8px;grid-template-columns:30px repeat(13,1fr)}#heat .c{font-size:0}#heat .c.best{font-size:8px}}
 </style>
 </head>
 <body>
@@ -144,6 +204,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <h1 style="margin-top:14px">12 CITIES,<br><em>ONE</em> ROOF</h1>
   <p class="lead">A 10 × 10 m concrete shell on eight supports. First the curvature that makes it light, then ribs where the forces flow, then a game: what if the ribs were a city's streets? Twelve street networks from four continents, each one analysed as a real structure.</p>
   <div class="meta"><span class="chip h">Rhino + Grasshopper</span><span class="chip">Karamba3D 3</span><span class="chip">Galapagos · 169 shells</span><span class="chip">Kangaroo2 · Human</span><span class="chip">Blender renders</span></div>
+  <ol class="steps" aria-label="The three moves">
+   <li><a href="#form"><span class="sn">01 · CURVE</span><b>3.3×</b><span>less concrete than a flat plate, and the flat plate still fails</span></a></li>
+   <li><a href="#nervi"><span class="sn">02 · RIB</span><b>79%</b><span>of the work is membrane action once ribs follow the moments</span></a></li>
+   <li><a href="#cards"><span class="sn">03 · CITY</span><b>12</b><span>street networks tested as real structures, four continents</span></a></li>
+  </ol>
 
   <div class="switch" id="switch">
    <div id="viewer" role="img" aria-label="Interactive 3D view of the city-rib shell. Drag to orbit.">
@@ -180,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <p class="k">02 · Form-finding</p><h2 style="margin-top:12px">THE FORM IS THE <em>STRUCTURE</em></h2>
   <div class="grid2" style="margin-top:40px">
    <div class="fig"><img src="img/shell.webp" alt="Render of the optimised doubly curved shell on its eight supports" loading="lazy"><div class="cap"><b>FIG 2.1</b> Lightest passing shell</div></div>
-   <div class="box"><span class="tag">169 SHELLS · HOVER A CELL</span>
+   <div class="box"><span class="tag">169 SHELLS · HOVER A CELL</span><button type="button" class="replay" id="replay">▶ REPLAY THE SWEEP</button><div class="sweepbar" id="sweepbar" aria-live="polite"></div>
     <div id="heat" aria-label="Heatmap of 169 shells: optimised mass by curvature 1 (rows) and curvature 2 (columns)"></div>
     <div id="heatInfo" class="lab">Rows = curvature 1 (arch rise) · columns = curvature 2 (cross rise) · hatched = fails</div>
    </div>
@@ -209,6 +274,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
  <div class="wrap">
   <p class="k">04 · The game</p><h2 style="margin-top:12px">A CITY IS NOT DESIGNED FOR <em>STRUCTURE</em></h2>
   <p class="lead">Each map is drawn from memory as a simplified network, so treat them as schematic, not GIS. The rule that makes any of them work: one closed ring, every line ends on another line, eight links to the eight supports. A loose map is a mechanism. Karamba said so: 10¹¹ cm of deflection.</p>
+  
+  <div class="race box" id="race"><span class="tag">MASS VS RIB WORK · CLICK A CITY TO LOAD IT</span>
+   <svg id="raceSvg" viewBox="0 0 900 380" role="img" aria-label="Scatter chart: each city's mass in tonnes against how hard its ribs work (rib utilisation). Dot size is the number of crossings."></svg>
+   <div class="race-note">Dot size = number of crossings. <b>NERVI · 7.23 t</b> sits far off the chart to the left: ribs on the force lines (timber in that model, so not like-for-like), still the clearest proof that where you put the ribs matters more than how many.</div>
+  </div>
   <div class="deck" id="deck"></div>
   <div class="grid2" style="margin-top:36px">
    <div class="box"><span class="tag">WHAT THE 12 SAY</span><ul class="dots"><li>More street length means more rib concrete, so more mass: São Paulo is lightest (16.68 t), New York heaviest (19.47 t, 164 crossings).</li><li>Deflection barely moves (0.11–0.13 cm): the curved shell carries the load, and the streets add mass more than stiffness.</li></ul></div>
@@ -229,6 +299,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
  <div class="wrap">
   <p class="k">05 · Applied · design concept</p><h2 style="margin-top:12px">FROM ROOF TO <em>OBJECT</em></h2>
   <p class="lead">Same geometry at 1 : 25. The optimised shell becomes a 40 cm pendant diffuser, frosted and thin, and each city's ribs become the structure underneath. When the light is on, you read the city through the shade. A product family that comes straight out of the analysis model.</p>
+
+  <div class="lampx" id="lampx">
+   <div class="lx-stage"><canvas id="lampCv" width="1040" height="1040" aria-label="Interactive city lamp seen from below: the frosted shade glows and the city's street ribs show through it."></canvas><span class="lx-name mono" id="lxName">TOKYO</span><span class="lx-view mono">VIEW FROM BELOW · 1 : 25</span></div>
+   <div class="lx-ctl">
+    <span class="tag">BUILD YOUR CITY LAMP</span>
+    <div class="lx-cities" id="lxCities" role="radiogroup" aria-label="City"></div>
+    <div class="lx-row"><button type="button" class="lx-pow" id="lxPow" aria-pressed="true">LIGHT ON</button>
+     <label class="lx-k"><span class="mono">COLOUR TEMPERATURE <b id="lxKv">2700 K</b></span><input type="range" id="lxK" min="2200" max="4000" step="100" value="2700"></label></div>
+    <dl class="lx-spec">
+     <div><dt>Size</dt><dd>400 × 400 mm pendant, the 10 m roof at 1 : 25</dd></div>
+     <div><dt>Shade</dt><dd>2 mm frosted resin (the 5 cm shell, scaled)</dd></div>
+     <div><dt>Ribs</dt><dd>12 mm deep, printed with the shade (30 cm ribs, scaled)</dd></div>
+     <div><dt>Light</dt><dd>Dimmable LED disc, 2200–4000 K</dd></div>
+     <div><dt>Made by</dt><dd>One SLA print per city, straight from the analysis model</dd></div>
+    </dl>
+    <p class="lx-note">Concept spec: sizes come from the model; materials and light are my proposal, not tested.</p>
+   </div>
+  </div>
   <div class="fig" style="margin-top:36px"><img src="img/lamps.webp" alt="Three pendant lamps: the shell as a glowing diffuser with Tokyo, Paris and New York street ribs in orange" loading="lazy"><div class="cap"><b>FIG 5.1</b> CITY LAMPS · TOKYO · PARIS · NEW YORK · concept render</div></div>
   <div class="fig" style="margin-top:20px"><img src="img/lamps_b.webp" alt="Three more city lamps: Barcelona, Moscow and São Paulo" loading="lazy"><div class="cap"><b>FIG 5.2</b> BARCELONA · MOSCOW · SÃO PAULO</div></div>
   <div class="rules">
@@ -294,6 +382,64 @@ const SWEEP=[[0.0,0.0,10.876,0,4.439,4.49,1.14],[0.0,0.5,6.872,0,4.452,4.49,1.19
 
 (function(){const g=document.getElementById('ceil');[...CITIES].sort((a,b)=>a[3]-b[3]).forEach((c,i)=>{const d=document.createElement('figure');d.className='fig';d.style.margin='0';
  d.innerHTML=`<img src="img/rcp_${c[0]}.webp" alt="${c[1]} ceiling plan from below" loading="lazy" style="aspect-ratio:1;object-fit:cover"><div class="cap"><b>${String(i+1).padStart(2,'0')}</b> ${c[1]} · ${c[3].toFixed(2)} T</div>`;g.appendChild(d)})})();
+
+/* ---------- sweep replay ---------- */
+(function(){const btn=$('#replay'),h=$('#heat'),bar=$('#sweepbar');if(!btn)return;let run=false;
+ const cells=[...h.querySelectorAll('.c')];const C=[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6];const rows=[];C.forEach(c1=>C.forEach(c2=>rows.push(SWEEP.find(r=>r[0]===c1&&r[1]===c2))));
+ const go=()=>{if(run)return;run=true;h.classList.add('run');cells.forEach(c=>c.classList.remove('on','scan','win'));let i=0,best=null,bi=-1,fails=0;
+  const step=()=>{if(i>0)cells[i-1].classList.remove('scan');if(i>=cells.length){h.classList.remove('run');cells[bi].classList.add('win');bar.innerHTML=`DONE · 169 SHELLS · ${fails} FAIL · LIGHTEST PASSING <b>${best[2].toFixed(2)} t</b> AT c1 ${best[0]} m / c2 ${best[1]} m`;run=false;return}
+   const r=rows[i];cells[i].classList.add('on','scan');if(!r[3])fails++;else if(!best||r[2]<best[2]){best=r;bi=i}
+   bar.innerHTML=`SHELL ${String(i+1).padStart(3,'0')} / 169 · c1 ${r[0]} c2 ${r[1]} · ${r[3]?r[2].toFixed(2)+' t':'FAILS'} &nbsp; BEST SO FAR <b>${best?best[2].toFixed(2)+' t':'—'}</b>`;i++;setTimeout(step,28)};step()};
+ btn.onclick=go;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(go,400)}},{threshold:.5}).observe(h)})();
+/* ---------- race chart ---------- */
+(function(){const svg=$('#raceSvg');if(!svg)return;const W=900,H=380,L=60,R=24,T=20,B=48;
+ const x0=16.4,x1=19.8,y0=.1,y1=.55;const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
+ let s='';for(let v=16.5;v<=19.5;v+=.5)s+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}"/><text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(1)}</text>`;
+ for(let v=.1;v<=.55;v+=.1)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-10}" y="${Y(v)+3}" text-anchor="end">${v.toFixed(1)}</text>`;
+ s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/><text x="${(L+W-R)/2}" y="${H-8}" text-anchor="middle">MASS [t] · LIGHTER ←</text><text x="14" y="${T+(H-T-B)/2}" transform="rotate(-90 14 ${T+(H-T-B)/2})" text-anchor="middle">RIB UTILISATION · RIBS WORK HARDER →</text>`;
+ const LAB=new Set(['sao-paulo','new-york','beijing','milan','moscow','berlin']);
+ CITIES.forEach((c,i)=>{const r=5+Math.sqrt(c[7])*1.3;s+=`<g class="dot" data-c="${c[0]}" tabindex="0" role="button" aria-label="${c[1]}: ${c[3].toFixed(2)} t, rib utilisation ${c[6].toFixed(2)}, ${c[7]} crossings" style="transform:translateY(${H}px);opacity:0;transition-delay:${i*70}ms"><circle cx="${X(c[3])}" cy="${Y(c[6])}" r="${r}"/><title>${c[1]} · ${c[3].toFixed(2)} t · rib util ${c[6].toFixed(2)} · ${c[7]} crossings</title></g>`;
+  if(LAB.has(c[0]))s+=`<text class="lbl" x="${X(c[3])+r+5}" y="${Y(c[6])+4}">${c[1]}</text>`});
+ svg.innerHTML=s;
+ const dots=[...svg.querySelectorAll('.dot')];
+ const show=()=>dots.forEach(d=>{d.style.transform='none';d.style.opacity=1});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)show();else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();show()}},{threshold:.3}).observe(svg);
+ const pick=d=>{const c=CITIES.find(c=>c[0]===d.dataset.c);dots.forEach(x=>x.classList.toggle('cur',x===d));cur=c[0];readout(c);window.loadCity&&window.loadCity(c[0]);$('#switch').scrollIntoView({behavior:'smooth',block:'center'})};
+ dots.forEach(d=>{d.onclick=()=>pick(d);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(d)}}})})();
+
+/* ---------- city lamp ---------- */
+(function(){const cv=$('#lampCv');if(!cv)return;const x=cv.getContext('2d');const W=cv.width;const box=$('#lxCities');let city='tokyo',on=true,K=2700,lvl=1,target=1,data={};
+ const KT=[[2200,[255,147,44]],[2700,[255,169,87]],[3000,[255,180,107]],[3500,[255,196,137]],[4000,[255,209,163]]];
+ const kc=k=>{for(let i=0;i<KT.length-1;i++)if(k<=KT[i+1][0]){const f=(k-KT[i][0])/(KT[i+1][0]-KT[i][0]);return KT[i][1].map((v,j)=>Math.round(v+(KT[i+1][1][j]-v)*f))}return KT[4][1]};
+ const S=W*.72,O=(W-S)/2,P=(px,py)=>[O+px/1000*S,O+(1-py/1000)*S];
+ function shade(){const c=S*.05;x.beginPath();x.moveTo(O+c,O);x.lineTo(O+S-c,O);x.lineTo(O+S,O+c);x.lineTo(O+S,O+S-c);x.lineTo(O+S-c,O+S);x.lineTo(O+c,O+S);x.lineTo(O,O+S-c);x.lineTo(O,O+c);x.closePath()}
+ function draw(t){const d=data[city];const [r,g,b]=kc(K);const L=lvl*(0.94+0.06*Math.sin(t*1.3));x.clearRect(0,0,W,W);
+  // halo on the "room"
+  if(L>.01){const hg=x.createRadialGradient(W/2,W/2,S*.2,W/2,W/2,W*.75);hg.addColorStop(0,`rgba(${r},${g},${b},${.35*L})`);hg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=hg;x.fillRect(0,0,W,W)}
+  // shade
+  shade();const fg=x.createRadialGradient(W/2,W/2,S*.05,W/2,W/2,S*.75);
+  const off=[226,222,214];const mix=(a,b2,f)=>a.map((v,i)=>Math.round(v+(b2[i]-v)*f));
+  fg.addColorStop(0,`rgb(${mix(off,[255,250,240],L)})`);fg.addColorStop(.55,`rgb(${mix(off,[r,g,b],L*.92)})`);fg.addColorStop(1,`rgb(${mix([190,186,178],[Math.round(r*.75),Math.round(g*.6),Math.round(b*.45)],L)})`);
+  x.save();x.shadowColor=`rgba(${r},${g},${b},${.8*L})`;x.shadowBlur=60*L;x.fillStyle=fg;x.fill();x.restore();
+  // ribs read through the shade
+  if(d){x.save();shade();x.clip();x.lineCap='round';x.lineJoin='round';
+   const path=st=>{const p=st.p;x.beginPath();for(let j=0;j<p.length;j+=2){const [a,c]=P(p[j],p[j+1]);j?x.lineTo(a,c):x.moveTo(a,c)}};
+   d.streets.forEach(st=>{path(st);x.strokeStyle=`rgba(${mix([255,89,31],[70,30,12],L)},${.55+.35*L})`;x.lineWidth=S*.022;x.shadowColor=`rgba(${r},${g},${b},${.9*L})`;x.shadowBlur=18*L;x.stroke()});
+   d.streets.forEach(st=>{path(st);x.strokeStyle=`rgba(255,${Math.round(120+80*L)},${Math.round(60+60*L)},${.25+.35*(1-L)})`;x.lineWidth=S*.006;x.shadowBlur=0;x.stroke()});
+   x.restore()}
+  // edge + supports
+  shade();x.strokeStyle='rgba(244,241,233,.35)';x.lineWidth=2;x.stroke();
+  // cord
+  x.beginPath();x.arc(W/2,W/2,14,0,7);x.fillStyle='#1b1b1f';x.fill();x.strokeStyle='#555';x.lineWidth=2;x.stroke()}
+ const load=c=>data[c]?Promise.resolve():fetch('data/'+c+'.json').then(r=>r.json()).then(d=>{data[c]={streets:d.streets,sup:d.sup}});
+ CITIES.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c[1];b.setAttribute('role','radio');b.dataset.c=c[0];b.setAttribute('aria-checked',c[0]===city);
+  b.onclick=()=>{city=c[0];box.querySelectorAll('button').forEach(z=>z.setAttribute('aria-checked',z===b));$('#lxName').textContent=c[1];load(city)};box.appendChild(b)});
+ const pow=$('#lxPow');pow.onclick=()=>{on=!on;target=on?1:0;pow.setAttribute('aria-pressed',on);pow.textContent=on?'LIGHT ON':'LIGHT OFF'};
+ $('#lxK').oninput=e=>{K=+e.target.value;$('#lxKv').textContent=K+' K'};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+ const loop=t=>{t/=1000;if(vis||!data[city]){lvl+=(target-lvl)*(reduce?1:.08);if(on&&!reduce&&lvl<.98&&Math.random()<.08)lvl*=.85;draw(reduce?0:t)}requestAnimationFrame(loop)};
+ load(city).then(()=>requestAnimationFrame(loop))})();
 /* ---------- city trading cards ---------- */
 (function(){const deck=$('#deck');
  CITIES.forEach((c,i)=>{const rank=byMass.indexOf(c[0])+1;const el=document.createElement('div');el.className='cc';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',c[1]+' card, press to flip');
