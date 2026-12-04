@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /controlmad/
+Disallow: /pattern-book/
+Disallow: /play/
+Disallow: /claude/
