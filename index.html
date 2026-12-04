@@ -1904,7 +1904,26 @@ a:focus-visible{outline-color:var(--or)}
 @media (max-width:900px){.sy-hw-ex{grid-template-columns:1fr}.sy-hw-f{grid-template-columns:1fr 1fr}}
 /* v64: CMF material renders */
 .cn-mat{margin:0}.cn-mat img{display:block;width:100%;height:auto}.cn-mat figcaption{font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:6px 0 12px}
+</style><style id="tigre-v3">
+/* Tigre System v3 layer (Dec 2026): Paper + Ink, accent-text for orange words on Paper, JetBrains Mono micro-type. Source: /system/ */
+:root{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid-d:#2A2B2E;--muted-l:#595959;--muted-d:#8C8C8C;--or-ink:#B8390B;--accent-text:#B8390B;--surface-raised:#FBF9F5;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--paper:#F2EEE6;--ink:#0B0B0C}
+body{background:var(--black)}
+.light .media,.alt .media{background:#E6E0D5}
+.skill-c li,.tt-stats,.tt-icons figcaption{font-family:var(--mono)}
+.light a:not(.btn):not(.card):not([class*="sel"]){text-decoration-color:#B8390B}
+.light .pcode b,.alt .pcode b{color:var(--accent-text);border-color:var(--accent-text)}
+.v3-tog{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--white);border:1px solid currentColor;padding:0 12px;min-height:36px;margin-right:12px;cursor:pointer;white-space:nowrap}
+.v3-tog span{opacity:.5}html:not([data-theme=dark]) .v3-tog span:first-child,html[data-theme=dark] .v3-tog span:last-child{opacity:1}
+.v3-tog:focus-visible{outline:2px solid #FF5A1F;outline-offset:2px}
+@media(max-width:700px){.v3-tog{margin-right:6px;padding:0 8px}}
+/* Ink mode: the light bands turn to raised ink; dark bands stay ink */
+html[data-theme=dark] .light,html[data-theme=dark] .alt{--black:#F2EEE6;--white:#161618;--alt:#1D1E21;--muted-l:#8C8C8C;--grid-l:#2A2B2E;--accent-text:#FF5A1F;--or-ink:#FF5A1F;--muted:#8C8C8C;--rule:#F2EEE6;--grid:#2A2B2E}
+html[data-theme=dark] .alt{--white:#1D1E21;background:#1D1E21}
+html[data-theme=dark] .light .media,html[data-theme=dark] .alt .media{background:#26272B}
+html[data-theme=dark] body{background:#0B0B0C}
 </style>
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.v3-tog');if(!b)return;var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}});})();</script>
 
 <div id="app"></div>
 
@@ -2283,7 +2302,7 @@ const head=(sec,num)=>`<div class="band dark"><div class="wrap rh"><a href="#${s
 
 /* ---------- v19: recruiter-first home, BASECAMP ---------- */
 const NAV=[['selected','Work'],['system','The System'],['nike','Nike'],['documentation','Documentation'],['product','Archive'],['resume','Résumé'],['contact','Contact']];
-const nav=()=>`<header class="nav band"><div class="wrap"><a class="brand" href="#top"><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Henry Ortega<span> · Tigre Studio</span></a><nav aria-label="Sections"><ul>${NAV.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></nav><div class="nav-r">${socials('mini nav-soc')}<a class="nav-cta" href="mailto:${EMAIL}">Email me</a></div></div></header>`;
+const nav=()=>`<header class="nav band"><div class="wrap"><a class="brand" href="#top"><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Henry Ortega<span> · Tigre Studio</span></a><nav aria-label="Sections"><ul>${NAV.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></nav><div class="nav-r">${socials('mini nav-soc')}<button class="v3-tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode"><span>Paper</span> / <span>Ink</span></button><a class="nav-cta" href="mailto:${EMAIL}">Email me</a></div></div></header>`;
 
 const BC={id:'basecamp',title:'BASECAMP',
  img:{hero:['img/bc2__hero.webp',1800,1440],crop:['img/bc2__hero-crop.webp',1600,1156],front:['img/bc2__front.webp',1600,1300],back:['img/bc2__back.webp',1600,1300],

@@ -227,7 +227,18 @@ nav.scroll a{flex:none}
 }
 @media(max-width:600px){.lt{display:none}.hd{gap:10px}.vsw button{min-width:40px}nav.scroll{gap:14px}.hero .field{opacity:.35;object-position:70% top}.sh h2{font-size:clamp(36px,11vw,56px)}.fgrid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:80px minmax(0,1fr) 60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style id="tigre-v3">
+:root{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid-d:#2A2B2E;--or-ink:#B8390B;--accent-text:#B8390B}
+html[data-theme=dark]{--black:#F2EEE6;--white:#161618;--alt:#1D1E21;--muted-l:#8C8C8C;--grid-l:#2A2B2E;--accent-text:#FF5A1F;--or-ink:#FF5A1F}
+html[data-theme=dark] .dark,html[data-theme=dark] header,html[data-theme=dark] .nav{--black:#0B0B0C;--white:#F2EEE6}
+html[data-theme=dark] .light,html[data-theme=dark] .alt{--black:#F2EEE6;--white:#161618;--alt:#1D1E21;--muted-l:#8C8C8C;--grid-l:#2A2B2E;--accent-text:#FF5A1F;--or-ink:#FF5A1F;--muted:#8C8C8C;--rule:#F2EEE6;--grid:#2A2B2E}
+html[data-theme=dark] .alt{background:#1D1E21}
+html[data-theme=dark] .lessons span{color:#B5B0A6}html[data-theme=dark] .lessons li{border-top-color:#2A2B2E}
+.v3-tog{font:700 11px "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:none;color:inherit;border:1px solid currentColor;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap;margin-left:auto}
+.v3-tog span{opacity:.5}html:not([data-theme=dark]) .v3-tog span:first-child,html[data-theme=dark] .v3-tog span:last-child{opacity:1}
 </style>
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('header .hd');if(!h)return;var b=document.createElement('button');b.type='button';b.className='v3-tog';b.setAttribute('aria-label','Switch between Paper (light) and Ink (dark) mode');b.innerHTML='<span>Paper</span> / <span>Ink</span>';h.appendChild(b);b.onclick=function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}}});})();</script>
 <link rel="stylesheet" href="../ts/ts-kit.css?v=1"><script src="../ts/ts-kit.js?v=1" defer></script></head>
 <body>
 <header>
