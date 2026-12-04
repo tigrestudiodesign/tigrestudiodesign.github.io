@@ -711,5 +711,18 @@
    "textile-park/vendor/OrbitControls.js",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-04",
+  "project": "twisted-lamp",
+  "change": "New case study at /twisted-lamp/: Twisted Ribbed Lamp. Field-system page with a live three.js lamp (day / LIGHTS ON glow where thin rib valleys glow brighter than solid fins, 7 shape presets that morph, Shake it), a scroll-driven build (rings, twist, skin, wall cutaway, base rises and the LED comes on), the turned base renders, three bugs and their fixes, and the locked client hand-off (19-slider engine + 10-page guide). Shapes are sampled from the Grasshopper model as precomputed radii, not the generator. Added to #/work with NEW tag and JUST ADDED card; images rendered from the Rhino model. Desktop 1440 and 390 px verified, zero JS errors.",
+  "files": [
+   "twisted-lamp/index.html",
+   "twisted-lamp/lamp-data.json",
+   "twisted-lamp/img/*",
+   "img/sel__twisted-lamp.webp",
+   "index.html",
+   "data/improve-log.json"
+  ]
  }
 ]

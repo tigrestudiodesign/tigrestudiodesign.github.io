@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Twisted Ribbed Lamp · TIGRE · Henry Ortega</title>
+<meta name="description" content="A parametric table lamp: 96 ribs, a 120 degree S-twist, a real 1.6 mm wall and a turned base that locks the shade. Flip the light, morph the shape, watch it grow. By Tigre Studio.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Twisted Ribbed Lamp · Tigre Studio">
+<meta property="og:description" content="Flip the light, morph the shape, watch it grow. A parametric lamp from Grasshopper to the bedside table.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/twisted-lamp/img/og.jpg">
+<meta property="og:url" content="https://tigrestudiodesign.github.io/twisted-lamp/">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/twisted-lamp/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cpath d='M4 9c8-4 16 4 24 0M4 16c8-4 16 4 24 0M4 23c8-4 16 4 24 0' stroke='%23FF3D00' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');
+window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'error')+' @'+(e.lineno||'?'))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('rejection: '+(e.reason&&e.reason.message||e.reason))});</script>
+<script type="importmap">{"imports":{"three":"../textile-park/vendor/three.module.min.js"}}</script>
+<style>
+:root{--hot:#FF3D00;--amber:#FFB000;--ease:cubic-bezier(.16,1,.3,1);
+ --disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(16px,3.2vw,48px)}
+:root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);color-scheme:light}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);color-scheme:dark}
+:root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--hot);color:#0B0B0C}
+a{color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}.hot{color:var(--hot-ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--hot);color:#0B0B0C;padding:12px 16px;text-decoration:none;font:700 12px/1 var(--mono)}.skip:focus{top:12px}
+#progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;background:var(--hot);transform:scaleX(0);transform-origin:left}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:16px var(--pad);transition:background .3s}
+.bar.sc{background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.02em;flex:none}
+.brand svg{width:26px;height:26px;transition:transform .7s var(--ease)}.brand:hover svg{transform:rotate(90deg)}
+.brand small{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--scrim)}
+.nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
+@media(max-width:900px){.nav a span{display:none}.nav a b{margin:0}}
+.knurl{position:relative;width:64px;height:34px;flex:none;border:1px solid var(--line);border-radius:17px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 4px),var(--card)}
+.knurl::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);box-shadow:inset 0 0 0 1px #000,0 2px 4px #0008;transition:transform .45s var(--ease),background .3s}
+:root.is-dark .knurl::after{transform:translateX(30px);background:radial-gradient(circle at 35% 30%,#ffb08f,#FF3D00 55%,#9a2400)}
+/* intro wipe */
+.wipe{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;grid-template-rows:repeat(7,1fr)}
+.wipe i{background:var(--hot);transform:scaleX(0);transform-origin:right}
+.intro .wipe i{animation:wipe 1.1s var(--ease) both}
+.wipe i:nth-child(odd){background:var(--amber)}
+@keyframes wipe{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.wipe i:nth-child(2){animation-delay:.05s!important}.wipe i:nth-child(3){animation-delay:.1s!important}.wipe i:nth-child(4){animation-delay:.15s!important}.wipe i:nth-child(5){animation-delay:.2s!important}.wipe i:nth-child(6){animation-delay:.25s!important}.wipe i:nth-child(7){animation-delay:.3s!important}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding:110px var(--pad) 40px;max-width:1600px;margin:0 auto;transition:background .8s}
+.hero h1{font-size:clamp(64px,11vw,190px)}
+.hero h1 .hl{color:var(--hot-ink)}
+.hero .cap{font-size:clamp(17px,1.4vw,20px);max-width:34ch;margin-top:22px}
+.stage{position:relative;height:min(82svh,860px);border-radius:4px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 65%);touch-action:pan-y}
+.stage canvas{width:100%!important;height:100%!important;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.night .stage{background:radial-gradient(ellipse at 50% 72%,#3a1c05 0%,#120a04 35%,#050505 75%)}
+.switchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.lightsw{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:40px;padding:8px 18px 8px 8px;cursor:pointer;font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.lightsw .k{width:58px;height:30px;border-radius:15px;position:relative;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 14%,transparent) 0 2px,transparent 2px 4px),var(--ground);border:1px solid var(--line)}
+.lightsw .k::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bbb 60%,#777);transition:transform .45s var(--ease),background .3s,box-shadow .3s}
+.lightsw[aria-pressed=true] .k::after{transform:translateX(28px);background:radial-gradient(circle at 35% 30%,#fff3c4,#FFB000 55%,#b86a00);box-shadow:0 0 18px 4px #ffb00099}
+.lightsw:hover{border-color:var(--hot)}
+.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 16px;border-radius:40px;cursor:pointer;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.btn:hover{border-color:var(--hot);color:var(--hot-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 11px;cursor:pointer;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.chip[aria-pressed=true]{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}
+.chip:hover{border-color:var(--hot)}
+.read{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;margin-top:22px;justify-content:start}
+.read span{display:block;color:var(--muted)}.read b{font:400 clamp(22px,2.2vw,30px)/1 var(--disp)}
+.tagline{margin-top:10px;min-height:1.4em}
+.hint{position:absolute;right:14px;bottom:12px;pointer-events:none}
+/* sections */
+section.band{padding:clamp(90px,10vw,150px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:clamp(40px,5vw,70px)}
+.sh .num{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);text-transform:uppercase;padding-top:10px}
+.sh h2{font-size:clamp(48px,7vw,110px)}
+.sh .lead{font-size:clamp(17px,1.4vw,21px);max-width:58ch;margin-top:18px;color:var(--muted)}
+.sh .lead b{color:var(--ink)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:96px}.stage{height:62svh}.sh{grid-template-columns:1fr}.read{grid-template-columns:repeat(2,auto)}}
+/* grow */
+#grow{border-top:1px solid var(--line)}
+.grow-track{position:relative;height:520vh}
+.grow-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:24px;padding:80px var(--pad) 30px;max-width:1600px;margin:0 auto}
+.grow-pin .gstage{height:min(80svh,820px)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);opacity:.32;transition:opacity .4s}
+.steps li.on{opacity:1}.steps li.done{opacity:.6}
+.steps li b{font:400 30px/1 var(--disp);color:var(--hot-ink)}
+.steps li h3{font-size:24px}.steps li p{font-size:15px;color:var(--muted);margin-top:4px}
+.gbar{height:4px;background:var(--line);margin-top:18px;position:relative;overflow:hidden}.gbar i{position:absolute;inset:0;background:linear-gradient(90deg,#58BFE6,#2D7BEF,#FF3D00,#FFB000);transform-origin:left;transform:scaleX(0)}
+@media(max-width:800px){.grow-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:70px}.grow-pin .gstage{height:46svh;order:-1}.steps li{padding:6px 0}.steps li p{display:none}.steps{margin-top:10px}}
+/* base */
+.tri{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:18px}
+.tri figure{margin:0;background:#F2EEE6;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.tri img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.tri figure:hover img{transform:scale(1.04)}
+.tri figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,#0B0B0Ccc,transparent);color:#F2EEE6}
+.tri figcaption b{display:block;font:400 26px/1 var(--disp);text-transform:uppercase}
+.tri figcaption span{font:500 12px/1.4 var(--mono);letter-spacing:.06em}
+.tri .tall{grid-row:span 2}
+@media(max-width:900px){.tri{grid-template-columns:1fr}.tri .tall{grid-row:auto}}
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lesson{border:1px solid var(--line);padding:26px 24px 28px;position:relative;background:var(--card);transition:transform .5s var(--ease),border-color .3s}
+.lesson:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--hot)}
+.lesson .big{font:400 clamp(70px,8vw,120px)/.8 var(--disp);color:var(--hot-ink)}
+.lesson h3{font-size:clamp(28px,2.6vw,38px);margin-top:16px}
+.lesson .oops{margin-top:14px;font-size:15px;color:var(--muted)}
+.lesson .fix{margin-top:14px;font-size:15px;border-top:1px dashed var(--line);padding-top:12px}
+.lesson .fix b{color:var(--hot-ink);font:700 11px/1 var(--mono);letter-spacing:.12em;margin-right:8px}
+.lesson .stamp{position:absolute;top:18px;right:18px;font:700 10px/1 var(--mono);letter-spacing:.14em;padding:6px 8px;border:1.5px solid var(--hot-ink);color:var(--hot-ink);transform:rotate(6deg)}
+@media(max-width:900px){.lessons{grid-template-columns:1fr}}
+/* delivered */
+.deliv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;align-items:start}
+.deliv figure{margin:0;border:1px solid var(--line);background:#fff}
+.deliv img{width:100%;display:block}
+.deliv figcaption{padding:10px 12px;background:var(--card)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.facts div{background:var(--ground);padding:18px}
+.facts b{display:block;font:400 clamp(40px,4.4vw,64px)/1 var(--disp)}
+.facts span{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.deliv{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}}
+.spectrum{height:10px;background:linear-gradient(90deg,#58BFE6,#2D7BEF,#E50000,#FFB000 50%,#E50000,#2D7BEF,#58BFE6)}
+footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.back{display:inline-flex;margin-top:28px;font:400 clamp(40px,6vw,90px)/1 var(--disp);text-transform:uppercase;text-decoration:none}
+.back:hover{color:var(--hot-ink)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.noscript{padding:20px;background:var(--hot);color:#000;font:700 13px var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar" id="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ TWISTED LAMP</small></a>
+ <nav class="nav" aria-label="Sections">
+  <a href="#glow"><b>01</b><span>Glow</span></a><a href="#grow"><b>02</b><span>Grow</span></a><a href="#base"><b>03</b><span>Base</span></a><a href="#oops"><b>04</b><span>Oops</span></a><a href="#ship"><b>05</b><span>Shipped</span></a>
+ </nav>
+ <button class="knurl" id="theme" type="button" aria-label="Switch theme"></button>
+</header>
+<main id="content" tabindex="-1">
+
+<section id="glow" class="hero" aria-labelledby="h1">
+ <div>
+  <p class="mono hot">Parametric lighting · Rhino + Grasshopper · 2026</p>
+  <h1 id="h1" style="margin-top:14px">Twisted<br>Ribbed <span class="hl">Lamp</span></h1>
+  <p class="cap">96 ribs, a 120&deg; S-twist and a real 1.6&nbsp;mm wall, sitting in a turned base that locks it in place. <b>Flip the light. Pick a mood. Spin it.</b></p>
+  <div class="switchrow">
+   <button class="lightsw" id="light" type="button" aria-pressed="false"><span class="k" aria-hidden="true"></span><span id="lightTx">Lights on</span></button>
+   <button class="btn" id="shake" type="button">Shake it &#8635;</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Shape presets"></div>
+  <p class="mono tagline hot" id="tag" aria-live="polite"></p>
+  <div class="read mono" aria-live="polite">
+   <div><span>Twist</span><b id="rTw">120&deg;</b></div><div><span>Width</span><b id="rW">107</b></div><div><span>Depth</span><b id="rD">108</b></div><div><span>Height</span><b>200</b></div>
+  </div>
+ </div>
+ <div class="stage" id="stage"><canvas id="lamp" aria-label="3D lamp. Drag to spin it."></canvas><p class="mono muted hint" aria-hidden="true">Drag to spin · mm</p></div>
+</section>
+
+<section id="grow" aria-labelledby="h-grow">
+ <div class="grow-track" id="growTrack">
+  <div class="grow-pin">
+   <div>
+    <p class="mono hot">02 / Grow</p>
+    <h2 id="h-grow" style="font-size:clamp(44px,6vw,96px);margin-top:10px">How a lamp grows</h2>
+    <ol class="steps" id="steps">
+     <li><b>1</b><div><h3>Stack the rings</h3><p>41 horizontal slices, each a soft triangle with 96 fins around its edge.</p></div></li>
+     <li><b>2</b><div><h3>Twist them</h3><p>Each ring turns a bit more than the one below: slow at the ends, fast in the middle. That's the S.</p></div></li>
+     <li><b>3</b><div><h3>Skin it</h3><p>Loft the rings into one ribbed surface. The fins ride the twist instead of smearing.</p></div></li>
+     <li><b>4</b><div><h3>Give it a wall</h3><p>A smooth second skin inside. Fins stay solid, light passes through the thin valleys.</p></div></li>
+     <li><b>5</b><div><h3>Drop it home</h3><p>The base rises, the shade drops into its groove, the LED comes on.</p></div></li>
+    </ol>
+    <div class="gbar" aria-hidden="true"><i id="gbar"></i></div>
+   </div>
+   <div class="stage gstage"><canvas id="growCv" aria-label="Animated build of the lamp, driven by scrolling"></canvas></div>
+  </div>
+ </div>
+</section>
+
+<section id="base" class="band" aria-labelledby="h-base">
+ <div class="wrap">
+  <div class="sh"><p class="num">03 / Base</p><div><h2 id="h-base" class="rv">Turned, grooved, wired</h2><p class="lead rv">The base is a lathe profile spun around its axis, then carved: a <b>groove in the exact footprint of the shade</b> (plus 0.3&nbsp;mm of clearance), a <b>pocket for an LED puck</b>, and a <b>cable route</b> that exits sideways so it sits flat.</p></div></div>
+  <div class="tri">
+   <figure class="tall rv"><img src="img/exploded.webp" alt="Exploded view: the twisted ribbed shade lifted above its turned base" loading="lazy" width="1000" height="1400"><figcaption><b>Lift-off</b><span>Shade 107 &times; 108 &times; 200 mm · base &Oslash;124</span></figcaption></figure>
+   <figure class="rv"><img src="img/base-top.webp" alt="Top of the base: a rounded-triangle groove around a round LED pocket with a centre cable hole" loading="lazy" width="1400" height="1000"><figcaption><b>The lock</b><span>Groove = shade footprint ± 0.3 mm · LED pocket &Oslash;50</span></figcaption></figure>
+   <figure class="rv"><img src="img/base-under.webp" alt="Underside of the base with a cable slot running from the centre to the edge" loading="lazy" width="1400" height="1000"><figcaption><b>The exit</b><span>Centre hole + underside slot for the cable</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="oops" class="band" aria-labelledby="h-oops">
+ <div class="wrap">
+  <div class="sh"><p class="num">04 / Oops</p><div><h2 id="h-oops" class="rv">Three ways it went wrong</h2><p class="lead rv">Every version taught the definition something. Here are the bugs that made it better.</p></div></div>
+  <div class="lessons">
+   <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">01</div><h3>The smeared ribs</h3><p class="oops">The first loft came out with horizontal bands instead of clean fins. The points sat at fixed angles while the shape twisted past them.</p><p class="fix"><b>FIX</b>Turn the points <i>with</i> the twist, so every fin is the same column of points from bottom to top.</p></article>
+   <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">02</div><h3>It was a vase</h3><p class="oops">Capped top and bottom, the shade was a beautiful closed solid. Also not a lamp.</p><p class="fix"><b>FIX</b>Two skins, ribbed outside and smooth inside, joined by two flat rings. Open at both ends, 1.6 mm wall, prints as a normal part.</p></article>
+   <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">03</div><h3>The hollow puck</h3><p class="oops">The first base looked oddly unfinished. Grasshopper's Cylinder is an open tube with no ends.</p><p class="fix"><b>FIX</b>A lathe profile for the base, and every cutter capped before the boolean. Now it carves clean.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="ship" class="band" aria-labelledby="h-ship">
+ <div class="wrap">
+  <div class="sh"><p class="num">05 / Shipped</p><div><h2 id="h-ship" class="rv">Handed over, locked</h2><p class="lead rv">The client gets the lamp, not the recipe. <b>19 sliders</b> drive a password-locked Tigre Studio engine, with a 10-page guide from opening the file to plugging in the LED.</p></div></div>
+  <div class="deliv">
+   <figure class="rv"><img src="img/engine.webp" alt="Grasshopper canvas: shade and base sliders on the left, a locked Tigre Studio engine in the middle, previews and size readouts on the right" loading="lazy"><figcaption class="mono muted">Sliders in, lamp out. The engine stays closed.</figcaption></figure>
+   <div>
+    <figure class="rv"><img src="img/guide.webp" alt="Pages from the 10-page Tigre Studio user guide: cover, shade sliders, base sliders, export and print settings" loading="lazy"><figcaption class="mono muted">The guide: open, size, bake, export, print, assemble</figcaption></figure>
+    <div class="facts rv">
+     <div><b data-count="19">0</b><span>sliders</span></div><div><b data-count="96">0</b><span>ribs</span></div><div><b data-count="0">0</b><span>plugins</span></div>
+     <div><b>1.6</b><span>mm wall</span></div><div><b data-count="10">0</b><span>page guide</span></div><div><b>R8+</b><span>Rhino version</span></div>
+    </div>
+   </div>
+  </div>
+  <a class="back" href="../#/work">&larr; All work</a>
+ </div>
+</section>
+</main>
+<div class="spectrum" aria-hidden="true"></div>
+<footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>Rhino 9 + Grasshopper · Rendered from the model</span><span>Every shape on this page is sampled from the Grasshopper definition.</span></div></footer>
+<noscript><div class="noscript">This page needs JavaScript and WebGL for the 3D lamp.</div></noscript>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script>
+(()=>{const D=document,R=D.documentElement,W=window;
+const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const sync=()=>R.classList.toggle('is-dark',eff()==='dark');sync();
+D.getElementById('theme').addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';sync();try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}W.dispatchEvent(new Event('tigre-theme'))});
+setTimeout(()=>R.classList.remove('intro'),1600);
+const bar=D.getElementById('bar'),pg=D.getElementById('progress');
+const onS=()=>{const h=D.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')';bar.classList.toggle('sc',scrollY>20)};addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.15});
+D.querySelectorAll('.rv').forEach(e=>io.observe(e));
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const D=document,W=window,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const data=await (await fetch('lamp-data.json')).json();
+const M=data.M,L=data.L,Mi=data.Mi,H=data.H;
+const dec=b=>{const s=atob(b),a=new Int16Array(s.length/2);for(let i=0;i<a.length;i++){let v=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;a[i]=v/100}return Float32Array.from(a,x=>x)};
+const P=data.presets.map(p=>{const ro=new Float32Array(L*M),ri=new Float32Array(L*M);const o=dec(p.ro),ii=dec(p.ri);
+ for(let i=0;i<L;i++)for(let j=0;j<M;j++){ro[i*M+j]=o[i*M+j];const u=j/4,j0=Math.floor(u)%Mi,j1=(j0+1)%Mi,f=u-Math.floor(u);ri[i*M+j]=ii[i*Mi+j0]*(1-f)+ii[i*Mi+j1]*f}
+ return {...p,ro,ri,tw:Float32Array.from(p.tw)}});
+/* ---------- geometry ---------- */
+function lampGeo(){const g=new THREE.BufferGeometry();const nv=2*L*M;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nv*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+ const idx=[];const O=(i,j)=>i*M+((j+M)%M),I=(i,j)=>L*M+i*M+((j+M)%M);
+ for(let i=0;i<L-1;i++)for(let j=0;j<M;j++){idx.push(O(i,j),O(i,j+1),O(i+1,j+1),O(i,j),O(i+1,j+1),O(i+1,j));idx.push(I(i,j),I(i+1,j+1),I(i,j+1),I(i,j),I(i+1,j),I(i+1,j+1))}
+ for(const i of [0,L-1])for(let j=0;j<M;j++){if(i===0)idx.push(O(i,j),I(i,j),I(i,j+1),O(i,j),I(i,j+1),O(i,j+1));else idx.push(O(i,j),I(i,j+1),I(i,j),O(i,j),O(i,j+1),I(i,j+1))}
+ g.setIndex(idx);return g}
+const glowCol=new THREE.Color('#FFB35C'),hotCol=new THREE.Color('#FFE3B0');
+function fill(g,ro,ri,tw,night){const pos=g.attributes.position.array,col=g.attributes.color.array;
+ for(let i=0;i<L;i++){const t=i/(L-1),y=t*H,a0=tw[i];for(let j=0;j<M;j++){const a=2*Math.PI*j/M+a0,c=Math.cos(a),s=Math.sin(a),k=i*M+j,o=ro[k],n=ri[k];
+  pos[3*k]=o*c;pos[3*k+1]=y;pos[3*k+2]=-o*s;const q=3*(L*M+k);pos[q]=n*c;pos[q+1]=y;pos[q+2]=-n*s;
+  const th=o-n,gl=Math.exp(-(th-1.6)/1.1)*(1-.35*t)+.08;const cc=night?glowCol.clone().lerp(hotCol,Math.min(1,gl*.6)).multiplyScalar(.25+.9*gl):new THREE.Color(1,1,1);
+  col[3*k]=cc.r;col[3*k+1]=cc.g;col[3*k+2]=cc.b;col[q]=cc.r;col[q+1]=cc.g;col[q+2]=cc.b}}
+ g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere()}
+function baseMesh(){const R=62,Hb=28,seat=6,zb=seat-Hb;const X=[0,.80,.76,1,.97,0],Z=[0,0,.35,.8,1,1];
+ const raw=X.map((x,i)=>new THREE.Vector2(x*R,zb+Z[i]*Hb));const pts=[];
+ for(let i=0;i<raw.length;i++){const p=raw[i];if(i===0||i===raw.length-1){pts.push(p);continue}const a=raw[i-1],b=raw[i+1],r=4;
+  const da=a.clone().sub(p).normalize(),db=b.clone().sub(p).normalize();const p1=p.clone().add(da.multiplyScalar(r)),p2=p.clone().add(db.multiplyScalar(r));
+  for(let k=0;k<=6;k++){const t=k/6;const q=p1.clone().multiplyScalar((1-t)*(1-t)).add(p.clone().multiplyScalar(2*t*(1-t))).add(p2.clone().multiplyScalar(t*t));pts.push(q)}}
+ const geo=new THREE.LatheGeometry(pts,128);return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#8B5A3C',roughness:.62,metalness:0}))}
+/* ---------- scene factory ---------- */
+function makeScene(canvas,{orbit=true}={}){const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.localClippingEnabled=true;
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,5000);cam.position.set(285,205,405);cam.lookAt(0,88,0);
+ const hemi=new THREE.HemisphereLight('#ffffff','#b8b0a2',1.4),key=new THREE.DirectionalLight('#ffffff',2.2);key.position.set(300,500,400);const rim=new THREE.DirectionalLight('#ffd9b0',.8);rim.position.set(-400,200,-300);
+ const bulb=new THREE.PointLight('#FFB35C',0,600,1.2);bulb.position.set(0,40,0);sc.add(hemi,key,rim,bulb);
+ const floorTex=(()=>{const c=D.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,170,80,.75)');g.addColorStop(.35,'rgba(255,120,30,.25)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
+ const pool=new THREE.Mesh(new THREE.PlaneGeometry(700,700),new THREE.MeshBasicMaterial({map:floorTex,transparent:true,opacity:0,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.y=-22.5;sc.add(pool);
+ const shadowTex=(()=>{const c=D.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-22.4;sc.add(shadow);
+ const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(canvas);size();
+ let yaw=0,vy=RM?0:.0025,drag=false,lx=0;
+ if(orbit){canvas.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;yaw+=dx*.008;vy=dx*.0004});addEventListener('pointerup',()=>{drag=false;if(!RM)vy=vy||.0025})}
+ const spin=()=>{if(!drag){yaw+=vy;vy+=((RM?0:.0025)-vy)*.02}return yaw};
+ return {r,sc,cam,bulb,pool,shadow,hemi,key,rim,spin,size}}
+/* ---------- hero ---------- */
+const hero=makeScene(D.getElementById('lamp'));
+const hg=lampGeo();const shadeMat=new THREE.MeshStandardMaterial({vertexColors:true,color:'#F4F1E9',roughness:.72,metalness:0,side:THREE.DoubleSide,emissive:'#000000'});
+const glowMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+const shade=new THREE.Mesh(hg,shadeMat);const grp=new THREE.Group();grp.add(shade);const base=baseMesh();grp.add(base);hero.sc.add(grp);
+let night=false,cur=0;let A={ro:P[0].ro.slice(),ri:P[0].ri.slice(),tw:P[0].tw.slice()};let from=null,to=null,t0=0,dur=900;
+fill(hg,A.ro,A.ri,A.tw,night);
+const chips=D.getElementById('chips');P.forEach((p,i)=>{const b=D.createElement('button');b.className='chip';b.type='button';b.textContent=p.name;b.setAttribute('aria-pressed',i===0);b.onclick=()=>go(i);chips.appendChild(b)});
+const tag=D.getElementById('tag'),rTw=D.getElementById('rTw'),rW=D.getElementById('rW'),rD=D.getElementById('rD');
+function readout(i){const p=P[i];tag.textContent=p.tag;rW.textContent=Math.round(p.w);rD.textContent=Math.round(p.d)}
+readout(0);
+function go(i){if(i===cur&&!from)return;from={ro:A.ro.slice(),ri:A.ri.slice(),tw:A.tw.slice(),twd:P[cur].twist};cur=i;to=P[i];t0=performance.now();[...chips.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));readout(i)}
+D.getElementById('shake').onclick=()=>{let i;do{i=Math.floor(Math.random()*P.length)}while(i===cur);go(i);grp.rotation.z=.06};
+const lb=D.getElementById('light'),lt=D.getElementById('lightTx'),heroSec=D.getElementById('glow');
+function setNight(n){night=n;lb.setAttribute('aria-pressed',n);lt.textContent=n?'Lights off':'Lights on';heroSec.classList.toggle('night',n);shade.material=n?glowMat:shadeMat;fill(hg,A.ro,A.ri,A.tw,n);
+ hero.bulb.intensity=n?60000:0;hero.hemi.intensity=n?.12:1.4;hero.key.intensity=n?.15:2.2;hero.rim.intensity=n?.1:.8;hero.pool.material.opacity=n?1:0;hero.shadow.material.opacity=n?0:1}
+lb.onclick=()=>setNight(!night);
+const ease=x=>1-Math.pow(1-x,3);let twShown=120;
+function heroLoop(t){if(to){const k=Math.min(1,(t-t0)/dur),e=ease(k);for(let n=0;n<A.ro.length;n++){A.ro[n]=from.ro[n]+(to.ro[n]-from.ro[n])*e;A.ri[n]=from.ri[n]+(to.ri[n]-from.ri[n])*e}for(let n=0;n<L;n++)A.tw[n]=from.tw[n]+(to.tw[n]-from.tw[n])*e;
+  twShown=from.twd+(to.twist-from.twd)*e;rTw.textContent=Math.round(twShown)+'\u00B0';fill(hg,A.ro,A.ri,A.tw,night);if(k>=1){from=null;to=null}}
+ grp.rotation.z*=.9;grp.rotation.y=hero.spin();hero.r.render(hero.sc,hero.cam);requestAnimationFrame(heroLoop)}
+requestAnimationFrame(heroLoop);
+/* ---------- grow (scroll) ---------- */
+const gs=makeScene(D.getElementById('growCv'),{orbit:true});
+const gg=lampGeo(),still=P.find(p=>p.name==='STILL'),orig=P[0];
+const gMat=new THREE.MeshStandardMaterial({vertexColors:true,color:'#F4F1E9',roughness:.72,side:THREE.DoubleSide,transparent:true,opacity:0});
+const gGlow=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:0});
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),200);gMat.clippingPlanes=[clip];
+const gShade=new THREE.Mesh(gg,gMat),gShadeGlow=new THREE.Mesh(gg,gGlow);
+const ggGlow=lampGeo();gShadeGlow.geometry=ggGlow;
+const ringMat=new THREE.LineBasicMaterial({color:'#FF3D00',transparent:true,opacity:1});
+const rings=[];const ringGrp=new THREE.Group();for(let i=0;i<L;i++){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(M*3),3));const l=new THREE.LineLoop(g,ringMat);rings.push(l);ringGrp.add(l)}
+const gBase=baseMesh();const gShadeGrp=new THREE.Group();gShadeGrp.add(gShade,gShadeGlow,ringGrp);const gAll=new THREE.Group();gAll.add(gShadeGrp,gBase);gs.sc.add(gAll);
+const T={ro:new Float32Array(L*M),ri:new Float32Array(L*M),tw:new Float32Array(L)};
+const track=D.getElementById('growTrack'),steps=[...D.querySelectorAll('#steps li')],gbar=D.getElementById('gbar');
+const cl=x=>Math.max(0,Math.min(1,x));let lastP=-1,gInView=false;
+new IntersectionObserver(es=>{gInView=es[0].isIntersecting},{rootMargin:'200px'}).observe(track);
+function growUpdate(p){const s1=cl(p/.18),s2=cl((p-.2)/.18),s3=cl((p-.4)/.16),s4=cl((p-.58)/.18),s5=cl((p-.8)/.17);
+ const e2=ease(s2);for(let n=0;n<L*M;n++){T.ro[n]=still.ro[n]+(orig.ro[n]-still.ro[n])*e2;T.ri[n]=still.ri[n]+(orig.ri[n]-still.ri[n])*e2}for(let n=0;n<L;n++)T.tw[n]=still.tw[n]+(orig.tw[n]-still.tw[n])*e2;
+ const shown=Math.ceil(s1*L);for(let i=0;i<L;i++){const l=rings[i];l.visible=i<shown;if(!l.visible)continue;const a=l.geometry.attributes.position.array,y=i/(L-1)*H;for(let j=0;j<M;j++){const k=i*M+j,an=2*Math.PI*j/M+T.tw[i],o=T.ro[k];a[3*j]=o*Math.cos(an);a[3*j+1]=y;a[3*j+2]=-o*Math.sin(an)}l.geometry.attributes.position.needsUpdate=true}
+ ringMat.opacity=1-.85*s3;
+ if(s3>0){fill(gg,T.ro,T.ri,T.tw,false);gMat.opacity=s3}gShade.visible=s3>0;
+ clip.constant=200-200*ease(s4)*(1-cl(s5*2));
+ gBase.position.y=-120*(1-ease(s5));gBase.visible=s5>0;gShadeGrp.position.y=30*(1-ease(s5))*(s5>0?1:0);
+ const glow=cl((s5-.7)/.3);if(glow>0){fill(ggGlow,T.ro,T.ri,T.tw,true)}gGlow.opacity=glow;gShadeGlow.visible=glow>0;gs.bulb.intensity=60000*glow;gs.pool.material.opacity=glow;gs.shadow.material.opacity=(1-glow)*s5;
+ gs.hemi.intensity=1.4-1.2*glow;gs.key.intensity=2.2-2*glow;
+ const st=p<.2?0:p<.4?1:p<.58?2:p<.8?3:4;steps.forEach((li,i)=>{li.classList.toggle('on',i===st);li.classList.toggle('done',i<st)});gbar.style.transform='scaleX('+p+')'}
+function growLoop(){if(gInView){const r=track.getBoundingClientRect(),span=r.height-innerHeight;const p=cl(-r.top/span);if(Math.abs(p-lastP)>.0005){growUpdate(p);lastP=p}gAll.rotation.y=gs.spin()*.6;gs.r.render(gs.sc,gs.cam)}requestAnimationFrame(growLoop)}
+growUpdate(0);requestAnimationFrame(growLoop);
+W.__lampReady=true;
+</script>
+</body>
+</html>
