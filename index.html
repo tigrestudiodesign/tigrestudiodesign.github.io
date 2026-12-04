@@ -337,13 +337,41 @@ if(hasGSAP&&W.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------- content ---------------- */
 const P=[
- {slug:'ohm-01',t:'OHM-01',d:'Footwear concept · CMF',y:'2026',img:'img/ohm__feat.webp',alt:'OHM-01 puffer high-top in coral and lavender with a heel warmth dial, on a white sole',
+ {slug:'ohm-01',t:'OHM-01',d:'Footwear concept · CMF',y:'2026',img:'img/ohm__feat.webp',link:'ohm/',alt:'OHM-01 puffer high-top in coral and lavender with a heel warmth dial, on a white sole',
   sub:'An unofficial women\'s puffer high-top concept for lululemon, built around comfort.',
-  role:'Concept, CMF, 3D',tools:'Rhino 9 · KeyShot',
+  role:'Concept, CMF, every design round',tools:'Blender · Python with Claude · Vizcom',
   brief:'A winter shoe for the walk to and from practice: the softness of a puffer jacket, the support of a trainer.',
   idea:'A quilted upper you can read from across the street, and a heel dial that warms the shoe on cold walks. Three colourways: Punch, Obsidian and Manga.',
   out:'Presented as the main project in an interview with the lululemon team. Concept only; not affiliated with lululemon.',
   pair:[['ohm__feat.webp','Punch colourway, outside view']]},
+ {slug:'pantera',t:'PANTERA',d:'Footwear · Pattern engineering',y:'2026',img:'img/sel__pantera.webp',alt:'PANTERA basketball boot pattern laid out on a 3D last, colour-blocked upper panels',link:'pantera/',
+  sub:'A basketball boot patterned on a real last, step by step, the way a factory pattern room would.',
+  role:'Pattern engineering',tools:'Rhino · Python with Claude',
+  brief:'Take Frank Jones’s double-standard method and run it on a 3D last instead of paper, so every piece can be checked.',
+  idea:'Seventeen steps from the last to a flattened standard, then eleven parts at size, each traced back to the shell.',
+  out:'19 of 19 checks within tolerance; girth within 0.4 %. A printable tech pack of every piece.',
+  pair:[['pantera/img/hero.webp','The pattern on the last'],['pantera/img/stripes.webp','The PANTERA stripe']]},
+ {slug:'city-shells',t:'City Shells',d:'Computational design · Structure',y:'2026',img:'img/sel__city-shells.webp',alt:'A concrete shell roof seen from below, its ribs following a city street plan',link:'city-shells/',
+  sub:'Twelve world cities turned into the ribs of one concrete roof, each one analysed for real.',
+  role:'Grasshopper definition, Karamba analysis, design',tools:'Rhino 9 · Grasshopper · Karamba3D · Galapagos',
+  brief:'Find the best concrete shell for one footprint, then ask what changes when the ribs follow a city’s streets.',
+  idea:'A 169-shell Galapagos sweep finds the form; Nervi-style ribs follow the moment lines, then 12 street networks replace them.',
+  out:'A live 3D viewer with forces and deflection per city, and a family of lamps made from the same geometry.',
+  pair:[['city-shells/img/shell.webp','The found shell'],['city-shells/img/lamps.webp','Twelve city lamps']]},
+ {slug:'robot-perforation',t:'Robot Perforation',d:'Robotics · Brand system',y:'2026',img:'img/sel__robot-perforation.webp?v=6',alt:'A tracked humanoid robot with a perforated chevron mark on its chest',link:'robot-perforation/',
+  sub:'Every robot gets its own mark: a perforated identity generated from its unit number.',
+  role:'Rhino model, mark system, brand',tools:'Rhino 9 · C# · Vizcom · Python',
+  brief:'A brand for a humanoid that works next to people: readable on the floor, unique per unit, easy to make.',
+  idea:'A 32 × 32 grid, 992 holes and one fixed chevron; the field around it is seeded by the unit number.',
+  out:'A full design system, signage and decals for the floor, and two narrated films. Unofficial concept.',
+  pair:[['robot-perforation/img/rp__cut_hero.webp','The robot, from the Rhino model'],['robot-perforation/img/rp__cu_head.webp','Head close-up']]},
+ {slug:'tuned-air',t:'Tuned Air',d:'Footwear · Technical documentation',y:'2026',img:'img/ta__key1.webp',alt:'A running shoe with a glowing Air unit',link:'full/#p11',
+  sub:'Technical manuals and tech packs for two of the first Tuned Air programs.',
+  role:'Manuals and tech packs, end to end',tools:'CAD and documentation pipeline',
+  brief:'A new digital way of making Air needed the documents factories build from.',
+  idea:'Exploded views, cross-sections and step-by-step methods, written for operators as much as engineers.',
+  out:'Announced Nov 2026. Product imagery shown to illustrate my role; no confidential information.',
+  pair:[['ta__key2.webp','Key visual']]},
  {slug:'hestia',t:'HESTIA',d:'Soft goods · Robotics CMF',y:'2026',img:'img/hs__hero.webp',alt:'A home humanoid robot standing on a round base, dressed in a pale knitted textile skin with orange accents',
   sub:'A soft textile skin for a home humanoid, so a robot can live on the couch.',
   role:'CMF, soft goods, 3D',tools:'Rhino 9 · Grasshopper',
@@ -542,7 +570,8 @@ function renderCase(p,i){const nx=P[(i+1)%P.length];
    <div data-r><span class="mono hot">Problem</span><h2>The brief</h2><p>${p.brief}</p></div>
    <div data-r><span class="mono hot">Field</span><h2>The idea</h2><p>${p.idea}</p></div>
    <div data-r><span class="mono hot">Geometry</span><h2>The outcome</h2><p>${p.out}</p></div></div>
-   ${p.pair.length?`<div class="case-pair" style="margin-top:clamp(48px,6vw,88px)">${p.pair.map(([f,c])=>`<figure data-r><img src="img/${f}" alt="${c}" loading="lazy"><figcaption class="mono muted">${c}</figcaption></figure>`).join('')}</div>`:''}
+   ${p.pair.length?`<div class="case-pair" style="margin-top:clamp(48px,6vw,88px)">${p.pair.map(([f,c])=>`<figure data-r><img src="${f.includes('/')?f:'img/'+f}" alt="${c}" loading="lazy"><figcaption class="mono muted">${c}</figcaption></figure>`).join('')}</div>`:''}
+   ${p.link?`<p style="margin-top:clamp(40px,5vw,72px)" data-r><a class="cta" href="${p.link}"><span>Open the full case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>`:''}
    <a class="nextp" href="#/work/${nx.slug}"><span class="mono muted">Next project</span><h2>${nx.t}</h2></a></div></section>`;}
 function route(){
  const h=location.hash.replace(/^#/,'')||'/';const m=h.match(/^\/work\/([\w-]+)$/);
