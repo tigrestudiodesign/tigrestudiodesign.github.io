@@ -550,7 +550,7 @@ function route(){
  D.querySelectorAll('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));
  if(m){const i=P.findIndex(p=>p.slug===m[1]);if(i<0){nf();return 'nf'}
   renderCase(P[i],i);D.body.classList.add('is-case');D.title=`${P[i].t} · TIGRE · Henry Ortega`;field.S.tmode=[0,1,2][i%3];field.S.iso=[6,22,30][i%3];return 'case'}
- if(['/','/work','/about','/contact'].includes(h)){cur=-1;setStage(0);D.title='Tigre Field';const sec=h.slice(1);if(sec)D.querySelector(`[data-nav="${sec}"]`)?.setAttribute('aria-current','page');return sec||'top'}
+ if(['/','/work','/about','/contact'].includes(h)){cur=-1;setStage(0);D.title='Henry Ortega · Tigre Studio · Footwear, CMF & Product Design';const sec=h.slice(1);if(sec)D.querySelector(`[data-nav="${sec}"]`)?.setAttribute('aria-current','page');return sec||'top'}
  nf();return 'nf'}
 function nf(){D.body.classList.add('is-404');D.title='404 · TIGRE';caseEl.innerHTML='';D.getElementById('nf-h').innerHTML='<h1 id="h-nf" style="font-size:clamp(72px,15vw,240px)">This stripe<br>ends here.</h1>'}
 const wipe=[...D.querySelectorAll('#wipe i')];
