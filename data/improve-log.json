@@ -684,5 +684,16 @@
    "data/improve-log.json",
    "tools/image_map.json"
   ]
+ },
+ {
+  "date": "2026-12-04",
+  "project": "pantera",
+  "change": "ELEVEN PARTS AT SIZE: the empty 12th slot is now a live BILL OF PARTS card summed from the pattern data (V2: 13 pieces, 1,354 cm² upper, 6.34 m of cut line, 76 notches; a material bar Leather 50 % / Suede 27 % / Mesh 11 % / Foam 8 % / PU 3 %), switching with V1/V2 and Paper/Ink. Parts grid is two columns on phones (was one part per screen). Tooling: build_artifact.py now builds the artifact from full/ (the portfolio moved off /) and bundles microsite images the portfolio shows (fixes the blank OHM hero tile in the artifact); visible_projects.py reads the new Field home cases plus full/.",
+  "files": [
+   "pantera/index.html",
+   "tools/build_artifact.py",
+   "tools/visible_projects.py",
+   "data/improve-log.json"
+  ]
  }
 ]

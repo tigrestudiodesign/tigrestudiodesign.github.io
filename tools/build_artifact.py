@@ -19,7 +19,11 @@ M = json.load(open('tools/image_map.json'))
 _known = {f for r in M['routes'].values() for f in r}
 _new = [f for f in glob.glob('img/**/*.*', recursive=True) if re.search(r'\.(webp|png|jpe?g)$', f) and f not in _known and os.path.getmtime(f) > os.path.getmtime('tools/image_map.json')]
 if _new: print('WARNING: %d images are newer than tools/image_map.json and not in it (e.g. %s). Run tools/image_map.py first, or they may be blank in the artifact.' % (len(_new), _new[0]), file=sys.stderr)
-s = open('index.html').read()
+# Dec 4 2026: the hash-routed portfolio moved from / to /full/ (the new / is the Tigre Field home).
+# The artifact mirrors the full portfolio: read full/index.html and make its ../ paths root-relative again.
+SRC = 'full/index.html' if os.path.exists('full/index.html') else 'index.html'
+s = open(SRC).read()
+if SRC != 'index.html': s = re.sub(r'([("\'`])\.\./', r'\1', s)
 s = re.sub(r"\.(webp|png|jpe?g)\?v=\d+", r'.\1', s)   # cache-busting queries are for the live site only
 os.makedirs(OUT + '/b', exist_ok=True)
 for f in glob.glob(OUT + '/b/*'): os.remove(f)
@@ -92,7 +96,11 @@ assert _a in s, 'route() microsite redirect changed'
 s = s.replace(_a, "if(ext){window.open(ext,'_blank','noopener');history.replaceState(null,'',location.pathname+location.search)}", 1)
 MICRO = r'(?:ohm|pantera|found-forms|attractor-systems|robot-perforation|synth|controlmad|pattern-book|play)/'
 s = re.sub(r'href="(' + MICRO + r'[^"]*)"(?![^>]*target=)', lambda m: 'href="' + LIVE + m.group(1) + '" target="_blank" rel="noopener"', s)
-s = re.sub(r"'(" + MICRO + r"[^'\s]*)'", lambda m: "'" + LIVE + m.group(1) + "'", s)
+# microsite images the portfolio itself shows (e.g. the OHM dial on the home hero) ship in a bundle; the viewer blocks other sites' images
+MIMG = sorted(set(re.findall(r"'(" + MICRO + r"[^'\s]*\.(?:webp|png|jpe?g))'", s)))
+MIMG = [f for f in MIMG if os.path.exists(f)]
+if MIMG: add_bundle('~x-micro-img', [(f, 1600) for f in MIMG])
+s = re.sub(r"'(" + MICRO + r"[^'\s]*)'", lambda m: m.group(0) if m.group(1) in MIMG else "'" + LIVE + m.group(1) + "'", s)
 s = re.sub(r'<a href="(img/[^"]+)"', lambda m: '<a href="' + LIVE + m.group(1) + '" target="_blank" rel="noopener"', s)
 # literal <img src="img/..."> in templates -> filled from the bundle
 BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='

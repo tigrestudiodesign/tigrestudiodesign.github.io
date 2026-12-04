@@ -116,6 +116,18 @@ input[type=range]{width:100%;accent-color:var(--blue);height:44px}
 .part .n{display:block;margin-top:12px}
 .part .t{display:block;font:900 20px/1 var(--head);text-transform:uppercase;margin-top:4px}
 .part .m{display:block;font:italic 15px/1.3 var(--serif);color:var(--muted);margin-top:4px}
+.parts{align-items:start}
+.part.bom{cursor:default}
+.bom .pl{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;box-sizing:border-box}
+.bom .k{font:700 10px/1.2 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bom .big{font:900 clamp(26px,2.6vw,38px)/1 var(--head);letter-spacing:-.01em}
+.bom .big small{font:700 12px/1 var(--mono,monospace);letter-spacing:.06em;margin-left:4px}
+.bom .bombar{display:flex;height:12px;gap:2px}
+.bom .bombar i{display:block;height:100%;min-width:3px}
+.bom .lg{display:flex;flex-wrap:wrap;gap:4px 10px;font:700 9.5px/1.2 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bom .lg span{white-space:nowrap}.bom .lg b{display:inline-block;width:8px;height:8px;margin-right:4px;vertical-align:-1px}
+@media(max-width:600px){.parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.part .t{font-size:15px}.part .m{font-size:13px}.part .n{font-size:10px;margin-top:8px}
+ .bom .pl{padding:10px}.bom .lg{display:none}.bom .big small{font-size:10px}}
 /* lightbox */
 dialog{border:0;padding:0;max-width:min(1200px,94vw);width:94vw;background:var(--white)}
 dialog::backdrop{background:rgba(0,0,0,.8)}
@@ -589,9 +601,16 @@ function render(D){
   if(big){p.notches.forEach(n=>{const s=shift(near(n[0]));o.push(`<line x1="${n[0][0]+s}" y1="${-n[0][1]}" x2="${n[1][0]+s}" y2="${-n[1][1]}" stroke="#000" stroke-width="1.1"/>`)});
    p.eyes.forEach(e=>{const s=shift(near(e));o.push(`<circle cx="${e[0]+s}" cy="${-e[1]}" r="2.5" fill="none" stroke="#000" stroke-width=".7"/>`)})}
   return{vb:b.join(' '),html:(big?grid(b):'')+o.join('')}}
- $('#partgrid').innerHTML=D.pieces.map((p,i)=>{const s=pieceSVG(p,false);return`<button class="part" data-i="${i}" aria-label="Open ${p.name}"><span class="pl"><svg viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet">${s.html}</svg></span><span class="label n">${p.code} · ${p.box.map(b=>b[0]+' × '+b[1]).join(' + ')} mm</span><span class="t">${p.name}</span><span class="m">${p.mat} · ×${p.qty}</span></button>`}).join('');
+ $('#partgrid').innerHTML=D.pieces.map((p,i)=>{const s=pieceSVG(p,false);return`<button class="part" data-i="${i}" aria-label="Open ${p.name}"><span class="pl"><svg viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet">${s.html}</svg></span><span class="label n">${p.code} · ${p.box.map(b=>b[0]+' × '+b[1]).join(' + ')} mm</span><span class="t">${p.name}</span><span class="m">${p.mat} · ×${p.qty}</span></button>`}).join('')+bomCard(D.pieces);
+ function bomCard(ps){// BILL OF PARTS: summed live from the pattern data, so V1 and V2 each show their own totals
+  const fam=m=>/^PU foam/i.test(m)?'Foam':/^PU/i.test(m)?'PU':/suede/i.test(m)?'Suede':/mesh/i.test(m)?'Mesh':'Leather';
+  const COL={Leather:'var(--black)',Suede:'#6B6B70',Mesh:'#A9A9AE',Foam:'#D6CFBF',PU:'#FF5A1F'};
+  const A={},n=ps.reduce((t,p)=>t+p.cut.length,0),cut=ps.reduce((t,p)=>t+(+p.perim),0),tot=ps.reduce((t,p)=>t+(+p.area),0),nt=ps.reduce((t,p)=>t+p.notches.length,0);
+  ps.forEach(p=>{const k=fam(p.mat);A[k]=(A[k]||0)+(+p.area)});
+  const ks=Object.keys(A).sort((a,b)=>A[b]-A[a]),fmt=v=>Math.round(v).toLocaleString('en-US');
+  return`<div class="part bom" role="group" aria-label="Bill of parts: ${n} pieces per shoe, ${fmt(tot)} square centimetres of upper"><span class="pl"><span class="k">Upper area · per shoe</span><span class="big">${fmt(tot)}<small>CM²</small></span><span class="bombar" aria-hidden="true">${ks.map(k=>`<i style="flex:${A[k].toFixed(1)};background:${COL[k]}" title="${k} ${fmt(A[k])} cm²"></i>`).join('')}</span><span class="lg">${ks.map(k=>`<span><b style="background:${COL[k]}"></b>${k} ${fmt(A[k])}</span>`).join('')}</span></span><span class="label n">BB-01 · ${n} pieces · ${(cut/1000).toFixed(2)} m cut line · ${nt} notches</span><span class="t">Bill of parts</span><span class="m">${ks.map(k=>k+' '+Math.round(A[k]/tot*100)+'\u00a0%').join(' · ')} of the upper</span></div>`}
  const dlg=$('#dlg');
- $$('.part').forEach(b=>b.onclick=()=>{const p=D.pieces[+b.dataset.i],s=pieceSVG(p,true);$('#big').setAttribute('viewBox',s.vb);$('#big').innerHTML=s.html;
+ $$('.part[data-i]').forEach(b=>b.onclick=()=>{const p=D.pieces[+b.dataset.i],s=pieceSVG(p,true);$('#big').setAttribute('viewBox',s.vb);$('#big').innerHTML=s.html;
   $('#dc').textContent=p.code;$('#dt').textContent=p.name;$('#dn').textContent=p.note;
   $('#dkv').innerHTML=[['Qty per shoe',p.qty],['Material',p.mat],['Thickness',p.th],['Box',p.box.map(b=>b[0]+' × '+b[1]).join(' + ')+' mm'],['Cut perimeter',p.perim+' mm'],['Area',p.area+' cm²'],['Notches',p.notches.length],['Eyelets',p.eyes.length],['Corners','R2 out / R2 in']].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
   try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
