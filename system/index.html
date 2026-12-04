@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIGRE SYSTEM V3 · Tigre Studio design system</title>
+<meta name="description" content="Tigre System v3: the design system behind Tigre Studio. Tokens, type, 12 product components, voice and naming, in light and dark, with a matching Figma library.">
+<meta property="og:title" content="TIGRE SYSTEM V3">
+<meta property="og:description" content="Built, not generated. The Tigre Studio design system: tokens, components, voice, naming, Figma library.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('ts-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink)}
+body{font:16px/1.5 var(--font-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+code{font:12px var(--font-mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--grid-line)}
+.top a.home{display:flex;gap:10px;align-items:center;text-decoration:none;font:700 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.top a.home svg{width:24px;height:24px}
+.tg{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--ink);border:1px solid var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.tg:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.eb{font:700 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin:0 0 14px}
+h1{font:900 clamp(64px,12vw,176px)/.86 var(--font-head);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h2{font:900 clamp(34px,5vw,60px)/.95 var(--font-head);text-transform:uppercase;margin:0 0 12px}
+h3{font:900 20px/1.05 var(--font-head);text-transform:uppercase;margin:0 0 8px}
+.sub{font:italic clamp(22px,2.6vw,32px)/1.2 var(--font-serif);color:var(--ink-muted);margin:18px 0 0}
+.proof{font:12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin-top:28px}
+.hero{padding:88px 0 64px;position:relative}
+.hero .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stripe{display:flex;height:10px}.stripe i{flex:1}
+section{padding:72px 0;border-top:2px solid var(--ink)}
+.lede{font-size:19px;max-width:62ch;color:var(--ink-muted);margin:0 0 36px}
+.new{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--grid-line);border:1px solid var(--grid-line)}
+.new li{background:var(--surface-raised);padding:24px}
+.new .n{font:700 12px var(--font-mono);color:var(--accent-text)}
+.new h3{margin-top:10px}
+.new p{margin:0;font-size:15px;color:var(--ink-muted)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ba div{padding:20px;border:1px solid var(--grid-line)}
+.ba .v2{background:#fff}.ba .v3{background:#F2EEE6}
+.ba b{display:block;font:700 11px var(--font-mono);letter-spacing:.08em;color:#595959;margin-bottom:8px}
+.ba p{margin:0;font:900 26px var(--font-head);text-transform:uppercase}
+.sws{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px 20px}
+.sws li{display:flex;flex-direction:column;gap:4px}
+.sw{display:flex;height:64px;border:1px solid var(--grid-line)}.sw i{flex:1}
+.sws b{font:700 12px var(--font-mono);margin-top:6px}
+.sws small{font-size:12px;color:var(--ink-muted);line-height:1.35}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}
+.dv{list-style:none;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}.dv li{display:flex;flex-direction:column;gap:6px}.dv i{width:56px;height:56px;display:block}
+.type{border-top:1px solid var(--grid-line)}
+.type>div{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--grid-line)}
+.type code{color:var(--accent-text)}
+.cmps{display:grid;gap:28px}
+.cmp{border:1px solid var(--grid-line);overflow:hidden}.cmp-demo{overflow-x:auto}
+.cmp header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--grid-line);background:var(--surface-raised)}
+.cmp header p{margin:0;color:var(--ink-muted);font-size:15px}
+.th{display:grid;grid-template-columns:1fr 1fr}
+.th>div{background:var(--ground);color:var(--ink);padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;align-content:flex-start}
+table.t{width:100%;border-collapse:collapse}
+table.t th{text-align:left;font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);padding:10px 0;border-bottom:2px solid var(--ink)}
+table.t td{padding:14px 12px 14px 0;border-bottom:1px solid var(--grid-line);vertical-align:middle}
+table.t td:first-child{font-weight:700}
+.fmt{margin-top:28px;padding:28px;background:var(--surface-alt)}
+.fmt p{margin:0;font:900 clamp(20px,3vw,34px) var(--font-head);text-transform:uppercase}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.dl a,.dl div{display:block;padding:22px;border:1px solid var(--ink);text-decoration:none}
+.dl a:hover{background:var(--accent);color:var(--on-accent)}
+.dl a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.dl b{display:block;font:900 18px var(--font-head);text-transform:uppercase;margin-bottom:6px}
+.dl span{font:12px var(--font-mono);color:inherit;opacity:.75}
+footer{padding:40px 0 28px;font:11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.th,.row2,.ba{grid-template-columns:1fr}.type>div{grid-template-columns:1fr;gap:6px}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a class="home" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4h20v6h-7v14h-6V10H4z" fill="#FF5A1F"/></svg>Tigre Studio</a>
+<button class="tg" type="button" id="tg" aria-label="Switch light or dark mode">Ink / Paper</button>
+</div>
+
+<header class="hero">
+<p class="eb">TS-03 · Tigre Studio · Design system · V3.0 · Dec 2026</p>
+<h1>Tigre<br>System V3</h1>
+<p class="sub">Built, not generated.</p>
+<p class="proof">52 colour tokens · 2 modes · 22 text styles · 12 new components · Figma library</p>
+<div class="tags"><span class="sp-part"><b>FW</b>Footwear</span><span class="sp-part"><b>CM</b>CMF</span><span class="sp-part"><b>CD</b>Computational</span><span class="sp-part"><b>RB</b>Robotics</span><span class="sp-part"><b>ID</b>Product</span><span class="sp-part sp-part--solid"><b>UX</b>Apps + prototypes</span></div>
+</header>
+</div>
+<div class="stripe" aria-hidden="true"><i style="background:#58BFE6"></i><i style="background:#2D7BEF"></i><i style="background:#0138F8"></i><i style="background:#81176C"></i><i style="background:#E92100"></i><i style="background:#FCA000"></i><i style="background:#EE4100"></i><i style="background:#A30F47"></i><i style="background:#1C2FDA"></i><i style="background:#226BF1"></i><i style="background:#4DAEE8"></i></div>
+
+<div class="wrap">
+<section id="new">
+<p class="eb">01 · What changed</p>
+<h2>What's new in V3</h2>
+<p class="lede">v2 ran the portfolio. v3 is built to run products too: web apps, phone screens and Figma prototypes, with the same look in light and dark.</p>
+<ol class="new"><li><span class="n">01</span><h3>READABLE ORANGE</h3><p>Orange text on white measured 3.1:1, a fail for body text. v3 adds <code>accent-text</code>: 5.0:1 on Paper. Bright Tigre Orange stays for fills, buttons and marks.</p></li><li><span class="n">02</span><h3>WARM PAPER, TRUE INK</h3><p>Light mode moves from pure white to Paper #F2EEE6; dark mode is Ink #0B0B0C. Every colour is a named token with both values.</p></li><li><span class="n">03</span><h3>A REAL TECHNICAL FONT</h3><p>Part codes, specs and data lines are set in JetBrains Mono, the micro-type the whole brand leans on.</p></li><li><span class="n">04</span><h3>12 PRODUCT COMPONENTS</h3><p>Buttons, fields, toggles, chips, tabs, spec tables, notices, callouts, app bar and theme switch: enough to build an app.</p></li><li><span class="n">05</span><h3>STATUS + DATA COLOURS</h3><p>Success, warning, danger and info, tuned for both modes, plus six chart colours taken from the Tigre stripe.</p></li><li><span class="n">06</span><h3>A WRITTEN RULEBOOK</h3><p>Voice as pairs (precise, never pedantic), a four-level message order, project naming, iconography and who approves changes.</p></li><li><span class="n">07</span><h3>FIGMA LIBRARY</h3><p>The same tokens as Figma variables with Paper/Ink modes, 22 text styles, 14 components and 8 icons, documented page by page.</p></li><li><span class="n">08</span><h3>ONE PUBLIC PAGE</h3><p>Everything on this page is live code from the system itself. Flip Ink / Paper at the top to see both modes.</p></li></ol>
+<div class="ba">
+<div class="v2"><b>V2 · ORANGE ON WHITE · 3.1:1</b><p style="color:#FF5A1F">View the build</p></div>
+<div class="v3"><b>V3 · ACCENT-TEXT ON PAPER · 5.0:1</b><p style="color:#B8390B">View the build</p></div>
+</div>
+</section>
+
+<section id="colour">
+<p class="eb">02 · Colour</p>
+<h2>Paper and Ink</h2>
+<p class="lede">Each swatch shows its light value on the left and its dark value on the right. Designs use these names, never raw hex.</p>
+<ul class="sws"><li><span class="sw"><i style="background:#F2EEE6"></i><i style="background:#0B0B0C"></i></span><b>ground</b><code>#F2EEE6 · #0B0B0C</code><small>Page background</small></li><li><span class="sw"><i style="background:#0B0B0C"></i><i style="background:#F2EEE6"></i></span><b>ink</b><code>#0B0B0C · #F2EEE6</code><small>Primary text, the mark, rules</small></li><li><span class="sw"><i style="background:#595959"></i><i style="background:#8C8C8C"></i></span><b>ink-muted</b><code>#595959 · #8C8C8C</code><small>Secondary text, meta lines, placeholders</small></li><li><span class="sw"><i style="background:#E6E0D5"></i><i style="background:#161618"></i></span><b>surface-alt</b><code>#E6E0D5 · #161618</code><small>Cards, panels, table stripes, input wells one step off ground.</small></li><li><span class="sw"><i style="background:#0B0B0C"></i><i style="background:#F2EEE6"></i></span><b>rule</b><code>#0B0B0C · #F2EEE6</code><small>The hairline under every section heading and the column dividers on spec pages.</small></li><li><span class="sw"><i style="background:#D8D1C4"></i><i style="background:#2A2B2E"></i></span><b>grid-line</b><code>#D8D1C4 · #2A2B2E</code><small>Dot grid, hairline dividers, table rules</small></li><li><span class="sw"><i style="background:#B8390B"></i><i style="background:#FF5A1F"></i></span><b>focus</b><code>#B8390B · #FF5A1F</code><small>2px focus ring, offset 2px, on every interactive element</small></li><li><span class="sw"><i style="background:#FF5A1F"></i><i style="background:#FF5A1F"></i></span><b>accent</b><code>#FF5A1F · #FF5A1F</code><small>Accent fill: CTA tag, active tab underline, selected chip, toggle on</small></li><li><span class="sw"><i style="background:#B8390B"></i><i style="background:#FF5A1F"></i></span><b>accent-text</b><code>#B8390B · #FF5A1F</code><small>Orange used AS text or icon: links, eyebrows, part codes</small></li><li><span class="sw"><i style="background:#FBF9F5"></i><i style="background:#1D1E21"></i></span><b>surface-raised</b><code>#FBF9F5 · #1D1E21</code><small>Menus, sheets, toasts and dialogs that sit above the page.</small></li><li><span class="sw"><i style="background:#6E6A62"></i><i style="background:#9A958C"></i></span><b>border-control</b><code>#6E6A62 · #9A958C</code><small>Input, toggle and chip outlines</small></li><li><span class="sw"><i style="background:#9A958C"></i><i style="background:#56575B"></i></span><b>disabled</b><code>#9A958C · #56575B</code><small>Disabled labels and borders</small></li><li><span class="sw"><i style="background:#1F7A44"></i><i style="background:#4CC37A"></i></span><b>success</b><code>#1F7A44 · #4CC37A</code><small>Status: done, passed, in tolerance</small></li><li><span class="sw"><i style="background:#9A5B00"></i><i style="background:#FCA000"></i></span><b>warning</b><code>#9A5B00 · #FCA000</code><small>Status: check this, near a limit</small></li><li><span class="sw"><i style="background:#C01A1A"></i><i style="background:#FF6B5A"></i></span><b>danger</b><code>#C01A1A · #FF6B5A</code><small>Status: error, failed, destructive</small></li><li><span class="sw"><i style="background:#1E4FD0"></i><i style="background:#7EA6FF"></i></span><b>info</b><code>#1E4FD0 · #7EA6FF</code><small>Status: neutral information, tips</small></li></ul>
+<div class="row2">
+<div><h3>The Tigre stripe</h3><p class="lede" style="margin-bottom:16px">Eleven stops, sky to violet to red to amber and back. It signs the foot of every page.</p><div class="stripe" style="height:28px"><i style="background:#58BFE6"></i><i style="background:#2D7BEF"></i><i style="background:#0138F8"></i><i style="background:#81176C"></i><i style="background:#E92100"></i><i style="background:#FCA000"></i><i style="background:#EE4100"></i><i style="background:#A30F47"></i><i style="background:#1C2FDA"></i><i style="background:#226BF1"></i><i style="background:#4DAEE8"></i></div></div>
+<div><h3>Data colours</h3><p class="lede" style="margin-bottom:16px">Six chart colours in a fixed order, taken from the stripe.</p><ul class="dv"><li><i style="background:#0138F8"></i><code>dv-1</code></li><li><i style="background:#FCA000"></i><code>dv-2</code></li><li><i style="background:#A30F47"></i><code>dv-3</code></li><li><i style="background:#58BFE6"></i><code>dv-4</code></li><li><i style="background:#EE4100"></i><code>dv-5</code></li><li><i style="background:#81176C"></i><code>dv-6</code></li></ul></div>
+</div>
+</section>
+
+<section id="type">
+<p class="eb">03 · Type</p>
+<h2>Three voices of type</h2>
+<p class="lede">Inter Display shouts the headline. Palatino italic speaks the line under it. JetBrains Mono writes the spec.</p>
+<div class="type">
+<div><code>display · Inter Display 900</code><span style="font:900 clamp(40px,6vw,72px)/.9 var(--font-head);text-transform:uppercase">Built, not generated</span></div>
+<div><code>headline · Inter Display 900</code><span style="font:900 32px/1 var(--font-head);text-transform:uppercase">Three pieces. One last.</span></div>
+<div><code>subtitle · Palatino italic</code><span style="font:italic 26px/1.2 var(--font-serif)">Precise like an engineer. Warm like a maker.</span></div>
+<div><code>body · Inter</code><span>Pattern engineering for footwear, robots and screens: the work is measured, made and changed.</span></div>
+<div><code>micro · JetBrains Mono</code><span style="font:700 12px var(--font-mono);letter-spacing:.1em;text-transform:uppercase">FW-02 · PANTERA · V1.0 · 19 / 19 checks</span></div>
+</div>
+</section>
+
+<section id="components">
+<p class="eb">04 · Components</p>
+<h2>12 new parts</h2>
+<p class="lede">Live code, shown in Paper and Ink side by side. The same parts exist as Figma components with the same names.</p>
+<div class="cmps"><article class="cmp"><header><span class="sp-part"><b>UX-01</b>PART TAG</span><p>Files every project like a part: discipline code plus a short label.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><span class="sp-part"><b>FW-01</b>Concept · Footwear CMF</span><span class="sp-part sp-part--solid"><b>UX-01</b>New</span><p class="sp-eyebrow" style="width:100%">FIG. 01 · PRODUCT LAUNCH</p></div><div data-theme="dark"><span class="sp-part"><b>FW-01</b>Concept · Footwear CMF</span><span class="sp-part sp-part--solid"><b>UX-01</b>New</span><p class="sp-eyebrow" style="width:100%">FIG. 01 · PRODUCT LAUNCH</p></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-02</b>ACTION BUTTON</span><p>Accent, primary, outline, ghost. One accent button per screen.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><button class="sp-btn sp-btn--accent sp-btn--l">See the build →</button><button class="sp-btn">Save colourway</button><button class="sp-btn sp-btn--outline">Download PDF</button><button class="sp-btn sp-btn--ghost">Cancel</button><button class="sp-btn sp-btn--s" disabled>Export</button></div><div data-theme="dark"><button class="sp-btn sp-btn--accent sp-btn--l">See the build →</button><button class="sp-btn">Save colourway</button><button class="sp-btn sp-btn--outline">Download PDF</button><button class="sp-btn sp-btn--ghost">Cancel</button><button class="sp-btn sp-btn--s" disabled>Export</button></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-03</b>TEXT FIELD</span><p>Label above, help or error below. Errors say what to do next.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><div class="sp-field"><label for="a">Colourway name</label><input id="a" value="PUNCH"><p class="help">Caps, up to 12 letters.</p></div><div class="sp-field"><label for="b">Heel height</label><div class="unit"><input id="b" value="32.5"><span>MM</span></div></div><div class="sp-field sp-field--error"><label for="c">Upper material</label><input id="c" value="Ripstp" aria-invalid="true" aria-describedby="ce"><p class="help" id="ce">Not in the library. Try "Ripstop 40D".</p></div></div><div data-theme="dark"><div class="sp-field"><label for="a">Colourway name</label><input id="a" value="PUNCH"><p class="help">Caps, up to 12 letters.</p></div><div class="sp-field"><label for="b">Heel height</label><div class="unit"><input id="b" value="32.5"><span>MM</span></div></div><div class="sp-field sp-field--error"><label for="c">Upper material</label><input id="c" value="Ripstp" aria-invalid="true" aria-describedby="ce"><p class="help" id="ce">Not in the library. Try "Ripstop 40D".</p></div></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-04</b>TOGGLE</span><p>On means orange. 44px touch target.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><label class="sp-toggle"><input type="checkbox" checked> Warmth dial on</label><label class="sp-toggle"><input type="checkbox"> Show dimensions</label></div><div data-theme="dark"><label class="sp-toggle"><input type="checkbox" checked> Warmth dial on</label><label class="sp-toggle"><input type="checkbox"> Show dimensions</label></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-05</b>FILTER CHIPS</span><p>Filter a list by material, discipline or year, with counts.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><div class="sp-chips"><button class="sp-chip" aria-pressed="true">All work<i>10</i></button><button class="sp-chip" aria-pressed="false">Footwear<i>3</i></button><button class="sp-chip" aria-pressed="false">CMF<i>3</i></button><button class="sp-chip" aria-pressed="false">Computational<i>4</i></button></div></div><div data-theme="dark"><div class="sp-chips"><button class="sp-chip" aria-pressed="true">All work<i>10</i></button><button class="sp-chip" aria-pressed="false">Footwear<i>3</i></button><button class="sp-chip" aria-pressed="false">CMF<i>3</i></button><button class="sp-chip" aria-pressed="false">Computational<i>4</i></button></div></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-06</b>TABS</span><p>Switch views of the same object: upper, sole, laces.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><div class="sp-tabs" role="tablist" style="width:100%"><button class="sp-tab" role="tab" aria-selected="true">Light it</button><button class="sp-tab" role="tab" aria-selected="false">Close-up</button><button class="sp-tab" role="tab" aria-selected="false">Specs</button></div></div><div data-theme="dark"><div class="sp-tabs" role="tablist" style="width:100%"><button class="sp-tab" role="tab" aria-selected="true">Light it</button><button class="sp-tab" role="tab" aria-selected="false">Close-up</button><button class="sp-tab" role="tab" aria-selected="false">Specs</button></div></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-07</b>SPEC TABLE</span><p>Target, result, pass. The numbers carry the story.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><table class="sp-spec"><caption>FW-02 · PANTERA · V2 checks</caption><thead><tr><th>Check</th><th>Target</th><th class="num">Result</th></tr></thead><tbody><tr><td>Girth at ball</td><td>238.0 mm</td><td class="num">237.1 mm</td></tr><tr><td>Flat vs last</td><td>±0.5 %</td><td class="num ok">0.4 % ✓</td></tr><tr><td>Corner radius</td><td>2.0 mm</td><td class="num">2.0 mm</td></tr><tr><td>Book checks</td><td>19</td><td class="num ok">19 / 19 ✓</td></tr></tbody></table></div><div data-theme="dark"><table class="sp-spec"><caption>FW-02 · PANTERA · V2 checks</caption><thead><tr><th>Check</th><th>Target</th><th class="num">Result</th></tr></thead><tbody><tr><td>Girth at ball</td><td>238.0 mm</td><td class="num">237.1 mm</td></tr><tr><td>Flat vs last</td><td>±0.5 %</td><td class="num ok">0.4 % ✓</td></tr><tr><td>Corner radius</td><td>2.0 mm</td><td class="num">2.0 mm</td></tr><tr><td>Book checks</td><td>19</td><td class="num ok">19 / 19 ✓</td></tr></tbody></table></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-08</b>NOTICE</span><p>Success, warning, danger, info. Always an icon and a word, never colour alone.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><div class="sp-notice sp-notice--success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><div><strong>Saved</strong><p>Colourway PUNCH is in the library.</p></div></div><div class="sp-notice sp-notice--danger" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg><div><strong>Render failed</strong><p>Your model is saved. Try again, or lower the samples to 256.</p></div></div></div><div data-theme="dark"><div class="sp-notice sp-notice--success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><div><strong>Saved</strong><p>Colourway PUNCH is in the library.</p></div></div><div class="sp-notice sp-notice--danger" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg><div><strong>Render failed</strong><p>Your model is saved. Try again, or lower the samples to 256.</p></div></div></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-09</b>CALLOUT</span><p>A pulled-out fact or rule inside long reads.</p></header><div class="cmp-demo"><div style="background:var(--ground);padding:24px;background-image:radial-gradient(var(--grid-line) 1px,transparent 1px);background-size:24px 24px;height:172px;position:relative"><div style="position:absolute;left:180px;top:70px;width:220px;height:80px;background:var(--surface-alt);border-top-right-radius:24px"></div><span class="sp-callout__dot" style="left:236px;top:96px"></span><span class="sp-callout__leader" style="left:243px;top:99px;width:160px;transform:rotate(-14deg)"></span><span class="sp-callout sp-callout__tag" style="position:absolute;left:404px;top:52px"><b>1</b>Heel dial · 4 levels</span><span class="sp-callout__dot" style="left:380px;top:140px"></span><span class="sp-callout__leader" style="left:387px;top:143px;width:90px"></span><span class="sp-callout sp-callout__tag" style="position:absolute;left:480px;top:134px"><b>2</b>Ripstop 40D · matte</span></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-10</b>APP BAR</span><p>Four destinations for a mobile app. The current one is marked in orange.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light" style="padding:0;display:block"><nav class="sp-appbar" aria-label="Main"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Work</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6M10 3v6l-5 10h14L14 9V3"/></svg>Lab</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</a></nav></div><div data-theme="dark" style="padding:0;display:block"><nav class="sp-appbar" aria-label="Main"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Work</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6M10 3v6l-5 10h14L14 9V3"/></svg>Lab</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</a></nav></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-11</b>THEME SWITCH</span><p>Paper or Ink. Every Tigre surface ships both.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light"><div class="sp-theme" role="group" aria-label="Theme"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button><button aria-pressed="false">Auto</button></div></div><div data-theme="dark"><div class="sp-theme" role="group" aria-label="Theme"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button><button aria-pressed="false">Auto</button></div></div></div></div></article><article class="cmp"><header><span class="sp-part"><b>UX-12</b>STRIPE RULE</span><p>The 11-stop Tigre stripe that signs the foot of every page.</p></header><div class="cmp-demo"><div class="th"><div data-theme="light" style="display:block"><p class="sp-eyebrow">FIG. 01 · PRODUCT LAUNCH</p><p style="font:900 30px/0.9 var(--font-display);text-transform:uppercase;margin:10px 0 12px">Built, not generated.</p><i class="sp-stripe-v3"></i></div><div data-theme="dark" style="display:block"><p class="sp-eyebrow">FIG. 01 · PRODUCT LAUNCH</p><p style="font:900 30px/0.9 var(--font-display);text-transform:uppercase;margin:10px 0 12px">Built, not generated.</p><i class="sp-stripe-v3"></i></div></div></div></article></div>
+</section>
+
+<section id="voice">
+<p class="eb">05 · Voice</p>
+<h2>Say it like a spec sheet</h2>
+<p class="lede">The best engineer on the floor who also happens to be funny: sure of the numbers, generous with what they know.</p>
+<div class="row2" style="margin-top:0">
+<table class="t"><thead><tr><th>We are</th><th>But never</th></tr></thead><tbody><tr><td>Precise</td><td>pedantic</td></tr><tr><td>Playful</td><td>silly</td></tr><tr><td>Confident</td><td>cocky</td></tr><tr><td>Generous</td><td>gushing</td></tr><tr><td>Hands-on</td><td>jargon-heavy</td></tr><tr><td>Bilingual</td><td>translated word-for-word</td></tr></tbody></table>
+<div>
+<h3>Four levels, in order</h3>
+<table class="t"><tbody>
+<tr><td><code>01 ATTRACT</code></td><td>One caps line.</td></tr>
+<tr><td><code>02 ENGAGE</code></td><td>The idea in one sentence.</td></tr>
+<tr><td><code>03 SUPPORT</code></td><td>Proof as numbers: "19 of 19 checks in tolerance".</td></tr>
+<tr><td><code>04 CTA</code></td><td>One action, on the orange.</td></tr>
+</tbody></table>
+<p class="lede" style="margin-top:20px;font-size:15px">Never: revolutionary, next-level, unlock, seamless, game-changer.</p>
+</div>
+</div>
+</section>
+
+<section id="naming">
+<p class="eb">06 · Naming</p>
+<h2>A code before a name</h2>
+<p class="lede">The code tells you the discipline and the order. The name gives it a personality.</p>
+<table class="t"><thead><tr><th>Code</th><th>Example</th></tr></thead><tbody><tr><td><span class="sp-part"><b>FW</b>Footwear</span></td><td>PANTERA BB-01, pattern engineering</td></tr><tr><td><span class="sp-part"><b>CM</b>CMF</span></td><td>Colour, material and finish</td></tr><tr><td><span class="sp-part"><b>CD</b>Computational</span></td><td>Grasshopper shells, lattices, attractors</td></tr><tr><td><span class="sp-part"><b>RB</b>Robotics</span></td><td>HESTIA, soft-goods robot skins</td></tr><tr><td><span class="sp-part"><b>ID</b>Product</span></td><td>Objects and hardware: SY-5000</td></tr><tr><td><span class="sp-part"><b>UX</b>Apps + prototypes</span></td><td>UX-01 Colourway Lab</td></tr><tr><td><span class="sp-part"><b>TS</b>Tigre System</span></td><td>This page</td></tr></tbody></table>
+<div class="fmt"><b class="eb" style="display:block">Format</b><p>[Discipline]-[NN] · [Name in caps] · V[major].[minor]</p><code style="color:var(--ink-muted)">UX-01 · COLOURWAY LAB · V0.3</code></div>
+</section>
+
+<section id="get">
+<p class="eb">07 · Use it</p>
+<h2>Take the system with you</h2>
+<p class="lede">Developers take the tokens. Designers take the Figma library. Both use the same names.</p>
+<div class="dl">
+<a href="files/tigre-v3-tokens.json" download><b>Design tokens</b><span>tigre-v3-tokens.json · colour, type, space, radius, size</span></a>
+<a href="files/tigre-v3-figma-variables.json" download><b>Figma variables</b><span>W3C tokens format · import into any Figma file</span></a>
+<a href="tokens.css"><b>CSS variables</b><span>tokens.css · light + dark, drop into any site</span></a>
+<div><b>Figma library</b><span>Cover, getting started, voice, foundations, components, patterns. Access on request.</span></div>
+</div>
+</section>
+</div>
+
+<div class="stripe" aria-hidden="true"><i style="background:#58BFE6"></i><i style="background:#2D7BEF"></i><i style="background:#0138F8"></i><i style="background:#81176C"></i><i style="background:#E92100"></i><i style="background:#FCA000"></i><i style="background:#EE4100"></i><i style="background:#A30F47"></i><i style="background:#1C2FDA"></i><i style="background:#226BF1"></i><i style="background:#4DAEE8"></i></div>
+<div class="wrap"><footer><span>Tigre Studio · Henry Mauricio Ortega · Portland, OR</span><span>TS-03 · Tigre System V3.0</span><a href="../">← Back to the portfolio</a></footer></div>
+
+<script>
+document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('ts-theme',n)}catch(e){}});
+</script>
+</body>
+</html>

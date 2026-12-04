@@ -1,0 +1,827 @@
+{
+ "name": "Tigre Studio",
+ "version": 3,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Paper (light)"
+   },
+   {
+    "id": "dark",
+    "name": "Ink (dark)"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "ground",
+    "value": {
+     "light": "#F2EEE6",
+     "dark": "#0B0B0C"
+    },
+    "usage": "Page background. Paper in light, ink in dark. v3: warm paper replaces pure white."
+   },
+   {
+    "name": "ink",
+    "value": {
+     "light": "#0B0B0C",
+     "dark": "#F2EEE6"
+    },
+    "usage": "Primary text, the mark, rules. 18.1:1 on ground in both themes."
+   },
+   {
+    "name": "ink-muted",
+    "value": {
+     "light": "#595959",
+     "dark": "#8C8C8C"
+    },
+    "usage": "Secondary text, meta lines, placeholders. 6.0:1 (light) / 5.9:1 (dark) on ground: body-safe."
+   },
+   {
+    "name": "surface-alt",
+    "value": {
+     "light": "#E6E0D5",
+     "dark": "#161618"
+    },
+    "usage": "Cards, panels, table stripes, input wells one step off ground."
+   },
+   {
+    "name": "rule",
+    "value": {
+     "light": "{ink}",
+     "dark": "{ink}"
+    },
+    "usage": "The hairline under every section heading and the column dividers on spec pages."
+   },
+   {
+    "name": "grid-line",
+    "value": {
+     "light": "#D8D1C4",
+     "dark": "#2A2B2E"
+    },
+    "usage": "Dot grid, hairline dividers, table rules. Decorative only, never the only boundary of a control."
+   },
+   {
+    "name": "brand-white",
+    "value": "#ffffff",
+    "usage": "Core colour. RGB 255-255-255. The same in every theme; type on photography, stripes and `brand-black`; the ground of every figure plate."
+   },
+   {
+    "name": "brand-black",
+    "value": "#000000",
+    "usage": "Core colour. RGB 0-0-0, Pantone Black C. The same in every theme; fills buttons, footer bands and the ground under the stripes."
+   },
+   {
+    "name": "spectrum-yellow",
+    "value": "#ffb000",
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 255-176-0, Pantone 7549 C. Gradient stop 0% (centre) of the mirrored spectrum bar. Never text on white (1.8:1); black text on it."
+   },
+   {
+    "name": "spectrum-red",
+    "value": "#e50000",
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 229-0-0, Pantone 185 C. Gradient stop 27%; the warning/secondary line in figures. Holds 4.8:1 on white, so it may set large or bold text on white; on black only 24px+ (4.3:1)."
+   },
+   {
+    "name": "spectrum-blue",
+    "value": "#0036f9",
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 0-54-249, Pantone 2728 C. Gradient stop 60%; the active line, fill and dot in every figure, chart fills and the focus ring on white. 7.5:1 on white; fails on black (2.8:1), so lines only there."
+   },
+   {
+    "name": "spectrum-sky",
+    "value": "#59c0e6",
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 89-192-230, Pantone 2985 C. Gradient stop 100% (edge). Focus ring on black. 10:1 on black; fails on white (2.1:1). Set black text on this fill (`on-light-accent`)."
+   },
+   {
+    "name": "stripe-sky",
+    "value": "#4fb3e0",
+    "usage": "Tigre stripes, stop 1 of 5 (0%). The cool end of the linear stripe ramp used by the tiger-stripe field, the stripe rule and every social graphic. Never text."
+   },
+   {
+    "name": "stripe-blue",
+    "value": "#0a35ff",
+    "usage": "Tigre stripes, stop 2 of 5 (25%). Never text on black (2.6:1)."
+   },
+   {
+    "name": "stripe-violet",
+    "value": "#7a3cff",
+    "usage": "Tigre stripes, stop 3 of 5 (50%). The middle of the stripe rule. Never text."
+   },
+   {
+    "name": "stripe-red",
+    "value": "#e00000",
+    "usage": "Tigre stripes, stop 4 of 5 (75%). Never text on black under 24px."
+   },
+   {
+    "name": "stripe-amber",
+    "value": "#ffa800",
+    "usage": "Tigre stripes, stop 5 of 5 (100%). The warm end of the ramp. Black text only on it."
+   },
+   {
+    "name": "on-dark-accent",
+    "value": "#ffffff",
+    "usage": "Text and icons on `spectrum-blue`, `spectrum-red`, `stripe-blue`, `stripe-violet` and `brand-black` fills."
+   },
+   {
+    "name": "on-light-accent",
+    "value": "#000000",
+    "usage": "Text and icons on `spectrum-yellow`, `spectrum-sky`, `stripe-sky` and `stripe-amber` fills."
+   },
+   {
+    "name": "focus",
+    "value": {
+     "light": "#B8390B",
+     "dark": "#FF5A1F"
+    },
+    "usage": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.0:1 / 6.3:1 on ground."
+   },
+   {
+    "name": "scrim",
+    "value": "rgba(0, 0, 0, 0.45)",
+    "usage": "Overlay laid on full-bleed photography so white statement type stays legible."
+   },
+   {
+    "name": "paper",
+    "value": "#F2EEE6",
+    "usage": "Brand paper. 30% of any layout: pages, cards, quiet space."
+   },
+   {
+    "name": "stone",
+    "value": "#D8D1C4",
+    "usage": "Brand stone. Grids, rules, studio sweeps behind renders. Never text."
+   },
+   {
+    "name": "graphite",
+    "value": "#2A2B2E",
+    "usage": "Brand graphite. Hardware, secondary dark panels, the app bar in dark."
+   },
+   {
+    "name": "tigre-orange",
+    "value": "#FF5A1F",
+    "usage": "THE signal. One per surface: the part you touch first, the one CTA tag, the active state. Text on it is always ink (6.3:1). Never body text on paper (2.7:1)."
+   },
+   {
+    "name": "accent",
+    "value": {
+     "light": "#FF5A1F",
+     "dark": "#FF5A1F"
+    },
+    "usage": "Accent fill: CTA tag, active tab underline, selected chip, toggle on. Pair with on-accent text."
+   },
+   {
+    "name": "on-accent",
+    "value": "#0B0B0C",
+    "usage": "Text and icons on accent fills. Ink only, never paper (2.7:1 fails)."
+   },
+   {
+    "name": "accent-text",
+    "value": {
+     "light": "#B8390B",
+     "dark": "#FF5A1F"
+    },
+    "usage": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.0:1), true orange on ink (6.3:1)."
+   },
+   {
+    "name": "surface-raised",
+    "value": {
+     "light": "#FBF9F5",
+     "dark": "#1D1E21"
+    },
+    "usage": "Menus, sheets, toasts and dialogs that sit above the page."
+   },
+   {
+    "name": "border-control",
+    "value": {
+     "light": "#6E6A62",
+     "dark": "#9A958C"
+    },
+    "usage": "Input, toggle and chip outlines. 4.6:1 / 6.6:1 on ground, above the 3:1 control minimum."
+   },
+   {
+    "name": "disabled",
+    "value": {
+     "light": "#9A958C",
+     "dark": "#56575B"
+    },
+    "usage": "Disabled labels and borders. Exempt from contrast; always pair with a not-allowed cursor and no hover."
+   },
+   {
+    "name": "success",
+    "value": {
+     "light": "#1F7A44",
+     "dark": "#4CC37A"
+    },
+    "usage": "Status: done, passed, in tolerance. Always with a check icon and a word."
+   },
+   {
+    "name": "warning",
+    "value": {
+     "light": "#9A5B00",
+     "dark": "#FCA000"
+    },
+    "usage": "Status: check this, near a limit. Always with a triangle icon and a word."
+   },
+   {
+    "name": "danger",
+    "value": {
+     "light": "#C01A1A",
+     "dark": "#FF6B5A"
+    },
+    "usage": "Status: error, failed, destructive. Always with a cross icon and a word. Never decorative red."
+   },
+   {
+    "name": "info",
+    "value": {
+     "light": "#1E4FD0",
+     "dark": "#7EA6FF"
+    },
+    "usage": "Status: neutral information, tips. Always with an i icon."
+   },
+   {
+    "name": "stripe-01",
+    "value": "#58BFE6",
+    "usage": "Brand stripe stop · Sky. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-02",
+    "value": "#2D7BEF",
+    "usage": "Brand stripe stop · Cobalt. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-03",
+    "value": "#0138F8",
+    "usage": "Brand stripe stop · Electric. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-04",
+    "value": "#81176C",
+    "usage": "Brand stripe stop · Plum. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-05",
+    "value": "#E92100",
+    "usage": "Brand stripe stop · Signal red. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-06",
+    "value": "#FCA000",
+    "usage": "Brand stripe stop · Amber, always the centre stop. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-07",
+    "value": "#EE4100",
+    "usage": "Brand stripe stop · Ember. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-08",
+    "value": "#A30F47",
+    "usage": "Brand stripe stop · Crimson. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-09",
+    "value": "#1C2FDA",
+    "usage": "Brand stripe stop · Ultra. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-10",
+    "value": "#226BF1",
+    "usage": "Brand stripe stop · Cobalt. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "stripe-11",
+    "value": "#4DAEE8",
+    "usage": "Brand stripe stop · Sky. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+   },
+   {
+    "name": "dv-1",
+    "value": "#0138F8",
+    "usage": "Data-viz categorical series, in this fixed order, drawn from the stripe. Never cycled; a 7th series folds into Other. Lines 2px, labels in ink, never in the series colour."
+   },
+   {
+    "name": "dv-2",
+    "value": "#FCA000",
+    "usage": "Data-viz categorical series, in this fixed order, drawn from the stripe. Never cycled; a 7th series folds into Other. Lines 2px, labels in ink, never in the series colour."
+   },
+   {
+    "name": "dv-3",
+    "value": "#A30F47",
+    "usage": "Data-viz categorical series, in this fixed order, drawn from the stripe. Never cycled; a 7th series folds into Other. Lines 2px, labels in ink, never in the series colour."
+   },
+   {
+    "name": "dv-4",
+    "value": "#58BFE6",
+    "usage": "Data-viz categorical series, in this fixed order, drawn from the stripe. Never cycled; a 7th series folds into Other. Lines 2px, labels in ink, never in the series colour."
+   },
+   {
+    "name": "dv-5",
+    "value": "#EE4100",
+    "usage": "Data-viz categorical series, in this fixed order, drawn from the stripe. Never cycled; a 7th series folds into Other. Lines 2px, labels in ink, never in the series colour."
+   },
+   {
+    "name": "dv-6",
+    "value": "#81176C",
+    "usage": "Data-viz categorical series, in this fixed order, drawn from the stripe. Never cycled; a 7th series folds into Other. Lines 2px, labels in ink, never in the series colour."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Inter Display",
+    "file": "fonts/InterDisplay-Black.woff2",
+    "weight": "900"
+   },
+   {
+    "family": "Inter Display",
+    "file": "fonts/InterDisplay-Bold.woff2",
+    "weight": "700"
+   },
+   {
+    "family": "JetBrains Mono",
+    "file": "fonts/JetBrainsMono-400.woff2",
+    "weight": "400"
+   },
+   {
+    "family": "JetBrains Mono",
+    "file": "fonts/JetBrainsMono-700.woff2",
+    "weight": "700"
+   }
+  ],
+  "families": {
+   "head": "\"Inter Display\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+   "sans": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+   "serif": "\"Palatino Linotype\", Palatino, \"Book Antiqua\", Georgia, serif",
+   "display": "\"Inter Display\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+   "mono": "\"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace",
+   "text": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Headline (all caps)",
+    "family": "head",
+    "styles": [
+     {
+      "name": "display",
+      "fontSize": "180px",
+      "lineHeight": "0.86",
+      "fontWeight": 900,
+      "letterSpacing": "-0.02em",
+      "sample": "TIGRE STUDIO",
+      "usage": "Cover titles, the portfolio name and carousel covers. Always uppercase, one or two words a line."
+     },
+     {
+      "name": "headline-xl",
+      "fontSize": "96px",
+      "lineHeight": "0.95",
+      "fontWeight": 900,
+      "letterSpacing": "-0.01em",
+      "sample": "HOW I THINK IN GEOMETRY",
+      "usage": "Section titles on the web, slide headlines on carousels. ALWAYS UPPERCASE: the studio's headers are caps, never title or sentence case."
+     },
+     {
+      "name": "headline",
+      "fontSize": "48px",
+      "lineHeight": "0.95",
+      "fontWeight": 900,
+      "sample": "COLOUR = STRETCH.",
+      "usage": "Case-study section heads and carousel headlines on 1080px slides. Uppercase; a full stop is welcome."
+     },
+     {
+      "name": "headline-s",
+      "fontSize": "19px",
+      "lineHeight": "1.05",
+      "fontWeight": 900,
+      "letterSpacing": "-0.005em",
+      "sample": "ATTRACTOR FIELD",
+      "usage": "Figure titles, card titles, list headers. Uppercase."
+     },
+     {
+      "name": "wordmark",
+      "fontSize": "26px",
+      "lineHeight": "1",
+      "fontWeight": 900,
+      "sample": "TIGRE STUDIO",
+      "usage": "The wordmark beside the T mark in running headers of social graphics."
+     }
+    ]
+   },
+   {
+    "name": "Statement",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "opener",
+      "fontSize": "240px",
+      "lineHeight": "0.92",
+      "fontWeight": 700,
+      "letterSpacing": "-0.03em",
+      "sample": "Concept Moped",
+      "usage": "Legacy slide-deck section opener on black. On the web and socials use `display` instead."
+     },
+     {
+      "name": "statement-xl",
+      "fontSize": "88px",
+      "lineHeight": "0.92",
+      "fontWeight": 700,
+      "letterSpacing": "-0.02em",
+      "sample": "Measure every stride, then design for it.",
+      "usage": "A full-page statement over photography or on white. May switch mid-sentence to `accent-italic`."
+     },
+     {
+      "name": "statement",
+      "fontSize": "48px",
+      "lineHeight": "0.95",
+      "fontWeight": 700,
+      "letterSpacing": "-0.015em",
+      "sample": "Built part by part",
+      "usage": "Card and column headlines in slide decks."
+     },
+     {
+      "name": "page-title",
+      "fontSize": "32px",
+      "lineHeight": "1.05",
+      "fontWeight": 700,
+      "sample": "Glass Art",
+      "usage": "Top-left title on every deck content page."
+     },
+     {
+      "name": "title-s",
+      "fontSize": "18px",
+      "lineHeight": "1.1",
+      "fontWeight": 700,
+      "sample": "Field test results",
+      "usage": "Small titles in dense lists."
+     }
+    ]
+   },
+   {
+    "name": "Information",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "body-l",
+      "fontSize": "28px",
+      "lineHeight": "1.07",
+      "fontWeight": 400,
+      "sample": "Short paragraphs that sit tight under a headline.",
+      "usage": "Body copy on slides and the lead paragraph on web pages."
+     },
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": "1.4",
+      "fontWeight": 400,
+      "sample": "Body copy for web and long-form reading.",
+      "usage": "Web and document body copy."
+     },
+     {
+      "name": "label",
+      "fontSize": "13px",
+      "lineHeight": "1",
+      "fontWeight": 700,
+      "letterSpacing": "0.02em",
+      "sample": "FIGURES · DRAWN IN CODE",
+      "usage": "Eyebrows, running headers, figure numbers and figure-plate labels. Always uppercase."
+     }
+    ]
+   },
+   {
+    "name": "Conversation",
+    "family": "serif",
+    "styles": [
+     {
+      "name": "subtitle",
+      "fontSize": "26px",
+      "lineHeight": "1.2",
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "sample": "Computational ideas, one drawing each / Move across a figure to drive it",
+      "usage": "Italic subtitle above the section rule. Topics separated by \" / \". Sentence case."
+     },
+     {
+      "name": "caption",
+      "fontSize": "16px",
+      "lineHeight": "1.3",
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "sample": "Quads on a warped surface, each node sized by its distance to a point.",
+      "usage": "Captions, figure explanations, button labels, nav links."
+     },
+     {
+      "name": "accent-italic",
+      "fontSize": "88px",
+      "lineHeight": "0.92",
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "sample": "New work",
+      "usage": "A short italic kicker above a `display` or `headline-xl` line (\"New work\", \"Come take a look.\"), or two words swapped into a statement."
+     }
+    ]
+   },
+   {
+    "name": "Micro (technical)",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "eyebrow",
+      "fontSize": "12px",
+      "lineHeight": "1.2",
+      "fontWeight": 700,
+      "letterSpacing": "0.14em",
+      "sample": "FIG. 01 · PRODUCT LAUNCH",
+      "usage": "Above every headline. Uppercase, accent-text. One per block."
+     },
+     {
+      "name": "part-code",
+      "fontSize": "10px",
+      "lineHeight": "1",
+      "fontWeight": 700,
+      "letterSpacing": "0.08em",
+      "sample": "FW-01",
+      "usage": "Part codes in a 1px accent box: FW, CM, CD, RB, ID + two digits."
+     },
+     {
+      "name": "label",
+      "fontSize": "11px",
+      "lineHeight": "1.2",
+      "fontWeight": 700,
+      "letterSpacing": "0.1em",
+      "sample": "ALL WORK",
+      "usage": "Buttons, chips, tabs, table headers. Uppercase."
+     },
+     {
+      "name": "proof",
+      "fontSize": "14px",
+      "lineHeight": "1.4",
+      "fontWeight": 400,
+      "letterSpacing": "0.06em",
+      "sample": "261 OBJECTS · 7 PARTS · 3 COLOURWAYS",
+      "usage": "Numbers only, separated by middots. ink-muted."
+     },
+     {
+      "name": "data",
+      "fontSize": "13px",
+      "lineHeight": "1.4",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "sample": "88.9 × 50.8 MM",
+      "usage": "Values in spec tables, dimensions, code. Tabular figures."
+     }
+    ]
+   },
+   {
+    "name": "Product UI (text)",
+    "family": "text",
+    "styles": [
+     {
+      "name": "ui-title",
+      "fontSize": "20px",
+      "lineHeight": "1.2",
+      "fontWeight": 700,
+      "sample": "Colourway lab",
+      "usage": "Screen titles in product UI, sentence case (UI exception to the caps rule: inside apps, titles are read, not shouted)."
+     },
+     {
+      "name": "ui-body",
+      "fontSize": "15px",
+      "lineHeight": "1.45",
+      "fontWeight": 400,
+      "sample": "Pick a material to see it on the shoe.",
+      "usage": "Default UI text. Minimum 15px on mobile."
+     },
+     {
+      "name": "ui-small",
+      "fontSize": "13px",
+      "lineHeight": "1.4",
+      "fontWeight": 400,
+      "sample": "Saved 2 min ago",
+      "usage": "Helper text, timestamps. Never below 12px."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-4",
+    "value": "4px",
+    "usage": "Gap between a dot and its line in graphic elements."
+   },
+   {
+    "name": "space-8",
+    "value": "8px",
+    "usage": "Gap between colour blocks; headline to body."
+   },
+   {
+    "name": "space-16",
+    "value": "16px",
+    "usage": "Button padding; list-row padding; web page side margin on phones."
+   },
+   {
+    "name": "space-24",
+    "value": "24px",
+    "usage": "Gap between grid images; figure-plate inner label inset (16px at 480px plate width)."
+   },
+   {
+    "name": "space-28",
+    "value": "28px",
+    "usage": "Gap between figures in a figure grid."
+   },
+   {
+    "name": "space-32",
+    "value": "32px",
+    "usage": "Dot-grid pitch; title to subtitle."
+   },
+   {
+    "name": "space-48",
+    "value": "48px",
+    "usage": "Page margin on a 1920px slide."
+   },
+   {
+    "name": "space-64",
+    "value": "64px",
+    "usage": "Column gutter on spec pages."
+   },
+   {
+    "name": "space-84",
+    "value": "84px",
+    "usage": "Side margin on a 1080 × 1350 carousel slide and on social banners' text block."
+   },
+   {
+    "name": "space-96",
+    "value": "96px",
+    "usage": "Section break on web pages."
+   },
+   {
+    "name": "space-2",
+    "value": "2px",
+    "usage": "Hairline offsets, focus ring offset."
+   },
+   {
+    "name": "space-12",
+    "value": "12px",
+    "usage": "Chip and tab inner padding, icon-to-label gap in controls."
+   },
+   {
+    "name": "space-40",
+    "value": "40px",
+    "usage": "Mobile section break."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-none",
+    "value": "0",
+    "usage": "Everything by default: buttons, colour blocks, images' other three corners."
+   },
+   {
+    "name": "radius-corner",
+    "value": "64px",
+    "usage": "The signature cut: ONE corner of a photo (top-right or bottom-left) at slide size; also the T mark's crossbar corner in proportion."
+   },
+   {
+    "name": "radius-corner-s",
+    "value": "24px",
+    "usage": "The same single-corner cut on web cards, thumbnails and figure plates."
+   },
+   {
+    "name": "radius-corner-slide",
+    "value": "48px",
+    "usage": "The single-corner cut on images inside a 1080px carousel slide."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Email field and the round arrow button only."
+   },
+   {
+    "name": "radius-control",
+    "value": "0",
+    "usage": "Buttons, inputs, chips, tabs: square. The mark has the only soft corner."
+   },
+   {
+    "name": "radius-mark",
+    "value": "13.5%",
+    "usage": "The T mark corner: R 3.25 on a 24-unit width."
+   }
+  ]
+ },
+ "stroke": {
+  "tokens": [
+   {
+    "name": "stroke-hairline",
+    "value": "1px",
+    "usage": "Graphic-element lines, grid lines, list dividers, figure strokes."
+   },
+   {
+    "name": "stroke-figure-active",
+    "value": "2.2px",
+    "usage": "The one highlighted curve in a figure (class `w2`)."
+   },
+   {
+    "name": "stroke-rule",
+    "value": "2px",
+    "usage": "The section rule under every subtitle; spec-page column dividers."
+   },
+   {
+    "name": "stroke-bar",
+    "value": "8px",
+    "usage": "Height of the spectrum bar at the foot of every page; 14px on a 1080px social graphic."
+   }
+  ]
+ },
+ "opacity": {
+  "tokens": [
+   {
+    "name": "stripes-hero",
+    "value": "0.95",
+    "usage": "Tigre stripes behind a black hero; the stripes are already faded out under the text side."
+   },
+   {
+    "name": "stripes-band",
+    "value": "0.35",
+    "usage": "Tigre stripes behind a footer or a figure section; 0.22 behind dense content."
+   },
+   {
+    "name": "figure-faint",
+    "value": "0.22",
+    "usage": "Unselected alternatives in a figure (class `faint`)."
+   }
+  ]
+ },
+ "size": {
+  "tokens": [
+   {
+    "name": "touch-min",
+    "value": "44px",
+    "usage": "Minimum hit area for any control on touch."
+   },
+   {
+    "name": "control-s",
+    "value": "32px",
+    "usage": "Dense desktop controls, table actions."
+   },
+   {
+    "name": "control-m",
+    "value": "40px",
+    "usage": "Default control height on desktop."
+   },
+   {
+    "name": "control-l",
+    "value": "48px",
+    "usage": "Default control height on mobile; primary CTA."
+   },
+   {
+    "name": "icon-s",
+    "value": "16px",
+    "usage": "Inline icons in labels."
+   },
+   {
+    "name": "icon-m",
+    "value": "24px",
+    "usage": "Default icon on the 24px grid."
+   },
+   {
+    "name": "bp-sm",
+    "value": "600px",
+    "usage": "Breakpoint: phone to small tablet."
+   },
+   {
+    "name": "bp-md",
+    "value": "900px",
+    "usage": "Breakpoint: tablet; two-column layouts start."
+   },
+   {
+    "name": "bp-lg",
+    "value": "1200px",
+    "usage": "Breakpoint: desktop."
+   },
+   {
+    "name": "content-max",
+    "value": "1440px",
+    "usage": "Max content width."
+   },
+   {
+    "name": "stripe-min",
+    "value": "4px",
+    "usage": "Stripe height floor on screen (1/40 of layout height above that)."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-none",
+    "value": "none",
+    "usage": "Default: Tigre surfaces are flat. Separation by colour step and hairline, not shadow."
+   },
+   {
+    "name": "shadow-overlay",
+    "value": "0 12px 32px rgba(11, 11, 12, 0.28)",
+    "usage": "Only for things floating above content: menus, toasts, dialogs."
+   }
+  ]
+ }
+}
