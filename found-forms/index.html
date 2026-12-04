@@ -26,7 +26,7 @@ html[data-theme=light] .logic b{color:#B8390B}
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
-<header class="hero grid"><div class="wrap">
+<header class="hero grid" data-tigre-field data-tf-mode="coat" data-tf-iso="6"><div class="wrap">
  <div class="hero-top"><span class="mono">Computational design · CMF studies · 2026</span><span class="mono">Grasshopper + Kangaroo 2 + Anemone → Rhino 9 → Vizcom</span></div>
  <h1>FOUND<span>.</span><br>FORMS</h1>
  <p class="tag">THE SOLVER FINDS THE SHAPE. CMF FINISHES IT.</p>
@@ -35,7 +35,7 @@ html[data-theme=light] .logic b{color:#B8390B}
  <div class="hero-img"><button class="shot" type="button" aria-label="Enlarge: Two coral-like growth curves cut as flat pieces: orange cast acrylic and sky-blue anodised aluminium, on grey felt"><img src="img/growth.webp" alt="Two coral-like growth curves cut as flat pieces: orange cast acrylic and sky-blue anodised aluminium, on grey felt" loading="lazy"></button><span class="chip">01 · Coral pair</span></div>
 </div></header>
 <section class="sec" id="objects"><div class="wrap">
- <div class="sec-h"><h2>EIGHT <em>OBJECTS</em></h2><span class="mono">Solve · capture · direct · specify</span></div>
+ <div class="sec-h"><h2 data-r>EIGHT <em>OBJECTS</em></h2><span class="mono">Solve · capture · direct · specify</span></div>
 <article class="obj" id="coral">
   <div class="om"><button class="shot" type="button" aria-label="Enlarge: Two coral-like growth curves cut as flat pieces: orange cast acrylic and sky-blue anodised aluminium, on grey felt"><img src="img/growth.webp" alt="Two coral-like growth curves cut as flat pieces: orange cast acrylic and sky-blue anodised aluminium, on grey felt" loading="lazy"></button><button class="shot" type="button" aria-label="Enlarge: The same two growth curves, closer, on felt"><img src="img/growth_b.webp" alt="The same two growth curves, closer, on felt" loading="lazy"></button><figure style="margin:0"><div class="cmp"><img src="img/pre_growth.webp" alt="Coral Pair: my Rhino viewport" loading="lazy"><img class="af" src="img/growth.webp" alt="Coral Pair: Vizcom pass" loading="lazy"><span class="h" aria-hidden="true"></span><span class="l a">RHINO</span><span class="l b">VIZCOM</span><input type="range" min="0" max="100" value="50" aria-label="Compare Coral Pair: Rhino viewport and Vizcom pass"></div><figcaption class="cmpcap mono"><span>Drag: viewport → render</span><span>Same camera, same geometry</span></figcaption></figure></div>
   <div class="ot"><p class="num">01 · Growth · Kangaroo</p><h3>CORAL PAIR</h3><p>A closed polyline that is not allowed to touch itself, then told to get longer. It has nowhere to go but sideways, so it folds into coral. I ran it from two seeds, a circle and a free curve, and stopped each solve when the branching read well at the scale of a coaster.</p><pre class="logic"><b>INPUT</b> closed polyline → points
@@ -92,7 +92,7 @@ html[data-theme=light] .logic b{color:#B8390B}
  </article>
 </div></section>
 <section class="sec lgrid" id="method"><div class="wrap">
- <div class="sec-h"><h2>THE <em>METHOD</em></h2><span class="mono">Four steps, every object</span></div>
+ <div class="sec-h"><h2 data-r>THE <em>METHOD</em></h2><span class="mono">Four steps, every object</span></div>
  <div class="steps">
   <div class="step"><p class="n">01 · SOLVE</p><h3>Grasshopper</h3><p>The form comes from a definition: Kangaroo goals for growth and relaxation, Anemone for loops, plain list maths for fields. I tune inputs, not points.</p></div>
   <div class="step"><p class="n">02 · CAPTURE</p><h3>Rhino 9</h3><p>A shaded viewport at three times screen resolution, grid and axes off. That capture is the ground truth for everything after it.</p></div>
@@ -102,11 +102,11 @@ html[data-theme=light] .logic b{color:#B8390B}
  <p class="note" style="margin-top:34px">Every render on this page is a Vizcom pass over my own Rhino viewport. Drag any slider to see the two side by side: the shape is mine, the material is directed.</p>
 </div></section>
 <section class="sec lgrid" id="palette" style="padding-top:0"><div class="wrap">
- <div class="sec-h"><h2>THE <em>PALETTE</em></h2><span class="mono">12 materials across 8 objects</span></div>
+ <div class="sec-h"><h2 data-r>THE <em>PALETTE</em></h2><span class="mono">12 materials across 8 objects</span></div>
  <div class="pal"><div class="pc"><i style="background:#ff4a1c"></i><div><b>Tigre Orange</b><span>#FF4A1C · Accent · edges</span></div></div><div class="pc"><i style="background:#7ec3e6"></i><div><b>Sky Aluminium</b><span>#7EC3E6 · Anodised</span></div></div><div class="pc"><i style="background:#9e2a22"></i><div><b>Brick Glaze</b><span>#9E2A22 · Matte stoneware</span></div></div><div class="pc"><i style="background:#f4b81a"></i><div><b>Sunflower</b><span>#F4B81A · Gloss glaze</span></div></div><div class="pc"><i style="background:#9ed9b4"></i><div><b>Mint Satin</b><span>#9ED9B4 · Satin glaze</span></div></div><div class="pc"><i style="background:#efece6"></i><div><b>Plaster White</b><span>#EFECE6 · GFRP, matte</span></div></div><div class="pc"><i style="background:#8e0f1b"></i><div><b>Garnet Glass</b><span>#8E0F1B · Borosilicate</span></div></div><div class="pc"><i style="background:#ff6a1a"></i><div><b>Resin Orange</b><span>#FF6A1A · Translucent PU</span></div></div><div class="pc"><i style="background:#f2a3c0"></i><div><b>Candy Pink</b><span>#F2A3C0 · Gloss earthenware</span></div></div><div class="pc"><i style="background:#c9a24a"></i><div><b>Brass</b><span>#C9A24A · Polished rod</span></div></div><div class="pc"><i style="background:#1e1e20"></i><div><b>Black Anodise</b><span>#1E1E20 · Aluminium</span></div></div><div class="pc"><i style="background:#b9b5ae"></i><div><b>Concrete</b><span>#B9B5AE · Plinths</span></div></div></div>
 </div></section>
 <section class="sec" id="related"><div class="wrap">
- <div class="sec-h"><h2>MORE <em>COMPUTATION</em></h2><span class="mono">Related work</span></div>
+ <div class="sec-h"><h2 data-r>MORE <em>COMPUTATION</em></h2><span class="mono">Related work</span></div>
  <div class="rel">
   <a href="../attractor-systems/"><span class="mono">New · Grasshopper</span><h3>Attractor Systems</h3><p>Perforated halftone panels and a pavilion whose holes and columns are sized by distance.</p></a>
   <a href="https://tigrestudiodesign.github.io/#kinetic-hexagon-facade"><span class="mono">Grasshopper</span><h3>Kinetic Hexagon Facade</h3><p>A wall of origami flaps that fold with the sun.</p></a>
@@ -117,5 +117,6 @@ html[data-theme=light] .logic b{color:#B8390B}
 <footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>FOUND FORMS</h3><p class="mono" style="margin-top:10px">Geometry from my own Grasshopper definitions, developed during the Master in Parametric Design at ControlMad, 2026.</p></div><a class="btn hot" href="https://tigrestudiodesign.github.io/">Back to the portfolio</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbImg" alt=""><p class="mono" id="lbCt"></p><p id="lbCap"></p><div class="row"><button id="lbP" type="button">← Prev</button><button id="lbN" type="button">Next →</button><button class="x" id="lbX" type="button">Close</button></div></div>
 <script src="case.js"></script>
+<script src="../ts/field-kit.js?v=1" defer></script>
 </body>
 </html>

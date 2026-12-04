@@ -263,7 +263,7 @@ nav .wrap{flex-wrap:nowrap}
 </nav>
 
 <main id="main">
-<header class="hero">
+<header class="hero" data-tigre-field data-tf-mode="pattern" data-tf-iso="10">
  <div class="wrap">
   <p class="k">Karamba3D · Doubly curved shell · Tigre Studio · Dec 2026</p>
   <h1 style="margin-top:14px">12 CITIES,<br><em>ONE</em> ROOF</h1>
@@ -299,7 +299,7 @@ nav .wrap{flex-wrap:nowrap}
 
 <section id="question">
  <div class="wrap grid2">
-  <div><p class="k">01 · The question</p><h2 style="margin-top:12px">HOW LITTLE <em>CONCRETE</em> CAN A ROOF USE?</h2></div>
+  <div><p class="k">01 · The question</p><h2 data-r style="margin-top:12px">HOW LITTLE <em>CONCRETE</em> CAN A ROOF USE?</h2></div>
   <div><p class="lead" style="margin-top:0">Two edge arches, three cross curves, one network surface. Karamba3D picks a thickness for every shell element (Optimize Cross Section) so it stays under 100 % utilisation and under L/300 deflection. Then Galapagos sweeps the two curvature sliders, 13 × 13 = 169 shells, to find the lightest one that still passes.</p>
   <ul class="dots" style="margin-top:20px"><li>10 × 10 m plan, chamfered corners, 8 pinned supports</li><li>Self-weight + 2 kN/m² area load + 10 kN point load</li><li>Every element picks 1 of 21 thicknesses (5–100 cm)</li></ul></div>
  </div>
@@ -307,7 +307,7 @@ nav .wrap{flex-wrap:nowrap}
 
 <section id="form">
  <div class="wrap">
-  <p class="k">02 · Form-finding</p><h2 style="margin-top:12px">THE FORM IS THE <em>STRUCTURE</em></h2>
+  <p class="k">02 · Form-finding</p><h2 data-r style="margin-top:12px">THE FORM IS THE <em>STRUCTURE</em></h2>
   <div class="grid2" style="margin-top:40px">
    <div class="fig"><img src="img/shell.webp" alt="Render of the optimised doubly curved shell on its eight supports" loading="lazy"><div class="cap"><b>FIG 2.1</b> Lightest passing shell</div></div>
    <div class="box"><span class="tag">169 SHELLS · HOVER A CELL</span><button type="button" class="replay" id="replay">▶ REPLAY THE SWEEP</button><div class="sweepbar" id="sweepbar" aria-live="polite"></div>
@@ -322,7 +322,7 @@ nav .wrap{flex-wrap:nowrap}
 
 <section id="nervi">
  <div class="wrap">
-  <p class="k">03 · Nervi</p><h2 style="margin-top:12px">RIBS WHERE THE <em>FORCES</em> FLOW</h2>
+  <p class="k">03 · Nervi</p><h2 data-r style="margin-top:12px">RIBS WHERE THE <em>FORCES</em> FLOW</h2>
   <div class="grid2" style="margin-top:40px">
    <div class="fig"><img src="img/nervi_below.webp" alt="Worm's-eye render of the ribs hanging under the thin shell" loading="lazy"><div class="cap"><b>FIG 3.1</b> Ribs on the principal moment lines · from below</div></div>
    <div>
@@ -337,7 +337,7 @@ nav .wrap{flex-wrap:nowrap}
 
 <section id="cards">
  <div class="wrap">
-  <p class="k">04 · The game</p><h2 style="margin-top:12px">A CITY IS NOT DESIGNED FOR <em>STRUCTURE</em></h2>
+  <p class="k">04 · The game</p><h2 data-r style="margin-top:12px">A CITY IS NOT DESIGNED FOR <em>STRUCTURE</em></h2>
   <p class="lead">Each map is drawn from memory as a simplified network, so treat them as schematic, not GIS. The rule that makes any of them work: one closed ring, every line ends on another line, eight links to the eight supports. A loose map is a mechanism. Karamba said so: 10¹¹ cm of deflection.</p>
   
   <div class="race box" id="race"><span class="tag">MASS VS RIB WORK · CLICK A CITY TO LOAD IT</span>
@@ -358,14 +358,14 @@ nav .wrap{flex-wrap:nowrap}
 
 <section id="ceilings">
  <div class="wrap">
-  <p class="k">04b · Side by side</p><h2 style="margin-top:12px">TWELVE <em>CEILINGS</em></h2>
+  <p class="k">04b · Side by side</p><h2 data-r style="margin-top:12px">TWELVE <em>CEILINGS</em></h2>
   <p class="lead">The same roof, looked at straight up from below. Orange = 30 cm concrete ribs, blue = the 8 supports. Sorted lightest to heaviest. Some cities are pure rings and radials, some are grids, and the heaviest ones are simply the longest networks.</p>
   <div id="ceil" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:36px"></div>
  </div>
 </section>
 <section id="lamps">
  <div class="wrap">
-  <p class="k">05 · Applied · design concept</p><h2 style="margin-top:12px">FROM ROOF TO <em>OBJECT</em></h2>
+  <p class="k">05 · Applied · design concept</p><h2 data-r style="margin-top:12px">FROM ROOF TO <em>OBJECT</em></h2>
   <p class="lead">Same geometry at 1 : 25. The optimised shell becomes a 40 cm pendant diffuser, frosted and thin, and each city's ribs become the structure underneath. When the light is on, you read the city through the shade. A product family that comes straight out of the analysis model.</p>
 
   <div class="lampx" id="lampx">
@@ -429,7 +429,7 @@ nav .wrap{flex-wrap:nowrap}
 
 <section id="files" style="border-bottom:none">
  <div class="wrap grid2">
-  <div><p class="k">06 · Files</p><h2 style="margin-top:12px">OPEN THE <em>MODEL</em></h2><p class="lead">Rhino 8/9 + Grasshopper with Karamba3D 3, Human and Kangaroo2. Start at the orange START HERE panel; the Rhino file holds the 22-slide deck as named views.</p>
+  <div><p class="k">06 · Files</p><h2 data-r style="margin-top:12px">OPEN THE <em>MODEL</em></h2><p class="lead">Rhino 8/9 + Grasshopper with Karamba3D 3, Human and Kangaroo2. Start at the orange START HERE panel; the Rhino file holds the 22-slide deck as named views.</p>
    <a class="btn" href="https://drive.google.com/drive/folders/1dHFhZt04y9IybCxpLs9yA7b9mCIeS8H6" target="_blank" rel="noopener">Download .3dm · .gh · CSV ↗</a></div>
   <div class="box"><span class="tag">CREDITS</span><p>Design, Grasshopper definition, analysis and renders: Henry Mauricio Ortega, Tigre Studio. Course exercise from a Karamba3D unit in a master's in parametric design. City networks simplified and drawn from memory; structural numbers are teaching-model values.</p></div>
  </div>
@@ -640,5 +640,6 @@ if(renderer){
  window.loadCity('berlin').catch(()=>{});
 }
 </script>
+<script src="../ts/field-kit.js?v=1" defer></script>
 </body>
 </html>

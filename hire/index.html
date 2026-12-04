@@ -224,7 +224,7 @@ dialog.ql[open]{animation:pop .3s var(--ease)}
 </header>
 
 <main id="top">
-<section class="hero grid-bg">
+<section class="hero grid-bg" data-tigre-field data-tf-mode="coat" data-tf-iso="6">
  <div class="wrap">
   <div>
    <span class="avail"><i></i>Available now · Portland, OR · Remote (US)</span>
@@ -436,5 +436,6 @@ let start=(location.hash||'').slice(1);if(!L.some(l=>l.id===start)){try{start=lo
 setLens(L.some(l=>l.id===start)?start:'fw',false);
 })();
 </script>
+<script src="../ts/field-kit.js?v=1" defer></script>
 </body>
 </html>
