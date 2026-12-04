@@ -103,7 +103,7 @@
  {
   "date": "2026-11-16",
   "project": "site",
-  "change": "Employer pass: CMF/soft-goods positioning in hero and meta, Open-to line, downloadable résumé PDF, Selected Work (6 projects) at the top with outcome lines, Work nav item, fan-IP studies removed from the homepage, lazy-loaded images."
+  "change": "Employer pass: CMF/soft-goods positioning in hero and meta, Open-to line, downloadable rÃ©sumÃ© PDF, Selected Work (6 projects) at the top with outcome lines, Work nav item, fan-IP studies removed from the homepage, lazy-loaded images."
  },
  {
   "date": "2026-11-16",
@@ -200,7 +200,7 @@
  {
   "date": "2026-11-17",
   "project": "pneuma",
-  "change": "New concept study PNEUMA: a soft textile hand for HESTIA adapted from the Soft Robotics Toolkit (knit textile actuator + fluidic control board). Python bend/wrap/tip-force model, three technical sheets (bend model, parametric flat pattern, control loop + grip sequence), four Blender Cycles renders driven by the model, and a live pressure/knit demo. Feature added under CMF & Materials after HESTIA × Knit Nodes.",
+  "change": "New concept study PNEUMA: a soft textile hand for HESTIA adapted from the Soft Robotics Toolkit (knit textile actuator + fluidic control board). Python bend/wrap/tip-force model, three technical sheets (bend model, parametric flat pattern, control loop + grip sequence), four Blender Cycles renders driven by the model, and a live pressure/knit demo. Feature added under CMF & Materials after HESTIA Ã— Knit Nodes.",
   "files": [
    "index.html",
    "img/pn__*.webp",
@@ -361,7 +361,7 @@
  {
   "date": "2026-11-20",
   "project": "basecamp",
-  "change": "New LIVE RULE speaker-grille generator in A PARAMETRIC GRILLE: the 66 mm plate redrawn from the same Fermat-spiral rule as the Blender script (150 holes, Ø 2.0 → 1.1 mm). Sliders for hole count and centre/edge Ø regenerate the plate with live open area, thinnest web and field Ø, and a check that rejects layouts where holes merge. Desktop and 390 px verified.",
+  "change": "New LIVE RULE speaker-grille generator in A PARAMETRIC GRILLE: the 66 mm plate redrawn from the same Fermat-spiral rule as the Blender script (150 holes, Ã˜ 2.0 â†’ 1.1 mm). Sliders for hole count and centre/edge Ã˜ regenerate the plate with live open area, thinnest web and field Ã˜, and a check that rejects layouts where holes merge. Desktop and 390 px verified.",
   "files": [
    "index.html",
    "data/improve-log.json"
@@ -453,7 +453,7 @@
  {
   "date": "2026-11-24",
   "project": "standard-play",
-  "change": "Fixed the Vizcom pass's text errors: on the shelf hero (and homepage card) the original sleeve artwork was warped back onto all five sleeve faces with SIFT homographies, keeping Vizcom's light, edges and wear (restores 端末, 高音質, the '·' separators, the T-160 checker and the C-46 card); the VHS spine label kanji was retypeset; T-60's 'DISK 1 · 端末' label retypeset; invented micro-text removed from the C-46 cassette label. Caption updated.",
+  "change": "Fixed the Vizcom pass's text errors: on the shelf hero (and homepage card) the original sleeve artwork was warped back onto all five sleeve faces with SIFT homographies, keeping Vizcom's light, edges and wear (restores ç«¯æœ«, é«˜éŸ³è³ª, the 'Â·' separators, the T-160 checker and the C-46 card); the VHS spine label kanji was retypeset; T-60's 'DISK 1 Â· ç«¯æœ«' label retypeset; invented micro-text removed from the C-46 cassette label. Caption updated.",
   "files": [
    "img/spr__shelf.webp",
    "img/spr__sel.webp",
@@ -503,7 +503,7 @@
  {
   "date": "2026-11-25",
   "project": "basecamp",
-  "change": "New SIZE & ENVELOPE section: a live third-angle drawing (top, front, right side) drawn from the build script's own numbers (160 x 64 x 128 mm body, 189 mm crank out, 83 mm dial to screws, Ø31 dial, 66 mm plate with the same 150-hole Fermat rule). POP / STOW LANTERN animates the 40 mm lift and the height dimension (138 <-> 178 mm); a shelf-height slider drops a shelf line on the drawing and checks the fit. Key-numbers list (keys, Torx count, cells, input). Site audit: 58 routes, 0 issues.",
+  "change": "New SIZE & ENVELOPE section: a live third-angle drawing (top, front, right side) drawn from the build script's own numbers (160 x 64 x 128 mm body, 189 mm crank out, 83 mm dial to screws, Ã˜31 dial, 66 mm plate with the same 150-hole Fermat rule). POP / STOW LANTERN animates the 40 mm lift and the height dimension (138 <-> 178 mm); a shelf-height slider drops a shelf line on the drawing and checks the fit. Key-numbers list (keys, Torx count, cells, input). Site audit: 58 routes, 0 issues.",
   "files": [
    "index.html",
    "data/improve-log.json"
@@ -512,7 +512,7 @@
  {
   "date": "2026-11-26",
   "project": "material-library",
-  "change": "New COLOUR MATCH ACROSS MATERIALS section: a live CIEDE2000 matcher over all 42 master colours in the library (checked against the Sharma test pairs). Pick a target colour and a tolerance (1.0 tight / 2.0 standard / 3.5 loose); it shows the nearest colour in another material as a side-by-side swatch with sheen drawn from the gloss target, the ΔE00, ΔL′, ΔC′ and gloss gap, a verdict (match / hue ok but gloss off / close / no match) and a ranked table of the closest colour in each of the eight nearest materials. Default opens on the carbon plate: same #111312 as the two-tone rubber, 80 GU apart. Mobile table trimmed to fit 390 px.",
+  "change": "New COLOUR MATCH ACROSS MATERIALS section: a live CIEDE2000 matcher over all 42 master colours in the library (checked against the Sharma test pairs). Pick a target colour and a tolerance (1.0 tight / 2.0 standard / 3.5 loose); it shows the nearest colour in another material as a side-by-side swatch with sheen drawn from the gloss target, the Î”E00, Î”Lâ€², Î”Câ€² and gloss gap, a verdict (match / hue ok but gloss off / close / no match) and a ranked table of the closest colour in each of the eight nearest materials. Default opens on the carbon plate: same #111312 as the two-tone rubber, 80 GU apart. Mobile table trimmed to fit 390 px.",
   "files": [
    "index.html",
    "data/improve-log.json"
@@ -678,7 +678,7 @@
  {
   "date": "2026-12-03",
   "project": "hestia-knit-nodes",
-  "change": "THE TEN CANDIDATES strip added above the selection matrix: all ten Knit Nodes swatches (K01-K10) with rated stretch, rounds per sleeve and a verdict computed live by the same engine: WORN AT (zones and gussets) for the five knits in use, and for the five left out the reason it lost (OUT · LESS DENSE, OUT · RUNS HOTTER, OUT · TOO STIFF with the real numbers). Unused swatches go grey. Moving the rule slider re-runs the verdicts (e.g. 74 %: garter comes in at the knee, 6 of 10 in use). Tapping a knit outlines its column in the matrix and scrolls it into view. 5 across on desktop, a compact list on phones; no overflow at 390.",
+  "change": "THE TEN CANDIDATES strip added above the selection matrix: all ten Knit Nodes swatches (K01-K10) with rated stretch, rounds per sleeve and a verdict computed live by the same engine: WORN AT (zones and gussets) for the five knits in use, and for the five left out the reason it lost (OUT Â· LESS DENSE, OUT Â· RUNS HOTTER, OUT Â· TOO STIFF with the real numbers). Unused swatches go grey. Moving the rule slider re-runs the verdicts (e.g. 74 %: garter comes in at the knee, 6 of 10 in use). Tapping a knit outlines its column in the matrix and scrolls it into view. 5 across on desktop, a compact list on phones; no overflow at 390.",
   "files": [
    "index.html",
    "data/improve-log.json",
@@ -688,11 +688,27 @@
  {
   "date": "2026-12-04",
   "project": "pantera",
-  "change": "ELEVEN PARTS AT SIZE: the empty 12th slot is now a live BILL OF PARTS card summed from the pattern data (V2: 13 pieces, 1,354 cm² upper, 6.34 m of cut line, 76 notches; a material bar Leather 50 % / Suede 27 % / Mesh 11 % / Foam 8 % / PU 3 %), switching with V1/V2 and Paper/Ink. Parts grid is two columns on phones (was one part per screen). Tooling: build_artifact.py now builds the artifact from full/ (the portfolio moved off /) and bundles microsite images the portfolio shows (fixes the blank OHM hero tile in the artifact); visible_projects.py reads the new Field home cases plus full/.",
+  "change": "ELEVEN PARTS AT SIZE: the empty 12th slot is now a live BILL OF PARTS card summed from the pattern data (V2: 13 pieces, 1,354 cmÂ² upper, 6.34 m of cut line, 76 notches; a material bar Leather 50 % / Suede 27 % / Mesh 11 % / Foam 8 % / PU 3 %), switching with V1/V2 and Paper/Ink. Parts grid is two columns on phones (was one part per screen). Tooling: build_artifact.py now builds the artifact from full/ (the portfolio moved off /) and bundles microsite images the portfolio shows (fixes the blank OHM hero tile in the artifact); visible_projects.py reads the new Field home cases plus full/.",
   "files": [
    "pantera/index.html",
    "tools/build_artifact.py",
    "tools/visible_projects.py",
+   "data/improve-log.json"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "project": "textile-park",
+  "change": "New full case study at /textile-park/: Textile Space Ball Park (Karamba3D + Kangaroo2 + Galapagos). Field-system page (Anton/Inter/Mono, Paper/Ink knurl, stripe wipe, letter intro, Lenis + GSAP, live knit field behind every section head via ts/field-kit.js) with seven interactive sections: 3D park with hover readouts, textile builder (live port of the GH hole generator, pin-a-reference rings), in-browser XPBD bounce, A/B compare, Karamba axial/moment/utilization diagrams, Galapagos replay with click-to-load genomes, standard-setup pipeline. Added to the #/work index (case page + hover preview); images rendered from the live three.js model.",
+  "files": [
+   "index.html",
+   "img/sel__textile-park.webp",
+   "textile-park/index.html",
+   "textile-park/img/og.jpg",
+   "textile-park/img/swatch.webp",
+   "textile-park/img/analyse.webp",
+   "textile-park/vendor/three.module.min.js",
+   "textile-park/vendor/OrbitControls.js",
    "data/improve-log.json"
   ]
  }
