@@ -72,8 +72,8 @@ main{position:relative;z-index:2}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 calc(28px + env(safe-area-inset-bottom));overflow:hidden}
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .wrap{position:relative;z-index:2;width:100%;pointer-events:none}
-.hero h1{font-size:clamp(64px,12vw,210px);line-height:.8;letter-spacing:-.015em;margin-left:-.03em}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.02em}
+.hero h1{font-size:clamp(56px,min(11vw,14.5svh),190px);line-height:.88;letter-spacing:-.015em;margin-left:-.03em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.02em 0 .05em}
 .hero h1 .ln:nth-child(2){color:var(--hot-ink)}
 .hero h1 .ch{display:inline-block;will-change:transform}
 .hero .cap{grid-column:1/6;font-size:clamp(18px,1.5vw,22px);line-height:1.35;margin-top:26px;background:color-mix(in srgb,var(--ground) 78%,transparent);padding:10px 12px 12px 0}
@@ -91,11 +91,11 @@ main{position:relative;z-index:2}
 .tip .row{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}.tip .row b{color:var(--ink)}
 /* section heads: live isocurve field (knit) */
 .band{padding:0 0 clamp(80px,10vw,150px);position:relative}
-.sh{padding:clamp(88px,11vw,170px) 0 clamp(36px,4vw,60px)}
+.sh{padding:clamp(64px,8vw,128px) 0 clamp(32px,3.5vw,52px)}
 .sh .grid{align-items:end}
-.sh .num{grid-column:1/4;font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);border-top:2px solid var(--ink);padding-top:10px;align-self:start;margin-top:12px}
+.sh .num{grid-column:1/4;font:700 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink);border-top:2px solid var(--ink);padding-top:10px;align-self:start;margin-top:12px}
 .sh .tx{grid-column:4/-1}
-.sh h2{font-size:clamp(56px,8.6vw,150px)}
+.sh h2{font-size:clamp(56px,8.6vw,150px);line-height:.92}
 .sh .lead{font-size:clamp(18px,1.45vw,22px);line-height:1.4;max-width:62ch;margin-top:18px}
 .sh .lead b{font-weight:600}
 @media(max-width:820px){.sh .num,.sh .tx{grid-column:1/-1}.sh .num{margin:0 0 14px}}
@@ -203,7 +203,7 @@ svg text{font-family:var(--mono)}
 .cta svg{width:18px;height:18px;transition:transform .45s var(--ease)}
 .cta:hover svg{transform:translateX(5px)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.endh{font-size:clamp(64px,12vw,200px);line-height:.88}
+.endh{font-size:clamp(56px,11vw,190px);line-height:.94}
 .nextp{display:block;margin-top:clamp(64px,8vw,120px);padding:40px 0;border-top:2px solid var(--ink);text-decoration:none}
 .nextp h2{font-size:clamp(56px,10vw,160px);transition:transform .6s var(--ease),color .3s}
 .nextp:hover h2{transform:translateX(24px);color:var(--hot-ink)}
@@ -217,6 +217,8 @@ footer a{text-decoration:underline;text-underline-offset:.2em}
 .covered .wipe i{transform:scaleX(1)}
 .mo #compare:not(.in) .barc .b{height:0!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.bar.sc{background:color-mix(in srgb,var(--ground) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+@media(max-width:620px){.hero .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px}.hero .stat b{font-size:clamp(34px,10vw,48px)}}
 </style>
 </head>
 <body>
@@ -427,7 +429,7 @@ if(hasG&&!RM){
  /* header steps aside on the way down, returns on the way up */
  let ly=0;const bar=D.getElementById('bar');ScrollTrigger.create({onUpdate:s=>{const y=s.scroll();bar.classList.toggle('away',y>ly&&y>200);ly=y}});
  /* the name parallaxes into the park */
- gsap.to('#h-park',{yPercent:-22,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('#park .wrap',{yPercent:-6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  /* section titles slide in with a slight skew */
  D.querySelectorAll('.sh h2').forEach(h=>gsap.fromTo(h,{xPercent:-4},{xPercent:0,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'top 40%',scrub:true}}));
  /* bars grow when the compare section arrives */
@@ -909,5 +911,6 @@ window.__tp={hero,anV,ballV,clothV};
 window.__ok=true;
 </script>
 <script src="../ts/field-kit.js?v=1" defer></script>
+<script>(()=>{const b=document.querySelector('.bar');if(!b)return;const f=()=>b.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()})()</script>
 </body>
 </html>

@@ -197,6 +197,25 @@ body.is-404 .home,body.is-404 .case{display:none}
 /* reveals (only when motion is on) */
 .motion [data-r]{opacity:0;translate:0 40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.new{display:inline-block;vertical-align:.9em;margin-left:.35em;font:700 11px/1 var(--mono);letter-spacing:.12em;padding:5px 7px 4px;background:var(--hot);color:var(--on-hot);border-radius:2px;transform:translateY(-.1em)}
+.fresh{padding:clamp(56px,7vw,96px) 0 0}
+.fresh-h{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:var(--gut)}
+.fresh-h h2{font-size:clamp(40px,5.4vw,84px)}
+.fresh-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.fcard{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .3s var(--ease),transform .5s var(--ease)}
+.fcard:hover,.fcard:focus-visible{border-color:var(--hot);transform:translateY(-4px)}
+.fcard .im{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--ground)}
+.fcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.fcard:hover img{transform:scale(1.05)}
+.fcard .new{position:absolute;top:12px;left:12px;margin:0;transform:none}
+.fcard .tx{padding:16px 18px 18px;display:grid;gap:6px;align-content:center}
+.fcard h3{font-size:clamp(28px,2.6vw,40px)}
+.fcard .d{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fcard .go{font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink);margin-top:6px}
+@media(max-width:820px){.fresh-g{grid-template-columns:1fr}.fcard{display:grid;grid-template-columns:120px minmax(0,1fr)}.fcard .im{aspect-ratio:1}.fcard .new{top:8px;left:8px}}
+.bar.sc{background:color-mix(in srgb,var(--ground) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+@media(max-width:620px){.nav{min-width:0;flex:1 1 auto;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}.nav::-webkit-scrollbar{display:none}.knurl{flex:none}}
 </style>
 </head>
 <body>
@@ -234,6 +253,13 @@ body.is-404 .home,body.is-404 .case{display:none}
     </div>
   </section>
 
+  <section class="fresh" id="new" aria-labelledby="h-new">
+    <div class="wrap">
+      <div class="fresh-h"><h2 id="h-new" data-r>Just added</h2><a class="mono hot" href="#work" data-r>All 12 projects ↓</a></div>
+      <div class="fresh-g" id="fresh"></div>
+    </div>
+  </section>
+
   <section class="band manifest" aria-labelledby="h-man" data-dim=".3">
     <div class="wrap grid">
       <h2 id="h-man" class="sr">How the studio works</h2>
@@ -265,7 +291,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 
   <section class="band" id="work" aria-labelledby="h-work" data-dim=".2">
     <div class="wrap">
-      <div class="work-h"><h2 id="h-work" data-r>Work</h2><p class="mono muted" data-r>12 projects · 2026</p></div>
+      <div class="work-h"><h2 id="h-work" data-r>Work</h2><p class="mono muted" data-r>12 projects · 3 new · 2026</p></div>
       <ol class="idx" id="idx"></ol>
     </div>
   </section>
@@ -351,21 +377,21 @@ const P=[
   idea:'Seventeen steps from the last to a flattened standard, then eleven parts at size, each traced back to the shell.',
   out:'19 of 19 checks within tolerance; girth within 0.4 %. A printable tech pack of every piece.',
   pair:[['pantera/img/hero.webp','The pattern on the last'],['pantera/img/stripes.webp','The PANTERA stripe']]},
- {slug:'city-shells',t:'City Shells',d:'Computational design · Structure',y:'2026',img:'img/sel__city-shells.webp',alt:'A concrete shell roof seen from below, its ribs following a city street plan',link:'city-shells/',
+ {slug:'city-shells',nw:1,t:'City Shells',d:'Computational design · Structure',y:'2026',img:'img/sel__city-shells.webp',alt:'A concrete shell roof seen from below, its ribs following a city street plan',link:'city-shells/',
   sub:'Twelve world cities turned into the ribs of one concrete roof, each one analysed for real.',
   role:'Grasshopper definition, Karamba analysis, design',tools:'Rhino 9 · Grasshopper · Karamba3D · Galapagos',
   brief:'Find the best concrete shell for one footprint, then ask what changes when the ribs follow a city’s streets.',
   idea:'A 169-shell Galapagos sweep finds the form; Nervi-style ribs follow the moment lines, then 12 street networks replace them.',
   out:'A live 3D viewer with forces and deflection per city, and a family of lamps made from the same geometry.',
   pair:[['city-shells/img/shell.webp','The found shell'],['city-shells/img/lamps.webp','Twelve city lamps']]},
- {slug:'textile-park',t:'Textile Park',d:'Computational design · Structure',y:'2026',img:'img/sel__textile-park.webp',alt:'Ten geodesic play balls along a park lane, each wrapped in a different perforated textile',link:'textile-park/',
+ {slug:'textile-park',nw:1,t:'Textile Park',d:'Computational design · Structure',y:'2026',img:'img/sel__textile-park.webp',alt:'Ten geodesic play balls along a park lane, each wrapped in a different perforated textile',link:'textile-park/',
   sub:'Ten play structures for kids on one steel frame. Only the textile changes, and every change is measured.',
   role:'Grasshopper definition, Karamba and Kangaroo analysis, interactive site',tools:'Rhino 9 · Grasshopper · Karamba3D · Kangaroo2 · Galapagos',
   brief:'A park of play balls where each one gets its own textile: a deck to bounce on, a canopy for shade, walls to climb through.',
   idea:'One recipe line drives every hole: grid, spacing, shape, size and an attractor. Karamba checks the frame, Kangaroo bounces the deck and Galapagos hunts for the best trampoline.',
   out:'A live page where you build a textile, bounce it, compare two balls and replay the evolution, with every number taken from the model.',
   pair:[['textile-park/img/swatch.webp','One recipe, flat: the attractor bloom textile'],['textile-park/img/analyse.webp','Karamba axial forces on the steel frame']]},
- {slug:'robot-perforation',t:'Robot Perforation',d:'Robotics · Brand system',y:'2026',img:'img/sel__robot-perforation.webp?v=6',alt:'A tracked humanoid robot with a perforated chevron mark on its chest',link:'robot-perforation/',
+ {slug:'robot-perforation',nw:1,t:'Robot Perforation',d:'Robotics · Brand system',y:'2026',img:'img/sel__robot-perforation.webp?v=6',alt:'A tracked humanoid robot with a perforated chevron mark on its chest',link:'robot-perforation/',
   sub:'Every robot gets its own mark: a perforated identity generated from its unit number.',
   role:'Rhino model, mark system, brand',tools:'Rhino 9 · C# · Vizcom · Python',
   brief:'A brand for a humanoid that works next to people: readable on the floor, unique per unit, easy to make.',
@@ -539,7 +565,9 @@ if(RM)field.frame(0);
 
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
-idx.innerHTML=P.map((p,i)=>`<li><a class="row" href="#/work/${p.slug}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="th"><img src="${p.img}" alt="" loading="lazy" width="200" height="200"></span><h3>${p.t}</h3><span class="d">${p.d}</span><span class="y mono muted">${p.y}</span></a></li>`).join('');
+idx.innerHTML=P.map((p,i)=>`<li><a class="row" href="#/work/${p.slug}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="th"><img src="${p.img}" alt="" loading="lazy" width="200" height="200"></span><h3>${p.t}${p.nw?'<span class="new">NEW</span>':''}</h3><span class="d">${p.d}</span><span class="y mono muted">${p.y}</span></a></li>`).join('');
+const fr=D.getElementById('fresh');
+fr.innerHTML=P.map((p,i)=>p.nw?`<a class="fcard" href="#/work/${p.slug}" data-r><span class="im"><img src="${p.img}" alt="${p.alt||''}" loading="lazy" width="400" height="300"></span><span class="new">NEW</span><span class="tx"><h3>${p.t}</h3><span class="d">${p.d}</span><span class="go">Open case →</span></span></a>`:'').join('');
 const pv=D.getElementById('preview'),pvi=D.getElementById('pv-img');
 let pvx=0,pvy=0,px=0,py=0;
 if(FINE){
@@ -636,5 +664,6 @@ go();
 D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.ticker.sleep():gsap.ticker.wake()});
 })();
 </script>
+<script>(()=>{const b=document.getElementById('bar');if(!b)return;const f=()=>b.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()})()</script>
 </body>
 </html>
