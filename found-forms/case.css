@@ -2,7 +2,7 @@
 @font-face{font-family:"Inter Display";src:url(../fonts/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/JetBrainsMono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/JetBrainsMono-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--ink:#0b0b0c;--paper:#f4f2ee;--paper2:#e9e6df;--mute:#8f8f95;--line:#2a2a2e;--hot:#ff4a1c;--acc:#ffc21a;--vio:#5326f2;--sky:#59c0e6;
+:root{--ink:#0b0b0c;--paper:#F2EEE6;--paper2:#E6E0D5;--mute:#8f8f95;--line:#2a2a2e;--hot:#FF5A1F;--acc:#ffc21a;--vio:#5326f2;--sky:#59c0e6;
  --disp:"Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

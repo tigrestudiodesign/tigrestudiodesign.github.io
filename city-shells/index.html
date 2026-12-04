@@ -15,8 +15,8 @@
 @font-face{font-family:ID;src:url(../fonts/InterDisplay-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:JB;src:url(../fonts/JetBrainsMono-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:JB;src:url(../fonts/JetBrainsMono-700.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{color-scheme:dark;--bg:#0A0A0C;--fg:#F4F1E9;--mut:#8C8A84;--line:#26262b;--card:rgba(22,22,26,.85);--grid:#18181c;--hot:#FF591F;--sky:#58BEE6;--blue:#2D7BEF;--ink-on-hot:#0A0A0C}
-:root[data-theme=light]{color-scheme:light;--bg:#ECEAE5;--fg:#0B0B0C;--mut:#5d5d5a;--line:#cfcdc7;--card:rgba(255,255,255,.78);--grid:#dddad3}
+:root{color-scheme:dark;--bg:#0B0B0C;--fg:#F2EEE6;--mut:#8C8A84;--line:#26262b;--card:rgba(22,22,26,.85);--grid:#18181c;--hot:#FF5A1F;--sky:#58BEE6;--blue:#2D7BEF;--ink-on-hot:#0A0A0C}
+:root[data-theme=light]{color-scheme:light;--bg:#F2EEE6;--fg:#0B0B0C;--mut:#5d5d5a;--line:#cfcdc7;--card:rgba(255,255,255,.78);--grid:#dddad3}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:JB,ui-monospace,monospace;font-size:16px;line-height:1.6;
@@ -240,14 +240,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .lgal-g button[aria-current=true]{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
 @media(max-width:760px){.lgal-g{grid-template-columns:repeat(3,1fr)}}
 </style>
-<link rel="stylesheet" href="../ts/ts-kit.css?v=1"><script src="../ts/ts-kit.js?v=1" defer></script></head>
+<link rel="stylesheet" href="../ts/ts-kit.css?v=1"><script src="../ts/ts-kit.js?v=1" defer></script><style id="tigre-v3">/* Tigre System v3: orange words on Paper use accent-text */
+:root[data-theme=light] em{color:#B8390B}
+:root[data-theme=light] .k{color:#B8390B}
+:root[data-theme=light] .navl a:hover{color:#B8390B}
+:root[data-theme=light] .tog{color:#B8390B}
+:root[data-theme=light] .fig .cap b{color:#B8390B}
+:root[data-theme=light] .stat.hot .n{color:#B8390B}
+:root[data-theme=light] .chip.h{color:#B8390B}
+:root[data-theme=light] .cc .rank{color:#B8390B}
+:root[data-theme=light] .rule .num{color:#B8390B}
+:root[data-theme=light] .btn{color:#B8390B}
+:root[data-theme=light] .vleg b{color:#B8390B}
+:root[data-theme=light] .steps li:not(:last-child) a::after{color:#B8390B}
+:root[data-theme=light] .steps .sn{color:#B8390B}
+:root[data-theme=light] .replay{color:#B8390B}
+:root[data-theme=light] .sweepbar b{color:#B8390B}
+:root[data-theme=light] .race-note b{color:#B8390B}
+:root[data-theme=light] .lx-pow[aria-pressed=false]{color:#B8390B}
+:root[data-theme=light] .lx-spec dt{color:#B8390B}
+:root[data-theme=light] .howl-steps b{color:#B8390B}
+</style></head>
 <body>
 <a href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <nav aria-label="City Shells">
  <div class="wrap">
   <a data-ts-brand class="brand" href="../" aria-label="Back to the Tigre Studio portfolio"><span class="knurl"><i></i></span>TIGRE STUDIO <span class="mut" style="font-weight:700;letter-spacing:.14em;font-size:12px">/ CITY SHELLS</span></a>
   <div class="navl"><a href="#switch">City switch</a><a href="#form">Form</a><a href="#nervi">Nervi</a><a href="#cards">12 cities</a><a href="#ceilings">Ceilings</a><a href="#lamps">Applied</a></div>
-  <button class="tog" id="tog" aria-label="Toggle light and dark mode">LIGHT / DARK</button>
+  <button class="tog" id="tog" aria-label="Toggle light and dark mode">PAPER / INK</button>
  </div>
 </nav>
 

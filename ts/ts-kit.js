@@ -10,7 +10,7 @@ function run(){
  if(b&&!b.querySelector('.tsk-m')){b.insertAdjacentHTML('afterbegin',T);if(me)b.insertAdjacentHTML('beforeend','<span class="tsk-code">'+me+'</span>');}
  var R=document.documentElement;
  if(R.hasAttribute('data-ts-toggle')&&!document.querySelector('.tsk-tog')){var t=null;try{t=localStorage.getItem('tigre-theme')}catch(e){}if(t)R.dataset.theme=t;
-  var bt=document.createElement('button');bt.type='button';bt.className='tsk-tog';bt.setAttribute('aria-label','Toggle light and dark mode');bt.textContent='Light / Dark';
+  var bt=document.createElement('button');bt.type='button';bt.className='tsk-tog';bt.setAttribute('aria-label','Toggle light and dark mode');bt.textContent='Paper / Ink';
   bt.onclick=function(){var n=R.dataset.theme==='light'?'dark':'light';R.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}};
   var nv=b&&b.parentNode;if(nv)nv.appendChild(bt);}
  if(i<0||document.querySelector('.tsk'))return;
