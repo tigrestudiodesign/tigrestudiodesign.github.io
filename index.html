@@ -1921,6 +1921,18 @@ html[data-theme=dark] .light,html[data-theme=dark] .alt{--black:#F2EEE6;--white:
 html[data-theme=dark] .alt{--white:#1D1E21;background:#1D1E21}
 html[data-theme=dark] .light .media,html[data-theme=dark] .alt .media{background:#26272B}
 html[data-theme=dark] body{background:#0B0B0C}
+/* Tigre System v3 · nav: one line at every width (brand | scrollable sections | actions) */
+.nav .wrap{flex-wrap:nowrap!important;gap:20px}
+.nav .brand{flex:none;white-space:nowrap}
+.nav nav{order:0!important;width:auto!important;flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.nav nav::-webkit-scrollbar{display:none}
+.nav ul{flex-wrap:nowrap!important;white-space:nowrap;margin:0 auto!important;gap:20px}
+.nav-r{flex:none;gap:14px}
+.v3-tog{margin-right:0}
+@media(max-width:1240px){.nav-soc{display:none!important}}
+@media(max-width:1180px){.nav nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.nav ul{margin:0!important;padding-right:28px}}
+@media(max-width:980px){.nav .brand span{display:none}}
+@media(max-width:720px){.nav-cta{display:none}.nav .wrap{gap:14px}.nav ul{gap:16px}.v3-tog{padding:0 10px}.v3-tog span:not(:first-child),.v3-tog{font-size:0}.v3-tog span{font-size:11px}.v3-tog span{display:none}html:not([data-theme=dark]) .v3-tog span:first-child,html[data-theme=dark] .v3-tog span:last-child{display:inline;opacity:1}}
 </style>
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.v3-tog');if(!b)return;var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}});})();</script>
