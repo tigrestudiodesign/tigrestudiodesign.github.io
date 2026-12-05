@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Node Lab · TIGRE · Henry Ortega</title>
+<meta name="description" content="Ten bike seat-cluster joints, from a 1970s brazed lug to printed titanium, bamboo and folded steel, loaded three ways and analysed in Karamba3D. Spin them, load them, rank them. By Tigre Studio.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Node Lab · 10 Bike Joints · Tigre Studio">
+<meta property="og:description" content="Ten seat-cluster joints, three load cases, one honest leaderboard. Rhino 9 + Grasshopper + Karamba3D.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/node-lab/img/og.jpg">
+<meta property="og:url" content="https://tigrestudiodesign.github.io/node-lab/">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/node-lab/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cpath d='M4 9c8-4 16 4 24 0M4 16c8-4 16 4 24 0M4 23c8-4 16 4 24 0' stroke='%23FF3D00' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');
+window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'error')+' @'+(e.lineno||'?'))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('rejection: '+(e.reason&&e.reason.message||e.reason))});</script>
+<script type="importmap">{"imports":{"three":"../textile-park/vendor/three.module.min.js"}}</script>
+<style>
+/* VOICE work: an engineering lab notebook, shown to colleagues and hiring teams
+   IDEA a test-rig report card: every joint gets clamped, loaded, measured and stamped PASS or MARGINAL
+   PICTURE the live 3D joint on a lab plate, plus a drawn bike that sags under each load case
+   COLOUR Field system: carbon ground, bone ink, hot orange for the selected joint; verdict green and amber only for verdicts
+   TYPE Anton display + Inter text + JetBrains Mono readouts
+   LAYOUT laptop: title and joint picker left, 3D plate right; phone: title, plate, picker */
+:root{--hot:#FF3D00;--amber:#FFB000;--ease:cubic-bezier(.16,1,.3,1);
+ --disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:max(16px,3.2vw,env(safe-area-inset-left,0px))}
+:root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);--pass:#36C97A;--marg:#FFB000;--plate:#16161a;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);--pass:#0E7A3F;--marg:#8A5A00;--plate:#E4DED2;color-scheme:light}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);--pass:#36C97A;--marg:#FFB000;--plate:#16161a;color-scheme:dark}
+:root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);--pass:#0E7A3F;--marg:#8A5A00;--plate:#E4DED2;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--hot);color:#0B0B0C}
+a{color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}.hot{color:var(--hot-ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--hot);color:#0B0B0C;padding:12px 16px;text-decoration:none;font:700 12px/1 var(--mono)}.skip:focus{top:12px}
+#progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;background:var(--hot);transform:scaleX(0);transform-origin:left}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;transition:background .3s}
+.bar.sc{background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.02em;flex:none}
+.brand svg{width:26px;height:26px;transition:transform .7s var(--ease)}.brand:hover svg{transform:rotate(90deg)}
+.brand small{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--scrim)}
+.nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
+@media(max-width:1000px){.nav a span{display:none}.nav a b{margin:0}}
+@media(max-width:520px){.brand small{display:none}}
+.knurl{position:relative;width:64px;height:34px;flex:none;border:1px solid var(--line);border-radius:17px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 4px),var(--card)}
+.knurl::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);box-shadow:inset 0 0 0 1px #000,0 2px 4px #0008;transition:transform .45s var(--ease),background .3s}
+:root.is-dark .knurl::after{transform:translateX(30px);background:radial-gradient(circle at 35% 30%,#ffb08f,#FF3D00 55%,#9a2400)}
+.wipe{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;grid-template-columns:repeat(10,1fr)}
+.wipe i{background:var(--hot);transform:scaleY(0);transform-origin:top}
+.intro .wipe i{animation:wipe 1.1s var(--ease) both}
+.wipe i:nth-child(odd){background:var(--amber)}
+@keyframes wipe{0%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.wipe i:nth-child(2){animation-delay:.04s!important}.wipe i:nth-child(3){animation-delay:.08s!important}.wipe i:nth-child(4){animation-delay:.12s!important}.wipe i:nth-child(5){animation-delay:.16s!important}.wipe i:nth-child(6){animation-delay:.2s!important}.wipe i:nth-child(7){animation-delay:.24s!important}.wipe i:nth-child(8){animation-delay:.28s!important}.wipe i:nth-child(9){animation-delay:.32s!important}.wipe i:nth-child(10){animation-delay:.36s!important}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);align-items:center;gap:28px;padding:calc(100px + env(safe-area-inset-top,0px)) var(--pad) 40px;max-width:1600px;margin:0 auto}
+.hero h1{font-size:clamp(72px,11vw,184px)}
+.hero h1 .hl{color:var(--hot-ink)}
+.hero .cap{font-size:clamp(17px,1.35vw,20px);max-width:40ch;margin-top:20px}
+.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:26px}
+.pk{border:1px solid var(--line);background:var(--card);padding:8px 8px 9px;cursor:pointer;text-align:left;position:relative;transition:border-color .25s,transform .35s var(--ease)}
+.pk b{display:block;font:700 11px/1 var(--mono);letter-spacing:.1em}
+.pk span{display:block;font:400 15px/1.05 var(--disp);text-transform:uppercase;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk i{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%}
+.pk:hover{border-color:var(--hot);transform:translateY(-2px)}
+.pk[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:4px 26px;margin-top:22px;justify-content:start}
+.read span{display:block;color:var(--muted)}.read b{font:400 clamp(24px,2.3vw,34px)/1 var(--disp)}
+.read small{font:500 12px var(--mono);color:var(--muted);margin-left:3px}
+.verdict{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 var(--mono);letter-spacing:.14em;padding:7px 10px;border:1.5px solid currentColor;transform:rotate(-2deg)}
+.verdict.PASS{color:var(--pass)}.verdict.MARGINAL{color:var(--marg)}
+.plate{position:relative;height:min(80svh,820px);overflow:hidden;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--ink) 9%,var(--plate)),var(--plate) 70%);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);touch-action:pan-y}
+.plate canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.plate canvas:active{cursor:grabbing}
+.plate .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.plate.live .poster{opacity:0}
+.plate .tl{position:absolute;left:16px;top:14px;right:60px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.plate .bl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
+.plate .big{font:400 clamp(40px,5vw,80px)/.85 var(--disp);text-transform:uppercase;opacity:.92}
+.plate .load{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hot);transform-origin:left;transform:scaleX(0);transition:transform .2s}
+.plate .tick{position:absolute;width:14px;height:14px;border-color:var(--muted);border-style:solid;opacity:.6}
+.tick.a{left:10px;top:44px;border-width:1px 0 0 1px}.tick.b{right:10px;bottom:50px;border-width:0 1px 1px 0}
+.vbtns{position:absolute;right:12px;top:48px;display:flex;flex-direction:column;gap:6px}
+.vb{width:40px;height:40px;border:1px solid var(--line);background:var(--scrim);cursor:pointer;display:grid;place-items:center;font:700 11px var(--mono)}
+.vb:hover,.vb[aria-pressed=true]{border-color:var(--hot);color:var(--hot-ink)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:calc(88px + env(safe-area-inset-top,0px));gap:18px}.hero>.plate{order:2;height:56svh}.hero>.htx{display:contents}.hero .ttl{order:1}.hero .ctl{order:3}.read{grid-template-columns:repeat(2,minmax(0,auto))}}
+@media(max-width:520px){.picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.pk{padding:7px 5px}.pk span{font-size:12px}.pk i{display:none}}
+
+/* sections */
+section.band{padding:clamp(90px,10vw,150px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:clamp(36px,5vw,64px)}
+.sh .num{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);text-transform:uppercase;padding-top:10px}
+.sh h2{font-size:clamp(46px,6.6vw,104px)}
+.sh .lead{font-size:clamp(17px,1.35vw,21px);max-width:60ch;margin-top:18px;color:var(--muted)}
+.sh .lead b{color:var(--ink)}
+@media(max-width:800px){.sh{grid-template-columns:1fr;gap:6px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;padding:9px 12px;cursor:pointer;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.chip[aria-pressed=true]{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}
+.chip:hover{border-color:var(--hot)}
+.panel{border:1px solid var(--line);background:var(--card);padding:clamp(16px,2vw,26px)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ph h3{font-size:clamp(24px,2.2vw,32px)}
+
+/* loads */
+.rig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.bike{width:100%;height:auto;display:block}
+.bike .fr{stroke:var(--ink);stroke-width:7;stroke-linecap:round;fill:none}
+.bike .wh{stroke:var(--line);stroke-width:5;fill:none}
+.bike .sp{stroke:var(--line);stroke-width:1}
+.bike .gr{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 5}
+.bike .ghost{stroke:var(--muted);stroke-width:7;stroke-linecap:round;fill:none;opacity:.25}
+.bike .arw{stroke:var(--hot);stroke-width:5;fill:none;stroke-linecap:round}
+.bike .arwc{stroke:var(--hot);stroke-width:2;fill:none;stroke-dasharray:5 5;opacity:.75}
+.bike .hd{fill:var(--hot)}
+.bike .node{fill:var(--hot)}
+.bike text{font:700 12px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+.bike .lab{fill:var(--hot-ink)}
+.lcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.lc{border:1px solid var(--line);background:transparent;padding:12px;cursor:pointer;text-align:left}
+.lc b{display:block;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--hot-ink)}
+.lc span{display:block;font:400 22px/1 var(--disp);text-transform:uppercase;margin-top:6px}
+.lc small{display:block;font:500 11px/1.3 var(--mono);color:var(--muted);margin-top:6px}
+.lc[aria-pressed=true]{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,transparent)}
+.ex{display:flex;align-items:center;gap:12px;margin-top:14px}
+.ex input{flex:1;accent-color:var(--hot)}
+.rows{display:grid;gap:3px}
+.rw{display:grid;grid-template-columns:44px minmax(0,104px) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:6px 4px;border:0;background:transparent;cursor:pointer;text-align:left;width:100%;border-top:1px solid var(--line)}
+.rw .c{font:700 11px var(--mono);color:var(--muted)}
+.rw .n{font:400 15px/1 var(--disp);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw .t{height:14px;background:color-mix(in srgb,var(--ink) 7%,transparent);position:relative}
+.rw .t i{position:absolute;left:0;top:0;bottom:0;background:var(--muted);transition:width .7s var(--ease),background .3s}
+.rw .v{font:700 12px var(--mono);text-align:right}
+.rw.on .t i{background:var(--hot)}.rw.on .n,.rw.on .v{color:var(--hot-ink)}
+.rw:hover .n{color:var(--hot-ink)}
+@media(max-width:900px){.rig{grid-template-columns:1fr}}
+
+/* trade-off */
+.find{font:400 clamp(30px,3.4vw,52px)/.98 var(--disp);text-transform:uppercase;max-width:30ch}
+.find em{font-style:normal;color:var(--hot-ink)}
+.trade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:28px}
+.scp svg{width:100%;height:auto;display:block;overflow:visible}
+.scp .ax{stroke:var(--line);stroke-width:1}
+.scp .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.scp .iso{stroke:var(--muted);stroke-width:1;stroke-dasharray:6 6;opacity:.7}
+.scp text{font:500 11px var(--mono);fill:var(--muted)}
+.scp .isot{fill:var(--muted);font-size:10.5px}
+.scp .pt{cursor:pointer}
+.scp .pt circle{stroke:var(--ground);stroke-width:2;transition:r .3s var(--ease)}
+.scp .pt text{font:700 11.5px var(--mono);fill:var(--ink)}
+.scp .pt.on circle{stroke:var(--hot);stroke-width:4}
+.scp .pt.on text{fill:var(--hot-ink)}
+.scp .pt.dim{opacity:.18}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+th button{border:0;background:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit;text-transform:inherit}
+th button:hover,th button[aria-pressed=true]{color:var(--hot-ink)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.nm{font:400 16px/1 var(--disp);text-transform:uppercase}
+tr{cursor:pointer}tr.on td{color:var(--hot-ink)}tbody tr:hover td{background:color-mix(in srgb,var(--hot) 7%,transparent)}
+.ub{display:inline-block;width:70px;height:8px;background:color-mix(in srgb,var(--ink) 8%,transparent);position:relative;vertical-align:middle;margin-right:6px}
+.ub i{position:absolute;left:0;top:0;bottom:0}
+.ub::after{content:"";position:absolute;left:67%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.6}
+.vt{font:700 10px var(--mono);letter-spacing:.1em}
+.vt.PASS{color:var(--pass)}.vt.MARGINAL{color:var(--marg)}
+@media(max-width:1000px){.trade{grid-template-columns:1fr}}
+@media(max-width:600px){.scp text{font-size:19px}.scp .isot{font-size:17px}.scp .pt text{font-size:20px}.plate .big{font-size:34px}.plate .tl{font-size:10px}}
+
+/* the ten */
+.flt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;padding:0;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .3s,opacity .3s}
+.card .im{aspect-ratio:3/2;background:#F5F5F5;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
+.card:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--hot)}.card:hover img{transform:scale(1.06)}
+.card .tx{padding:10px 12px 12px}
+.card b{font:700 11px var(--mono);letter-spacing:.1em;color:var(--hot-ink)}
+.card h3{font-size:21px;margin-top:4px}
+.card p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
+.card .verdict{position:absolute;top:8px;right:8px;background:var(--ground);font-size:9.5px;padding:5px 7px}
+.card.on{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.card[hidden]{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:17px}.card p{display:none}}
+
+/* inside a joint */
+.ins{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.62fr);gap:18px;margin-top:clamp(40px,5vw,70px);align-items:start}
+.ins .rend{background:#F5F5F5;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.ins .rend img{width:100%;display:block}
+.ttop{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ttop h3{font-size:clamp(34px,3.6vw,56px)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.an{position:relative;background:#F4F4F4;aspect-ratio:1}
+.an img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.an img.off{opacity:0}
+.cbar{display:block;width:100%;margin-top:8px}
+.anote{font-size:14px;color:var(--muted);margin-top:10px;min-height:3em}
+.stat{background:#0B0B0C;color:#F2EEE6;padding:20px 18px;display:grid;gap:14px}
+.stat span{display:block;font:500 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#A8A39A}
+.stat b{display:block;font:400 clamp(28px,2.6vw,40px)/1 var(--disp)}
+.stat .verdict{justify-self:start;transform:none;font-size:13px;padding:9px 12px}
+.stat .verdict.PASS{color:#36C97A}.stat .verdict.MARGINAL{color:#FFB000}
+.story{font-size:17px;margin-top:16px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:16px;font-size:14px}
+.meta dt{font:700 10.5px/1.6 var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.meta dd{margin:0}
+.nx{display:flex;gap:6px;margin-top:16px}
+.btn{border:1px solid var(--line);background:transparent;padding:11px 15px;border-radius:40px;cursor:pointer;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--hot);color:var(--hot-ink)}
+@media(max-width:1100px){.ins{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ins .stat{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.ins{grid-template-columns:1fr}.ins .stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* shell */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.shell figure{margin:0;border:1px solid var(--line);background:#fff}
+.shell figure img{width:100%;display:block}
+.shell figcaption{padding:10px 12px;background:var(--card)}
+.db{display:grid;gap:18px}
+.dbr h4{margin:0;font:400 24px/1 var(--disp);text-transform:uppercase}
+.dbr h4 small{font:500 12px var(--mono);color:var(--muted);margin-left:8px;letter-spacing:.06em}
+.dbl{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:10px;align-items:center;margin-top:8px}
+.dbl .t{height:16px;background:color-mix(in srgb,var(--ink) 7%,transparent);position:relative}
+.dbl .t i{position:absolute;left:0;top:0;bottom:0;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.in .dbl .t i{transform:scaleX(1)}
+.dbl .t.beam i{background:var(--muted)}.dbl .t.sh i{background:var(--hot)}
+.dbl span{font:700 11px var(--mono);letter-spacing:.06em}
+.dbl b{font:700 12px var(--mono);text-align:right}
+.delta{font:400 40px/1 var(--disp);color:var(--hot-ink);margin-top:4px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}}
+
+/* method */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.pipe li{list-style:none;padding:18px 14px 20px 0;border-right:1px solid var(--line);margin-right:14px;position:relative}
+.pipe li:last-child{border-right:0}
+.pipe svg{width:56px;height:56px;display:block;margin-bottom:10px}
+.pipe svg *{stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pipe svg .h{stroke:var(--hot)}
+.pipe b{font:700 11px var(--mono);color:var(--hot-ink);letter-spacing:.1em}
+.pipe h3{font-size:24px;margin-top:6px}
+.pipe p{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:1000px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe li:nth-child(3){border-right:0}}
+@media(max-width:560px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe li:nth-child(3){border-right:1px solid var(--line)}.pipe li:nth-child(2n){border-right:0}}
+.facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.facts div{background:var(--ground);padding:18px}
+.facts b{display:block;font:400 clamp(36px,4vw,60px)/1 var(--disp)}
+.facts span{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip{margin-top:clamp(50px,6vw,90px);overflow-x:auto;background:#F5F5F5}
+.strip img{display:block;height:clamp(180px,22vw,320px);width:auto;max-width:none}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.spectrum{height:10px;background:linear-gradient(90deg,#3d6bff,#1fc8e8,#2fd38a,#c8e83a,#FFB000,#FF3D00)}
+footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.back{display:inline-flex;margin-top:40px;font:400 clamp(40px,6vw,90px)/1 var(--disp);text-transform:uppercase;text-decoration:none}
+.back:hover{color:var(--hot-ink)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.noscript{padding:20px;background:var(--hot);color:#000;font:700 13px var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar" id="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ NODE LAB</small></a>
+ <nav class="nav" aria-label="Sections">
+  <a href="#joint"><b>01</b><span>Joint</span></a><a href="#loads"><b>02</b><span>Load it</span></a><a href="#trade"><b>03</b><span>Trade-off</span></a><a href="#ten"><b>04</b><span>The ten</span></a><a href="#shell"><b>05</b><span>Shell check</span></a><a href="#method"><b>06</b><span>Method</span></a>
+ </nav>
+ <button class="knurl" id="theme" type="button" aria-label="Switch theme"></button>
+</header>
+<main id="content" tabindex="-1">
+
+<section id="joint" class="hero" aria-labelledby="h1">
+ <div class="htx">
+  <div class="ttl">
+   <p class="mono hot">Structural study · Rhino 9 + Grasshopper + Karamba3D · 2026</p>
+   <h1 id="h1" style="margin-top:14px">Node<br><span class="hl">Lab</span></h1>
+   <p class="cap">Ten ways to join a bike frame where the seat tube, top tube and seat stays meet. Same tubes, same rider, same three loads, <b>analysed for real</b>. Pick a joint and spin it.</p>
+  </div>
+  <div class="ctl">
+   <div class="picker" id="picker" role="group" aria-label="Choose a joint"></div>
+   <div class="read" aria-live="polite">
+    <div><span class="mono">Node mass</span><b id="rM">0</b><small>g</small></div>
+    <div><span class="mono">Stiffness</span><b id="rS">0</b><small>N/mm</small></div>
+    <div><span class="mono">Pothole sag</span><b id="rD">0</b><small>mm</small></div>
+    <div><span class="mono">Peak stress</span><b id="rP">0</b><small>%</small></div>
+   </div>
+   <p style="margin-top:18px"><span class="verdict PASS" id="rV">PASS</span> <span class="mono muted" id="rG" style="margin-left:10px"></span></p>
+  </div>
+ </div>
+ <div class="plate" id="plate">
+  <img class="poster" id="poster" alt="" src="img/V05_hero.webp">
+  <canvas id="cv" aria-label="3D model of the selected joint. Drag to orbit, scroll or pinch to zoom."></canvas>
+  <span class="tick a"></span><span class="tick b"></span>
+  <div class="tl mono muted"><span id="pCode">V05 · Ti Voronoi</span><span id="pLoad">Loading model…</span></div>
+  <div class="vbtns"><button class="vb" id="vSpin" type="button" aria-pressed="true" aria-label="Auto spin">&#8635;</button><button class="vb" id="vReset" type="button" aria-label="Reset view">&#9678;</button></div>
+  <div class="bl"><span class="big" id="pName">Ti Voronoi</span><span class="mono muted">Drag · zoom · glb from Rhino</span></div>
+  <i class="load" id="pBar"></i>
+ </div>
+</section>
+
+<section id="loads" class="band" aria-labelledby="h-loads">
+ <div class="wrap">
+  <div class="sh"><p class="num">02 / Load it</p><div><h2 id="h-loads" class="rv">Three ways to hurt a joint</h2><p class="lead rv">A 100&nbsp;kg rider sits, hits a pothole at 3&nbsp;g, then rocks the bike in a sprint. Each load goes in at the saddle; the bottom bracket and rear axle are held. <b>Pick a load and watch the frame sag</b>, scaled up so you can see it.</p></div></div>
+  <div class="rig">
+   <div class="panel rv">
+    <svg class="bike" id="bike" viewBox="0 0 640 400" role="img" aria-labelledby="bikeT"><title id="bikeT">Side view of a bike frame with the load arrow at the saddle and the frame sagging under the chosen load</title></svg>
+    <div class="lcs" id="lcs" role="group" aria-label="Load case"></div>
+    <label class="ex mono muted"><span>Sag ×<b id="exV">25</b></span><input type="range" id="ex" min="1" max="60" value="25" aria-label="Exaggerate the sag"></label>
+   </div>
+   <div class="panel rv">
+    <div class="ph"><h3 id="lcH">Saddle sag · Pothole</h3><span class="mono muted">mm · lower is stiffer</span></div>
+    <div class="rows" id="defRows"></div>
+    <p class="mono muted" style="margin-top:12px" id="lcNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="trade" class="band" aria-labelledby="h-trade">
+ <div class="wrap">
+  <div class="sh"><p class="num">03 / Trade-off</p><div><h2 id="h-trade" class="rv">Stiff, light, safe: pick two</h2><p class="lead rv">Every joint on one chart. Up is stiffer, left is lighter. The dashed lines are <b>stiffness per gram</b>: the further up-left a dot sits above them, the more each gram of joint is working.</p></div></div>
+  <p class="find rv" id="finding">A <em>125&nbsp;g</em> brazed steel lug out-works printed titanium three times its weight.</p>
+  <div class="trade">
+   <div class="panel scp rv"><div class="ph"><h3>Stiffness vs node mass</h3><div class="chips" id="vf" role="group" aria-label="Show"></div></div><svg id="scat" viewBox="0 0 660 430" role="img" aria-label="Scatter chart of joint stiffness against node mass"></svg>
+    <div class="legend mono muted"><span><i style="background:var(--pass)"></i>Pass &lt; 67%</span><span><i style="background:var(--marg)"></i>Marginal 67–100%</span><span>Nothing failed</span></div></div>
+   <div class="panel rv"><div class="ph"><h3>Leaderboard</h3><span class="mono muted">Tap a heading to sort</span></div><div class="tbl"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="mono muted" style="margin-top:12px">Peak stress is the worst element, worst load case, as a share of strength. The tick sits at 67%: the 1.5 safety-factor line.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="ten" class="band" aria-labelledby="h-ten">
+ <div class="wrap">
+  <div class="sh"><p class="num">04 / The ten</p><div><h2 id="h-ten" class="rv">Fifty years of joints</h2><p class="lead rv">From a 1970s brazed lug to printed titanium, bamboo, CNC ash and folded stainless. <b>Open any joint</b> to see how force runs through it.</p></div></div>
+  <div class="flt rv"><div class="chips" id="fv" role="group" aria-label="Filter by verdict"></div><div class="chips" id="ff" role="group" aria-label="Filter by material"></div></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="ins" id="ins">
+   <div class="rend"><img id="iR" alt="" src="img/V05_render.webp"></div>
+   <div>
+    <div class="ttop"><div><p class="mono hot" id="iC">V05</p><h3 id="iN">Ti Voronoi</h3></div><span class="mono muted">LC2 pothole shown</span></div>
+    <div class="tabs chips" id="tabs" role="tablist" aria-label="Analysis view"></div>
+    <div class="an" id="an" role="tabpanel"></div>
+    <img class="cbar" src="img/colorbar.webp" alt="Colour scale: blue 0% to orange 100% of strength" width="1354" height="100">
+    <p class="anote" id="aNote"></p>
+   </div>
+   <div class="stat" id="stat"></div>
+  </div>
+  <div class="ins" style="margin-top:18px;grid-template-columns:minmax(0,1fr)">
+   <div><p class="story" id="iS"></p><dl class="meta" id="iMeta"></dl>
+    <div class="nx"><button class="btn" id="iPrev" type="button">&larr; Prev</button><button class="btn" id="iNext" type="button">Next &rarr;</button><a class="btn" href="#joint" id="i3d">Spin it in 3D &uarr;</a></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="shell" class="band" aria-labelledby="h-shell">
+ <div class="wrap">
+  <div class="sh"><p class="num">05 / Shell check</p><div><h2 id="h-shell" class="rv">Is the quick model honest?</h2><p class="lead rv">The ten joints were run as beams: fast, good for ranking. Three plate-like joints were re-run as <b>full shell meshes</b> to check. The shells came out stiffer every time, so the beam numbers sit on the safe side.</p></div></div>
+  <div class="shell">
+   <div class="db rv" id="db"></div>
+   <figure class="rv"><img src="img/shell.webp" alt="Shell study sheet: the gusset, ash block and hex origami joints meshed as shells with von Mises stress colours" loading="lazy" width="2000" height="703"><figcaption class="mono muted">Von Mises stress on the shell meshes, LC2 pothole</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="method" class="band" aria-labelledby="h-method">
+ <div class="wrap">
+  <div class="sh"><p class="num">06 / Method</p><div><h2 id="h-method" class="rv">One definition, ten joints</h2><p class="lead rv">Each joint is a set of sliders in one Grasshopper file: material, wall thickness, hole pattern. The tubes, supports and loads never change, so the only thing being tested is the joint.</p></div></div>
+  <ol class="pipe rv">
+   <li><svg viewBox="0 0 56 56"><path d="M10 46L28 12l18 34"/><path class="h" d="M28 12v34"/><circle class="h" cx="28" cy="12" r="4"/></svg><b>01</b><h3>Frame</h3><p>Seat tube, top tube and stays as centre lines in Rhino 9.</p></li>
+   <li><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="12"/><path class="h" d="M28 8v8M28 40v8M8 28h8M40 28h8"/></svg><b>02</b><h3>Node</h3><p>The joint is built as a parametric node: lug, gusset, lattice, sheet.</p></li>
+   <li><svg viewBox="0 0 56 56"><path d="M8 40h40"/><path d="M14 40l6-10 6 10M30 40l6-10 6 10"/><path class="h" d="M28 8v16M22 18l6 6 6-6"/></svg><b>03</b><h3>Hold + load</h3><p>Bottom bracket and rear axle held. Three load cases at the saddle.</p></li>
+   <li><svg viewBox="0 0 56 56"><rect x="10" y="10" width="36" height="36"/><path class="h" d="M10 34l12-10 8 6 16-14"/></svg><b>04</b><h3>Analyse</h3><p>Karamba3D 3.1 solves each case: deflection, forces, moments.</p></li>
+   <li><svg viewBox="0 0 56 56"><path d="M10 44h36"/><path class="h" d="M14 44V30M24 44V18M34 44V26M44 44V12"/></svg><b>05</b><h3>Utilise</h3><p>Every element's stress as a share of its material strength.</p></li>
+   <li><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="17"/><path class="h" d="M20 28l6 6 11-12"/></svg><b>06</b><h3>Stamp</h3><p>Pass under 67%, marginal to 100%, fail above. Then rank.</p></li>
+  </ol>
+  <div class="facts rv">
+   <div><b data-count="10">0</b><span>joints</span></div><div><b data-count="3">0</b><span>load cases</span></div><div><b data-count="9">0</b><span>materials</span></div>
+   <div><b data-count="7">0</b><span>pass</span></div><div><b data-count="3">0</b><span>marginal · 0 fail</span></div><div><b>1.5</b><span>safety factor</span></div>
+  </div>
+  <div class="dl rv"><a class="btn" href="data/nodelab_results.csv" download>Results CSV &darr;</a><a class="btn" href="data/nodelab.json" download>Full data JSON &darr;</a></div>
+ </div>
+ <div class="strip rv" aria-label="All ten joints side by side"><img src="img/gallery.webp" alt="All ten joints rendered in a row" loading="lazy" width="2400" height="289"></div>
+ <div class="wrap"><a class="back" href="../#/work">&larr; All work</a></div>
+</section>
+</main>
+<div class="spectrum" aria-hidden="true"></div>
+<footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>Rhino 9 + Grasshopper + Karamba3D 3.1 · Renders from the model</span><span>A design study, not a certified frame test.</span></div></footer>
+<noscript><div class="noscript">This page needs JavaScript for the charts and WebGL for the 3D joints.</div></noscript>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script>
+window.NL={"loads":[{"id":"LC1","name":"Seated","Fx_kN":0,"Fy_kN":0,"Fz_kN":-1.2},{"id":"LC2","name":"Pothole (3 g, 100 kg)","Fx_kN":0.6,"Fy_kN":0,"Fz_kN":-2.94},{"id":"LC3","name":"Sprint rock","Fx_kN":0,"Fy_kN":0.3,"Fz_kN":-0.8}],"shell_study":[{"code":"V03","peak_von_mises_MPa":4.4,"saddle_deflection_LC2_mm":2.84},{"code":"V08","peak_von_mises_MPa":1.5,"saddle_deflection_LC2_mm":1.6},{"code":"V10","peak_von_mises_MPa":3.3,"saddle_deflection_LC2_mm":1.58}],"joints":[{"code":"V01","name":"CROMO LUG","subtitle":"Lugged 4130 steel","node_material":"STEEL-4130","tube_material":"STEEL-4130","thickness":"THIN","holes":"SOLID","process":"Investment-cast lug + silver braze","story":"The 1970s craft classic: paper-thin 4130 tubes slide into a cast steel lug and are silver-brazed. Light, lively and repairable with a torch.","node_mass_g":125,"saddle_deflection_mm":{"LC1":0.92,"LC2":3.76,"LC3":1.99},"stiffness_N_per_mm":2524,"peak_stress_pct":55.4,"governing":"55% lug (STEEL-4130) LC2 POTHOLE","verdict":"PASS","stiffness_per_gram":20.21,"assembly_mass_kg":0.87,"peak_any_util_pct":55.4},{"code":"V02","name":"FILLET FAT","subtitle":"Fillet-brazed oversize steel","node_material":"BRONZE-BRAZE","tube_material":"STEEL-4130","thickness":"THICK","holes":"SOLID","process":"Hand-built bronze fillet, sanded smooth","story":"No lug, just a fat hand-sculpted bronze fillet melting oversize tubes together. Heavy-duty, all-day touring muscle.","node_mass_g":257,"saddle_deflection_mm":{"LC1":0.61,"LC2":2.49,"LC3":1.25},"stiffness_N_per_mm":3725,"peak_stress_pct":51.1,"governing":"51% boss (BRONZE-BRAZE) LC2 POTHOLE","verdict":"PASS","stiffness_per_gram":14.47,"assembly_mass_kg":1.305,"peak_any_util_pct":64.0},{"code":"V03","name":"ALU GUSSET","subtitle":"TIG-welded 7005 + 3-hole gusset","node_material":"AL-7005","tube_material":"AL-7005","thickness":"THICK","holes":"3 HOLES","process":"TIG weld + laser-cut 4 mm gusset, T6 heat treat","story":"Fat aluminium tubes and a laser-cut gusset with three lightening holes: the stiff, honest mountain-bike recipe.","node_mass_g":211,"saddle_deflection_mm":{"LC1":0.82,"LC2":3.33,"LC3":1.91},"stiffness_N_per_mm":2735,"peak_stress_pct":39.6,"governing":"40% boss (AL-7005) LC2 POTHOLE","verdict":"PASS","stiffness_per_gram":12.96,"assembly_mass_kg":1.199,"peak_any_util_pct":73.4},{"code":"V04","name":"TI TREE","subtitle":"3D-printed titanium branching node","node_material":"TI-6AL-4V","tube_material":"TI-3AL-2.5V","thickness":"THIN","holes":"OPEN BRANCHES","process":"Laser powder-bed fusion Ti-6Al-4V, bonded sleeves","story":"Grown, not welded: every arm forks like a tree into twigs that grip the tube sleeves. Bone-like and feather light.","node_mass_g":411,"saddle_deflection_mm":{"LC1":1.18,"LC2":5.11,"LC3":2.65},"stiffness_N_per_mm":2033,"peak_stress_pct":83.7,"governing":"84% twig (TI-6AL-4V) LC2 POTHOLE","verdict":"MARGINAL","stiffness_per_gram":4.95,"assembly_mass_kg":0.848,"peak_any_util_pct":83.7},{"code":"V05","name":"TI VORONOI","subtitle":"Printed titanium cellular cage","node_material":"TI-6AL-4V","tube_material":"TI-3AL-2.5V","thickness":"THINNEST","holes":"CELLULAR (VORONOI)","process":"LPBF titanium lattice, 3.2 mm struts, HIP treated","story":"A hollow bubble of Voronoi cells, like the inside of a bird bone. The lightest and wildest node, and the most fragile.","node_mass_g":480,"saddle_deflection_mm":{"LC1":1.06,"LC2":4.53,"LC3":2.68},"stiffness_N_per_mm":2134,"peak_stress_pct":68.4,"governing":"68% cell (TI-6AL-4V) LC2 POTHOLE","verdict":"MARGINAL","stiffness_per_gram":4.45,"assembly_mass_kg":0.924,"peak_any_util_pct":68.4},{"code":"V06","name":"BAMBOO HEMP","subtitle":"Bamboo culms + hemp-epoxy wrap","node_material":"HEMP-EPOXY","tube_material":"BAMBOO","thickness":"THICK","holes":"SOLID","process":"Mitred culms, hand-wound hemp tow in bio-epoxy","story":"Grown in 3 years, wrapped by hand: bamboo culms lashed with resin-soaked hemp. Chunky, damped and planet friendly.","node_mass_g":288,"saddle_deflection_mm":{"LC1":1.25,"LC2":5.1,"LC3":2.98},"stiffness_N_per_mm":1824,"peak_stress_pct":56.0,"governing":"56% wrap (HEMP-EPOXY) LC2 POTHOLE","verdict":"PASS","stiffness_per_gram":6.34,"assembly_mass_kg":0.798,"peak_any_util_pct":56.0},{"code":"V07","name":"BAMBOO SPIDER","subtitle":"Bamboo + printed aluminium spider","node_material":"ALSI10MG","tube_material":"BAMBOO","thickness":"MID","holes":"OPEN WEB (TRIANGLES)","process":"LPBF AlSi10Mg two-layer web, culms bonded into sleeves","story":"Nature meets the printer: bamboo tubes plug into a two-layer aluminium spider whose triangles carry load around a central void.","node_mass_g":677,"saddle_deflection_mm":{"LC1":0.77,"LC2":3.22,"LC3":2.07},"stiffness_N_per_mm":2951,"peak_stress_pct":69.5,"governing":"69% spoke (ALSI10MG) LC2 POTHOLE","verdict":"MARGINAL","stiffness_per_gram":4.36,"assembly_mass_kg":1.102,"peak_any_util_pct":69.5},{"code":"V08","name":"ASH BLOCK","subtitle":"CNC laminated ash node, one eye","node_material":"ASH","tube_material":"ASH","thickness":"THICKEST","holes":"1 EYE","process":"5-axis CNC from 13-ply ash laminate, epoxy-bonded bores","story":"A carved block of laminated ash with a single eye. Warm, massive and quiet: the furniture-maker's take on a bike frame.","node_mass_g":633,"saddle_deflection_mm":{"LC1":0.52,"LC2":2.13,"LC3":2.07},"stiffness_N_per_mm":4144,"peak_stress_pct":80.7,"governing":"81% spoke (ASH) LC2 POTHOLE","verdict":"MARGINAL","stiffness_per_gram":6.54,"assembly_mass_kg":3.38,"peak_any_util_pct":80.7},{"code":"V09","name":"CARBON MONO","subtitle":"Monocoque CFRP flared cluster","node_material":"CFRP-QI","tube_material":"CFRP-QI","thickness":"THIN WALL","holes":"SOLID","process":"Bladder-moulded carbon prepreg, 1.6 mm wall","story":"One seamless carbon skin flaring from tube to tube, with hidden webs inside. The race-bike benchmark: thin walls, big shapes.","node_mass_g":111,"saddle_deflection_mm":{"LC1":1.08,"LC2":4.38,"LC3":2.76},"stiffness_N_per_mm":2057,"peak_stress_pct":64.7,"governing":"65% flare (CFRP-QI) LC2 POTHOLE","verdict":"PASS","stiffness_per_gram":18.51,"assembly_mass_kg":0.338,"peak_any_util_pct":64.7},{"code":"V10","name":"HEX ORIGAMI","subtitle":"Folded hex-perforated stainless sheet","node_material":"SS-304","tube_material":"SS-304","thickness":"THIN SHEET","holes":"HEX PERFORATED","process":"Fibre-laser cut 2 mm 304 sheet, press-folded, spot welded","story":"Flat-pack engineering: two laser-cut honeycomb sheets folded around the tubes into a box. Cheap to make, fun to look at.","node_mass_g":965,"saddle_deflection_mm":{"LC1":0.47,"LC2":1.93,"LC3":1.24},"stiffness_N_per_mm":4661,"peak_stress_pct":86.0,"governing":"86% plate (SS-304) LC2 POTHOLE","verdict":"MARGINAL","stiffness_per_gram":4.83,"assembly_mass_kg":3.6,"peak_any_util_pct":86.0}]};
+(()=>{const D=document,R=D.documentElement,W=window,J=W.NL.joints,L=W.NL.loads;
+const $=id=>D.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bTi\b/,'Ti').replace(/\bAlu\b/,'Alu');
+const vcol=v=>v==='PASS'?'var(--pass)':'var(--marg)';
+/* theme */
+const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const sync=()=>R.classList.toggle('is-dark',eff()==='dark');sync();
+$('theme').addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';sync();try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}W.dispatchEvent(new Event('tigre-theme'))});
+setTimeout(()=>R.classList.remove('intro'),1600);
+const bar=$('bar'),pg=$('progress');
+const onS=()=>{const h=R.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')';bar.classList.toggle('sc',scrollY>20)};addEventListener('scroll',onS,{passive:true});onS();
+const count=(el,to,dec,dur)=>{if(RM){el.textContent=to.toFixed(dec);return}const from=parseFloat(el.textContent)||0,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/(dur||700)),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(b=>count(b,+b.dataset.count,0,900))}}),{threshold:.12});
+D.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* shared state */
+let sel=J.findIndex(j=>j.code==='V05'),lc=1;const subs=[];
+const select=(i,src)=>{sel=(i+J.length)%J.length;subs.forEach(f=>f(src));try{history.replaceState(null,'','#'+J[sel].code.toLowerCase())}catch(e){}};
+const h=(location.hash||'').slice(1).toUpperCase();const hi=J.findIndex(j=>j.code===h);if(hi>=0)sel=hi;
+
+/* hero picker + readout */
+$('picker').innerHTML=J.map((j,i)=>`<button class="pk" type="button" data-i="${i}" aria-pressed="false"><i style="background:${vcol(j.verdict)}"></i><b>${j.code}</b><span>${esc(cap(j.name))}</span></button>`).join('');
+$('picker').addEventListener('click',e=>{const b=e.target.closest('.pk');if(b)select(+b.dataset.i,'pick')});
+subs.push(()=>{const j=J[sel];D.querySelectorAll('.pk').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));
+ count($('rM'),j.node_mass_g,0);count($('rS'),j.stiffness_N_per_mm,0);count($('rD'),j.saddle_deflection_mm.LC2,2);count($('rP'),j.peak_stress_pct,1);
+ const v=$('rV');v.textContent=j.verdict;v.className='verdict '+j.verdict;$('rG').textContent='Governs: '+j.governing.replace(/^\d+% /,'').toLowerCase();
+ $('pCode').textContent=j.code+' · '+j.subtitle;$('pName').textContent=cap(j.name)});
+
+/* bike rig */
+const bike=$('bike'),NS='http://www.w3.org/2000/svg';
+const RA=[150,300],FA=[500,300],BB=[290,306],SC=[262,128],HT=[452,130],HB=[466,196],SP=[250,74];
+const ln=(a,b)=>`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+let spokes='';for(const c of [RA,FA])for(let k=0;k<18;k++){const t=k/18*Math.PI*2;spokes+=`M${c[0]} ${c[1]}L${(c[0]+Math.cos(t)*92).toFixed(1)} ${(c[1]+Math.sin(t)*92).toFixed(1)}`}
+bike.insertAdjacentHTML('beforeend',`<path class="gr" d="M30 398H610"/><g id="whR"><circle class="wh" cx="${RA[0]}" cy="${RA[1]}" r="96"/><path class="sp" d="${spokes.split('M').filter((s,i)=>i&&i<=18).map(s=>'M'+s).join('')}"/></g><g><circle class="wh" cx="${FA[0]}" cy="${FA[1]}" r="96"/><path class="sp" d="${spokes.split('M').filter((s,i)=>i>18).map(s=>'M'+s).join('')}"/></g>
+<path class="ghost" id="ghost" d=""/><path class="fr" id="frame" d=""/><path class="fr" d="${ln(HB,FA)}M${HT[0]} ${HT[1]}l-4 -26l40 -6"/><path class="fr" d="M${BB[0]} ${BB[1]}m-20 0h40" style="stroke-width:4"/>
+<g id="post"><path class="fr" id="postL" d=""/><path class="fr" id="sad" d="" style="stroke-width:9"/></g>
+<circle class="node" id="node" r="11" cx="${SC[0]}" cy="${SC[1]}"/><circle id="ring" r="22" cx="${SC[0]}" cy="${SC[1]}" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g id="arrows"></g><text x="${SC[0]+30}" y="${SC[1]+40}" class="lab">SEAT CLUSTER</text><text id="nodeT" x="${SC[0]+30}" y="${SC[1]+56}">V05</text>
+<path d="M${BB[0]-14} ${BB[1]+16}l14 -12l14 12z" fill="var(--muted)"/><path d="M${RA[0]-14} ${RA[1]+16}l14 -12l14 12z" fill="var(--muted)"/><text x="${BB[0]-30}" y="${BB[1]+34}">HELD</text><text x="${RA[0]-30}" y="${RA[1]+34}">HELD</text>`);
+let ex=25,cur=0,tgt=0,shake=0;
+const drawBike=d=>{/* d = sag mm * ex in px, with small shear for LC2 */
+ const l=L[lc],mag=Math.hypot(l.Fx_kN,l.Fz_kN)||1,ux=l.Fx_kN/mag,uz=-l.Fz_kN/mag;
+ const dx=ux*d*.55,dy=uz*d;const sc=[SC[0]+dx*.85,SC[1]+dy*.85];
+ const q=(a,b)=>`M${a[0]} ${a[1]}Q${(a[0]+b[0])/2+dx*.25} ${(a[1]+b[1])/2+dy*.35} ${b[0]} ${b[1]}`;
+ $('frame').setAttribute('d',q(BB,sc)+q(sc,HT)+ln(BB,HB)+q(sc,RA)+ln(BB,RA));
+ $('ghost').setAttribute('d',ln(BB,SC)+ln(SC,HT)+ln(SC,RA));
+ const sp=[SP[0]+dx,SP[1]+dy];$('postL').setAttribute('d',ln(sc,sp));$('sad').setAttribute('d',`M${sp[0]-26} ${sp[1]-2}Q${sp[0]} ${sp[1]-12} ${sp[0]+30} ${sp[1]-4}`);
+ $('node').setAttribute('cx',sc[0]);$('node').setAttribute('cy',sc[1]);$('ring').setAttribute('cx',sc[0]);$('ring').setAttribute('cy',sc[1]);
+ const a=$('arrows'),k=30,ox=sp[0]+2,oy=sp[1]-18;const fx=l.Fx_kN*k,fz=-l.Fz_kN*k;const tip=[ox,oy],tail=[ox-fx,oy-fz];
+ let s=`<path class="arw" d="${ln(tail,tip)}"/>`;const an=Math.atan2(fz,fx);s+=`<path class="hd" d="M${tip[0]} ${tip[1]}l${(-14*Math.cos(an-0.4)).toFixed(1)} ${(-14*Math.sin(an-0.4)).toFixed(1)}l${(14*Math.cos(an-0.4)-14*Math.cos(an+0.4)).toFixed(1)} ${(14*Math.sin(an-0.4)-14*Math.sin(an+0.4)).toFixed(1)}z"/>`;
+ if(l.Fx_kN&&l.Fz_kN)s+=`<path class="arwc" d="M${tail[0]} ${tail[1]}h${fx}M${tail[0]} ${tail[1]}v${fz}"/>`;
+ if(l.Fy_kN){const r=6+l.Fy_kN*24;s+=`<circle cx="${ox+46}" cy="${oy-40}" r="${r}" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="M${ox+46-r*.6} ${oy-40-r*.6}l${r*1.2} ${r*1.2}M${ox+46+r*.6} ${oy-40-r*.6}l${-r*1.2} ${r*1.2}" stroke="var(--hot)" stroke-width="3"/><text x="${ox+46+r+6}" y="${oy-36}" class="lab">${l.Fy_kN} kN SIDEWAYS</text>`}
+ s+=`<text x="${tail[0]-6}" y="${Math.min(tail[1],oy)-10}" class="lab" text-anchor="middle">${Math.abs(l.Fz_kN)} kN${l.Fx_kN?' + '+l.Fx_kN+' kN':''}</text>`;
+ a.innerHTML=s;$('whR').setAttribute('transform',shake?`translate(0 ${(-Math.sin(shake*Math.PI)*10).toFixed(1)})`:'')};
+const lcInfo=['Sitting still. The everyday load.','100 kg at 3 g, with a backward kick. The case that governs every joint.','Standing and rocking: sideways push plus a lighter vertical.'];
+$('lcs').innerHTML=L.map((l,i)=>`<button class="lc" type="button" data-i="${i}" aria-pressed="${i===lc}"><b>${l.id}</b><span>${esc(l.name.replace(/ \(.*/,''))}</span><small>${l.Fx_kN?'Fx '+l.Fx_kN+' · ':''}${l.Fy_kN?'Fy '+l.Fy_kN+' · ':''}Fz ${l.Fz_kN} kN</small></button>`).join('');
+const PXMM=0.33;/* frame drawn at ~0.33 px per mm */
+const sagFor=()=>J[sel].saddle_deflection_mm[L[lc].id];
+const renderRows=()=>{const id=L[lc].id,mx=Math.max(...J.map(j=>j.saddle_deflection_mm.LC2));const order=J.map((j,i)=>i).sort((a,b)=>J[a].saddle_deflection_mm[id]-J[b].saddle_deflection_mm[id]);
+ $('defRows').innerHTML=order.map(i=>{const j=J[i],v=j.saddle_deflection_mm[id];return `<button class="rw${i===sel?' on':''}" type="button" data-i="${i}"><span class="c">${j.code}</span><span class="n">${esc(cap(j.name))}</span><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="v">${v.toFixed(2)}</span></button>`}).join('');
+ $('lcH').textContent='Saddle sag · '+L[lc].name.replace(/ \(.*/,'');
+ const b=J[order[0]],w=J[order[order.length-1]];$('lcNote').textContent=`${L[lc].id}: ${b.code} ${cap(b.name)} sags least (${b.saddle_deflection_mm[id].toFixed(2)} mm), ${w.code} ${cap(w.name)} most (${w.saddle_deflection_mm[id].toFixed(2)} mm). ${lcInfo[lc]}`};
+$('defRows').addEventListener('click',e=>{const b=e.target.closest('.rw');if(b)select(+b.dataset.i,'rows')});
+$('lcs').addEventListener('click',e=>{const b=e.target.closest('.lc');if(!b)return;lc=+b.dataset.i;D.querySelectorAll('.lc').forEach((x,i)=>x.setAttribute('aria-pressed',i===lc));renderRows();cur=0;tgt=sagFor()*ex*PXMM;if(lc===1&&!RM)shake=1});
+$('ex').addEventListener('input',e=>{ex=+e.target.value;$('exV').textContent=ex;tgt=sagFor()*ex*PXMM;if(RM){cur=tgt;drawBike(cur)}});
+subs.push(()=>{renderRows();tgt=sagFor()*ex*PXMM;$('nodeT').textContent=J[sel].code+' '+J[sel].name;if(RM){cur=tgt;drawBike(cur)}});
+let bikeOn=false;new IntersectionObserver(es=>{bikeOn=es[0].isIntersecting},{}).observe(bike);
+const bloop=()=>{if(bikeOn||Math.abs(tgt-cur)>.1){const k=RM?1:.09;cur+=(tgt-cur)*k;if(shake>0)shake=Math.max(0,shake-.04);drawBike(cur)}requestAnimationFrame(bloop)};drawBike(0);requestAnimationFrame(bloop);
+
+/* scatter */
+const S=$('scat'),X0=70,X1=640,Y0=380,Y1=20,xm=v=>X0+(v/1000)*(X1-X0),ym=v=>Y0-((v-1500)/(5000-1500))*(Y0-Y1);
+let vfil='ALL';
+const drawScat=()=>{let s='';for(let v=0;v<=1000;v+=200)s+=`<line class="gl" x1="${xm(v)}" x2="${xm(v)}" y1="${Y0}" y2="${Y1}"/><text x="${xm(v)}" y="${Y0+20}" text-anchor="middle">${v}</text>`;
+ for(let v=1500;v<=5000;v+=500)s+=`<line class="gl" x1="${X0}" x2="${X1}" y1="${ym(v)}" y2="${ym(v)}"/><text x="${X0-10}" y="${ym(v)+4}" text-anchor="end">${v}</text>`;
+ s+=`<line class="ax" x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}"/><text x="${X1}" y="${Y0+40}" text-anchor="end">NODE MASS, G →</text><text x="${X0-60}" y="${Y1-6}">↑ STIFFNESS, N/MM</text>`;
+ for(const k of [5,10,20]){const xa=Math.max(1500/k,0),xb=Math.min(1000,5000/k);s+=`<line class="iso" x1="${xm(xa)}" y1="${ym(xa*k)}" x2="${xm(xb)}" y2="${ym(xb*k)}"/><text class="isot" x="${xm(xb)+(k===5?-4:6)}" y="${ym(xb*k)+(k===5?-8:4)}" text-anchor="${k===5?'end':'start'}">${k} N/mm per g</text>`}
+ const off={V02:[12,4],V03:[12,14],V04:[12,4],V05:[12,4],V06:[12,4],V07:[12,4],V08:[-14,4,'end'],V09:[-14,16,'end'],V01:[12,4],V10:[-14,4,'end']};
+ s+=J.map((j,i)=>{const o=off[j.code]||[12,4];const dim=vfil!=='ALL'&&j.verdict!==vfil;return `<g class="pt${i===sel?' on':''}${dim?' dim':''}" data-i="${i}" tabindex="0" role="button" aria-label="${j.code} ${esc(cap(j.name))}, ${j.node_mass_g} grams, ${j.stiffness_N_per_mm} newtons per millimetre, ${j.verdict}"><circle cx="${xm(j.node_mass_g)}" cy="${ym(j.stiffness_N_per_mm)}" r="${i===sel?12:5+j.peak_stress_pct/14}" fill="${vcol(j.verdict)}"/><text x="${xm(j.node_mass_g)+o[0]}" y="${ym(j.stiffness_N_per_mm)+o[1]}" text-anchor="${o[2]||'start'}">${j.code}${i===sel?' '+esc(cap(j.name)):''}</text></g>`}).join('');
+ S.innerHTML=s};
+S.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)select(+g.dataset.i,'scat')});
+S.addEventListener('keydown',e=>{const g=e.target.closest('.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(+g.dataset.i,'scat')}});
+$('vf').innerHTML=['ALL','PASS','MARGINAL'].map(v=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v==='ALL'}">${v==='ALL'?'All':v.toLowerCase()}</button>`).join('');
+$('vf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vfil=b.dataset.v;$('vf').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawScat()});
+subs.push(drawScat);
+
+/* leaderboard */
+const COLS=[['code','Joint',j=>j.code,j=>`${j.code}`],['name','',j=>j.name,j=>esc(cap(j.name))],['m','Mass g',j=>j.node_mass_g,j=>j.node_mass_g],['k','Stiff N/mm',j=>-j.stiffness_N_per_mm,j=>j.stiffness_N_per_mm.toLocaleString('en')],['spg','Per g',j=>-j.stiffness_per_gram,j=>j.stiffness_per_gram.toFixed(1)],['p','Peak',j=>j.peak_stress_pct,j=>`<span class="ub"><i style="width:${j.peak_stress_pct}%;background:${vcol(j.verdict)}"></i></span>${j.peak_stress_pct.toFixed(0)}%`],['v','',j=>j.verdict,j=>`<span class="vt ${j.verdict}">${j.verdict==='PASS'?'PASS':'MARG.'}</span>`]];
+let sortK='spg';
+const drawTbl=()=>{const T=$('tbl');T.tHead.innerHTML='<tr>'+COLS.map(c=>c[1]?`<th scope="col"><button type="button" data-k="${c[0]}" aria-pressed="${c[0]===sortK}">${c[1]}${c[0]===sortK?' ↓':''}</button></th>`:'<th></th>').join('')+'</tr>';
+ const col=COLS.find(c=>c[0]===sortK);const ord=J.map((j,i)=>i).sort((a,b)=>{const A=col[2](J[a]),B=col[2](J[b]);return A<B?-1:A>B?1:0});
+ T.tBodies[0].innerHTML=ord.map(i=>`<tr data-i="${i}" class="${i===sel?'on':''}">${COLS.map(c=>`<td${c[0]==='name'?' class="nm"':''}>${c[3](J[i])}</td>`).join('')}</tr>`).join('')};
+$('tbl').addEventListener('click',e=>{const b=e.target.closest('th button');if(b){sortK=b.dataset.k;drawTbl();return}const r=e.target.closest('tbody tr');if(r)select(+r.dataset.i,'tbl')});
+subs.push(drawTbl);
+
+/* the ten grid */
+const FAM={V01:'Steel',V02:'Steel',V03:'Aluminium',V04:'Titanium',V05:'Titanium',V06:'Plant',V07:'Plant',V08:'Plant',V09:'Carbon',V10:'Steel'};
+let fv='ALL',ff='ALL';
+$('grid').innerHTML=J.map((j,i)=>`<button class="card" type="button" data-i="${i}"><span class="im"><img src="img/${j.code}_hero.webp" alt="${esc(cap(j.name))}: ${esc(j.subtitle)}" loading="lazy" width="1400" height="933"></span><span class="verdict ${j.verdict}">${j.verdict}</span><span class="tx"><b>${j.code} · ${j.node_mass_g} g</b><h3>${esc(cap(j.name))}</h3><p>${esc(j.subtitle)}</p></span></button>`).join('');
+const applyF=()=>D.querySelectorAll('.card').forEach(c=>{const j=J[+c.dataset.i];c.hidden=!((fv==='ALL'||j.verdict===fv)&&(ff==='ALL'||FAM[j.code]===ff))});
+const mk=(id,vals,set)=>{$(id).innerHTML=vals.map(v=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v==='ALL'}">${v==='ALL'?'All':v.toLowerCase()}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));applyF()})};
+mk('fv',['ALL','PASS','MARGINAL'],v=>fv=v);mk('ff',['ALL','Steel','Aluminium','Titanium','Plant','Carbon'],v=>ff=v);
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;select(+c.dataset.i,'grid');$('ins').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+/* inside */
+const TABS=[['util','Utilisation','Stress as a share of strength, worst case. Blue is resting, orange is at the limit.'],['force','Force flow','Axial force in each member: where the joint pulls (one colour) and pushes (the other).'],['bend','Bending','Bending moment drawn as a fan off each member. Big fans mean the joint is bending, not just carrying load straight through.'],['disp','Displacement','The deformed shape under the pothole, drawn 25 times bigger than it is.']];
+let tab=0;
+$('tabs').innerHTML=TABS.map((t,i)=>`<button class="chip" type="button" role="tab" data-i="${i}" aria-selected="${i===0}" aria-pressed="${i===0}">${t[1]}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tab=+b.dataset.i;drawIns()});
+$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){tab=(tab+(e.key==='ArrowRight'?1:3))%4;drawIns();$('tabs').children[tab].focus()}});
+const drawIns=()=>{const j=J[sel];$('iR').src=`img/${j.code}_render.webp`;$('iR').alt=`${cap(j.name)} joint, rendered`;$('iC').textContent=j.code+' · '+j.subtitle;$('iN').textContent=cap(j.name);
+ $('tabs').querySelectorAll('.chip').forEach((b,i)=>{b.setAttribute('aria-pressed',i===tab);b.setAttribute('aria-selected',i===tab)});
+ const an=$('an');an.innerHTML=TABS.map((t,i)=>`<img src="img/${j.code}_${t[0]}.webp" alt="${t[1]} plot for ${esc(cap(j.name))}" class="${i===tab?'':'off'}" width="560" height="560" ${i===tab?'':'loading="lazy"'}>`).join('');
+ $('aNote').textContent=TABS[tab][2];
+ const sv=j.saddle_deflection_mm;
+ $('stat').innerHTML=`<div><span>Node mass</span><b>${j.node_mass_g} g</b></div><div><span>Stiffness</span><b>${j.stiffness_N_per_mm.toLocaleString('en')} N/mm</b></div><div><span>Saddle sag LC2</span><b>${sv.LC2.toFixed(1)} mm</b></div><div><span>Seated / sprint</span><b>${sv.LC1.toFixed(1)} / ${sv.LC3.toFixed(1)} mm</b></div><div><span>Peak stress</span><b>${Math.round(j.peak_stress_pct)} %</b></div><div><span>Stiff / gram</span><b>${j.stiffness_per_gram.toFixed(1)}</b></div><span class="verdict ${j.verdict}">${j.verdict}</span>`;
+ $('iS').textContent=j.story;
+ $('iMeta').innerHTML=[['Build',j.process],['Node',j.node_material],['Tubes',j.tube_material],['Wall',j.thickness.toLowerCase()],['Openings',j.holes.toLowerCase()],['Assembly',j.assembly_mass_kg?j.assembly_mass_kg.toFixed(2)+' kg with tubes':''],['Governs',j.governing.toLowerCase()]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+ D.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('on',i===sel))};
+$('iPrev').addEventListener('click',()=>select(sel-1,'ins'));$('iNext').addEventListener('click',()=>select(sel+1,'ins'));
+subs.push(drawIns);
+
+/* shell */
+$('db').innerHTML=W.NL.shell_study.map(s=>{const j=J.find(x=>x.code===s.code),b=j.saddle_deflection_mm.LC2,d=s.saddle_deflection_LC2_mm,mx=3.6;return `<div class="dbr"><h4>${j.code} ${esc(cap(j.name))}<small>peak ${s.peak_von_mises_MPa} MPa von Mises</small></h4>
+ <div class="dbl"><span>Beam</span><span class="t beam"><i style="width:${b/mx*100}%"></i></span><b>${b.toFixed(2)} mm</b></div>
+ <div class="dbl"><span class="hot">Shell</span><span class="t sh"><i style="width:${d/mx*100}%"></i></span><b>${d.toFixed(2)} mm</b></div>
+ <p class="delta">${Math.round((d-b)/b*100)}%<span class="mono muted" style="margin-left:10px;font-size:11px">sag vs the beam model</span></p></div>`}).join('');
+D.querySelectorAll('.dbr').forEach(el=>{el.classList.add('rv');io.observe(el)});
+
+W.NLselect=select;W.NLstate=()=>({sel,lc});W.NLsubs=subs;
+subs.forEach(f=>f('init'));
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from '../textile-park/vendor/OrbitControls.js';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+const D=document,W=window,J=W.NL.joints,$=id=>D.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plate=$('plate'),cv=$('cv');
+let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('pLoad').textContent='3D not available here';throw e}
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.01,50);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;ctl.autoRotate=!RM;ctl.autoRotateSpeed=1.1;
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(2,3,4);scene.add(key);scene.add(new THREE.HemisphereLight(0xffffff,0x332211,.5));
+const holder=new THREE.Group();scene.add(holder);
+const loader=new GLTFLoader(),cache={};let curCode=null,fitR=1,ctr=new THREE.Vector3();
+const tune=o=>o.traverse(m=>{if(!m.isMesh||!m.material)return;const mt=m.material,c=mt.color,lum=(c.r+c.g+c.b)/3;mt.side=THREE.DoubleSide;mt.envMapIntensity=.6;
+ if(mt.name==='Material_0'){m.visible=false;return}/* verdict tag from the sheet: shown in the UI instead */
+ if(mt.name==='Material_1'){c.setRGB(.42,.42,.43);mt.metalness=.35;mt.roughness=.42;return}/* tubes: quiet graphite so the node reads */
+ if(lum<.15){mt.metalness=.2;mt.roughness=.5;return}
+ mt.metalness=lum>.6&&Math.abs(c.r-c.b)<.05?.85:.15;mt.roughness=mt.metalness>.5?.22:.38});
+const fit=reset=>{const b=new THREE.Box3().setFromObject(holder),s=b.getSize(new THREE.Vector3());b.getCenter(ctr);fitR=s.length()*.5;ctl.target.copy(ctr);
+ if(reset||!curCode){const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect);const d=fitR/Math.sin(Math.min(vf,hf))*.8;cam.position.copy(ctr).add(new THREE.Vector3(.45,.18,1).normalize().multiplyScalar(d))}
+ cam.near=fitR/50;cam.far=fitR*40;cam.updateProjectionMatrix();ctl.minDistance=fitR*.6;ctl.maxDistance=fitR*5};
+const show=code=>{const j=J.find(x=>x.code===code);$('poster').src=`img/${code}_hero.webp`;
+ const done=g=>{if(code!==want)return;holder.clear();holder.add(g);fit(!curCode);curCode=code;plate.classList.add('live');$('pLoad').textContent=j.verdict+' · '+j.peak_stress_pct+'% peak';$('pBar').style.transform='scaleX(0)'};
+ if(cache[code]){done(cache[code]);return}
+ plate.classList.remove('live');$('pLoad').textContent='Loading model…';
+ loader.load(`models/${code}.glb`,g=>{const o=g.scene;tune(o);cache[code]=o;done(o)},e=>{if(code!==want)return;const n=e.loaded,t=e.total||1;$('pBar').style.transform=`scaleX(${t>1?n/t:.5})`;$('pLoad').textContent=`Loading ${(n/1048576).toFixed(1)} MB`},()=>{$('pLoad').textContent='Model failed to load: render shown'});};
+let want=null;
+const onSel=()=>{const st=W.NLstate();const code=J[st.sel].code;if(code===want)return;want=code;show(code)};
+W.NLsubs.push(onSel);onSel();
+$('vSpin').addEventListener('click',e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',ctl.autoRotate)});
+$('vReset').addEventListener('click',()=>fit(true));
+D.getElementById('i3d').addEventListener('click',()=>{});
+const size=()=>{const w=plate.clientWidth,h=plate.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(plate);size();
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(plate);
+r.setAnimationLoop(()=>{if(!vis)return;ctl.update();r.render(scene,cam)});
+</script>
+</body>
+</html>

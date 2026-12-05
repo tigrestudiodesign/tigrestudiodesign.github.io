@@ -255,7 +255,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 
   <section class="fresh" id="new" aria-labelledby="h-new">
     <div class="wrap">
-      <div class="fresh-h"><h2 id="h-new" data-r>Just added</h2><a class="mono hot" href="#work" data-r>All 12 projects ↓</a></div>
+      <div class="fresh-h"><h2 id="h-new" data-r>Just added</h2><a class="mono hot" href="#work" data-r>All 14 projects ↓</a></div>
       <div class="fresh-g" id="fresh"></div>
     </div>
   </section>
@@ -291,7 +291,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 
   <section class="band" id="work" aria-labelledby="h-work" data-dim=".2">
     <div class="wrap">
-      <div class="work-h"><h2 id="h-work" data-r>Work</h2><p class="mono muted" data-r>12 projects · 3 new · 2026</p></div>
+      <div class="work-h"><h2 id="h-work" data-r>Work</h2><p class="mono muted" data-r>14 projects · 3 new · 2026</p></div>
       <ol class="idx" id="idx"></ol>
     </div>
   </section>
@@ -377,6 +377,13 @@ const P=[
   idea:'Seventeen steps from the last to a flattened standard, then eleven parts at size, each traced back to the shell.',
   out:'19 of 19 checks within tolerance; girth within 0.4 %. A printable tech pack of every piece.',
   pair:[['pantera/img/hero.webp','The pattern on the last'],['pantera/img/stripes.webp','The PANTERA stripe']]},
+ {slug:'node-lab',nw:1,t:'Node Lab',d:'Computational design · Structure',y:'2026',img:'img/sel__node-lab.webp',alt:'Four bike seat-cluster joints: a printed titanium lattice, a bamboo frame with a printed spider node, a folded perforated steel plate and an orange brazed steel fillet',link:'node-lab/',
+  sub:'Ten ways to join a bike frame at the seat cluster, from a brazed steel lug to printed titanium, each loaded three ways and analysed for real.',
+  role:'Grasshopper definition, Karamba analysis, data visualisation, interactive site',tools:'Rhino 9 · Grasshopper · Karamba3D · three.js',
+  brief:'Same tubes, same 100 kg rider, same three loads: find out which joint actually earns its weight.',
+  idea:'One parametric node with sliders for material, wall and openings. Seated, pothole and sprint loads go in at the saddle; every element is checked against its strength and stamped pass or marginal.',
+  out:'A live leaderboard: spin each joint in 3D, load the frame, compare stiffness per gram. A 125 g brazed lug beats printed titanium three times its weight. Seven pass, three marginal, none fail.',
+  pair:[['node-lab/img/V05_hero.webp','V05: printed titanium lattice'],['node-lab/img/V07_hero.webp','V07: bamboo with a printed aluminium spider']]},
  {slug:'twisted-lamp',nw:1,t:'Twisted Ribbed Lamp',d:'Parametric lighting · Product',y:'2026',img:'img/sel__twisted-lamp.webp',alt:'A white twisted ribbed lamp shade on a turned wooden base, shown assembled and lifted off its base',link:'twisted-lamp/',
   sub:'A table lamp with 96 ribs, a 120° S-twist and a real wall, sitting in a turned base that locks it in place.',
   role:'Grasshopper definition, product design, locked client tool, user guide, interactive site',tools:'Rhino 9 · Grasshopper · three.js',
@@ -391,14 +398,14 @@ const P=[
   idea:'A 169-shell Galapagos sweep finds the form; Nervi-style ribs follow the moment lines, then 12 street networks replace them.',
   out:'A live 3D viewer with forces and deflection per city, and a family of lamps made from the same geometry.',
   pair:[['city-shells/img/shell.webp','The found shell'],['city-shells/img/lamps.webp','Twelve city lamps']]},
- {slug:'textile-park',nw:1,t:'Textile Park',d:'Computational design · Structure',y:'2026',img:'img/sel__textile-park.webp',alt:'Ten geodesic play balls along a park lane, each wrapped in a different perforated textile',link:'textile-park/',
+ {slug:'textile-park',t:'Textile Park',d:'Computational design · Structure',y:'2026',img:'img/sel__textile-park.webp',alt:'Ten geodesic play balls along a park lane, each wrapped in a different perforated textile',link:'textile-park/',
   sub:'Ten play structures for kids on one steel frame. Only the textile changes, and every change is measured.',
   role:'Grasshopper definition, Karamba and Kangaroo analysis, interactive site',tools:'Rhino 9 · Grasshopper · Karamba3D · Kangaroo2 · Galapagos',
   brief:'A park of play balls where each one gets its own textile: a deck to bounce on, a canopy for shade, walls to climb through.',
   idea:'One recipe line drives every hole: grid, spacing, shape, size and an attractor. Karamba checks the frame, Kangaroo bounces the deck and Galapagos hunts for the best trampoline.',
   out:'A live page where you build a textile, bounce it, compare two balls and replay the evolution, with every number taken from the model.',
   pair:[['textile-park/img/swatch.webp','One recipe, flat: the attractor bloom textile'],['textile-park/img/analyse.webp','Karamba axial forces on the steel frame']]},
- {slug:'robot-perforation',nw:1,t:'Robot Perforation',d:'Robotics · Brand system',y:'2026',img:'img/sel__robot-perforation.webp?v=6',alt:'A tracked humanoid robot with a perforated chevron mark on its chest',link:'robot-perforation/',
+ {slug:'robot-perforation',t:'Robot Perforation',d:'Robotics · Brand system',y:'2026',img:'img/sel__robot-perforation.webp?v=6',alt:'A tracked humanoid robot with a perforated chevron mark on its chest',link:'robot-perforation/',
   sub:'Every robot gets its own mark: a perforated identity generated from its unit number.',
   role:'Rhino model, mark system, brand',tools:'Rhino 9 · C# · Vizcom · Python',
   brief:'A brand for a humanoid that works next to people: readable on the floor, unique per unit, easy to make.',
