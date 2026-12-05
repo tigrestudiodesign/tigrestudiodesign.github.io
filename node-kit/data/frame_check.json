@@ -1,0 +1,229 @@
+{
+ "rule": "100 kg rider, 3 g pothole at the saddle; accessories at 3 g on their clips; PASS < 67 % of yield",
+ "results": {
+  "rider only": {
+   "saddle_sag_mm": 0.33,
+   "worst": {
+    "el": "BB-SC",
+    "tube": "ST",
+    "N": -684,
+    "M": 55.4,
+    "sigma_MPa": 114.1,
+    "util": 24.8
+   },
+   "members": [
+    {
+     "el": "SC-TTm",
+     "tube": "TT",
+     "N": -648,
+     "M": 48.3,
+     "sigma_MPa": 100.1,
+     "util": 21.8
+    },
+    {
+     "el": "TTm-HTT",
+     "tube": "TT",
+     "N": -648,
+     "M": 23.1,
+     "sigma_MPa": 52.2,
+     "util": 11.3
+    },
+    {
+     "el": "BB-DTm",
+     "tube": "DT",
+     "N": 849,
+     "M": 19.3,
+     "sigma_MPa": 39.2,
+     "util": 8.5
+    },
+    {
+     "el": "DTm-HTB",
+     "tube": "DT",
+     "N": 849,
+     "M": 28.8,
+     "sigma_MPa": 53.6,
+     "util": 11.7
+    },
+    {
+     "el": "BB-SC",
+     "tube": "ST",
+     "N": -684,
+     "M": 55.4,
+     "sigma_MPa": 114.1,
+     "util": 24.8
+    },
+    {
+     "el": "HTB-HTm",
+     "tube": "HT",
+     "N": -259,
+     "M": 76.1,
+     "sigma_MPa": 50.8,
+     "util": 11.0
+    },
+    {
+     "el": "HTm-HTT",
+     "tube": "HT",
+     "N": -259,
+     "M": 26.2,
+     "sigma_MPa": 18.6,
+     "util": 4.0
+    },
+    {
+     "el": "BB-RA",
+     "tube": "CS",
+     "N": 723,
+     "M": 7.2,
+     "sigma_MPa": 20.0,
+     "util": 4.4
+    },
+    {
+     "el": "SC-RA",
+     "tube": "SS",
+     "N": -2543,
+     "M": 16.3,
+     "sigma_MPa": 92.3,
+     "util": 20.1
+    },
+    {
+     "el": "HTB-FA",
+     "tube": "FK",
+     "N": -544,
+     "M": 105.0,
+     "sigma_MPa": 97.6,
+     "util": 21.2
+    }
+   ]
+  },
+  "rider + full kit": {
+   "saddle_sag_mm": 0.43,
+   "worst": {
+    "el": "BB-SC",
+    "tube": "ST",
+    "N": -700,
+    "M": 84.9,
+    "sigma_MPa": 170.4,
+    "util": 37.0
+   },
+   "members": [
+    {
+     "el": "SC-TTm",
+     "tube": "TT",
+     "N": -843,
+     "M": 52.7,
+     "sigma_MPa": 111.0,
+     "util": 24.1
+    },
+    {
+     "el": "TTm-HTT",
+     "tube": "TT",
+     "N": -842,
+     "M": 34.3,
+     "sigma_MPa": 76.0,
+     "util": 16.5
+    },
+    {
+     "el": "BB-DTm",
+     "tube": "DT",
+     "N": 1003,
+     "M": 42.3,
+     "sigma_MPa": 75.9,
+     "util": 16.5
+    },
+    {
+     "el": "DTm-HTB",
+     "tube": "DT",
+     "N": 1044,
+     "M": 62.9,
+     "sigma_MPa": 107.7,
+     "util": 23.4
+    },
+    {
+     "el": "BB-SC",
+     "tube": "ST",
+     "N": -700,
+     "M": 84.9,
+     "sigma_MPa": 170.4,
+     "util": 37.0
+    },
+    {
+     "el": "HTB-HTm",
+     "tube": "HT",
+     "N": -455,
+     "M": 81.7,
+     "sigma_MPa": 55.7,
+     "util": 12.1
+    },
+    {
+     "el": "HTm-HTT",
+     "tube": "HT",
+     "N": -287,
+     "M": 55.7,
+     "sigma_MPa": 37.9,
+     "util": 8.2
+    },
+    {
+     "el": "BB-RA",
+     "tube": "CS",
+     "N": 834,
+     "M": 9.6,
+     "sigma_MPa": 25.5,
+     "util": 5.5
+    },
+    {
+     "el": "SC-RA",
+     "tube": "SS",
+     "N": -2732,
+     "M": 23.6,
+     "sigma_MPa": 121.0,
+     "util": 26.3
+    },
+    {
+     "el": "HTB-FA",
+     "tube": "FK",
+     "N": -749,
+     "M": 144.5,
+     "sigma_MPa": 134.4,
+     "util": 29.2
+    }
+   ]
+  }
+ },
+ "clips": [
+  {
+   "clip": "head \u00b7 basket 6 kg",
+   "force_N": 177,
+   "moment_Nm": 35.3,
+   "flank_MPa": 4.9,
+   "flank_util": 6,
+   "pin_MPa": 3.1,
+   "pin_util": 1.6
+  },
+  {
+   "clip": "seat \u00b7 rack 10 kg (half via legs)",
+   "force_N": 147,
+   "moment_Nm": 41.2,
+   "flank_MPa": 5.7,
+   "flank_util": 7,
+   "pin_MPa": 2.6,
+   "pin_util": 1.3
+  },
+  {
+   "clip": "down \u00b7 bottles 2 kg",
+   "force_N": 59,
+   "moment_Nm": 4.1,
+   "flank_MPa": 0.6,
+   "flank_util": 1,
+   "pin_MPa": 1.0,
+   "pin_util": 0.5
+  },
+  {
+   "clip": "top \u00b7 snack pod 0.5 kg",
+   "force_N": 15,
+   "moment_Nm": 0.9,
+   "flank_MPa": 0.1,
+   "flank_util": 0,
+   "pin_MPa": 0.3,
+   "pin_util": 0.1
+  }
+ ]
+}
