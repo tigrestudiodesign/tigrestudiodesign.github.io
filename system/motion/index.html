@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIGRE MOTION · Motion &amp; 3D lab · Tigre System</title>
+<meta name="description" content="TIGRE MOTION: the motion and 3D layer of the Tigre System. Twelve live components: split reveals, scramble text, odometers, magnetic buttons, velocity tape, stripe wipes, tilt, crosshair cursor, contour field, particle morph, liquid hover and a knurled orbit dial.">
+<meta property="og:title" content="TIGRE MOTION · Motion & 3D lab">
+<meta property="og:description" content="Twelve live motion and WebGL components, drop-in with one data attribute.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../tokens.css">
+<script type="importmap">{"imports":{"three":"../../textile-park/vendor/three.module.min.js"}}</script>
+<style>
+/* VOICE occasion: a showroom for motion, run like a lab bench
+   IDEA a component test rig: each part on its own bench with a code, a readout, a replay switch
+   PICTURE the particle morph in the hero, then each component live at full size
+   COLOUR Tigre System Ink (dark) / Paper (light), Tigre orange for everything that moves
+   TYPE Inter Display black for heads, JetBrains Mono for readouts, Inter for text
+   LAYOUT hero full-bleed canvas with title bottom-left; benches in a 12-col grid, 2-up on laptop, 1-up on phone */
+:root{--tm-instant:120ms;--tm-fast:220ms;--tm-base:450ms;--tm-slow:900ms;--tm-epic:1600ms;--tm-out:cubic-bezier(.16,1,.3,1);--tm-inout:cubic-bezier(.76,0,.24,1);--tm-spring:cubic-bezier(.34,1.56,.64,1);--tm-stagger:28ms;--pad:max(16px,3vw,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink)}
+body{font:16px/1.55 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mono{font:700 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.muted{color:var(--ink-muted)}.hot{color:var(--accent-text)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.top{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;mix-blend-mode:difference;color:#fff}
+.top a.home{display:flex;gap:10px;align-items:center;text-decoration:none}
+.top a.home svg{width:24px;height:24px}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;padding:8px 10px}
+.top nav a:hover{text-decoration:underline}
+.tg{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid currentColor;padding:9px 12px;cursor:pointer;color:inherit;flex:none}
+@media(max-width:760px){.top nav{display:none}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;border-bottom:2px solid var(--ink)}
+.hero canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:pointer}
+.hero .tx{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(32px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.hero h1{font:900 clamp(72px,15vw,250px)/.82 var(--font-head);text-transform:uppercase;margin:0;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-top:18px}
+.hero .row p{max-width:44ch;font-size:clamp(16px,1.3vw,19px)}
+.shape{position:absolute;right:var(--pad);top:calc(78px + env(safe-area-inset-top,0px));text-align:right;pointer-events:none}
+.shape b{display:block;font:900 clamp(32px,4vw,64px)/1 var(--font-head);text-transform:uppercase;color:var(--accent)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;pointer-events:none}
+/* sections */
+section.band{padding:clamp(80px,9vw,140px) 0;border-bottom:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin-bottom:clamp(36px,4vw,60px)}
+.sh h2{font:900 clamp(44px,7vw,112px)/.86 var(--font-head);text-transform:uppercase;margin:0}
+.sh .lead{font-size:clamp(17px,1.4vw,21px);color:var(--ink-muted);max-width:60ch;margin-top:16px}
+@media(max-width:800px){.sh{grid-template-columns:1fr;gap:8px}}
+.benches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bench{border:1px solid var(--grid-line);background:var(--surface-alt);display:flex;flex-direction:column;position:relative}
+.bench.wide{grid-column:1/-1}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--grid-line)}
+.bh .code{display:inline-flex;gap:8px;align-items:center}
+.bh .code b{background:var(--accent);color:var(--on-accent);padding:4px 7px;font:700 10px var(--font-mono);letter-spacing:.1em}
+.bh .code span{font:900 18px/1 var(--font-head);text-transform:uppercase}
+.rp{border:1px solid var(--grid-line);background:var(--ground);padding:7px 10px;cursor:pointer;font:700 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.rp:hover{border-color:var(--accent);color:var(--accent-text)}
+.stage{flex:1;min-height:300px;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden;background-image:radial-gradient(var(--grid-line) 1px,transparent 1px);background-size:20px 20px}
+.bf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 14px;border-top:1px solid var(--grid-line)}
+.bf p{font-size:14px;color:var(--ink-muted);margin:0}
+.bf code{font:12px var(--font-mono);background:var(--ground);padding:4px 7px;border:1px solid var(--grid-line);white-space:nowrap}
+@media(max-width:900px){.benches{grid-template-columns:1fr}.bf{grid-template-columns:1fr}}
+/* demos */
+.big{font:900 clamp(48px,6.4vw,104px)/.88 var(--font-head);text-transform:uppercase;margin:0;text-align:center}
+.scr{font:700 clamp(18px,2.2vw,30px)/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.scr span{display:block}.scr span+span{color:var(--accent-text)}
+.odos{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;text-align:center}
+.odos b{font:900 clamp(56px,7vw,110px)/1 var(--font-head)}.odos span{display:block}
+.mag{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.mb{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);padding:20px 28px;font:900 22px/1 var(--font-head);text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;border-radius:999px}
+.mb.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.tcard{width:min(320px,80%);aspect-ratio:3/4;background:#0B0B0C;color:#F2EEE6;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.tcard img{width:100%;aspect-ratio:1;object-fit:cover;background:#F5F5F5;border-radius:10px;transform:translateZ(40px)}
+.tcard b{font:900 30px/1 var(--font-head);text-transform:uppercase;transform:translateZ(60px);display:block}
+.cur{text-align:center}.cur b{display:block;font:900 clamp(40px,5vw,72px)/1 var(--font-head);text-transform:uppercase}
+.tapeband{border-block:2px solid var(--ink);padding:18px 0;background:var(--accent);color:var(--on-accent);transform:rotate(-1.5deg);width:104%;margin-left:-2%}
+.tapeband span{font:900 clamp(40px,6vw,96px)/1 var(--font-head);text-transform:uppercase;padding:0 .3em}.tapeband i{font-style:normal;font-size:.6em;vertical-align:middle}
+.tapeband.b{background:var(--ink);color:var(--ground);transform:rotate(1deg)}
+.wipe{width:100%;max-width:720px;margin:0;aspect-ratio:16/9;background:#111}
+.wipe img{width:100%;height:100%;object-fit:cover;display:block}
+.fieldc{position:absolute;inset:0;width:100%!important;height:100%!important}
+.liq{position:relative;width:100%;max-width:720px;margin:0;aspect-ratio:16/9;overflow:hidden;background:#111;cursor:crosshair}
+.liq img{width:100%;height:100%;object-fit:cover;display:block}
+.liq .tm-liquid{position:absolute;inset:0;width:100%!important;height:100%!important}
+.orbit{position:relative;width:100%;height:440px}
+.orbit canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.tm-knurl{position:absolute;right:18px;bottom:18px;width:118px;height:118px;border-radius:50%;cursor:grab;touch-action:none;display:grid;place-items:center;background:var(--ground);border:1px solid var(--grid-line);box-shadow:inset 0 0 0 6px var(--surface-alt)}
+.tm-knurl:active{cursor:grabbing}
+.kn-face{position:absolute;inset:10px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#2a2a2e 0 3deg,#8a8a90 3deg 6deg);box-shadow:inset 0 0 0 14px #1a1a1c,0 6px 14px rgba(0,0,0,.4)}
+.kn-face::after{content:"";position:absolute;inset:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb08f,#FF3D00 55%,#9a2400)}
+.kn-mark{position:absolute;top:2px;left:50%;width:2px;height:12px;margin-left:-1px;background:var(--accent)}
+.kn-read{position:absolute;bottom:-26px;font:700 12px var(--font-mono);letter-spacing:.08em}
+.curves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.curve{border:1px solid var(--grid-line);background:var(--surface-alt);padding:14px}
+.curve svg{width:100%;height:auto;display:block;overflow:visible}
+.curve svg path{fill:none;stroke:var(--ink);stroke-width:2}.curve svg .ax{stroke:var(--grid-line);stroke-width:1}
+.curve svg circle{fill:var(--accent)}
+.curve b{display:block;font:900 22px/1 var(--font-head);text-transform:uppercase;margin-top:10px}
+.durs{display:grid;gap:8px;margin-top:22px}
+.du{display:grid;grid-template-columns:120px minmax(0,1fr) 80px;gap:12px;align-items:center}
+.du .t{height:14px;background:var(--surface-alt);position:relative;overflow:hidden}.du .t i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.du.go .t i{transform:scaleX(1);transition:transform var(--d) var(--tm-out)}
+@media(max-width:900px){.curves{grid-template-columns:1fr}}
+pre{margin:0;overflow-x:auto;background:var(--surface-alt);border:1px solid var(--grid-line);padding:20px;font:13px/1.65 var(--font-mono)}
+pre .c{color:var(--ink-muted)}pre .k{color:var(--accent-text)}
+.stripe{display:flex;height:10px}.stripe i{flex:1}
+footer{padding:36px 0 calc(48px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-cursor>
+<header class="top">
+ <a class="home mono" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#fff"/><path d="M4 4h20v6h-7v14h-6V10H4z" fill="#0B0B0C"/></svg>TIGRE SYSTEM / MOTION</a>
+ <nav class="mono" aria-label="Sections"><a href="#tokens">Tokens</a><a href="#type">Type</a><a href="#pointer">Pointer</a><a href="#scroll">Scroll</a><a href="#webgl">3D</a><a href="#use">Use it</a></nav>
+ <button class="tg" id="tg" type="button">Ink / Paper</button>
+</header>
+<main>
+<section class="hero" aria-labelledby="h1">
+ <div class="grid-bg" aria-hidden="true"></div>
+ <canvas id="morph" aria-label="Particle cloud that morphs between forms. Click to change form; move the pointer to push particles."></canvas>
+ <div class="shape"><span class="mono muted">MO-10 · form</span><b id="shape">Knot</b><span class="mono muted">click to morph</span></div>
+ <div class="tx"><p class="mono hot" data-scramble>TIGRE SYSTEM V3 · MOTION &amp; 3D LAYER · 12 PARTS</p><h1 id="h1" data-split>Motion Lab</h1>
+  <div class="row"><p>The parts that move. Every component here drops into any Tigre page with <b>one data attribute</b>, settles instantly for reduced motion, and pauses off-screen.</p><span class="mono muted">Scroll ↓</span></div></div>
+</section>
+
+<div style="overflow:hidden;padding:22px 0"><div class="tapeband" data-tape="80" aria-hidden="true"><span>Split</span><i>●</i><span>Scramble</span><i>●</i><span>Odometer</span><i>●</i><span>Magnet</span><i>●</i><span>Tape</span><i>●</i><span>Wipe</span><i>●</i><span>Tilt</span><i>●</i><span>Field</span><i>●</i><span>Morph</span><i>●</i><span>Liquid</span><i>●</i><span>Knurl</span><i>●</i></div></div>
+
+<section id="tokens" class="band" aria-labelledby="h-tok"><div class="wrap">
+ <div class="sh"><p class="mono hot">01 / Tokens</p><div><h2 id="h-tok" data-split>Time is a token</h2><p class="lead">Five durations, three curves, one stagger. Everything else is built from these, so all Tigre surfaces move with the same hand.</p></div></div>
+ <div class="curves" id="curves"></div>
+ <div class="durs" id="durs"></div>
+ <p style="margin-top:14px"><button class="rp" id="durGo" type="button">Replay durations</button></p>
+</div></section>
+
+<section id="type" class="band" aria-labelledby="h-type"><div class="wrap">
+ <div class="sh"><p class="mono hot">02 / Type in motion</p><div><h2 id="h-type" data-split>Words that arrive</h2><p class="lead">Headlines rise letter by letter, specs decode like a terminal, numbers roll like a machine counter.</p></div></div>
+ <div class="benches">
+  <article class="bench wide"><div class="bh"><span class="code"><b>MO-01</b><span>Split reveal</span></span><button class="rp" type="button" data-replay="sp">Replay</button></div><div class="stage"><p class="big" id="sp" data-split>Built, not generated</p></div><div class="bf"><p>Each letter rises from below its own mask, 28 ms apart, on the out curve.</p><code>&lt;h1 data-split&gt;</code></div></article>
+  <article class="bench"><div class="bh"><span class="code"><b>MO-02</b><span>Scramble</span></span><button class="rp" type="button" data-replay="sc">Replay</button></div><div class="stage"><p class="scr" id="sc"><span data-scramble>NODE LAB · 10 JOINTS</span><span data-scramble="1100">PEAK 55.4% · PASS</span></p></div><div class="bf"><p>Decodes on arrival and on hover. For codes, specs, part numbers.</p><code>&lt;span data-scramble&gt;</code></div></article>
+  <article class="bench"><div class="bh"><span class="code"><b>MO-03</b><span>Odometer</span></span><button class="rp" type="button" data-replay="od">Replay</button></div><div class="stage"><div class="odos" id="od"><div><b data-odo="2524">2524</b><span class="mono muted">N/mm stiffness</span></div><div><b data-odo="125">125</b><span class="mono muted">grams</span></div></div></div><div class="bf"><p>Every digit spins its own wheel, left to right, then lands.</p><code>&lt;b data-odo="2524"&gt;</code></div></article>
+ </div>
+</div></section>
+
+<section id="pointer" class="band" aria-labelledby="h-ptr"><div class="wrap">
+ <div class="sh"><p class="mono hot">03 / Pointer</p><div><h2 id="h-ptr" data-split>Things that notice you</h2><p class="lead">Buttons lean toward the pointer, cards tilt and catch the light, and the cursor itself is a measuring tool.</p></div></div>
+ <div class="benches">
+  <article class="bench"><div class="bh"><span class="code"><b>MO-04</b><span>Magnetic</span></span></div><div class="stage"><div class="mag"><a class="mb" href="#use" data-magnet="0.4">See the build →</a><button class="mb ghost" type="button" data-magnet="0.25">Download</button></div></div><div class="bf"><p>Pulls up to 40% of the distance to the pointer, springs back on leave.</p><code>&lt;a data-magnet="0.4"&gt;</code></div></article>
+  <article class="bench"><div class="bh"><span class="code"><b>MO-07</b><span>Tilt + glare</span></span></div><div class="stage"><div class="tcard" data-tilt="14"><img src="../../node-lab/img/V05_hero.webp" alt="Printed titanium lattice joint" loading="lazy"><div><span class="mono" style="color:#FF5A26">V05 · Ti Voronoi</span><b>Printed lattice</b></div></div></div><div class="bf"><p>Perspective tilt with a specular highlight that follows the pointer. Layers inside lift in depth.</p><code>&lt;div data-tilt="14"&gt;</code></div></article>
+  <article class="bench wide"><div class="bh"><span class="code"><b>MO-08</b><span>Crosshair cursor</span></span></div><div class="stage" style="min-height:220px"><div class="cur"><span class="mono muted">Move anywhere on this page</span><b>X · Y readout</b><span class="mono hot">Grows into a ring over anything you can press</span></div></div><div class="bf"><p>Full-page crosshair with live coordinates, drawn in difference mode so it reads on any colour. Off on touch and reduced motion.</p><code>&lt;body data-cursor&gt;</code></div></article>
+ </div>
+</div></section>
+
+<section id="scroll" class="band" aria-labelledby="h-scr" style="overflow:hidden"><div class="wrap">
+ <div class="sh"><p class="mono hot">04 / Scroll</p><div><h2 id="h-scr" data-split>Scroll is the throttle</h2><p class="lead">The tape speeds up and leans with how fast you scroll. Images arrive behind the Tigre stripe.</p></div></div>
+ </div>
+ <div class="bench" style="border-inline:0;margin-bottom:14px"><div class="bh wrap" style="width:100%"><span class="code"><b>MO-05</b><span>Velocity tape</span></span><code style="font:12px var(--font-mono)">&lt;div data-tape="70"&gt;</code></div>
+  <div style="padding:36px 0;overflow:hidden"><div class="tapeband b" data-tape="70" data-dir="right"><span>Scroll faster</span><i>●</i><span>It leans</span><i>●</i><span>It speeds up</span><i>●</i><span>Then settles</span><i>●</i></div></div></div>
+ <div class="wrap"><div class="benches">
+  <article class="bench wide"><div class="bh"><span class="code"><b>MO-06</b><span>Stripe wipe</span></span><button class="rp" type="button" data-replay="wp">Replay</button></div><div class="stage"><figure class="wipe" id="wp" data-wipe="11"><img src="../../node-kit/img/vz_night_c.webp" alt="Node Kit bike in the Night shift colourway" loading="lazy"></figure></div><div class="bf"><p>Eleven stripe bars in the Tigre spectrum lift off in sequence while the image settles from 118% to 100%.</p><code>&lt;figure data-wipe="11"&gt;</code></div></article>
+ </div></div>
+</section>
+
+<section id="webgl" class="band" aria-labelledby="h-gl"><div class="wrap">
+ <div class="sh"><p class="mono hot">05 / WebGL</p><div><h2 id="h-gl" data-split>Real 3D, real light</h2><p class="lead">Four three.js parts, each one a single function call. They pause when off-screen and follow Ink / Paper.</p></div></div>
+ <div class="benches">
+  <article class="bench wide"><div class="bh"><span class="code"><b>MO-09</b><span>Contour field</span></span><span class="mono muted">move the pointer through it</span></div><div class="stage" style="min-height:420px;padding:0"><canvas class="fieldc" id="field" aria-label="Animated contour lines that bend around the pointer"></canvas></div><div class="bf"><p>Two octaves of simplex noise sliced into contour bands. The pointer is an attractor: lines bunch and turn orange around it, like stripes on a shoulder.</p><code>field(canvas)</code></div></article>
+  <article class="bench"><div class="bh"><span class="code"><b>MO-11</b><span>Liquid hover</span></span><span class="mono muted">hover the image</span></div><div class="stage"><figure class="liq" id="liq"><img src="../../node-kit/img/vz_bone_b.webp" alt="Node Kit bike in the Bone and Hot colourway" loading="lazy"></figure></div><div class="bf"><p>Ripples spread from the pointer and the RGB channels split, then everything flows back still.</p><code>liquid(figure)</code></div></article>
+  <article class="bench"><div class="bh"><span class="code"><b>MO-12</b><span>Knurl orbit</span></span><span class="mono muted">turn the dial</span></div><div class="stage" style="padding:0"><div class="orbit"><canvas id="orb" aria-label="A joint on a turntable"></canvas><div id="dial"></div></div></div><div class="bf"><p>Machined knurled dial drives the turntable, with inertia and a degree readout. Arrow keys work too.</p><code>orbit(canvas, dial)</code></div></article>
+ </div>
+</div></section>
+
+<section id="use" class="band" aria-labelledby="h-use"><div class="wrap">
+ <div class="sh"><p class="mono hot">06 / Use it</p><div><h2 id="h-use" data-split>Two files, any page</h2><p class="lead">The DOM parts need no library. The WebGL parts need three.js through an import map.</p></div></div>
+<pre><span class="c">&lt;!-- DOM motion: split, scramble, odometer, magnet, tape, wipe, tilt, cursor --&gt;</span>
+&lt;script src="/system/motion.js" defer&gt;&lt;/script&gt;
+&lt;h1 <span class="k">data-split</span>&gt;Node Lab&lt;/h1&gt;
+&lt;b <span class="k">data-odo</span>="2524"&gt;2524&lt;/b&gt;
+&lt;figure <span class="k">data-wipe</span>="11"&gt;&lt;img src="hero.webp" alt=""&gt;&lt;/figure&gt;
+
+<span class="c">&lt;!-- WebGL: field, morph, liquid, orbit --&gt;</span>
+&lt;script type="importmap"&gt;{"imports":{"three":"/textile-park/vendor/three.module.min.js"}}&lt;/script&gt;
+&lt;script type="module"&gt;
+  import {<span class="k">field</span>, <span class="k">morph</span>, <span class="k">liquid</span>, <span class="k">orbit</span>} from '/system/motion3d.js';
+  morph(document.querySelector('#hero-canvas'));
+&lt;/script&gt;</pre>
+ <p style="margin-top:28px"><a class="mb" href="../" data-magnet="0.3">← Back to the Tigre System</a></p>
+</div></section>
+</main>
+<div class="stripe" aria-hidden="true"><i style="background:#58BFE6"></i><i style="background:#2D7BEF"></i><i style="background:#0138F8"></i><i style="background:#81176C"></i><i style="background:#E92100"></i><i style="background:#FCA000"></i><i style="background:#EE4100"></i><i style="background:#A30F47"></i><i style="background:#1C2FDA"></i><i style="background:#226BF1"></i><i style="background:#4DAEE8"></i></div>
+<footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>TIGRE MOTION v1 · vanilla JS + three.js</span><a href="../">Tigre System V3</a></div></footer>
+
+<script src="../motion.js"></script>
+<script>
+(()=>{const D=document,R=D.documentElement,$=id=>D.getElementById(id);
+$('tg').addEventListener('click',()=>{R.dataset.theme=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}});
+/* easing curves, each with a ball that runs the curve */
+const C=[['Out','cubic-bezier(.16,1,.3,1)',[.16,1,.3,1],'Arrivals, reveals, anything landing'],['In-out','cubic-bezier(.76,0,.24,1)',[.76,0,.24,1],'Wipes and big moves across the screen'],['Spring','cubic-bezier(.34,1.56,.64,1)',[.34,1.56,.64,1],'Toggles and tabs: a little overshoot']];
+const bez=(p,t)=>{const [x1,y1,x2,y2]=p,f=(a,b,t)=>3*a*(1-t)**2*t+3*b*(1-t)*t*t+t**3;return [f(x1,x2,t),f(y1,y2,t)]};
+$('curves').innerHTML=C.map((c,i)=>{let d='';for(let k=0;k<=60;k++){const [x,y]=bez(c[2],k/60);d+=(k?'L':'M')+(10+x*180).toFixed(1)+' '+(150-y*120).toFixed(1)}return `<div class="curve"><svg viewBox="0 0 200 170" aria-label="${c[0]} easing curve"><path class="ax" d="M10 150H190M10 150V20"/><path d="${d}"/><circle r="6" id="ball${i}" cx="10" cy="150"/></svg><b>${c[0]}</b><span class="mono muted">${c[1]}</span><p class="muted" style="font-size:14px;margin:6px 0 0">${c[3]}</p></div>`}).join('');
+let t0=performance.now();const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loop=n=>{const k=((n-t0)%2200)/1600;C.forEach((c,i)=>{const u=Math.min(1,k),[x,y]=bez(c[2],u),b=$('ball'+i);if(b){b.setAttribute('cx',(10+x*180).toFixed(1));b.setAttribute('cy',(150-y*120).toFixed(1))}});if(!RM)requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const DU=[['Instant','120ms'],['Fast','220ms'],['Base','450ms'],['Slow','900ms'],['Epic','1600ms']];
+$('durs').innerHTML=DU.map(d=>`<div class="du" style="--d:${d[1]}"><span class="mono">--tm-${d[0].toLowerCase()}</span><span class="t"><i></i></span><span class="mono muted">${d[1]}</span></div>`).join('');
+const runD=()=>{D.querySelectorAll('.du').forEach(e=>e.classList.remove('go'));requestAnimationFrame(()=>requestAnimationFrame(()=>D.querySelectorAll('.du').forEach(e=>e.classList.add('go'))))};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){runD();o.disconnect()}}).observe($('durs'));$('durGo').addEventListener('click',runD);
+/* replays */
+D.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.replay);
+ if(el.hasAttribute('data-split')){el.classList.remove('tm-in');void el.offsetWidth;setTimeout(()=>el.classList.add('tm-in'),60)}
+ el.querySelectorAll('[data-scramble]').forEach(s=>s.tmPlay&&s.tmPlay());el.querySelectorAll('[data-odo]').forEach(s=>s.tmPlay&&s.tmPlay());if(el.tmPlay)el.tmPlay()}));
+})();
+</script>
+<script type="module">
+import {field,morph,liquid,orbit} from '../motion3d.js';
+const $=id=>document.getElementById(id);
+try{morph($('morph'),{onShape:s=>$('shape').textContent=s})}catch(e){console.warn(e)}
+try{field($('field'))}catch(e){console.warn(e)}
+try{liquid($('liq'))}catch(e){console.warn(e)}
+try{orbit($('orb'),$('dial'))}catch(e){console.warn(e)}
+</script>
+</body>
+</html>
