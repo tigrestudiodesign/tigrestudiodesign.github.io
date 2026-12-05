@@ -724,5 +724,17 @@
    "index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "project": "city-shells",
+  "change": "Applied section: re-rendered Fig 5.1 and 5.2 (the city-lamp family) in Blender Cycles from the page's own analysis meshes at 1 : 25: camera low under the lamps so each city's rib network reads through the lit frosted shade (2700 K LED under the crown, translucent 2 mm shade, orange printed ribs, dark ceiling the cords land on). 2560x1440 webp, 58 KB each (was 1800x1125, lamps side-on and the city unreadable, bottom 40% empty). Also feeds the homepage case pair. New captions and alt text. Mobile fix: the exploded 'How the lamp works' diagram scrolled the whole box sideways and cut off the three step texts at 390 px; now only the diagram scrolls and it opens centred on the lamp. Script: tools/cityshells_lamps_render.py.",
+  "files": [
+   "city-shells/img/lamps.webp",
+   "city-shells/img/lamps_b.webp",
+   "city-shells/index.html",
+   "tools/cityshells_lamps_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]

@@ -223,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .howl-steps li{border-top:1px solid var(--line);padding-top:10px}
 .howl-steps b{display:block;font:700 11px JB;letter-spacing:.14em;color:var(--hot);margin-bottom:4px}
 .howl-steps span{font-size:14px;line-height:1.5}
-@media(max-width:900px){.howl-g{grid-template-columns:1fr}}@media(max-width:700px){.howl-g>svg{min-width:620px}.howl-g{overflow-x:auto}}
+@media(max-width:900px){.howl-g{grid-template-columns:1fr}}.howl-sc{min-width:0}@media(max-width:700px){.howl-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}.howl-sc>svg{min-width:620px}}
 @media(prefers-reduced-motion:reduce){.hw-glow,.hw-shade,.hw-beam{animation:none}.hw-l{transition:none}}
 
 /* lamp close-ups */
@@ -391,7 +391,7 @@ nav .wrap{flex-wrap:nowrap}
   <div class="lgal" id="lgal"><span class="tag">12 LAMPS · CLOSE-UPS · CLICK ONE</span><div class="lgal-g" id="lgalG"></div></div>
   <div class="howl box" id="howl"><span class="tag">HOW THE LAMP WORKS · EXPLODED</span>
    <div class="howl-g">
-   <svg viewBox="0 0 900 520" class="howl-svg" role="img" aria-label="Exploded side view of the city lamp: ceiling canopy and cord, aluminium cap, LED disc, the 2 mm frosted shade, and the 12 mm city ribs printed on its underside. Light spreads down and out through the shade.">
+   <div class="howl-sc"><svg viewBox="0 0 900 520" class="howl-svg" role="img" aria-label="Exploded side view of the city lamp: ceiling canopy and cord, aluminium cap, LED disc, the 2 mm frosted shade, and the 12 mm city ribs printed on its underside. Light spreads down and out through the shade.">
     <defs><linearGradient id="hwbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC58A" stop-opacity="0"/></linearGradient>
     <radialGradient id="hwled" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#FFC58A" stop-opacity="0"/></radialGradient></defs>
     <g class="hw-l" style="--d:0"><rect x="400" y="10" width="100" height="14" rx="3" fill="#2a2a30" stroke="#55555c"/><line x1="450" y1="24" x2="450" y2="92" stroke="#8C8A84" stroke-width="2"/></g>
@@ -409,7 +409,7 @@ nav .wrap{flex-wrap:nowrap}
      <text x="600" y="372" class="hot">CITY RIBS · 12 mm</text><text x="600" y="388" class="sm">printed underneath, in one piece</text>
      <text x="450" y="505" text-anchor="middle" class="sm">LIGHT SPREADS DOWN AND OUT THROUGH THE SHADE</text>
     </g>
-   </svg>
+   </svg></div>
    <ol class="howl-steps">
     <li><b>01 · LIGHT</b><span>The LED sits under the crown, where the shell is highest, so the light has room to spread.</span></li>
     <li><b>02 · GLOW</b><span>The 2 mm shade diffuses it evenly: the same thinness that makes the roof light makes the lamp glow.</span></li>
@@ -417,8 +417,8 @@ nav .wrap{flex-wrap:nowrap}
    </ol>
    </div>
   </div>
-  <div class="fig" style="margin-top:36px"><img src="img/lamps.webp" alt="Three pendant lamps: the shell as a glowing diffuser with Tokyo, Paris and New York street ribs in orange" loading="lazy"><div class="cap"><b>FIG 5.1</b> CITY LAMPS · TOKYO · PARIS · NEW YORK · concept render</div></div>
-  <div class="fig" style="margin-top:20px"><img src="img/lamps_b.webp" alt="Three more city lamps: Barcelona, Moscow and São Paulo" loading="lazy"><div class="cap"><b>FIG 5.2</b> BARCELONA · MOSCOW · SÃO PAULO</div></div>
+  <div class="fig" style="margin-top:36px"><img src="img/lamps.webp" width="2560" height="1440" alt="Three lit pendant lamps seen from below: through each frosted shade the orange street ribs of Tokyo, Paris and New York read as a glowing city map" loading="lazy"><div class="cap"><b>FIG 5.1</b> CITY LAMPS · TOKYO · PARIS · NEW YORK · seen from below, 2700 K · Cycles render of the analysis meshes at 1 : 25</div></div>
+  <div class="fig" style="margin-top:20px"><img src="img/lamps_b.webp" width="2560" height="1440" alt="Three more lit city lamps seen from below: Barcelona's grid and diagonal, Moscow's rings and São Paulo's loops in orange ribs under frosted shades" loading="lazy"><div class="cap"><b>FIG 5.2</b> BARCELONA · MOSCOW · SÃO PAULO · same shell, three street networks</div></div>
   <div class="rules">
    <div class="box rule"><div class="num">01</div><h3 style="margin-top:10px">CURVE FIRST</h3><p style="margin-top:8px">Shape before section. A flat plate needs 3.3× the material and still fails, so let the geometry do the work before adding thickness.</p></div>
    <div class="box rule"><div class="num">02</div><h3 style="margin-top:10px">RIB THE MOMENTS</h3><p style="margin-top:8px">Put stiffeners where bending lives, along the principal moment lines. Everywhere else stays a thin membrane.</p></div>
@@ -555,7 +555,7 @@ const SWEEP=[[0.0,0.0,10.876,0,4.439,4.49,1.14],[0.0,0.5,6.872,0,4.452,4.49,1.19
    svg.innerHTML=s;el.querySelector('.strl').textContent=d.streets.filter(s=>!/link to support/i.test(s.n)).map(s=>s.n).join(' · ')}).catch(()=>{})})})();
 
 
-(function(){const h=$('#howl');if(!h)return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();h.classList.add('in')}},{threshold:.35}).observe(h)})();
+(function(){const h=$('#howl');if(!h)return;const sc=h.querySelector('.howl-sc');if(sc){const c=()=>{if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.42};c();addEventListener('resize',c,{passive:true})}new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();h.classList.add('in')}},{threshold:.35}).observe(h)})();
 
 /* ---------- lamp close-ups ---------- */
 (function(){const g=$('#lgalG'),img=$('#lxClose'),cv=$('#lampCv');if(!g)return;let view='live';
