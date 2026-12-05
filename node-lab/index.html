@@ -305,6 +305,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 .cmpon .pk[aria-pressed=true]::after{content:"A";position:absolute;left:6px;top:6px;background:#0B0B0C;color:#fff;font:700 10px/1 var(--mono);padding:3px 5px}
 @media(max-width:860px){.hud{top:40px;left:10px}.seg button,.segb{padding:8px 8px;font-size:9.5px}.cmpbox{bottom:60px;left:10px;right:10px}.cmpbox .c b{font-size:16px}.heatkey,.loadkey{bottom:60px;left:10px}}
 /* bike fix */
+.bike .frk{stroke:var(--ink);stroke-width:7;fill:none;stroke-linecap:round}.bike .frk2{stroke:var(--muted);stroke-width:6;fill:none;stroke-linecap:round;opacity:.55}
 .bike .hdt{stroke:var(--ink);stroke-width:10;stroke-linecap:round}
 /* parallel coords */
 .pcwrap{overflow-x:auto}.pcwrap svg{min-width:720px;width:100%;height:auto;display:block}
@@ -549,7 +550,7 @@ const RA=[150,300],FA=[500,300],BB=[290,306],SC=[262,128],HT=[452,130],HB=[466,1
 const ln=(a,b)=>`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
 let spokes='';for(const c of [RA,FA])for(let k=0;k<18;k++){const t=k/18*Math.PI*2;spokes+=`M${c[0]} ${c[1]}L${(c[0]+Math.cos(t)*92).toFixed(1)} ${(c[1]+Math.sin(t)*92).toFixed(1)}`}
 bike.insertAdjacentHTML('beforeend',`<path class="gr" d="M30 398H610"/><g id="whR"><circle class="wh" cx="${RA[0]}" cy="${RA[1]}" r="96"/><path class="sp" d="${spokes.split('M').filter((s,i)=>i&&i<=18).map(s=>'M'+s).join('')}"/></g><g><circle class="wh" cx="${FA[0]}" cy="${FA[1]}" r="96"/><path class="sp" d="${spokes.split('M').filter((s,i)=>i>18).map(s=>'M'+s).join('')}"/></g>
-<path class="ghost" id="ghost" d=""/><path class="fr" id="frame" d=""/><path class="fr" d="M${HB[0]-2} ${HB[1]}L${FA[0]-6} ${FA[1]-40}Q${FA[0]-2} ${FA[1]-12} ${FA[0]} ${FA[1]}M${HT[0]} ${HT[1]}l-4 -26l40 -6"/><path class="hdt" d="${ln(HT,HB)}"/><path class="fr" d="M${HB[0]-9} ${HB[1]+2}h16" style="stroke-width:6"/><circle cx="${FA[0]}" cy="${FA[1]}" r="5" fill="var(--ink)"/><circle cx="${RA[0]}" cy="${RA[1]}" r="5" fill="var(--ink)"/><path class="fr" d="M${BB[0]} ${BB[1]}m-20 0h40" style="stroke-width:4"/>
+<path class="ghost" id="ghost" d=""/><path class="fr" id="frame" d=""/><g id="fork"><path class="frk2" d="M${HB[0]+3} ${HB[1]+10}C${HB[0]+15} ${HB[1]+52} ${FA[0]-10} ${FA[1]-26} ${FA[0]+4} ${FA[1]}"/><path class="frk" d="M${HB[0]-1} ${HB[1]+10}C${HB[0]+11} ${HB[1]+52} ${FA[0]-14} ${FA[1]-26} ${FA[0]} ${FA[1]}"/><path class="frk" d="M${HB[0]-10} ${HB[1]+9}h22" style="stroke-width:9"/><circle cx="${FA[0]}" cy="${FA[1]}" r="8" fill="none" stroke="var(--ink)" stroke-width="4"/></g><path class="hdt" d="${ln(HT,HB)}"/><path class="fr" d="M${HT[0]-1} ${HT[1]}l-3 -16l34 -6q20 -2 22 16q2 18 -14 22" style="stroke-width:6"/><circle cx="${FA[0]}" cy="${FA[1]}" r="5" fill="var(--ink)"/><circle cx="${RA[0]}" cy="${RA[1]}" r="5" fill="var(--ink)"/><path class="fr" d="M${BB[0]} ${BB[1]}m-20 0h40" style="stroke-width:4"/>
 <g id="post"><path class="fr" id="postL" d=""/><path class="fr" id="sad" d="" style="stroke-width:9"/></g>
 <circle class="node" id="node" r="11" cx="${SC[0]}" cy="${SC[1]}"/><circle id="ring" r="22" cx="${SC[0]}" cy="${SC[1]}" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 4"/>
 <g id="arrows"></g><text x="${SC[0]+30}" y="${SC[1]+40}" class="lab">SEAT CLUSTER</text><text id="nodeT" x="${SC[0]+30}" y="${SC[1]+56}">V05</text>
