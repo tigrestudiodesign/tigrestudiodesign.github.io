@@ -159,11 +159,11 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabu
 @media(max-width:900px){.evo,.rides,.mat,.big3{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.br{grid-template-columns:90px minmax(0,1fr) 90px}}
 .vz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .vz figure{margin:0;position:relative;overflow:hidden;background:#111}.vz figure.big{grid-column:span 4}
-.vz img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s var(--ease)}.vz figure:hover img{transform:scale(1.04)}
+.vz img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s var(--ease)}.vz figure:hover img{transform:scale(1.04)}
 .vz figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,#0B0B0Cdd,transparent);color:#F2EEE6}
 .vz figcaption b{display:block;font:400 clamp(22px,2.4vw,40px)/1 var(--disp);text-transform:uppercase}.vz figcaption span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .vzcta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}.vzcta p{font:400 26px/1 var(--disp);text-transform:uppercase}
-@media(max-width:900px){.vz{grid-template-columns:1fr 1fr}.vz figure.big{grid-column:span 2}}
+@media(max-width:900px){.vz{grid-template-columns:1fr 1fr}.vz figure.big{grid-column:span 2}.vz figure:not(.big) figcaption{padding:10px 10px 8px}.vz figure:not(.big) figcaption span{display:none}.vz figure:not(.big) figcaption b{font-size:19px}.vz figcaption span{display:block;line-height:1.45}}
 .spectrum{height:10px;background:linear-gradient(90deg,#3d6bff,#1fc8e8,#2fd38a,#c8e83a,#FFB000,#FF3D00)}
 footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 .back{display:inline-flex;margin-top:40px;font:400 clamp(40px,6vw,90px)/1 var(--disp);text-transform:uppercase;text-decoration:none}.back:hover{color:var(--hot-ink)}
@@ -238,9 +238,9 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 </div></section>
 
 <section id="study" class="band" aria-labelledby="h-study"><div class="wrap">
- <div class="sh"><p class="num">06 / Render study</p><div><h2 id="h-study" data-split>Same bike, three moods</h2><p class="lead rv">The Blender render went through Vizcom as the base, one colourway prompt at a time. <b>The geometry stays ours</b>: frame, clips and kit come from the model; Vizcom adds the light, the materials and the photo.</p></div></div>
+ <div class="sh"><p class="num">06 / Render study</p><div><h2 id="h-study" data-split>Same bike, three moods</h2><p class="lead rv">Up top: the model itself in Blender Cycles, wearing the Night shift colours exactly as the builder defines them. Below: that Blender render run through Vizcom, one colourway prompt at a time. <b>The geometry stays ours</b>: frame, clips and kit come from the model; Vizcom only adds light, materials and the photo look.</p></div></div>
  <div class="vz">
-  <figure class="rv big" data-wipe="11"><img src="img/vz_night_c.webp" alt="Night shift colourway: matte black frame, hot orange clips with lime latch tabs, orange bottle, black lunch box with orange straps, dark studio" loading="lazy"><figcaption><b>Night shift</b><span>Matte black · hot orange clips · lime tabs</span></figcaption></figure>
+  <figure class="rv big" data-wipe="11"><img src="img/r_way_night.webp" width="2560" height="1440" alt="Night shift colourway rendered from the Node Kit model: gloss black frame and lugs, hot orange clip shoes with lime latch tabs, orange bottle in its cradle, basket, snack pod and rear rack with lunch box, dark studio" loading="lazy"><figcaption><b>Night shift</b><span>Blender Cycles · the model, colours straight from the builder</span></figcaption></figure>
   <figure class="rv"><img src="img/vz_bone_b.webp" alt="Bone and hot colourway: cream lugged frame, yellow clips, blue bottle, mint lunch box, black basket" loading="lazy"><figcaption><b>Bone · Hot</b><span>Cream lugs · yellow clips · your blue bottle</span></figcaption></figure>
   <figure class="rv"><img src="img/vz_mango.webp" alt="Mango colourway: yellow frame, black clips with pink latch tabs, coral bottle, peach lunch box" loading="lazy"><figcaption><b>Mango</b><span>Yellow frame · black clips · pink tabs</span></figcaption></figure>
   <figure class="rv"><img src="img/vz_night_a.webp" alt="Night shift alternate: black frame with orange clips under rim light" loading="lazy"><figcaption><b>Night shift · B</b><span>Rim light pass</span></figcaption></figure>

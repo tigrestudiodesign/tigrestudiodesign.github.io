@@ -736,5 +736,16 @@
    "tools/cityshells_lamps_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "project": "node-kit",
+  "change": "Render study (Same bike, three moods): the full-width lead image was a 720 px Vizcom export stretched to ~1350 px, visibly soft. Replaced it with a 2560x1440 Blender Cycles render of the Node Kit model in Night shift, colours read straight from the configurator's WAYS table (tools/nodekit_way_render.py). The four Vizcom passes stay as tiles, where their native size is sharp. Copy now says which image is Blender and which are Vizcom. Mobile: small-tile captions no longer overflow and cover the bikes (title only on small tiles). Requested by Henry.",
+  "files": [
+   "node-kit/img/r_way_night.webp",
+   "node-kit/index.html",
+   "tools/nodekit_way_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]
