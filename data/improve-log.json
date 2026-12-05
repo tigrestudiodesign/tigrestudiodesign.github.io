@@ -747,5 +747,16 @@
    "tools/nodekit_way_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "project": "brosrob",
+  "change": "New case study: BrosRob, three material stories (Performance Knit, Warm Home, Utility Outdoor) on the wheeled home humanoid. 15 Rhino renders from a scripted 15-zone CMF pass, CIELAB zone table, 10 surface swatches, side-by-side viewer, process and tech pack. Home card added.",
+  "files": [
+   "brosrob/index.html",
+   "brosrob/img/*",
+   "img/sel__brosrob.webp",
+   "index.html"
+  ]
  }
 ]

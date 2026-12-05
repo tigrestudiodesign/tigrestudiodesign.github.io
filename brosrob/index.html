@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BrosRob · Three Wardrobes · TIGRE · Henry Ortega</title>
+<meta name="description" content="BrosRob, a soft-shell home humanoid on a wheeled base, dressed three ways: performance knit, warm home upholstery and utility workwear. One Rhino model, 15 material zones, every swap scripted. By Tigre Studio.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BrosRob · Three Wardrobes · Tigre Studio">
+<meta property="og:description" content="One robot, three material stories: knit, bouclé and Cordura. Zone-by-zone CMF on a home humanoid.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/brosrob/img/og.jpg">
+<meta property="og:url" content="https://tigrestudiodesign.github.io/brosrob/">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/brosrob/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cpath d='M4 9c8-4 16 4 24 0M4 16c8-4 16 4 24 0M4 23c8-4 16 4 24 0' stroke='%23FF3D00' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');
+window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'error')+' @'+(e.lineno||'?'))});</script>
+<style>
+:root{--hot:#FF3D00;--amber:#FFB000;--ease:cubic-bezier(.16,1,.3,1);
+ --disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(16px,3.2vw,48px)}
+:root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);color-scheme:light}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);color-scheme:dark}
+:root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35;mask:linear-gradient(180deg,#000,transparent 70%)}
+::selection{background:var(--hot);color:#0B0B0C}
+a{color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}.hot{color:var(--hot-ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--hot);color:#0B0B0C;padding:12px 16px;text-decoration:none;font:700 12px/1 var(--mono)}.skip:focus{top:12px}
+#progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;background:var(--hot);transform:scaleX(0);transform-origin:left}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:16px var(--pad);transition:background .3s}
+.bar.sc{background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.02em;flex:none}
+.brand svg{width:26px;height:26px;transition:transform .7s var(--ease)}.brand:hover svg{transform:rotate(90deg)}
+.brand small{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--scrim)}
+.nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
+@media(max-width:900px){.nav a span{display:none}.nav a b{margin:0}}
+.knurl{position:relative;width:64px;height:34px;flex:none;border:1px solid var(--line);border-radius:17px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 4px),var(--card)}
+.knurl::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);box-shadow:inset 0 0 0 1px #000,0 2px 4px #0008;transition:transform .45s var(--ease),background .3s}
+:root.is-dark .knurl::after{transform:translateX(30px);background:radial-gradient(circle at 35% 30%,#ffb08f,#FF3D00 55%,#9a2400)}
+.wipe{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;grid-template-rows:repeat(7,1fr)}
+.wipe i{background:var(--hot);transform:scaleX(0);transform-origin:right}
+.intro .wipe i{animation:wipe 1.1s var(--ease) both}.wipe i:nth-child(odd){background:var(--amber)}
+@keyframes wipe{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.wipe i:nth-child(2){animation-delay:.05s!important}.wipe i:nth-child(3){animation-delay:.1s!important}.wipe i:nth-child(4){animation-delay:.15s!important}.wipe i:nth-child(5){animation-delay:.2s!important}.wipe i:nth-child(6){animation-delay:.25s!important}.wipe i:nth-child(7){animation-delay:.3s!important}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:110px var(--pad) 40px;max-width:1600px;margin:0 auto}
+.hero h1{font-size:clamp(64px,10vw,176px)}.hero h1 .hl{color:var(--hot-ink)}
+.hero .cap{font-size:clamp(17px,1.4vw,20px);max-width:38ch;margin-top:22px}
+.stage{position:relative;height:min(84svh,900px);overflow:hidden;background:#17181c;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.stage img:not(.on){opacity:0;transform:scale(1.03)}
+.stage .tag{position:absolute;left:14px;bottom:12px;color:#F2EEE6;background:#0B0B0Cb3;padding:6px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 12px;cursor:pointer;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0004}
+.chip[aria-pressed=true]{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}.chip:hover{border-color:var(--hot)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;max-width:560px}
+.read div{background:var(--ground);padding:12px 14px}.read span{display:block;color:var(--muted)}.read b{display:block;font:500 14px/1.3 var(--body);margin-top:6px}
+.read i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:inset 0 0 0 1px #0004}
+/* sections */
+section.band{padding:clamp(90px,10vw,150px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:clamp(40px,5vw,70px)}
+.sh .num{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);text-transform:uppercase;padding-top:10px}
+.sh h2{font-size:clamp(48px,7vw,110px)}
+.sh .lead{font-size:clamp(17px,1.4vw,21px);max-width:60ch;margin-top:18px;color:var(--muted)}.sh .lead b{color:var(--ink)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:96px}.stage{height:70svh}.sh{grid-template-columns:1fr}}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.story{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s}
+.story:hover{transform:translateY(-6px);border-color:var(--hot)}
+.story figure{margin:0;background:#17181c;aspect-ratio:4/5;overflow:hidden}.story img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transform:scale(1.25);transition:transform 1.2s var(--ease)}
+.story:hover img{transform:scale(1.32)}
+.sbody{padding:22px 22px 26px}.sbody h3{font-size:clamp(34px,3.2vw,48px);margin:10px 0 12px}
+.keymat{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px;color:var(--muted)}
+.keymat i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;box-shadow:inset 0 0 0 1px #0004}
+@media(max-width:1000px){.stories{grid-template-columns:1fr}}
+/* zone table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl thead th{font:700 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--card);position:sticky;top:0}
+.tbl th[scope=row] b{display:block;font:400 22px/1 var(--disp);text-transform:uppercase}
+.tbl th[scope=row] span{display:block;color:var(--muted);font-size:13px;margin-top:4px;font-weight:400}
+.tbl td.on{background:color-mix(in srgb,var(--hot) 9%,transparent)}
+.cmf{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.cmf i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003,0 0 0 1px var(--line)}
+.cmf small{display:block;font:500 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em;margin-top:3px}
+.tfilter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+/* swatches */
+.swgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sw{margin:0;border:1px solid var(--line);background:var(--card);transition:opacity .4s,transform .4s var(--ease)}
+.sw img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.sw figcaption{padding:10px 12px 14px}.sw b{display:block;font-size:14px;font-weight:600}.sw span{display:block;color:var(--muted);margin-top:4px;font-size:10.5px}
+.sw.dim{opacity:.18;transform:scale(.97)}
+@media(max-width:1000px){.swgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* views */
+.viewer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
+.vstage{position:relative;background:#17181c;aspect-ratio:4/5;overflow:hidden}
+.vstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s var(--ease)}.vstage img:not(.on){opacity:0}
+.cmp{position:relative;background:#17181c;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmp img.b{clip-path:inset(0 0 0 var(--p))}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--hot);pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .tagA,.cmp .tagB{position:absolute;top:10px;color:#F2EEE6;background:#0B0B0Cb3;padding:5px 8px;pointer-events:none}.cmp .tagA{left:10px}.cmp .tagB{right:10px}
+.vside h3{font-size:clamp(30px,3vw,44px);margin-bottom:12px}
+.vside .row{margin-top:22px}
+@media(max-width:900px){.viewer{grid-template-columns:1fr}}
+/* vizcom */
+.vzgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.vz{margin:0}.vz figcaption{padding:10px 0}
+.note{margin-top:18px}
+@media(max-width:1000px){.vzgrid{grid-template-columns:1fr}}
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps li{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.steps figure{margin:0;background:#17181c;aspect-ratio:4/5;overflow:hidden}.steps img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.steps .t{padding:16px 16px 20px}.steps b{font:400 34px/1 var(--disp);color:var(--hot-ink)}.steps h3{font-size:24px;margin-top:8px}.steps p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.pack{margin:28px 0 0;border:1px solid var(--line);background:#fff}.pack img{width:100%;display:block}.pack figcaption{padding:10px 12px;background:var(--card)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.facts div{background:var(--ground);padding:18px}.facts b{display:block;font:400 clamp(40px,4.4vw,64px)/1 var(--disp)}
+.facts span{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,1fr)}}
+.spectrum{height:10px;background:linear-gradient(90deg,#58BFE6,#2D7BEF,#E50000,#FFB000 50%,#E50000,#2D7BEF,#58BFE6)}
+footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.back{display:inline-flex;margin-top:40px;font:400 clamp(40px,6vw,90px)/1 var(--disp);text-transform:uppercase;text-decoration:none}.back:hover{color:var(--hot-ink)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar" id="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ BROSROB</small></a>
+ <nav class="nav" aria-label="Sections">
+  <a href="#stories"><b>01</b><span>Stories</span></a><a href="#zones"><b>02</b><span>Zones</span></a><a href="#swatches"><b>03</b><span>Swatches</span></a><a href="#views"><b>04</b><span>Views</span></a><a href="#process"><b>05</b><span>Process</span></a>
+ </nav>
+ <button class="knurl" id="theme" type="button" aria-label="Switch between light and dark mode"></button>
+</header>
+<main id="content" tabindex="-1">
+
+<section class="hero" aria-labelledby="h1">
+ <div>
+  <p class="mono hot">Robotics CMF · Soft goods · Rhino 9 · 2026</p>
+  <h1 id="h1" style="margin-top:14px">BrosRob<br>three <span class="hl">wardrobes</span></h1>
+  <p class="cap">A soft-shell home humanoid on a wheeled base, dressed three ways. Same Rhino model, same cameras, <b>15 material zones swapped by one script.</b> Pick a story.</p>
+  <div class="chips" id="heroChips" role="group" aria-label="Material story"></div>
+  <div class="read mono" id="heroRead" aria-live="polite"></div>
+ </div>
+ <div class="stage" id="heroStage"><img src="img/knit_01_hero_3q.webp" alt="BrosRob in Performance Knit, three-quarter view" data-s="KNIT" class=on width="1600" height="2000"><img src="img/home_01_hero_3q.webp" alt="BrosRob in Warm Home, three-quarter view" data-s="HOME" width="1600" height="2000" loading=lazy><img src="img/utility_01_hero_3q.webp" alt="BrosRob in Utility Outdoor, three-quarter view" data-s="UTILITY" width="1600" height="2000" loading=lazy><span class="mono tag" id="heroTag"></span></div>
+</section>
+
+<section id="stories" class="band" aria-labelledby="h-st">
+ <div class="wrap">
+  <div class="sh"><p class="num">01 / Stories</p><div><h2 id="h-st" class="rv">One robot, three homes</h2><p class="lead rv">Home robots ship as hard white plastic. Homes are made of fabric, wood and rubber boots by the door. Each story dresses the <b>same chassis</b> for a different room, using constructions borrowed from running shoes, sofas and workwear.</p></div></div>
+  <div class="stories">
+  <article class="story rv" data-s="KNIT">
+   <figure><img src="img/knit_01_hero_3q.webp" alt="BrosRob on its wheeled base in the Performance Knit materials, three-quarter view" loading="lazy" width="1600" height="2000"></figure>
+   <div class="sbody"><p class="mono hot">01 / Gym, studio, a family that runs</p><h3>PERFORMANCE KNIT</h3><p class="muted">Running-shoe construction for a robot: engineered knit, 3D spacer mesh and fused TPU skins.</p>
+   <ul class="keymat mono"><li><i style="background:#3A3D42"></i>Torso cover: Engineered jacquard knit, graphite heather</li><li><i style="background:#FF5A1F"></i>Shoulder discs: Fused TPU skin, Tigre orange</li><li><i style="background:#ECE7DE"></i>Base shell: Compression-moulded EVA foam, bone</li></ul></div>
+  </article>
+  <article class="story rv" data-s="HOME">
+   <figure><img src="img/home_01_hero_3q.webp" alt="BrosRob on its wheeled base in the Warm Home materials, three-quarter view" loading="lazy" width="1600" height="2000"></figure>
+   <div class="sbody"><p class="mono hot">02 / Living room, bedroom, quiet homes</p><h3>WARM HOME</h3><p class="muted">Living-room furniture language: bouclé, wool felt, cork and brushed brass.</p>
+   <ul class="keymat mono"><li><i style="background:#D9CDB8"></i>Torso cover: Bouclé upholstery, oatmeal</li><li><i style="background:#B88A5A"></i>Shoulder discs: Natural cork</li><li><i style="background:#EFE8DC"></i>Base shell: Glazed-ceramic-look PC, warm ivory</li></ul></div>
+  </article>
+  <article class="story rv" data-s="UTILITY">
+   <figure><img src="img/utility_01_hero_3q.webp" alt="BrosRob on its wheeled base in the Utility Outdoor materials, three-quarter view" loading="lazy" width="1600" height="2000"></figure>
+   <div class="sbody"><p class="mono hot">03 / Garden, garage, workshop</p><h3>UTILITY OUTDOOR</h3><p class="muted">Workwear for garden and garage: 500D Cordura, reflective piping and rubberised TPU guards.</p>
+   <ul class="keymat mono"><li><i style="background:#5C6248"></i>Torso cover: 500D Cordura nylon, olive</li><li><i style="background:#F26A1B"></i>Shoulder discs: Rubberised TPU guard, signal orange</li><li><i style="background:#8E9088"></i>Base shell: Textured PC/ABS, stone grey</li></ul></div>
+  </article>
+  </div>
+ </div>
+</section>
+
+<section id="zones" class="band" aria-labelledby="h-zn">
+ <div class="wrap">
+  <div class="sh"><p class="num">02 / Zone map</p><div><h2 id="h-zn" class="rv">Fifteen zones, spec'd</h2><p class="lead rv">Every part of the Rhino model is named, so each zone takes one material per story. Colour is listed as <b>hex and CIELAB (D65)</b>, computed live; gloss is a <b>design target in GU at 60&deg;</b>.</p></div></div>
+  <div class="tfilter" id="tFilter" role="group" aria-label="Highlight a story"></div>
+  <div class="tblwrap rv"><table class="tbl" id="zoneTbl"><thead><tr><th scope="col">Zone</th><th scope="col">PERFORMANCE KNIT</th><th scope="col">WARM HOME</th><th scope="col">UTILITY OUTDOOR</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section id="swatches" class="band" aria-labelledby="h-sw">
+ <div class="wrap">
+  <div class="sh"><p class="num">03 / Swatches</p><div><h2 id="h-sw" class="rv">The cloth, flat</h2><p class="lead rv">The textile zones carry tiling surface maps made for this project: jersey knit, 3D spacer mesh, bouclé loops, cork, 500D Cordura and ripstop. They wrap the model with <b>60&nbsp;mm box mapping</b>, so the weave stays square on every part.</p></div></div>
+  <div class="tfilter" id="sFilter" role="group" aria-label="Filter swatches by story"></div>
+  <div class="swgrid" id="swGrid">
+   <figure class="sw rv" data-s="KNIT"><img src="img/sw_knit_knit_3a3d42.webp" alt="Engineered jacquard knit, graphite heather swatch" loading="lazy" width="512" height="512"><figcaption><b>Engineered jacquard knit, graphite heather</b><span class="mono">PERFORMANCE KNIT · Torso cover · #3A3D42</span></figcaption></figure>
+   <figure class="sw rv" data-s="KNIT"><img src="img/sw_knit_spacer_b9bcc0.webp" alt="3D spacer mesh, cool grey swatch" loading="lazy" width="512" height="512"><figcaption><b>3D spacer mesh, cool grey</b><span class="mono">PERFORMANCE KNIT · Shoulder yoke · #B9BCC0</span></figcaption></figure>
+   <figure class="sw rv" data-s="KNIT"><img src="img/sw_knit_knit_2a2c30.webp" alt="Knit glove with silicone grip print swatch" loading="lazy" width="512" height="512"><figcaption><b>Knit glove with silicone grip print</b><span class="mono">PERFORMANCE KNIT · Hands · #2A2C30</span></figcaption></figure>
+   <figure class="sw rv" data-s="KNIT"><img src="img/sw_knit_rib_2f3236.webp" alt="Rib knit sleeve, graphite swatch" loading="lazy" width="512" height="512"><figcaption><b>Rib knit sleeve, graphite</b><span class="mono">PERFORMANCE KNIT · Column sleeve · #2F3236</span></figcaption></figure>
+   <figure class="sw rv" data-s="KNIT"><img src="img/sw_knit_foam_ece7de.webp" alt="Compression-moulded EVA foam, bone swatch" loading="lazy" width="512" height="512"><figcaption><b>Compression-moulded EVA foam, bone</b><span class="mono">PERFORMANCE KNIT · Base shell · #ECE7DE</span></figcaption></figure>
+   <figure class="sw rv" data-s="HOME"><img src="img/sw_home_boucle_d9cdb8.webp" alt="Bouclé upholstery, oatmeal swatch" loading="lazy" width="512" height="512"><figcaption><b>Bouclé upholstery, oatmeal</b><span class="mono">WARM HOME · Torso cover · #D9CDB8</span></figcaption></figure>
+   <figure class="sw rv" data-s="HOME"><img src="img/sw_home_felt_9c958c.webp" alt="Wool felt, warm grey swatch" loading="lazy" width="512" height="512"><figcaption><b>Wool felt, warm grey</b><span class="mono">WARM HOME · Shoulder yoke · #9C958C</span></figcaption></figure>
+   <figure class="sw rv" data-s="HOME"><img src="img/sw_home_cork_b88a5a.webp" alt="Natural cork swatch" loading="lazy" width="512" height="512"><figcaption><b>Natural cork</b><span class="mono">WARM HOME · Shoulder discs · #B88A5A</span></figcaption></figure>
+   <figure class="sw rv" data-s="UTILITY"><img src="img/sw_utility_cordura_5c6248.webp" alt="500D Cordura nylon, olive swatch" loading="lazy" width="512" height="512"><figcaption><b>500D Cordura nylon, olive</b><span class="mono">UTILITY OUTDOOR · Torso cover · #5C6248</span></figcaption></figure>
+   <figure class="sw rv" data-s="UTILITY"><img src="img/sw_utility_ripstop_a39a7a.webp" alt="Ripstop nylon, khaki swatch" loading="lazy" width="512" height="512"><figcaption><b>Ripstop nylon, khaki</b><span class="mono">UTILITY OUTDOOR · Pelvis · #A39A7A</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="views" class="band" aria-labelledby="h-vw">
+ <div class="wrap">
+  <div class="sh"><p class="num">04 / Views</p><div><h2 id="h-vw" class="rv">Turn it around</h2><p class="lead rv">Five fixed cameras per story, rendered straight from Rhino. <b>Slide to put two stories side by side</b> on the exact same pixel.</p></div></div>
+  <div class="viewer">
+   <div class="cmp" id="vCmp" style="--p:50%"><img class="a" id="vA" alt=""><img class="b" id="vB" alt=""><input type="range" id="vRange" min="0" max="100" value="50" aria-label="Slide between the two stories"><span class="mono tagA" id="vTagA"></span><span class="mono tagB" id="vTagB"></span></div>
+   <div class="vside">
+    <h3>Compare</h3><p class="muted">Pick the left and right story, then the camera.</p>
+    <div class="row"><p class="mono muted">Left</p><div class="chips" id="vLeft" role="group" aria-label="Left story"></div></div>
+    <div class="row"><p class="mono muted">Right</p><div class="chips" id="vRight" role="group" aria-label="Right story"></div></div>
+    <div class="row"><p class="mono muted">Camera</p><div class="chips" id="vCam" role="group" aria-label="Camera"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="process" class="band" aria-labelledby="h-pr">
+ <div class="wrap">
+  <div class="sh"><p class="num">05 / Process</p><div><h2 id="h-pr" class="rv">From shell to wardrobe</h2><p class="lead rv">BrosRob started as a hard-shell humanoid. It went soft, grew a camera face, traded legs for a wheeled base, and then got dressed.</p></div></div>
+  <ol class="steps">
+   <li class="rv"><figure><img src="img/proc_soft.webp" alt="The first soft-shell BrosRob on legs, plain grey textile covers" loading="lazy"></figure><div class="t"><b>01</b><h3>Soft shell</h3><p>Removable textile covers over the actuators: zipped, washable, no change to the kinematics.</p></div></li>
+   <li class="rv"><figure><img src="img/proc_mech.webp" alt="BrosRob with a black glass camera face, shoulder discs and leg light strips" loading="lazy"></figure><div class="t"><b>02</b><h3>Camera face</h3><p>A black glass panel with two main cameras, a depth sensor and a cyan sensor bar that still reads as a face.</p></div></li>
+   <li class="rv"><figure><img src="img/proc_wheels.webp" alt="White BrosRob on a wheeled base with a cyan light ring" loading="lazy"></figure><div class="t"><b>03</b><h3>Wheeled base</h3><p>Legs out, a rolling base in: a column, two drive wheels, a lidar window and a light ring that shows state.</p></div></li>
+   <li class="rv"><figure><img src="img/knit_05_detail_head_torso.webp" alt="Close-up of the Performance Knit torso with an orange wordmark and TPU shoulder disc" loading="lazy"></figure><div class="t"><b>04</b><h3>Dressed</h3><p>A Rhino Python script reads the zone map, builds the materials, maps the textures and captures all five cameras for each story.</p></div></li>
+  </ol>
+  <figure class="pack rv"><img src="img/proc_techpack.webp" alt="BrosRob A1 tech pack: front and side elevations with dimensions, 15 numbered zones and a materials table" loading="lazy"><figcaption class="mono muted">The A1 tech pack: 15 numbered zones, the soft-cover construction notes and the first colourway.</figcaption></figure>
+  <div class="facts rv">
+   <div><b data-count="3">3</b><span>material stories</span></div><div><b data-count="15">15</b><span>zones per story</span></div><div><b data-count="10">10</b><span>surface maps</span></div><div><b data-count="15">15</b><span>renders</span></div>
+  </div>
+  <a class="back" href="../#/work">&larr; All work</a>
+ </div>
+</section>
+</main>
+<div class="spectrum" aria-hidden="true"></div>
+<footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>Rhino 9 · Rhino Python</span><span>Concept design. Rendered from the Rhino model.</span></div></footer>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+const CMF={"stories": {"KNIT": {"title": "PERFORMANCE KNIT", "line": "Running-shoe construction for a robot: engineered knit, 3D spacer mesh and fused TPU skins.", "slug": "knit", "where": "Gym, studio, a family that runs", "zones": {"HELMET": {"mat": "Soft-touch PC, matte", "hex": "#E9E6E1", "gu": 18, "tex": null}, "FACE_BEZEL": {"mat": "Fused TPU skin, Tigre orange", "hex": "#FF5A1F", "gu": 38, "tex": null}, "TORSO": {"mat": "Engineered jacquard knit, graphite heather", "hex": "#3A3D42", "gu": 2, "tex": "knit"}, "YOKE": {"mat": "3D spacer mesh, cool grey", "hex": "#B9BCC0", "gu": 2, "tex": "spacer"}, "DISCS": {"mat": "Fused TPU skin, Tigre orange", "hex": "#FF5A1F", "gu": 38, "tex": null}, "ARMS": {"mat": "Engineered jacquard knit, graphite heather", "hex": "#3A3D42", "gu": 2, "tex": "knit"}, "HANDS": {"mat": "Knit glove with silicone grip print", "hex": "#2A2C30", "gu": 4, "tex": "knit"}, "PELVIS": {"mat": "3D spacer mesh, cool grey", "hex": "#B9BCC0", "gu": 2, "tex": "spacer"}, "COLUMN": {"mat": "Rib knit sleeve, graphite", "hex": "#2F3236", "gu": 2, "tex": "rib"}, "BASE": {"mat": "Compression-moulded EVA foam, bone", "hex": "#ECE7DE", "gu": 6, "tex": "foam"}, "BUMPER": {"mat": "TPU rand, Tigre orange", "hex": "#FF5A1F", "gu": 32, "tex": null}, "TIRES": {"mat": "Herringbone outsole rubber, black", "hex": "#151515", "gu": 4, "tex": null}, "HARDWARE": {"mat": "Anodised aluminium, gunmetal", "hex": "#5B5F66", "gu": 44, "tex": null}, "PANEL_LINES": {"mat": "Bonded seam tape, orange", "hex": "#FF5A1F", "gu": 32, "tex": null}, "LOGO": {"mat": "Silicone print, Tigre orange", "hex": "#FF5A1F", "gu": 22, "tex": null}}}, "HOME": {"title": "WARM HOME", "line": "Living-room furniture language: boucl\u00e9, wool felt, cork and brushed brass.", "slug": "home", "where": "Living room, bedroom, quiet homes", "zones": {"HELMET": {"mat": "Glazed-ceramic-look PC, warm ivory", "hex": "#EFE8DC", "gu": 51, "tex": null}, "FACE_BEZEL": {"mat": "Wool felt, warm grey", "hex": "#9C958C", "gu": 2, "tex": "felt"}, "TORSO": {"mat": "Boucl\u00e9 upholstery, oatmeal", "hex": "#D9CDB8", "gu": 2, "tex": "boucle"}, "YOKE": {"mat": "Wool felt, warm grey", "hex": "#9C958C", "gu": 2, "tex": "felt"}, "DISCS": {"mat": "Natural cork", "hex": "#B88A5A", "gu": 2, "tex": "cork"}, "ARMS": {"mat": "Boucl\u00e9 upholstery, oatmeal", "hex": "#D9CDB8", "gu": 2, "tex": "boucle"}, "HANDS": {"mat": "Vegetable-tan leather, tan", "hex": "#A8774F", "gu": 18, "tex": null}, "PELVIS": {"mat": "Wool felt, warm grey", "hex": "#9C958C", "gu": 2, "tex": "felt"}, "COLUMN": {"mat": "Natural cork", "hex": "#B88A5A", "gu": 2, "tex": "cork"}, "BASE": {"mat": "Glazed-ceramic-look PC, warm ivory", "hex": "#EFE8DC", "gu": 51, "tex": null}, "BUMPER": {"mat": "Walnut-tone moulded rubber", "hex": "#5A3E2B", "gu": 14, "tex": null}, "TIRES": {"mat": "Non-marking grey rubber", "hex": "#6E6A66", "gu": 4, "tex": null}, "HARDWARE": {"mat": "Brushed brass", "hex": "#B8955A", "gu": 38, "tex": null}, "PANEL_LINES": {"mat": "Leather piping, tan", "hex": "#A8774F", "gu": 18, "tex": null}, "LOGO": {"mat": "Debossed leather patch, dark walnut", "hex": "#3B2A1E", "gu": 14, "tex": null}}}, "UTILITY": {"title": "UTILITY OUTDOOR", "line": "Workwear for garden and garage: 500D Cordura, reflective piping and rubberised TPU guards.", "slug": "utility", "where": "Garden, garage, workshop", "zones": {"HELMET": {"mat": "Textured PC/ABS, stone grey", "hex": "#8E9088", "gu": 8, "tex": null}, "FACE_BEZEL": {"mat": "Rubberised TPU guard, signal orange", "hex": "#F26A1B", "gu": 14, "tex": null}, "TORSO": {"mat": "500D Cordura nylon, olive", "hex": "#5C6248", "gu": 4, "tex": "cordura"}, "YOKE": {"mat": "Rubberised TPU guard, black", "hex": "#1E1F1C", "gu": 11, "tex": null}, "DISCS": {"mat": "Rubberised TPU guard, signal orange", "hex": "#F26A1B", "gu": 14, "tex": null}, "ARMS": {"mat": "500D Cordura nylon, olive", "hex": "#5C6248", "gu": 4, "tex": "cordura"}, "HANDS": {"mat": "Nitrile-dipped work glove, black", "hex": "#1E1F1C", "gu": 14, "tex": null}, "PELVIS": {"mat": "Ripstop nylon, khaki", "hex": "#A39A7A", "gu": 4, "tex": "ripstop"}, "COLUMN": {"mat": "Ripstop nylon, khaki", "hex": "#A39A7A", "gu": 4, "tex": "ripstop"}, "BASE": {"mat": "Textured PC/ABS, stone grey", "hex": "#8E9088", "gu": 8, "tex": null}, "BUMPER": {"mat": "Rubberised TPU guard, black", "hex": "#1E1F1C", "gu": 11, "tex": null}, "TIRES": {"mat": "Lugged all-terrain rubber", "hex": "#151515", "gu": 2, "tex": null}, "HARDWARE": {"mat": "Powder-coated steel, black", "hex": "#2A2B2A", "gu": 22, "tex": null}, "PANEL_LINES": {"mat": "3M-style reflective piping", "hex": "#D6D8DA", "gu": 58, "tex": null}, "LOGO": {"mat": "Rubber badge, black", "hex": "#1E1F1C", "gu": 14, "tex": null}}}}, "order": ["TORSO", "ARMS", "YOKE", "DISCS", "HELMET", "FACE_BEZEL", "HANDS", "PELVIS", "COLUMN", "BASE", "BUMPER", "TIRES", "HARDWARE", "PANEL_LINES", "LOGO"], "labels": {"HELMET": "Helmet", "FACE_BEZEL": "Face bezel", "TORSO": "Torso cover", "YOKE": "Shoulder yoke", "DISCS": "Shoulder discs", "ARMS": "Arm sleeves", "HANDS": "Hands", "PELVIS": "Pelvis", "COLUMN": "Column sleeve", "BASE": "Base shell", "BUMPER": "Bumper", "TIRES": "Tyres", "HARDWARE": "Hardware", "PANEL_LINES": "Seams + piping", "LOGO": "Wordmark"}, "why": {"HELMET": "Hard shell over the sensor head", "FACE_BEZEL": "Frames the camera face", "TORSO": "Biggest surface, first thing touched", "YOKE": "Takes the shoulder flex", "DISCS": "Bump points at door height", "ARMS": "Contact while handing things over", "HANDS": "Grip and touch", "PELVIS": "Breathes over the waist actuator", "COLUMN": "Telescopes, so it must stretch", "BASE": "Kick zone, wipe clean", "BUMPER": "Hits furniture first", "TIRES": "Non-marking on floors", "HARDWARE": "Joints, hubs and bolts", "PANEL_LINES": "Every panel edge", "LOGO": "Chest ID"}};
+(()=>{const D=document,R=D.documentElement,W=window,$=id=>D.getElementById(id);
+const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const sync=()=>R.classList.toggle('is-dark',eff()==='dark');sync();
+$('theme').addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';sync();try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}});
+setTimeout(()=>R.classList.remove('intro'),1600);
+const bar=$('bar'),pg=$('progress');
+const onS=()=>{const h=R.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')';bar.classList.toggle('sc',scrollY>20)};addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
+D.querySelectorAll('.rv').forEach(e=>io.observe(e));
+/* colour: hex -> CIELAB D65 */
+const hexLab=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+ const X=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,Y=c[0]*.2126+c[1]*.7152+c[2]*.0722,Z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883;
+ const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return[116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))].map(v=>v.toFixed(1))};
+const S=['KNIT','HOME','UTILITY'],T=s=>CMF.stories[s].title,Z=(s,k)=>CMF.stories[s].zones[k];
+const chip=(label,hex,on,fn)=>{const b=D.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',on);b.innerHTML=(hex?'<i style="background:'+hex+'"></i>':'')+label;b.onclick=fn;return b};
+const group=(el,items,cur,fn)=>{el.innerHTML='';items.forEach(([v,l,h])=>el.appendChild(chip(l,h,v===cur,()=>{fn(v);[...el.children].forEach((c,i)=>c.setAttribute('aria-pressed',items[i][0]===v))})))};
+/* hero */
+const heroImgs=[...D.querySelectorAll('#heroStage img')];
+const setHero=s=>{heroImgs.forEach(i=>i.classList.toggle('on',i.dataset.s===s));$('heroTag').textContent=T(s)+' · '+CMF.stories[s].where;
+ $('heroRead').innerHTML=['TORSO','DISCS','BASE'].map(k=>'<div><span>'+CMF.labels[k]+'</span><b><i style="background:'+Z(s,k).hex+'"></i>'+Z(s,k).mat+'</b></div>').join('')};
+group($('heroChips'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),'KNIT',setHero);setHero('KNIT');
+/* zone table */
+const tb=D.querySelector('#zoneTbl tbody');
+tb.innerHTML=CMF.order.map(k=>'<tr><th scope="row"><b>'+CMF.labels[k]+'</b><span>'+CMF.why[k]+'</span></th>'+S.map(s=>{const z=Z(s,k);if(!z)return'<td>-</td>';const L=hexLab(z.hex);
+ return '<td data-s="'+s+'"><div class="cmf"><i style="background:'+z.hex+'"></i><div>'+z.mat+'<small>'+z.hex+' · L '+L[0]+' a '+L[1]+' b '+L[2]+' · '+z.gu+' GU</small></div></div></td>'}).join('')+'</tr>').join('');
+const hl=s=>D.querySelectorAll('#zoneTbl td').forEach(td=>td.classList.toggle('on',td.dataset.s===s));
+group($('tFilter'),[['ALL','All stories'],...S.map(s=>[s,T(s),Z(s,'TORSO').hex])],'ALL',s=>hl(s));
+/* swatches */
+const sws=[...D.querySelectorAll('#swGrid .sw')];
+group($('sFilter'),[['ALL','All'],...S.map(s=>[s,T(s),Z(s,'TORSO').hex])],'ALL',s=>sws.forEach(w=>w.classList.toggle('dim',s!=='ALL'&&w.dataset.s!==s)));
+/* compare viewer */
+const V=[['01_hero_3q','3/4'],['02_front','Front'],['03_side','Side'],['04_back','Back'],['05_detail_head_torso','Close-up']];
+let L='KNIT',Rr='HOME',cam='01_hero_3q';
+const src=(s,c)=>'img/'+CMF.stories[s].slug+'_'+c+'.webp';
+const drawV=()=>{$('vA').src=src(L,cam);$('vA').alt='BrosRob in '+T(L)+', '+cam.slice(3).replace(/_/g,' ');$('vB').src=src(Rr,cam);$('vB').alt='BrosRob in '+T(Rr)+', '+cam.slice(3).replace(/_/g,' ');$('vTagA').textContent=T(L);$('vTagB').textContent=T(Rr)};
+group($('vLeft'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),L,s=>{L=s;drawV()});group($('vRight'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),Rr,s=>{Rr=s;drawV()});group($('vCam'),V,cam,c=>{cam=c;drawV()});drawV();
+D.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'))});
+})();
+</script>
+</body>
+</html>
