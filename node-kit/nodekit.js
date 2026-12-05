@@ -215,3 +215,5 @@ fetch('data/frame_check.json').then(r=>r.json()).then(d=>{
  $('mbars').innerHTML=Object.entries(by).sort((x,y)=>y[1][1]-x[1][1]).map(([k,[u0,u1]])=>`<div class="br"><span>${lab[k]}</span><span class="t"><i class="a" style="width:${u0}%"></i><i class="b" style="width:${u1}%"></i></span><b>${u0.toFixed(0)}% → ${u1.toFixed(0)}%</b></div>`).join('');
  $('bSag').textContent=d.results['rider + full kit'].saddle_sag_mm.toFixed(2);$('bWorst').textContent=Math.round(d.results['rider + full kit'].worst.util)+'%';
  $('ctbl').innerHTML=d.clips.map(c=>`<tr><td>${esc(c.clip)}</td><td>${c.force_N} N</td><td>${c.moment_Nm} N·m</td><td><span class="ub"><i style="width:${Math.max(2,c.flank_util)}%"></i></span>${c.flank_MPa} MPa · ${c.flank_util}%</td><td>${c.pin_MPa} MPa · ${c.pin_util}%</td></tr>`).join('')}).catch(()=>{});
+
+D.querySelectorAll('[data-way]').forEach(b=>b.addEventListener('click',()=>{S.col={...WAYS[b.dataset.way]};applyCols();ui();save();$('build').scrollIntoView({behavior:RM?'auto':'smooth'});tab(1);toast('COLOURWAY LOADED: '+b.dataset.way.toUpperCase())}));

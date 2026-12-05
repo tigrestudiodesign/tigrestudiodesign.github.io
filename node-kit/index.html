@@ -151,6 +151,13 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabu
 .mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mat div{border-top:3px solid var(--hot);padding-top:12px}.mat b{font:400 26px/1 var(--disp);text-transform:uppercase;display:block}.mat p{font-size:15px;color:var(--muted);margin-top:6px}
 @media(max-width:900px){.evo,.rides,.mat,.big3{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.br{grid-template-columns:90px minmax(0,1fr) 90px}}
+.vz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vz figure{margin:0;position:relative;overflow:hidden;background:#111}.vz figure.big{grid-column:span 4}
+.vz img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s var(--ease)}.vz figure:hover img{transform:scale(1.04)}
+.vz figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,#0B0B0Cdd,transparent);color:#F2EEE6}
+.vz figcaption b{display:block;font:400 clamp(22px,2.4vw,40px)/1 var(--disp);text-transform:uppercase}.vz figcaption span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.vzcta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}.vzcta p{font:400 26px/1 var(--disp);text-transform:uppercase}
+@media(max-width:900px){.vz{grid-template-columns:1fr 1fr}.vz figure.big{grid-column:span 2}}
 .spectrum{height:10px;background:linear-gradient(90deg,#3d6bff,#1fc8e8,#2fd38a,#c8e83a,#FFB000,#FF3D00)}
 footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 .back{display:inline-flex;margin-top:40px;font:400 clamp(40px,6vw,90px)/1 var(--disp);text-transform:uppercase;text-decoration:none}.back:hover{color:var(--hot-ink)}
@@ -161,7 +168,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 <body>
 <header class="bar" id="bar">
  <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><i></i><span>TIGRE</span><small>/ NODE KIT</small></a>
- <nav class="nav" aria-label="Sections"><a href="#build"><b>01</b><span>Build</span></a><a href="#idea"><b>02</b><span>Idea</span></a><a href="#clip"><b>03</b><span>Clip</span></a><a href="#loads"><b>04</b><span>Loads</span></a><a href="#rides"><b>05</b><span>Rides</span></a><a href="#elements"><b>06</b><span>Elements</span></a><a href="../node-lab/"><b>↗</b><span>Node Lab</span></a></nav>
+ <nav class="nav" aria-label="Sections"><a href="#build"><b>01</b><span>Build</span></a><a href="#idea"><b>02</b><span>Idea</span></a><a href="#clip"><b>03</b><span>Clip</span></a><a href="#loads"><b>04</b><span>Loads</span></a><a href="#rides"><b>05</b><span>Rides</span></a><a href="#study"><b>06</b><span>Renders</span></a><a href="#elements"><b>07</b><span>Elements</span></a><a href="../node-lab/"><b>↗</b><span>Node Lab</span></a></nav>
  <button class="knurl" id="theme" type="button" aria-label="Switch theme"></button>
 </header>
 <main>
@@ -223,8 +230,20 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
  </div>
 </div></section>
 
+<section id="study" class="band" aria-labelledby="h-study"><div class="wrap">
+ <div class="sh"><p class="num">06 / Render study</p><div><h2 id="h-study" class="rv">Same bike, three moods</h2><p class="lead rv">The Blender render went through Vizcom as the base, one colourway prompt at a time. <b>The geometry stays ours</b>: frame, clips and kit come from the model; Vizcom adds the light, the materials and the photo.</p></div></div>
+ <div class="vz">
+  <figure class="rv big"><img src="img/vz_night_c.webp" alt="Night shift colourway: matte black frame, hot orange clips with lime latch tabs, orange bottle, black lunch box with orange straps, dark studio" loading="lazy"><figcaption><b>Night shift</b><span>Matte black · hot orange clips · lime tabs</span></figcaption></figure>
+  <figure class="rv"><img src="img/vz_bone_b.webp" alt="Bone and hot colourway: cream lugged frame, yellow clips, blue bottle, mint lunch box, black basket" loading="lazy"><figcaption><b>Bone · Hot</b><span>Cream lugs · yellow clips · your blue bottle</span></figcaption></figure>
+  <figure class="rv"><img src="img/vz_mango.webp" alt="Mango colourway: yellow frame, black clips with pink latch tabs, coral bottle, peach lunch box" loading="lazy"><figcaption><b>Mango</b><span>Yellow frame · black clips · pink tabs</span></figcaption></figure>
+  <figure class="rv"><img src="img/vz_night_a.webp" alt="Night shift alternate: black frame with orange clips under rim light" loading="lazy"><figcaption><b>Night shift · B</b><span>Rim light pass</span></figcaption></figure>
+  <figure class="rv"><img src="img/vz_bone_a.webp" alt="Bone and hot alternate: three quarter studio view" loading="lazy"><figcaption><b>Bone · Hot · B</b><span>Front three-quarter</span></figcaption></figure>
+ </div>
+ <div class="vzcta rv"><p>Like a colourway? Load it into the builder.</p><div class="chips"><button class="chip" type="button" data-way="Night shift">Night shift</button><button class="chip" type="button" data-way="Bone · Hot">Bone · Hot</button><button class="chip" type="button" data-way="Mango">Mango</button></div></div>
+</div></section>
+
 <section id="elements" class="band" aria-labelledby="h-el"><div class="wrap">
- <div class="sh"><p class="num">06 / Elements</p><div><h2 id="h-el" class="rv">Lives outside</h2><p class="lead rv">Rain, sun, mud, salt and cold. Every part drains instead of holding water, and <b>no mixed metals touch</b>.</p></div></div>
+ <div class="sh"><p class="num">07 / Elements</p><div><h2 id="h-el" class="rv">Lives outside</h2><p class="lead rv">Rain, sun, mud, salt and cold. Every part drains instead of holding water, and <b>no mixed metals touch</b>.</p></div></div>
  <div class="mat rv"><div><b>Rain</b><p>Drain slot in every shoe. 316 stainless rails and pins never rust.</p></div><div><b>Sun</b><p>UV-stabilised PA12 shoe; the orange tab keeps its colour.</p></div><div><b>Mud</b><p>Open dovetail sheds grit. Hose it off. No tiny exposed springs.</p></div><div><b>Salt</b><p>500 h salt-spray target. Painted 4130 lugs, stainless hardware.</p></div><div><b>Cold</b><p>TPU damper stays soft at −20 °C; latch and pin work in gloves.</p></div><div><b>Shock</b><p>3 g pothole on every clip, and two locks on every accessory.</p></div></div>
  <p class="mono muted" style="margin-top:40px">A design exercise by Tigre Studio, co-designed with my daughter. Not a product for sale.</p>
  <a class="back" href="../#/work">&larr; All work</a>
