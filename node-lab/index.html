@@ -69,7 +69,7 @@ button{font:inherit;color:inherit}
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);align-items:center;gap:28px;padding:calc(100px + env(safe-area-inset-top,0px)) var(--pad) 40px;max-width:1600px;margin:0 auto}
 .hero h1{font-size:clamp(72px,11vw,184px)}
 .hero h1 .hl{color:var(--hot-ink)}
-.hero .cap{font-size:clamp(17px,1.35vw,20px);max-width:40ch;margin-top:20px}
+.hero .cap{font-size:clamp(16px,1.2vw,19px);max-width:40ch;margin-top:16px}
 .picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:26px}
 .pk{border:1px solid var(--line);background:var(--card);padding:8px 8px 9px;cursor:pointer;text-align:left;position:relative;transition:border-color .25s,transform .35s var(--ease)}
 .pk b{display:block;font:700 11px/1 var(--mono);letter-spacing:.1em}
@@ -272,6 +272,95 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 .noscript{padding:20px;background:var(--hot);color:#000;font:700 13px var(--mono)}
+
+
+/* v2: viewer HUD */
+.hero{grid-template-columns:minmax(0,.74fr) minmax(0,1.46fr);max-width:1720px}
+.hero h1{font-size:clamp(72px,9.6vw,170px)}
+.plate{height:min(calc(100svh - 150px),860px)}
+.hero{padding-top:calc(86px + env(safe-area-inset-top,0px));padding-bottom:24px}
+.hud{position:absolute;left:16px;top:44px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 80px)}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--scrim)}
+.seg button,.segb{border:0;background:transparent;padding:9px 11px;cursor:pointer;font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.segb{border:1px solid var(--line);background:var(--scrim)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true],.segb[aria-pressed=true]{background:var(--hot);color:#0B0B0C}
+.seg button:hover,.segb:hover{color:var(--hot-ink)}.seg button[aria-pressed=true]:hover,.segb[aria-pressed=true]:hover{color:#0B0B0C}
+.heatkey,.loadkey{position:absolute;left:16px;bottom:78px;background:var(--scrim);border:1px solid var(--line);padding:10px 12px;font-size:10px;max-width:300px}
+.heatkey i{display:block;height:8px;margin:8px 0 4px;background:linear-gradient(90deg,#4a6cff,#1ec8f0 25%,#22d3a0 50%,#a8e04a 62%,#ffd21a 75%,#ff6a1a);position:relative}
+.hk{display:flex;justify-content:space-between}.hk b:nth-child(2){margin-left:24%}
+.loadkey b{color:var(--hot-ink);font-size:16px;font-family:var(--disp);font-weight:400;display:block;margin-top:2px;letter-spacing:0}
+.cmpbox{position:absolute;left:16px;right:16px;bottom:72px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;pointer-events:none}
+.cmpbox .c{background:var(--scrim);border:1px solid var(--line);padding:10px 12px}
+.cmpbox .c b{font:400 22px/1 var(--disp);text-transform:uppercase;display:block}
+.cmpbox .c span{font:500 10.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);display:block;margin-top:4px}
+.cmpbox .c.b2{text-align:right;border-color:var(--hot)}
+.cmpbox .vs{font:400 34px/1 var(--disp);color:var(--hot-ink);padding-bottom:10px}
+.cmpbox .dl2{grid-column:1/-1;background:var(--hot);color:#0B0B0C;font:700 11px/1.4 var(--mono);letter-spacing:.06em;padding:8px 12px;text-transform:uppercase}
+.plate:fullscreen{height:100vh;clip-path:none}
+.pk img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#F5F5F5;margin-bottom:6px;transition:transform .5s var(--ease)}
+.pk:hover img{transform:scale(1.06)}.pk{overflow:hidden}
+.pk[data-b=true]{outline:2px dashed var(--hot);outline-offset:-2px}
+.pk[data-b=true]::after{content:"B";position:absolute;left:6px;top:6px;background:var(--hot);color:#0B0B0C;font:700 10px/1 var(--mono);padding:3px 5px}
+.cmpon .pk[aria-pressed=true]::after{content:"A";position:absolute;left:6px;top:6px;background:#0B0B0C;color:#fff;font:700 10px/1 var(--mono);padding:3px 5px}
+@media(max-width:860px){.hud{top:40px;left:10px}.seg button,.segb{padding:8px 8px;font-size:9.5px}.cmpbox{bottom:60px;left:10px;right:10px}.cmpbox .c b{font-size:16px}.heatkey,.loadkey{bottom:60px;left:10px}}
+/* bike fix */
+.bike .hdt{stroke:var(--ink);stroke-width:10;stroke-linecap:round}
+/* parallel coords */
+.pcwrap{overflow-x:auto}.pcwrap svg{min-width:720px;width:100%;height:auto;display:block}
+.pcp .ax{stroke:var(--line);stroke-width:1.5}
+.pcp text{font:500 12px var(--mono);fill:var(--muted)}
+.pcp .axt{font:700 12px var(--mono);fill:var(--ink);letter-spacing:.06em}
+.pcp .ln{fill:none;stroke-width:2;opacity:.55;cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.pcp .ln:hover{opacity:1;stroke-width:4}
+.pcp .ln.on{stroke:var(--hot);stroke-width:5;opacity:1}
+.pcp .hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.pcp .lab{font:700 12px var(--mono);cursor:pointer}
+.pcp .lab.on{fill:var(--hot-ink)}
+/* inside v2 */
+.ins{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:28px}
+.ins .rend{position:relative}.ins .rb{position:absolute;right:12px;bottom:12px;background:#0B0B0C;color:#F2EEE6;border-color:#0B0B0C}
+.ilft .story{margin-top:18px}
+.ttop .verdict{transform:rotate(-3deg);font-size:13px;padding:9px 12px}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pl{position:relative;background:#F5F5F5;border:0;padding:0;cursor:zoom-in;overflow:hidden;aspect-ratio:720/658}
+.pl img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.pl:hover img{transform:scale(1.05)}
+.pl figcaption,.pl .cap2{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(0deg,#0B0B0Cdd,transparent);color:#F2EEE6;text-align:left}
+.pl .cap2 b{display:block;font:400 20px/1 var(--disp);text-transform:uppercase}
+.pl .cap2 span{display:block;font:500 10.5px/1.35 var(--mono);letter-spacing:.04em;opacity:.85;margin-top:3px}
+.pl .k{position:absolute;left:10px;top:10px;font:700 10px var(--mono);letter-spacing:.12em;background:#0B0B0C;color:#F2EEE6;padding:4px 6px}
+.charts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+.charts .panel{padding:14px 14px 8px}.charts .ph{margin-bottom:6px}.charts .ph h3{font-size:20px}
+.charts svg{width:100%;height:auto;display:block;overflow:visible}
+.charts text{font:500 11px var(--mono);fill:var(--muted)}
+.charts .big{font:400 30px var(--disp);fill:var(--ink)}
+.charts .hl{fill:var(--hot-ink);font-weight:700}
+@media(max-width:1100px){.ins{grid-template-columns:1fr}.charts{grid-template-columns:1fr}}
+@media(max-width:520px){.plates{grid-template-columns:1fr 1fr;gap:4px}.pl .cap2 span{display:none}.pl .cap2 b{font-size:15px}}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(11,11,12,.94);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;cursor:zoom-out}
+.lb[hidden],.heatkey[hidden],.loadkey[hidden],.cmpbox[hidden]{display:none}
+.lb img{max-width:min(92vw,1100px);max-height:80vh;background:#F5F5F5;display:block}
+.lb p{color:#F2EEE6;font:500 13px/1.5 var(--mono);max-width:70ch;margin-top:12px;text-align:center}
+.lb p b{display:block;font:400 30px/1 var(--disp);text-transform:uppercase;color:#FF5A26;margin-bottom:6px}
+/* shells v2 */
+.shkey{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px}
+.shkey span{display:inline-flex;align-items:center;gap:8px}
+.shkey i{width:22px;height:8px;display:inline-block}
+.shkey .g1{background:linear-gradient(90deg,#4a6cff,#1ec8f0,#22d3a0,#ffd21a,#ff6a1a)}.shkey .g2{background:#4a5cff}.shkey .g3{background:#ff4fd8}
+.shells{display:grid;gap:18px}
+.shrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:8px;align-items:stretch}
+.shrow figure{margin:0;background:#F5F5F5;position:relative}
+.shrow figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.shrow figcaption{position:absolute;left:10px;top:10px;font:700 10px var(--mono);letter-spacing:.12em;background:#0B0B0C;color:#F2EEE6;padding:4px 6px}
+.shrow .panel h4{margin:0;font:400 clamp(26px,2.4vw,36px)/1 var(--disp);text-transform:uppercase}
+.shrow .panel h4 small{display:block;font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em;margin-top:6px;text-transform:none}
+.shrow .delta{font:400 clamp(48px,5vw,72px)/1 var(--disp);color:var(--hot-ink);margin-top:14px}
+.shrow .vm{margin-top:14px}
+@media(max-width:900px){.shrow{grid-template-columns:1fr 1fr}.shrow .panel{grid-column:1/-1}}
+
+.cmpon .loadkey,.cmpon .plate .big{display:none!important}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:calc(84px + env(safe-area-inset-top,0px))}.hero>.plate{height:62svh}.pk img{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -307,11 +396,19 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
  </div>
  <div class="plate" id="plate">
   <img class="poster" id="poster" alt="" src="img/V05_hero.webp">
-  <canvas id="cv" aria-label="3D model of the selected joint. Drag to orbit, scroll or pinch to zoom."></canvas>
+  <canvas id="cv" aria-label="3D model of the selected joint. Drag to orbit, scroll or pinch to zoom, left and right arrow keys switch joints."></canvas>
   <span class="tick a"></span><span class="tick b"></span>
-  <div class="tl mono muted"><span id="pCode">V05 · Ti Voronoi</span><span id="pLoad">Loading model…</span></div>
-  <div class="vbtns"><button class="vb" id="vSpin" type="button" aria-pressed="true" aria-label="Auto spin">&#8635;</button><button class="vb" id="vReset" type="button" aria-label="Reset view">&#9678;</button></div>
-  <div class="bl"><span class="big" id="pName">Ti Voronoi</span><span class="mono muted">Drag · zoom · glb from Rhino</span></div>
+  <div class="tl mono muted"><span id="pCode">V05 · Ti Voronoi</span><span><span id="pAz">AZ 000°</span> · <span id="pLoad">Loading model…</span></span></div>
+  <div class="hud" role="toolbar" aria-label="Viewer">
+   <div class="seg" role="group" aria-label="Look"><button type="button" data-m="studio" aria-pressed="true">Studio</button><button type="button" data-m="heat" aria-pressed="false">Heat</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button></div>
+   <div class="seg" role="group" aria-label="Load arrow"><button type="button" data-l="-1" aria-pressed="true">No load</button><button type="button" data-l="0" aria-pressed="false">LC1</button><button type="button" data-l="1" aria-pressed="false">LC2</button><button type="button" data-l="2" aria-pressed="false">LC3</button></div>
+   <button type="button" class="segb" id="vCmp" aria-pressed="false">Compare</button>
+  </div>
+  <div class="vbtns"><button class="vb" id="vSpin" type="button" aria-pressed="true" aria-label="Auto spin">&#8635;</button><button class="vb" id="vReset" type="button" aria-label="Reset view">&#9678;</button><button class="vb" id="vFull" type="button" aria-label="Full screen">&#x2922;</button></div>
+  <div class="heatkey mono" id="heatKey" hidden><span>Node tinted by its peak stress, worst load case</span><i></i><span class="hk"><b>0%</b><b>67%</b><b>100%</b></span></div>
+  <div class="loadkey mono" id="loadKey" hidden></div>
+  <div class="cmpbox" id="cmpBox" hidden></div>
+  <div class="bl"><span class="big" id="pName">Ti Voronoi</span><span class="mono muted" id="pHint">Drag · zoom · ← → switch joints</span></div>
   <i class="load" id="pBar"></i>
  </div>
 </section>
@@ -344,6 +441,8 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
    <div class="panel rv"><div class="ph"><h3>Leaderboard</h3><span class="mono muted">Tap a heading to sort</span></div><div class="tbl"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <p class="mono muted" style="margin-top:12px">Peak stress is the worst element, worst load case, as a share of strength. The tick sits at 67%: the 1.5 safety-factor line.</p></div>
   </div>
+  <div class="panel pcp rv" style="margin-top:18px"><div class="ph"><h3>Five numbers, one line each</h3><span class="mono muted">Every axis flipped so up is better · tap a line</span></div>
+   <div class="pcwrap"><svg id="pc" viewBox="0 0 1200 420" role="img" aria-label="Parallel coordinates chart: each joint is a line across mass, stiffness, pothole sag, peak stress and stiffness per gram"></svg></div></div>
  </div>
 </section>
 
@@ -354,19 +453,20 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div class="grid" id="grid"></div>
 
   <div class="ins" id="ins">
-   <div class="rend"><img id="iR" alt="" src="img/V05_render.webp"></div>
-   <div>
-    <div class="ttop"><div><p class="mono hot" id="iC">V05</p><h3 id="iN">Ti Voronoi</h3></div><span class="mono muted">LC2 pothole shown</span></div>
-    <div class="tabs chips" id="tabs" role="tablist" aria-label="Analysis view"></div>
-    <div class="an" id="an" role="tabpanel"></div>
-    <img class="cbar" src="img/colorbar.webp" alt="Colour scale: blue 0% to orange 100% of strength" width="1354" height="100">
-    <p class="anote" id="aNote"></p>
+   <div class="ilft">
+    <div class="ttop"><div><p class="mono hot" id="iC">V05</p><h3 id="iN">Ti Voronoi</h3></div><span class="verdict" id="iV">PASS</span></div>
+    <div class="rend"><img id="iR" alt="" src="img/V05_render.webp"><a class="btn rb" href="#joint" id="i3d">Spin in 3D &uarr;</a></div>
+    <p class="story" id="iS"></p><dl class="meta" id="iMeta"></dl>
+    <div class="nx"><button class="btn" id="iPrev" type="button">&larr; Prev</button><button class="btn" id="iNext" type="button">Next &rarr;</button></div>
    </div>
-   <div class="stat" id="stat"></div>
-  </div>
-  <div class="ins" style="margin-top:18px;grid-template-columns:minmax(0,1fr)">
-   <div><p class="story" id="iS"></p><dl class="meta" id="iMeta"></dl>
-    <div class="nx"><button class="btn" id="iPrev" type="button">&larr; Prev</button><button class="btn" id="iNext" type="button">Next &rarr;</button><a class="btn" href="#joint" id="i3d">Spin it in 3D &uarr;</a></div></div>
+   <div class="irgt">
+    <div class="ph"><h3>What the analysis shows</h3><span class="mono muted">Karamba3D · LC2 pothole · tap to enlarge</span></div>
+    <div class="plates" id="plates"></div>
+    <div class="charts">
+     <div class="panel"><div class="ph"><h3>Stress, against strength</h3><span class="mono muted">worst case · grey ticks: the other nine</span></div><svg id="gauge" viewBox="0 0 560 150" role="img" aria-label="Utilisation gauge"></svg></div>
+     <div class="panel"><div class="ph"><h3>Saddle sag per load</h3><span class="mono muted">bar: this joint · whisker: range of all ten · dot: median</span></div><svg id="lcbars" viewBox="0 0 560 170" role="img" aria-label="Saddle sag for each load case compared with all joints"></svg></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
@@ -374,10 +474,8 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 <section id="shell" class="band" aria-labelledby="h-shell">
  <div class="wrap">
   <div class="sh"><p class="num">05 / Shell check</p><div><h2 id="h-shell" class="rv">Is the quick model honest?</h2><p class="lead rv">The ten joints were run as beams: fast, good for ranking. Three plate-like joints were re-run as <b>full shell meshes</b> to check. The shells came out stiffer every time, so the beam numbers sit on the safe side.</p></div></div>
-  <div class="shell">
-   <div class="db rv" id="db"></div>
-   <figure class="rv"><img src="img/shell.webp" alt="Shell study sheet: the gusset, ash block and hex origami joints meshed as shells with von Mises stress colours" loading="lazy" width="2000" height="703"><figcaption class="mono muted">Von Mises stress on the shell meshes, LC2 pothole</figcaption></figure>
-  </div>
+  <div class="shkey mono muted rv"><span><i class="g1"></i>Von Mises stress, relative to each plate's own peak</span><span><i class="g2"></i>Blue: first principal stress paths</span><span><i class="g3"></i>Magenta: second principal stress paths</span></div>
+  <div class="shells" id="shells"></div>
  </div>
 </section>
 
@@ -432,8 +530,14 @@ const select=(i,src)=>{sel=(i+J.length)%J.length;subs.forEach(f=>f(src));try{his
 const h=(location.hash||'').slice(1).toUpperCase();const hi=J.findIndex(j=>j.code===h);if(hi>=0)sel=hi;
 
 /* hero picker + readout */
-$('picker').innerHTML=J.map((j,i)=>`<button class="pk" type="button" data-i="${i}" aria-pressed="false"><i style="background:${vcol(j.verdict)}"></i><b>${j.code}</b><span>${esc(cap(j.name))}</span></button>`).join('');
-$('picker').addEventListener('click',e=>{const b=e.target.closest('.pk');if(b)select(+b.dataset.i,'pick')});
+$('picker').innerHTML=J.map((j,i)=>`<button class="pk" type="button" data-i="${i}" aria-pressed="false" data-b="false"><img src="img/${j.code}_th.webp" alt="" width="260" height="195" loading="lazy"><i style="background:${vcol(j.verdict)}"></i><b>${j.code}</b><span>${esc(cap(j.name))}</span></button>`).join('');
+let cmpOn=false,cmp=-1;
+$('picker').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const i=+b.dataset.i;if(cmpOn&&i!==sel){cmp=i;subs.forEach(f=>f('cmp'))}else select(i,'pick')});
+const setCmp=on=>{cmpOn=on;R.classList.toggle('cmpon',on);if(on&&(cmp<0||cmp===sel)){const best=J.map((j,i)=>i).filter(i=>i!==sel).sort((a,b)=>J[b].stiffness_per_gram-J[a].stiffness_per_gram)[0];cmp=best}subs.forEach(f=>f('cmp'))};
+W.NLsetCmp=setCmp;W.NLcmp=()=>cmpOn?cmp:-1;
+subs.push(()=>{if(cmp===sel)cmp=J.map((j,i)=>i).find(i=>i!==sel);D.querySelectorAll('.pk').forEach((b,i)=>b.dataset.b=String(cmpOn&&i===cmp))});
+$('plate').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(sel+(e.key==='ArrowRight'?1:-1),'key')}});
+$('cv').tabIndex=0;
 subs.push(()=>{const j=J[sel];D.querySelectorAll('.pk').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));
  count($('rM'),j.node_mass_g,0);count($('rS'),j.stiffness_N_per_mm,0);count($('rD'),j.saddle_deflection_mm.LC2,2);count($('rP'),j.peak_stress_pct,1);
  const v=$('rV');v.textContent=j.verdict;v.className='verdict '+j.verdict;$('rG').textContent='Governs: '+j.governing.replace(/^\d+% /,'').toLowerCase();
@@ -445,7 +549,7 @@ const RA=[150,300],FA=[500,300],BB=[290,306],SC=[262,128],HT=[452,130],HB=[466,1
 const ln=(a,b)=>`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
 let spokes='';for(const c of [RA,FA])for(let k=0;k<18;k++){const t=k/18*Math.PI*2;spokes+=`M${c[0]} ${c[1]}L${(c[0]+Math.cos(t)*92).toFixed(1)} ${(c[1]+Math.sin(t)*92).toFixed(1)}`}
 bike.insertAdjacentHTML('beforeend',`<path class="gr" d="M30 398H610"/><g id="whR"><circle class="wh" cx="${RA[0]}" cy="${RA[1]}" r="96"/><path class="sp" d="${spokes.split('M').filter((s,i)=>i&&i<=18).map(s=>'M'+s).join('')}"/></g><g><circle class="wh" cx="${FA[0]}" cy="${FA[1]}" r="96"/><path class="sp" d="${spokes.split('M').filter((s,i)=>i>18).map(s=>'M'+s).join('')}"/></g>
-<path class="ghost" id="ghost" d=""/><path class="fr" id="frame" d=""/><path class="fr" d="${ln(HB,FA)}M${HT[0]} ${HT[1]}l-4 -26l40 -6"/><path class="fr" d="M${BB[0]} ${BB[1]}m-20 0h40" style="stroke-width:4"/>
+<path class="ghost" id="ghost" d=""/><path class="fr" id="frame" d=""/><path class="fr" d="M${HB[0]-2} ${HB[1]}L${FA[0]-6} ${FA[1]-40}Q${FA[0]-2} ${FA[1]-12} ${FA[0]} ${FA[1]}M${HT[0]} ${HT[1]}l-4 -26l40 -6"/><path class="hdt" d="${ln(HT,HB)}"/><path class="fr" d="M${HB[0]-9} ${HB[1]+2}h16" style="stroke-width:6"/><circle cx="${FA[0]}" cy="${FA[1]}" r="5" fill="var(--ink)"/><circle cx="${RA[0]}" cy="${RA[1]}" r="5" fill="var(--ink)"/><path class="fr" d="M${BB[0]} ${BB[1]}m-20 0h40" style="stroke-width:4"/>
 <g id="post"><path class="fr" id="postL" d=""/><path class="fr" id="sad" d="" style="stroke-width:9"/></g>
 <circle class="node" id="node" r="11" cx="${SC[0]}" cy="${SC[1]}"/><circle id="ring" r="22" cx="${SC[0]}" cy="${SC[1]}" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 4"/>
 <g id="arrows"></g><text x="${SC[0]+30}" y="${SC[1]+40}" class="lab">SEAT CLUSTER</text><text id="nodeT" x="${SC[0]+30}" y="${SC[1]+56}">V05</text>
@@ -505,6 +609,19 @@ const drawTbl=()=>{const T=$('tbl');T.tHead.innerHTML='<tr>'+COLS.map(c=>c[1]?`<
 $('tbl').addEventListener('click',e=>{const b=e.target.closest('th button');if(b){sortK=b.dataset.k;drawTbl();return}const r=e.target.closest('tbody tr');if(r)select(+r.dataset.i,'tbl')});
 subs.push(drawTbl);
 
+/* parallel coordinates */
+const AX=[['Node mass','g',j=>j.node_mass_g,-1,0],['Stiffness','N/mm',j=>j.stiffness_N_per_mm,1,0],['Pothole sag','mm',j=>j.saddle_deflection_mm.LC2,-1,2],['Peak stress','%',j=>j.peak_stress_pct,-1,0],['Stiff per gram','N/mm/g',j=>j.stiffness_per_gram,1,1]];
+const drawPC=()=>{const P=$('pc'),x0=90,x1=1060,y0=60,y1=360,dx=(x1-x0)/(AX.length-1);let s='';
+ const sc=AX.map(a=>{const v=J.map(a[2]),mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)*.06;return {mn:mn-pad,mx:mx+pad,f:x=>{let t=(x-(mn-pad))/((mx+pad)-(mn-pad));if(a[3]<0)t=1-t;return y1-t*(y1-y0)}}});
+ AX.forEach((a,k)=>{const x=x0+k*dx,c=sc[k];s+=`<line class="ax" x1="${x}" x2="${x}" y1="${y0}" y2="${y1}"/><text class="axt" x="${x}" y="${y0-30}" text-anchor="middle">${a[0].toUpperCase()}</text><text x="${x}" y="${y0-14}" text-anchor="middle">${a[3]>0?'↑ more':'↑ less'} · ${a[1]}</text>`;
+  const top=a[3]>0?c.mx:c.mn,bot=a[3]>0?c.mn:c.mx;s+=`<text x="${x-8}" y="${y0+4}" text-anchor="end">${(a[3]>0?Math.max(...J.map(a[2])):Math.min(...J.map(a[2]))).toFixed(a[4])}</text><text x="${x-8}" y="${y1+4}" text-anchor="end">${(a[3]>0?Math.min(...J.map(a[2])):Math.max(...J.map(a[2]))).toFixed(a[4])}</text>`});
+ const ord=J.map((j,i)=>i).sort((a,b)=>(a===sel)-(b===sel));
+ s+=ord.map(i=>{const j=J[i];const pts=AX.map((a,k)=>[x0+k*dx,sc[k].f(a[2](j))]);const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');const last=pts[pts.length-1];
+  return `<g data-i="${i}"><path class="ln${i===sel?' on':''}" d="${d}" stroke="${vcol(j.verdict)}"/><path class="hit" d="${d}"/>${AX.map((a,k)=>i===sel?`<circle cx="${pts[k][0]}" cy="${pts[k][1]}" r="6" fill="var(--hot)"/><text x="${pts[k][0]+10}" y="${pts[k][1]-8}" class="lab on">${a[2](j).toFixed(a[4])}</text>`:'').join('')}<text class="lab${i===sel?' on':''}" x="${last[0]+16}" y="${last[1]+4}" fill="${i===sel?'':'var(--muted)'}">${j.code}${i===sel?' '+esc(cap(j.name)):''}</text></g>`}).join('');
+ P.innerHTML=s};
+$('pc').addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g)select(+g.dataset.i,'pc')});
+subs.push(drawPC);
+
 /* the ten grid */
 const FAM={V01:'Steel',V02:'Steel',V03:'Aluminium',V04:'Titanium',V05:'Titanium',V06:'Plant',V07:'Plant',V08:'Plant',V09:'Carbon',V10:'Steel'};
 let fv='ALL',ff='ALL';
@@ -515,29 +632,49 @@ mk('fv',['ALL','PASS','MARGINAL'],v=>fv=v);mk('ff',['ALL','Steel','Aluminium','T
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;select(+c.dataset.i,'grid');$('ins').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 
 /* inside */
-const TABS=[['util','Utilisation','Stress as a share of strength, worst case. Blue is resting, orange is at the limit.'],['force','Force flow','Axial force in each member: where the joint pulls (one colour) and pushes (the other).'],['bend','Bending','Bending moment drawn as a fan off each member. Big fans mean the joint is bending, not just carrying load straight through.'],['disp','Displacement','The deformed shape under the pothole, drawn 25 times bigger than it is.']];
-let tab=0;
-$('tabs').innerHTML=TABS.map((t,i)=>`<button class="chip" type="button" role="tab" data-i="${i}" aria-selected="${i===0}" aria-pressed="${i===0}">${t[1]}</button>`).join('');
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tab=+b.dataset.i;drawIns()});
-$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){tab=(tab+(e.key==='ArrowRight'?1:3))%4;drawIns();$('tabs').children[tab].focus()}});
+const PL=[['util','Utilisation','Stress in every element as a share of its strength, worst case. Blue is resting, orange is at the limit. Look for where the colour warms up: that is the part that governs.'],['force','Force flow','Axial force in each member: hatching on one side pulls, on the other side pushes. Where the hatching gets dense, load is being funnelled through the joint.'],['bend','Bending','Bending moment drawn as a fan off each member. Big fans mean the joint is bending instead of passing load straight through, and bending is what costs stiffness.'],['disp','Displacement ×25','The deformed shape under the pothole, drawn 25 times bigger than it is. The red mesh is where it ends up.']];
+const lb=D.createElement('div');lb.className='lb';lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');D.body.appendChild(lb);
+const openLB=(src,t,txt)=>{lb.innerHTML=`<div><img src="${src}" alt="${esc(t)}"><p><b>${esc(t)}</b>${esc(txt)}</p><p class="mono" style="opacity:.6">Tap anywhere or press Esc to close</p></div>`;lb.hidden=false};
+lb.addEventListener('click',()=>lb.hidden=true);addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+$('plates').addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;const j=J[sel],t=PL[+b.dataset.k];openLB(`img/${j.code}_${t[0]}.webp`,`${j.code} ${cap(j.name)} · ${t[1]}`,t[2])});
+const NS2='http://www.w3.org/2000/svg';
+const heat=t=>{const st=[[0,[74,108,255]],[.25,[30,200,240]],[.5,[34,211,160]],[.62,[168,224,74]],[.75,[255,210,26]],[1,[255,106,26]]];t=Math.max(0,Math.min(1,t));for(let k=1;k<st.length;k++)if(t<=st[k][0]){const a=st[k-1],b=st[k],u=(t-a[0])/(b[0]-a[0]);return 'rgb('+a[1].map((c,i)=>Math.round(c+(b[1][i]-c)*u)).join(',')+')'}return 'rgb(255,106,26)'};
+W.NLheat=heat;
+const drawGauge=()=>{const j=J[sel],x0=10,x1=550,y=70,X=v=>x0+(v/110)*(x1-x0);let s=`<defs><linearGradient id="hg">${[0,.25,.5,.62,.75,1].map(t=>`<stop offset="${t*100/1.1}%" stop-color="${heat(t)}"/>`).join('')}<stop offset="100%" stop-color="#e50000"/></linearGradient></defs>`;
+ s+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="16" fill="url(#hg)" opacity=".28"/><rect x="${x0}" y="${y}" width="${X(j.peak_stress_pct)-x0}" height="16" fill="url(#hg)"/>`;
+ s+=`<line x1="${X(67)}" x2="${X(67)}" y1="${y-8}" y2="${y+28}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(67)}" y="${y+42}" text-anchor="middle">67% · 1.5 SF</text><line x1="${X(100)}" x2="${X(100)}" y1="${y-8}" y2="${y+28}" stroke="#e50000" stroke-width="1.5"/><text x="${X(100)}" y="${y+42}" text-anchor="middle">100% · FAIL</text>`;
+ J.forEach((o,i)=>{if(i!==sel)s+=`<line x1="${X(o.peak_stress_pct)}" x2="${X(o.peak_stress_pct)}" y1="${y+18}" y2="${y+26}" stroke="var(--muted)" stroke-width="2"/>`});
+ s+=`<path d="M${X(j.peak_stress_pct)} ${y-2}l-7 -11h14z" fill="var(--hot)"/><text class="big" x="${x0}" y="${y-18}">${Math.round(j.peak_stress_pct)}%<tspan class="hl" font-size="12" font-family="var(--mono)" dx="10">${j.verdict}</tspan></text>`;
+ if(j.peak_any_util_pct>j.peak_stress_pct+.5)s+=`<path d="M${X(j.peak_any_util_pct)} ${y+30}l-6 10h12z" fill="var(--ink)"/><text x="${Math.min(X(j.peak_any_util_pct),x1-60)}" y="${y+56}" text-anchor="middle">tube ${Math.round(j.peak_any_util_pct)}%</text>`;
+ const rank=[...J].sort((a,b)=>a.peak_stress_pct-b.peak_stress_pct).indexOf(j)+1;s+=`<text x="${x1}" y="${y-18}" text-anchor="end">${rank===1?'calmest':'#'+rank+' of 10, calmest first'} · governs: ${esc(j.governing.replace(/^\d+% /,'').replace(/ LC2 POTHOLE/,'').toLowerCase())}</text>`;
+ $('gauge').innerHTML=s};
+const drawLC=()=>{const j=J[sel],ids=['LC1','LC2','LC3'],mx=5.6,x0=74,x1=500,X=v=>x0+v/mx*(x1-x0);let s='';
+ ids.forEach((id,k)=>{const y=18+k*48,all=J.map(o=>o.saddle_deflection_mm[id]).sort((a,b)=>a-b),med=(all[4]+all[5])/2,v=j.saddle_deflection_mm[id];
+  s+=`<text x="0" y="${y+14}">${id}</text><text x="0" y="${y+28}" font-size="9.5">${L[k].name.replace(/ \(.*/,'').toUpperCase()}</text>`;
+  s+=`<rect x="${x0}" y="${y+4}" width="${X(v)-x0}" height="16" fill="${k===1?'var(--hot)':'var(--muted)'}"/>`;
+  s+=`<line x1="${X(all[0])}" x2="${X(all[9])}" y1="${y+30}" y2="${y+30}" stroke="var(--ink)" stroke-width="1.2"/><line x1="${X(all[0])}" x2="${X(all[0])}" y1="${y+26}" y2="${y+34}" stroke="var(--ink)"/><line x1="${X(all[9])}" x2="${X(all[9])}" y1="${y+26}" y2="${y+34}" stroke="var(--ink)"/><circle cx="${X(med)}" cy="${y+30}" r="3.5" fill="var(--ink)"/>`;
+  s+=`<text x="${X(v)+8}" y="${y+17}" class="${k===1?'hl':''}" style="fill:${k===1?'':'var(--ink)'}">${v.toFixed(2)} mm</text>`});
+ s+=`<text x="${x0}" y="164">0</text><text x="${x1}" y="164" text-anchor="end">${mx} mm</text>`;$('lcbars').innerHTML=s};
 const drawIns=()=>{const j=J[sel];$('iR').src=`img/${j.code}_render.webp`;$('iR').alt=`${cap(j.name)} joint, rendered`;$('iC').textContent=j.code+' · '+j.subtitle;$('iN').textContent=cap(j.name);
- $('tabs').querySelectorAll('.chip').forEach((b,i)=>{b.setAttribute('aria-pressed',i===tab);b.setAttribute('aria-selected',i===tab)});
- const an=$('an');an.innerHTML=TABS.map((t,i)=>`<img src="img/${j.code}_${t[0]}.webp" alt="${t[1]} plot for ${esc(cap(j.name))}" class="${i===tab?'':'off'}" width="560" height="560" ${i===tab?'':'loading="lazy"'}>`).join('');
- $('aNote').textContent=TABS[tab][2];
- const sv=j.saddle_deflection_mm;
- $('stat').innerHTML=`<div><span>Node mass</span><b>${j.node_mass_g} g</b></div><div><span>Stiffness</span><b>${j.stiffness_N_per_mm.toLocaleString('en')} N/mm</b></div><div><span>Saddle sag LC2</span><b>${sv.LC2.toFixed(1)} mm</b></div><div><span>Seated / sprint</span><b>${sv.LC1.toFixed(1)} / ${sv.LC3.toFixed(1)} mm</b></div><div><span>Peak stress</span><b>${Math.round(j.peak_stress_pct)} %</b></div><div><span>Stiff / gram</span><b>${j.stiffness_per_gram.toFixed(1)}</b></div><span class="verdict ${j.verdict}">${j.verdict}</span>`;
+ const v=$('iV');v.textContent=j.verdict;v.className='verdict '+j.verdict;
+ $('plates').innerHTML=PL.map((t,k)=>`<button class="pl" type="button" data-k="${k}" aria-label="Enlarge ${t[1]} plot"><img src="img/${j.code}_${t[0]}.webp" alt="${t[1]} plot for ${esc(cap(j.name))}" width="720" height="658" loading="lazy"><span class="k">0${k+1}</span><span class="cap2"><b>${t[1]}</b><span>${esc(t[2].split('. ')[0])}.</span></span></button>`).join('');
+ drawGauge();drawLC();
  $('iS').textContent=j.story;
- $('iMeta').innerHTML=[['Build',j.process],['Node',j.node_material],['Tubes',j.tube_material],['Wall',j.thickness.toLowerCase()],['Openings',j.holes.toLowerCase()],['Assembly',j.assembly_mass_kg?j.assembly_mass_kg.toFixed(2)+' kg with tubes':''],['Governs',j.governing.toLowerCase()]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+ $('iMeta').innerHTML=[['Build',j.process],['Node',j.node_material],['Tubes',j.tube_material],['Wall',j.thickness.toLowerCase()],['Openings',j.holes.toLowerCase()],['Mass',j.node_mass_g+' g node · '+j.assembly_mass_kg.toFixed(2)+' kg with tubes'],['Stiffness',j.stiffness_N_per_mm.toLocaleString('en')+' N/mm · '+j.stiffness_per_gram.toFixed(1)+' per gram']].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
  D.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('on',i===sel))};
 $('iPrev').addEventListener('click',()=>select(sel-1,'ins'));$('iNext').addEventListener('click',()=>select(sel+1,'ins'));
 subs.push(drawIns);
 
 /* shell */
-$('db').innerHTML=W.NL.shell_study.map(s=>{const j=J.find(x=>x.code===s.code),b=j.saddle_deflection_mm.LC2,d=s.saddle_deflection_LC2_mm,mx=3.6;return `<div class="dbr"><h4>${j.code} ${esc(cap(j.name))}<small>peak ${s.peak_von_mises_MPa} MPa von Mises</small></h4>
+$('shells').innerHTML=W.NL.shell_study.map(st=>{const j=J.find(x=>x.code===st.code),b=j.saddle_deflection_mm.LC2,d=st.saddle_deflection_LC2_mm,mx=3.6,pct=Math.round((d-b)/b*100);
+ return `<div class="shrow rv"><figure><img src="img/shell_${j.code}_vm.webp" alt="${esc(cap(j.name))} shell mesh coloured by von Mises stress" loading="lazy" width="560" height="560"><figcaption>VON MISES</figcaption></figure>
+ <figure><img src="img/shell_${j.code}_tr.webp" alt="${esc(cap(j.name))} principal stress trajectories" loading="lazy" width="560" height="560"><figcaption>STRESS PATHS</figcaption></figure>
+ <div class="panel"><h4>${j.code} ${esc(cap(j.name))}<small>${esc(j.node_material)} · ${esc(j.holes.toLowerCase())}</small></h4>
  <div class="dbl"><span>Beam</span><span class="t beam"><i style="width:${b/mx*100}%"></i></span><b>${b.toFixed(2)} mm</b></div>
  <div class="dbl"><span class="hot">Shell</span><span class="t sh"><i style="width:${d/mx*100}%"></i></span><b>${d.toFixed(2)} mm</b></div>
- <p class="delta">${Math.round((d-b)/b*100)}%<span class="mono muted" style="margin-left:10px;font-size:11px">sag vs the beam model</span></p></div>`}).join('');
-D.querySelectorAll('.dbr').forEach(el=>{el.classList.add('rv');io.observe(el)});
+ <p class="delta">${pct}%</p><p class="mono muted">pothole sag, shell vs beam model</p>
+ <div class="dbl vm"><span>Peak</span><span class="t beam"><i style="width:${st.peak_von_mises_MPa/5*100}%;background:var(--ink)"></i></span><b>${st.peak_von_mises_MPa} MPa</b></div></div></div>`}).join('');
+D.querySelectorAll('.shrow').forEach(el=>io.observe(el));
 
 W.NLselect=select;W.NLstate=()=>({sel,lc});W.NLsubs=subs;
 subs.forEach(f=>f('init'));
@@ -548,7 +685,7 @@ import * as THREE from 'three';
 import {OrbitControls} from '../textile-park/vendor/OrbitControls.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
-const D=document,W=window,J=W.NL.joints,$=id=>D.getElementById(id);
+const D=document,W=window,J=W.NL.joints,LS=W.NL.loads,$=id=>D.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const plate=$('plate'),cv=$('cv');
 let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('pLoad').textContent='3D not available here';throw e}
@@ -557,30 +694,67 @@ const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);scene.environ
 const cam=new THREE.PerspectiveCamera(32,1,.01,50);
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;ctl.autoRotate=!RM;ctl.autoRotateSpeed=1.1;
 const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(2,3,4);scene.add(key);scene.add(new THREE.HemisphereLight(0xffffff,0x332211,.5));
-const holder=new THREE.Group();scene.add(holder);
-const loader=new GLTFLoader(),cache={};let curCode=null,fitR=1,ctr=new THREE.Vector3();
-const tune=o=>o.traverse(m=>{if(!m.isMesh||!m.material)return;const mt=m.material,c=mt.color,lum=(c.r+c.g+c.b)/3;mt.side=THREE.DoubleSide;mt.envMapIntensity=.6;
- if(mt.name==='Material_0'){m.visible=false;return}/* verdict tag from the sheet: shown in the UI instead */
- if(mt.name==='Material_1'){c.setRGB(.42,.42,.43);mt.metalness=.35;mt.roughness=.42;return}/* tubes: quiet graphite so the node reads */
- if(lum<.15){mt.metalness=.2;mt.roughness=.5;return}
- mt.metalness=lum>.6&&Math.abs(c.r-c.b)<.05?.85:.15;mt.roughness=mt.metalness>.5?.22:.38});
-const fit=reset=>{const b=new THREE.Box3().setFromObject(holder),s=b.getSize(new THREE.Vector3());b.getCenter(ctr);fitR=s.length()*.5;ctl.target.copy(ctr);
- if(reset||!curCode){const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect);const d=fitR/Math.sin(Math.min(vf,hf))*.8;cam.position.copy(ctr).add(new THREE.Vector3(.45,.18,1).normalize().multiplyScalar(d))}
- cam.near=fitR/50;cam.far=fitR*40;cam.updateProjectionMatrix();ctl.minDistance=fitR*.6;ctl.maxDistance=fitR*5};
-const show=code=>{const j=J.find(x=>x.code===code);$('poster').src=`img/${code}_hero.webp`;
- const done=g=>{if(code!==want)return;holder.clear();holder.add(g);fit(!curCode);curCode=code;plate.classList.add('live');$('pLoad').textContent=j.verdict+' · '+j.peak_stress_pct+'% peak';$('pBar').style.transform='scaleX(0)'};
- if(cache[code]){done(cache[code]);return}
- plate.classList.remove('live');$('pLoad').textContent='Loading model…';
- loader.load(`models/${code}.glb`,g=>{const o=g.scene;tune(o);cache[code]=o;done(o)},e=>{if(code!==want)return;const n=e.loaded,t=e.total||1;$('pBar').style.transform=`scaleX(${t>1?n/t:.5})`;$('pLoad').textContent=`Loading ${(n/1048576).toFixed(1)} MB`},()=>{$('pLoad').textContent='Model failed to load: render shown'});};
-let want=null;
-const onSel=()=>{const st=W.NLstate();const code=J[st.sel].code;if(code===want)return;want=code;show(code)};
-W.NLsubs.push(onSel);onSel();
+const stage=new THREE.Group();scene.add(stage);
+const loader=new GLTFLoader(),cache={},pend={};let mode='studio',lcShow=-1,fitR=1,ctr=new THREE.Vector3(),first=true;
+/* each joint: centred group, node = mesh with the most vertices, post top = highest point of the dark seat post */
+const prep=g=>{const o=g.scene,wrap=new THREE.Group();const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3());o.position.sub(c);wrap.add(o);wrap.updateMatrixWorld(true);
+ const meshes=[];o.traverse(m=>{if(m.isMesh)meshes.push(m)});let node=null,best=0,post=null,py=-1e9;
+ meshes.forEach(m=>{const mt=m.material,col=mt.color,lum=(col.r+col.g+col.b)/3;mt.side=THREE.DoubleSide;mt.envMapIntensity=.6;
+  if(mt.name==='Material_0'){m.visible=false;m.userData.skip=true;return}
+  if(mt.name==='Material_1'){col.setRGB(.42,.42,.43);mt.metalness=.35;mt.roughness=.42}
+  else if(lum<.15){mt.metalness=.2;mt.roughness=.5}
+  else{mt.metalness=lum>.6&&Math.abs(col.r-col.b)<.05?.85:.15;mt.roughness=mt.metalness>.5?.22:.38}
+  m.userData.studio=mt;const n=m.geometry.attributes.position.count;if(n>best){best=n;node=m}
+  const bb=new THREE.Box3().setFromObject(m);if(lum<.15&&bb.max.y>py&&n<5000){py=bb.max.y;post=bb.getCenter(new THREE.Vector3()).setY(bb.max.y)}});
+ if(!post){const bb=new THREE.Box3().setFromObject(wrap);post=new THREE.Vector3(0,bb.max.y,0)}
+ wrap.userData={meshes,node,post};return wrap};
+const heatCol=t=>new THREE.Color(W.NLheat(t));
+const ghost=new THREE.MeshStandardMaterial({color:0x8d8d90,metalness:.1,roughness:.7,transparent:true,opacity:.35,depthWrite:false});
+const xr=new THREE.MeshBasicMaterial({color:0xff3d00,transparent:true,opacity:.08,depthWrite:false,side:THREE.DoubleSide});
+const look=(w,j)=>{const {meshes,node}=w.userData;meshes.forEach(m=>{if(m.userData.skip)return;if(m.userData.edges)m.userData.edges.visible=false;
+  if(mode==='studio')m.material=m.userData.studio;
+  else if(mode==='heat'){if(m===node){if(!m.userData.heat)m.userData.heat=new THREE.MeshStandardMaterial({metalness:.1,roughness:.45,side:THREE.DoubleSide});m.userData.heat.color=heatCol(j.peak_stress_pct/100);m.material=m.userData.heat}else m.material=ghost}
+  else{m.material=xr;if(m===node){if(!m.userData.edges){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,28),new THREE.LineBasicMaterial({color:0xff5a26,transparent:true,opacity:.75}));m.add(e);m.userData.edges=e}m.userData.edges.visible=true}}})};
+/* load arrow: shaft + cone, tip on top of the seat post */
+const arrowMat=new THREE.MeshBasicMaterial({color:0xff3d00});
+const mkArrow=(w,lc)=>{const old=w.userData.arrow;if(old){w.remove(old);old.traverse(x=>x.geometry&&x.geometry.dispose())}w.userData.arrow=null;if(lc<0)return;
+ const l=LS[lc],v=new THREE.Vector3(l.Fx_kN,l.Fz_kN,-l.Fy_kN),mag=v.length(),dir=v.clone().normalize(),len=.045*mag,rad=.005;
+ const g=new THREE.Group(),sh=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,12),arrowMat),hd=new THREE.Mesh(new THREE.ConeGeometry(rad*3.2,rad*9,16),arrowMat);
+ sh.position.y=rad*9+len/2;hd.position.y=rad*4.5;hd.rotation.x=Math.PI;g.add(sh,hd);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),dir);g.position.copy(w.userData.post).add(new THREE.Vector3(0,.008,0));
+ g.position.sub(dir.clone().multiplyScalar(0));w.add(g);w.userData.arrow=g};
+const fit=reset=>{const b=new THREE.Box3();stage.children.forEach(w=>w.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.skip)b.expandByObject(m)}));const s=b.getSize(new THREE.Vector3());b.getCenter(ctr);fitR=Math.max(s.length()*.5,.05);ctl.target.copy(ctr);
+ if(reset){const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect);const d=fitR/Math.sin(Math.min(vf,hf))*.8;cam.position.copy(ctr).add(new THREE.Vector3(.45,.18,1).normalize().multiplyScalar(d))}
+ cam.near=fitR/50;cam.far=fitR*40;cam.updateProjectionMatrix();ctl.minDistance=fitR*.4;ctl.maxDistance=fitR*5};
+const get=code=>new Promise((res,rej)=>{if(cache[code])return res(cache[code]);if(pend[code])return pend[code].push([res,rej]);pend[code]=[[res,rej]];
+ loader.load(`models/${code}.glb`,g=>{cache[code]=prep(g);pend[code].forEach(p=>p[0](cache[code]));delete pend[code]},e=>{if(code!==wantA)return;const t=e.total||1;$('pBar').style.transform=`scaleX(${t>1?e.loaded/t:.5})`;$('pLoad').textContent=`Loading ${(e.loaded/1048576).toFixed(1)} MB`},er=>{pend[code].forEach(p=>p[1](er));delete pend[code]})});
+let wantA=null,wantB=-1,token=0;
+const lcTxt=()=>{const k=$('loadKey');if(lcShow<0){k.hidden=true;return}const l=LS[lcShow],j=J[W.NLstate().sel];k.hidden=false;k.innerHTML=`${l.id} · ${l.name}<b>${j.code} sags ${j.saddle_deflection_mm[l.id].toFixed(2)} mm</b>Fx ${l.Fx_kN} · Fy ${l.Fy_kN} · Fz ${l.Fz_kN} kN at the saddle`};
+const pctTxt=(a,b,good)=>{const p=Math.round((b-a)/a*100);return (p>0?'+':'')+p+'%'};
+const cmpTxt=(A,B)=>{const box=$('cmpBox');if(!B){box.hidden=true;return}box.hidden=false;
+ const lighter=B.node_mass_g<A.node_mass_g,stiffer=B.stiffness_N_per_mm>A.stiffness_N_per_mm;
+ box.innerHTML=`<div class="c"><b>A · ${A.code} ${A.name}</b><span>${A.node_mass_g} g · ${A.stiffness_N_per_mm} N/mm · ${A.saddle_deflection_mm.LC2} mm · ${Math.round(A.peak_stress_pct)}% ${A.verdict}</span></div><div class="vs">VS</div><div class="c b2"><b>B · ${B.code} ${B.name}</b><span>${B.node_mass_g} g · ${B.stiffness_N_per_mm} N/mm · ${B.saddle_deflection_mm.LC2} mm · ${Math.round(B.peak_stress_pct)}% ${B.verdict}</span></div><div class="dl2">B vs A: mass ${pctTxt(A.node_mass_g,B.node_mass_g)} · stiffness ${pctTxt(A.stiffness_N_per_mm,B.stiffness_N_per_mm)} · stiffness per gram ${pctTxt(A.stiffness_per_gram,B.stiffness_per_gram)} · ${lighter&&stiffer?'B wins both':(!lighter&&!stiffer?'A wins both':'a trade-off')}</div>`};
+const build=async()=>{const st=W.NLstate(),A=J[st.sel],bi=W.NLcmp(),B=bi>=0?J[bi]:null,my=++token;
+ $('poster').src=`img/${A.code}_hero.webp`;$('pCode').textContent=A.code+' · '+A.subtitle+(B?'  vs  '+B.code:'');
+ if(!cache[A.code]||(B&&!cache[B.code])){plate.classList.remove('live');$('pLoad').textContent='Loading model…'}
+ let wa,wb;try{wa=await get(A.code);wb=B?await get(B.code):null}catch(e){$('pLoad').textContent='Model failed to load: render shown';return}
+ if(my!==token)return;
+ stage.clear();wa.position.set(0,0,0);stage.add(wa);look(wa,A);mkArrow(wa,lcShow);
+ if(wb){const sa=new THREE.Box3().setFromObject(wa).getSize(new THREE.Vector3()),sb=new THREE.Box3().setFromObject(wb).getSize(new THREE.Vector3()),gap=(sa.x+sb.x)/2*1.08;wa.position.x=-gap/2;wb.position.set(gap/2,0,0);stage.add(wb);look(wb,B);mkArrow(wb,lcShow)}
+ stage.updateMatrixWorld(true);fit(first||W.__nlRefit);first=false;W.__nlRefit=false;plate.classList.add('live');$('pBar').style.transform='scaleX(0)';
+ $('pLoad').textContent=A.verdict+' · '+A.peak_stress_pct+'% peak';$('heatKey').hidden=mode!=='heat';lcTxt();cmpTxt(A,B);
+ const nx=J[(st.sel+1)%J.length].code;if(!cache[nx])setTimeout(()=>get(nx).catch(()=>{}),1200)};
+let lastKey='';const onSel=src=>{const st=W.NLstate(),k=st.sel+':'+W.NLcmp();if(k===lastKey&&src!=='force')return;if(src==='cmp'||lastKey.split(':')[1]!==String(W.NLcmp()))W.__nlRefit=true;lastKey=k;build()};
+W.NLsubs.push(onSel);onSel('force');
+D.querySelectorAll('.hud [data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;D.querySelectorAll('.hud [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.children.forEach((w,i)=>look(w,i===0?J[W.NLstate().sel]:J[W.NLcmp()]));$('heatKey').hidden=mode!=='heat'}));
+D.querySelectorAll('.hud [data-l]').forEach(b=>b.addEventListener('click',()=>{lcShow=+b.dataset.l;D.querySelectorAll('.hud [data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.children.forEach(w=>mkArrow(w,lcShow));lcTxt()}));
+$('vCmp').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('pHint').textContent=on?'Compare on · tap a second joint below to swap B':'Drag · zoom · ← → switch joints';W.NLsetCmp(on)});
 $('vSpin').addEventListener('click',e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',ctl.autoRotate)});
 $('vReset').addEventListener('click',()=>fit(true));
-D.getElementById('i3d').addEventListener('click',()=>{});
+$('vFull').addEventListener('click',()=>{try{if(D.fullscreenElement)D.exitFullscreen();else plate.requestFullscreen().catch(()=>{})}catch(e){}});
 const size=()=>{const w=plate.clientWidth,h=plate.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(plate);size();
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(plate);
-r.setAnimationLoop(()=>{if(!vis)return;ctl.update();r.render(scene,cam)});
+const az=$('pAz');let fr=0;
+r.setAnimationLoop(()=>{if(!vis)return;ctl.update();r.render(scene,cam);if(++fr%6===0){const a=(THREE.MathUtils.radToDeg(ctl.getAzimuthalAngle())+360)%360;az.textContent='AZ '+String(Math.round(a)).padStart(3,'0')+'°'}});
 </script>
 </body>
 </html>
