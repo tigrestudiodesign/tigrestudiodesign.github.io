@@ -362,6 +362,69 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 
 .cmpon .loadkey,.cmpon .plate .big{display:none!important}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:calc(84px + env(safe-area-inset-top,0px))}.hero>.plate{height:62svh}.pk img{display:none}}
+
+/* v3 story layer */
+.lang{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:17px;height:34px;padding:0 10px;cursor:pointer;font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;flex:none}
+.lang i{width:26px;height:14px;border-radius:7px;background:var(--line);position:relative}
+.lang i::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--hot);transition:transform .35s var(--ease)}
+.lang[aria-pressed=true] i::after{transform:translateX(12px)}
+.lang span:first-child{color:var(--hot-ink)}.lang[aria-pressed=true] span:first-child{color:var(--muted)}.lang span:last-child{color:var(--muted)}.lang[aria-pressed=true] span:last-child{color:var(--hot-ink)}
+@media(max-width:520px){.lang span{display:none}}
+.tapew{overflow:hidden;padding:18px 0;margin-top:10px}
+.tape{overflow:hidden;background:var(--hot);color:#0B0B0C;border-block:2px solid #0B0B0C;transform:rotate(-1.2deg);width:104%;margin-left:-2%;position:relative;z-index:2}
+.tape div{display:flex;gap:28px;width:max-content;padding:12px 0;animation:tape 38s linear infinite}
+.tape span{font:400 clamp(30px,3.6vw,56px)/1 var(--disp);text-transform:uppercase;white-space:nowrap}
+.tape i{font-style:normal;font-size:24px;align-self:center}
+@keyframes tape{to{transform:translateX(-50%)}}
+.why{padding:clamp(80px,9vw,140px) 0}
+.bn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:center;padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+.bn.flip .bnl{order:2}
+.giant{display:flex;align-items:baseline;gap:12px;line-height:.8;margin-top:6px}
+.giant b{font:400 clamp(130px,19vw,330px)/.8 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.giant small{font:400 clamp(30px,3.6vw,60px)/1 var(--disp);color:var(--hot-ink);text-transform:uppercase}
+.say{font-size:clamp(18px,1.6vw,23px);max-width:34ch;margin-top:18px}.say b{color:var(--hot-ink);font-weight:600}
+.micro{margin-top:14px}
+.ill{width:100%;height:auto;display:block;overflow:visible}
+.ill .k{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ill .f{fill:var(--ink)}.ill .h{fill:var(--hot)}.ill .hs{stroke:var(--hot)}.ill .m{fill:var(--muted)}
+.ill text{font:700 12px var(--mono);fill:var(--muted);letter-spacing:.06em}
+.ill .t2{fill:var(--hot-ink)}
+.ill .pp{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-140px);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.6,1),opacity .3s}
+.in .ill .pp{transform:none;opacity:1}
+.ill .beam{transform-box:view-box;transform-origin:210px 150px;transition:transform 1.4s var(--ease) .5s}
+.in .ill .beam{transform:rotate(7deg)}
+.ill .cd{transform:translateY(-60px);opacity:0;transition:transform .5s var(--ease),opacity .3s}
+.in .ill .cd{transform:none;opacity:1}
+.ill .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s var(--ease)}
+.in .ill .bar{transform:scaleY(1)}
+@media(max-width:800px){.bn{grid-template-columns:1fr}.bn.flip .bnl{order:0}.giant b{font-size:clamp(110px,34vw,200px)}}
+.hit{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;flex-wrap:wrap}
+.hitb{display:inline-flex;align-items:center;gap:12px;background:var(--hot);color:#0B0B0C;border:0;padding:16px 22px;cursor:pointer;font:400 26px/1 var(--disp);text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:transform .2s}
+.hitb svg{width:22px;height:22px}.hitb:hover{transform:translateY(2px)}.hitb:active{transform:translateY(5px)}
+.hitn{text-align:right}.hitn b{font:400 clamp(44px,4.4vw,68px)/1 var(--disp);font-variant-numeric:tabular-nums}.hitn small{font:700 14px var(--mono);color:var(--hot-ink);margin-left:4px}.hitn span{display:block}
+.hitr{min-height:2.6em;margin-top:10px;color:var(--ink);font-size:12px;line-height:1.5}
+.rig .panel.shake{animation:shk .5s}
+@keyframes shk{0%,100%{transform:none}20%{transform:translate(0,7px)}40%{transform:translate(-3px,-4px)}60%{transform:translate(2px,3px)}80%{transform:translate(-1px,-1px)}}
+.guess{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,30px);margin-bottom:22px}
+.gh h3{font-size:clamp(30px,3.4vw,52px);margin-top:6px}
+.gg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:18px 0 14px}
+.gg button{border:1px solid var(--line);background:#F5F5F5;padding:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .2s}
+.gg button img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.gg button b{position:absolute;left:0;right:0;bottom:0;background:#0B0B0Ccc;color:#F2EEE6;font:700 10px/1.6 var(--mono);text-align:center}
+.gg button:hover{transform:translateY(-4px);border-color:var(--hot)}
+.gg button .rk{position:absolute;inset:0;display:grid;place-items:center;font:400 34px var(--disp);color:#F2EEE6;background:#0B0B0C99;opacity:0;transition:opacity .4s}
+.guessed .gg button .rk{opacity:1}.guessed .gg button.win .rk{background:#FF3D00cc}.guessed .gg button.me{outline:3px solid var(--ink);outline-offset:-3px}
+.gres{font-size:clamp(17px,1.4vw,21px);margin-top:12px;max-width:70ch}.gres b{color:var(--hot-ink)}
+.veil{transition:filter .8s var(--ease),opacity .8s}
+.veil.on{filter:blur(10px) grayscale(.6);opacity:.45;pointer-events:none;user-select:none}
+@media(max-width:700px){.gg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.take{background:var(--card)}
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tk article{border-top:3px solid var(--hot);padding-top:18px}
+.tkn{display:flex;align-items:baseline;gap:6px}.tkn b{font:400 clamp(90px,10vw,170px)/.85 var(--disp)}.tkn small{font:400 clamp(30px,3vw,50px) var(--disp);color:var(--hot-ink)}
+.tk h3{font-size:clamp(30px,2.8vw,44px);margin-top:14px}.tk p{margin-top:10px;font-size:17px}.tk p b{color:var(--hot-ink)}
+@media(max-width:900px){.tk{grid-template-columns:1fr}}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -371,8 +434,9 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 <header class="bar" id="bar">
  <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ NODE LAB</small></a>
  <nav class="nav" aria-label="Sections">
-  <a href="#joint"><b>01</b><span>Joint</span></a><a href="#loads"><b>02</b><span>Load it</span></a><a href="#trade"><b>03</b><span>Trade-off</span></a><a href="#ten"><b>04</b><span>The ten</span></a><a href="#shell"><b>05</b><span>Shell check</span></a><a href="#method"><b>06</b><span>Method</span></a>
+  <a href="#why"><b>00</b><span>Why</span></a><a href="#joint"><b>01</b><span>Joint</span></a><a href="#loads"><b>02</b><span>Load it</span></a><a href="#trade"><b>03</b><span>Trade-off</span></a><a href="#ten"><b>04</b><span>The ten</span></a><a href="#shell"><b>05</b><span>Shell check</span></a><a href="#method"><b>06</b><span>Method</span></a><a href="#takeaways"><b>07</b><span>So?</span></a>
  </nav>
+ <button class="lang mono" id="lang" type="button" aria-pressed="false" title="Switch between plain words and engineering terms"><span>Plain</span><i></i><span>Pro</span></button>
  <button class="knurl" id="theme" type="button" aria-label="Switch theme"></button>
 </header>
 <main id="content" tabindex="-1">
@@ -382,15 +446,15 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div class="ttl">
    <p class="mono hot">Structural study · Rhino 9 + Grasshopper + Karamba3D · 2026</p>
    <h1 id="h1" style="margin-top:14px">Node<br><span class="hl">Lab</span></h1>
-   <p class="cap">Ten ways to join a bike frame where the seat tube, top tube and seat stays meet. Same tubes, same rider, same three loads, <b>analysed for real</b>. Pick a joint and spin it.</p>
+   <p class="cap" data-pro="Ten ways to join a bike frame where the seat tube, top tube and seat stays meet. Same tubes, same rider, same three loads, <b>analysed for real</b>. Pick a joint and spin it.">Every bike frame has a hidden pressure point: the joint under your saddle. <b>Ten designs, one rider, one pothole.</b> Which one holds up best for its weight? Spin them, load them, find out.</p>
   </div>
   <div class="ctl">
    <div class="picker" id="picker" role="group" aria-label="Choose a joint"></div>
    <div class="read" aria-live="polite">
-    <div><span class="mono">Node mass</span><b id="rM">0</b><small>g</small></div>
-    <div><span class="mono">Stiffness</span><b id="rS">0</b><small>N/mm</small></div>
-    <div><span class="mono">Pothole sag</span><b id="rD">0</b><small>mm</small></div>
-    <div><span class="mono">Peak stress</span><b id="rP">0</b><small>%</small></div>
+    <div><span class="mono" data-pro="Node mass">Weight</span><b id="rM">0</b><small>g</small></div>
+    <div><span class="mono" data-pro="Stiffness">Bend resistance</span><b id="rS">0</b><small>N/mm</small></div>
+    <div><span class="mono" data-pro="Pothole sag">Saddle drop</span><b id="rD">0</b><small>mm</small></div>
+    <div><span class="mono" data-pro="Peak stress">Close to breaking</span><b id="rP">0</b><small>%</small></div>
    </div>
    <p style="margin-top:18px"><span class="verdict PASS" id="rV">PASS</span> <span class="mono muted" id="rG" style="margin-left:10px"></span></p>
   </div>
@@ -414,13 +478,26 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
  </div>
 </section>
 
+<div class="tapew" aria-hidden="true"><div class="tape"><div><span>10 joints</span><i>◆</i><span>3 load cases</span><i>◆</i><span>30 analyses</span><i>◆</i><span>300 kg pothole</span><i>◆</i><span>0 failures</span><i>◆</i><span>111 g lightest</span><i>◆</i><span>965 g heaviest</span><i>◆</i><span>10 joints</span><i>◆</i><span>3 load cases</span><i>◆</i><span>30 analyses</span><i>◆</i><span>300 kg pothole</span><i>◆</i><span>0 failures</span><i>◆</i><span>111 g lightest</span><i>◆</i><span>965 g heaviest</span><i>◆</i></div></div></div>
+<section id="why" class="why" aria-labelledby="h-why">
+ <div class="wrap">
+  <div class="sh"><p class="num">00 / Why</p><div><h2 id="h-why" class="rv">Four numbers to start</h2><p class="lead rv">You don't need to be an engineer. Here is the whole study in four numbers, <b>in everyday sizes</b>.</p></div></div>
+  <div class="bn rv" data-step="0"><div class="bnl"><p class="mono hot">The hit</p><div class="giant"><b data-to="300">0</b><small>kg</small></div><p class="say">What a pothole slams through your saddle for a split second. A 100&nbsp;kg rider at 3&nbsp;g. <b>About four adults standing on your seat.</b></p><p class="mono muted micro"><span data-to="2940" data-fmt="int">0</span> N · Fz −2.94 kN · Fx +0.6 kN</p></div><div class="bnr"><svg viewBox="0 0 420 300" class="ill" id="ill0" aria-hidden="true"></svg></div></div>
+  <div class="bn rv flip" data-step="1"><div class="bnl"><p class="mono hot">The champion</p><div class="giant"><b data-to="125">0</b><small>g</small></div><p class="say">The weight of the joint that does the most work for its size: a <b>1970s brazed steel lug</b>. Lighter than your phone, and it beats printed titanium almost four times its weight.</p><p class="mono muted micro"><span data-to="20.2" data-fmt="1">0</span> N/mm per gram · #1 of 10</p></div><div class="bnr"><svg viewBox="0 0 420 300" class="ill" id="ill1" aria-hidden="true"></svg></div></div>
+  <div class="bn rv" data-step="2"><div class="bnl"><p class="mono hot">The drop</p><div class="giant"><b data-to="5.1" data-fmt="1">0</b><small>mm</small></div><p class="say">How far the saddle drops on the bendiest joint in that pothole. <b>About seven credit cards.</b> The stiffest one drops less than three cards.</p><p class="mono muted micro">range <span data-to="1.93" data-fmt="2">0</span> – 5.11 mm · LC2</p></div><div class="bnr"><svg viewBox="0 0 420 300" class="ill" id="ill2" aria-hidden="true"></svg></div></div>
+  <div class="bn rv flip" data-step="3"><div class="bnl"><p class="mono hot">The verdict</p><div class="giant"><b data-to="0">0</b><small>of 10 broke</small></div><p class="say">Every joint survived the pothole. <b>Seven passed with room to spare, three came close.</b> And the heaviest one came closest of all.</p><p class="mono muted micro">peak <span data-to="86" data-fmt="int">0</span>% of strength · safety line 67%</p></div><div class="bnr"><svg viewBox="0 0 420 300" class="ill" id="ill3" aria-hidden="true"></svg></div></div>
+ </div>
+</section>
+
 <section id="loads" class="band" aria-labelledby="h-loads">
  <div class="wrap">
-  <div class="sh"><p class="num">02 / Load it</p><div><h2 id="h-loads" class="rv">Three ways to hurt a joint</h2><p class="lead rv">A 100&nbsp;kg rider sits, hits a pothole at 3&nbsp;g, then rocks the bike in a sprint. Each load goes in at the saddle; the bottom bracket and rear axle are held. <b>Pick a load and watch the frame sag</b>, scaled up so you can see it.</p></div></div>
+  <div class="sh"><p class="num">02 / Load it</p><div><h2 id="h-loads" class="rv">Three ways to hurt a joint</h2><p class="lead rv" data-pro="A 100&nbsp;kg rider sits, hits a pothole at 3&nbsp;g, then rocks the bike in a sprint. Each load goes in at the saddle; the bottom bracket and rear axle are held. <b>Pick a load and watch the frame sag</b>, scaled up so you can see it.">Hit a pothole and, for a split second, your saddle pushes down with the weight of <b>about 300&nbsp;kg</b>. All of it goes through one small joint under the seat. <b>Pick a moment and watch the frame bend</b>, made 25 times bigger so you can see it.</p></div></div>
   <div class="rig">
    <div class="panel rv">
     <svg class="bike" id="bike" viewBox="0 0 640 400" role="img" aria-labelledby="bikeT"><title id="bikeT">Side view of a bike frame with the load arrow at the saddle and the frame sagging under the chosen load</title></svg>
     <div class="lcs" id="lcs" role="group" aria-label="Load case"></div>
+    <div class="hit"><button class="hitb" id="hitb" type="button"><span>Hit the pothole</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><div class="hitn"><b id="hitN">0</b><small>N</small><span class="mono muted" id="hitKg">≈ 0 kg on the saddle</span></div></div>
+    <p class="hitr mono" id="hitR" aria-live="polite"></p>
     <label class="ex mono muted"><span>Sag ×<b id="exV">25</b></span><input type="range" id="ex" min="1" max="60" value="25" aria-label="Exaggerate the sag"></label>
    </div>
    <div class="panel rv">
@@ -434,8 +511,10 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 
 <section id="trade" class="band" aria-labelledby="h-trade">
  <div class="wrap">
-  <div class="sh"><p class="num">03 / Trade-off</p><div><h2 id="h-trade" class="rv">Stiff, light, safe: pick two</h2><p class="lead rv">Every joint on one chart. Up is stiffer, left is lighter. The dashed lines are <b>stiffness per gram</b>: the further up-left a dot sits above them, the more each gram of joint is working.</p></div></div>
-  <p class="find rv" id="finding">A <em>125&nbsp;g</em> brazed steel lug out-works printed titanium three times its weight.</p>
+  <div class="sh"><p class="num">03 / Trade-off</p><div><h2 id="h-trade" class="rv">Stiff, light, safe: pick two</h2><p class="lead rv" data-pro="Every joint on one chart. Up is stiffer, left is lighter. The dashed lines are <b>stiffness per gram</b>: the further up-left a dot sits above them, the more each gram of joint is working.">Light, stiff or safe: no joint gets all three for free. Each dot below is one joint. <b>Higher means it bends less, further left means it weighs less.</b> The best ones sit top left.</p></div></div>
+  <div class="guess rv" id="guess"><div class="gh"><p class="mono hot">Quick guess · before you look</p><h3>Which joint does the most work per gram?</h3></div><div class="gg" id="gg"></div><button class="btn" id="gskip" type="button">Skip, show me</button><p class="gres" id="gres" aria-live="polite"></p></div>
+  <div class="veil" id="veil">
+  <p class="find rv" id="finding">A <em>125&nbsp;g</em> brazed steel lug out-works printed titanium almost four times its weight.</p>
   <div class="trade">
    <div class="panel scp rv"><div class="ph"><h3>Stiffness vs node mass</h3><div class="chips" id="vf" role="group" aria-label="Show"></div></div><svg id="scat" viewBox="0 0 660 430" role="img" aria-label="Scatter chart of joint stiffness against node mass"></svg>
     <div class="legend mono muted"><span><i style="background:var(--pass)"></i>Pass &lt; 67%</span><span><i style="background:var(--marg)"></i>Marginal 67–100%</span><span>Nothing failed</span></div></div>
@@ -444,12 +523,13 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   </div>
   <div class="panel pcp rv" style="margin-top:18px"><div class="ph"><h3>Five numbers, one line each</h3><span class="mono muted">Every axis flipped so up is better · tap a line</span></div>
    <div class="pcwrap"><svg id="pc" viewBox="0 0 1200 420" role="img" aria-label="Parallel coordinates chart: each joint is a line across mass, stiffness, pothole sag, peak stress and stiffness per gram"></svg></div></div>
+  </div>
  </div>
 </section>
 
 <section id="ten" class="band" aria-labelledby="h-ten">
  <div class="wrap">
-  <div class="sh"><p class="num">04 / The ten</p><div><h2 id="h-ten" class="rv">Fifty years of joints</h2><p class="lead rv">From a 1970s brazed lug to printed titanium, bamboo, CNC ash and folded stainless. <b>Open any joint</b> to see how force runs through it.</p></div></div>
+  <div class="sh"><p class="num">04 / The ten</p><div><h2 id="h-ten" class="rv">Fifty years of joints</h2><p class="lead rv" data-pro="From a 1970s brazed lug to printed titanium, bamboo, CNC ash and folded stainless. <b>Open any joint</b> to see how force runs through it.">Steel from the 1970s, printed titanium, bamboo, wood, carbon and folded steel. <b>Tap any joint</b> to see where the force goes inside it.</p></div></div>
   <div class="flt rv"><div class="chips" id="fv" role="group" aria-label="Filter by verdict"></div><div class="chips" id="ff" role="group" aria-label="Filter by material"></div></div>
   <div class="grid" id="grid"></div>
 
@@ -474,7 +554,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 
 <section id="shell" class="band" aria-labelledby="h-shell">
  <div class="wrap">
-  <div class="sh"><p class="num">05 / Shell check</p><div><h2 id="h-shell" class="rv">Is the quick model honest?</h2><p class="lead rv">The ten joints were run as beams: fast, good for ranking. Three plate-like joints were re-run as <b>full shell meshes</b> to check. The shells came out stiffer every time, so the beam numbers sit on the safe side.</p></div></div>
+  <div class="sh"><p class="num">05 / Shell check</p><div><h2 id="h-shell" class="rv">Is the quick model honest?</h2><p class="lead rv" data-pro="The ten joints were run as beams: fast, good for ranking. Three plate-like joints were re-run as <b>full shell meshes</b> to check. The shells came out stiffer every time, so the beam numbers sit on the safe side.">Quick computer models are fast but rough. So three joints were checked again with a much more detailed model. <b>The detailed model always bent less</b>, which means the quick numbers were playing it safe.</p></div></div>
   <div class="shkey mono muted rv"><span><i class="g1"></i>Von Mises stress, relative to each plate's own peak</span><span><i class="g2"></i>Blue: first principal stress paths</span><span><i class="g3"></i>Magenta: second principal stress paths</span></div>
   <div class="shells" id="shells"></div>
  </div>
@@ -482,7 +562,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 
 <section id="method" class="band" aria-labelledby="h-method">
  <div class="wrap">
-  <div class="sh"><p class="num">06 / Method</p><div><h2 id="h-method" class="rv">One definition, ten joints</h2><p class="lead rv">Each joint is a set of sliders in one Grasshopper file: material, wall thickness, hole pattern. The tubes, supports and loads never change, so the only thing being tested is the joint.</p></div></div>
+  <div class="sh"><p class="num">06 / Method</p><div><h2 id="h-method" class="rv">One definition, ten joints</h2><p class="lead rv" data-pro="Each joint is a set of sliders in one Grasshopper file: material, wall thickness, hole pattern. The tubes, supports and loads never change, so the only thing being tested is the joint.">One digital model with sliders: change the material, the wall thickness and the holes, and you get a new joint. <b>Everything else stays identical</b>, so it's a fair fight.</p></div></div>
   <ol class="pipe rv">
    <li><svg viewBox="0 0 56 56"><path d="M10 46L28 12l18 34"/><path class="h" d="M28 12v34"/><circle class="h" cx="28" cy="12" r="4"/></svg><b>01</b><h3>Frame</h3><p>Seat tube, top tube and stays as centre lines in Rhino 9.</p></li>
    <li><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="12"/><path class="h" d="M28 8v8M28 40v8M8 28h8M40 28h8"/></svg><b>02</b><h3>Node</h3><p>The joint is built as a parametric node: lug, gusset, lattice, sheet.</p></li>
@@ -498,7 +578,17 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div class="dl rv"><a class="btn" href="data/nodelab_results.csv" download>Results CSV &darr;</a><a class="btn" href="data/nodelab.json" download>Full data JSON &darr;</a></div>
  </div>
  <div class="strip rv" aria-label="All ten joints side by side"><img src="img/gallery.webp" alt="All ten joints rendered in a row" loading="lazy" width="2400" height="289"></div>
- <div class="wrap"><a class="back" href="../#/work">&larr; All work</a></div>
+ </section>
+<section id="takeaways" class="band take" aria-labelledby="h-take">
+ <div class="wrap">
+  <div class="sh"><p class="num">07 / So what?</p><div><h2 id="h-take" class="rv">Three things the numbers say</h2></div></div>
+  <div class="tk">
+   <article class="rv"><div class="tkn"><b data-to="4.5" data-fmt="1">0</b><small>×</small></div><h3>Old craft wins</h3><p>Per gram, the 1970s brazed lug is <b>4.5 times</b> as stiff as the printed titanium lattice. New tech isn't automatically better tech.</p><p class="mono muted">20.2 vs 4.45 N/mm per gram</p></article>
+   <article class="rv"><div class="tkn"><b data-to="86" data-fmt="int">0</b><small>%</small></div><h3>Heavy isn't safe</h3><p>The heaviest joint, 965&nbsp;g of folded steel, is the stiffest but also <b>the closest to breaking</b>. Mass in the wrong place just adds stress.</p><p class="mono muted">V10 Hex Origami · peak 86% of strength</p></article>
+   <article class="rv"><div class="tkn"><b data-to="25" data-fmt="int">0</b><small>%</small></div><h3>The quick model plays safe</h3><p>The detailed shell model bent up to <b>25% less</b> than the quick beam model. The ranking holds, and the real joints are a bit better than shown.</p><p class="mono muted">V03 −15% · V10 −18% · V08 −25%</p></article>
+  </div>
+  <a class="back" href="../#/work">&larr; All work</a>
+ </div>
 </section>
 </main>
 <div class="spectrum" aria-hidden="true"></div>
@@ -676,6 +766,42 @@ $('shells').innerHTML=W.NL.shell_study.map(st=>{const j=J.find(x=>x.code===st.co
  <p class="delta">${pct}%</p><p class="mono muted">pothole sag, shell vs beam model</p>
  <div class="dbl vm"><span>Peak</span><span class="t beam"><i style="width:${st.peak_von_mises_MPa/5*100}%;background:var(--ink)"></i></span><b>${st.peak_von_mises_MPa} MPa</b></div></div></div>`}).join('');
 D.querySelectorAll('.shrow').forEach(el=>io.observe(el));
+
+
+/* v3: plain / pro language */
+const langB=$('lang');const setLang=pro=>{langB.setAttribute('aria-pressed',pro);D.querySelectorAll('[data-pro]').forEach(el=>{if(el.dataset.plain===undefined)el.dataset.plain=el.innerHTML;el.innerHTML=pro?el.dataset.pro:el.dataset.plain});try{localStorage.setItem('nl-lang',pro?'pro':'plain')}catch(e){}};
+langB.addEventListener('click',()=>setLang(langB.getAttribute('aria-pressed')!=='true'));
+try{if(localStorage.getItem('nl-lang')==='pro')setLang(true)}catch(e){}
+/* v3: big numbers count when they arrive */
+const fmtN=(v,f)=>f==='int'?Math.round(v).toLocaleString('en'):f?(+v).toFixed(+f):Math.round(v).toLocaleString('en');
+const roll=(el,dur)=>{const to=+el.dataset.to,f=el.dataset.fmt;if(RM){el.textContent=fmtN(to,f);return}const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=fmtN(to*e,f);if(k<1)requestAnimationFrame(st);else el.textContent=fmtN(to,f)};requestAnimationFrame(st)};
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);e.target.querySelectorAll('[data-to]').forEach((el,i)=>roll(el,i?1400:1800))}),{threshold:.35});
+D.querySelectorAll('.bn,.tk article').forEach(el=>io2.observe(el));
+/* v3: illustrations */
+(()=>{const g0=$('ill0');let s='<path class="k" d="M150 262h120M210 262v-40"/><path class="f" d="M160 222q50-18 100 0l-6 10q-44-12-88 0z"/>';
+ for(let i=0;i<4;i++){const y=214-i*44,x=210+(i%2?10:-10);s+=`<g class="pp" style="transition-delay:${.2+i*.22}s"><circle class="h" cx="${x}" cy="${y-30}" r="9"/><path class="h" d="M${x-14} ${y}q0-22 14-22t14 22z"/><text x="${x+26}" y="${y-8}" class="t2">75 kg</text></g>`}
+ s+='<text x="40" y="290">2,940 N ≈ 300 kg ≈ 4 adults</text><path class="k hs" d="M70 40v60M58 88l12 14 12-14"/><text x="88" y="70" class="t2">3 g</text>';g0.innerHTML=s;
+ const g1=$('ill1');g1.innerHTML='<path class="k" d="M210 150v110M170 262h80"/><g class="beam"><path class="k" d="M60 150h300"/><path class="k" d="M90 150l-20 40h80l-20-40M330 150l-20 40h80l-20-40" style="stroke-width:2"/><rect class="f" x="300" y="112" width="40" height="72" rx="7" transform="translate(-10,-48)"/><rect x="296" y="72" width="28" height="44" rx="3" fill="var(--ground)"/><image href="img/V01_th.webp" x="66" y="92" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></g><text x="56" y="232" class="t2">LUG 125 G</text><text x="290" y="232">PHONE ≈ 190 G</text><circle class="h" cx="210" cy="150" r="6"/>';
+ const g2=$('ill2');let c='';const card=(x,n,col,lab)=>{let t='';for(let i=0;i<n;i++)t+=`<rect class="cd" x="${x}" y="${246-i*18}" width="120" height="13" rx="2" fill="${col}" style="transition-delay:${.15+i*.12}s"/>`;return t+`<text x="${x}" y="284">${lab}</text>`};
+ c+=card(60,7,'var(--hot)','BENDIEST · 5.11 MM')+card(250,3,'var(--muted)','STIFFEST · 1.93 MM');c+='<path class="k" d="M40 262h360" style="stroke-width:1.5"/><text x="60" y="110" class="t2">≈ 7 CARDS</text><text x="250" y="182">≈ 2.5 CARDS</text>';g2.innerHTML=c;
+ const g3=$('ill3');const pk=J.map(j=>j.peak_stress_pct);let b='';const X0=30,W=36,Y=250,H=200;
+ pk.forEach((v,i)=>{const h=v/100*H;b+=`<rect class="bar" x="${X0+i*W}" y="${Y-h}" width="${W-8}" height="${h}" fill="${v<67?'var(--pass)':'var(--marg)'}" style="transition-delay:${.1+i*.08}s"/><text x="${X0+i*W+2}" y="${Y+16}" font-size="10">${J[i].code.slice(1)}</text>`});
+ b+=`<path d="M20 ${Y-H}h370" stroke="#e50000" stroke-width="2" stroke-dasharray="6 5"/><text x="300" y="${Y-H-8}" fill="#e50000">100% BREAK</text><path d="M20 ${Y-H*.67}h370" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 4"/><text x="300" y="${Y-H*.67-8}">67% SAFE</text>`;g3.innerHTML=b})();
+/* v3: hit the pothole */
+let hitting=false;$('hitb').addEventListener('click',()=>{if(hitting)return;hitting=true;lc=1;D.querySelectorAll('.lc').forEach((x,i)=>x.setAttribute('aria-pressed',i===1));renderRows();cur=0;tgt=sagFor()*ex*PXMM;shake=1;
+ const pnl=$('bike').closest('.panel');pnl.classList.remove('shake');void pnl.offsetWidth;pnl.classList.add('shake');
+ const n=$('hitN'),kg=$('hitKg'),t0=performance.now(),j=J[sel];
+ const st=t=>{const k=Math.min(1,(t-t0)/900),e=k<.6?k/.6:1-(k-.6)/.4*.0;const v=2940*Math.min(1,e);n.textContent=Math.round(v).toLocaleString('en');kg.textContent='≈ '+Math.round(v/9.81)+' kg on the saddle';if(k<1)requestAnimationFrame(st);else{hitting=false;
+  $('hitR').innerHTML=`<b class="hot">${esc(j.code)} ${esc(cap(j.name))} held.</b> Saddle dropped ${j.saddle_deflection_mm.LC2.toFixed(2)} mm (${(j.saddle_deflection_mm.LC2/.76).toFixed(1)} credit cards). It used ${Math.round(j.peak_stress_pct)}% of its strength: ${j.verdict==='PASS'?'plenty left in the tank.':'it held, but with less margin than we like.'}`}};requestAnimationFrame(RM?(()=>st(t0+900)):st)});
+/* v3: guess the winner */
+const ranked=J.map((j,i)=>i).sort((a,b)=>J[b].stiffness_per_gram-J[a].stiffness_per_gram);
+$('gg').innerHTML=J.map((j,i)=>`<button type="button" data-i="${i}" class="${i===ranked[0]?'win':''}" aria-label="Guess ${j.code} ${esc(cap(j.name))}"><img src="img/${j.code}_th.webp" alt="" width="260" height="260" loading="lazy"><b>${j.code}</b><span class="rk">#${ranked.indexOf(i)+1}</span></button>`).join('');
+const veil=$('veil');veil.classList.add('on');
+const reveal=i=>{const G=$('guess');if(G.classList.contains('guessed'))return;G.classList.add('guessed');veil.classList.remove('on');const w=J[ranked[0]];
+ if(i==null){$('gres').innerHTML=`The winner: <b>${w.code} ${esc(cap(w.name))}</b>, ${w.stiffness_per_gram.toFixed(1)} N/mm for every gram. Most people bet on titanium or carbon.`;return}
+ const g=G.querySelector(`[data-i="${i}"]`);g.classList.add('me');const r=ranked.indexOf(i)+1,j=J[i];
+ $('gres').innerHTML=r===1?`<b>Spot on.</b> ${w.code} ${esc(cap(w.name))} wins with ${w.stiffness_per_gram.toFixed(1)} N/mm per gram. You trusted the old craft.`:`You picked ${j.code} ${esc(cap(j.name))}: <b>#${r} of 10</b> (${j.stiffness_per_gram.toFixed(1)} N/mm per gram). The winner is <b>${w.code} ${esc(cap(w.name))}</b> at ${w.stiffness_per_gram.toFixed(1)}, a 1970s brazed steel lug.`;select(i,'guess')};
+$('gg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)reveal(+b.dataset.i)});$('gskip').addEventListener('click',()=>reveal(null));
 
 W.NLselect=select;W.NLstate=()=>({sel,lc});W.NLsubs=subs;
 subs.forEach(f=>f('init'));
