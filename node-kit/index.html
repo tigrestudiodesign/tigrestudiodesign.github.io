@@ -62,6 +62,12 @@ p{margin:0;text-wrap:pretty}
 .cams button,.tool{border:1px solid var(--line);background:var(--scrim);padding:9px 11px;cursor:pointer;font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .cams button:hover,.tool:hover{border-color:var(--hot);color:var(--hot-ink)}
 .cams button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+.scenes{position:absolute;left:var(--pad);bottom:56px;display:flex;gap:4px;z-index:2}
+.scenes button{border:1px solid var(--line);background:var(--scrim);padding:8px 10px;cursor:pointer;font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.scenes button[aria-pressed=true]{border-color:var(--hot);color:var(--hot-ink)}
+.stage.golden{background:radial-gradient(ellipse at 60% 70%,#f7c98a,#d9895a 55%,#5b3a3a)}
+.stage.night{background:radial-gradient(ellipse at 50% 70%,#1c2433,#0a0d14 70%)}
+.stage.golden .ttl,.stage.night .ttl,.stage.golden .hudr,.stage.night .hudr{color:#F2EEE6}.stage.golden .ttl h1 span,.stage.night .ttl h1 span{color:#FF5A26}
 .tools{position:absolute;right:16px;top:18px;display:flex;flex-direction:column;gap:6px;z-index:2}
 .hudr{position:absolute;right:16px;bottom:18px;text-align:right;z-index:2;pointer-events:none}
 .hudr b{display:block;font:400 clamp(36px,4vw,60px)/1 var(--disp)}.hudr span{font:700 10.5px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
@@ -179,6 +185,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div class="ttl"><p class="mono hot">Clip-on modular bike · design exercise · 2026</p><h1 id="h1">Node<span>Kit</span></h1><p>Five frame styles that passed Node Lab. Paint every part. Clip on your own bottle, box and basket.</p></div>
   <div class="tools"><button class="tool" id="tSpin" type="button" aria-pressed="false">Spin</button><button class="tool" id="tPop" type="button">Pop the clips</button><button class="tool" id="tRand" type="button">Surprise me</button></div>
   <div class="cams" role="group" aria-label="Camera"><button type="button" data-cam="hero" aria-pressed="true">3/4</button><button type="button" data-cam="side" aria-pressed="false">Side</button><button type="button" data-cam="front" aria-pressed="false">Front</button><button type="button" data-cam="top" aria-pressed="false">Top</button><button type="button" data-cam="clip" aria-pressed="false">Clip</button></div>
+  <div class="scenes" role="group" aria-label="Light"><button type="button" data-sc="studio" aria-pressed="true">Studio</button><button type="button" data-sc="golden" aria-pressed="false">Golden hour</button><button type="button" data-sc="night" aria-pressed="false">Night ride</button></div>
   <div class="hudr"><span id="hStyle">Cromo lug · PASS 55%</span><b id="hName">MY NODE KIT</b></div>
  </div>
  <aside class="panel" aria-label="Build panel">

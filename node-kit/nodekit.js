@@ -63,6 +63,11 @@ mk('hemp',{color:0xC9A86A,roughness:.85,map:hempTex});
 const Y=V(0,1,0);
 const mesh=(geo,mat,g)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
 const tube=(a,b,d,mat,g,d2,seg=28)=>{const L=a.distanceTo(b),m=mesh(new THREE.CylinderGeometry((d2??d)/2,d/2,L,seg,1),mat,g);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(Y,nrm(b.clone().sub(a)));return m};
+const taperTube=(curve,r0,r1,mat,g,seg=48,rad=20)=>{const pts=curve.getSpacedPoints(seg),fr=curve.computeFrenetFrames(seg,false),pos=[],idx=[];
+ for(let i=0;i<=seg;i++){const r=r0+(r1-r0)*Math.pow(i/seg,1.4);for(let j=0;j<=rad;j++){const a=j/rad*Math.PI*2,n=fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a)));pos.push(pts[i].x+n.x*r,pts[i].y+n.y*r,pts[i].z+n.z*r)}}
+ for(let i=0;i<seg;i++)for(let j=0;j<rad;j++){const a=i*(rad+1)+j,b=a+rad+1;idx.push(a,b,a+1,b,b+1,a+1)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+ const m=mesh(geo,mat,g);const cap=sphere(pts[seg],r1*1.02,mat,g);return m};
 const box=(c,s,mat,g)=>{const m=mesh(new THREE.BoxGeometry(...s),mat,g);m.position.copy(c);return m};
 const torus=(c,R,rr,mat,g,axis=V(0,1,0))=>{const m=mesh(new THREE.TorusGeometry(R,rr,10,48),mat,g);m.position.copy(c);m.quaternion.setFromUnitVectors(V(0,0,1),nrm(axis));return m};
 const sphere=(c,rad,mat,g)=>{const m=mesh(new THREE.SphereGeometry(rad,24,16),mat,g);m.position.copy(c);return m};
@@ -86,8 +91,13 @@ function buildFrame(){const st=STYLES[S.style],t=st.tube,g=new THREE.Group();
  tube(HTB.clone().sub(htA.clone().multiplyScalar(.014)),HTT.clone().add(htA.clone().multiplyScalar(.014)),t.HT,fm,g);
  for(const s of [1,-1]){const ra=RA.clone().add(V(0,s*CSY,0));tube(BB.clone().add(V(0,s*.03,0)),ra,t.CS,fm,g,t.CS*.75);tube(SC.clone().add(V(-.012,s*.018,-.03)),ra,t.SS,fm,g,t.SS*.8);
   box(ra.clone().add(V(.012,0,.004)),[.042,.007,.03],jm,g);tube(ra.clone().add(V(.018,s*.004,.026)),ra.clone().add(V(.018,s*.016,.026)),.012,jm,g);
-  const fa=FA.clone().add(V(0,s*.05,0)),bend=fa.clone().add(V(-.03,0,.11));tube(HTB.clone().add(V(.004,s*.032,-.03)),bend,t.FK,fm,g,t.FK*.78);tube(bend,fa,t.FK*.75,fm,g,t.FK*.6)}
- box(HTB.clone().add(V(.004,0,-.03)),[.05,.09,.026],st.joint==='lug'?jm:fm,g);
+  /* one-piece tapered blade: straight down the steering axis, then a smooth forward rake into the dropout */
+  const fa=FA.clone().add(V(0,s*.05,0)),c0=HTB.clone().sub(htA.clone().multiplyScalar(.03)).add(V(0,s*.044,0)),down=htA.clone().negate();
+  const blade=new THREE.CubicBezierCurve3(c0,c0.clone().add(down.clone().multiplyScalar(.2)).add(V(0,s*.006,0)),fa.clone().add(V(-.035,0,.12)),fa);taperTube(blade,t.FK/2,t.FK*.3,fm,g);
+  box(fa.clone().add(V(.004,0,.006)),[.03,.006,.026],jm,g)}
+ /* fork crown: rounded bridge under the head tube that both blades grow out of */
+ {const cc=HTB.clone().sub(htA.clone().multiplyScalar(.03)),cr=mesh(new THREE.CapsuleGeometry(t.FK*.62,.07,8,20),st.joint==='lug'||st.joint==='gusset'?jm:fm,g);cr.position.copy(cc);cr.quaternion.setFromUnitVectors(Y,V(0,1,0));cr.scale.set(1.25,1,1);
+  tube(HTB.clone().sub(htA.clone().multiplyScalar(.035)),HTB.clone().add(htA.clone().multiplyScalar(.01)),t.HT*.82,st.joint==='lug'?jm:fm,g)}
  /* the joints: this is where the five styles differ */
  const J=[[SC,[nrm(BB.clone().sub(SC)),ttA,nrm(RA.clone().sub(SC))],t.ST],[HTT,[ttA.clone().negate(),htA.clone().negate()],t.HT],[HTB,[nrm(BB.clone().sub(HTB)),htA],t.HT],[BB,[nrm(SC.clone().sub(BB)),dtA,nrm(RA.clone().sub(BB))],t.DT]];
  if(st.joint==='lug'){for(const [p,dirs,d] of J){for(const dv of dirs){tube(p,p.clone().add(dv.clone().multiplyScalar(.045)),d*1.22,jm,g,d*1.12);const tip=p.clone().add(dv.clone().multiplyScalar(.045));tube(tip,tip.clone().add(dv.clone().multiplyScalar(.03)),d*1.12,jm,g,d*.98,16)}sphere(p,d*.7,jm,g)}}
@@ -106,7 +116,13 @@ function buildFrame(){const st=STYLES[S.style],t=st.tube,g=new THREE.Group();
  const sp=SC.clone().add(V(-Math.cos(STA),0,Math.sin(STA)).multiplyScalar(.2));tube(SC,sp,.027,M.steel,g);
  const sad=mesh(new THREE.SphereGeometry(1,32,16),M.touch,g);sad.scale.set(.125,.07,.024);sad.position.copy(sp).add(V(.01,0,.018));
  const pa=sad.geometry.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i);if(x>.15)pa.setY(i,pa.getY(i)*Math.max(.32,1-(x-.15)*.85))}pa.needsUpdate=true;sad.geometry.computeVertexNormals();
- torus(BB.clone().add(V(0,-.05,0)),.095,.004,M.steel,g,V(0,1,0));tube(BB.clone().add(V(0,-.036,0)),BB.clone().add(V(0,.036,0)),.042,st.joint==='lug'?jm:fm,g);
+ torus(BB.clone().add(V(0,-.05,0)),.095,.004,M.steel,g,V(0,1,0));
+ /* rear cog + chain: external tangents between the chainring and the cog */
+ {const y=-.05,R1=.095,R2=.04,c1=BB,c2=RA,dx=c2.x-c1.x,dz=c2.z-c1.z,d=Math.hypot(dx,dz),phi=Math.atan2(dz,dx),al=Math.acos((R1-R2)/d),P=[];
+  torus(RA.clone().add(V(0,y,0)),R2,.004,M.steel,g,V(0,1,0));const cog=mesh(new THREE.CylinderGeometry(R2,R2,.004,32),M.black,g);cog.position.copy(RA).add(V(0,y,0));
+  const arc=(c,R,a0,a1,n)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;P.push(V(c.x+Math.cos(a)*R,y,c.z+Math.sin(a)*R))}};
+  arc(c1,R1+.003,phi+al,phi-al+Math.PI*2,40);arc(c2,R2+.003,phi-al,phi+al,16);
+  const ch=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P,true),220,.0035,6,true),new THREE.MeshStandardMaterial({color:0x3a3b3e,metalness:.8,roughness:.35}));ch.castShadow=true;g.add(ch)}tube(BB.clone().add(V(0,-.036,0)),BB.clone().add(V(0,.036,0)),.042,st.joint==='lug'?jm:fm,g);
  for(const [s,a] of [[-1,.6],[1,.6+Math.PI]]){const e=BB.clone().add(V(Math.cos(a)*.17,s*.075,Math.sin(a)*.17));tube(BB.clone().add(V(0,s*.07,0)),e,.02,M.black,g);box(e.clone().add(V(0,s*.04,0)),[.1,.07,.022],M.black,g)}
  for(const ax of [RA,FA]){torus(ax,WR-.016,.016,M.tyre,g);torus(ax,WR-.03,.006,M.wall,g);torus(ax,WR-.034,.009,M.rim,g);tube(ax.clone().add(V(0,-.05,0)),ax.clone().add(V(0,.05,0)),.03,M.black,g);
   const sg=new THREE.BufferGeometry(),pts=[];for(let k=0;k<28;k++){const a=k/28*Math.PI*2,s=k%2?1:-1;pts.push(ax.x,s*.03,ax.z,ax.x+Math.cos(a)*(WR-.04),0,ax.z+Math.sin(a)*(WR-.04))}sg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.add(new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xB8BABD})))}
@@ -202,10 +218,18 @@ $('tRand').addEventListener('click',()=>{const pick=a=>a[Math.floor(Math.random(
 /* ---------- loop ---------- */
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?44:32;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(stage);size();
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(stage);
-rebuild();$('loading').remove();W.__nk={S,rebuild};
+rebuild();$('loading').remove();
+/* assembly intro: frame drops onto its wheels, then each clip-on snaps in */
+let intro=RM?null:performance.now();const KO=['bottle','pod','basket','rack'];
+if(intro){frame.position.z=.45;KO.forEach(k=>kitG[k].visible=false)}
+const easeB=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+const runIntro=()=>{if(!intro)return;const t=(performance.now()-intro)/1000;frame.position.z=.45*(1-easeB(Math.min(1,t/1.1)));
+ KO.forEach((k,i)=>{const u=Math.min(1,Math.max(0,(t-1.1-i*.22)/.4)),g=kitG[k];g.visible=u>0&&S.kit.includes(k);const e=1-Math.pow(1-u,3);g.position.copy(g.userData.n).multiplyScalar(.3*(1-e))});
+ if(t>2.4){frame.position.z=0;KO.forEach(k=>{kitG[k].visible=S.kit.includes(k);kitG[k].position.set(0,0,0)});intro=null}};W.__nk={S,rebuild};
 r.setAnimationLoop(()=>{if(!vis)return;
  if(fly){const k=Math.min(1,(performance.now()-fly.s)/(RM?1:900)),e=1-Math.pow(1-k,3);cam.position.lerpVectors(fly.p0,fly.p,e);ctl.target.lerpVectors(fly.t0,fly.t,e);if(k>=1)fly=null}
  if(Math.abs(pop-popT)>.001){pop+=(popT-pop)*(RM?1:.12);applyPop()}
+ runIntro();
  ctl.update();r.render(scene,cam)});
 
 /* ---------- loads section (first-pass beam model + clip hand calcs) ---------- */
@@ -217,3 +241,9 @@ fetch('data/frame_check.json').then(r=>r.json()).then(d=>{
  $('ctbl').innerHTML=d.clips.map(c=>`<tr><td>${esc(c.clip)}</td><td>${c.force_N} N</td><td>${c.moment_Nm} N·m</td><td><span class="ub"><i style="width:${Math.max(2,c.flank_util)}%"></i></span>${c.flank_MPa} MPa · ${c.flank_util}%</td><td>${c.pin_MPa} MPa · ${c.pin_util}%</td></tr>`).join('')}).catch(()=>{});
 
 D.querySelectorAll('[data-way]').forEach(b=>b.addEventListener('click',()=>{S.col={...WAYS[b.dataset.way]};applyCols();ui();save();$('build').scrollIntoView({behavior:RM?'auto':'smooth'});tab(1);toast('COLOURWAY LOADED: '+b.dataset.way.toUpperCase())}));
+
+/* light scenes */
+const fill=scene.children.find(o=>o.isHemisphereLight),lamp=new THREE.PointLight(0xffa040,0,3);lamp.position.set(.75,.95,.05);scene.add(lamp);
+const SC2={studio:{s:[0xffffff,1.6],h:.45,e:1,p:[2.5,4,2.5],g:.22,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
+D.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc,c=SC2[k];sun.color.set(c.s[0]);sun.intensity=c.s[1];fill.intensity=c.h;r.toneMappingExposure=c.e;sun.position.set(...c.p);ground.material.opacity=c.g;lamp.intensity=c.l;
+ stage.classList.toggle('golden',k==='golden');stage.classList.toggle('night',k==='night');D.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
