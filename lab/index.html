@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pattern + Tooling Lab · Henry Ortega · Tigre Studio</title>
-<meta name="description" content="Henry Ortega's footwear engineering lab: two study programs he built with Claude, one for bottom tooling and one for upper pattern engineering, with previews of his own work.">
+<meta name="description" content="Henry Ortega's footwear engineering lab: two study programs he built for himself, one for bottom tooling and one for upper pattern engineering, with interactive explainers and his PANTERA pattern case study.">
 <link rel="canonical" href="https://tigrestudiodesign.github.io/lab/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tigrestudiodesign.github.io/lab/">
@@ -22,36 +22,39 @@ html,body{margin:0;background:var(--ground);color:var(--ink)}
 body{font:16px/1.55 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+button{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 .grid-bg{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px}
 .mono{font:700 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
 h1,h2,h3{font-family:var(--font-head);font-weight:900;text-transform:uppercase;letter-spacing:-.025em;margin:0;line-height:.92}
 p{margin:0}
 .stripe{height:8px;display:flex}.stripe i{flex:1}
+.hot{color:var(--accent-text)}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--grid-line)}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font:900 15px var(--font-head);text-transform:uppercase;text-decoration:none;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;font:900 15px var(--font-head);text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .brand svg{width:20px;height:24px}
-.brand span{display:none}.brand{white-space:nowrap}.nav nav a,.tog,.cta{white-space:nowrap}
-.nav nav{margin-left:auto;display:flex;gap:4px}
-.nav nav a{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 10px;color:var(--ink-muted)}
+.nav nav{margin-left:auto;display:flex;gap:2px}
+.nav nav a{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 9px;color:var(--ink-muted);white-space:nowrap}
 .nav nav a:hover{color:var(--ink)}
-.tog{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 10px;cursor:pointer}
-.cta{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#0B0B0C;text-decoration:none;padding:9px 12px}
+.tog{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);background:none;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.cta{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#0B0B0C;text-decoration:none;padding:9px 12px;white-space:nowrap}
 
 /* hero */
-.hero{padding:72px 0 56px;border-bottom:2px solid var(--ink)}
-.hero .eb{color:var(--accent-text)}
-.hero h1{font-size:clamp(56px,10vw,132px);margin-top:14px}
+.hero{padding:64px 0 52px;border-bottom:2px solid var(--ink)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(54px,8.6vw,118px);margin-top:14px}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lede{max-width:62ch;font-size:19px;margin-top:22px}
+.hero .lede{max-width:56ch;font-size:18px;margin-top:22px}
 .hero .lede b{font-weight:700}
+.hero-fig{background:#0B0B0C;border:2px solid var(--ink);aspect-ratio:400/300;position:relative;overflow:hidden}
+.hero-fig svg{position:absolute;inset:0;width:100%;height:100%}
 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);margin-top:36px;background:var(--surface-raised)}
 .spec div{padding:16px 18px;border-left:1px solid var(--grid-line)}
 .spec div:first-child{border-left:0}
-.spec b{display:block;font:900 clamp(30px,4vw,48px)/1 var(--font-head);letter-spacing:-.03em}
+.spec b{display:block;font:900 clamp(28px,3.6vw,46px)/1 var(--font-head);letter-spacing:-.03em}
 .spec span{display:block;margin-top:6px;color:var(--ink-muted)}
 
 /* sections */
@@ -64,33 +67,60 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 /* schools */
 .schools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .school{border:2px solid var(--ink);background:var(--surface-raised);display:flex;flex-direction:column}
-.school .plate{background:#0B0B0C;color:#F2EEE6;aspect-ratio:16/8;position:relative;overflow:hidden}
-.school .plate svg{position:absolute;inset:0;width:100%;height:100%}
-.school .plate .no{position:absolute;left:18px;top:14px;font:700 12px var(--font-mono);letter-spacing:.12em;color:#F2EEE6;z-index:1}
-.school .plate .no b{color:var(--accent)}
+.plate{background:#0B0B0C;aspect-ratio:400/230;position:relative;overflow:hidden}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
 .school .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
 .school h3{font-size:34px}
 .school p{color:var(--ink-muted)}
-.topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.topics li{font:400 13px/1.35 var(--font-mono);padding:8px 0;border-top:1px dashed var(--grid-line)}
-.topics li::before{content:"■ ";color:var(--accent)}
+.levels{display:grid;gap:10px}
+.lvl{border-top:1px solid var(--grid-line);padding-top:10px}
+.lvl .mono{color:var(--accent-text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font:400 12px/1 var(--font-mono);padding:7px 8px;border:1px solid var(--grid-line);background:var(--ground)}
 .why{font-size:14px;border-left:4px solid var(--accent);padding:8px 12px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .private{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-top:auto}
+
+/* learning log */
+.log{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2px solid var(--ink);margin-top:20px;background:var(--surface-raised)}
+.log div{padding:16px;border-left:1px solid var(--grid-line)}
+.log div:first-child{border-left:0}
+.log b{display:block;font:900 20px/1 var(--font-head);text-transform:uppercase;margin:6px 0}
+.log p{font-size:13px;color:var(--ink-muted)}
+.log .now{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 
 /* walkthrough */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .step{border:1px solid var(--grid-line);background:var(--surface-raised);display:flex;flex-direction:column}
-.step .fig{background:#0B0B0C;aspect-ratio:16/10;position:relative}
+.step .fig{background:#0B0B0C;aspect-ratio:400/250;position:relative}
 .step .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .step .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
 .step .n{color:var(--accent-text)}
 .step h3{font-size:22px;letter-spacing:-.015em}
 .step p{font-size:15px;color:var(--ink-muted)}
 
+/* play */
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.widget{border:2px solid var(--ink);background:var(--surface-raised);display:flex;flex-direction:column}
+.widget .stage{background:#0B0B0C;aspect-ratio:400/260;position:relative;touch-action:none;user-select:none}
+.widget .stage svg{position:absolute;inset:0;width:100%;height:100%}
+.widget .ctl{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.widget h3{font-size:24px}
+.widget p{font-size:14px;color:var(--ink-muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button{font:700 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:none;padding:8px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+input[type=range]{width:100%;accent-color:#FF5A1F}
+.readout{font:700 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.info{min-height:44px;font-size:14px;border-left:4px solid var(--accent);padding:6px 10px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+
 /* pantera */
-.pan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
-.pan .hero-img{border:2px solid var(--ink);background:#fff}
-.pan .facts{display:grid;gap:0;border:2px solid var(--ink)}
+.pan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.tt{border:2px solid var(--ink);background:#fff;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
+.tt:active{cursor:grabbing}
+.tt img{width:100%;pointer-events:none}
+.tt .hint{position:absolute;left:12px;bottom:10px;font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:#0B0B0C;color:#F2EEE6;padding:6px 8px}
+.tt .deg{position:absolute;right:12px;bottom:10px;font:700 11px var(--font-mono);background:#FF5A1F;color:#0B0B0C;padding:6px 8px}
+.pan .facts{display:grid;border:2px solid var(--ink)}
 .pan .facts div{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border-top:1px solid var(--grid-line);font:400 13px var(--font-mono)}
 .pan .facts div:first-child{border-top:0}
 .pan .facts b{font-weight:700;text-align:right}
@@ -98,26 +128,27 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 .thumbs img{border:1px solid var(--grid-line);background:#fff}
 .btn{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border:2px solid var(--ink);text-decoration:none;margin-top:18px}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#0B0B0C}
+.checks{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;margin-top:14px}
+.checks i{aspect-ratio:1;background:#FF5A1F;opacity:.15;transition:opacity .25s}
+.checks i.on{opacity:1}
 
-/* method */
-.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--ink)}
+/* method + contact */
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink)}
 .method div{padding:20px;border-left:1px solid var(--grid-line);background:var(--surface-raised)}
 .method div:first-child{border-left:0}
 .method b{display:block;font:900 20px var(--font-head);text-transform:uppercase;margin:8px 0 6px}
 .method p{font-size:14px;color:var(--ink-muted)}
-
-/* contact */
 .contact{background:#0B0B0C;color:#F2EEE6;border-bottom:0}
 .contact h2{font-size:clamp(44px,7vw,96px)}
 .contact h2 em{font-style:normal;color:var(--accent)}
 .contact p{color:#bdb8ae;max-width:56ch;margin-top:18px;font-size:18px}
-.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.contact .row{margin-top:26px}
 .contact .btn{border-color:#F2EEE6;color:#F2EEE6;margin-top:0}
 .contact .btn.pri{color:#0B0B0C;border-color:var(--accent)}
 .fine{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#8c8c8c;margin-top:30px}
 
-@media(max-width:900px){.schools,.pan,.sh{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.method div:nth-child(3){border-left:0}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(3){border-left:0}.nav nav{display:none}}
-@media(max-width:600px){.wrap{padding:0 20px}.steps{grid-template-columns:1fr}.topics{grid-template-columns:1fr}section{padding:60px 0}}
+@media(max-width:960px){.hero-g,.schools,.pan,.sh,.play{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.method div:nth-child(3){border-left:0}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(3){border-left:0}.log{grid-template-columns:1fr 1fr}.nav nav{display:none}}
+@media(max-width:600px){.wrap{padding:0 20px}.steps{grid-template-columns:1fr}section{padding:60px 0}.log{grid-template-columns:1fr}.log div{border-left:0;border-top:1px solid var(--grid-line)}.cta{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -125,8 +156,8 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 <div class="stripe" aria-hidden="true"><i style="background:#58BFE6"></i><i style="background:#2D7BEF"></i><i style="background:#0138F8"></i><i style="background:#81176C"></i><i style="background:#E92100"></i><i style="background:#FCA000"></i><i style="background:#EE4100"></i><i style="background:#A30F47"></i><i style="background:#1C2FDA"></i><i style="background:#226BF1"></i><i style="background:#4DAEE8"></i></div>
 <header class="nav">
  <div class="wrap">
-  <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega<span>· PATTERN + TOOLING LAB</span></a>
-  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
+  <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega</a>
+  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#play">Play</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode">Paper / Ink</button>
   <a class="cta" href="tel:+19712170821">Call 971.217.0821</a>
  </div>
@@ -134,15 +165,20 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 
 <main>
 <section class="hero grid-bg">
+ <div class="wrap hero-g">
+  <div>
+   <p class="mono hot">// Tigre Studio · Footwear engineering lab · Beaverton, OR</p>
+   <h1>Pattern<em>+</em><br>Tooling lab</h1>
+   <p class="lede">For sixteen and a half years at Nike I wrote the manuals factories built from. Since August I have gone deeper into the two disciplines that decide whether a shoe can be made: <b>upper pattern engineering</b> and <b>bottom tooling</b>. I built a study program for each, and I work through them every week in Rhino 9 and Grasshopper. Below: what they cover, how the ideas work, and the shoes they produce.</p>
+  </div>
+  <div class="hero-fig" id="heroFig" role="img" aria-label="Running shoe cutaway: upper pattern pieces on top, midsole and outsole tooling below, with the parting line marked"></div>
+ </div>
  <div class="wrap">
-  <p class="mono eb">// Tigre Studio · Footwear engineering lab · Beaverton, OR</p>
-  <h1>Pattern<em>+</em><br>Tooling lab</h1>
-  <p class="lede">For sixteen years at Nike I wrote the manuals factories built from. Since August I have gone deeper into the two disciplines that decide whether a shoe can be made: <b>upper pattern engineering</b> and <b>bottom tooling</b>. I built a study program for each with Claude, and I work through them every week in Rhino 9 and Grasshopper. This page shows what they cover and the work they produce.</p>
   <div class="spec">
    <div><b>02</b><span class="mono">Self-built schools</span></div>
    <div><b>16.5</b><span class="mono">Years in Nike footwear</span></div>
    <div><b>19/19</b><span class="mono">PANTERA checks in tolerance</span></div>
-   <div><b>4 mo</b><span class="mono">Since Nike. Not one week off.</span></div>
+   <div><b>05</b><span class="mono">Interactive explainers below</span></div>
   </div>
  </div>
 </section>
@@ -151,43 +187,46 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
  <div class="wrap">
   <div class="sh">
    <div><span class="mono">01 · The schools</span><h2>Two schools I built for myself</h2></div>
-   <p>Each one is a private study site, organised from beginner to advanced, with step-by-step figure players and a topic index. The source material stays private. What I can show is what each one teaches and what I now make with it.</p>
+   <p>When I left Nike I didn't wait for someone to teach me the next thing. I built two study programs, one for the bottom of the shoe and one for the top, organised from beginner to advanced with step-by-step figure players. The source material stays private. What I can show is what each one covers and what I now make with it.</p>
   </div>
   <div class="schools">
    <article class="school">
-    <div class="plate" id="plateTL"><span class="no">SCHOOL <b>01</b> · BOTTOMS</span></div>
+    <div class="plate" id="plateTL"></div>
     <div class="body">
-     <p class="mono" style="color:var(--accent-text)">Tigre School of</p>
+     <p class="mono hot">School 01 · Bottoms</p>
      <h3>Tooling Engineering</h3>
-     <p>Footwear bottom tooling from the ground up: how a midsole, outsole or plate goes from a design file to a steel mold, a first shot and a full size run.</p>
-     <ul class="topics">
-      <li>The last as datum, bottom gauge line</li><li>Bottom unit anatomy</li>
-      <li>Mold design: cavity, parting line, vents</li><li>Draft angles and undercuts</li>
-      <li>Compression vs injection</li><li>Foam engineering and scaling ratios</li>
-      <li>Rubber outsoles, pods and flash</li><li>T0 / T1 sampling and corrections</li>
-      <li>Grading bottoms by size</li><li>The tooling package to the factory</li>
-     </ul>
+     <p>How a midsole, outsole or plate goes from a design file to a steel mold, a first shot and a full size run.</p>
+     <div class="levels">
+      <div class="lvl"><span class="mono">Level 1 · Foundations</span><div class="chips"><span>The last as datum</span><span>Bottom unit anatomy</span><span>Stack heights</span><span>Reading sections</span></div></div>
+      <div class="lvl"><span class="mono">Level 2 · Molds</span><div class="chips"><span>Parting lines</span><span>Draft angles</span><span>Undercuts + slides</span><span>Compression vs injection</span><span>Vents + heating</span></div></div>
+      <div class="lvl"><span class="mono">Level 3 · Production</span><div class="chips"><span>Foam scaling ratios</span><span>Rubber pods + flash</span><span>T0 / T1 corrections</span><span>Grading by size</span><span>The tooling package</span></div></div>
+     </div>
      <p class="why">Why it matters: one tooling decision, like how you handle an undercut, sets cost, lead time and the number of sample rounds.</p>
      <p class="private">Private study site · levels · topic index · video-first</p>
     </div>
    </article>
    <article class="school">
-    <div class="plate" id="platePT"><span class="no">SCHOOL <b>02</b> · UPPERS</span></div>
+    <div class="plate" id="platePT"></div>
     <div class="body">
-     <p class="mono" style="color:var(--accent-text)">Tigre School of</p>
+     <p class="mono hot">School 02 · Uppers</p>
      <h3>Pattern Engineering</h3>
-     <p>Upper pattern engineering by the classic method: from the last to the mean form, the standard, design lines and every part at size, ready to cut and stitch.</p>
-     <ul class="topics">
-      <li>Taping and copying the last</li><li>Mean form and the standard</li>
-      <li>Design lines and style sections</li><li>Lasting, seam and folding allowances</li>
-      <li>Linings and reinforcements</li><li>Parts at size, nesting</li>
-      <li>Grading through the size run</li><li>Pattern review and paper mock-ups</li>
-      <li>Basketball and high-top construction</li><li>Pattern geometry in Rhino + code</li>
-     </ul>
-     <p class="why">Why it matters: a pattern that is right on paper saves a sample round at the factory. PANTERA is the proof below.</p>
+     <p>The classic method: from the last to the mean form, the standard, design lines and every part at size, ready to cut and stitch.</p>
+     <div class="levels">
+      <div class="lvl"><span class="mono">Level 1 · The form</span><div class="chips"><span>Taping the last</span><span>Mean form</span><span>The standard</span><span>Key points + girths</span></div></div>
+      <div class="lvl"><span class="mono">Level 2 · Design</span><div class="chips"><span>Design lines</span><span>Style sections</span><span>Lasting allowance</span><span>Seam + folding allowance</span><span>Linings</span></div></div>
+      <div class="lvl"><span class="mono">Level 3 · Production</span><div class="chips"><span>Parts at size</span><span>Nesting</span><span>Grading the run</span><span>Paper mock-ups</span><span>Pattern in code</span></div></div>
+     </div>
+     <p class="why">Why it matters: a pattern that is right on paper saves a sample round at the factory. PANTERA, below, is the proof.</p>
      <p class="private">Private study site · English + Spanish · step players</p>
     </div>
    </article>
+  </div>
+  <div class="log" aria-label="Learning timeline since August 2026">
+   <div><span class="mono hot">Aug</span><b>Left Nike</b><p>After sixteen and a half years in footwear.</p></div>
+   <div><span class="mono hot">Sep</span><b>Tigre Studio</b><p>Opened the studio the next week.</p></div>
+   <div><span class="mono hot">Oct</span><b>Back to school</b><p>Master in Parametric Design at ControlMad.</p></div>
+   <div><span class="mono hot">Nov</span><b>Two schools</b><p>Tooling + pattern programs; PANTERA built.</p></div>
+   <div class="now"><span class="mono hot">Dec</span><b>This lab</b><p>Ready for the next team. Still learning every week.</p></div>
   </div>
  </div>
 </section>
@@ -196,21 +235,73 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
  <div class="wrap">
   <div class="sh">
    <div><span class="mono">02 · Applied</span><h2>Sketch → tooling</h2></div>
-   <p>The tooling school applied to my own running shoe sketches: a wave midsole, rubber pods and an exposed spine. Four sheets, no dimensions. The job is to turn intent into numbers, parts and processes. Nine steps, drawn here as I teach them to myself.</p>
+   <p>The tooling school applied to my own running shoe: a wave midsole, rubber pods and an exposed spine. Four sketches, no dimensions. The job is to turn intent into numbers, parts and processes. Nine steps, drawn the way I teach them to myself.</p>
   </div>
   <div class="steps" id="steps"></div>
  </div>
 </section>
 
-<section id="pantera">
+<section id="play">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">03 · Pattern proof</span><h2>PANTERA · BB-01</h2></div>
-   <p>The pattern school applied end to end: a basketball boot double standard and eleven parts at size, engineered in code on a 3D last, checked against the last and printed as a paper mock-up kit and a tech pack.</p>
+   <div><span class="mono">03 · Play</span><h2>Try the ideas</h2></div>
+   <p>Four of the ideas I study, built so you can poke at them. They are simplified on purpose; each one shows the decision an engineer has to make.</p>
+  </div>
+  <div class="play">
+   <article class="widget">
+    <div class="stage" id="wPattern"></div>
+    <div class="ctl">
+     <p class="mono hot">Pattern engineering</p>
+     <h3>Take the upper apart</h3>
+     <p>Tap a part to see what it does. Turn on allowances to see the material a pattern needs beyond the visible shoe.</p>
+     <div class="row seg" id="patSeg"><button type="button" aria-pressed="false" data-m="allow">Show allowances</button><button type="button" aria-pressed="false" data-m="flat">Flatten</button></div>
+     <div class="info" id="patInfo">Tap any part of the upper.</div>
+    </div>
+   </article>
+   <article class="widget">
+    <div class="stage" id="wMold"></div>
+    <div class="ctl">
+     <p class="mono hot">Tooling engineering</p>
+     <h3>Open the mold</h3>
+     <p>Drag to open the mold on section A–A. Then choose how to release the wave sidewall, which hooks the steel.</p>
+     <input type="range" id="moldOpen" min="0" max="100" value="0" aria-label="Open the mold">
+     <div class="row seg" id="moldSeg"><button type="button" aria-pressed="true" data-o="none">As sketched</button><button type="button" aria-pressed="false" data-o="split">A · Split + bond</button><button type="button" aria-pressed="false" data-o="slide">B · Side slides</button><button type="button" aria-pressed="false" data-o="flat">C · Flatten</button></div>
+     <div class="info" id="moldInfo">As sketched, the wave locks the part in the cavity: it will tear on demold.</div>
+    </div>
+   </article>
+   <article class="widget">
+    <div class="stage" id="wFoam"></div>
+    <div class="ctl">
+     <p class="mono hot">Foam engineering</p>
+     <h3>The mold is not the part size</h3>
+     <p>Injection foam grows after it leaves the mold. Set the expansion ratio and see how small the cavity has to be.</p>
+     <input type="range" id="foamR" min="100" max="170" value="150" aria-label="Expansion ratio">
+     <div class="readout" id="foamOut">Ratio 1.50 · cavity 67% of the part</div>
+    </div>
+   </article>
+   <article class="widget">
+    <div class="stage" id="wGrade"></div>
+    <div class="ctl">
+     <p class="mono hot">Grading</p>
+     <h3>Grade the size run</h3>
+     <p>US sizes step a third of an inch in length; width and girth grow less. That is why a grade is not a straight scale-up.</p>
+     <input type="range" id="gradeS" min="6" max="14" step="0.5" value="9" aria-label="US men's size">
+     <div class="readout" id="gradeOut">US 9 · base size</div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="pantera" class="grid-bg">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">04 · Pattern proof</span><h2>PANTERA<br>BB-01</h2></div>
+   <p>The pattern school applied end to end: a basketball boot double standard and eleven parts at size, engineered in code on a 3D last, wrapped back on the last to check, and printed as a paper mock-up kit and a tech pack. Drag the boot to turn it.</p>
   </div>
   <div class="pan">
    <div>
-    <img class="hero-img" src="../pantera/img/hero.webp" alt="PANTERA basketball boot pattern pieces shown on the 3D last" loading="lazy" width="1760" height="902">
+    <div class="tt" id="tt" tabindex="0" role="slider" aria-label="Rotate the PANTERA boot" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img id="tti" src="../pantera/img/tt00.webp" alt="The PANTERA pattern pieces wrapped on the last, turning" width="900" height="520"><span class="hint">Drag or use arrow keys</span><span class="deg" id="ttd">0°</span></div>
     <div class="thumbs">
      <img src="../pantera/img/pv/BB-01_Patterns_1to1_A3_thumb.webp" alt="1:1 pattern sheet" loading="lazy">
      <img src="../pantera/img/pv/BB-01_TechPack_PartsAtSize_thumb.webp" alt="Tech pack, parts at size" loading="lazy">
@@ -221,11 +312,12 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
     <div class="facts">
      <div><span>Method</span><b>Double standard, 17 steps</b></div>
      <div><span>Parts at size</span><b>11</b></div>
-     <div><span>Checks in tolerance</span><b>19 / 19</b></div>
      <div><span>Girth vs last</span><b>within 0.4 %</b></div>
      <div><span>Tools</span><b>Rhino 9 · Python with Claude</b></div>
      <div><span>Deliverables</span><b>Tech pack · review · mock-up kit</b></div>
+     <div><span>Checks in tolerance</span><b id="ckN">0 / 19</b></div>
     </div>
+    <div class="checks" id="checks" aria-hidden="true"></div>
     <a class="btn pri" href="../pantera/">Open the PANTERA case study →</a>
    </div>
   </div>
@@ -235,14 +327,14 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 <section>
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">04 · How I study</span><h2>Built like a factory manual</h2></div>
+   <div><span class="mono">05 · How I study</span><h2>Built like a factory manual</h2></div>
    <p>I learn the way I used to write manuals: one figure at a time, each step checkable, nothing hand-waved.</p>
   </div>
   <div class="method">
-   <div><span class="mono" style="color:var(--accent-text)">01</span><b>Source</b><p>Classic pattern texts and my own tooling class notes, read chapter by chapter.</p></div>
-   <div><span class="mono" style="color:var(--accent-text)">02</span><b>Rebuild</b><p>Every figure redrawn as a step-by-step player, so the order of operations is clear.</p></div>
-   <div><span class="mono" style="color:var(--accent-text)">03</span><b>Apply</b><p>Each chapter tried on a real last in Rhino 9 and Grasshopper, not just read.</p></div>
-   <div><span class="mono" style="color:var(--accent-text)">04</span><b>Prove</b><p>Checks against the last, tolerances, and a tech pack a factory could build from.</p></div>
+   <div><span class="mono hot">01</span><b>Source</b><p>Classic pattern texts and my own tooling notes, read chapter by chapter.</p></div>
+   <div><span class="mono hot">02</span><b>Rebuild</b><p>Every figure redrawn as a step player, so the order of operations is clear.</p></div>
+   <div><span class="mono hot">03</span><b>Apply</b><p>Each chapter tried on a real last in Rhino 9 and Grasshopper, not just read.</p></div>
+   <div><span class="mono hot">04</span><b>Prove</b><p>Checks against the last, tolerances, and a tech pack a factory could build from.</p></div>
   </div>
  </div>
 </section>
@@ -250,14 +342,14 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 <section class="contact" id="contact">
  <div class="wrap">
   <h2>Let's talk<br>pattern<em>+</em>tooling</h2>
-  <p>I am looking for a footwear developer, engineering or product creation role where pattern and tooling knowledge counts. A 15-minute call is all it takes: weekdays 1–4 PM Pacific, and I can start in 1–2 weeks.</p>
+  <p>I am looking for a footwear design, development or engineering role where pattern and tooling knowledge counts. A 15-minute call is all it takes: weekdays 1–4 PM Pacific, and I can start in 1–2 weeks.</p>
   <div class="row">
    <a class="btn pri" href="tel:+19712170821">Call 971.217.0821</a>
    <a class="btn" href="mailto:ortegatohenry@gmail.com">ortegatohenry@gmail.com</a>
    <a class="btn" href="https://www.linkedin.com/in/henryortega" target="_blank" rel="noopener">LinkedIn ↗</a>
    <a class="btn" href="../hire/#fw">Footwear portfolio →</a>
   </div>
-  <p class="fine">Henry Mauricio Ortega · Tigre Studio · Beaverton, OR · English / Español · Study sites and source material are private.</p>
+  <p class="fine">Henry Mauricio Ortega · Tigre Studio · Beaverton, OR · English / Español · Study sites and source material are private. Explainers are simplified for illustration.</p>
  </div>
 </section>
 </main>
@@ -266,54 +358,146 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 (function(){
 const R=document.documentElement;
 document.getElementById('tog').addEventListener('click',()=>{const n=R.dataset.theme==='dark'?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}});
-const NS='http://www.w3.org/2000/svg',A='#FF5A1F',W='#F2EEE6';
-function svg(){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 400 250');s.setAttribute('preserveAspectRatio','xMidYMid meet');s.setAttribute('aria-hidden','true');return s}
-function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function txt(s,x,y,t,c,anchor){const e=el('text',{x,y,fill:c||'#bdb8ae','font-family':'JetBrains Mono,ui-monospace,monospace','font-size':9,'letter-spacing':'.06em','text-anchor':anchor||'start'},s);e.textContent=t;return e}
-function grid(s){const g=el('g',{stroke:'#ffffff10','stroke-width':1},s);for(let x=0;x<=400;x+=20)el('line',{x1:x,y1:0,x2:x,y2:250},g);for(let y=0;y<=250;y+=20)el('line',{x1:0,y1:y,x2:400,y2:y},g)}
-const P=(a)=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
-/* last side profile shared by several figures */
-function lastPts(ox,oy,sc){const pts=[];for(let i=0;i<=60;i++){const u=i/60,x=ox+u*300*sc;const top=oy-(Math.sin(u*Math.PI*.85+.15)*70+ (u<.3?(.3-u)*120:0))*sc;pts.push([x,top])}return pts}
-function bottomPts(ox,oy,sc){const pts=[];for(let i=0;i<=60;i++){const u=i/60;pts.push([ox+u*300*sc,oy+ (u>.8?-(u-.8)*80:0)*sc - (u<.12?(.12-u)*60:0)*sc])}return pts}
 
+/* ---------- tiny SVG kit ---------- */
+const NS='http://www.w3.org/2000/svg',A='#FF5A1F',W='#F2EEE6',M='#8d8a84',BL='#58BFE6',GR='#3a3a3e';
+let uid=0;
+function svg(w,h){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w||400} ${h||250}`);s.setAttribute('aria-hidden','true');return s}
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,t,o={}){const e=el('text',{x,y,fill:o.c||'#bdb8ae','font-family':'JetBrains Mono,ui-monospace,monospace','font-size':o.s||8.5,'letter-spacing':'.06em','text-anchor':o.a||'start','font-weight':o.w||400},p);e.textContent=t;return e}
+function grid(s,w,h){const g=el('g',{stroke:'#ffffff0d','stroke-width':1},s);for(let x=0;x<=(w||400);x+=20)el('line',{x1:x,y1:0,x2:x,y2:h||250},g);for(let y=0;y<=(h||250);y+=20)el('line',{x1:0,y1:y,x2:w||400,y2:y},g)}
+function arrow(p,x1,y1,x2,y2,c){el('line',{x1,y1,x2,y2,stroke:c||W,'stroke-width':1.3},p);const a=Math.atan2(y2-y1,x2-x1),L=6;el('path',{d:`M${x2} ${y2}L${x2-L*Math.cos(a-.45)} ${y2-L*Math.sin(a-.45)}L${x2-L*Math.cos(a+.45)} ${y2-L*Math.sin(a+.45)}Z`,fill:c||W},p)}
+function clip(p,d){const id='c'+(++uid);const c=el('clipPath',{id},p);el('path',{d},c);return `url(#${id})`}
+function hatch(p,c){const id='h'+(++uid);const pt=el('pattern',{id,width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},p);el('line',{x1:0,y1:0,x2:0,y2:6,stroke:c||'#ffffff30','stroke-width':1.4},pt);return `url(#${id})`}
+
+/* ---------- shoe geometry (lateral view, toe right, 400 x 250 units) ---------- */
+const S={
+ upper:'M46 168C34 148 36 114 54 95C64 87 78 91 92 98C104 103 114 98 122 88C130 78 140 72 150 74C158 76 161 88 167 98C192 118 242 134 292 146C324 154 352 163 366 184L46 168Z',
+ last:'M50 166C40 146 42 116 58 100C66 93 76 92 88 96C110 103 130 88 146 82C160 78 170 94 182 104C214 124 258 136 300 147C330 155 354 165 364 183L50 166Z',
+ mid:'M40 168C120 171 250 176 330 180C352 181 366 184 370 190L367 198C354 202 341 203 330 203L57 203C44 203 35 195 35 184C35 176 37 171 40 168Z',
+ wave:'M37 184C70 178 90 196 120 190C150 184 170 198 200 192C230 186 250 199 282 194C310 190 330 199 368 194',
+ out:'M57 203L330 203C342 203 356 201 367 198L369 202C360 207 346 210 330 210L58 210C46 210 40 207 37 201C43 202 49 203 57 203Z',
+ plate:'M70 186C150 188 250 191 340 192'
+};
+/* pattern pieces (clipped to upper) */
+const PIECES=[
+ {k:'counter',n:'Heel counter',c:'#5b5b62',d:'M20 60L84 60C92 100 96 140 100 178L20 178Z',t:'Wraps the heel and locks it in place. Backed by a stiff counter insert on most running shoes.'},
+ {k:'quarter',n:'Quarter',c:'#8a8a90',d:'M84 60L230 60C226 100 234 140 252 190L100 178C96 140 92 100 84 60Z',t:'The side panel between heel and vamp. Carries the eyelets and most of the lacing load.'},
+ {k:'vamp',n:'Vamp',c:'#3d3d43',d:'M230 60L400 60L400 200L252 190C234 140 226 100 230 60Z',t:'Covers the forefoot and toes. It flexes with every step, so its edges are where seams fail first.'},
+ {k:'toecap',n:'Toe cap',c:'#26262b',d:'M318 120C328 150 336 170 346 196L400 200L400 120Z',t:'Abrasion layer over the toe. Its edge line is a design line that has to land on the same spot in every size.'},
+ {k:'eyestay',n:'Eyestay',c:'#FF5A1F',d:'M150 70C162 92 190 116 236 132L232 142C186 126 156 102 140 80Z',t:'Reinforcement along the throat where the laces pull. Placed and sized from the standard, not by eye.'},
+ {k:'tongue',n:'Tongue',c:'#b9b6af',d:'M118 92C128 66 150 60 160 72C164 82 166 92 172 102L146 110C136 104 126 98 118 92Z',t:'Sits under the laces. Its shape is cut from the mean form around the instep.'},
+ {k:'collar',n:'Collar',c:'#d8d4cc',d:'M40 108C52 88 70 86 92 96C104 101 114 96 122 86L124 96C114 108 100 110 88 104C70 96 56 100 46 118Z',t:'The padded opening. Its height and angle set how the heel feels on the first try-on.'}
+];
+function drawSole(g,o={}){
+ el('path',{d:S.mid,fill:o.midFill||'#e9e5dc',stroke:o.line||'#0B0B0C','stroke-width':1.2},g);
+ if(o.wave!==false)el('path',{d:S.wave,fill:'none',stroke:o.waveC||'#9a968e','stroke-width':1.2},g);
+ el('path',{d:S.out,fill:o.outFill||A,stroke:o.line||'#0B0B0C','stroke-width':1},g);
+}
+function drawUpper(g,o={}){
+ const cp=clip(g,S.upper);
+ const gg=el('g',{'clip-path':cp},g);
+ PIECES.forEach(p=>el('path',{d:p.d,fill:o.mono?'none':p.c,stroke:o.mono?W:'#0B0B0C','stroke-width':o.mono?1:.9,'data-k':p.k},gg));
+ el('path',{d:S.upper,fill:'none',stroke:o.edge||W,'stroke-width':1.4},g);
+ return gg;
+}
+
+/* ---------- hero ---------- */
+(function(){const s=svg(400,300);grid(s,400,300);
+ const g=el('g',{transform:'translate(0 20)'},s);
+ drawUpper(g);drawSole(g);
+ el('line',{x1:24,y1:203,x2:384,y2:203,stroke:A,'stroke-width':1.2,'stroke-dasharray':'6 4'},g);
+ txt(g,24,222,'PARTING LINE',{c:A});
+ [[150,74,'TONGUE',120,40],[200,112,'EYESTAY',230,60],[60,130,'COUNTER',22,60],[300,160,'VAMP',332,110],[200,186,'MIDSOLE',190,236],[300,207,'OUTSOLE POD',318,240]].forEach(([x,y,t,tx,ty])=>{el('line',{x1:x,y1:y,x2:tx,y2:ty+(ty>y?-8:4),stroke:'#ffffff70','stroke-width':.8},g);el('circle',{cx:x,cy:y,r:2.2,fill:A},g);txt(g,tx,ty,t,{c:W})});
+ txt(s,16,22,'PATTERN ABOVE · TOOLING BELOW',{c:'#8d8a84'});txt(s,384,22,'TS-RUN · LATERAL',{c:'#8d8a84',a:'end'});
+ document.getElementById('heroFig').appendChild(s)})();
+
+/* ---------- school plates ---------- */
+(function(){/* tooling: shoe with hatched midsole + section */
+ const s=svg(400,230);grid(s,400,230);const g=el('g',{transform:'translate(-6 -8) scale(.78)'},s);
+ el('path',{d:S.upper,fill:'#ffffff08',stroke:'#ffffff40','stroke-width':1},g);
+ el('path',{d:S.mid,fill:hatch(s,'#ffffff38'),stroke:W,'stroke-width':1.4},g);el('path',{d:S.wave,fill:'none',stroke:W,'stroke-width':1},g);
+ el('path',{d:S.out,fill:A},g);
+ el('line',{x1:150,y1:150,x2:150,y2:224,stroke:A,'stroke-width':1.2,'stroke-dasharray':'4 3'},g);txt(g,154,224,'A',{c:A,s:10,w:700});
+ /* section inset */
+ const x0=300,y0=60;el('rect',{x:x0-6,y:y0-14,width:100,height:120,fill:'#0B0B0C',stroke:'#ffffff30'},s);
+ el('path',{d:`M${x0+10} ${y0+20}C${x0+30} ${y0+28} ${x0+58} ${y0+28} ${x0+78} ${y0+20}L${x0+84} ${y0+64}L${x0+4} ${y0+64}Z`,fill:hatch(s,'#ffffff40'),stroke:W},s);
+ el('rect',{x:x0+4,y:y0+64,width:80,height:8,fill:A},s);
+ el('line',{x1:x0-2,y1:y0+46,x2:x0+92,y2:y0+46,stroke:A,'stroke-dasharray':'4 3'},s);
+ el('path',{d:`M${x0+4} ${y0+64}L${x0+10} ${y0+20}`,stroke:BL,'stroke-width':2},s);
+ txt(s,x0,y0-2,'SECTION A–A',{c:W});txt(s,x0,y0+90,'DRAFT 3° · PL',{c:BL});
+ txt(s,14,222,'SCHOOL 01 · BOTTOM UNIT · MOLD · DRAFT',{c:'#8d8a84'});
+ document.getElementById('plateTL').appendChild(s);
+ /* pattern: blueprint upper with design lines + flattened pieces */
+ const t=svg(400,230);grid(t,400,230);const h=el('g',{transform:'translate(-14 -18) scale(.8)'},t);
+ drawUpper(h,{mono:true,edge:W});
+ el('path',{d:S.mid,fill:'none',stroke:'#ffffff30'},h);
+ /* lasting allowance dashed */
+ el('path',{d:'M46 178C120 181 250 186 366 194',fill:'none',stroke:A,'stroke-dasharray':'5 3','stroke-width':1.2},h);
+ txt(h,250,200,'LASTING ALLOWANCE',{c:A});
+ /* flattened pieces on right */
+ const fx=292;[['VAMP','M0 0C30 -8 66 -2 86 20C70 30 30 34 0 28Z',0],['QUARTER','M0 0L60 -4C64 14 62 30 58 40L4 38Z',52],['COUNTER','M0 0C18 -6 34 -2 40 8L36 34L0 30Z',108]].forEach(([n,d,y],i)=>{const q=el('g',{transform:`translate(${fx} ${40+y})`},t);el('path',{d,fill:i==0?'#ffffff10':'none',stroke:i==1?A:W,'stroke-width':1.2},q);txt(q,0,-6,n,{c:i==1?A:'#bdb8ae'})});
+ txt(t,14,222,'SCHOOL 02 · DESIGN LINES · PARTS AT SIZE',{c:'#8d8a84'});
+ document.getElementById('platePT').appendChild(t);
+})();
+
+/* ---------- 9 step figures ---------- */
 const FIG={
- last(s){grid(s);const b=bottomPts(50,170,1);const t=lastPts(50,170,1);el('path',{d:P(t)+P(b.slice().reverse()).replace('M','L')+'Z',fill:'#ffffff0c',stroke:W,'stroke-width':1.5},s);
-  el('line',{x1:44,y1:172,x2:356,y2:150,stroke:A,'stroke-width':1.6,'stroke-dasharray':'6 4'},s);el('circle',{cx:56,cy:171,r:4,fill:A},s);el('circle',{cx:344,cy:151,r:4,fill:A},s);
-  txt(s,56,190,'HEEL CENTRE');txt(s,344,140,'TOE CENTRE',null,'end');txt(s,200,212,'BOTTOM GAUGE LINE = DATUM',A,'middle')},
- rhino(s){grid(s);const parts=[['MIDSOLE',60,120,280,46],['PLATE',90,104,200,10],['PODS',70,170,250,14]];
-  parts.forEach(([n,x,y,w,h],i)=>{el('rect',{x,y,width:w,height:h,rx:i==2?6:4,fill:i==1?A:'#ffffff10',stroke:i==1?A:W,'stroke-width':1.4},s);txt(s,x+w+8,y+h/2+3,n,i==1?A:null)});
-  for(let i=0;i<7;i++)el('rect',{x:80+i*34,y:172,width:24,height:10,rx:3,fill:A,opacity:.85},s);
-  txt(s,60,60,'ONE CLOSED SOLID PER TOOLED PART',W);txt(s,60,76,'SUBD → NURBS · BOOLEAN · DRAFT CHECK')},
- section(s){grid(s);el('path',{d:'M90 80 L310 80 L322 170 L78 170 Z',fill:'#ffffff0c',stroke:W,'stroke-width':1.5},s);
-  el('line',{x1:60,y1:125,x2:340,y2:125,stroke:A,'stroke-width':1.6,'stroke-dasharray':'7 5'},s);txt(s,340,118,'PARTING LINE',A,'end');
-  el('path',{d:'M90 80 L78 170',stroke:A,'stroke-width':2.4,fill:'none'},s);el('path',{d:'M90 80 L90 170',stroke:'#ffffff55','stroke-dasharray':'2 3'},s);txt(s,96,210,'DRAFT ON EVERY WALL');txt(s,200,60,'SECTION A–A · STACK HEIGHTS',W,'middle')},
- undercut(s){grid(s);let d='M50 150';for(let i=0;i<=60;i++){const x=50+i*5;d+=' L'+x+' '+(130-14*Math.sin(i/60*Math.PI*3))}el('path',{d,fill:'none',stroke:A,'stroke-width':2.4},s);
-  el('line',{x1:40,y1:130,x2:360,y2:130,stroke:'#ffffff40','stroke-dasharray':'4 4'},s);
-  [['A','SPLIT + BOND',70],['B','SIDE SLIDES',170],['C','FLATTEN THE WAVE',270]].forEach(([k,t,x])=>{el('rect',{x,y:172,width:90,height:40,fill:'#ffffff0a',stroke:W},s);txt(s,x+8,188,'OPTION '+k,A);txt(s,x+8,202,t)});
-  txt(s,200,60,'THE WAVE IS AN UNDERCUT',W,'middle')},
- mold(s){grid(s);el('rect',{x:70,y:50,width:260,height:60,fill:'#ffffff08',stroke:W},s);el('rect',{x:70,y:140,width:260,height:60,fill:'#ffffff08',stroke:W},s);
-  el('path',{d:'M110 140 Q200 112 290 140',fill:A,opacity:.85},s);el('line',{x1:60,y1:125,x2:340,y2:125,stroke:A,'stroke-dasharray':'7 5'},s);
-  [[86,58],[314,58],[86,192],[314,192]].forEach(p=>el('circle',{cx:p[0],cy:p[1],r:4,fill:'none',stroke:W},s));
-  for(let i=0;i<6;i++)el('circle',{cx:110+i*36,cy:170,r:3,fill:'#58BFE6'},s);
-  txt(s,74,44,'TOP PLATE');txt(s,74,216,'CAVITY PLATE · HEATING');txt(s,200,135,'CAVITY = YOUR CAD',A,'middle')},
- midsole(s){grid(s);el('rect',{x:70,y:110,width:120,height:40,rx:8,fill:'#ffffff10',stroke:W},s);el('rect',{x:220,y:98,width:150,height:64,rx:10,fill:A,opacity:.85},s);
-  el('path',{d:'M195 130 L215 130',stroke:W,'stroke-width':1.5},s);el('path',{d:'M209 125 L215 130 L209 135',stroke:W,fill:'none'},s);
-  txt(s,70,100,'CAVITY');txt(s,220,88,'PART AFTER EXPANSION',A);txt(s,200,200,'CAD AT FINAL SIZE · FACTORY SCALES THE CAVITY',W,'middle');txt(s,200,216,'ASK: FOAM · ASKER C · RATIO · SHRINK',null,'middle')},
- outsole(s){grid(s);el('rect',{x:60,y:60,width:280,height:130,fill:'#ffffff08',stroke:W},s);
-  const pods=[[80,80,60,30],[150,80,50,40],[210,80,70,26],[290,80,34,50],[80,124,90,36],[180,130,60,40],[250,140,74,34]];pods.forEach(p=>el('rect',{x:p[0],y:p[1],width:p[2],height:p[3],rx:6,fill:A,opacity:.85},s));
-  txt(s,60,52,'NEST ALL PODS IN ONE PLATE');txt(s,200,214,'LESS FLASH · LESS WASTE · WATCH THIN LANDS',W,'middle')},
- grade(s){grid(s);const st=['T0','T1','T2','CONFIRM','GRADE','PROD'];st.forEach((t,i)=>{const x=50+i*60;el('circle',{cx:x,cy:120,r:i==4?10:7,fill:i==4?A:'#0B0B0C',stroke:i==4?A:W,'stroke-width':1.6},s);txt(s,x,146,t,i==4?A:null,'middle');if(i)el('line',{x1:x-53,y1:120,x2:x-8,y2:120,stroke:'#ffffff55'},s)});
-  for(let i=0;i<5;i++)el('rect',{x:110+i*36,y:170,width:20+i*4,height:16+i*2,rx:3,fill:'none',stroke:A},s);txt(s,200,70,'SIGN OFF ONE SIZE. THEN GRADE.',W,'middle')},
- pkg(s){grid(s);[['3D','STEP / IGES, LAST COORDS'],['2D','SECTIONS · DRAFT · LOGOS'],['MAT','ASKER C · SHORE A · PANTONE'],['RUN','SIZES · SHARED TOOLS']].forEach(([k,t],i)=>{const y=50+i*40;el('rect',{x:70,y,width:260,height:30,fill:'#ffffff0a',stroke:W},s);el('rect',{x:70,y,width:46,height:30,fill:A},s);txt(s,93,y+19,k,'#0B0B0C','middle');txt(s,126,y+19,t)})}
+ last(s){grid(s);const g=el('g',{transform:'translate(0 2)'},s);
+  el('path',{d:S.last,fill:'#e9e5dc',stroke:W,'stroke-width':1.2},g);
+  el('path',{d:'M50 166C150 170 260 175 364 183',fill:'none',stroke:'#0B0B0C','stroke-width':1},g);
+  el('line',{x1:44,y1:170,x2:370,y2:188,stroke:A,'stroke-width':1.6,'stroke-dasharray':'6 4'},g);
+  el('circle',{cx:56,cy:170,r:4,fill:A},g);el('circle',{cx:360,cy:186,r:4,fill:A},g);
+  txt(g,56,190,'HEEL CENTRE');txt(g,360,206,'TOE CENTRE',{a:'end'});txt(g,200,224,'BOTTOM GAUGE LINE = DATUM',{c:A,a:'middle'});
+  txt(g,200,40,'EVERYTHING HANGS OFF THE LAST',{c:W,a:'middle'})},
+ rhino(s){grid(s);[['MIDSOLE',-96,S.mid,'#e9e5dc'],['PLATE',-48,null,BL],['OUTSOLE',-8,S.out,A]].forEach(([n,dy,d,c])=>{const g=el('g',{transform:`translate(0 ${dy})`},s);
+   if(d)el('path',{d,fill:c==A?A:'#ffffff14',stroke:c==A?A:W,'stroke-width':1.2},g);else el('path',{d:'M70 184C150 186 250 189 340 190L340 194C250 193 150 190 70 188Z',fill:BL},g);
+   if(n=='MIDSOLE')el('path',{d:S.wave,fill:'none',stroke:W,'stroke-width':.8},g);
+   txt(g,30,n=='OUTSOLE'?222:n=='PLATE'?200:164,n,{c:c==A?A:c==BL?BL:W})});
+  [[200,118,200,136],[200,150,200,184]].forEach(a=>arrow(s,...a,'#ffffff70'));
+  txt(s,20,30,'ONE CLOSED SOLID PER TOOLED PART',{c:W});txt(s,20,44,'SUBD → NURBS · BOOLEAN · DRAFT CHECK')},
+ section(s){grid(s);const g=el('g',{transform:'translate(6 4) scale(.45)'},s);el('path',{d:S.upper,fill:'#ffffff10',stroke:'#ffffff40'},g);drawSole(g,{midFill:'#ffffff20',line:W});el('line',{x1:150,y1:150,x2:150,y2:222,stroke:A,'stroke-width':2,'stroke-dasharray':'5 3'},g);
+  const x=200,y=70;el('path',{d:`M${x+20} ${y+40}C${x+70} ${y+56} ${x+120} ${y+56} ${x+170} ${y+40}L${x+182} ${y+120}L${x+8} ${y+120}Z`,fill:hatch(s,'#ffffff40'),stroke:W,'stroke-width':1.4},s);
+  el('rect',{x:x+8,y:y+120,width:174,height:12,fill:A},s);
+  el('path',{d:`M${x+8} ${y+120}L${x+20} ${y+40}`,stroke:BL,'stroke-width':2.4},s);el('path',{d:`M${x+182} ${y+120}L${x+170} ${y+40}`,stroke:BL,'stroke-width':2.4},s);
+  el('line',{x1:x-10,y1:y+92,x2:x+200,y2:y+92,stroke:A,'stroke-dasharray':'6 4'},s);txt(s,x+200,y+86,'PL',{c:A,a:'end'});
+  arrow(s,x+60,y+30,x+60,y+52,W);txt(s,x+64,y+30,'STACK');txt(s,x,y+156,'SECTION A–A · DRAFT ON EVERY WALL',{c:BL});txt(s,20,140,'CUT IT BEFORE',{c:W});txt(s,20,154,'STEEL IS CUT',{c:W})},
+ undercut(s){grid(s);const g=el('g',{transform:'translate(0 -40)'},s);drawSole(g,{midFill:'#ffffff1a',line:W,waveC:A});
+  /* pockets */
+  [[104,192],[184,194],[266,196]].forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:9,fill:'none',stroke:'#E92100','stroke-width':1.6},g)});
+  arrow(g,388,170,388,140,W);arrow(g,388,214,388,240,W);txt(g,382,134,'DIE PULL',{a:'end'});
+  [['A','SPLIT + BOND',20],['B','SIDE SLIDES',150],['C','FLATTEN',280]].forEach(([k,t,x])=>{el('rect',{x,y:200,width:110,height:34,fill:'#ffffff0a',stroke:W},s);txt(s,x+8,214,'OPTION '+k,{c:A});txt(s,x+8,227,t)});
+  txt(s,20,30,'THE WAVE HOOKS THE STEEL',{c:W})},
+ mold(s){grid(s);
+  el('rect',{x:40,y:40,width:320,height:62,fill:'#2a2a2e',stroke:W},s);el('rect',{x:40,y:128,width:320,height:72,fill:'#2a2a2e',stroke:W},s);
+  const g=el('g',{transform:'translate(14 -46) scale(.92)'},s);el('path',{d:S.mid,fill:A,opacity:.9},g);
+  el('line',{x1:30,y1:115,x2:370,y2:115,stroke:A,'stroke-dasharray':'7 5'},s);txt(s,368,111,'PARTING LINE',{c:A,a:'end'});
+  [[56,52],[344,52],[56,188],[344,188]].forEach(p=>el('circle',{cx:p[0],cy:p[1],r:5,fill:'none',stroke:W,'stroke-width':1.4},s));
+  for(let i=0;i<7;i++)el('circle',{cx:80+i*40,cy:185,r:3.5,fill:BL},s);for(let i=0;i<9;i++)el('line',{x1:72+i*32,y1:128,x2:72+i*32,y2:134,stroke:W},s);
+  txt(s,44,34,'TOP PLATE');txt(s,44,214,'CAVITY PLATE · HEATING CHANNELS',{c:BL});txt(s,250,214,'GUIDE PINS · VENTS')},
+ midsole(s){grid(s);const a=el('g',{transform:'translate(4 32) scale(.45)'},s);el('path',{d:S.mid,fill:'#ffffff14',stroke:W,'stroke-width':2.4,'stroke-dasharray':'6 4'},a);
+  const big=el('g',{transform:'translate(186 6) scale(.56)'},s);el('path',{d:S.mid,fill:A,opacity:.9},big);
+  arrow(s,170,118,198,118,W);txt(s,20,96,'CAVITY',{c:W});txt(s,206,90,'PART AFTER EXPANSION',{c:A});
+  txt(s,20,30,'THE MOLD IS NOT THE PART SIZE',{c:W});
+  txt(s,200,196,'CAD AT FINAL SIZE · FACTORY SCALES THE CAVITY',{c:W,a:'middle'});txt(s,200,212,'ASK: FOAM · ASKER C · RATIO · SHRINK',{a:'middle'})},
+ outsole(s){grid(s);const fp='M60 125C60 95 90 82 130 84C170 86 200 70 260 66C320 62 360 90 360 125C360 160 320 186 260 182C200 178 170 164 130 166C90 168 60 155 60 125Z';
+  el('path',{d:fp,fill:'#ffffff0a',stroke:W,'stroke-width':1.4},s);const cp=clip(s,fp);const g=el('g',{'clip-path':cp},s);
+  [[70,100,40,22],[70,130,40,24],[118,96,30,26],[118,128,30,30],[160,82,46,30],[160,118,46,24],[160,148,46,24],[214,72,40,34],[214,112,40,28],[214,146,40,32],[262,68,44,36],[262,110,44,30],[262,146,44,34],[312,80,40,44],[312,130,40,44]].forEach(([x,y,w,h])=>el('rect',{x,y,width:w,height:h,rx:6,fill:A,opacity:.9},g));
+  txt(s,20,30,'BOTTOM VIEW · NEST ALL PODS IN ONE PLATE',{c:W});txt(s,200,214,'LESS FLASH · LESS WASTE · WATCH THIN LANDS',{a:'middle'})},
+ grade(s){grid(s);const st=['T0','T1','T2','CONFIRM','GRADE','PROD'];st.forEach((t,i)=>{const x=46+i*62;el('circle',{cx:x,cy:40,r:i==4?9:6,fill:i==4?A:'#0B0B0C',stroke:i==4?A:W,'stroke-width':1.6},s);txt(s,x,62,t,{c:i==4?A:'#bdb8ae',a:'middle'});if(i)el('line',{x1:x-56,y1:40,x2:x-7,y2:40,stroke:'#ffffff55'},s)});
+  const fp='M0 0C0 -16 14 -24 34 -23C60 -22 74 -32 108 -34C146 -36 170 -20 170 0C170 20 146 34 108 32C74 30 60 22 34 23C14 24 0 16 0 0Z';
+  for(let i=4;i>=0;i--){const kx=1+i*.06,ky=1+i*.025;el('path',{d:fp,transform:`translate(200 140) scale(${kx} ${ky}) translate(-85 0)`,fill:i==2?A:'none',stroke:i==2?A:W,'stroke-width':1.2/kx,opacity:i==2?.9:.75},s)}
+  txt(s,20,220,'NESTED SIZE RUN · LENGTH GROWS FASTER THAN WIDTH',{c:W});txt(s,20,234,'SIGN OFF ONE SIZE · THEN MODEL EVERY SIZE')},
+ pkg(s){grid(s);[['3D','STEP / IGES AT FINAL SIZE, LAST COORDS'],['2D','SECTIONS · DRAFT · LOGO INSERTS'],['MAT','ASKER C · SHORE A · PANTONE'],['RUN','SIZE RUN · SHARED TOOLS · HALF SIZES']].forEach(([k,t],i)=>{const y=40+i*44;el('rect',{x:40,y,width:320,height:34,fill:'#ffffff0a',stroke:W},s);el('rect',{x:40,y,width:52,height:34,fill:A},s);txt(s,66,y+21,k,{c:'#0B0B0C',a:'middle',w:700});txt(s,104,y+21,t)})}
 };
 const STEPS=[
  ['last','Start from the last','Every tooling file hangs off the last. Confirm the bottom, set the gauge line heel centre to toe centre, then build.'],
- ['rhino','Build in Rhino','Midsole, plate and each rubber pod as separate closed solids at final size. SubD for the wave, converted to NURBS, draft checked.'],
+ ['rhino','Build in Rhino','Midsole, plate and outsole as separate closed solids at final size. SubD for the wave, converted to NURBS, draft checked.'],
  ['section','Cut the sections','Stack heights, wall thickness and the parting line on paper before steel is cut. Draft on every wall.'],
- ['undercut','Make the big decision','The wave sidewall is an undercut. Split and bond, side slides, or flatten it: one choice drives cost, time and sample rounds.'],
+ ['undercut','Make the big decision','The wave sidewall hooks the steel. Split and bond, side slides, or flatten it: one choice drives cost, time and sample rounds.'],
  ['mold','Know the mold','Your CAD becomes the cavity. Plates, pins, vents and heating are the mold maker’s, but your parting line and draft decide whether it works.'],
  ['midsole','Scale the foam right','Send CAD at final size; the factory scales the cavity by its own expansion or compression ratio. Ask for foam, hardness, ratio and shrink.'],
- ['outsole','Plan the rubber','Nest the pods in one plate, keep the gauge consistent, and protect thin rubber between perforations from tearing at demold.'],
+ ['outsole','Plan the rubber','Nest the pods in one plate, keep the gauge consistent, and protect thin rubber between pods from tearing at demold.'],
  ['grade','Sample, then grade','T0 and T1 shots, corrections cut into the tool, scan against CAD, sign off one size, then model every size, not a straight scale-up.'],
  ['pkg','Send the package','3D at final size, 2D spec drawings, materials and the size run: the same structure as my PANTERA tech pack, adapted for bottoms.']
 ];
@@ -321,17 +505,115 @@ const host=document.getElementById('steps');
 STEPS.forEach(([k,t,d],i)=>{const a=document.createElement('article');a.className='step';
  a.innerHTML='<div class="fig"></div><div class="b"><span class="mono n">Step '+String(i+1).padStart(2,'0')+'</span><h3>'+t+'</h3><p>'+d+'</p></div>';
  const s=svg();FIG[k](s);a.querySelector('.fig').appendChild(s);host.appendChild(a)});
-/* school plates */
-const tl=svg();grid(tl);const top=[],bot=[];for(let i=0;i<=60;i++){const x=40+i*5.3,u=i/60;top.push([x,96-(u>.7?(u-.7)*55:0)]);bot.push([x,150+8*Math.sin(u*Math.PI)-(u>.75?(u-.75)*60:0)])}
-el('path',{d:P(top)+P(bot.slice().reverse()).replace('M','L')+'Z',fill:'#ffffff0d',stroke:W,'stroke-width':1.4},tl);
-for(let i=2;i<58;i+=4){const p=bot[i];el('rect',{x:p[0]-5,y:p[1],width:10,height:12,rx:1.5,fill:A},tl)}
-el('line',{x1:22,y1:124,x2:378,y2:124,stroke:A,'stroke-width':1.3,'stroke-dasharray':'7 5'},tl);txt(tl,380,116,'PARTING LINE',A,'end');txt(tl,22,236,'SECTION A–A · MOLD · DRAFT 3°');
-document.getElementById('plateTL').prepend(tl);
-const pt=svg();grid(pt);const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=1+.17*Math.cos(2*a)-.07*Math.cos(3*a);pts.push([200+140*r*Math.cos(a),125+78*r*Math.sin(a)*(Math.sin(a)>0?1.04:.86)])}
-const off=pts.map(p=>{const vx=p[0]-200,vy=p[1]-125,L=Math.hypot(vx,vy);return[p[0]+vx/L*9,p[1]+vy/L*9]});
-el('path',{d:P(pts)+'Z',fill:'#ffffff08',stroke:W,'stroke-width':1.5},pt);el('path',{d:P(off)+'Z',fill:'none',stroke:A,'stroke-width':1.2,'stroke-dasharray':'5 4'},pt);
-el('path',{d:'M102 108 Q200 58 300 102',fill:'none',stroke:'#ffffff88'},pt);[14,36,60,84,106].forEach(i=>el('line',{x1:pts[i][0],y1:pts[i][1],x2:off[i][0],y2:off[i][1],stroke:A,'stroke-width':2.4},pt));
-txt(pt,22,236,'MEAN FORM · SEAM ALLOWANCE · DESIGN LINE');document.getElementById('platePT').prepend(pt);
+
+/* ---------- widget 1: pattern explorer ---------- */
+(function(){const st=document.getElementById('wPattern'),info=document.getElementById('patInfo');
+ const s=svg(400,260);grid(s,400,260);st.appendChild(s);
+ const root=el('g',{transform:'translate(0 14)'},s);
+ const allowG=el('g',{opacity:0,style:'transition:opacity .3s'},root);
+ el('path',{d:'M46 168C34 148 36 114 54 95',fill:'none'},allowG);
+ el('path',{d:'M40 182C120 186 250 191 372 200',fill:'none',stroke:A,'stroke-width':1.4,'stroke-dasharray':'6 4'},allowG);
+ el('path',{d:'M226 58C222 100 230 142 250 194',fill:'none',stroke:BL,'stroke-width':1.2,'stroke-dasharray':'3 3',transform:'translate(-6 0)'},allowG);
+ txt(allowG,300,214,'LASTING ALLOWANCE ~15 MM',{c:A});txt(allowG,170,40,'SEAM ALLOWANCE (UNDERLAP)',{c:BL});
+ const sole=el('g',{style:'transition:opacity .4s'},root);drawSole(sole,{midFill:'#2a2a2e',line:'#55555a',outFill:'#55555a',waveC:'#55555a'});
+ const cp=clip(root,S.upper);const pg=el('g',{},root);
+ const flatOff={counter:[-28,18],quarter:[-4,30],vamp:[40,42],toecap:[66,66],eyestay:[34,-30],tongue:[-6,-36],collar:[-30,-32]};
+ const nodes={};
+ const loose=el('g',{},root);
+ PIECES.forEach(p=>{const wrap=el('g',{style:'transition:transform .5s'},pg);const e=el('path',{d:p.d,fill:p.c,stroke:'#0B0B0C','stroke-width':1,'clip-path':cp,style:'cursor:pointer;transition:filter .2s',tabindex:0,role:'button','aria-label':p.n},wrap);e._w=wrap;nodes[p.k]=e;
+  const f=()=>{Object.values(nodes).forEach(n=>n.style.filter='');e.style.filter='brightness(1.35) drop-shadow(0 0 3px #FF5A1F)';info.innerHTML='<b>'+p.n+'.</b> '+p.t};
+  e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}})});
+ const edge=el('path',{d:S.upper,fill:'none',stroke:W,'stroke-width':1.4,style:'transition:opacity .4s'},root);
+ txt(s,16,20,'LATERAL · TAP A PART',{c:'#8d8a84'});
+ let flat=false;
+ document.getElementById('patSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+  if(b.dataset.m==='allow')allowG.setAttribute('opacity',on?1:0);
+  if(b.dataset.m==='flat'){flat=on;edge.style.opacity=flat?0:1;sole.style.opacity=flat?.15:1;
+   PIECES.forEach(p=>{const [dx,dy]=flatOff[p.k];nodes[p.k]._w.style.transform=flat?`translate(${dx}px,${dy}px)`:''});
+   info.innerHTML=flat?'<b>Flattened.</b> Each part pulled off the form. A real pattern also adds allowances where parts overlap and fold under the last.':'Tap any part of the upper.'}
+ })})();
+
+/* ---------- widget 2: mold section ---------- */
+(function(){const st=document.getElementById('wMold'),info=document.getElementById('moldInfo'),rg=document.getElementById('moldOpen');
+ const s=svg(400,260);grid(s,400,260);st.appendChild(s);const H=hatch(s,'#ffffff22');
+ let opt='none';const layer=el('g',{},s);
+ function walls(mode){const Lp=[],Rp=[];for(let i=0;i<=20;i++){const y=96+i*4,d=(y-96)*0.1,off=mode==='flat'?0:Math.sin(i/20*Math.PI*2)*9;Lp.push([110+d-off,y]);Rp.push([290-d+off,y])}return[Lp,Rp]}
+ const J=a=>a.map(p=>p[0].toFixed(1)+' '+p[1]).join(' L');
+ function draw(){layer.innerHTML='';const o=+rg.value/100,[Lp,Rp]=walls(opt);
+  const lift=o*60,drop=o*14,sl=opt==='slide'?o*44:0;
+  const partD='M'+J(Lp)+' L'+J(Rp.slice().reverse())+'Z';
+  const pocket='M60 96 L'+J(Lp)+' L'+J(Rp.slice().reverse())+' L340 96 L340 214 L60 214Z';
+  const cavG=el('g',{transform:`translate(0 ${drop})`},layer);
+  el('path',{d:opt==='slide'?'M60 96L70 96L70 176L330 176L330 96L340 96L340 214L60 214Z':pocket,fill:H,stroke:W,'stroke-width':1.4},cavG);
+  txt(cavG,66,208,'CAVITY PLATE',{c:W});
+  if(opt==='slide'){[[-1,'M70 96 L'+J(Lp)+' L70 176Z'],[1,'M330 96 L'+J(Rp)+' L330 176Z']].forEach(([d,pd])=>{const g=el('g',{transform:`translate(${d*sl} ${drop})`},layer);el('path',{d:pd,fill:'#3a3a3e',stroke:BL,'stroke-width':1.4},g);txt(g,d<0?74:300,172,'SLIDE',{c:BL})})}
+  /* part: stays in the cavity when locked, otherwise lifts free after the plates clear */
+  const free=opt!=='none'&&(opt!=='slide'||sl>30);const partLift=free?Math.max(0,o-.4)/.6*36:0;
+  const pg=el('g',{transform:`translate(0 ${drop-partLift})`},layer);
+  el('path',{d:partD,fill:A,opacity:.94},pg);
+  if(opt==='split'){el('line',{x1:104,y1:136,x2:296,y2:136,stroke:'#0B0B0C','stroke-width':2,'stroke-dasharray':'5 3'},pg);txt(pg,200,132,'BOND LINE',{c:'#0B0B0C',a:'middle',w:700})}
+  const tg=el('g',{transform:`translate(0 ${-lift})`},layer);el('rect',{x:60,y:50,width:280,height:46,fill:H,stroke:W,'stroke-width':1.4},tg);txt(tg,66,64,'TOP PLATE',{c:W});
+  el('line',{x1:40,y1:96,x2:360,y2:96,stroke:A,'stroke-dasharray':'6 4',opacity:.5},layer);txt(layer,358,92,'PL',{c:A,a:'end'});
+  txt(layer,16,252,'SECTION A–A · MIDSOLE MOLD',{c:'#8d8a84'});
+  if(opt==='none'&&o>.15){[[Lp[5],Lp[15]],[Rp[5],Rp[15]]].flat().forEach(p=>el('circle',{cx:p[0],cy:p[1]+drop,r:7,fill:'none',stroke:'#E92100','stroke-width':2},layer))}
+  const m={none:o>.15?'<b>Locked.</b> The wave pockets hook the cavity steel. Pulling now tears the foam.':'As sketched, the wave locks the part in the cavity: it will tear on demold.',
+   split:'<b>Split + bond.</b> Two simple parts with straight draft, bonded after molding. Cheapest tool, one extra process step.',
+   slide:'<b>Side slides.</b> Steel blocks move out sideways before the part comes out. Keeps the wave, adds tool cost and cycle time.',
+   flat:'<b>Flatten.</b> Redesign the wave so it no longer hooks. Simplest tooling, but it changes the design: a conversation with the designer.'};
+  info.innerHTML=m[opt]}
+ rg.addEventListener('input',draw);
+ document.getElementById('moldSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));opt=b.dataset.o;draw()});
+ draw()})();
+
+/* ---------- widget 3: foam scaling ---------- */
+(function(){const st=document.getElementById('wFoam'),r=document.getElementById('foamR'),out=document.getElementById('foamOut');
+ const s=svg(400,260);grid(s,400,260);st.appendChild(s);
+ const g=el('g',{},s);
+ function draw(){g.innerHTML='';const k=+r.value/100,c=1/k;
+  const part=el('g',{transform:'translate(0 -40)'},g);el('path',{d:S.mid,fill:A,opacity:.85},part);el('path',{d:S.wave,fill:'none',stroke:'#0B0B0C'},part);
+  /* cavity scaled about part centre (200,186) */
+  const cav=el('g',{transform:`translate(0 -40) translate(200 186) scale(${c}) translate(-200 -186)`},g);
+  el('path',{d:S.mid,fill:'#0B0B0Cb0',stroke:W,'stroke-width':1.6/c,'stroke-dasharray':`${5/c} ${3/c}`},cav);
+  txt(g,200,206,'CAVITY (DASHED) → PART (ORANGE)',{c:W,a:'middle'});
+  const L=Math.round(300*c);txt(g,200,226,`PART 300 MM · CAVITY ${L} MM`,{c:A,a:'middle'});
+  txt(g,16,20,'INJECTION FOAM · LATERAL',{c:'#8d8a84'});
+  out.textContent=`Ratio ${k.toFixed(2)} · cavity ${Math.round(c*100)}% of the part`}
+ r.addEventListener('input',draw);draw()})();
+
+/* ---------- widget 4: grading ---------- */
+(function(){const st=document.getElementById('wGrade'),r=document.getElementById('gradeS'),out=document.getElementById('gradeOut');
+ const s=svg(400,260);grid(s,400,260);st.appendChild(s);
+ const fp='M0 0C0 -16 14 -24 34 -23C60 -22 74 -32 108 -34C146 -36 170 -20 170 0C170 20 146 34 108 32C74 30 60 22 34 23C14 24 0 16 0 0Z'; /* footprint 170 long */
+ const g=el('g',{},s);
+ function draw(){g.innerHTML='';const sz=+r.value,ds=sz-9;
+  const len=273+ds*8.47, wid=100+ds*0.33*6.35*0.6;
+  const kx=len/273, ky=1+ds*0.012;
+  const base=el('g',{transform:'translate(115 130) scale(1.25)'},g);el('path',{d:fp,fill:'none',stroke:'#ffffff40','stroke-width':1,'stroke-dasharray':'4 3'},base);
+  const cur=el('g',{transform:`translate(115 130) scale(${1.25*kx} ${1.25*ky})`},g);el('path',{d:fp,fill:A,opacity:.85,stroke:A,'stroke-width':.8},cur);
+  /* uniform comparison */
+  const uni=el('g',{transform:`translate(115 130) scale(${1.25*kx})`},g);el('path',{d:fp,fill:'none',stroke:BL,'stroke-width':1/kx,opacity:Math.abs(ds)>.4?1:0},uni);
+  txt(g,16,20,'BOTTOM VIEW · US MEN',{c:'#8d8a84'});
+  txt(g,16,236,`LENGTH ${len.toFixed(0)} MM`,{c:W});txt(g,150,236,`BALL GIRTH +${(ds*6.35*0.75).toFixed(1)} MM`,{c:W});
+  txt(g,384,236,'BLUE = STRAIGHT SCALE',{c:BL,a:'end'});
+  out.textContent=(ds===0?'US 9 · base size':`US ${sz} · ${ds>0?'+':''}${(ds*8.47).toFixed(1)} mm length vs size 9`)}
+ r.addEventListener('input',draw);draw()})();
+
+/* ---------- PANTERA turntable + checks ---------- */
+(function(){const tt=document.getElementById('tt'),im=document.getElementById('tti'),dg=document.getElementById('ttd');
+ const N=36;let f=0,dragging=false,x0=0,f0=0;const cache=[];
+ for(let i=0;i<N;i++){const p=new Image();p.src='../pantera/img/tt'+String(i).padStart(2,'0')+'.webp';cache.push(p)}
+ function set(n){f=((n%N)+N)%N;im.src=cache[f].src;dg.textContent=(f*10)+'°';tt.setAttribute('aria-valuenow',f*10)}
+ tt.addEventListener('pointerdown',e=>{dragging=true;x0=e.clientX;f0=f;tt.setPointerCapture(e.pointerId)});
+ tt.addEventListener('pointermove',e=>{if(!dragging)return;set(f0+Math.round((x0-e.clientX)/12))});
+ tt.addEventListener('pointerup',()=>dragging=false);tt.addEventListener('pointercancel',()=>dragging=false);
+ tt.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){set(f-1);e.preventDefault()}if(e.key==='ArrowRight'){set(f+1);e.preventDefault()}});
+ /* idle spin until the visitor touches it */
+ let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&auto&&!timer){timer=setInterval(()=>set(f+1),140)}else if(!en.isIntersecting&&timer){clearInterval(timer);timer=null}})},{threshold:.4});io.observe(tt);
+ tt.addEventListener('pointerdown',()=>{auto=false;clearInterval(timer);timer=null});tt.addEventListener('keydown',()=>{auto=false;clearInterval(timer);timer=null});
+ const ck=document.getElementById('checks'),n=document.getElementById('ckN');for(let i=0;i<19;i++)ck.appendChild(document.createElement('i'));
+ const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();[...ck.children].forEach((c,i)=>setTimeout(()=>{c.classList.add('on');n.textContent=(i+1)+' / 19'},120*i))}},{threshold:.5});io2.observe(ck);
+})();
 })();
 </script>
 </body>
