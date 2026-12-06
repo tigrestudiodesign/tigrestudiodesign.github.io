@@ -136,6 +136,11 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .pcard dd{margin:2px 0 0;font:700 13px var(--font-mono)}
 @media(max-width:820px){.pctl{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.pstage{aspect-ratio:800/470!important}}
 
+.mstage{aspect-ratio:800/380!important}
+.playb{font:700 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);background:var(--accent);color:#0B0B0C;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.playb:hover{filter:brightness(1.08)}
+.widget .stage{aspect-ratio:400/300}
+.widget .ctl h3{margin-top:2px}
 /* pantera */
 .pan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
 .tt{border:2px solid var(--ink);background:#fff;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
@@ -290,13 +295,13 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
      </div>
     </div>
    </article>
-   <article class="widget">
-    <div class="stage" id="wMold"></div>
+   <article class="widget wide">
+    <div class="stage mstage" id="wMold"></div>
     <div class="ctl">
      <p class="mono hot">Tooling engineering</p>
      <h3>Open the mold</h3>
      <p>Drag to open the mold on section A–A. Then choose how to release the wave sidewall, which hooks the steel.</p>
-     <input type="range" id="moldOpen" min="0" max="100" value="0" aria-label="Open the mold">
+     <div class="scrub"><button type="button" class="playb" id="moldPlay">▶ Open / close</button><input type="range" id="moldOpen" min="0" max="100" value="0" aria-label="Open the mold"><span class="mono">Open</span></div>
      <div class="row seg" id="moldSeg"><button type="button" aria-pressed="true" data-o="none">As sketched</button><button type="button" aria-pressed="false" data-o="split">A · Split + bond</button><button type="button" aria-pressed="false" data-o="slide">B · Side slides</button><button type="button" aria-pressed="false" data-o="flat">C · Flatten</button></div>
      <div class="info" id="moldInfo">As sketched, the wave locks the part in the cavity: it will tear on demold.</div>
     </div>
@@ -308,6 +313,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
      <h3>The mold is not the part size</h3>
      <p>Injection foam grows after it leaves the mold. Set the expansion ratio and see how small the cavity has to be.</p>
      <input type="range" id="foamR" min="100" max="170" value="150" aria-label="Expansion ratio">
+     <div class="row"><button type="button" class="playb" id="foamShot">▶ Shoot the foam</button></div>
      <div class="readout" id="foamOut">Ratio 1.50 · cavity 67% of the part</div>
     </div>
    </article>
@@ -667,70 +673,134 @@ STEPS.forEach(([k,t,d],i)=>{const a=document.createElement('article');a.classNam
  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setTimeout(()=>{go(100);rng.value=100;syncStage();setTimeout(()=>{if(target===100){go(0);rng.value=0;syncStage()}},1900)},500)}},{threshold:.5});io.observe(st);
 })();
 
+/* ---------- shared studio defs for the tooling widgets ---------- */
+function studioDefs(s){const d=el('defs',{},s),id=k=>k+(++uid);
+ const steel=id('st'),steel2=id('st2'),foam=id('fm'),cells=id('ce'),glow=id('gl'),hat=id('ha'),shadow=id('sh');
+ d.innerHTML=`<linearGradient id="${steel}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5f68"/><stop offset=".45" stop-color="#3b3e45"/><stop offset="1" stop-color="#26282d"/></linearGradient>
+ <linearGradient id="${steel2}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f3237"/><stop offset=".5" stop-color="#4b4f57"/><stop offset="1" stop-color="#2f3237"/></linearGradient>
+ <linearGradient id="${foam}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4f"/><stop offset="1" stop-color="#e2470f"/></linearGradient>
+ <pattern id="${cells}" width="7" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff22"/><circle cx="5.5" cy="5" r=".8" fill="#00000018"/></pattern>
+ <pattern id="${hat}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#ffffff10" stroke-width="1.4"/></pattern>
+ <filter id="${glow}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="${shadow}" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+ const u=k=>`url(#${k})`;return{steel:u(steel),steel2:u(steel2),foam:u(foam),cells:u(cells),glow:u(glow),hat:u(hat),shadow:u(shadow)}}
+function bgStage(s,w,h){el('rect',{width:w,height:h,fill:'#0f0f12'},s);const g=el('g',{stroke:'#ffffff08'},s);for(let x=0;x<=w;x+=20)el('line',{x1:x,y1:0,x2:x,y2:h},g);for(let y=0;y<=h;y+=20)el('line',{x1:0,y1:y,x2:w,y2:y},g)}
+function dim(p,x1,y1,x2,y2,label,c,off){c=c||'#8d8a84';const g=el('g',{},p);el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1},g);
+ const a=Math.atan2(y2-y1,x2-x1),L=5;[[x1,y1,a+Math.PI],[x2,y2,a]].forEach(([x,y,b])=>el('path',{d:`M${x} ${y}L${x-L*Math.cos(b-.5)} ${y-L*Math.sin(b-.5)}M${x} ${y}L${x-L*Math.cos(b+.5)} ${y-L*Math.sin(b+.5)}`,stroke:c,'stroke-width':1,fill:'none'},g));
+ if(label)txt(g,(x1+x2)/2,(y1+y2)/2+(off||-6),label,{c,a:'middle',w:700});return g}
+function tween(fn,ms){const t0=performance.now();return new Promise(r=>{const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;fn(e);k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+
 /* ---------- widget 2: mold section ---------- */
 (function(){const st=document.getElementById('wMold'),info=document.getElementById('moldInfo'),rg=document.getElementById('moldOpen');
- const s=svg(400,260);grid(s,400,260);st.appendChild(s);const H=hatch(s,'#ffffff22');
+ const W=800,H=380,s=svg(W,H);st.appendChild(s);bgStage(s,W,H);const D=studioDefs(s);
  let opt='none';const layer=el('g',{},s);
- function walls(mode){const Lp=[],Rp=[];for(let i=0;i<=20;i++){const y=96+i*4,d=(y-96)*0.1,off=mode==='flat'?0:Math.sin(i/20*Math.PI*2)*9;Lp.push([110+d-off,y]);Rp.push([290-d+off,y])}return[Lp,Rp]}
- const J=a=>a.map(p=>p[0].toFixed(1)+' '+p[1]).join(' L');
+ const X=x=>400+(x-200)*2.3,Y=y=>176+(y-96)*1.25;
+ function walls(mode){const Lp=[],Rp=[];for(let i=0;i<=24;i++){const y=96+i*(80/24),d=(y-96)*0.1,off=mode==='flat'?0:Math.sin(i/24*Math.PI*2)*9;Lp.push([X(110+d-off),Y(y)]);Rp.push([X(290-d+off),Y(y)])}return[Lp,Rp]}
+ const J=a=>a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ function plate(g,x,y,w,h,label,heat){el('rect',{x,y,width:w,height:h,rx:3,fill:D.steel,stroke:'#7d828c','stroke-width':1},g);el('rect',{x,y,width:w,height:h,rx:3,fill:D.hat},g);
+  el('rect',{x:x+1,y:y+1,width:w-2,height:3,fill:'#ffffff18'},g);
+  [[x+16,y+14],[x+w-16,y+14],[x+16,y+h-14],[x+w-16,y+h-14]].forEach(([cx,cy])=>{el('circle',{cx,cy,r:6.5,fill:'#1d1f23',stroke:'#8d9099'},g);el('path',{d:`M${cx-3.5} ${cy}h7M${cx} ${cy-3.5}v7`,stroke:'#8d9099','stroke-width':1.2},g)});
+  if(heat)for(let i=0;i<heat.n;i++){const cx=x+70+i*(w-140)/(heat.n-1);el('circle',{cx,cy:heat.y,r:5,fill:'#58BFE622',stroke:BL,'stroke-width':1.3},g)}
+  txt(g,x+28,y+18,label,{c:'#e8e4dc',w:700})}
+ let shake=0;
  function draw(){layer.innerHTML='';const o=+rg.value/100,[Lp,Rp]=walls(opt);
-  const lift=o*60,drop=o*14,sl=opt==='slide'?o*44:0;
+  const lift=o*74,drop=0,sl=opt==='slide'?Math.min(1,o*1.6)*70:0;
+  const locked=opt==='none'&&o>.12;const jit=locked?Math.sin(shake)*1.6:0;
   const partD='M'+J(Lp)+' L'+J(Rp.slice().reverse())+'Z';
-  const pocket='M60 96 L'+J(Lp)+' L'+J(Rp.slice().reverse())+' L340 96 L340 214 L60 214Z';
-  const cavG=el('g',{transform:`translate(0 ${drop})`},layer);
-  el('path',{d:opt==='slide'?'M60 96L70 96L70 176L330 176L330 96L340 96L340 214L60 214Z':pocket,fill:H,stroke:W,'stroke-width':1.4},cavG);
-  txt(cavG,66,208,'CAVITY PLATE',{c:W});
-  if(opt==='slide'){[[-1,'M70 96 L'+J(Lp)+' L70 176Z'],[1,'M330 96 L'+J(Rp)+' L330 176Z']].forEach(([d,pd])=>{const g=el('g',{transform:`translate(${d*sl} ${drop})`},layer);el('path',{d:pd,fill:'#3a3a3e',stroke:BL,'stroke-width':1.4},g);txt(g,d<0?74:300,172,'SLIDE',{c:BL})})}
-  /* part: stays in the cavity when locked, otherwise lifts free after the plates clear */
-  const free=opt!=='none'&&(opt!=='slide'||sl>30);const partLift=free?Math.max(0,o-.4)/.6*36:0;
-  const pg=el('g',{transform:`translate(0 ${drop-partLift})`},layer);
-  el('path',{d:partD,fill:A,opacity:.94},pg);
-  if(opt==='split'){el('line',{x1:104,y1:136,x2:296,y2:136,stroke:'#0B0B0C','stroke-width':2,'stroke-dasharray':'5 3'},pg);txt(pg,200,132,'BOND LINE',{c:'#0B0B0C',a:'middle',w:700})}
-  const tg=el('g',{transform:`translate(0 ${-lift})`},layer);el('rect',{x:60,y:50,width:280,height:46,fill:H,stroke:W,'stroke-width':1.4},tg);txt(tg,66,64,'TOP PLATE',{c:W});
-  el('line',{x1:40,y1:96,x2:360,y2:96,stroke:A,'stroke-dasharray':'6 4',opacity:.5},layer);txt(layer,358,92,'PL',{c:A,a:'end'});
-  txt(layer,16,252,'SECTION A–A · MIDSOLE MOLD',{c:'#8d8a84'});
-  if(opt==='none'&&o>.15){[[Lp[5],Lp[15]],[Rp[5],Rp[15]]].flat().forEach(p=>el('circle',{cx:p[0],cy:p[1]+drop,r:7,fill:'none',stroke:'#E92100','stroke-width':2},layer))}
-  const m={none:o>.15?'<b>Locked.</b> The wave pockets hook the cavity steel. Pulling now tears the foam.':'As sketched, the wave locks the part in the cavity: it will tear on demold.',
-   split:'<b>Split + bond.</b> Two simple parts with straight draft, bonded after molding. Cheapest tool, one extra process step.',
-   slide:'<b>Side slides.</b> Steel blocks move out sideways before the part comes out. Keeps the wave, adds tool cost and cycle time.',
-   flat:'<b>Flatten.</b> Redesign the wave so it no longer hooks. Simplest tooling, but it changes the design: a conversation with the designer.'};
+  const pocket='M140 176 L'+J(Lp)+' L'+J(Rp.slice().reverse())+' L660 176 L660 330 L140 330Z';
+  /* guide pins (on the cavity plate) */
+  [[160,0],[640,0]].forEach(([x])=>{el('rect',{x:x-5,y:100,width:10,height:80,fill:D.steel2,stroke:'#9aa0aa','stroke-width':.8},layer);el('rect',{x:x-6,y:96,width:12,height:6,rx:2,fill:'#9aa0aa'},layer)});
+  /* cavity plate */
+  const cav=el('g',{filter:D.shadow},layer);
+  if(opt==='slide'){el('path',{d:'M140 176L180 176L180 296L620 296L620 176L660 176L660 330L140 330Z',fill:D.steel,stroke:'#7d828c'},cav)}
+  else el('path',{d:pocket,fill:D.steel,stroke:'#7d828c'},cav);
+  el('path',{d:opt==='slide'?'M140 176L180 176L180 296L620 296L620 176L660 176L660 330L140 330Z':pocket,fill:D.hat},cav);
+  for(let i=0;i<6;i++)el('circle',{cx:205+i*78,cy:314,r:5,fill:'#58BFE622',stroke:BL,'stroke-width':1.3},cav);
+  txt(cav,152,350,'CAVITY PLATE · HEATING CHANNELS',{c:'#bdb8ae'});
+  /* ejector pins */
+  const free=opt!=='none'&&(opt!=='slide'||sl>48);const partLift=free?Math.max(0,o-.45)/.55*58:0;
+  [330,400,470].forEach(x=>el('rect',{x:x-3,y:296-partLift,width:6,height:34+partLift,fill:'#c9ccd2',opacity:.85},layer));
+  /* slides */
+  if(opt==='slide'){[[-1,'M180 176 L'+J(Lp)+' L180 296Z'],[1,'M620 176 L'+J(Rp)+' L620 296Z']].forEach(([d,pd])=>{const g=el('g',{transform:`translate(${d*sl} 0)`},layer);el('path',{d:pd,fill:D.steel2,stroke:BL,'stroke-width':1.6},g);txt(g,d<0?186:566,290,'SLIDE',{c:BL,w:700});
+   if(o>.02)arrow(g,d<0?200:600,250,d<0?168:632,250,BL)})}
+  /* the part */
+  const pg=el('g',{transform:`translate(${jit} ${-partLift})`},layer);
+  el('path',{d:partD,fill:D.foam},pg);el('path',{d:partD,fill:D.cells},pg);el('path',{d:partD,fill:'none',stroke:'#0B0B0C','stroke-width':1.2},pg);
+  if(opt==='split'){const yb=Y(136);el('line',{x1:X(104),y1:yb,x2:X(296),y2:yb,stroke:'#0B0B0C','stroke-width':2,'stroke-dasharray':'7 4'},pg);txt(pg,400,yb-6,'BOND LINE',{c:'#0B0B0C',a:'middle',w:700});
+   if(free){/* the top half is a separate shot: show the gap */}}
+  if(free&&o>.95){txt(pg,400,Y(120),'PART RELEASED',{c:'#0B0B0C',a:'middle',w:700,s:10})}
+  /* top plate */
+  const tg=el('g',{transform:`translate(0 ${-lift})`,filter:D.shadow},layer);plate(tg,140,104,520,72,'TOP PLATE',{n:5,y:150});
+  /* parting line + draft callout */
+  el('line',{x1:110,y1:176,x2:690,y2:176,stroke:A,'stroke-dasharray':'8 5',opacity:.8},layer);txt(layer,668,194,'PARTING LINE',{c:A,w:700});
+  if(opt==='flat'){const p0=Lp[0],p1=Lp[Lp.length-1];el('path',{d:`M${p0[0]} ${p0[1]}L${p1[0]} ${p1[1]}`,stroke:BL,'stroke-width':2.4},layer);txt(layer,p1[0]-6,p1[1]+16,'DRAFT 3°',{c:BL,a:'end',w:700})}
+  if(locked){[[Lp[6],Lp[18]],[Rp[6],Rp[18]]].flat().forEach(p=>{el('circle',{cx:p[0]+jit,cy:p[1],r:12,fill:'#E9210022',stroke:'#E92100','stroke-width':2,filter:D.glow},layer)});
+   const w=el('g',{},layer);el('rect',{x:300,y:22,width:200,height:28,rx:3,fill:'#E92100'},w);txt(w,400,40,'UNDERCUT · TEAR RISK',{c:'#fff',a:'middle',w:700,s:10})}
+  txt(layer,16,22,'SECTION A–A · MIDSOLE MOLD · '+['AS SKETCHED','OPTION A','OPTION B','OPTION C'][['none','split','slide','flat'].indexOf(opt)],{c:'#8d8a84'});
+  txt(layer,784,22,'OPEN '+Math.round(o*100)+'%',{c:A,a:'end',w:700});
+  const m={none:o>.12?'<b>Locked.</b> The wave pockets hook the cavity steel. Pulling now tears the foam.':'As sketched, the wave locks the part in the cavity: it will tear on demold.',
+   split:'<b>Option A · Split + bond.</b> Two simple parts with straight draft, bonded after molding. Cheapest tool, one extra process step.',
+   slide:'<b>Option B · Side slides.</b> Steel blocks move out sideways before the part comes out. Keeps the wave, adds tool cost and cycle time.',
+   flat:'<b>Option C · Flatten.</b> Redesign the wave so it no longer hooks. Simplest tooling, but it changes the design: a conversation with the designer.'};
   info.innerHTML=m[opt]}
- rg.addEventListener('input',draw);
- document.getElementById('moldSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));opt=b.dataset.o;draw()});
+ let raf=0;function loop(){shake+=0.9;draw();raf=(opt==='none'&&+rg.value>12)?requestAnimationFrame(loop):0}
+ rg.addEventListener('input',()=>{draw();if(!raf&&opt==='none'&&+rg.value>12&&!matchMedia('(prefers-reduced-motion: reduce)').matches)loop()});
+ document.getElementById('moldSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));opt=b.dataset.o;
+  if(opt!=='none'){cancelAnimationFrame(raf);raf=0;const from=+rg.value;rg.value=0;draw();tween(k=>{rg.value=k*100;draw()},1600)}else{draw()}});
+ const play=document.getElementById('moldPlay');if(play)play.addEventListener('click',()=>{const up=+rg.value<50;const a=+rg.value,b=up?100:0;tween(k=>{rg.value=a+(b-a)*k;draw()},1400).then(()=>{if(opt==='none'&&+rg.value>12&&!raf)loop()})});
  draw()})();
 
 /* ---------- widget 3: foam scaling ---------- */
 (function(){const st=document.getElementById('wFoam'),r=document.getElementById('foamR'),out=document.getElementById('foamOut');
- const s=svg(400,260);grid(s,400,260);st.appendChild(s);
- const g=el('g',{},s);
- function draw(){g.innerHTML='';const k=+r.value/100,c=1/k;
-  const part=el('g',{transform:'translate(0 -40)'},g);el('path',{d:S.mid,fill:A,opacity:.85},part);el('path',{d:S.wave,fill:'none',stroke:'#0B0B0C'},part);
-  /* cavity scaled about part centre (200,186) */
-  const cav=el('g',{transform:`translate(0 -40) translate(200 186) scale(${c}) translate(-200 -186)`},g);
-  el('path',{d:S.mid,fill:'#0B0B0Cb0',stroke:W,'stroke-width':1.6/c,'stroke-dasharray':`${5/c} ${3/c}`},cav);
-  txt(g,200,206,'CAVITY (DASHED) → PART (ORANGE)',{c:W,a:'middle'});
-  const L=Math.round(300*c);txt(g,200,226,`PART 300 MM · CAVITY ${L} MM`,{c:A,a:'middle'});
-  txt(g,16,20,'INJECTION FOAM · LATERAL',{c:'#8d8a84'});
+ const W=400,H=300,s=svg(W,H);st.appendChild(s);bgStage(s,W,H);const D=studioDefs(s);
+ const g=el('g',{},s);let grow=1;
+ function draw(){g.innerHTML='';const k=+r.value/100,c=1/k,sc=c+(1-c)*grow;
+  /* steel cavity block */
+  const bx=el('g',{filter:D.shadow},g);el('rect',{x:28,y:150,width:344,height:104,rx:3,fill:D.steel,stroke:'#7d828c'},bx);el('rect',{x:28,y:150,width:344,height:104,rx:3,fill:D.hat},bx);
+  for(let i=0;i<5;i++)el('circle',{cx:70+i*65,cy:236,r:4.5,fill:'#58BFE622',stroke:BL,'stroke-width':1.2},bx);
+  /* cavity cut at final-size x c, centred */
+  const cav=el('g',{transform:`translate(200 186) scale(${c*.9}) translate(-200 -186)`},g);
+  el('path',{d:S.mid,fill:'#0B0B0C',stroke:'#c9ccd2','stroke-width':1.4/(c*.9),'stroke-dasharray':`${5/(c*.9)} ${3/(c*.9)}`},cav);
+  /* the part grows out of the cavity */
+  const pt=el('g',{transform:`translate(0 ${-78*grow}) translate(200 186) scale(${sc*.9}) translate(-200 -186)`},g);
+  el('path',{d:S.mid,fill:D.foam,opacity:.95},pt);el('path',{d:S.mid,fill:D.cells},pt);el('path',{d:S.wave,fill:'none',stroke:'#0B0B0C','stroke-width':1/(sc*.9)},pt);
+  /* dimensions */
+  const pl=300*c*.9*(330/330),L0=200-0.9*c*165,L1=200+0.9*c*165,P0=200-0.9*sc*165,P1=200+0.9*sc*165;
+  dim(g,L0,272,L1,272,`CAVITY ${Math.round(300*c)} MM`,'#c9ccd2',14);
+  dim(g,P0,96-78*grow+70,P1,96-78*grow+70,`PART ${Math.round(300*sc)} MM`,A);
+  txt(g,16,20,'INJECTION FOAM · CAD AT FINAL SIZE → CAVITY SCALED',{c:'#8d8a84'});
   out.textContent=`Ratio ${k.toFixed(2)} · cavity ${Math.round(c*100)}% of the part`}
- r.addEventListener('input',draw);draw()})();
+ r.addEventListener('input',()=>{grow=1;draw()});
+ const btn=document.getElementById('foamShot');if(btn)btn.addEventListener('click',()=>{tween(e=>{grow=e;draw()},1300)});
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){grow=0;draw();setTimeout(()=>tween(e=>{grow=e;draw()},1400),300)}}},{threshold:.5});io.observe(st);
+ draw()})();
 
-/* ---------- widget 4: grading ---------- */
+/* ---------- widget 4: grading the size run ---------- */
 (function(){const st=document.getElementById('wGrade'),r=document.getElementById('gradeS'),out=document.getElementById('gradeOut');
- const s=svg(400,260);grid(s,400,260);st.appendChild(s);
- const fp='M0 0C0 -16 14 -24 34 -23C60 -22 74 -32 108 -34C146 -36 170 -20 170 0C170 20 146 34 108 32C74 30 60 22 34 23C14 24 0 16 0 0Z'; /* footprint 170 long */
- const g=el('g',{},s);
- function draw(){g.innerHTML='';const sz=+r.value,ds=sz-9;
-  const len=273+ds*8.47, wid=100+ds*0.33*6.35*0.6;
-  const kx=len/273, ky=1+ds*0.012;
-  const base=el('g',{transform:'translate(115 130) scale(1.25)'},g);el('path',{d:fp,fill:'none',stroke:'#ffffff40','stroke-width':1,'stroke-dasharray':'4 3'},base);
-  const cur=el('g',{transform:`translate(115 130) scale(${1.25*kx} ${1.25*ky})`},g);el('path',{d:fp,fill:A,opacity:.85,stroke:A,'stroke-width':.8},cur);
-  /* uniform comparison */
-  const uni=el('g',{transform:`translate(115 130) scale(${1.25*kx})`},g);el('path',{d:fp,fill:'none',stroke:BL,'stroke-width':1/kx,opacity:Math.abs(ds)>.4?1:0},uni);
-  txt(g,16,20,'BOTTOM VIEW · US MEN',{c:'#8d8a84'});
-  txt(g,16,236,`LENGTH ${len.toFixed(0)} MM`,{c:W});txt(g,150,236,`BALL GIRTH +${(ds*6.35*0.75).toFixed(1)} MM`,{c:W});
-  txt(g,384,236,'BLUE = STRAIGHT SCALE',{c:BL,a:'end'});
-  out.textContent=(ds===0?'US 9 · base size':`US ${sz} · ${ds>0?'+':''}${(ds*8.47).toFixed(1)} mm length vs size 9`)}
- r.addEventListener('input',draw);draw()})();
+ const W=400,H=300,s=svg(W,H);st.appendChild(s);bgStage(s,W,H);const D=studioDefs(s);
+ const fp='M0 0C0 -16 14 -24 34 -23C60 -22 74 -32 108 -34C146 -36 170 -20 170 0C170 20 146 34 108 32C74 30 60 22 34 23C14 24 0 16 0 0Z';
+ const g=el('g',{},s);let cur=+r.value;
+ const K=(sz)=>{const ds=sz-9;return{kx:(273+ds*8.47)/273,ky:1+ds*0.012,len:273+ds*8.47,girth:ds*6.35*0.75}};
+ function draw(sz){g.innerHTML='';
+  /* full nested run, faint */
+  for(let z=6;z<=14;z+=1){const k=K(z);el('path',{d:fp,transform:`translate(46 118) scale(${1.32*k.kx} ${1.32*k.ky})`,fill:'none',stroke:z===9?'#ffffff66':'#ffffff22','stroke-width':1/(1.32*k.kx),'stroke-dasharray':z===9?`${4/(1.32*k.kx)} ${3/(1.32*k.kx)}`:''},g)}
+  const k=K(sz);
+  /* straight-scale ghost */
+  const ds=sz-9;if(Math.abs(ds)>.4)el('path',{d:fp,transform:`translate(46 118) scale(${1.32*k.kx})`,fill:'none',stroke:BL,'stroke-width':1.2/(1.32*k.kx)},g);
+  const p=el('path',{d:fp,transform:`translate(46 118) scale(${1.32*k.kx} ${1.32*k.ky})`,fill:D.foam,stroke:A,'stroke-width':1/(1.32*k.kx),opacity:.92},g);
+  el('path',{d:fp,transform:`translate(46 118) scale(${1.32*k.kx} ${1.32*k.ky})`,fill:D.cells},g);
+  /* ruler: one tick per size */
+  const y0=226;el('line',{x1:40,y1:y0,x2:384,y2:y0,stroke:'#8d8a84'},g);
+  for(let z=6;z<=14;z+=.5){const x=46+1.32*170*K(z).kx;el('line',{x1:x,y1:y0,x2:x,y2:y0-(z%1?4:8),stroke:z===Math.round(sz*2)/2?A:'#8d8a84','stroke-width':z===Math.round(sz*2)/2?2:1},g);if(z===6||z===10||z===14)txt(g,x,y0+14,'US '+z,{c:'#8d8a84',a:'middle'})}
+  txt(g,16,20,'BOTTOM VIEW · US MEN · FULL RUN 6–14',{c:'#8d8a84'});
+  txt(g,16,262,`LENGTH ${k.len.toFixed(1)} MM`,{c:W===400?'#e8e4dc':'#fff',w:700});txt(g,150,262,`BALL GIRTH ${(k.girth>=0?'+':'')+k.girth.toFixed(1)} MM`,{c:'#e8e4dc',w:700});
+  txt(g,384,262,'BLUE = STRAIGHT SCALE',{c:BL,a:'end'});
+  /* bars: length vs width step per size */
+  const bx=226,by=40;txt(g,bx,by-6,'STEP PER SIZE',{c:'#8d8a84'});
+  [['LENGTH',8.47,A],['WIDTH',2.1,BL]].forEach(([n,v,c],i)=>{el('rect',{x:bx,y:by+i*20,width:v*6,height:10,fill:c},g);txt(g,bx+v*6+6,by+i*20+9,`${n} ${v} MM`,{c:'#e8e4dc'})});
+  out.textContent=(Math.abs(ds)<.01?'US 9 · base size':`US ${sz} · ${ds>0?'+':''}${(ds*8.47).toFixed(1)} mm length vs size 9`)}
+ r.addEventListener('input',()=>{const a=cur,b=+r.value;cur=b;tween(e=>draw(a+(b-a)*e),260)});
+ draw(cur)})();
 
 /* ---------- PANTERA turntable + checks ---------- */
 (function(){const tt=document.getElementById('tt'),im=document.getElementById('tti'),dg=document.getElementById('ttd');
