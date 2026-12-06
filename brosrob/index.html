@@ -148,6 +148,10 @@ table.tbl{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 /* macros */
 .macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.macros figure{margin:0;border:1px solid var(--line);background:var(--card);overflow:hidden}.macros img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s}.macros figure:hover img{transform:scale(1.04)}.macros figcaption{padding:10px 12px}
 @media(max-width:800px){.macros{grid-template-columns:1fr}}
+/* v2 */
+.v2spec{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}.v2spec li{background:var(--card);padding:12px 14px}.v2spec b{display:block;font:400 clamp(28px,2.6vw,40px)/1 var(--disp);color:var(--hot-ink)}.v2spec span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.v2trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.v2trio figure{margin:0;border:1px solid var(--line);background:#17181c;overflow:hidden}.v2trio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;display:block;transition:transform .6s var(--ease)}.v2trio figure:hover img{transform:scale(1.04)}.v2trio figcaption{padding:10px 12px;background:var(--card)}
+@media(max-width:800px){.v2trio{grid-template-columns:1fr}}
 /* vizcom */
 .vzgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.vz{margin:0}.vz figcaption{padding:10px 0}
 .note{margin-top:18px}
@@ -185,7 +189,7 @@ a{text-underline-offset:.18em}
 <header class="bar" id="bar">
  <a class="brand" href="../#/work" aria-label="TIGRE / BROSROB, back to all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ BROSROB</small></a>
  <nav class="nav" aria-label="Sections">
-  <a href="#stories"><b>01</b><span>Stories</span></a><a href="#zones"><b>02</b><span>Zones</span></a><a href="#swatches"><b>03</b><span>Swatches</span></a><a href="#views"><b>04</b><span>Views</span></a><a href="#viz"><b>05</b><span>Realism</span></a><a href="#process"><b>06</b><span>Process</span></a>
+  <a href="#stories"><b>01</b><span>Stories</span></a><a href="#zones"><b>02</b><span>Zones</span></a><a href="#swatches"><b>03</b><span>Swatches</span></a><a href="#views"><b>04</b><span>Views</span></a><a href="#v2"><b>05</b><span>V2</span></a><a href="#viz"><b>06</b><span>Realism</span></a><a href="#process"><b>07</b><span>Process</span></a>
  </nav>
  <button class="knurl" id="theme" type="button" aria-label="Switch between light and dark mode"></button>
 </header>
@@ -272,10 +276,27 @@ a{text-underline-offset:.18em}
   <div class="macros"><figure class="rv"><img src="img/knit_06_macro.webp" alt="Macro of the Performance Knit torso fabric, piping and shoulder disc" loading="lazy" width="1600" height="1200"><figcaption class="mono muted">PERFORMANCE KNIT · macro</figcaption></figure><figure class="rv"><img src="img/home_06_macro.webp" alt="Macro of the Warm Home torso fabric, piping and shoulder disc" loading="lazy" width="1600" height="1200"><figcaption class="mono muted">WARM HOME · macro</figcaption></figure><figure class="rv"><img src="img/utility_06_macro.webp" alt="Macro of the Utility Outdoor torso fabric, piping and shoulder disc" loading="lazy" width="1600" height="1200"><figcaption class="mono muted">UTILITY OUTDOOR · macro</figcaption></figure></div>
  </div>
 </section>
+<section id="v2" class="band" aria-labelledby="h-v2">
+ <div class="wrap">
+  <div class="sh"><p class="num">05 / V2 body</p><div><h2 id="h-v2" class="rv">Two bodies, one wardrobe</h2><p class="lead rv">V2 stands on legs: a tall rounded helmet with a visor slot, a boxy chest that ends in a ribbed vent band, disc shoulders and knees. It uses the same 15 zone names, so <b>all three wardrobes dress it without a single new material</b>. Slide V1 against V2.</p></div></div>
+  <div class="viewer">
+   <div class="cmp" id="v2Cmp" style="--p:50%"><img class="a" id="v2A" alt=""><img class="b" id="v2B" alt=""><input type="range" id="v2Range" min="0" max="100" value="50" aria-label="Slide between BrosRob V1 and V2"><span class="mono tagA">V1 · WHEELS</span><span class="mono tagB">V2 · LEGS</span></div>
+   <div class="vside">
+    <h3>V1 vs V2</h3><p class="muted">Same story on both, same camera. Pick a wardrobe and a view.</p>
+    <div class="row"><p class="mono muted">Wardrobe</p><div class="chips" id="v2Story" role="group" aria-label="Wardrobe"></div></div>
+    <div class="row"><p class="mono muted">Camera</p><div class="chips" id="v2Cam" role="group" aria-label="Camera"></div></div>
+    <ul class="v2spec mono">
+     <li><b>1.71 m</b><span>standing height</span></li><li><b>168</b><span>named parts</span></li><li><b>15</b><span>shared zones</span></li><li><b>0</b><span>new materials</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="v2trio"><figure class="rv"><img src="img/v2_knit_01_hero_3q.webp" alt="BrosRob V2, legged, in the Performance Knit wardrobe" loading="lazy" width="1600" height="2000"><figcaption class="mono muted">V2 · PERFORMANCE KNIT</figcaption></figure><figure class="rv"><img src="img/v2_home_01_hero_3q.webp" alt="BrosRob V2, legged, in the Warm Home wardrobe" loading="lazy" width="1600" height="2000"><figcaption class="mono muted">V2 · WARM HOME</figcaption></figure><figure class="rv"><img src="img/v2_utility_01_hero_3q.webp" alt="BrosRob V2, legged, in the Utility Outdoor wardrobe" loading="lazy" width="1600" height="2000"><figcaption class="mono muted">V2 · UTILITY OUTDOOR</figcaption></figure></div>
+ </div>
+</section>
 
 <section id="viz" class="band" aria-labelledby="h-viz">
  <div class="wrap">
-  <div class="sh"><p class="num">05 / Realism pass</p><div><h2 id="h-viz" class="rv">Same robot, real cloth</h2><p class="lead rv">Selected Cycles renders went through a <b>Vizcom Instant Render pass</b>. Every option was laid over the source and thrown out if it moved the camera, invented parts, changed a colour or touched the wordmark. <b>Drag to compare.</b></p></div></div>
+  <div class="sh"><p class="num">06 / Realism pass</p><div><h2 id="h-viz" class="rv">Same robot, real cloth</h2><p class="lead rv">Selected Cycles renders went through a <b>Vizcom Instant Render pass</b>. Every option was laid over the source and thrown out if it moved the camera, invented parts, changed a colour or touched the wordmark. <b>Drag to compare.</b></p></div></div>
   <div class="vzgrid">
    <figure class="vz rv"><div class="cmp" data-a="img/knit_05_detail_head_torso.webp" data-b="img/vz_knit_05_detail_head_torso.webp" style="--p:50%"><img class="a" src="img/knit_05_detail_head_torso.webp" alt="Cycles render: PERFORMANCE KNIT · CLOSE-UP" loading="lazy"><img class="b" src="img/vz_knit_05_detail_head_torso.webp" alt="Vizcom pass: PERFORMANCE KNIT · CLOSE-UP" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Slide between the Cycles render and the Vizcom pass for PERFORMANCE KNIT · CLOSE-UP"><span class="mono tagA">CYCLES</span><span class="mono tagB">VIZCOM</span></div><figcaption class="mono muted">PERFORMANCE KNIT · CLOSE-UP</figcaption></figure>
    <figure class="vz rv"><div class="cmp" data-a="img/home_05_detail_head_torso.webp" data-b="img/vz_home_05_detail_head_torso.webp" style="--p:50%"><img class="a" src="img/home_05_detail_head_torso.webp" alt="Cycles render: WARM HOME · CLOSE-UP" loading="lazy"><img class="b" src="img/vz_home_05_detail_head_torso.webp" alt="Vizcom pass: WARM HOME · CLOSE-UP" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Slide between the Cycles render and the Vizcom pass for WARM HOME · CLOSE-UP"><span class="mono tagA">CYCLES</span><span class="mono tagB">VIZCOM</span></div><figcaption class="mono muted">WARM HOME · CLOSE-UP</figcaption></figure>
@@ -285,7 +306,7 @@ a{text-underline-offset:.18em}
 </section>
 <section id="process" class="band" aria-labelledby="h-pr">
  <div class="wrap">
-  <div class="sh"><p class="num">06 / Process</p><div><h2 id="h-pr" class="rv">From shell to wardrobe</h2><p class="lead rv">BrosRob started as a hard-shell humanoid. It went soft, grew a camera face, traded legs for a wheeled base, and then got dressed.</p></div></div>
+  <div class="sh"><p class="num">07 / Process</p><div><h2 id="h-pr" class="rv">From shell to wardrobe</h2><p class="lead rv">BrosRob started as a hard-shell humanoid. It went soft, grew a camera face, traded legs for a wheeled base, and then got dressed.</p></div></div>
   <ol class="steps">
    <li class="rv"><figure><img src="img/proc_soft.webp" alt="The first soft-shell BrosRob on legs, plain grey textile covers" loading="lazy"></figure><div class="t"><b>01</b><h3>Soft shell</h3><p>Removable textile covers over the actuators: zipped, washable, no change to the kinematics.</p></div></li>
    <li class="rv"><figure><img src="img/proc_mech.webp" alt="BrosRob with a black glass camera face, shoulder discs and leg light strips" loading="lazy"></figure><div class="t"><b>02</b><h3>Camera face</h3><p>A black glass panel with two main cameras, a depth sensor and a cyan sensor bar that still reads as a face.</p></div></li>
@@ -294,7 +315,7 @@ a{text-underline-offset:.18em}
   </ol>
   <figure class="pack rv"><img src="img/proc_techpack.webp" alt="BrosRob A1 tech pack: front and side elevations with dimensions, 15 numbered zones and a materials table" loading="lazy"><figcaption class="mono muted">The A1 tech pack: 15 numbered zones, the soft-cover construction notes and the first colourway.</figcaption></figure>
   <div class="facts rv">
-   <div><b data-count="3">3</b><span>material stories</span></div><div><b data-count="15">15</b><span>zones per story</span></div><div><b data-count="10">10</b><span>surface maps</span></div><div><b data-count="18">18</b><span>Cycles renders</span></div>
+   <div><b data-count="3">3</b><span>material stories</span></div><div><b data-count="15">15</b><span>zones per story</span></div><div><b data-count="10">10</b><span>surface maps</span></div><div><b data-count="33">33</b><span>Cycles renders</span></div>
   </div>
   <a class="back" href="../#/work">&larr; All work</a>
  </div>
@@ -358,6 +379,10 @@ let L='KNIT',Rr='HOME',cam='01_hero_3q';
 const src=(s,c)=>'img/'+CMF.stories[s].slug+'_'+c+'.webp';
 const drawV=()=>{$('vA').src=src(L,cam);$('vA').alt='BrosRob in '+T(L)+', '+cam.slice(3).replace(/_/g,' ');$('vB').src=src(Rr,cam);$('vB').alt='BrosRob in '+T(Rr)+', '+cam.slice(3).replace(/_/g,' ');$('vTagA').textContent=T(L);$('vTagB').textContent=T(Rr)};
 group($('vLeft'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),L,s=>{L=s;drawV()});group($('vRight'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),Rr,s=>{Rr=s;drawV()});group($('vCam'),V,cam,c=>{cam=c;drawV()});drawV();
+/* V1 vs V2 */
+let s2='KNIT',c2='01_hero_3q';const V2V=V.filter(v=>v[0]!=='06_macro');
+const drawV2=()=>{const sl=CMF.stories[s2].slug;$('v2A').src='img/'+sl+'_'+c2+'.webp';$('v2B').src='img/v2_'+sl+'_'+c2+'.webp';$('v2A').alt='BrosRob V1 on wheels in '+T(s2);$('v2B').alt='BrosRob V2 on legs in '+T(s2)};
+group($('v2Story'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),s2,s=>{s2=s;drawV2()});group($('v2Cam'),V2V,c2,c=>{c2=c;drawV2()});drawV2();
 D.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'))});
 })();
 </script>
