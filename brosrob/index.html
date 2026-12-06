@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BrosRob · Three Wardrobes · TIGRE · Henry Ortega</title>
+<title>BrosRob V1 · Three Wardrobes · TIGRE · Henry Ortega</title>
 <meta name="description" content="BrosRob, a soft-shell home humanoid on a wheeled base, dressed three ways: performance knit, warm home upholstery and utility workwear. One Rhino model, 15 material zones, every swap scripted. By Tigre Studio.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BrosRob · Three Wardrobes · Tigre Studio">
@@ -148,6 +148,17 @@ table.tbl{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 /* macros */
 .macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.macros figure{margin:0;border:1px solid var(--line);background:var(--card);overflow:hidden}.macros img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s}.macros figure:hover img{transform:scale(1.04)}.macros figcaption{padding:10px 12px}
 @media(max-width:800px){.macros{grid-template-columns:1fr}}
+/* chapters */
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:6px;padding-bottom:6px}
+.chap{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;column-gap:16px;align-items:start;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;position:relative;transition:transform .3s var(--ease),border-color .3s}
+.chap img{grid-row:1/4;width:96px;height:120px;object-fit:cover;background:#17181c}.chap span{font-size:11px;letter-spacing:.1em;color:var(--muted)}.chap b{font:400 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;margin:4px 0}.chap small{color:var(--muted);font-size:14px}
+.chap:hover{transform:translateY(-3px);border-color:var(--hot)}.chap.on{border-color:var(--hot);box-shadow:inset 0 -4px 0 var(--hot)}.chap.on span{color:var(--hot-ink)}
+.next{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--line);background:#17181c;color:#F2EEE6;text-decoration:none;overflow:hidden;transition:border-color .3s}.next:hover{border-color:var(--hot)}
+.nimg{display:grid;grid-template-columns:repeat(3,1fr)}.nimg img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s var(--ease)}.next:hover .nimg img{transform:scale(1.04)}
+.ntext{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(20px,3vw,44px)}.ntext b{font:400 clamp(36px,4vw,64px)/.95 var(--disp);text-transform:uppercase}.ntext .go{color:#FF5A1F;font-size:13px}.ntext span{letter-spacing:.1em;font-size:12px}
+.hf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.hf figure{margin:0;border:1px solid var(--line);background:#101114;overflow:hidden}.hf img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .7s var(--ease)}.hf figure:hover img{transform:scale(1.04)}
+.hf figcaption{display:flex;flex-direction:column;gap:3px;padding:10px 12px;background:var(--card);font-size:11px;letter-spacing:.06em}.hf figcaption b{color:var(--hot-ink)}.hf figcaption span{color:var(--muted)}
+@media(max-width:800px){.chapters,.next,.hf{grid-template-columns:1fr}}
 /* v2 */
 .v2spec{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}.v2spec li{background:var(--card);padding:12px 14px}.v2spec b{display:block;font:400 clamp(28px,2.6vw,40px)/1 var(--disp);color:var(--hot-ink)}.v2spec span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .v2trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.v2trio figure{margin:0;border:1px solid var(--line);background:#17181c;overflow:hidden}.v2trio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;display:block;transition:transform .6s var(--ease)}.v2trio figure:hover img{transform:scale(1.04)}.v2trio figcaption{padding:10px 12px;background:var(--card)}
@@ -155,7 +166,7 @@ table.tbl{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 /* vizcom */
 .vzgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.vz{margin:0}.vz figcaption{padding:10px 0}
 .note{margin-top:18px}
-@media(max-width:1000px){.vzgrid{grid-template-columns:1fr}}
+.vzgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1000px){.vzgrid,.vzgrid.n3{grid-template-columns:1fr}}
 /* process */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .steps li{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
@@ -189,7 +200,7 @@ a{text-underline-offset:.18em}
 <header class="bar" id="bar">
  <a class="brand" href="../#/work" aria-label="TIGRE / BROSROB, back to all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ BROSROB</small></a>
  <nav class="nav" aria-label="Sections">
-  <a href="#stories"><b>01</b><span>Stories</span></a><a href="#zones"><b>02</b><span>Zones</span></a><a href="#swatches"><b>03</b><span>Swatches</span></a><a href="#views"><b>04</b><span>Views</span></a><a href="#v2"><b>05</b><span>V2</span></a><a href="#viz"><b>06</b><span>Realism</span></a><a href="#process"><b>07</b><span>Process</span></a>
+  <a href="#stories"><b>01</b><span>Stories</span></a><a href="#zones"><b>02</b><span>Zones</span></a><a href="#swatches"><b>03</b><span>Swatches</span></a><a href="#views"><b>04</b><span>Views</span></a><a href="#v2"><b>05</b><span>Chapter 2</span></a><a href="#viz"><b>06</b><span>Realism</span></a><a href="#process"><b>07</b><span>Process</span></a>
  </nav>
  <button class="knurl" id="theme" type="button" aria-label="Switch between light and dark mode"></button>
 </header>
@@ -197,14 +208,18 @@ a{text-underline-offset:.18em}
 
 <section class="hero" aria-labelledby="h1">
  <div class="htext">
-  <p class="mono hot">Robotics CMF · Soft goods · Rhino 9 · 2026</p>
+  <p class="mono hot">Chapter 01 · V1 · On wheels · Robotics CMF · 2026</p>
   <h1 id="h1" style="margin-top:14px">BrosRob<br>three <span class="hl">wardrobes</span></h1>
-  <p class="cap">A soft-shell home humanoid on a wheeled base, dressed three ways. Same Rhino model, same cameras, <b>15 material zones swapped by one script.</b> Pick a story.</p>
+  <p class="cap">A soft-shell home helper on a wheeled base, dressed three ways. Same Rhino model, same cameras, <b>15 material zones swapped by one script.</b> Pick a story.</p>
   <div class="chips" id="heroChips" role="group" aria-label="Material story"></div>
   <div class="read mono" id="heroRead" aria-live="polite"></div>
  </div>
- <div class="stage" id="heroStage"><img src="img/knit_01_hero_3q.webp" alt="BrosRob in Performance Knit, three-quarter view" data-s="KNIT" class=on width="1600" height="2000"><img src="img/home_01_hero_3q.webp" alt="BrosRob in Warm Home, three-quarter view" data-s="HOME" width="1600" height="2000" loading=lazy><img src="img/utility_01_hero_3q.webp" alt="BrosRob in Utility Outdoor, three-quarter view" data-s="UTILITY" width="1600" height="2000" loading=lazy><span class="mono tag" id="heroTag"></span></div>
+ <div class="stage" id="heroStage"><img src="img/knit_01_hero_3q.webp" alt="BrosRob on its wheeled base in Performance Knit, three-quarter view" data-s="KNIT" class=on width="1600" height="2000"><img src="img/home_01_hero_3q.webp" alt="BrosRob on its wheeled base in Warm Home, three-quarter view" data-s="HOME" width="1600" height="2000" loading=lazy><img src="img/utility_01_hero_3q.webp" alt="BrosRob on its wheeled base in Utility Outdoor, three-quarter view" data-s="UTILITY" width="1600" height="2000" loading=lazy><span class="mono tag" id="heroTag"></span></div>
 </section>
+<nav class="chapters wrap" aria-label="BrosRob chapters">
+ <a class="chap on" href="#content" aria-current="page"><img src="img/knit_01_hero_3q.webp" alt="" width="1600" height="2000" loading="lazy"><span class="mono">Chapter 01</span><b>V1 · On wheels</b><small>Rolls, docks, hands things over. The soft-goods idea, first fitting.</small></a>
+ <a class="chap" href="v2/"><img src="img/v2_knit_01_hero_3q.webp" alt="" width="1600" height="2000" loading="lazy"><span class="mono">Chapter 02</span><b>V2 · On legs</b><small>Stands up: articulated hands, treaded feet, knit gaiters at every joint.</small></a>
+</nav>
 
 <section id="stories" class="band" aria-labelledby="h-st">
  <div class="wrap">
@@ -263,7 +278,7 @@ a{text-underline-offset:.18em}
 
 <section id="views" class="band" aria-labelledby="h-vw">
  <div class="wrap">
-  <div class="sh"><p class="num">04 / Views</p><div><h2 id="h-vw" class="rv">Turn it around</h2><p class="lead rv">Six fixed cameras per story, path-traced in Blender Cycles from the Rhino model's own meshes. <b>Slide to put two stories side by side</b> on the exact same pixel.</p></div></div>
+  <div class="sh"><p class="num">04 / Views</p><div><h2 id="h-vw" class="rv">Turn it around</h2><p class="lead rv">Five fixed cameras per story, path-traced in Blender Cycles from the Rhino model&#39;s own meshes. <b>Slide to put two stories side by side</b> on the exact same pixel.</p></div></div>
   <div class="viewer">
    <div class="cmp" id="vCmp" style="--p:50%"><img class="a" id="vA" alt=""><img class="b" id="vB" alt=""><input type="range" id="vRange" min="0" max="100" value="50" aria-label="Slide between the two stories"><span class="mono tagA" id="vTagA"></span><span class="mono tagB" id="vTagB"></span></div>
    <div class="vside">
@@ -278,26 +293,15 @@ a{text-underline-offset:.18em}
 </section>
 <section id="v2" class="band" aria-labelledby="h-v2">
  <div class="wrap">
-  <div class="sh"><p class="num">05 / V2 body</p><div><h2 id="h-v2" class="rv">Two bodies, one wardrobe</h2><p class="lead rv">V2 stands on legs: a tall rounded helmet with a visor slot, a boxy chest that ends in a ribbed vent band, disc shoulders and knees. It uses the same 15 zone names, so <b>all three wardrobes dress it without a single new material</b>. Slide V1 against V2.</p></div></div>
-  <div class="viewer">
-   <div class="cmp" id="v2Cmp" style="--p:50%"><img class="a" id="v2A" alt=""><img class="b" id="v2B" alt=""><input type="range" id="v2Range" min="0" max="100" value="50" aria-label="Slide between BrosRob V1 and V2"><span class="mono tagA">V1 · WHEELS</span><span class="mono tagB">V2 · LEGS</span></div>
-   <div class="vside">
-    <h3>V1 vs V2</h3><p class="muted">Same story on both, same camera. Pick a wardrobe and a view.</p>
-    <div class="row"><p class="mono muted">Wardrobe</p><div class="chips" id="v2Story" role="group" aria-label="Wardrobe"></div></div>
-    <div class="row"><p class="mono muted">Camera</p><div class="chips" id="v2Cam" role="group" aria-label="Camera"></div></div>
-    <ul class="v2spec mono">
-     <li><b>1.71 m</b><span>standing height</span></li><li><b>168</b><span>named parts</span></li><li><b>15</b><span>shared zones</span></li><li><b>0</b><span>new materials</span></li>
-    </ul>
-   </div>
-  </div>
-  <div class="v2trio"><figure class="rv"><img src="img/v2_knit_01_hero_3q.webp" alt="BrosRob V2, legged, in the Performance Knit wardrobe" loading="lazy" width="1600" height="2000"><figcaption class="mono muted">V2 · PERFORMANCE KNIT</figcaption></figure><figure class="rv"><img src="img/v2_home_01_hero_3q.webp" alt="BrosRob V2, legged, in the Warm Home wardrobe" loading="lazy" width="1600" height="2000"><figcaption class="mono muted">V2 · WARM HOME</figcaption></figure><figure class="rv"><img src="img/v2_utility_01_hero_3q.webp" alt="BrosRob V2, legged, in the Utility Outdoor wardrobe" loading="lazy" width="1600" height="2000"><figcaption class="mono muted">V2 · UTILITY OUTDOOR</figcaption></figure></div>
+  <div class="sh"><p class="num">05 / Next chapter</p><div><h2 id="h-v2" class="rv">Then it stood up</h2><p class="lead rv">Chapter 02 takes the same three wardrobes off the wheels and onto a legged body: articulated hands, treaded feet and a knit gaiter at every joint.</p></div></div>
+  <a class="next rv" href="v2/"><div class="nimg"><img src="img/v2_knit_01_hero_3q.webp" alt="" loading="lazy" width="1600" height="2000"><img src="img/v2_home_01_hero_3q.webp" alt="" loading="lazy" width="1600" height="2000"><img src="img/v2_utility_01_hero_3q.webp" alt="" loading="lazy" width="1600" height="2000"></div><div class="ntext"><span class="mono">Chapter 02 · V2</span><b>BrosRob stands up</b><span class="go mono">Open chapter 02 &rarr;</span></div></a>
  </div>
 </section>
 
 <section id="viz" class="band" aria-labelledby="h-viz">
  <div class="wrap">
   <div class="sh"><p class="num">06 / Realism pass</p><div><h2 id="h-viz" class="rv">Same robot, real cloth</h2><p class="lead rv">Selected Cycles renders went through a <b>Vizcom Instant Render pass</b>. Every option was laid over the source and thrown out if it moved the camera, invented parts, changed a colour or touched the wordmark. <b>Drag to compare.</b></p></div></div>
-  <div class="vzgrid">
+  <div class="vzgrid n2">
    <figure class="vz rv"><div class="cmp" data-a="img/knit_05_detail_head_torso.webp" data-b="img/vz_knit_05_detail_head_torso.webp" style="--p:50%"><img class="a" src="img/knit_05_detail_head_torso.webp" alt="Cycles render: PERFORMANCE KNIT · CLOSE-UP" loading="lazy"><img class="b" src="img/vz_knit_05_detail_head_torso.webp" alt="Vizcom pass: PERFORMANCE KNIT · CLOSE-UP" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Slide between the Cycles render and the Vizcom pass for PERFORMANCE KNIT · CLOSE-UP"><span class="mono tagA">CYCLES</span><span class="mono tagB">VIZCOM</span></div><figcaption class="mono muted">PERFORMANCE KNIT · CLOSE-UP</figcaption></figure>
    <figure class="vz rv"><div class="cmp" data-a="img/home_05_detail_head_torso.webp" data-b="img/vz_home_05_detail_head_torso.webp" style="--p:50%"><img class="a" src="img/home_05_detail_head_torso.webp" alt="Cycles render: WARM HOME · CLOSE-UP" loading="lazy"><img class="b" src="img/vz_home_05_detail_head_torso.webp" alt="Vizcom pass: WARM HOME · CLOSE-UP" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Slide between the Cycles render and the Vizcom pass for WARM HOME · CLOSE-UP"><span class="mono tagA">CYCLES</span><span class="mono tagB">VIZCOM</span></div><figcaption class="mono muted">WARM HOME · CLOSE-UP</figcaption></figure>
   </div>
@@ -374,18 +378,17 @@ group($('tFilter'),[['ALL','All stories'],...S.map(s=>[s,T(s),Z(s,'TORSO').hex])
 const sws=[...D.querySelectorAll('#swGrid .sw')];
 group($('sFilter'),[['ALL','All'],...S.map(s=>[s,T(s),Z(s,'TORSO').hex])],'ALL',s=>sws.forEach(w=>w.classList.toggle('dim',s!=='ALL'&&w.dataset.s!==s)));
 /* compare viewer */
-const V=[['01_hero_3q','3/4'],['02_front','Front'],['03_side','Side'],['04_back','Back'],['05_detail_head_torso','Close-up']];
+const V=[["01_hero_3q", "3/4"], ["02_front", "Front"], ["03_side", "Side"], ["04_back", "Back"], ["05_detail_head_torso", "Close-up"]];
 let L='KNIT',Rr='HOME',cam='01_hero_3q';
 const src=(s,c)=>'img/'+CMF.stories[s].slug+'_'+c+'.webp';
 const drawV=()=>{$('vA').src=src(L,cam);$('vA').alt='BrosRob in '+T(L)+', '+cam.slice(3).replace(/_/g,' ');$('vB').src=src(Rr,cam);$('vB').alt='BrosRob in '+T(Rr)+', '+cam.slice(3).replace(/_/g,' ');$('vTagA').textContent=T(L);$('vTagB').textContent=T(Rr)};
 group($('vLeft'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),L,s=>{L=s;drawV()});group($('vRight'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),Rr,s=>{Rr=s;drawV()});group($('vCam'),V,cam,c=>{cam=c;drawV()});drawV();
 /* V1 vs V2 */
-let s2='KNIT',c2='01_hero_3q';const V2V=V.filter(v=>v[0]!=='06_macro');
-const drawV2=()=>{const sl=CMF.stories[s2].slug;$('v2A').src='img/'+sl+'_'+c2+'.webp';$('v2B').src='img/v2_'+sl+'_'+c2+'.webp';$('v2A').alt='BrosRob V1 on wheels in '+T(s2);$('v2B').alt='BrosRob V2 on legs in '+T(s2)};
-group($('v2Story'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),s2,s=>{s2=s;drawV2()});group($('v2Cam'),V2V,c2,c=>{c2=c;drawV2()});drawV2();
+let s2='KNIT',c2='01_hero_3q';const V2V=V.filter(v=>!['06_macro','07_hand','08_foot'].includes(v[0]));
+const drawV2=()=>{if(!$('v2A'))return;const sl=CMF.stories[s2].slug;$('v2A').src='img/'+sl+'_'+c2+'.webp';$('v2B').src='img/v2_'+sl+'_'+c2+'.webp';$('v2A').alt='BrosRob V1 on wheels in '+T(s2);$('v2B').alt='BrosRob V2 on legs in '+T(s2)};
+if($('v2Story'))group($('v2Story'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),s2,s=>{s2=s;drawV2()});if($('v2Cam'))group($('v2Cam'),V2V,c2,c=>{c2=c;drawV2()});drawV2();
 D.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'))});
 })();
 </script>
-<script src="../system/motion.js" data-auto="full"></script>
 </body>
 </html>

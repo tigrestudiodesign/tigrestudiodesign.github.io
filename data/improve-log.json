@@ -1,848 +1,853 @@
 [
- {
-  "date": "2026-11-16",
-  "project": "basecamp / parametric-keypad",
-  "change": "Live firmware simulators in the browser",
-  "files": [
-   "index.html"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "grasshopper-brick-by-brick",
-  "change": "Fixed artifact images, page viewer, 14 pairs list, visible download buttons",
-  "files": [
-   "index.html"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "fold-bake",
-  "change": "Interactive fold / crimp / bake hero with oven picker",
-  "files": [
-   "index.html"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "hestia",
-  "change": "New project; rebuilt living-room render",
-  "files": [
-   "index.html",
-   "img/hs__*"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "penny-loafer",
-  "change": "Re-rendered from Rhino file: hero, exploded tech pack, 3 colourways; homepage card",
-  "files": [
-   "index.html",
-   "img/lf__r_*"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "f1-car",
-  "change": "Team-launch render set in original Tigre livery, sponsor decals removed",
-  "files": [
-   "index.html",
-   "img/f1__r_*"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "tigre-studio-brand",
-  "change": "New project: 30-page Tigre Studio brand book (Strategy, Direction, Production, Executions), 4 rendered executions, PDF",
-  "files": [
-   "index.html",
-   "img/ts__*",
-   "downloads/Tigre-Studio-Brand-Book.pdf"
-  ]
- },
- {
-  "date": "2026-11-16",
-  "project": "site",
-  "change": "v52 brand layer: Tigre T mark in nav, case headers and footer; Tigre Orange accent; mirrored spectrum stripe; JetBrains Mono micro-labels; grid backdrop on dark bands."
- },
- {
-  "date": "2026-11-16",
-  "project": "electric-guitar",
-  "change": "Rebuilt as a client-grade launch set from Henry's Rhino file: Cycles hero, four finishes, hardware macros, clay pass, exploded assembly with BOM, front/back elevations, fret-math and saddle-compensation sections. No logos."
- },
- {
-  "date": "2026-11-16",
-  "project": "trenza-alpargata",
-  "change": "Full Muisca CMF study: research (manta, spindle whorl, tumbaga, living communities; mola credited to the Guna), original pattern system, 3D alpargata built on the loafer last with braided fique midsole, three editions (Manta, Tumbaga, Paramo), CMF spec table, exploded build."
- },
- {
-  "date": "2026-11-16",
-  "project": "nesting-tables",
-  "change": "CMF rebuilt: marbled linoleum, 1.5 mm birch veneer edges, per-tile glaze variation with pooled edges, angular three-tone HDPE fleck, four-aggregate terrazzo, orange-peel lacquer; staged in a limewash room with hard window light; new hero, pulled-apart view, 5 close-ups, chips, 3 colourways."
- },
- {
-  "date": "2026-11-16",
-  "project": "hestia",
-  "change": "Launch-level pass: humanoid legs (thigh, knee, calf, ankle) replace the reverse-knee legs; black glass visor with light-strip eyes; heathered knit; dark launch stage with glass dock and lit ring; new reveal, 3/4, face, grip, living, back, knee and Sand/Warm/Graphite colourway renders."
- },
- {
-  "date": "2026-11-16",
-  "project": "hestia-knit-nodes",
-  "change": "New combined project: Knit Nodes behaviour model + HESTIA joint calc joined by a Python selection engine (85% rule, gussets); pipeline diagram, interactive 11x10 selection matrix, spec from JSON, HESTIA rendered in the selected knits from the Knit Nodes swatches."
- },
- {
-  "date": "2026-11-16",
-  "project": "site",
-  "change": "HESTIA x Knit Nodes made the lead CMF project: grouped homepage feature with its two source studies, cross-link banners on HESTIA and Knit Nodes, next-links into the combined page; Knit Nodes tool corrected to Rhino + Python."
- },
- {
-  "date": "2026-11-16",
-  "project": "nike-tuned-air",
-  "change": "Added Nike Tuned Air (announced Nov 16, 2026) to the Nike stack as Selected Work 01: role (tech manuals for two first programs), public tech overview, three launch films, key images and gallery from the Nike newsroom bundle."
- },
- {
-  "date": "2026-11-16",
-  "project": "site",
-  "change": "Employer pass: CMF/soft-goods positioning in hero and meta, Open-to line, downloadable rÃ©sumÃ© PDF, Selected Work (6 projects) at the top with outcome lines, Work nav item, fan-IP studies removed from the homepage, lazy-loaded images."
- },
- {
-  "date": "2026-11-16",
-  "project": "sy-5000",
-  "change": "New project: TIGRE SY-5000, a Web Audio synthesizer for iPhone (PWA at /synth/): 5,000 patches from 50 era archetypes, 6 engines, drum kits, 9 loops, Grasshopper-graph OLED and TE-style encoders; case-study page and homepage card."
- },
- {
-  "date": "2026-11-16",
-  "project": "sy-5000",
-  "change": "Arduino Uno version of the SY-5000 with wiring diagram, electrical check and downloadable sketch; fixed Six Engines grid overflowing on phones.",
-  "files": [
-   "index.html",
-   "img/sy__wiring.webp",
-   "downloads/SY5000_Tinkercad.ino"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "summit-claws",
-  "change": "New THE RIG section: a full-width spec sheet drawn by the game's own drawAnimal() (eight animals with part settings, fur and normalised stats, plus a one-input-at-a-time sweep of ears, tail, snout, markings, gear, size and 12 furs), tap to open full size. Restored the missing Ice screen (img/sc__snow.webp had been deleted, leaving a blank tile) by capturing a red fox in a scarf on the ice band from live gameplay. Game-page sub-headers now in caps.",
-  "files": [
-   "index.html",
-   "img/sc__rig.webp",
-   "img/sc__snow.webp",
-   "tools/summit_claws_rig.js",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "parametric-keypad",
-  "change": "Live Sim now sounds like a mechanical keyboard: synthesized clicky switches (click-jacket snap, plate thock, upstroke clack), a deeper power key with stabiliser rattle, a softer push switch and encoder detent ticks on the knob (30 per turn). Silent until the visitor touches the sim; Clicks on/off toggle; plays through the iPhone ringer switch. Shared hooks added to the sim shell so other sims can use them.",
-  "files": [
-   "index.html"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "hestia-knit-nodes",
-  "change": "Mobile fix (Henry's iPhone report): THE PIPELINE rebuilt from an SVG with embedded HTML text, which Safari drew on top of the paragraph, into HTML cards: six across with arrows on desktop, a vertical chain on phones. Matrix gets a sticky zone column and a swipe hint; the colour legend stacks cleanly; the spec table no longer breaks words or shows an empty WHY header; no horizontal overflow at 390 px.",
-  "files": [
-   "index.html"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "site-wide",
-  "change": "Full link/UI audit (51 routes, desktop + phone). Fixed: homepage hero pictures opened the wrong projects (HESTIA x Knit Nodes -> Nike p10, Tuned Air -> BASECAMP, BASECAMP -> Keypad); Cademy certificate links were rotated (each opened another course's certificate) and now use https; 'Back to top' on project pages dumped visitors on the homepage; Index of Figures tabs did the same; Standard Play 'Visit' buttons pointed to a private claude.ai page (hidden until it is shared); brand-book download block and Knit Nodes stretch labels overflowed on phones; bigger tap areas for footer icons and back links. Added tools/site_audit.py.",
-  "files": [
-   "index.html",
-   "tools/site_audit.py",
-   "tools/IMPROVE.md"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "kinetic-hexagon-facade",
-  "change": "New case study from Henry's Controlmad Reactive Wall assignment (Drive): 11 Rhino Cycles renders, 8-step process, time triptych and time-lapse, Noir Champagne edition, both Grasshopper canvases, plus a live browser demo that reruns the definition's sun -> dot product -> fold logic with a time-of-day slider. Card added first in the product row.",
-  "files": [
-   "index.html",
-   "img/kh__*.webp"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "basecamp-manual",
-  "change": "New method study 'How I write a tech manual': a 12-page BASECAMP BC-01 technology manual in Henry's 8-chapter format, drawn from the CAD model (clay + line renders, projected callouts, speaker-plate rule drawn from the model's formula), with flip-through viewer, page anatomy pins, before/after, system sheet, process timeline and PDF. Feature added to the Documentation section. Non-public Nike program names removed from captions, timeline and project text.",
-  "files": [
-   "index.html",
-   "img/bm__*.webp",
-   "downloads/BASECAMP-BC01-Technology-Manual-Tigre-Studio.pdf",
-   "tools/basecamp_manual*.py",
-   "tools/build_artifact.py"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "nike-cmf-reads",
-  "change": "New CMF study: six released Nike products from Henry's programs broken into colour (sampled hex + CIELAB), zone, material and finish, with rendered calibrated swatch plaques and a 27-colour swatch fan. Added first in the homepage CMF row.",
-  "files": [
-   "index.html",
-   "img/cn__*.webp"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "factory-floor-2013",
-  "change": "New photo essay from Henry's own 2013 factory photos of released product: cut & pattern, Flyknit, colour match, lasting, checking. Feature in the Nike section.",
-  "files": [
-   "index.html",
-   "img/ff__*.webp"
-  ]
- },
- {
-  "date": "2026-11-17",
-  "project": "pneuma",
-  "change": "New concept study PNEUMA: a soft textile hand for HESTIA adapted from the Soft Robotics Toolkit (knit textile actuator + fluidic control board). Python bend/wrap/tip-force model, three technical sheets (bend model, parametric flat pattern, control loop + grip sequence), four Blender Cycles renders driven by the model, and a live pressure/knit demo. Feature added under CMF & Materials after HESTIA Ã— Knit Nodes.",
-  "files": [
-   "index.html",
-   "img/pn__*.webp",
-   "data/pneuma.json",
-   "tools/pneuma_model.py",
-   "tools/pneuma_render.py"
-  ]
- },
- {
-  "date": "2026-11-18",
-  "project": "p10",
-  "change": "New FOUR SYSTEMS, ONE BOOT section: tappable public-level system map (control, power, air, heat to the athlete) plus the four interfaces Henry's integration documentation covered; gallery split into the boot and the vest with counts.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p11",
-  "change": "New HOW I DOCUMENT A NEW WAY OF MAKING section: tappable eight-chapter manual anatomy (Henry's own format, generic, keyboard tabs) mapped to the four parts of his Tuned Air role, Nike's public prototype-time figures as a 21-vs-3-day block chart, a public timeline (Aug 2026 delivered, Nov 16 announced, late 2027 runners) and a link to the publishable BASECAMP manual. Films row now equal height on desktop and mobile; Nike page headers MY ROLE / OVERVIEW / WHAT'S NEW set in caps.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p01",
-  "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Alphafly 4 figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p02",
-  "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Air Liquid Max figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p04",
-  "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Nike Mind figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p05",
-  "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, ACG Ultrafly figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p09",
-  "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Air Zoom Hyperslide figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p10",
-  "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Hyperboot figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p07",
-  "change": "Henry confirmed he authored the Pegasus Premium tech manual: role, contribution list and role chips updated; added the HOW I DOCUMENTED A SCULPTED AIR UNIT method section with a flat-vs-sculpted Air Zoom profile schematic, Nike's '1st sculpted visible Air Zoom unit' claim, Jan 2025 timeline and newsroom link. Internal program name kept off the site.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "p08",
-  "change": "Henry confirmed he authored the Motiva tech manual: role, contribution list and role chips updated; added the HOW I DOCUMENTED AN EASIER RIDE method section with Nike's 1,000+ interviews block chart, 13-minute-mile figure, Apr/May 2023 timeline and newsroom link. Internal program name kept off the site.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "pneuma",
-  "change": "New 20 kPa pre-shape render (same camera as the hold shot, finger curl from the bend model, hand 30 mm short of the mug) and an AIR OUT / AIR IN toggle in THE GRIP, so the page shows the hand open and closed instead of one image twice. Grip headers set in caps; the lone fine-print band folded into the grip section.",
-  "files": [
-   "index.html",
-   "img/pn__top_open.webp",
-   "tools/pneuma_render.py",
-   "tools/image_map.json",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "project": "sy-5000",
-  "change": "New HW-01 concept enclosure section: Blender Cycles hero and exploded renders built around the Tinkercad circuit (paper shell, ink tray with orange split line, knurled knobs in the phone version's colours, 8 keys, Uno at its real footprint, pots, piezo, tact board), spec row and numbered parts list mapped to the pins. All SY-5000 headers set in caps.",
-  "files": [
-   "index.html",
-   "img/sy__hw_hero.webp",
-   "img/sy__hw_exploded.webp",
-   "tools/sy5000_hw_render.py",
-   "tools/image_map.json",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-20",
-  "project": "nike-cmf-reads",
-  "change": "Henry asked for industry-grade CMF renders. All six product sample sets and the fan deck re-rendered with tools/cmf_render.py: material built by class from CMFN_D (real yarn knit, open knit, hex mesh, raised/faded print dots, chrome badge with strip-light reflections, clear and gloss TPU Air pillows, foam with a cut-open cell section, stepped colour plaques with hang hole, pin, node and rib reliefs), Khronos PBR Neutral colour, one key/strip/rim/reflection-card studio on the Tigre grid, mono-numbered tags. Fan deck: 27 printed cards on a Chicago screw, each in its finish.",
-  "files": [
-   "index.html",
-   "img/cn__*.webp",
-   "tools/cmf_render.py",
-   "tools/image_map.json",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-20",
-  "project": "hestia",
-  "change": "New Warm Minimalist material board above the CMF sheet: oatmeal jersey, birch spacer mesh, slate-moss 1x1 rib, terracotta knit with silicone grip dots, champagne anodised aluminium with diamond-cut chamfer, graphite sensor weave in a frame; all yarn and weave as real geometry.",
-  "files": [
-   "index.html",
-   "img/hs__board.webp",
-   "tools/cmf_render.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-20",
-  "project": "material-library",
-  "change": "All 15 samples and the board re-rendered with tools/ml_render.py on the same material system: knits as interlocking yarn (bound edge, heather rows, sculpted maze cords, fused net, melange, space-dyed gradient, ladder rib), twill carbon with anisotropic tows under clear coat, printed hex lattice with nodes, graded perforated film, clear outsole over knit, dimple, wave-inlay, hex-cell lug and two-tone rubbers. Method copy updated to match.",
-  "files": [
-   "index.html",
-   "img/ml__*.webp",
-   "tools/ml_render.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-20",
-  "project": "basecamp",
-  "change": "New LIVE RULE speaker-grille generator in A PARAMETRIC GRILLE: the 66 mm plate redrawn from the same Fermat-spiral rule as the Blender script (150 holes, Ã˜ 2.0 â†’ 1.1 mm). Sliders for hole count and centre/edge Ã˜ regenerate the plate with live open area, thinnest web and field Ã˜, and a check that rejects layouts where holes merge. Desktop and 390 px verified.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-21",
-  "project": "trenza-alpargata",
-  "change": "New FROM SKETCH TO SPEC section: Henry's seven concept sheets (pencil pass, ideation, lateral, top, outsole, build, first CMF) in a stepper with thumbnails, arrows, keys and swipe, each with its KEEP/DROP/CHOSE decisions, plus a WHAT MOVED table comparing the sketch callouts to the final CMF spec. THE BUILD regridded: exploded view beside the two laterals with one caption row, no more uneven columns.",
-  "files": [
-   "index.html",
-   "tools/image_map.json",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "project": "standard-play",
-  "change": "New ONE LAYOUT, FIVE TAPES section: a live tape-deck specimen that re-skins across all five tapes by swapping seven shared semantic tokens (surface, well, text, primary, signal, warning, frame). Each token value is traced to its material in the CMF tables, with WCAG contrast computed live, hover-to-locate, keyboard tabs and a Play button that runs the meter. Hero facts now sit in one row of five on desktop. Desktop and 390 px verified.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "project": "hestia-knit-nodes",
-  "change": "New MOVE THE RULE control in THE SELECTION MATRIX: a knurled slider (60 to 100 %) re-runs the knit_select.py engine in the page, recolours all 110 cells against the new limit, re-picks the flex-joint knits and reports flat vs pleated joints, gussets, knits in use and what changed against the 85 % shipping spec (e.g. 74 %: hip goes to pleated rib, knee to flat garter; 95 %: elbow passes flat). At 85 % it reproduces the published spec exactly; keeps the matrix scroll position on phones.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "p11",
-  "change": "Gallery rebuilt: dropped two press cards that repeated the hero and the insole shot with words baked into the image, plus a near-duplicate film still; the five remaining images now sit in a balanced grid (tall portrait + four film stills, no empty column bottoms) with FIG-numbered micro-type captions and descriptive alt text. Nike's launch quote is now live, readable text with attribution, paired with a WHERE I CAME IN note on Henry's role. Site-wide: added the Tigre T favicon so no page requests a missing /favicon.ico (zero 404s).",
-  "files": [
-   "index.html",
-   "tools/image_map.json",
-   "data/improve-log.json",
-   "img/ta__quote1.webp (removed)",
-   "img/ta__quote2.webp (removed)",
-   "img/ta__07.webp (removed)"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "ohm-01",
-  "change": "Round 08: Vizcom render pass (requested by Henry). His PUNCH hero went through Vizcom Instant Render with a written CMF spec; two results added as a new STUDIO SHOTS section, labelled as an AI render pass on the Blender model with what it changed and simplified, plus a Round 08 entry in PROCESS, a nav link, rounds 7 to 8, and a new homepage card crop.",
-  "files": [
-   "ohm/index.html",
-   "ohm/img/vz_studio.webp",
-   "ohm/img/vz_ripstop.webp",
-   "img/ohm__feat.webp",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "penny-loafer, nesting-tables",
-  "change": "Vizcom STUDIO PASS (requested by Henry): each project's Blender hero went through Vizcom Instant Render with a written material spec; two kept per project and added as a new Studio Pass section (shared vzPass block), labelled as an AI render pass on Henry's model with what it changed and simplified. Loafer: burnished leather and real creasing; tables: real glaze, fluting, translucent HDPE and sunlit room.",
-  "files": [
-   "index.html",
-   "img/lf__vz_studio.webp",
-   "img/lf__vz_photo.webp",
-   "img/nt2__vz_sun.webp",
-   "img/nt2__vz_grid.webp",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "standard-play",
-  "change": "Vizcom render pass on all seven Standard Play renders (requested by Henry): the shelf hero, the homepage card crop and the five tape portraits, rendered from the full-resolution Blender originals at Realistic fidelity and swapped in place (same files, same aspect ratios, CMF hotspots still aligned). Caption now says the shots are Vizcom passes over the Blender scenes and that the smallest C-46 print softens. CMF sample boards untouched.",
-  "files": [
-   "img/spr__shelf.webp",
-   "img/spr__sel.webp",
-   "img/spr__t120.webp",
-   "img/spr__t60.webp",
-   "img/spr__t90.webp",
-   "img/spr__t160.webp",
-   "img/spr__c46.webp",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "standard-play",
-  "change": "Fixed the Vizcom pass's text errors: on the shelf hero (and homepage card) the original sleeve artwork was warped back onto all five sleeve faces with SIFT homographies, keeping Vizcom's light, edges and wear (restores ç«¯æœ«, é«˜éŸ³è³ª, the 'Â·' separators, the T-160 checker and the C-46 card); the VHS spine label kanji was retypeset; T-60's 'DISK 1 Â· ç«¯æœ«' label retypeset; invented micro-text removed from the C-46 cassette label. Caption updated.",
-  "files": [
-   "img/spr__shelf.webp",
-   "img/spr__sel.webp",
-   "img/spr__t60.webp",
-   "img/spr__c46.webp",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "electric-guitar",
-  "change": "Vizcom render pass (Realistic) on the hero, replacing the Blender still at 2550x1560. Checked against the model: fret inlays match to 1 px, 6 strings, 3 pickups, 3 knobs, switch and tremolo arm intact. Vizcom turned the black tuner buttons chrome (recoloured back to black plastic per the model) and garbled the bridge saddles (replaced with a separate Vizcom macro pass of the bridge, registered by homography). Finish elevations, macros, exploded and clay views stay as Blender renders since exact geometry matters there. Caption updated.",
-  "files": [
-   "img/eg__hero.webp",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "project": "hestia / hestia-knit-nodes / knit-nodes",
-  "change": "Vizcom render pass (Realistic) across the HESTIA launch set (reveal, three-quarter, face, grip, three colourways, living room, back, knee), the HESTIA x Knit Nodes hero, reveal and four close-ups, and the Knit Nodes white-yarn node and rib/lace/tuck details. Each option was registered back onto the Blender frame and checked against it; options that invented panels, rivets, dirt or changed framing were rejected. Fixed source errors: blocky texture squares on the HESTIA x Knit Nodes forearm (flattened before the pass), moire on the HESTIA knee rib, tiling patches on the close-ups. Yarn colour graded back to neutral white and the navy backdrop matched on the Knit Nodes images. Data views (strain colours, matrix, clay, wire) stay as Blender renders. Captions note the pass.",
-  "files": [
-   "img/hk__hero.webp",
-   "img/hk__reveal.webp",
-   "img/hk__torso.webp",
-   "img/hk__knee.webp",
-   "img/hk__shoulder.webp",
-   "img/hk__grip.webp",
-   "img/hs2__reveal.webp",
-   "img/hs2__hero2.webp",
-   "img/hs2__trio.webp",
-   "img/hs2__living.webp",
-   "img/hs2__face.webp",
-   "img/hs2__grip.webp",
-   "img/hs2__back.webp",
-   "img/hs2__knee.webp",
-   "img/kn__09_node_white.webp",
-   "img/kn__05_detail.webp",
-   "img/kn__07_detail.webp",
-   "img/kn__08_detail.webp",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "project": "basecamp",
-  "change": "New SIZE & ENVELOPE section: a live third-angle drawing (top, front, right side) drawn from the build script's own numbers (160 x 64 x 128 mm body, 189 mm crank out, 83 mm dial to screws, Ã˜31 dial, 66 mm plate with the same 150-hole Fermat rule). POP / STOW LANTERN animates the 40 mm lift and the height dimension (138 <-> 178 mm); a shelf-height slider drops a shelf line on the drawing and checks the fit. Key-numbers list (keys, Torx count, cells, input). Site audit: 58 routes, 0 issues.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "project": "material-library",
-  "change": "New COLOUR MATCH ACROSS MATERIALS section: a live CIEDE2000 matcher over all 42 master colours in the library (checked against the Sharma test pairs). Pick a target colour and a tolerance (1.0 tight / 2.0 standard / 3.5 loose); it shows the nearest colour in another material as a side-by-side swatch with sheen drawn from the gloss target, the Î”E00, Î”Lâ€², Î”Câ€² and gloss gap, a verdict (match / hue ok but gloss off / close / no match) and a ranked table of the closest colour in each of the eight nearest materials. Default opens on the carbon plate: same #111312 as the two-tone rubber, 80 GU apart. Mobile table trimmed to fit 390 px.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "project": "found-forms",
-  "change": "New case study FOUND FORMS (found-forms/): eight objects from my own Grasshopper definitions (Kangaroo growth, mesh relaxation, form-found shell, sphere clusters; ripple field on plate and vase; Anemone loops), each with a Vizcom pass, a Rhino-viewport vs render slider, the solver logic and a CMF spec; method strip and 12-material palette. Linked from Featured, the Computational index and the Design Technology lane.",
-  "files": [
-   "found-forms/index.html",
-   "found-forms/case.css",
-   "found-forms/case.js",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "project": "attractor-systems",
-  "change": "New case study ATTRACTOR SYSTEMS (attractor-systems/): a live halftone attractor field (cursor + frequency/density), drilled halftone panels with CMF and render comparison, an attractor pavilion with Gene Pool size snapping and three Rhino-render vs Vizcom sliders, and four product uses (footwear perforation, speaker grilles, print halftone, facade screens).",
-  "files": [
-   "attractor-systems/index.html",
-   "attractor-systems/case.css",
-   "attractor-systems/case.js",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-27",
-  "project": "p11",
-  "change": "THE FILMS rebuilt: each of Nike's three launch films now has a FIG-style caption (FILM 01-03, label, format and running time) and a one-line note, with FILM 03 ON THE LINE tied to the method-of-make chapters Henry's manuals are written for. Added an accessible pause/play button on every film (keyboard, aria-labels, user pause is respected on scroll) and prefers-reduced-motion stops autoplay. The 9:16 film no longer opens on a half-black frame: trimmed its black 0.8 s lead-in and replaced the poster with a frame of finished units. Descriptive aria-labels replace 'Tuned Air film'.",
-  "files": [
-   "index.html",
-   "img/ta__film004.mp4",
-   "img/ta__poster004.webp",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "project": "hestia-knit-nodes",
-  "change": "WHAT CHANGED IN HESTIA rebuilt as four data PLATES: each close-up render now carries a dark spec strip (plate number, zone, demand, chosen knit, gusset, use-of-stretch bar against the 85 % line, pleats) read live from the same selection engine as the matrix, so the photos and the numbers can no longer disagree. Each zone row has a MATRIX button that scrolls to the selection matrix and highlights that row with an orange flash. Captions tightened, alt text now describes what each close-up shows. Checked at 1440 and 390: no overflow, no errors, site audit 0 issues.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "project": "basecamp",
-  "change": "PRODUCT ARCHITECTURE rebuilt as a keyed exploded view: twelve numbered pins placed on the parts in the render, synced both ways with the 12-row parts list (hover, tap or keyboard focus lights the pin, the row and a FIG caption). Each row now carries a one-line material/spec note taken from the page's own CMF spec, elevations and block diagram. Wider figure column, sticky on desktop so the list no longer leaves an empty block under the image; stacks on mobile with no overflow at 390.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "project": "robot-perforation / part 02 home soft",
-  "change": "New page robot-perforation/soft/: HOME SOFT, a soft-contact CMF study on the real Robot_Perforation.3dm (334 parts, cached render meshes). Nine-material swatch library (SPEC-03), eleven contact zones mapped onto the robot, before/after compare (industrial vs soft, same Blender cameras), annotated CMF anatomy board, five macro renders, a 36-frame drag turntable, a 30 s film, research with sources, eight-step process, QA list and two ruled-out swatch directions. Part 01 page gets a Part 02 nav link, a tour card and a teaser section.",
-  "files": [
-   "robot-perforation/soft/index.html",
-   "robot-perforation/index.html",
-   "robot-perforation/img/rp__soft_*",
-   "robot-perforation/img/soft360/*",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "page": "robot-perforation/soft/",
-  "changes": [
-   "British English female narration (Kokoro bf_emma) + captions added to the HOME SOFT film",
-   "Back spacer mesh rebuilt as layered open mesh (rim shadow, orange backer, crossing pile) on robot macro, back view and SPEC-03 chip 08",
-   "Removed the Ruled out section and SPEC-01/SPEC-02 images; process trimmed to six steps",
-   "Copy polish: brief no longer cites the reference set; lattice spec updated"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "page": "robot-perforation/ + robot-perforation/soft/",
-  "changes": [
-   "New shared nav on Part 01 and Part 02: PART 01 / PART 02 switch, a section row that follows you as you scroll (numbered, active section, prev/next, progress line) and an ALL SECTIONS side index listing both parts",
-   "tools/rp_nav.py injects it; nav.css + nav.js"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "page": "robot-perforation/soft/",
-  "changes": [
-   "HOME SOFT CMF v2: every robot render redone",
-   "Back spacer mesh is real displaced geometry (14 mm), torso ripstop gets a twill weave",
-   "Visor: smoked glass with varying thin film, reflection card, orange LED eyes; head now pebbled soft-touch ink",
-   "Translucent ice-gum tracks, perforations with depth, satin quilt, raking key + warm/cool rims",
-   "New hero, back, front, 5 macros, anatomy board, before/after, 36-frame 360 and narrated film"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "page": "robot-perforation/soft/",
-  "changes": [
-   "Real perforations on the arms (displaced 3.5 mm holes on smoothed sleeves)",
-   "Seamless sleeves (cylindrical wrap) and a 3D diamond quilt that runs over every shoulder edge",
-   "Chest is now padded ripstop with stitched channels; new chest macro",
-   "Back spacer panel ends cleanly with piping; all renders, 360 and film redone"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "project": "one-object-eight-styles",
-  "change": "HOW I CHOOSE turned from four static text cards into a live brief: pick WHO (6 audiences), WHERE (5 channels) and WHAT IT COSTS (3 budgets) on knurled segmented controls, and the page scores all eight styles with my written rules of thumb (max 3+3+2), shows the winning render with a PICK tag and a +points breakdown of why, and ranks all eight on a bar chart. WHAT STAYS is a locked card (geometry 1:1, proportions, orange plate). Reuses the existing eight renders, no new images.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "page": "robot-perforation/ + robot-perforation/soft/",
-  "changes": [
-   "HOME SOFT: 3D spacer mesh now wraps the whole torso (seamless arc-length mapping); ripstop + binding on yoke and hem",
-   "Shoulders: matte satin quilt with real 4.5 mm loft, continuous over edges",
-   "Chest screen matches Part 01 state UI (WORKING); invented orange eyes removed, twin cameras restored; yellow e-stop ring",
-   "Part 01: rounded screen-glass corners on all state stills, square crops, poster and the state loop video",
-   "New Material Explorer: nine 120 mm swatch renders with the robot's shaders, loupe + zoom, spec cards, keyboard nav",
-   "New ONE ROBOT, ONE SYSTEM section on both pages; caption cards unified; film labels redesigned; VO line updated"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "project": "site-wide",
-  "change": "Link and media audit at Henry's request (new tools/link_audit.py: crawls every route and microsite, checks each link lands on the page its label names, every file and download exists, every video loads). Live site: every link, file and video works. Fixed: shared or refreshed deep links to Figures tabs (#fg-*) and the manual flip-through (#bm-flip) fell back to the homepage; they now open their page at that section. claude.ai portfolio copy: the Robot Perforation feature at the top of the homepage was broken (its loop video and every 'Watch the film' / '60-second version' / project link went to 404, because robot-perforation/ was not pointed at the live site); all microsite links now open the live site in a new tab, the homepage loop and the three Tuned Air films now ship inside the artifact and play in place.",
-  "files": [
-   "index.html",
-   "tools/build_artifact.py",
-   "tools/link_audit.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-01",
-  "project": "material-library",
-  "change": "HOW THEY WERE BUILT rebuilt from four text columns into a live ONE SAMPLE, FOUR STAGES strip: pick any of the 15 rebuilt samples and follow it from 01 READ (Henry's photo crop) to 02 REBUILD (new Blender Cycles clay pass of the exact same geometry, colour and gloss stripped so only the modelled yarn loops, tows, struts and lugs show) to 03 RENDER (Blender) to 04 MATERIALISE (Vizcom). 15 new clay renders from tools/ml_render.py (new ML_CLAY=1 mode). THE SAMPLES grid moved to 4 columns so the 20 cards fill five full rows (no empty slot).",
-  "files": [
-   "index.html",
-   "tools/ml_render.py",
-   "img/mlc__*.webp (15)",
-   "tools/image_map.json",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-02",
-  "project": "p11",
-  "change": "AT A GLANCE spec strip added under the Nike Tuned Air title: five numbered micro-type cells (ROLE, PROGRAMS, DELIVERED, WORKED WITH, PUBLIC) so a recruiter reads Henry's role, scope and the public timeline in the first viewport before any paragraph. Knurled ink panel with an orange index bar; 5 across on desktop, 2+2+1 on mobile with no overflow. Public-level facts only, all already stated on the page.",
-  "files": [
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-03",
-  "project": "hestia-knit-nodes",
-  "change": "THE TEN CANDIDATES strip added above the selection matrix: all ten Knit Nodes swatches (K01-K10) with rated stretch, rounds per sleeve and a verdict computed live by the same engine: WORN AT (zones and gussets) for the five knits in use, and for the five left out the reason it lost (OUT Â· LESS DENSE, OUT Â· RUNS HOTTER, OUT Â· TOO STIFF with the real numbers). Unused swatches go grey. Moving the rule slider re-runs the verdicts (e.g. 74 %: garter comes in at the knee, 6 of 10 in use). Tapping a knit outlines its column in the matrix and scrolls it into view. 5 across on desktop, a compact list on phones; no overflow at 390.",
-  "files": [
-   "index.html",
-   "data/improve-log.json",
-   "tools/image_map.json"
-  ]
- },
- {
-  "date": "2026-12-04",
-  "project": "pantera",
-  "change": "ELEVEN PARTS AT SIZE: the empty 12th slot is now a live BILL OF PARTS card summed from the pattern data (V2: 13 pieces, 1,354 cmÂ² upper, 6.34 m of cut line, 76 notches; a material bar Leather 50 % / Suede 27 % / Mesh 11 % / Foam 8 % / PU 3 %), switching with V1/V2 and Paper/Ink. Parts grid is two columns on phones (was one part per screen). Tooling: build_artifact.py now builds the artifact from full/ (the portfolio moved off /) and bundles microsite images the portfolio shows (fixes the blank OHM hero tile in the artifact); visible_projects.py reads the new Field home cases plus full/.",
-  "files": [
-   "pantera/index.html",
-   "tools/build_artifact.py",
-   "tools/visible_projects.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-04",
-  "project": "textile-park",
-  "change": "New full case study at /textile-park/: Textile Space Ball Park (Karamba3D + Kangaroo2 + Galapagos). Field-system page (Anton/Inter/Mono, Paper/Ink knurl, stripe wipe, letter intro, Lenis + GSAP, live knit field behind every section head via ts/field-kit.js) with seven interactive sections: 3D park with hover readouts, textile builder (live port of the GH hole generator, pin-a-reference rings), in-browser XPBD bounce, A/B compare, Karamba axial/moment/utilization diagrams, Galapagos replay with click-to-load genomes, standard-setup pipeline. Added to the #/work index (case page + hover preview); images rendered from the live three.js model.",
-  "files": [
-   "index.html",
-   "img/sel__textile-park.webp",
-   "textile-park/index.html",
-   "textile-park/img/og.jpg",
-   "textile-park/img/swatch.webp",
-   "textile-park/img/analyse.webp",
-   "textile-park/vendor/three.module.min.js",
-   "textile-park/vendor/OrbitControls.js",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-04",
-  "project": "twisted-lamp",
-  "change": "New case study at /twisted-lamp/: Twisted Ribbed Lamp. Field-system page with a live three.js lamp (day / LIGHTS ON glow where thin rib valleys glow brighter than solid fins, 7 shape presets that morph, Shake it), a scroll-driven build (rings, twist, skin, wall cutaway, base rises and the LED comes on), the turned base renders, three bugs and their fixes, and the locked client hand-off (19-slider engine + 10-page guide). Shapes are sampled from the Grasshopper model as precomputed radii, not the generator. Added to #/work with NEW tag and JUST ADDED card; images rendered from the Rhino model. Desktop 1440 and 390 px verified, zero JS errors.",
-  "files": [
-   "twisted-lamp/index.html",
-   "twisted-lamp/lamp-data.json",
-   "twisted-lamp/img/*",
-   "img/sel__twisted-lamp.webp",
-   "index.html",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "project": "city-shells",
-  "change": "Applied section: re-rendered Fig 5.1 and 5.2 (the city-lamp family) in Blender Cycles from the page's own analysis meshes at 1 : 25: camera low under the lamps so each city's rib network reads through the lit frosted shade (2700 K LED under the crown, translucent 2 mm shade, orange printed ribs, dark ceiling the cords land on). 2560x1440 webp, 58 KB each (was 1800x1125, lamps side-on and the city unreadable, bottom 40% empty). Also feeds the homepage case pair. New captions and alt text. Mobile fix: the exploded 'How the lamp works' diagram scrolled the whole box sideways and cut off the three step texts at 390 px; now only the diagram scrolls and it opens centred on the lamp. Script: tools/cityshells_lamps_render.py.",
-  "files": [
-   "city-shells/img/lamps.webp",
-   "city-shells/img/lamps_b.webp",
-   "city-shells/index.html",
-   "tools/cityshells_lamps_render.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "project": "node-kit",
-  "change": "Render study (Same bike, three moods): the full-width lead image was a 720 px Vizcom export stretched to ~1350 px, visibly soft. Replaced it with a 2560x1440 Blender Cycles render of the Node Kit model in Night shift, colours read straight from the configurator's WAYS table (tools/nodekit_way_render.py). The four Vizcom passes stay as tiles, where their native size is sharp. Copy now says which image is Blender and which are Vizcom. Mobile: small-tile captions no longer overflow and cover the bikes (title only on small tiles). Requested by Henry.",
-  "files": [
-   "node-kit/img/r_way_night.webp",
-   "node-kit/index.html",
-   "tools/nodekit_way_render.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "project": "brosrob",
-  "change": "New case study: BrosRob, three material stories (Performance Knit, Warm Home, Utility Outdoor) on the wheeled home humanoid. 15 Rhino renders from a scripted 15-zone CMF pass, CIELAB zone table, 10 surface swatches, side-by-side viewer, process and tech pack. Home card added.",
-  "files": [
-   "brosrob/index.html",
-   "brosrob/img/*",
-   "img/sel__brosrob.webp",
-   "index.html"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "site": "brosrob",
-  "summary": "BrosRob re-rendered in Blender Cycles (18 views, real-scale woven textures, sheen, studio cyc); chest-panel outline fixed; waist reworked as a ribbed textile cuff; new macro strip; Vizcom realism pass on close-ups; audit fixes (a11y, hover, tabular nums, mobile read-out)."
- },
- {
-  "date": "2026-12-05",
-  "project": "sy-5000",
-  "change": "HW-01 visualisation + CMF (Henry's request): re-lit hero render 2560x1600 (paper shell now reads against a warm grey sweep instead of white-on-white). New section 'Body changes. The code never does.': four colourways rendered in Cycles from the same model (Paper, Ink, Tigre, Sage) with a live switcher, per-colourway rationale and CIELAB chips for shell/tray/split/keys/C keys, a 'locked in every colourway' strip for the knob and C-key function code, and a 2560 macro of the knurled knobs, collar and shell grain. Render script parameterised (WAY=paper|ink|tigre|sage, macro shot).",
-  "files": [
-   "img/sy__hw_hero.webp",
-   "img/sy__cw_paper.webp",
-   "img/sy__cw_ink.webp",
-   "img/sy__cw_tigre.webp",
-   "img/sy__cw_sage.webp",
-   "img/sy__cw_macro.webp",
-   "full/index.html",
-   "tools/sy5000_hw_render.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "project": "arepa-ai",
-  "change": "Premium pass (Henry: 'cook it more', mascot stays as the wink): new photoreal hero and bag close-up rendered in Blender Cycles from geometry built at real size (15x9x26 cm kraft bag with folded top, 12 oz cup with domed lid, 11 cm griddled arepas) and new print art typeset in the brand fonts (Bricolage Grotesque condensed, Space Mono, DM Sans) and palette: one-ink Caribe on kraft, Aji seal with the Arepito face, Masa/Caribe cup wrap with pintas. New 'How this shot was made' strip on the page: print art flat, clay, final. Scripts: tools/arepa_print_art.py, tools/arepa_still_render.py.",
-  "files": [
-   "img/ar__still_hero.webp",
-   "img/ar__still_bag.webp",
-   "img/ar__still_clay.webp",
-   "img/ar__still_art.webp",
-   "full/index.html",
-   "tools/arepa_print_art.py",
-   "tools/arepa_still_render.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-05",
-  "project": "tg-3",
-  "change": "New case study (Henry's request): TG-3, an industrial three-finger gripper designed for the open Asimov 1 humanoid (NVIDIA SimReady, Asimov Inc., CC BY 4.0, credited). Wrist flange measured off the USD, elbow posed at 38 deg so hands clear the thighs, maker's chest mark covered with a blank plate, gripper built in Python/Blender (QC plate, sealed body, heat-sink ribs, status light, 2+1 two-link fingers, ribbed silicone pads). Page: problem, gripper parts list with model dimensions, clay-to-colour process, three colourways (Graphite/Amber, Paper/Hot, Night/Lime) with switcher and colour table. Added to #/work. Renders are Blender Cycles; Vizcom finals to follow from Henry.",
-  "files": [
-   "tg-3/index.html",
-   "tg-3/img/*",
-   "img/sel__tg-3.webp",
-   "index.html",
-   "tools/asimov_hand.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-06",
-  "project": "node-lab",
-  "change": "Method section: replaced the off-style baked image strip (white band, sentence-case caption, cut off at the right) with a live TEN RECIPES, ONE FILE slider board in house style: each joint's Grasshopper settings (material, wall and openings drawn as slider positions) beside its Karamba3D results (node mass bar, pothole sag, PASS/MARGINAL stamp), read from the page's own data; tap a row to load that joint in 3D; stacks into cards on mobile. Also moved the 67% SAFE / 100% BREAK labels in the verdict chart so the bars no longer cover them. Removed the now-unused img/gallery.webp.",
-  "files": [
-   "node-lab/index.html",
-   "node-lab/img/gallery.webp",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-06",
-  "project": "tg-3",
-  "change": "TG-3 v2 (Henry's feedback: mechanisms looked fake and didn't match across views; better material charts; 3D view using the SimReady joints): live three.js viewer that rebuilds Asimov 1 from the SimReady physics joints (25 revolute joints, real pivots/axes/limits) with poses, demo, per-joint sliders, 3 finishes, chest mark covered; grippers redesigned as parallel four-bar fingers (32 mm links, pins 9 mm apart, split body, side covers, screws) with an interactive mechanism diagram computing grip diameter; all renders re-done from the one v2 model and pose; CMF spec table with material/process, CIELAB, gloss, texture and CMF rules.",
-  "files": [
-   "tg-3/index.html",
-   "tg-3/data/*",
-   "tg-3/img/*",
-   "img/sel__tg-3.webp",
-   "tools/asimov_hand.py",
-   "tools/asimov_web_export.py",
-   "data/improve-log.json"
-  ]
- },
- {
-  "date": "2026-12-06",
-  "project": "arepa-ai",
-  "change": "Two new Blender Cycles renders built from geometry: the plancha (three arepas on seasoned cast iron, one opened on molten queso, queso fresco and masa on a board) and the storefront at dusk on SE Division St (wordmark as lit channel letters on the Caribe fascia, scalloped Maiz/Masa awning, warm window, Aji door, seal blade sign). Placed in the 'In the real world' section. Scripts: tools/arepa_still_render.py (plancha), tools/arepa_storefront_render.py.",
-  "files": [
-   "img/ar__still_plancha.webp",
-   "img/ar__still_store.webp",
-   "full/index.html",
-   "tools/arepa_still_render.py",
-   "tools/arepa_storefront_render.py",
-   "data/improve-log.json"
-  ]
- }
+  {
+    "date": "2026-11-16",
+    "project": "basecamp / parametric-keypad",
+    "change": "Live firmware simulators in the browser",
+    "files": [
+      "index.html"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "grasshopper-brick-by-brick",
+    "change": "Fixed artifact images, page viewer, 14 pairs list, visible download buttons",
+    "files": [
+      "index.html"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "fold-bake",
+    "change": "Interactive fold / crimp / bake hero with oven picker",
+    "files": [
+      "index.html"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "hestia",
+    "change": "New project; rebuilt living-room render",
+    "files": [
+      "index.html",
+      "img/hs__*"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "penny-loafer",
+    "change": "Re-rendered from Rhino file: hero, exploded tech pack, 3 colourways; homepage card",
+    "files": [
+      "index.html",
+      "img/lf__r_*"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "f1-car",
+    "change": "Team-launch render set in original Tigre livery, sponsor decals removed",
+    "files": [
+      "index.html",
+      "img/f1__r_*"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "tigre-studio-brand",
+    "change": "New project: 30-page Tigre Studio brand book (Strategy, Direction, Production, Executions), 4 rendered executions, PDF",
+    "files": [
+      "index.html",
+      "img/ts__*",
+      "downloads/Tigre-Studio-Brand-Book.pdf"
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "project": "site",
+    "change": "v52 brand layer: Tigre T mark in nav, case headers and footer; Tigre Orange accent; mirrored spectrum stripe; JetBrains Mono micro-labels; grid backdrop on dark bands."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "electric-guitar",
+    "change": "Rebuilt as a client-grade launch set from Henry's Rhino file: Cycles hero, four finishes, hardware macros, clay pass, exploded assembly with BOM, front/back elevations, fret-math and saddle-compensation sections. No logos."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "trenza-alpargata",
+    "change": "Full Muisca CMF study: research (manta, spindle whorl, tumbaga, living communities; mola credited to the Guna), original pattern system, 3D alpargata built on the loafer last with braided fique midsole, three editions (Manta, Tumbaga, Paramo), CMF spec table, exploded build."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "nesting-tables",
+    "change": "CMF rebuilt: marbled linoleum, 1.5 mm birch veneer edges, per-tile glaze variation with pooled edges, angular three-tone HDPE fleck, four-aggregate terrazzo, orange-peel lacquer; staged in a limewash room with hard window light; new hero, pulled-apart view, 5 close-ups, chips, 3 colourways."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "hestia",
+    "change": "Launch-level pass: humanoid legs (thigh, knee, calf, ankle) replace the reverse-knee legs; black glass visor with light-strip eyes; heathered knit; dark launch stage with glass dock and lit ring; new reveal, 3/4, face, grip, living, back, knee and Sand/Warm/Graphite colourway renders."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "hestia-knit-nodes",
+    "change": "New combined project: Knit Nodes behaviour model + HESTIA joint calc joined by a Python selection engine (85% rule, gussets); pipeline diagram, interactive 11x10 selection matrix, spec from JSON, HESTIA rendered in the selected knits from the Knit Nodes swatches."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "site",
+    "change": "HESTIA x Knit Nodes made the lead CMF project: grouped homepage feature with its two source studies, cross-link banners on HESTIA and Knit Nodes, next-links into the combined page; Knit Nodes tool corrected to Rhino + Python."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "nike-tuned-air",
+    "change": "Added Nike Tuned Air (announced Nov 16, 2026) to the Nike stack as Selected Work 01: role (tech manuals for two first programs), public tech overview, three launch films, key images and gallery from the Nike newsroom bundle."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "site",
+    "change": "Employer pass: CMF/soft-goods positioning in hero and meta, Open-to line, downloadable rÃ©sumÃ© PDF, Selected Work (6 projects) at the top with outcome lines, Work nav item, fan-IP studies removed from the homepage, lazy-loaded images."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "sy-5000",
+    "change": "New project: TIGRE SY-5000, a Web Audio synthesizer for iPhone (PWA at /synth/): 5,000 patches from 50 era archetypes, 6 engines, drum kits, 9 loops, Grasshopper-graph OLED and TE-style encoders; case-study page and homepage card."
+  },
+  {
+    "date": "2026-11-16",
+    "project": "sy-5000",
+    "change": "Arduino Uno version of the SY-5000 with wiring diagram, electrical check and downloadable sketch; fixed Six Engines grid overflowing on phones.",
+    "files": [
+      "index.html",
+      "img/sy__wiring.webp",
+      "downloads/SY5000_Tinkercad.ino"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "summit-claws",
+    "change": "New THE RIG section: a full-width spec sheet drawn by the game's own drawAnimal() (eight animals with part settings, fur and normalised stats, plus a one-input-at-a-time sweep of ears, tail, snout, markings, gear, size and 12 furs), tap to open full size. Restored the missing Ice screen (img/sc__snow.webp had been deleted, leaving a blank tile) by capturing a red fox in a scarf on the ice band from live gameplay. Game-page sub-headers now in caps.",
+    "files": [
+      "index.html",
+      "img/sc__rig.webp",
+      "img/sc__snow.webp",
+      "tools/summit_claws_rig.js",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "parametric-keypad",
+    "change": "Live Sim now sounds like a mechanical keyboard: synthesized clicky switches (click-jacket snap, plate thock, upstroke clack), a deeper power key with stabiliser rattle, a softer push switch and encoder detent ticks on the knob (30 per turn). Silent until the visitor touches the sim; Clicks on/off toggle; plays through the iPhone ringer switch. Shared hooks added to the sim shell so other sims can use them.",
+    "files": [
+      "index.html"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "hestia-knit-nodes",
+    "change": "Mobile fix (Henry's iPhone report): THE PIPELINE rebuilt from an SVG with embedded HTML text, which Safari drew on top of the paragraph, into HTML cards: six across with arrows on desktop, a vertical chain on phones. Matrix gets a sticky zone column and a swipe hint; the colour legend stacks cleanly; the spec table no longer breaks words or shows an empty WHY header; no horizontal overflow at 390 px.",
+    "files": [
+      "index.html"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "site-wide",
+    "change": "Full link/UI audit (51 routes, desktop + phone). Fixed: homepage hero pictures opened the wrong projects (HESTIA x Knit Nodes -> Nike p10, Tuned Air -> BASECAMP, BASECAMP -> Keypad); Cademy certificate links were rotated (each opened another course's certificate) and now use https; 'Back to top' on project pages dumped visitors on the homepage; Index of Figures tabs did the same; Standard Play 'Visit' buttons pointed to a private claude.ai page (hidden until it is shared); brand-book download block and Knit Nodes stretch labels overflowed on phones; bigger tap areas for footer icons and back links. Added tools/site_audit.py.",
+    "files": [
+      "index.html",
+      "tools/site_audit.py",
+      "tools/IMPROVE.md"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "kinetic-hexagon-facade",
+    "change": "New case study from Henry's Controlmad Reactive Wall assignment (Drive): 11 Rhino Cycles renders, 8-step process, time triptych and time-lapse, Noir Champagne edition, both Grasshopper canvases, plus a live browser demo that reruns the definition's sun -> dot product -> fold logic with a time-of-day slider. Card added first in the product row.",
+    "files": [
+      "index.html",
+      "img/kh__*.webp"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "basecamp-manual",
+    "change": "New method study 'How I write a tech manual': a 12-page BASECAMP BC-01 technology manual in Henry's 8-chapter format, drawn from the CAD model (clay + line renders, projected callouts, speaker-plate rule drawn from the model's formula), with flip-through viewer, page anatomy pins, before/after, system sheet, process timeline and PDF. Feature added to the Documentation section. Non-public Nike program names removed from captions, timeline and project text.",
+    "files": [
+      "index.html",
+      "img/bm__*.webp",
+      "downloads/BASECAMP-BC01-Technology-Manual-Tigre-Studio.pdf",
+      "tools/basecamp_manual*.py",
+      "tools/build_artifact.py"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "nike-cmf-reads",
+    "change": "New CMF study: six released Nike products from Henry's programs broken into colour (sampled hex + CIELAB), zone, material and finish, with rendered calibrated swatch plaques and a 27-colour swatch fan. Added first in the homepage CMF row.",
+    "files": [
+      "index.html",
+      "img/cn__*.webp"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "factory-floor-2013",
+    "change": "New photo essay from Henry's own 2013 factory photos of released product: cut & pattern, Flyknit, colour match, lasting, checking. Feature in the Nike section.",
+    "files": [
+      "index.html",
+      "img/ff__*.webp"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "project": "pneuma",
+    "change": "New concept study PNEUMA: a soft textile hand for HESTIA adapted from the Soft Robotics Toolkit (knit textile actuator + fluidic control board). Python bend/wrap/tip-force model, three technical sheets (bend model, parametric flat pattern, control loop + grip sequence), four Blender Cycles renders driven by the model, and a live pressure/knit demo. Feature added under CMF & Materials after HESTIA Ã— Knit Nodes.",
+    "files": [
+      "index.html",
+      "img/pn__*.webp",
+      "data/pneuma.json",
+      "tools/pneuma_model.py",
+      "tools/pneuma_render.py"
+    ]
+  },
+  {
+    "date": "2026-11-18",
+    "project": "p10",
+    "change": "New FOUR SYSTEMS, ONE BOOT section: tappable public-level system map (control, power, air, heat to the athlete) plus the four interfaces Henry's integration documentation covered; gallery split into the boot and the vest with counts.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p11",
+    "change": "New HOW I DOCUMENT A NEW WAY OF MAKING section: tappable eight-chapter manual anatomy (Henry's own format, generic, keyboard tabs) mapped to the four parts of his Tuned Air role, Nike's public prototype-time figures as a 21-vs-3-day block chart, a public timeline (Aug 2026 delivered, Nov 16 announced, late 2027 runners) and a link to the publishable BASECAMP manual. Films row now equal height on desktop and mobile; Nike page headers MY ROLE / OVERVIEW / WHAT'S NEW set in caps.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p01",
+    "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Alphafly 4 figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p02",
+    "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Air Liquid Max figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p04",
+    "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Nike Mind figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p05",
+    "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, ACG Ultrafly figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p09",
+    "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Air Zoom Hyperslide figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p10",
+    "change": "Added the HOW I DOCUMENTED method section (requested by Henry after the Tuned Air version): eight-chapter manual anatomy with KEY chapters and 'on this program' notes at public level, Hyperboot figures and dates from Nike's newsroom release as block chart + headline number, timeline and link to the BASECAMP manual. Section is now data-driven (TA_M) for all Nike manual programs.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p07",
+    "change": "Henry confirmed he authored the Pegasus Premium tech manual: role, contribution list and role chips updated; added the HOW I DOCUMENTED A SCULPTED AIR UNIT method section with a flat-vs-sculpted Air Zoom profile schematic, Nike's '1st sculpted visible Air Zoom unit' claim, Jan 2025 timeline and newsroom link. Internal program name kept off the site.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "p08",
+    "change": "Henry confirmed he authored the Motiva tech manual: role, contribution list and role chips updated; added the HOW I DOCUMENTED AN EASIER RIDE method section with Nike's 1,000+ interviews block chart, 13-minute-mile figure, Apr/May 2023 timeline and newsroom link. Internal program name kept off the site.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "pneuma",
+    "change": "New 20 kPa pre-shape render (same camera as the hold shot, finger curl from the bend model, hand 30 mm short of the mug) and an AIR OUT / AIR IN toggle in THE GRIP, so the page shows the hand open and closed instead of one image twice. Grip headers set in caps; the lone fine-print band folded into the grip section.",
+    "files": [
+      "index.html",
+      "img/pn__top_open.webp",
+      "tools/pneuma_render.py",
+      "tools/image_map.json",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "project": "sy-5000",
+    "change": "New HW-01 concept enclosure section: Blender Cycles hero and exploded renders built around the Tinkercad circuit (paper shell, ink tray with orange split line, knurled knobs in the phone version's colours, 8 keys, Uno at its real footprint, pots, piezo, tact board), spec row and numbered parts list mapped to the pins. All SY-5000 headers set in caps.",
+    "files": [
+      "index.html",
+      "img/sy__hw_hero.webp",
+      "img/sy__hw_exploded.webp",
+      "tools/sy5000_hw_render.py",
+      "tools/image_map.json",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "project": "nike-cmf-reads",
+    "change": "Henry asked for industry-grade CMF renders. All six product sample sets and the fan deck re-rendered with tools/cmf_render.py: material built by class from CMFN_D (real yarn knit, open knit, hex mesh, raised/faded print dots, chrome badge with strip-light reflections, clear and gloss TPU Air pillows, foam with a cut-open cell section, stepped colour plaques with hang hole, pin, node and rib reliefs), Khronos PBR Neutral colour, one key/strip/rim/reflection-card studio on the Tigre grid, mono-numbered tags. Fan deck: 27 printed cards on a Chicago screw, each in its finish.",
+    "files": [
+      "index.html",
+      "img/cn__*.webp",
+      "tools/cmf_render.py",
+      "tools/image_map.json",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "project": "hestia",
+    "change": "New Warm Minimalist material board above the CMF sheet: oatmeal jersey, birch spacer mesh, slate-moss 1x1 rib, terracotta knit with silicone grip dots, champagne anodised aluminium with diamond-cut chamfer, graphite sensor weave in a frame; all yarn and weave as real geometry.",
+    "files": [
+      "index.html",
+      "img/hs__board.webp",
+      "tools/cmf_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "project": "material-library",
+    "change": "All 15 samples and the board re-rendered with tools/ml_render.py on the same material system: knits as interlocking yarn (bound edge, heather rows, sculpted maze cords, fused net, melange, space-dyed gradient, ladder rib), twill carbon with anisotropic tows under clear coat, printed hex lattice with nodes, graded perforated film, clear outsole over knit, dimple, wave-inlay, hex-cell lug and two-tone rubbers. Method copy updated to match.",
+    "files": [
+      "index.html",
+      "img/ml__*.webp",
+      "tools/ml_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "project": "basecamp",
+    "change": "New LIVE RULE speaker-grille generator in A PARAMETRIC GRILLE: the 66 mm plate redrawn from the same Fermat-spiral rule as the Blender script (150 holes, Ã˜ 2.0 â†’ 1.1 mm). Sliders for hole count and centre/edge Ã˜ regenerate the plate with live open area, thinnest web and field Ã˜, and a check that rejects layouts where holes merge. Desktop and 390 px verified.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-21",
+    "project": "trenza-alpargata",
+    "change": "New FROM SKETCH TO SPEC section: Henry's seven concept sheets (pencil pass, ideation, lateral, top, outsole, build, first CMF) in a stepper with thumbnails, arrows, keys and swipe, each with its KEEP/DROP/CHOSE decisions, plus a WHAT MOVED table comparing the sketch callouts to the final CMF spec. THE BUILD regridded: exploded view beside the two laterals with one caption row, no more uneven columns.",
+    "files": [
+      "index.html",
+      "tools/image_map.json",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-22",
+    "project": "standard-play",
+    "change": "New ONE LAYOUT, FIVE TAPES section: a live tape-deck specimen that re-skins across all five tapes by swapping seven shared semantic tokens (surface, well, text, primary, signal, warning, frame). Each token value is traced to its material in the CMF tables, with WCAG contrast computed live, hover-to-locate, keyboard tabs and a Play button that runs the meter. Hero facts now sit in one row of five on desktop. Desktop and 390 px verified.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "project": "hestia-knit-nodes",
+    "change": "New MOVE THE RULE control in THE SELECTION MATRIX: a knurled slider (60 to 100 %) re-runs the knit_select.py engine in the page, recolours all 110 cells against the new limit, re-picks the flex-joint knits and reports flat vs pleated joints, gussets, knits in use and what changed against the 85 % shipping spec (e.g. 74 %: hip goes to pleated rib, knee to flat garter; 95 %: elbow passes flat). At 85 % it reproduces the published spec exactly; keeps the matrix scroll position on phones.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "p11",
+    "change": "Gallery rebuilt: dropped two press cards that repeated the hero and the insole shot with words baked into the image, plus a near-duplicate film still; the five remaining images now sit in a balanced grid (tall portrait + four film stills, no empty column bottoms) with FIG-numbered micro-type captions and descriptive alt text. Nike's launch quote is now live, readable text with attribution, paired with a WHERE I CAME IN note on Henry's role. Site-wide: added the Tigre T favicon so no page requests a missing /favicon.ico (zero 404s).",
+    "files": [
+      "index.html",
+      "tools/image_map.json",
+      "data/improve-log.json",
+      "img/ta__quote1.webp (removed)",
+      "img/ta__quote2.webp (removed)",
+      "img/ta__07.webp (removed)"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "ohm-01",
+    "change": "Round 08: Vizcom render pass (requested by Henry). His PUNCH hero went through Vizcom Instant Render with a written CMF spec; two results added as a new STUDIO SHOTS section, labelled as an AI render pass on the Blender model with what it changed and simplified, plus a Round 08 entry in PROCESS, a nav link, rounds 7 to 8, and a new homepage card crop.",
+    "files": [
+      "ohm/index.html",
+      "ohm/img/vz_studio.webp",
+      "ohm/img/vz_ripstop.webp",
+      "img/ohm__feat.webp",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "penny-loafer, nesting-tables",
+    "change": "Vizcom STUDIO PASS (requested by Henry): each project's Blender hero went through Vizcom Instant Render with a written material spec; two kept per project and added as a new Studio Pass section (shared vzPass block), labelled as an AI render pass on Henry's model with what it changed and simplified. Loafer: burnished leather and real creasing; tables: real glaze, fluting, translucent HDPE and sunlit room.",
+    "files": [
+      "index.html",
+      "img/lf__vz_studio.webp",
+      "img/lf__vz_photo.webp",
+      "img/nt2__vz_sun.webp",
+      "img/nt2__vz_grid.webp",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "standard-play",
+    "change": "Vizcom render pass on all seven Standard Play renders (requested by Henry): the shelf hero, the homepage card crop and the five tape portraits, rendered from the full-resolution Blender originals at Realistic fidelity and swapped in place (same files, same aspect ratios, CMF hotspots still aligned). Caption now says the shots are Vizcom passes over the Blender scenes and that the smallest C-46 print softens. CMF sample boards untouched.",
+    "files": [
+      "img/spr__shelf.webp",
+      "img/spr__sel.webp",
+      "img/spr__t120.webp",
+      "img/spr__t60.webp",
+      "img/spr__t90.webp",
+      "img/spr__t160.webp",
+      "img/spr__c46.webp",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "standard-play",
+    "change": "Fixed the Vizcom pass's text errors: on the shelf hero (and homepage card) the original sleeve artwork was warped back onto all five sleeve faces with SIFT homographies, keeping Vizcom's light, edges and wear (restores ç«¯æœ«, é«˜éŸ³è³ª, the 'Â·' separators, the T-160 checker and the C-46 card); the VHS spine label kanji was retypeset; T-60's 'DISK 1 Â· ç«¯æœ«' label retypeset; invented micro-text removed from the C-46 cassette label. Caption updated.",
+    "files": [
+      "img/spr__shelf.webp",
+      "img/spr__sel.webp",
+      "img/spr__t60.webp",
+      "img/spr__c46.webp",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "electric-guitar",
+    "change": "Vizcom render pass (Realistic) on the hero, replacing the Blender still at 2550x1560. Checked against the model: fret inlays match to 1 px, 6 strings, 3 pickups, 3 knobs, switch and tremolo arm intact. Vizcom turned the black tuner buttons chrome (recoloured back to black plastic per the model) and garbled the bridge saddles (replaced with a separate Vizcom macro pass of the bridge, registered by homography). Finish elevations, macros, exploded and clay views stay as Blender renders since exact geometry matters there. Caption updated.",
+    "files": [
+      "img/eg__hero.webp",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "hestia / hestia-knit-nodes / knit-nodes",
+    "change": "Vizcom render pass (Realistic) across the HESTIA launch set (reveal, three-quarter, face, grip, three colourways, living room, back, knee), the HESTIA x Knit Nodes hero, reveal and four close-ups, and the Knit Nodes white-yarn node and rib/lace/tuck details. Each option was registered back onto the Blender frame and checked against it; options that invented panels, rivets, dirt or changed framing were rejected. Fixed source errors: blocky texture squares on the HESTIA x Knit Nodes forearm (flattened before the pass), moire on the HESTIA knee rib, tiling patches on the close-ups. Yarn colour graded back to neutral white and the navy backdrop matched on the Knit Nodes images. Data views (strain colours, matrix, clay, wire) stay as Blender renders. Captions note the pass.",
+    "files": [
+      "img/hk__hero.webp",
+      "img/hk__reveal.webp",
+      "img/hk__torso.webp",
+      "img/hk__knee.webp",
+      "img/hk__shoulder.webp",
+      "img/hk__grip.webp",
+      "img/hs2__reveal.webp",
+      "img/hs2__hero2.webp",
+      "img/hs2__trio.webp",
+      "img/hs2__living.webp",
+      "img/hs2__face.webp",
+      "img/hs2__grip.webp",
+      "img/hs2__back.webp",
+      "img/hs2__knee.webp",
+      "img/kn__09_node_white.webp",
+      "img/kn__05_detail.webp",
+      "img/kn__07_detail.webp",
+      "img/kn__08_detail.webp",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-25",
+    "project": "basecamp",
+    "change": "New SIZE & ENVELOPE section: a live third-angle drawing (top, front, right side) drawn from the build script's own numbers (160 x 64 x 128 mm body, 189 mm crank out, 83 mm dial to screws, Ã˜31 dial, 66 mm plate with the same 150-hole Fermat rule). POP / STOW LANTERN animates the 40 mm lift and the height dimension (138 <-> 178 mm); a shelf-height slider drops a shelf line on the drawing and checks the fit. Key-numbers list (keys, Torx count, cells, input). Site audit: 58 routes, 0 issues.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "material-library",
+    "change": "New COLOUR MATCH ACROSS MATERIALS section: a live CIEDE2000 matcher over all 42 master colours in the library (checked against the Sharma test pairs). Pick a target colour and a tolerance (1.0 tight / 2.0 standard / 3.5 loose); it shows the nearest colour in another material as a side-by-side swatch with sheen drawn from the gloss target, the Î”E00, Î”Lâ€², Î”Câ€² and gloss gap, a verdict (match / hue ok but gloss off / close / no match) and a ranked table of the closest colour in each of the eight nearest materials. Default opens on the carbon plate: same #111312 as the two-tone rubber, 80 GU apart. Mobile table trimmed to fit 390 px.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "found-forms",
+    "change": "New case study FOUND FORMS (found-forms/): eight objects from my own Grasshopper definitions (Kangaroo growth, mesh relaxation, form-found shell, sphere clusters; ripple field on plate and vase; Anemone loops), each with a Vizcom pass, a Rhino-viewport vs render slider, the solver logic and a CMF spec; method strip and 12-material palette. Linked from Featured, the Computational index and the Design Technology lane.",
+    "files": [
+      "found-forms/index.html",
+      "found-forms/case.css",
+      "found-forms/case.js",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "attractor-systems",
+    "change": "New case study ATTRACTOR SYSTEMS (attractor-systems/): a live halftone attractor field (cursor + frequency/density), drilled halftone panels with CMF and render comparison, an attractor pavilion with Gene Pool size snapping and three Rhino-render vs Vizcom sliders, and four product uses (footwear perforation, speaker grilles, print halftone, facade screens).",
+    "files": [
+      "attractor-systems/index.html",
+      "attractor-systems/case.css",
+      "attractor-systems/case.js",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "project": "p11",
+    "change": "THE FILMS rebuilt: each of Nike's three launch films now has a FIG-style caption (FILM 01-03, label, format and running time) and a one-line note, with FILM 03 ON THE LINE tied to the method-of-make chapters Henry's manuals are written for. Added an accessible pause/play button on every film (keyboard, aria-labels, user pause is respected on scroll) and prefers-reduced-motion stops autoplay. The 9:16 film no longer opens on a half-black frame: trimmed its black 0.8 s lead-in and replaced the poster with a frame of finished units. Descriptive aria-labels replace 'Tuned Air film'.",
+    "files": [
+      "index.html",
+      "img/ta__film004.mp4",
+      "img/ta__poster004.webp",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "project": "hestia-knit-nodes",
+    "change": "WHAT CHANGED IN HESTIA rebuilt as four data PLATES: each close-up render now carries a dark spec strip (plate number, zone, demand, chosen knit, gusset, use-of-stretch bar against the 85 % line, pleats) read live from the same selection engine as the matrix, so the photos and the numbers can no longer disagree. Each zone row has a MATRIX button that scrolls to the selection matrix and highlights that row with an orange flash. Captions tightened, alt text now describes what each close-up shows. Checked at 1440 and 390: no overflow, no errors, site audit 0 issues.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "project": "basecamp",
+    "change": "PRODUCT ARCHITECTURE rebuilt as a keyed exploded view: twelve numbered pins placed on the parts in the render, synced both ways with the 12-row parts list (hover, tap or keyboard focus lights the pin, the row and a FIG caption). Each row now carries a one-line material/spec note taken from the page's own CMF spec, elevations and block diagram. Wider figure column, sticky on desktop so the list no longer leaves an empty block under the image; stacks on mobile with no overflow at 390.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "project": "robot-perforation / part 02 home soft",
+    "change": "New page robot-perforation/soft/: HOME SOFT, a soft-contact CMF study on the real Robot_Perforation.3dm (334 parts, cached render meshes). Nine-material swatch library (SPEC-03), eleven contact zones mapped onto the robot, before/after compare (industrial vs soft, same Blender cameras), annotated CMF anatomy board, five macro renders, a 36-frame drag turntable, a 30 s film, research with sources, eight-step process, QA list and two ruled-out swatch directions. Part 01 page gets a Part 02 nav link, a tour card and a teaser section.",
+    "files": [
+      "robot-perforation/soft/index.html",
+      "robot-perforation/index.html",
+      "robot-perforation/img/rp__soft_*",
+      "robot-perforation/img/soft360/*",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "page": "robot-perforation/soft/",
+    "changes": [
+      "British English female narration (Kokoro bf_emma) + captions added to the HOME SOFT film",
+      "Back spacer mesh rebuilt as layered open mesh (rim shadow, orange backer, crossing pile) on robot macro, back view and SPEC-03 chip 08",
+      "Removed the Ruled out section and SPEC-01/SPEC-02 images; process trimmed to six steps",
+      "Copy polish: brief no longer cites the reference set; lattice spec updated"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "page": "robot-perforation/ + robot-perforation/soft/",
+    "changes": [
+      "New shared nav on Part 01 and Part 02: PART 01 / PART 02 switch, a section row that follows you as you scroll (numbered, active section, prev/next, progress line) and an ALL SECTIONS side index listing both parts",
+      "tools/rp_nav.py injects it; nav.css + nav.js"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "page": "robot-perforation/soft/",
+    "changes": [
+      "HOME SOFT CMF v2: every robot render redone",
+      "Back spacer mesh is real displaced geometry (14 mm), torso ripstop gets a twill weave",
+      "Visor: smoked glass with varying thin film, reflection card, orange LED eyes; head now pebbled soft-touch ink",
+      "Translucent ice-gum tracks, perforations with depth, satin quilt, raking key + warm/cool rims",
+      "New hero, back, front, 5 macros, anatomy board, before/after, 36-frame 360 and narrated film"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "page": "robot-perforation/soft/",
+    "changes": [
+      "Real perforations on the arms (displaced 3.5 mm holes on smoothed sleeves)",
+      "Seamless sleeves (cylindrical wrap) and a 3D diamond quilt that runs over every shoulder edge",
+      "Chest is now padded ripstop with stitched channels; new chest macro",
+      "Back spacer panel ends cleanly with piping; all renders, 360 and film redone"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "project": "one-object-eight-styles",
+    "change": "HOW I CHOOSE turned from four static text cards into a live brief: pick WHO (6 audiences), WHERE (5 channels) and WHAT IT COSTS (3 budgets) on knurled segmented controls, and the page scores all eight styles with my written rules of thumb (max 3+3+2), shows the winning render with a PICK tag and a +points breakdown of why, and ranks all eight on a bar chart. WHAT STAYS is a locked card (geometry 1:1, proportions, orange plate). Reuses the existing eight renders, no new images.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "page": "robot-perforation/ + robot-perforation/soft/",
+    "changes": [
+      "HOME SOFT: 3D spacer mesh now wraps the whole torso (seamless arc-length mapping); ripstop + binding on yoke and hem",
+      "Shoulders: matte satin quilt with real 4.5 mm loft, continuous over edges",
+      "Chest screen matches Part 01 state UI (WORKING); invented orange eyes removed, twin cameras restored; yellow e-stop ring",
+      "Part 01: rounded screen-glass corners on all state stills, square crops, poster and the state loop video",
+      "New Material Explorer: nine 120 mm swatch renders with the robot's shaders, loupe + zoom, spec cards, keyboard nav",
+      "New ONE ROBOT, ONE SYSTEM section on both pages; caption cards unified; film labels redesigned; VO line updated"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "project": "site-wide",
+    "change": "Link and media audit at Henry's request (new tools/link_audit.py: crawls every route and microsite, checks each link lands on the page its label names, every file and download exists, every video loads). Live site: every link, file and video works. Fixed: shared or refreshed deep links to Figures tabs (#fg-*) and the manual flip-through (#bm-flip) fell back to the homepage; they now open their page at that section. claude.ai portfolio copy: the Robot Perforation feature at the top of the homepage was broken (its loop video and every 'Watch the film' / '60-second version' / project link went to 404, because robot-perforation/ was not pointed at the live site); all microsite links now open the live site in a new tab, the homepage loop and the three Tuned Air films now ship inside the artifact and play in place.",
+    "files": [
+      "index.html",
+      "tools/build_artifact.py",
+      "tools/link_audit.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "project": "material-library",
+    "change": "HOW THEY WERE BUILT rebuilt from four text columns into a live ONE SAMPLE, FOUR STAGES strip: pick any of the 15 rebuilt samples and follow it from 01 READ (Henry's photo crop) to 02 REBUILD (new Blender Cycles clay pass of the exact same geometry, colour and gloss stripped so only the modelled yarn loops, tows, struts and lugs show) to 03 RENDER (Blender) to 04 MATERIALISE (Vizcom). 15 new clay renders from tools/ml_render.py (new ML_CLAY=1 mode). THE SAMPLES grid moved to 4 columns so the 20 cards fill five full rows (no empty slot).",
+    "files": [
+      "index.html",
+      "tools/ml_render.py",
+      "img/mlc__*.webp (15)",
+      "tools/image_map.json",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "project": "p11",
+    "change": "AT A GLANCE spec strip added under the Nike Tuned Air title: five numbered micro-type cells (ROLE, PROGRAMS, DELIVERED, WORKED WITH, PUBLIC) so a recruiter reads Henry's role, scope and the public timeline in the first viewport before any paragraph. Knurled ink panel with an orange index bar; 5 across on desktop, 2+2+1 on mobile with no overflow. Public-level facts only, all already stated on the page.",
+    "files": [
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "project": "hestia-knit-nodes",
+    "change": "THE TEN CANDIDATES strip added above the selection matrix: all ten Knit Nodes swatches (K01-K10) with rated stretch, rounds per sleeve and a verdict computed live by the same engine: WORN AT (zones and gussets) for the five knits in use, and for the five left out the reason it lost (OUT Â· LESS DENSE, OUT Â· RUNS HOTTER, OUT Â· TOO STIFF with the real numbers). Unused swatches go grey. Moving the rule slider re-runs the verdicts (e.g. 74 %: garter comes in at the knee, 6 of 10 in use). Tapping a knit outlines its column in the matrix and scrolls it into view. 5 across on desktop, a compact list on phones; no overflow at 390.",
+    "files": [
+      "index.html",
+      "data/improve-log.json",
+      "tools/image_map.json"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "project": "pantera",
+    "change": "ELEVEN PARTS AT SIZE: the empty 12th slot is now a live BILL OF PARTS card summed from the pattern data (V2: 13 pieces, 1,354 cmÂ² upper, 6.34 m of cut line, 76 notches; a material bar Leather 50 % / Suede 27 % / Mesh 11 % / Foam 8 % / PU 3 %), switching with V1/V2 and Paper/Ink. Parts grid is two columns on phones (was one part per screen). Tooling: build_artifact.py now builds the artifact from full/ (the portfolio moved off /) and bundles microsite images the portfolio shows (fixes the blank OHM hero tile in the artifact); visible_projects.py reads the new Field home cases plus full/.",
+    "files": [
+      "pantera/index.html",
+      "tools/build_artifact.py",
+      "tools/visible_projects.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "project": "textile-park",
+    "change": "New full case study at /textile-park/: Textile Space Ball Park (Karamba3D + Kangaroo2 + Galapagos). Field-system page (Anton/Inter/Mono, Paper/Ink knurl, stripe wipe, letter intro, Lenis + GSAP, live knit field behind every section head via ts/field-kit.js) with seven interactive sections: 3D park with hover readouts, textile builder (live port of the GH hole generator, pin-a-reference rings), in-browser XPBD bounce, A/B compare, Karamba axial/moment/utilization diagrams, Galapagos replay with click-to-load genomes, standard-setup pipeline. Added to the #/work index (case page + hover preview); images rendered from the live three.js model.",
+    "files": [
+      "index.html",
+      "img/sel__textile-park.webp",
+      "textile-park/index.html",
+      "textile-park/img/og.jpg",
+      "textile-park/img/swatch.webp",
+      "textile-park/img/analyse.webp",
+      "textile-park/vendor/three.module.min.js",
+      "textile-park/vendor/OrbitControls.js",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "project": "twisted-lamp",
+    "change": "New case study at /twisted-lamp/: Twisted Ribbed Lamp. Field-system page with a live three.js lamp (day / LIGHTS ON glow where thin rib valleys glow brighter than solid fins, 7 shape presets that morph, Shake it), a scroll-driven build (rings, twist, skin, wall cutaway, base rises and the LED comes on), the turned base renders, three bugs and their fixes, and the locked client hand-off (19-slider engine + 10-page guide). Shapes are sampled from the Grasshopper model as precomputed radii, not the generator. Added to #/work with NEW tag and JUST ADDED card; images rendered from the Rhino model. Desktop 1440 and 390 px verified, zero JS errors.",
+    "files": [
+      "twisted-lamp/index.html",
+      "twisted-lamp/lamp-data.json",
+      "twisted-lamp/img/*",
+      "img/sel__twisted-lamp.webp",
+      "index.html",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "project": "city-shells",
+    "change": "Applied section: re-rendered Fig 5.1 and 5.2 (the city-lamp family) in Blender Cycles from the page's own analysis meshes at 1 : 25: camera low under the lamps so each city's rib network reads through the lit frosted shade (2700 K LED under the crown, translucent 2 mm shade, orange printed ribs, dark ceiling the cords land on). 2560x1440 webp, 58 KB each (was 1800x1125, lamps side-on and the city unreadable, bottom 40% empty). Also feeds the homepage case pair. New captions and alt text. Mobile fix: the exploded 'How the lamp works' diagram scrolled the whole box sideways and cut off the three step texts at 390 px; now only the diagram scrolls and it opens centred on the lamp. Script: tools/cityshells_lamps_render.py.",
+    "files": [
+      "city-shells/img/lamps.webp",
+      "city-shells/img/lamps_b.webp",
+      "city-shells/index.html",
+      "tools/cityshells_lamps_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "project": "node-kit",
+    "change": "Render study (Same bike, three moods): the full-width lead image was a 720 px Vizcom export stretched to ~1350 px, visibly soft. Replaced it with a 2560x1440 Blender Cycles render of the Node Kit model in Night shift, colours read straight from the configurator's WAYS table (tools/nodekit_way_render.py). The four Vizcom passes stay as tiles, where their native size is sharp. Copy now says which image is Blender and which are Vizcom. Mobile: small-tile captions no longer overflow and cover the bikes (title only on small tiles). Requested by Henry.",
+    "files": [
+      "node-kit/img/r_way_night.webp",
+      "node-kit/index.html",
+      "tools/nodekit_way_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "project": "brosrob",
+    "change": "New case study: BrosRob, three material stories (Performance Knit, Warm Home, Utility Outdoor) on the wheeled home humanoid. 15 Rhino renders from a scripted 15-zone CMF pass, CIELAB zone table, 10 surface swatches, side-by-side viewer, process and tech pack. Home card added.",
+    "files": [
+      "brosrob/index.html",
+      "brosrob/img/*",
+      "img/sel__brosrob.webp",
+      "index.html"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "site": "brosrob",
+    "summary": "BrosRob re-rendered in Blender Cycles (18 views, real-scale woven textures, sheen, studio cyc); chest-panel outline fixed; waist reworked as a ribbed textile cuff; new macro strip; Vizcom realism pass on close-ups; audit fixes (a11y, hover, tabular nums, mobile read-out)."
+  },
+  {
+    "date": "2026-12-05",
+    "project": "sy-5000",
+    "change": "HW-01 visualisation + CMF (Henry's request): re-lit hero render 2560x1600 (paper shell now reads against a warm grey sweep instead of white-on-white). New section 'Body changes. The code never does.': four colourways rendered in Cycles from the same model (Paper, Ink, Tigre, Sage) with a live switcher, per-colourway rationale and CIELAB chips for shell/tray/split/keys/C keys, a 'locked in every colourway' strip for the knob and C-key function code, and a 2560 macro of the knurled knobs, collar and shell grain. Render script parameterised (WAY=paper|ink|tigre|sage, macro shot).",
+    "files": [
+      "img/sy__hw_hero.webp",
+      "img/sy__cw_paper.webp",
+      "img/sy__cw_ink.webp",
+      "img/sy__cw_tigre.webp",
+      "img/sy__cw_sage.webp",
+      "img/sy__cw_macro.webp",
+      "full/index.html",
+      "tools/sy5000_hw_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "project": "arepa-ai",
+    "change": "Premium pass (Henry: 'cook it more', mascot stays as the wink): new photoreal hero and bag close-up rendered in Blender Cycles from geometry built at real size (15x9x26 cm kraft bag with folded top, 12 oz cup with domed lid, 11 cm griddled arepas) and new print art typeset in the brand fonts (Bricolage Grotesque condensed, Space Mono, DM Sans) and palette: one-ink Caribe on kraft, Aji seal with the Arepito face, Masa/Caribe cup wrap with pintas. New 'How this shot was made' strip on the page: print art flat, clay, final. Scripts: tools/arepa_print_art.py, tools/arepa_still_render.py.",
+    "files": [
+      "img/ar__still_hero.webp",
+      "img/ar__still_bag.webp",
+      "img/ar__still_clay.webp",
+      "img/ar__still_art.webp",
+      "full/index.html",
+      "tools/arepa_print_art.py",
+      "tools/arepa_still_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "project": "tg-3",
+    "change": "New case study (Henry's request): TG-3, an industrial three-finger gripper designed for the open Asimov 1 humanoid (NVIDIA SimReady, Asimov Inc., CC BY 4.0, credited). Wrist flange measured off the USD, elbow posed at 38 deg so hands clear the thighs, maker's chest mark covered with a blank plate, gripper built in Python/Blender (QC plate, sealed body, heat-sink ribs, status light, 2+1 two-link fingers, ribbed silicone pads). Page: problem, gripper parts list with model dimensions, clay-to-colour process, three colourways (Graphite/Amber, Paper/Hot, Night/Lime) with switcher and colour table. Added to #/work. Renders are Blender Cycles; Vizcom finals to follow from Henry.",
+    "files": [
+      "tg-3/index.html",
+      "tg-3/img/*",
+      "img/sel__tg-3.webp",
+      "index.html",
+      "tools/asimov_hand.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "node-lab",
+    "change": "Method section: replaced the off-style baked image strip (white band, sentence-case caption, cut off at the right) with a live TEN RECIPES, ONE FILE slider board in house style: each joint's Grasshopper settings (material, wall and openings drawn as slider positions) beside its Karamba3D results (node mass bar, pothole sag, PASS/MARGINAL stamp), read from the page's own data; tap a row to load that joint in 3D; stacks into cards on mobile. Also moved the 67% SAFE / 100% BREAK labels in the verdict chart so the bars no longer cover them. Removed the now-unused img/gallery.webp.",
+    "files": [
+      "node-lab/index.html",
+      "node-lab/img/gallery.webp",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "tg-3",
+    "change": "TG-3 v2 (Henry's feedback: mechanisms looked fake and didn't match across views; better material charts; 3D view using the SimReady joints): live three.js viewer that rebuilds Asimov 1 from the SimReady physics joints (25 revolute joints, real pivots/axes/limits) with poses, demo, per-joint sliders, 3 finishes, chest mark covered; grippers redesigned as parallel four-bar fingers (32 mm links, pins 9 mm apart, split body, side covers, screws) with an interactive mechanism diagram computing grip diameter; all renders re-done from the one v2 model and pose; CMF spec table with material/process, CIELAB, gloss, texture and CMF rules.",
+    "files": [
+      "tg-3/index.html",
+      "tg-3/data/*",
+      "tg-3/img/*",
+      "img/sel__tg-3.webp",
+      "tools/asimov_hand.py",
+      "tools/asimov_web_export.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "arepa-ai",
+    "change": "Two new Blender Cycles renders built from geometry: the plancha (three arepas on seasoned cast iron, one opened on molten queso, queso fresco and masa on a board) and the storefront at dusk on SE Division St (wordmark as lit channel letters on the Caribe fascia, scalloped Maiz/Masa awning, warm window, Aji door, seal blade sign). Placed in the 'In the real world' section. Scripts: tools/arepa_still_render.py (plancha), tools/arepa_storefront_render.py.",
+    "files": [
+      "img/ar__still_plancha.webp",
+      "img/ar__still_store.webp",
+      "full/index.html",
+      "tools/arepa_still_render.py",
+      "tools/arepa_storefront_render.py",
+      "data/improve-log.json"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "site": "brosrob",
+    "summary": "BrosRob split into two chapters: V1 on wheels (/brosrob/) and V2 on legs (/brosrob/v2/) with chapter switcher; V2 gets articulated hands, treaded feet, knit gaiters at every joint, seam piping, a new strip-light studio with bevelled edges and glossy floor, hand/foot close-ups, wheels-to-legs compare and Vizcom hero passes."
+  }
 ]
