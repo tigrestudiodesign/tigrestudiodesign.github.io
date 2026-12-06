@@ -2,7 +2,8 @@
 A concept enclosure built around the Tinkercad circuit on the SY-5000 page: Arduino Uno R3, eight keys,
 four 10 kOhm pots under knurled knobs, MODE button, piezo and LED. Every part is placed from the same
 pin list as the wiring sheet; the Uno is drawn at its real 68.6 x 53.4 mm footprint.
-usage: python3 tools/sy5000_hw_render.py <hero|exploded|top> <out.png> [res_x] [res_y] [spp]
+usage: python3 tools/sy5000_hw_render.py <hero|exploded|top|macro> <out.png> [res_x] [res_y] [spp]
+env WAY=paper|ink|tigre|sage picks the colourway (body colours change; the knob/C-key function code never does).
 """
 import sys, math, os
 import bpy, bmesh
@@ -13,6 +14,15 @@ RX = int(sys.argv[3]) if len(sys.argv) > 3 else 1920
 RY = int(sys.argv[4]) if len(sys.argv) > 4 else 1200
 SPP = int(sys.argv[5]) if len(sys.argv) > 5 else 96
 MM = 0.001
+WAY = os.environ.get('WAY', 'paper')
+# colourways: shell, tray, split line, keys, key-C, legends, sweep, sweep grid
+WAYS = {
+    'paper': dict(shell='#F2EEE6', tray='#0B0B0C', split='#FF5A1F', keys='#E4DED2', keyC='#FF5A1F', ink='#0B0B0C', sweep='#9C9488', grid='#867E71'),
+    'ink':   dict(shell='#1B1B1E', tray='#0B0B0C', split='#FF5A1F', keys='#2B2B2F', keyC='#FF5A1F', ink='#F2EEE6', sweep='#8F8A82', grid='#7C776F'),
+    'tigre': dict(shell='#FF5A1F', tray='#0B0B0C', split='#F2EEE6', keys='#F2EEE6', keyC='#0B0B0C', ink='#0B0B0C', sweep='#2A2A2E', grid='#38383D'),
+    'sage':  dict(shell='#7F8C78', tray='#26292A', split='#FF5A1F', keys='#E4DED2', keyC='#FF5A1F', ink='#F2EEE6', sweep='#D9D2C5', grid='#C3BBAD'),
+}
+WC = WAYS[WAY]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -38,8 +48,8 @@ def grained(name, col, rough=0.62, scale=2600, strength=0.08):
     return m
 
 M = dict(
-    paper=grained('paper shell', '#F2EEE6'), ink=grained('ink tray', '#0B0B0C', 0.55), orange=mat('orange', '#FF5A1F', 0.42),
-    keys=grained('key caps', '#E4DED2', 0.5, strength=0.05), keyO=mat('key C', '#FF5A1F', 0.45),
+    paper=grained('paper shell', WC['shell']), ink=grained('ink tray', WC['tray'], 0.55), orange=mat('orange', WC['split'], 0.42), legend=mat('legend', WC['ink'], 0.5),
+    keys=grained('key caps', WC['keys'], 0.5, strength=0.05), keyO=mat('key C', WC['keyC'], 0.45), accent=mat('accent', '#FF5A1F', 0.42), modeink=grained('mode cap', '#0B0B0C', 0.5),
     blue=mat('knob blue', '#2F5BFF', 0.38), green=mat('knob green', '#1FA35C', 0.38), white=mat('knob white', '#F4F1EA', 0.4), orangeK=mat('knob orange', '#FF5A1F', 0.38),
     alu=mat('aluminium', '#C9CCD1', 0.28, 1.0), dark=mat('grille dark', '#151517', 0.7), led=mat('LED', '#FF5A1F', 0.2, emit=6.0),
     pcb=mat('Uno PCB', '#0E6E8A', 0.45, coat=0.3), hdr=mat('header', '#111113', 0.5), gold=mat('pins', '#D9B45A', 0.25, 1.0),
@@ -83,7 +93,7 @@ def knurled(name, cx, cy, cz, r, h, m, ridges=60, depth=0.45):
     cap = bpy.context.object; cap.scale.z = 0.32; cap.name = name + ' cap'
     bpy.ops.object.shade_smooth(); put(cap, m)
     # pointer line
-    rbox(name + ' pointer', cx, cy + r * 0.45, cz + h * 0.78 + 0.25, 0.9, r * 0.75, 0.8, 0.3, M['ink'] if m is not M['blue'] and m is not M['green'] else M['white'], seg=2)
+    rbox(name + ' pointer', cx, cy + r * 0.45, cz + h * 0.78 + 0.25, 0.9, r * 0.75, 0.8, 0.3, M['modeink'] if m is not M['blue'] and m is not M['green'] else M['white'], seg=2)
     return ob
 
 def label(txt, x, y, z, size, m, rot=0.0, align='LEFT'):
@@ -113,8 +123,8 @@ def shell_parts():
     # LED (D13) and MODE (D10)
     cyl('LED bezel', -67, -2, Z_TOP - 0.2, 3.4, 0.9, M['alu'])
     bpy.ops.mesh.primitive_uv_sphere_add(radius=2.3 * MM, location=(-67 * MM, -2 * MM, (Z_TOP + 0.7) * MM)); led = bpy.context.object; led.scale.z = 0.8; bpy.ops.object.shade_smooth(); put(led, M['led'])
-    cyl('MODE', -67, -22, Z_TOP - 0.2, 6.2, 3.2, M['ink'], bevel=0.8)
-    cyl('MODE ring', -67, -22, Z_TOP - 0.3, 7.6, 0.8, M['orange'], bevel=0.3)
+    cyl('MODE', -67, -22, Z_TOP - 0.2, 6.2, 3.2, M['modeink'], bevel=0.8)
+    cyl('MODE ring', -67, -22, Z_TOP - 0.3, 7.6, 0.8, M['accent'] if WAY != 'tigre' else M['legend'], bevel=0.3)
     # four knobs on A0..A3: octave, vibrato, decay, tempo (blue, green, white, orange, like the phone)
     for i, m in enumerate((M['blue'], M['green'], M['white'], M['orangeK'])):
         x = -26 + i * 30
@@ -123,17 +133,17 @@ def shell_parts():
     # eight keys D2..D9; C keys in orange
     for i in range(8):
         x = -45.5 + i * 16.4
-        rbox('key well', x, -24, Z_TOP - 0.4, 15.0, 26.0, 0.6, 2.6, M['ink'], seg=3)
+        rbox('key well', x, -24, Z_TOP - 0.4, 15.0, 26.0, 0.6, 2.6, M['modeink'], seg=3)
         rbox(f'key {i}', x, -24, Z_TOP + 0.2, 13.6, 24.4, 3.6, 2.2, M['keyO'] if i in (0, 7) else M['keys'])
     # wordmark + micro-type, printed
-    label('SY-5000', -78, -44 + 2.5, Z_TOP, 5.2, M['ink'])
+    label('SY-5000', -78, -44 + 2.5, Z_TOP, 5.2, M['legend'])
     for i, t in enumerate(('OCT', 'VIB', 'DEC', 'TMP')):
-        label(t, -26 + i * 30, 6.8, Z_TOP, 2.4, M['ink'], align='CENTER')
+        label(t, -26 + i * 30, 6.8, Z_TOP, 2.4, M['legend'], align='CENTER')
     for i, t in enumerate(('C', 'D', 'E', 'F', 'G', 'A', 'B', 'C')):
-        label(t, -45.5 + i * 16.4, -40.2, Z_TOP, 2.4, M['ink'], align='CENTER')
-    label('MODE', -67, -32.6, Z_TOP, 2.2, M['ink'], align='CENTER')
+        label(t, -45.5 + i * 16.4, -40.2, Z_TOP, 2.4, M['legend'], align='CENTER')
+    label('MODE', -67, -32.6, Z_TOP, 2.2, M['legend'], align='CENTER')
     # orange top stripe (Tigre accent)
-    rbox('accent', -40, 41.0, Z_TOP - 0.1, 60, 1.4, 0.3, 0.6, M['orange'], seg=2)
+    rbox('accent', -40, 41.0, Z_TOP - 0.1, 60, 1.4, 0.3, 0.6, M['accent'] if WAY != 'tigre' else M['legend'], seg=2)
 
 def internals():
     z0 = 3 + UNO_LIFT
@@ -172,15 +182,15 @@ internals()
 # ------------------------------------------------------------------ studio: paper sweep, grid on the floor (Tarka-ish), soft key
 def sweep():
     bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, -1.8 * MM)); fl = bpy.context.object
-    m = mat('floor', '#E9E3D8', 0.85); nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    m = mat('floor', WC['sweep'], 0.85); nt = m.node_tree; b = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord'); br = nt.nodes.new('ShaderNodeTexBrick')
     br.inputs['Scale'].default_value = 1.0; br.inputs['Mortar Size'].default_value = 0.0007; br.offset = 0.0; br.squash = 1.0
     br.inputs['Brick Width'].default_value = 0.024; br.inputs['Row Height'].default_value = 0.024
-    br.inputs['Color1'].default_value = lin('#E9E3D8'); br.inputs['Color2'].default_value = lin('#E9E3D8'); br.inputs['Mortar'].default_value = lin('#C9BFAE')
+    br.inputs['Color1'].default_value = lin(WC['sweep']); br.inputs['Color2'].default_value = lin(WC['sweep']); br.inputs['Mortar'].default_value = lin(WC['grid'])
     nt.links.new(tc.outputs['Object'], br.inputs['Vector']); nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
     fl.data.materials.append(m)
     bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0.42, 0)); wl = bpy.context.object; wl.rotation_euler = (math.radians(90), 0, 0); wl.data.materials.append(m)
-    w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = lin('#EDE7DD'); bg.inputs['Strength'].default_value = 0.12; sc.world = w
+    w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = lin(WC['sweep']); bg.inputs['Strength'].default_value = 0.12; sc.world = w
 
 def area(name, loc, look, size, power, col='#FFFFFF', sy=None):
     l = bpy.data.lights.new(name, 'AREA'); l.size = size; l.energy = power; l.color = lin(col)[:3]
@@ -208,6 +218,8 @@ if SHOT == 'hero':
     cam((0.19, -0.29, 0.2), (0.004, -0.004, 0.012), 70, fstop=6.3)
 if SHOT == 'exploded':
     cam((0.25, -0.33, 0.44), (0.004, 0.004, 0.05), 56)
+if SHOT == 'macro':
+    cam((0.075, -0.115, 0.105), (0.012, 0.012, 0.03), 90, fstop=7.1)
 if SHOT == 'top':
     cam((0.0, -0.035, 0.52), (0.0, -0.003, 0.0), 60)
 

@@ -1897,6 +1897,19 @@ a:focus-visible{outline-color:var(--or)}
 .pn-ab-b{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.pn-ab-b button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border:1px solid rgba(242,238,230,.25);font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#F2EEE6;background:#111113}
 .pn-ab-b button b{display:block;font-size:18px;letter-spacing:.02em;color:#FF5A1F;margin-bottom:2px}.pn-ab-b button[aria-pressed="true"]{border-color:#FF5A1F;box-shadow:inset 4px 0 0 #FF5A1F;background:#1a120e}.pn-ab-b button:focus-visible{outline:2px solid #FF5A1F;outline-offset:2px}
 /* v63: SY-5000 HW-01 */
+.sy-cw-g{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+.sy-cw-v{margin:0;position:relative;background:#1a1a1a}.sy-cw-v img{display:block;width:100%;height:auto}
+.sy-cw-tag{position:absolute;left:12px;top:12px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;background:#0B0B0C;color:#FF5A1F;padding:6px 9px}
+.sy-cw-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sy-cw-pick button{display:flex;align-items:center;gap:6px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;border:1px solid rgba(11,11,12,.3);background:transparent;color:inherit;cursor:pointer;min-height:44px}
+.sy-cw-pick button i{width:16px;height:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.sy-cw-pick button span{margin-left:6px}
+.sy-cw-pick button:hover{border-color:#FF5A1F}.sy-cw-pick button[aria-pressed="true"]{background:#0B0B0C;color:#F2EEE6;border-color:#0B0B0C}
+.sy-cw-why{margin:18px 0 0;font-size:15px;line-height:1.5}
+.sy-cw-t{margin-top:16px}.sy-cw-t td{white-space:normal}
+.sy-cw-lock{margin-top:18px;border-top:2px solid #FF5A1F;padding-top:10px;font-size:13px;line-height:1.5}.sy-cw-lock b{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#C2410C;margin-bottom:6px}
+.sy-cw-lock i{display:inline-block;width:14px;height:14px;margin-right:3px;vertical-align:-2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.sy-cw-m{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;margin-top:48px;align-items:center}.sy-cw-m figure{margin:0}.sy-cw-m img{display:block;width:100%;height:auto}.sy-cw-m h3{margin:0 0 8px}.sy-cw-m p{margin:0 0 12px;line-height:1.5}
+@media (max-width:900px){.sy-cw-g,.sy-cw-m{grid-template-columns:1fr}}
 .sy-hw-hero{margin:28px 0 0}.sy-hw-hero img,.sy-hw-ex img{display:block;width:100%;height:auto}
 .sy-hw-f{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 0}.sy-hw-f div{border-top:2px solid #0B0B0C;padding-top:8px}.sy-hw-f dt{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#FF5A1F}.sy-hw-f dd{margin:4px 0 0;font-weight:600}
 .sy-hw-ex{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;margin-top:40px;align-items:center}.sy-hw-ex figure{margin:0}
@@ -2429,11 +2442,25 @@ function syPage(){
   <div class="ctas" style="margin-top:24px"><a class="btn inv" href="https://tigrestudiodesign.github.io/downloads/SY5000_Tinkercad.ino" download>Download the sketch (.ino)</a></div>
  </div></section>
  <section class="band light section sy-hw"><div class="wrap"><p class="eyebrow">Concept enclosure · Blender Cycles</p><h2 class="sh-title" style="font-size:clamp(32px,4vw,52px)">HW-01 · THE BOX AROUND THE CIRCUIT</h2><p class="sh-sub">Every part placed from the wiring sheet above</p>
-  <figure class="sy-hw-hero">${im(['../img/sy__hw_hero.webp',2000,1250],'SY-5000 HW-01 concept enclosure: paper shell on an ink tray with an orange split line, eight keys with orange C keys, four knurled knobs in blue, green, white and orange, MODE button, LED and piezo grille')}</figure>
+  <figure class="sy-hw-hero">${im(['../img/sy__hw_hero.webp',2560,1600],'SY-5000 HW-01 concept enclosure: paper shell on an ink tray with an orange split line, eight keys with orange C keys, four knurled knobs in blue, green, white and orange, MODE button, LED and piezo grille')}</figure>
   <dl class="sy-hw-f"><div><dt>Body</dt><dd>168 × 96 × 26 mm</dd></div><div><dt>Controls</dt><dd>8 keys · 4 knurled knobs · MODE</dd></div><div><dt>Inside</dt><dd>Arduino Uno R3 · 68.6 × 53.4 mm</dd></div><div><dt>Power</dt><dd>USB · about 22 mA</dd></div></dl>
   <div class="sy-hw-ex"><figure>${im(['../img/sy__hw_exploded.webp',2000,1250],'Exploded SY-5000 HW-01: the lid lifted and slid back, four pots and the piezo below it, a perfboard of eight tact switches, the Arduino Uno and the ink tray')}</figure>
   <ol class="sy-hw-l">${[['Lid','Paper shell, knobs and keys. The knobs keep the phone version\'s colours: octave, vibrato, decay, tempo.'],['Pots · A0–A3','Four 10 kΩ pots, one under each knob.'],['Piezo · D11','Under the grille, top left. The LED (D13) and MODE (D10) sit below it.'],['Keys · D2–D9','Eight 12 mm tact switches on one perfboard, with internal pull-ups, so no resistors.'],['Arduino Uno R3','Drawn at its real footprint, USB at the back edge for power and the sketch.'],['Tray','Ink tray with an orange split line, the Tigre accent where the two halves meet.']].map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><div><h3>${h.toUpperCase()}</h3><p>${t}</p></div></li>`).join('')}</ol></div>
   <p class="fine" style="margin-top:20px">A concept enclosure, modelled in Blender around the Tinkercad circuit and rendered in Cycles. Not yet printed or built; the next step is a 3D-printed shell sized to these parts.</p>
+ </div></section>
+ <section class="band alt section sy-cw" id="sy-colourways"><div class="wrap"><p class="eyebrow">CMF study · Blender Cycles · 4 colourways</p><h2 class="sh-title" style="font-size:clamp(32px,4vw,52px)">BODY CHANGES. THE CODE NEVER DOES.</h2><p class="sh-sub">Four shells on one tooling, the phone's colour code locked</p>
+  <div class="sy-cw-g">
+   <figure class="sy-cw-v"><img id="syCwImg" src="../img/sy__cw_ink.webp" width="2560" height="1600" alt="SY-5000 HW-01 in the Ink colourway" loading="lazy" decoding="async"><figcaption class="sy-cw-tag" id="syCwTag">CW-02 · INK</figcaption></figure>
+   <div class="sy-cw-p">
+    <div class="sy-cw-pick" role="group" aria-label="Colourway">${SY_CW.map((w,i)=>`<button type="button" data-cw="${i}" aria-pressed="${i===1}"><i style="background:${w.shell}"></i><i style="background:${w.tray}"></i><span>${w.n}</span></button>`).join('')}</div>
+    <p class="sy-cw-why" id="syCwWhy">${SY_CW[1].why}</p>
+    <table class="tbl sy-cw-t"><thead><tr><th>Part</th><th>Colour · CIELAB D65</th></tr></thead><tbody id="syCwT">${syCwRows(SY_CW[1])}</tbody></table>
+    <div class="sy-cw-lock"><b>LOCKED IN EVERY COLOURWAY</b><span>${['#2F5BFF','#1FA35C','#F4F1EA','#FF5A1F'].map(h=>`<i style="background:${h}"></i>`).join('')} Knobs: octave · vibrato · decay · tempo, the same as the phone app. C keys and power mark the scale and the state.</span></div>
+   </div>
+  </div>
+  <div class="sy-cw-m"><figure>${im(['../img/sy__cw_macro.webp',2560,1600],'Macro of the HW-01 knobs: 60-ridge straight knurl on the green vibrato knob, engraved pointer, bead-blasted aluminium collar and the fine moulded grain on the paper shell')}</figure>
+   <div><h3>THE TOUCH LAYER</h3><p>60-ridge straight knurl, 0.45 mm deep, so a thumb finds the knob without looking. An engraved pointer instead of a printed one, so it never wears off. A bead-blasted aluminium collar frames each pot, and the shell carries a fine moulded grain so the paper colourway reads as material, not CG white.</p>
+   <p class="fine">Same Blender model as the renders above, one script per colourway (tools/sy5000_hw_render.py, WAY=paper|ink|tigre|sage). Gloss and texture are design targets, not measured samples.</p></div></div>
  </div></section>
  ${cmfSec('sy-5000','alt')}
  ${nextLink('product',{id:'hestia-knit-nodes',title:'HESTIA × Knit Nodes'})}</main>`+foot();
@@ -2515,6 +2542,16 @@ const CARD_ML={id:ML.id,isNew:true,kind:'CMF · Material library',title:'Materia
 function hexLab(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v>0.04045?((v+0.055)/1.055)**2.4:v/12.92);
  let x=(0.4124*c[0]+0.3576*c[1]+0.1805*c[2])/0.95047,y=0.2126*c[0]+0.7152*c[1]+0.0722*c[2],z=(0.0193*c[0]+0.1192*c[1]+0.9505*c[2])/1.08883;
  const f=t=>t>0.008856?Math.cbrt(t):7.787*t+16/116;const r=v=>Math.round(v*10)/10;return [r(116*f(y)-16),r(500*(f(x)-f(y))),r(200*(f(y)-f(z)))]}
+const SY_CW=[
+ {n:'Paper',k:'paper',shell:'#F2EEE6',tray:'#0B0B0C',split:'#FF5A1F',keys:'#E4DED2',keyC:'#FF5A1F',why:'The launch colourway: the phone app\'s paper UI turned into a shell. Ink tray grounds it on any desk; the orange split line is the Tigre seam.'},
+ {n:'Ink',k:'ink',shell:'#1B1B1E',tray:'#0B0B0C',split:'#FF5A1F',keys:'#2B2B2F',keyC:'#FF5A1F',why:'Stage and studio: a near-black shell that disappears under lights, so only the knobs, the C keys and the split line glow. Legends flip to paper.'},
+ {n:'Tigre',k:'tigre',shell:'#FF5A1F',tray:'#0B0B0C',split:'#F2EEE6',keys:'#F2EEE6',keyC:'#0B0B0C',why:'The brand edition: all-orange shell. To keep the C keys readable on orange they flip to ink, and the split line turns paper: the code is about contrast, not one hex.'},
+ {n:'Sage',k:'sage',shell:'#7F8C78',tray:'#26292A',split:'#FF5A1F',keys:'#E4DED2',keyC:'#FF5A1F',why:'Home and classroom: a calm mid-tone that sits next to wood and plants. Graphite tray instead of ink so the base is softer.'}];
+function syCwRows(w){return [['Shell','shell'],['Tray','tray'],['Split line','split'],['Keys','keys'],['C keys','keyC']].map(([n,k])=>`<tr><th>${n}</th><td>${cmfChip(w[k])}</td></tr>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.sy-cw-pick button');if(!b)return;const i=+b.dataset.cw,w=SY_CW[i];
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const img=document.getElementById('syCwImg');img.src='../img/sy__cw_'+w.k+'.webp';img.alt='SY-5000 HW-01 in the '+w.n+' colourway';
+ document.getElementById('syCwTag').textContent='CW-0'+(i+1)+' · '+w.n.toUpperCase();document.getElementById('syCwWhy').textContent=w.why;document.getElementById('syCwT').innerHTML=syCwRows(w);});
 function cmfChip(h){const l=hexLab(h);return `<span class="spc-chip"><i style="background:${h}"></i><b>${h.toUpperCase()}</b><small>L ${l[0]} · a ${l[1]} · b ${l[2]}</small></span>`}
 const ML_SPEC={pink_knit:['Polyester engineered knit · TPU-coated yarn binding','3 GU',['#D9506F','#A9DB4C'],'Upper body · bound collar'],
  blue_knit:['Tubular sock knit · heathered polyester courses','2 GU',['#5B67C6','#7686DA'],'Bootie · inner sleeve'],
