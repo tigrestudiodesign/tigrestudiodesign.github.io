@@ -817,5 +817,19 @@
    "node-lab/img/gallery.webp",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "project": "tg-3",
+  "change": "TG-3 v2 (Henry's feedback: mechanisms looked fake and didn't match across views; better material charts; 3D view using the SimReady joints): live three.js viewer that rebuilds Asimov 1 from the SimReady physics joints (25 revolute joints, real pivots/axes/limits) with poses, demo, per-joint sliders, 3 finishes, chest mark covered; grippers redesigned as parallel four-bar fingers (32 mm links, pins 9 mm apart, split body, side covers, screws) with an interactive mechanism diagram computing grip diameter; all renders re-done from the one v2 model and pose; CMF spec table with material/process, CIELAB, gloss, texture and CMF rules.",
+  "files": [
+   "tg-3/index.html",
+   "tg-3/data/*",
+   "tg-3/img/*",
+   "img/sel__tg-3.webp",
+   "tools/asimov_hand.py",
+   "tools/asimov_web_export.py",
+   "data/improve-log.json"
+  ]
  }
 ]
