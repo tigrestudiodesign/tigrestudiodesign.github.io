@@ -15,7 +15,8 @@ H = int(sys.argv[5]) if len(sys.argv) > 5 else 1600
 SPP = int(sys.argv[6]) if len(sys.argv) > 6 else 96
 POSE = sys.argv[7] if len(sys.argv) > 7 else 'relaxed'
 import os
-HAND = os.environ.get('HAND', 'gripper')   # gripper (TG-3, industrial) | hand (five-finger)
+HAND = os.environ.get('HAND', 'gripper')
+PRODUCT_MODE = sys.argv[2].startswith('tg')   # gripper (TG-3, industrial) | hand (five-finger)
 
 bpy.ops.wm.open_mainfile(filepath=BLEND)
 sc = bpy.context.scene
@@ -145,48 +146,85 @@ def hand(side):
         root.location = (-.0308, -.1617, .6125); root.scale = (1, -1, 1)
     return root
 
-def link(name, parent, length, width, bend, pad=False):
-    """industrial finger link: two side plates on an axle, a cross block, optional silicone pad facing the centre"""
-    j = empty(name + ' joint', parent, rot=(math.radians(bend), 0, 0))
-    attach(cyl(name + ' pin', .0032, width + .004, M_AXLE, 'X', n=32), j)
+# ---------------- TG-3 v2: parallel four-bar fingers -----------------------------------------------------------
+# Each finger: a clevis on the body carries two pins 9 mm apart (inner + outer). Two links of equal length (outer pair of
+# side plates, inner single centre link) run to two pins on the distal block, 9 mm apart: a parallelogram, so the
+# block (and its pad) stays vertical while it swings in. One angle THETA drives all three fingers; every view uses it.
+L_LINK, PIN_D, BLOCK_H = .032, .009, .034
+THETA = float(os.environ.get('THETA', '8'))          # degrees, + closes toward the centre
+FINGER_R = .0235                                        # finger pivot plane distance from the gripper axis
+PAD_IN = .0105                                         # pad face distance inward from the block's inner pin
+
+
+def pad_gap(theta):
+    """distance from the gripper axis to each pad face at a given finger angle"""
+    return FINGER_R - L_LINK * math.sin(math.radians(theta)) - PAD_IN
+
+
+def screw(parent, loc, rot=(0, 0, 0), r=.0011):
+    h = cyl('screw', r, .0006, M_AXLE, n=16, bev=.0002); attach(h, parent, loc, rot)
+    s = rbox('hex', (r * 1.1, r * .35, .0008), .0001, M_PAD); attach(s, parent, (loc[0], loc[1], loc[2]), rot)
+
+
+def finger(nm, base):
+    """base: z down the finger, +Y = outward, -Y = toward the centre; pins run along X"""
+    t = math.radians(THETA)
+    # clevis: two cheeks either side of the links, fixed to the body
     for sx in (-1, 1):
-        attach(rbox(name + ' plate', (.0028, .011, length + .006), .0013, M_SHELL), j, (sx * width / 2, 0, -length / 2))
-    attach(rbox(name + ' web', (width - .002, .007, length * .55), .0015, M_COVER if not pad else M_SHELL), j, (0, .0015, -length * .5))
-    if pad:
-        attach(rbox(name + ' pad', (width + .001, .004, length * .82), .0018, M_PAD), j, (0, -.006, -length * .52))
-        for k in range(5):   # moulded grip ribs
-            attach(rbox(name + ' rib', (width + .0012, .0012, .0016), .0005, M_PAD), j, (0, -.0085, -length * (.22 + k * .14)))
-    return j, empty(name + ' end', j, (0, 0, -length))
-
-
-GRIP = {'relaxed': (18, 14), 'grip': (2, 2), 'open': (-6, 0)}
+        attach(rbox(nm + ' clevis', (.003, .018, .012), .0012, M_COVER), base, (sx * .0085, 0, -.002))
+    for py in (-PIN_D / 2, PIN_D / 2):   # body pins
+        attach(cyl(nm + ' pin', .0019, .020, M_AXLE, 'X', n=24, bev=.0003), base, (0, py, -.004))
+    dz, dy = -L_LINK * math.cos(t), -L_LINK * math.sin(t)
+    for k, py in enumerate((PIN_D / 2, -PIN_D / 2)):
+        j = empty(nm + f' link{k}', base, (0, py, -.004), (-t, 0, 0))   # rotate about X: link swings toward -Y
+        if k == 0:   # outer link: a pair of side plates
+            for sx in (-1, 1):
+                attach(rbox(nm + ' plate', (.0024, .0065, L_LINK + .0065), .0011, M_SHELL), j, (sx * .0058, 0, -L_LINK / 2))
+        else:        # inner link: one centre bar with a lightening slot
+            attach(rbox(nm + ' bar', (.0072, .0058, L_LINK + .006), .0013, M_SHELL), j, (0, 0, -L_LINK / 2))
+            attach(rbox(nm + ' slot', (.0074, .0022, L_LINK * .5), .0008, M_PAD), j, (0, 0, -L_LINK / 2))
+    # distal block: hangs from the two lower pins, keeps its orientation (parallelogram)
+    blk = empty(nm + ' block', base, (0, dy, -.004 + dz))
+    for py in (-PIN_D / 2, PIN_D / 2):
+        attach(cyl(nm + ' pin', .0019, .020, M_AXLE, 'X', n=24, bev=.0003), blk, (0, py, 0))
+    attach(rbox(nm + ' block', (.0158, .0145, BLOCK_H), .0022, M_SHELL), blk, (0, 0, -BLOCK_H / 2 + .004))
+    attach(rbox(nm + ' pad', (.0150, .0032, BLOCK_H * .72), .0013, M_PAD), blk, (0, -PAD_IN + .0016, -BLOCK_H / 2 - .0005))
+    for k in range(6):
+        attach(rbox(nm + ' rib', (.0152, .0010, .0014), .0004, M_PAD), blk, (0, -PAD_IN - .0002, -.006 - k * .0042))
+    screw(blk, (.0080, .003, -.020), (0, math.radians(90), 0))
+    screw(blk, (-.0080, .003, -.020), (0, math.radians(90), 0))
+    return blk
 
 
 def gripper(side):
-    """TG-3: three-finger adaptive gripper sized to the Asimov 1 wrist (quick-change plate, sealed body, 2 + 1 fingers)"""
+    """TG-3 v2: three-finger parallel gripper sized to the Asimov 1 wrist"""
     root = empty('gripper ' + side)
     attach(cyl('QC plate', .0235, .006, M_COVER, n=64), root, (0, 0, -.003))
     for k in range(4):
         a = math.radians(45 + 90 * k)
-        attach(cyl('QC bolt', .0022, .0014, M_AXLE, n=16), root, (.017 * math.cos(a), .017 * math.sin(a), -.0067))
+        attach(cyl('QC bolt', .0021, .0016, M_AXLE, n=6, bev=0), root, (.017 * math.cos(a), .017 * math.sin(a), -.0068))
     attach(cyl('QC collar', .0185, .008, M_SHELL, n=64), root, (0, 0, -.010))
-    wrist = empty('wrist pitch', root, (0, 0, -.014), (0, math.radians({'relaxed': 26, 'grip': 40, 'open': 20}[POSE]), 0))
-    BW, BD, BH = .054, .046, .044
-    attach(rbox('TG body', (BW, BD, BH), .009, M_SHELL, seg=6), wrist, (0, 0, -BH / 2))
-    for k in range(6):   # ribbed heat-sink on the back face
-        attach(rbox('fin', (.0016, .004, BH * .62), .0006, M_PAD), wrist, (-.012 + k * .0048, BD / 2 + .0012, -BH / 2))
-    attach(rbox('status', (.022, .0016, .003), .0008, mat('status LED', AMBER, .3) if not CLAY else M_CLAY), wrist, (0, -BD / 2 - .0006, -.010))
+    wrist = empty('wrist pitch', root, (0, 0, -.014), (0, math.radians(0 if PRODUCT_MODE else 24), 0))
+    BW, BD, BH = .056, .048, .046
+    attach(rbox('TG body upper', (BW, BD, BH * .62), .008, M_SHELL, seg=6), wrist, (0, 0, -BH * .31))
+    attach(rbox('TG split', (BW - .0012, BD - .0012, .0016), .007, M_PAD), wrist, (0, 0, -BH * .62 - .0004))
+    attach(rbox('TG body lower', (BW, BD, BH * .38), .008, M_SHELL, seg=6), wrist, (0, 0, -BH * .62 - .0012 - BH * .19))
+    for sx in (-1, 1):   # side covers with four screws
+        attach(rbox('side cover', (.0014, BD * .72, BH * .5), .002, M_SHELL), wrist, (sx * (BW / 2 + .0004), 0, -BH * .4))
+        for yy in (-.014, .014):
+            for zz in (-.011, -.026):
+                screw(wrist, (sx * (BW / 2 + .0012), yy, zz), (0, math.radians(90), 0))
+    for k in range(7):   # heat-sink ribs on the back face
+        attach(rbox('fin', (.0015, .0038, BH * .5), .0006, M_PAD), wrist, (-.0135 + k * .0045, BD / 2 + .0013, -BH * .36))
+    attach(cyl('cable gland', .0042, .006, M_PAD, 'Y', n=24), wrist, (.020, BD / 2 + .002, -.010))
+    led = mat('status LED', AMBER, .3) if not CLAY else M_CLAY
+    attach(rbox('status', (.020, .0014, .0028), .0007, led), wrist, (0, -BD / 2 - .0005, -.009))
     if not CLAY:
-        sl = bpy.data.materials['status LED']; b = sl.node_tree.nodes['Principled BSDF']
-        b.inputs['Emission Color'].default_value = lin(AMBER); b.inputs['Emission Strength'].default_value = 6
-    attach(rbox('palm pad', (BW * .74, BD * .7, .004), .0016, M_PAD), wrist, (0, 0, -BH - .001))
-    g = GRIP[POSE]
-    # two fingers on the +Y side, one on the -Y side; each base turned so its curl (+X rot) closes toward the centre
-    for nm, x, y, rz in (('F1', .015, .016, 180), ('F2', -.015, .016, 180), ('F3', 0, -.016, 0)):
-        base = empty(nm + ' base', wrist, (x, y, -BH - .002), (0, 0, math.radians(rz)))
-        attach(rbox(nm + ' knuckle', (.016, .012, .010), .003, M_COVER), base, (0, 0, .002))
-        j1, e1 = link(nm + ' 1', base, .034, .012, -g[0] + 4)
-        link(nm + ' 2', e1, .028, .011, g[1] + 6, pad=True)
+        b = led.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = lin(AMBER); b.inputs['Emission Strength'].default_value = 5
+    attach(rbox('palm plate', (BW * .8, BD * .74, .003), .0015, M_PAD), wrist, (0, 0, -BH - .0012))
+    for nm, x, y, rz in (('F1', .0165, FINGER_R, 0), ('F2', -.0165, FINGER_R, 0), ('F3', 0, -FINGER_R, 180)):
+        base = empty(nm + ' base', wrist, (x, y, -BH - .0025), (0, 0, math.radians(rz)))
+        finger(nm, base)
     if side == 'L':
         root.location = (-.0284, .1624, .6125)
     else:
@@ -226,6 +264,13 @@ def chest_patch(zc, yc=.003, sy=.050, sz=.056, n=14):
 hL, hR = (gripper('L'), gripper('R')) if HAND == 'gripper' else (hand('L'), hand('R'))
 CHEST_Z = float(__import__('os').environ.get('CHEST_Z', '.945')); chest_patch(CHEST_Z)
 bpy.context.view_layer.update()
+if SHOT == 'export':   # web: grippers alone, in the robot's rest pose (no elbow bend), Z-up, for tg-3/data/tg3.glb
+    bpy.ops.object.select_all(action='DESELECT')
+    for h in (hL, hR):
+        for o in [h] + list(h.children_recursive):
+            if o.type == 'MESH': o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=True, export_apply=True, export_yup=False, export_materials='EXPORT')
+    print('DONE', OUT); sys.exit(0)
 ELBOW = {'relaxed': -38, 'grip': -70, 'open': -30}[POSE]
 for side, meshes, hroot, y in (('L', ('mesh.002', 'mesh.010'), hL, .162), ('R', ('mesh.016', 'mesh.024'), hR, -.162)):
     pv = empty('elbow ' + side, None, (-.035, y, .745))
@@ -252,15 +297,15 @@ if PRODUCT:
     hL.parent = None; hL.matrix_parent_inverse.identity(); hL.location = (0, 0, .2); hL.rotation_euler = (0, 0, math.radians(-30)); hL.scale = (1, 1, 1)
     bpy.ops.mesh.primitive_cylinder_add(radius=.07, depth=.08, vertices=96, location=(0, 0, .04)); pl = bpy.context.object
     b = pl.modifiers.new('b', 'BEVEL'); b.width = .003; b.segments = 3; bpy.ops.object.shade_smooth(); pl.data.materials.append(mat('plinth', '#1C1D20', .5))
-    if POSE == 'grip':   # the part it holds: a turned aluminium spool, placed from the actual pad positions
+    if POSE == 'grip':   # the part it holds: a turned spool sized so the pads just touch it at THETA
         bpy.context.view_layer.update()
-        pads = [bpy.data.objects[n].matrix_world.translation.copy() for n in ('F1 2 pad', 'F2 2 pad', 'F3 2 pad')]
-        mid = (pads[0] + pads[1]) / 2; c = (mid + pads[2]) / 2; r = (mid - pads[2]).length / 2 - .0035
-        ax = (pads[0] - pads[1]).normalized()
-        bpy.ops.mesh.primitive_cylinder_add(radius=max(r, .004), depth=.044, vertices=64, location=c); sp = bpy.context.object
-        sp.rotation_euler = ax.to_track_quat('Z', 'Y').to_euler()
+        w = bpy.data.objects['wrist pitch'].matrix_world
+        r = pad_gap(THETA) - .0003
+        c = w @ Vector((0, 0, -.046 - .0025 - .004 - L_LINK * math.cos(math.radians(THETA)) - BLOCK_H * .45))
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=.030, vertices=96, location=c); sp = bpy.context.object
+        bv = sp.modifiers.new('b', 'BEVEL'); bv.width = .0012; bv.segments = 3; bv.limit_method = 'ANGLE'
         bpy.ops.object.shade_smooth(); sp.data.materials.append(M_CLAY if CLAY else M_AXLE)
-        print('SPOOL r', round(r, 4), 'at', tuple(round(x, 3) for x in c))
+        print('SPOOL d', round(2 * r * 1000, 1), 'mm')
 bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); fl = bpy.context.object
 put(fl, mat('floor', '#2A2A2E', .55))
 fl.data.materials.clear(); fl.data.materials.append(mat('floor', '#1E1E21', .5))

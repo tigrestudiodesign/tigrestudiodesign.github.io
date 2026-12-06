@@ -15,6 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"../textile-park/vendor/three.module.min.js"}}</script>
 <script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--hot:#FF5A1F;--ease:cubic-bezier(.16,1,.3,1);--disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(16px,3.2vw,48px)}
@@ -65,7 +66,9 @@ table.tbl{width:100%;border-collapse:collapse;font:13px/1.45 var(--body);font-va
 table.tbl th,table.tbl td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.tbl thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 table.tbl tbody th{font:700 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:600px){table.tbl th,table.tbl td{padding-right:8px}table.tbl td:last-child{display:none}table.tbl thead th:last-child{display:none}}
+table.tbl small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted);margin-top:3px}
+.cmfwide{margin-top:28px;overflow-x:auto}
+@media(max-width:700px){.cmfwide table{min-width:680px}}
 .chipc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.chipc i{width:18px;height:18px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}.chipc b{font:700 11px var(--mono)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
@@ -82,13 +85,38 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 .spectrum{height:6px;background:linear-gradient(90deg,#59C0E6 0%,#0036F9 20%,#E50000 36.5%,#FFB000 50%,#E50000 63.5%,#0036F9 80%,#59C0E6 100%)}
 @media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.sh{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.split,.cw{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.mech{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.mfig svg{display:block;width:100%;height:auto;background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:20px 20px}
+#mech .ln{stroke:var(--ink);stroke-width:1;fill:none}#mech .dim{stroke:var(--hot);stroke-width:1;fill:none}#mech text{font:600 11px var(--mono);fill:var(--muted);letter-spacing:.08em}#mech text.h{fill:var(--hot-ink);font-weight:700}
+.jr.big{grid-template-columns:120px minmax(0,1fr) 52px;font-size:12px;margin-bottom:14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.kpi div{border-top:2px solid var(--hot);padding-top:8px}.kpi b{display:block;font:400 clamp(30px,3vw,44px)/1 var(--disp)}.kpi span{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.mech{grid-template-columns:1fr}}
+/* live 3D */
+.sim{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:relative;aspect-ratio:4/3.4;background:radial-gradient(ellipse at 50% 60%,#26272c,#0d0d0f 70%);border:1px solid var(--line);overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}.stage canvas:active{cursor:grabbing}
+.stage .hud{position:absolute;left:12px;top:12px;font:700 11px var(--mono);letter-spacing:.12em;color:#F2EEE6;background:rgba(11,11,12,.75);padding:7px 10px;pointer-events:none}
+.stage .hud b{color:var(--hot)}
+.stage .hint{position:absolute;right:12px;bottom:10px;font:600 10px var(--mono);letter-spacing:.14em;color:#8C8A84;pointer-events:none}
+.stage .load{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.14em;color:#8C8A84}
+.ctl h3{font-size:22px;margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.btns button{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.btns button:hover{border-color:var(--hot)}.btns button[aria-pressed=true]{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}
+.btns button i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.jg{border-top:1px solid var(--line);padding:8px 0}.jg summary{cursor:pointer;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot-ink);padding:6px 0}
+.jr{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:4px 0;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.jr output{text-align:right;color:var(--muted)}
+.jr input{width:100%;accent-color:var(--hot)}
+.simnote{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.sim{grid-template-columns:1fr}.stage{aspect-ratio:1/1.05}}
 </style>
 </head>
 <body>
 <a href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <header class="bar">
  <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>/ TG-3</small></a>
- <nav class="nav" aria-label="Sections"><a href="#problem"><b>01</b><span>Problem</span></a><a href="#gripper"><b>02</b><span>Gripper</span></a><a href="#process"><b>03</b><span>Process</span></a><a href="#cmf"><b>04</b><span>CMF</span></a></nav>
+ <nav class="nav" aria-label="Sections"><a href="#sim"><b>00</b><span>Live 3D</span></a><a href="#problem"><b>01</b><span>Problem</span></a><a href="#gripper"><b>02</b><span>Mechanism</span></a><a href="#process"><b>03</b><span>Process</span></a><a href="#cmf"><b>04</b><span>CMF</span></a></nav>
  <button class="tog" id="tog" type="button" aria-label="Toggle light and dark mode">PAPER / INK</button>
 </header>
 <main id="main">
@@ -97,7 +125,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
  <h1 style="margin-top:14px">TG-3 · HANDS FOR A <em>HUMANOID</em></h1>
  <p class="cap">An open humanoid model ended at a bare wrist. So it got hands: a three-finger industrial gripper designed from the flange up, sized to the robot, and dressed in three finishes.</p>
  <dl class="facts mono"><div><dt>Role</dt><dd>Gripper design, wrist interface, CMF, renders</dd></div><div><dt>Base robot</dt><dd>Asimov 1 · NVIDIA SimReady</dd></div><div><dt>Tools</dt><dd>Blender · Python · OpenUSD</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
- <figure class="fig herofig"><img src="img/hero.webp" width="2560" height="1600" alt="Close-up of the Asimov 1 humanoid's left arm ending in the TG-3 gripper: amber quick-change plate, graphite body with a ribbed heat-sink and an amber status light, two fingers facing one, black ribbed silicone pads" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · Blender Cycles</figcaption></figure>
+ <figure class="fig herofig"><img src="img/hero.webp" width="1920" height="1200" alt="Close-up of the Asimov 1 humanoid's left arm ending in the TG-3 gripper: amber quick-change plate, graphite body with a ribbed heat-sink and an amber status light, two fingers facing one, black ribbed silicone pads" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · Blender Cycles</figcaption></figure>
+</div></section>
+
+<section id="sim" class="band"><div class="wrap">
+ <div class="sh"><p class="num">00 / Live</p><div><h2 class="rv">MOVE IT YOURSELF</h2><p class="lead rv">The SimReady file ships with the robot's real joint data: <b>25 revolute joints</b>, each with its pivot, axis and limits. This viewer rebuilds the robot from that data, so every slider moves a real joint within its real range, with TG-3 on both wrists.</p></div></div>
+ <div class="sim">
+  <div class="stage" id="stage"><div class="load" id="load">LOADING 3D · 4 MB</div><span class="hud" id="hud">POSE <b>REST</b></span><span class="hint">DRAG TO ORBIT · SCROLL TO ZOOM</span></div>
+  <div class="ctl">
+   <h3>POSES</h3>
+   <div class="btns" id="poses"></div>
+   <h3>FINISH</h3>
+   <div class="btns" id="fin"></div>
+   <div id="joints"></div>
+   <p class="simnote">Joint pivots, axes and limits are read from the SimReady physics file (asimov_1_physics.usd). Meshes are simplified for the web; poses are kinematic only, no balance or dynamics.</p>
+  </div>
+ </div>
 </div></section>
 
 <section id="problem" class="band"><div class="wrap">
@@ -107,42 +150,53 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
   <div><b class="k">The pose</b><h3>ELBOW AT 38°</h3><p>Arms hang straight down into the hips in the default pose. The forearm, wrist roll and gripper rotate together about the elbow disc, so the fingers clear the legs and land where work happens: in front of the body.</p></div>
   <div><b class="k">The rule</b><h3>NO BORROWED MARKS</h3><p>The maker's logo is cut into the chest plate. It is covered with a blank plate shrink-fitted to the curve; the original mesh is left untouched. The gripper carries no brand at all, only a status light.</p></div>
  </div>
- <figure class="fig rv" style="margin-top:44px"><img src="img/full_graphite.webp" width="2560" height="1600" alt="The full Asimov 1 humanoid standing in a dark studio, elbows bent forward, a TG-3 gripper on each wrist" loading="lazy"><figcaption><b>FIG 1.1</b>Asimov 1 with a TG-3 on each wrist · Graphite / Amber</figcaption></figure>
+ <figure class="fig rv" style="margin-top:44px"><img src="img/full_graphite.webp" width="1920" height="1200" alt="The full Asimov 1 humanoid standing in a dark studio, elbows bent forward, a TG-3 gripper on each wrist" loading="lazy"><figcaption><b>FIG 1.1</b>Asimov 1 with a TG-3 on each wrist · Graphite / Amber</figcaption></figure>
 </div></section>
 
 <section id="gripper" class="band"><div class="wrap">
- <div class="sh"><p class="num">02 / Gripper</p><div><h2 class="rv">TWO FINGERS FACE ONE</h2><p class="lead rv">A 2 + 1 layout is the simplest hand that can both pinch and wrap: the single finger closes between the pair, so the same three fingers hold a flat panel, a cylinder or a box corner. <b>Every size below is from the model.</b></p></div></div>
- <div class="split">
-  <figure class="fig rv"><img src="img/tg_product.webp" width="2560" height="1600" alt="TG-3 gripper alone on a dark plinth, holding a 29 mm turned aluminium spool between its three fingers" loading="lazy"><figcaption><b>FIG 2.1</b>Holding a 29 mm spool · grip pose</figcaption></figure>
-  <ol class="parts rv">
-   <li><b>01</b><div><h3>Quick-change plate</h3><p>Ø 47 mm amber plate, four M3 bolts on a 34 mm circle. Matches the Asimov wrist flange.</p></div></li>
-   <li><b>02</b><div><h3>Sealed body</h3><p>54 × 46 × 44 mm, 9 mm radii, no exposed fasteners. The motor and controller live here.</p></div></li>
-   <li><b>03</b><div><h3>Heat-sink ribs</h3><p>Six black fins on the back face, away from what it is holding.</p></div></li>
-   <li><b>04</b><div><h3>Status light</h3><p>One amber light bar facing the operator. The only graphic on the part.</p></div></li>
-   <li><b>05</b><div><h3>Two-link fingers</h3><p>34 mm and 28 mm links, each a pair of side plates on steel pins, so they flex inward around an object.</p></div></li>
-   <li><b>06</b><div><h3>Ribbed pads</h3><p>Black silicone pads with five moulded ribs on the inner link: grip without crushing.</p></div></li>
-  </ol>
+ <div class="sh"><p class="num">02 / Mechanism</p><div><h2 class="rv">A REAL FOUR-BAR, NOT A PROP</h2><p class="lead rv">Version 1 looked like fingers but could not move like them. In v2 every finger is a <b>parallelogram four-bar</b>: two equal 32 mm links on two pins 9 mm apart, top and bottom. As the links swing, the pad block stays upright, so the pads close flat on the part. One angle drives all three fingers, and every render and the 3D viewer use the same model.</p></div></div>
+ <div class="mech rv">
+  <figure class="fig mfig"><svg id="mech" viewBox="0 0 520 420" role="img" aria-label="Side view of one TG-3 finger: a parallelogram four-bar linkage hanging from the gripper body. Drag the slider to swing it; the pad block stays vertical and the grip diameter updates."></svg>
+   <figcaption><b>FIG 2.1</b>One finger, side view, 1 : 1 at 100 %. Drag to close.</figcaption></figure>
+  <div>
+   <label class="jr big"><span>FINGER ANGLE</span><input type="range" id="th" min="-10" max="24" step=".5" value="8"><output id="thv">8°</output></label>
+   <div class="kpi"><div><b id="gd">17.0</b><span>mm grip diameter</span></div><div><b id="tr">4.5</b><span>mm pad travel</span></div><div><b>0–37</b><span>mm part range</span></div></div>
+   <ol class="parts">
+    <li><b>01</b><div><h3>Quick-change plate</h3><p>Ø 47 mm, four M3 on a 34 mm circle. Matches the Asimov wrist flange (Ø 43 mm, measured off the USD).</p></div></li>
+    <li><b>02</b><div><h3>Split body</h3><p>56 × 48 × 46 mm. The upper shell holds the motor; the lower carries the three clevises. Side covers on four screws for service.</p></div></li>
+    <li><b>03</b><div><h3>Clevis + pins</h3><p>Ø 3.8 mm steel pins, 9 mm apart, in an amber clevis. Outer link is a pair of side plates; the inner link is one bar that runs between them.</p></div></li>
+    <li><b>04</b><div><h3>Pad block</h3><p>Two more pins keep the block parallel to the body. Silicone pad with six ribs; two screws hold it, so pads are a wear part.</p></div></li>
+    <li><b>05</b><div><h3>2 + 1 layout</h3><p>Two fingers face one, offset ±16.5 mm. The single finger closes between the pair: pinch a panel, wrap a tube, cup a box corner.</p></div></li>
+   </ol>
+  </div>
  </div>
+ <figure class="fig rv" style="margin-top:28px"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 v2 on a dark plinth: graphite split body with side covers and screws, amber clevises, three parallel four-bar fingers closed on a 16.5 mm aluminium spool" loading="lazy"><figcaption><b>FIG 2.2</b>Closed at 8° on a 16.5 mm spool: the pads touch the part, the blocks stay vertical</figcaption></figure>
 </div></section>
 
 <section id="process" class="band"><div class="wrap">
- <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part is a primitive with real dimensions, placed in a hand frame that mounts on the measured flange. Shape is checked in clay before any colour goes on.</p></div></div>
+ <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part has real dimensions and mounts on the measured flange. Shape and the four-bar are checked in clay first; the colour render is the same file, same pose, same angle.</p></div></div>
  <div class="pair rv">
-  <figure class="fig"><img src="img/tg_clay.webp" width="2560" height="1600" alt="TG-3 gripper in plain grey clay on a plinth" loading="lazy"><figcaption><b>01</b>Clay: proportion, link lengths, pad position</figcaption></figure>
-  <figure class="fig"><img src="img/tg_product.webp" width="2560" height="1600" alt="TG-3 gripper in graphite and amber on a plinth" loading="lazy"><figcaption><b>02</b>Colour: graphite body, amber interface, black silicone</figcaption></figure>
+  <figure class="fig"><img src="img/tg_clay.webp" width="1920" height="1200" alt="TG-3 gripper in plain grey clay on a plinth" loading="lazy"><figcaption><b>01</b>Clay: proportion, link lengths, pad position</figcaption></figure>
+  <figure class="fig"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 gripper in graphite and amber on a plinth" loading="lazy"><figcaption><b>02</b>Colour: graphite body, amber interface, black silicone</figcaption></figure>
  </div>
 </div></section>
 
 <section id="cmf" class="band"><div class="wrap">
  <div class="sh"><p class="num">04 / CMF</p><div><h2 class="rv">ONE ROBOT, THREE SHIFTS</h2><p class="lead rv">Three finishes for robot and gripper together. The rule is the same in every one: <b>covers carry the colour, the mechanism stays dark, and the accent marks the interfaces</b> (wrist plate, knuckles), so a technician sees where things come apart.</p></div></div>
  <div class="cw rv">
-  <figure class="fig"><img id="cwImg" src="img/full_graphite.webp" width="2560" height="1600" alt="Asimov 1 with TG-3 grippers in the Graphite / Amber finish" loading="lazy"><span class="cwtag" id="cwTag">CW-01 · GRAPHITE / AMBER</span></figure>
+  <figure class="fig"><img id="cwImg" src="img/full_graphite.webp" width="1920" height="1200" alt="Asimov 1 with TG-3 grippers in the Graphite / Amber finish" loading="lazy"><span class="cwtag" id="cwTag">CW-01 · GRAPHITE / AMBER</span></figure>
   <div>
    <div class="pick" role="group" aria-label="Finish" id="pick"></div>
    <p class="why" id="cwWhy"></p>
-   <table class="tbl"><thead><tr><th>Part</th><th>Colour</th><th>Finish</th></tr></thead><tbody id="cwT"></tbody></table>
+   <ol class="parts" style="margin-top:22px">
+    <li><b>R1</b><div><h3>Colour on covers only</h3><p>Covers are the swappable skin: one tool, any colour. The frame never changes.</p></div></li>
+    <li><b>R2</b><div><h3>Accent = interface</h3><p>Wrist plate and clevises carry the accent, so a technician sees where things come apart.</p></div></li>
+    <li><b>R3</b><div><h3>Grip is always black</h3><p>Silicone pads stay black in every finish: they wear, and black hides it.</p></div></li>
+   </ol>
+   
   </div>
  </div>
+ <div class="cmfwide"><table class="tbl cmft"><thead><tr><th>Part · zone</th><th>Colour · CIELAB D65</th><th>Material · process</th><th>Gloss · texture</th></tr></thead><tbody id="cwT"></tbody></table><p class="mono muted" style="margin-top:10px">Gloss at 60°, texture and process are design targets for a concept, not measured samples.</p></div>
  <div class="credit"><b>Credit.</b> Base robot: <b>Asimov 1</b> by Asimov Inc., from NVIDIA SimReady Central, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Changes by Tigre Studio: arm pose, chest mark covered, colours, and the TG-3 grippers. The gripper is a Tigre Studio concept; it is not an Asimov product.</div>
  <a class="back" href="../#/work">&larr; All work</a>
 </div></section>
@@ -158,7 +212,10 @@ const CW=[
  {k:'graphite',n:'Graphite / Amber',c:['#E08A2E','#3A3B40','#E08A2E','#121214'],why:'Closest to the original robot: amber covers on a graphite frame. The gripper takes the frame colour, and its wrist plate and knuckles take the amber, so it reads as part of the same product.'},
  {k:'paper',n:'Paper / Hot',c:['#E7E2D8','#1C1D20','#FF5A1F','#0B0B0C'],why:'Tigre house colours for showrooms and labs: warm paper covers that look friendly next to people, an ink frame and mechanism, hot orange only where parts come apart.'},
  {k:'night',n:'Night / Lime',c:['#2A2C30','#121316','#C6EE3A','#0B0B0C'],why:'Warehouse night shift: dark covers that disappear under work lights, and lime on every interface, the most visible colour in low light.'}];
-const rows=w=>[['Covers','The robot\'s body panels','Satin',w.c[0]],['Frame','Structure, gripper body and links','Satin, light clear coat',w.c[1]],['Accent','Interfaces: wrist plate, knuckles','Satin',w.c[2]],['Pads + fins','Silicone pads, heat-sink ribs','Matte',w.c[3]]].map(([p,z,f,h])=>`<tr><th>${p}<br><span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">${z}</span></th><td><span class="chipc"><i style="background:${h}"></i><b>${h}</b></span></td><td>${f}</td></tr>`).join('');
+function lab(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v>.04045?((v+.055)/1.055)**2.4:v/12.92);
+ const X=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,Y=c[0]*.2126+c[1]*.7152+c[2]*.0722,Z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883;
+ const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return [116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))].map(v=>Math.round(v))}
+const rows=w=>[['Covers','Robot body panels','PC/ABS, painted','Satin · 25 GU','MT-11010 light grain',w.c[0]],['Frame + gripper','Structure, TG-3 body, links','PA12-GF, painted + clear','Satin · 35 GU','Smooth',w.c[1]],['Accent','Wrist plate, clevises, knuckles','6061 Al, hard anodised','Satin · 30 GU','Bead-blast B50',w.c[2]],['Pads + fins','Finger pads, heat-sink ribs','Silicone 40 Shore A / PA12','Matte · 5 GU','Moulded ribs',w.c[3]],['Pins + screws','Four-bar pins, cover screws','303 stainless','Satin metal','Ground']].map(([p,z,m,g,t,h])=>{const L=h?lab(h):null;return `<tr><th>${p}<small>${z}</small></th><td>${h?`<span class="chipc"><i style="background:${h}"></i><b>${h}</b></span><small class="lab">L ${L[0]} · a ${L[1]} · b ${L[2]}</small>`:'<span class="chipc"><i style="background:linear-gradient(135deg,#d9dce1,#8f949b)"></i><b>NATURAL</b></span>'}</td><td>${m}</td><td>${g}<small>${t}</small></td></tr>`}).join('');
 const pick=D.getElementById('pick');
 pick.innerHTML=CW.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${w.c.slice(0,3).map(h=>`<i style="background:${h}"></i>`).join('')}<span>CW-0${i+1} · ${w.n}</span></button>`).join('');
 const set=i=>{const w=CW[i];pick.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
@@ -166,6 +223,115 @@ const set=i=>{const w=CW[i];pick.querySelectorAll('button').forEach((b,j)=>b.set
  D.getElementById('cwTag').textContent='CW-0'+(i+1)+' · '+w.n.toUpperCase();D.getElementById('cwWhy').textContent=w.why;D.getElementById('cwT').innerHTML=rows(w)};
 pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(0);
 })();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from '../node-lab/vendor/GLTFLoader.js';
+import {OrbitControls} from '../textile-park/vendor/OrbitControls.js';
+const D=document,stage=D.getElementById('stage'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.01,20);cam.position.set(2.0,1.05,1.75);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(0,.62,0);ctl.enableDamping=true;ctl.minDistance=.5;ctl.maxDistance=5;ctl.enablePan=false;
+scene.add(new THREE.HemisphereLight(0xf2eee6,0x2a2a30,1.6));
+const key=new THREE.DirectionalLight(0xfff1e0,2.4);key.position.set(2,3,2);scene.add(key);
+const rim=new THREE.DirectionalLight(0xff9a5a,1.6);rim.position.set(-2,1.5,-1.5);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xdce6ff,.7);fill.position.set(-1.5,.8,2);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(.6,64),new THREE.MeshStandardMaterial({color:0x1a1b1f,roughness:.6}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.585,.6,96),new THREE.MeshBasicMaterial({color:0xff5a1f}));ring.rotation.x=-Math.PI/2;ring.position.y=.001;scene.add(ring);
+const world=new THREE.Group();world.rotation.x=-Math.PI/2;scene.add(world);   // data is Z-up
+const CW={graphite:{cover:'#E08A2E',frame:'#4A4C52',accent:'#E08A2E',dark:'#2C2D32'},paper:{cover:'#E7E2D8',frame:'#2A2B2F',accent:'#FF5A1F',dark:'#1E1F22'},night:{cover:'#34363B',frame:'#1E2024',accent:'#C6EE3A',dark:'#16171A'}};
+const M={cover:new THREE.MeshStandardMaterial({roughness:.5}),frame:new THREE.MeshStandardMaterial({roughness:.42,metalness:.05}),accent:new THREE.MeshStandardMaterial({roughness:.45}),dark:new THREE.MeshStandardMaterial({roughness:.6,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),axle:new THREE.MeshStandardMaterial({color:0xb9bdc4,roughness:.28,metalness:1}),led:new THREE.MeshStandardMaterial({color:0x000000,emissiveIntensity:2.2})};
+function setCW(k){const c=CW[k];['cover','frame','accent','dark'].forEach(r=>M[r].color.set(c[r]));M.led.emissive.set(c.accent)}
+setCW('graphite');
+const ld=new GLTFLoader();const get=u=>new Promise((r,j)=>ld.load(u,r,undefined,j));
+const [J,robot,grip]=await Promise.all([fetch('data/joints.json').then(r=>r.json()),get('data/asimov.glb'),get('data/tg3.glb')]);
+D.getElementById('load').remove();
+const links={};const L=n=>links[n]||(links[n]=new THREE.Group());
+robot.scene.updateMatrixWorld(true);const rms=[];robot.scene.traverse(o=>{if(o.isMesh)rms.push(o)});rms.forEach(o=>{{const [ln,cl]=o.name.split('__');o.material=M[cl]||M.frame;o.geometry.deleteAttribute('normal');o.geometry.computeVertexNormals();o.updateWorldMatrix(true,false);o.geometry.applyMatrix4(o.matrixWorld);o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);L(ln).add(o)}});
+const gm=n=>/cover/.test(n)?M.accent:/silicone|pad|fin|slot|hex/.test(n)?M.dark:/axle|anodised/.test(n)?M.axle:/LED/.test(n)?M.led:M.frame;
+const gparts=[];grip.scene.updateMatrixWorld(true);grip.scene.traverse(o=>{if(o.isMesh){const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);if(o.matrixWorld.determinant()<0)g.index&&g.index.array.reverse();const m=new THREE.Mesh(g,gm((o.material&&o.material.name)||''));gparts.push(m)}});
+gparts.forEach(m=>{m.geometry.computeBoundingBox();const c=new THREE.Vector3();m.geometry.boundingBox.getCenter(c);L(c.y>0?'left_wrist_yaw_link':'right_wrist_yaw_link').add(m)});
+// blank badge over the maker's chest mark (no third-party marks); sits on the torso link
+{const g=new THREE.Group();g.position.set(.0805,0,.946);g.rotation.y=THREE.MathUtils.degToRad(-22);
+ const b=new THREE.Mesh(new THREE.BoxGeometry(.006,.046,.052),M.cover);g.add(b);L('waist_yaw_link').add(g)}
+// joint tree: pivot group at the world pivot, child link offset back by -pivot
+const piv={},byName={};
+const kids={};J.joints.forEach(j=>{(kids[j.parent]=kids[j.parent]||[]).push(j);byName[j.name]=j});
+// child link groups are re-parented by build(); start at the pelvis
+const rootLink='pelvis_link';const rg=new THREE.Group();world.add(rg);
+(function b(link,par){const g=L(link);par.add(g);(kids[link]||[]).forEach(j=>{const p=new THREE.Group();p.position.fromArray(j.pivot);g.add(p);const h=new THREE.Group();p.add(h);const c=L(j.child);c.position.set(-j.pivot[0],-j.pivot[1],-j.pivot[2]);
+ j.obj=h;j.ax=new THREE.Vector3().fromArray(j.axis);j.val=0;piv[j.name]=j;b(j.child,h)})})(rootLink,rg);
+// fix nesting: link group of a child already includes the -pivot offset; make the pivot group carry +pivot relative to the parent link group
+function setJ(j,deg){j.val=Math.max(j.lo,Math.min(j.hi,deg));j.obj.quaternion.setFromAxisAngle(j.ax,THREE.MathUtils.degToRad(j.val))}
+// mirror: a left rotation about a equals a right rotation about mirror(a) = (-ax, ay, -az); sign = dot with the right axis
+const mir=n=>{const l=byName['left_'+n],r=byName['right_'+n];if(!l||!r)return 1;return Math.sign(-l.axis[0]*r.axis[0]+l.axis[1]*r.axis[1]-l.axis[2]*r.axis[2])||1};
+const POSES={
+ Rest:{},
+ Reach:{sym:{shoulder_pitch:-75,elbow:25,shoulder_roll:-8}},
+ Carry:{sym:{shoulder_pitch:-25,elbow:85,shoulder_roll:-6}},
+ Wave:{left:{shoulder_pitch:-160,shoulder_roll:-20,elbow:55},right:{shoulder_pitch:10},c:{neck_yaw:20,neck_pitch:-8}},
+ Step:{left:{hip_pitch:-35,knee:55,ankle_pitch:-12,shoulder_pitch:20},right:{hip_pitch:15,shoulder_pitch:-20,elbow:15},c:{waist_yaw:-8}},
+ Look:{c:{waist_yaw:35,neck_yaw:45,neck_pitch:12},sym:{shoulder_pitch:-10,elbow:30}}};
+function target(p){const t={};Object.keys(piv).forEach(n=>t[n]=0);const P=POSES[p];
+ for(const [k,v] of Object.entries(P.sym||{})){t['left_'+k]=v;t['right_'+k]=v*mir(k)}
+ for(const [k,v] of Object.entries(P.left||{}))t['left_'+k]=v;for(const [k,v] of Object.entries(P.right||{}))t['right_'+k]=v*mir(k);
+ for(const [k,v] of Object.entries(P.c||{}))t[k]=v;return t}
+let anim=null,demo=false,demoI=0;
+function go(p,dur=1100){const from={},to=target(p);Object.values(piv).forEach(j=>from[j.name]=j.val);anim={from,to,t0:performance.now(),dur:RM?1:dur,p};hud(p);mark(p)}
+const hudEl=D.getElementById('hud');function hud(p){hudEl.innerHTML='POSE <b>'+p.toUpperCase()+'</b>'}
+// UI
+const poses=D.getElementById('poses');poses.innerHTML=Object.keys(POSES).map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==='Rest'}">${p}</button>`).join('')+'<button type="button" data-p="__demo" aria-pressed="false">&#9654; Demo</button>';
+function mark(p){poses.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p||(b.dataset.p==='__demo'&&demo)))}
+poses.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p==='__demo'){demo=!demo;demoI=0;if(demo)go('Reach');else mark('')}else{demo=false;go(b.dataset.p)}});
+const fin=D.getElementById('fin');const FN={graphite:'Graphite / Amber',paper:'Paper / Hot',night:'Night / Lime'};
+fin.innerHTML=Object.keys(CW).map((k,i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}"><i style="background:${CW[k].cover}"></i>${FN[k]}</button>`).join('');
+fin.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCW(b.dataset.k);fin.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const groups=[['Left arm',/^left_(shoulder|elbow|wrist)/],['Right arm',/^right_(shoulder|elbow|wrist)/],['Legs',/hip|knee|ankle/],['Torso + head',/waist|neck/]];
+const jd=D.getElementById('joints');
+jd.innerHTML=groups.map(([g,re],i)=>`<details class="jg" ${i===0?'open':''}><summary>${g} · ${Object.keys(piv).filter(n=>re.test(n)).length} joints</summary>`+Object.keys(piv).filter(n=>re.test(n)).map(n=>{const j=piv[n];return `<label class="jr"><span>${n.replace(/_/g,' ')}</span><input type="range" min="${j.lo}" max="${j.hi}" step="1" value="0" data-j="${n}"><output>0°</output></label>`}).join('')+'</details>').join('');
+jd.addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;anim=null;demo=false;mark('');hud('custom');setJ(piv[i.dataset.j],+i.value);i.nextElementSibling.textContent=Math.round(piv[i.dataset.j].val)+'°'});
+function syncUI(){jd.querySelectorAll('input').forEach(i=>{const j=piv[i.dataset.j];i.value=j.val;i.nextElementSibling.textContent=Math.round(j.val)+'°'})}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function size(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);size();
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+let last=0;
+function loop(t){requestAnimationFrame(loop);if(!vis&&!anim)return;
+ if(anim){const k=Math.min(1,(t-anim.t0)/anim.dur),e=ease(k);for(const n in anim.to)setJ(piv[n],anim.from[n]+(anim.to[n]-anim.from[n])*e);
+  if(t-last>120||k===1){syncUI();last=t}if(k===1){const p=anim.p;anim=null;if(demo){const ks=Object.keys(POSES);setTimeout(()=>{if(demo)go(ks[(ks.indexOf(p)+1)%ks.length])},700)}}}
+ ctl.update();renderer.render(scene,cam)}
+requestAnimationFrame(loop);
+window.__tg3={piv,go,POSES};
+</script>
+<script>
+(()=>{const S=document.getElementById('mech');if(!S)return;const sc=5.2,ox=250,oy=70;   // 1 mm = 5.2 px
+const L=32,D=9,BH=34,R=23.5,PAD=10.5;
+const P=(x,y)=>`${(ox+x*sc).toFixed(1)},${(oy+y*sc).toFixed(1)}`;
+function draw(th){const t=th*Math.PI/180,dx=-L*Math.sin(t),dy=L*Math.cos(t);
+ const pins=[[-D/2,4],[D/2,4]],ends=pins.map(([x,y])=>[x+dx,y+dy]);
+ const gap=R-L*Math.sin(t)-PAD;   // pad face to gripper axis, mm
+ const axisX=-(R)+0; // axis is R to the inside (-x) of the finger pivot plane
+ let h='';
+ h+=`<rect x="${ox-28*sc/2-40}" y="${oy-40}" width="${28*sc+80}" height="40" rx="10" fill="color-mix(in srgb,var(--ink) 14%,transparent)" stroke="var(--line)"/>`;
+ h+=`<text x="${ox-28*sc/2-30}" y="${oy-16}">BODY</text>`;
+ h+=`<rect x="${ox-6*sc}" y="${oy-2*sc}" width="${12*sc}" height="${8*sc}" rx="6" fill="#E08A2E" opacity=".9"/><text x="${ox+7*sc}" y="${oy+2*sc}" class="h">CLEVIS</text>`;
+ ends.forEach((e,i)=>{h+=`<line x1="${ox+pins[i][0]*sc}" y1="${oy+pins[i][1]*sc}" x2="${ox+e[0]*sc}" y2="${oy+e[1]*sc}" stroke="${i? 'var(--ink)':'#8C8A84'}" stroke-width="${i?14:10}" stroke-linecap="round" opacity=".9"/>`});
+ const bx=ox+(dx-8)*sc,by=oy+(4+dy-4)*sc;
+ h+=`<rect x="${bx}" y="${by}" width="${16*sc}" height="${BH*sc}" rx="8" fill="color-mix(in srgb,var(--ink) 30%,transparent)" stroke="var(--ink)"/>`;
+ h+=`<rect x="${ox+(dx-PAD)*sc-3*sc+3}" y="${by+4*sc}" width="${3.2*sc}" height="${BH*.72*sc}" rx="4" fill="#121214" stroke="var(--line)"/>`;
+ [...pins,...ends].forEach(([x,y])=>h+=`<circle cx="${ox+x*sc}" cy="${oy+y*sc}" r="${1.9*sc}" fill="#B9BDC4" stroke="#0B0B0C"/>`);
+ // gripper axis and grip radius
+ const ax=ox-R*sc;h+=`<line x1="${ax}" y1="${oy-46}" x2="${ax}" y2="${oy+62*sc}" class="ln" stroke-dasharray="6 5"/><text x="${ax+6}" y="${oy+60*sc}">GRIPPER AXIS</text>`;
+ const pf=ox+(dx-PAD-1.5)*sc,yy=oy+(dy+BH*.45)*sc;
+ if(gap>0)h+=`<line x1="${ax}" y1="${yy}" x2="${pf}" y2="${yy}" class="dim"/><text x="${ax+6}" y="${yy-8}" class="h">R ${gap.toFixed(1)}</text>`;
+ h+=`<text x="${ox+(dx+10)*sc}" y="${oy+(dy+BH/2)*sc}">PAD BLOCK STAYS VERTICAL</text>`;
+ h+=`<text x="${ox+12*sc}" y="${oy+(4+L/2)*sc}">L 32 · PINS 9 APART</text>`;
+ S.innerHTML=h;
+ document.getElementById('thv').textContent=th+'°';document.getElementById('gd').textContent=Math.max(0,2*gap).toFixed(1);
+ document.getElementById('tr').textContent=(L*Math.sin(t)-L*Math.sin(-10*Math.PI/180)).toFixed(1)}
+const r=document.getElementById('th');r.addEventListener('input',()=>draw(+r.value));draw(+r.value)})();
 </script>
 </body>
 </html>

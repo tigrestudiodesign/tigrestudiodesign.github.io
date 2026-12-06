@@ -1,0 +1,431 @@
+{
+ "source": "Asimov 1 by Asimov Inc., NVIDIA SimReady, CC BY 4.0",
+ "up": "Z",
+ "joints": [
+  {
+   "name": "left_hip_pitch",
+   "parent": "pelvis_link",
+   "child": "left_hip_pitch_link",
+   "pivot": [
+    -0.01034,
+    0.0675,
+    0.58658
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": -89.95,
+   "hi": 89.95
+  },
+  {
+   "name": "left_hip_roll",
+   "parent": "left_hip_pitch_link",
+   "child": "left_hip_roll_link",
+   "pivot": [
+    0.03191,
+    0.1075,
+    0.58658
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lo": -45.0,
+   "hi": 45.0
+  },
+  {
+   "name": "left_hip_yaw",
+   "parent": "left_hip_roll_link",
+   "child": "left_hip_yaw_link",
+   "pivot": [
+    -0.01034,
+    0.11451,
+    0.53506
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "lo": -45.0,
+   "hi": 45.0
+  },
+  {
+   "name": "left_knee",
+   "parent": "left_hip_yaw_link",
+   "child": "left_knee_link",
+   "pivot": [
+    -0.00883,
+    0.10794,
+    0.31663
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": 0.0,
+   "hi": 85.94
+  },
+  {
+   "name": "left_ankle_pitch",
+   "parent": "left_knee_link",
+   "child": "left_ankle_pitch_link",
+   "pivot": [
+    -0.01034,
+    0.1075,
+    0.04428
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": -20.05,
+   "hi": 20.05
+  },
+  {
+   "name": "left_ankle_roll",
+   "parent": "left_ankle_pitch_link",
+   "child": "left_ankle_roll_link",
+   "pivot": [
+    -0.01184,
+    0.1075,
+    0.03428
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "lo": -5.73,
+   "hi": 5.73
+  },
+  {
+   "name": "right_hip_pitch",
+   "parent": "pelvis_link",
+   "child": "right_hip_pitch_link",
+   "pivot": [
+    -0.01034,
+    -0.0675,
+    0.58658
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lo": -89.95,
+   "hi": 89.95
+  },
+  {
+   "name": "right_hip_roll",
+   "parent": "right_hip_pitch_link",
+   "child": "right_hip_roll_link",
+   "pivot": [
+    0.03191,
+    -0.1075,
+    0.58658
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lo": -45.0,
+   "hi": 45.0
+  },
+  {
+   "name": "right_hip_yaw",
+   "parent": "right_hip_roll_link",
+   "child": "right_hip_yaw_link",
+   "pivot": [
+    -0.01034,
+    -0.11393,
+    0.53498
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "lo": -45.0,
+   "hi": 45.0
+  },
+  {
+   "name": "right_knee",
+   "parent": "right_hip_yaw_link",
+   "child": "right_knee_link",
+   "pivot": [
+    -0.00883,
+    -0.10794,
+    0.31662
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lo": -85.94,
+   "hi": 0.0
+  },
+  {
+   "name": "right_ankle_pitch",
+   "parent": "right_knee_link",
+   "child": "right_ankle_pitch_link",
+   "pivot": [
+    -0.01034,
+    -0.1074,
+    0.04428
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lo": -20.05,
+   "hi": 20.05
+  },
+  {
+   "name": "right_ankle_roll",
+   "parent": "right_ankle_pitch_link",
+   "child": "right_ankle_roll_link",
+   "pivot": [
+    -0.01184,
+    -0.1074,
+    0.03428
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "lo": -5.73,
+   "hi": 5.73
+  },
+  {
+   "name": "waist_yaw",
+   "parent": "pelvis_link",
+   "child": "waist_yaw_link",
+   "pivot": [
+    -0.01034,
+    0.0,
+    0.70538
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lo": -90.0,
+   "hi": 90.0
+  },
+  {
+   "name": "left_shoulder_pitch",
+   "parent": "waist_yaw_link",
+   "child": "left_shoulder_pitch_link",
+   "pivot": [
+    -0.03655,
+    0.0965,
+    0.96652
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": -180.0,
+   "hi": 50.0
+  },
+  {
+   "name": "left_shoulder_roll",
+   "parent": "left_shoulder_pitch_link",
+   "child": "left_shoulder_roll_link",
+   "pivot": [
+    -0.03645,
+    0.16185,
+    0.96652
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "lo": -90.0,
+   "hi": 0.0
+  },
+  {
+   "name": "left_shoulder_yaw",
+   "parent": "left_shoulder_roll_link",
+   "child": "left_shoulder_yaw_link",
+   "pivot": [
+    -0.03645,
+    0.16185,
+    0.83753
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "lo": -90.0,
+   "hi": 90.0
+  },
+  {
+   "name": "left_elbow",
+   "parent": "left_shoulder_yaw_link",
+   "child": "left_elbow_link",
+   "pivot": [
+    -0.03645,
+    0.16185,
+    0.74122
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lo": 0.0,
+   "hi": 120.0
+  },
+  {
+   "name": "left_wrist_yaw",
+   "parent": "left_elbow_link",
+   "child": "left_wrist_yaw_link",
+   "pivot": [
+    -0.02661,
+    0.16185,
+    0.62865
+   ],
+   "axis": [
+    0.08716,
+    0.0,
+    -0.99619
+   ],
+   "lo": -180.0,
+   "hi": 180.0
+  },
+  {
+   "name": "neck_yaw",
+   "parent": "waist_yaw_link",
+   "child": "neck_yaw_link",
+   "pivot": [
+    -0.02694,
+    0.0,
+    1.08355
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lo": -89.95,
+   "hi": 89.95
+  },
+  {
+   "name": "neck_pitch",
+   "parent": "neck_yaw_link",
+   "child": "neck_pitch_link",
+   "pivot": [
+    -0.02694,
+    0.0,
+    1.1209
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lo": -18.0,
+   "hi": 22.92
+  },
+  {
+   "name": "right_shoulder_pitch",
+   "parent": "waist_yaw_link",
+   "child": "right_shoulder_pitch_link",
+   "pivot": [
+    -0.03655,
+    -0.0965,
+    0.96652
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lo": -50.0,
+   "hi": 180.0
+  },
+  {
+   "name": "right_shoulder_roll",
+   "parent": "right_shoulder_pitch_link",
+   "child": "right_shoulder_roll_link",
+   "pivot": [
+    -0.03655,
+    -0.16185,
+    0.96646
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "lo": 0.0,
+   "hi": 90.0
+  },
+  {
+   "name": "right_shoulder_yaw",
+   "parent": "right_shoulder_roll_link",
+   "child": "right_shoulder_yaw_link",
+   "pivot": [
+    -0.03655,
+    -0.16185,
+    0.83746
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "lo": -90.0,
+   "hi": 90.0
+  },
+  {
+   "name": "right_elbow",
+   "parent": "right_shoulder_yaw_link",
+   "child": "right_elbow_link",
+   "pivot": [
+    -0.03655,
+    -0.16185,
+    0.74086
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": -120.0,
+   "hi": 0.0
+  },
+  {
+   "name": "right_wrist_yaw",
+   "parent": "right_elbow_link",
+   "child": "right_wrist_yaw_link",
+   "pivot": [
+    -0.02671,
+    -0.16185,
+    0.62829
+   ],
+   "axis": [
+    0.08716,
+    0.0,
+    -0.99619
+   ],
+   "lo": -180.0,
+   "hi": 180.0
+  }
+ ]
+}
