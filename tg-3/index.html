@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TG-3 Gripper · TIGRE · Henry Ortega</title>
+<meta name="description" content="TG-3: an industrial three-finger gripper designed for an open humanoid model (Asimov 1, NVIDIA SimReady). Wrist interface, mechanism, CMF in three colourways. By Tigre Studio.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TG-3 · Hands for a humanoid · Tigre Studio">
+<meta property="og:description" content="The open model ended at a bare wrist. So it got hands: a three-finger industrial gripper, from the flange up.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/tg-3/img/og.jpg">
+<meta property="og:url" content="https://tigrestudiodesign.github.io/tg-3/">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/tg-3/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--hot:#FF5A1F;--ease:cubic-bezier(.16,1,.3,1);--disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(16px,3.2vw,48px)}
+:root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF6A30;color-scheme:dark}
+:root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;
+ background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:48px 48px}
+a{color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.mono{font:500 11.5px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}.hot{color:var(--hot-ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:14px var(--pad);background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.02em;flex:none;white-space:nowrap}
+.brand svg{width:22px;height:26px;fill:var(--hot)}
+.brand small{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
+.tog{flex:none;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink);background:transparent;border:1px solid var(--hot);border-radius:999px;padding:9px 12px;cursor:pointer}
+@media(max-width:900px){.nav a span{display:none}.nav a b{margin:0}.brand small{display:none}}
+.hero{padding:clamp(48px,6vw,90px) 0 0}
+.hero h1{font-size:clamp(64px,12vw,200px)}.hero h1 em{font-style:normal;color:var(--hot-ink)}
+.hero .cap{font-size:clamp(18px,1.6vw,23px);max-width:46ch;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.facts div{border-top:2px solid var(--ink);padding-top:10px}.facts dt{color:var(--hot-ink)}.facts dd{margin:6px 0 0;font-weight:600}
+.fig{margin:0;position:relative;background:var(--card);border:1px solid var(--line)}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:10px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+.fig figcaption b{font:700 11px var(--mono);letter-spacing:.12em;color:var(--hot-ink);margin-right:8px}
+.herofig{margin-top:40px}
+section.band{padding:clamp(80px,9vw,140px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:clamp(36px,4vw,60px)}
+.sh .num{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);text-transform:uppercase;padding-top:10px}
+.sh h2{font-size:clamp(46px,6.6vw,104px)}
+.sh .lead{font-size:clamp(17px,1.4vw,21px);max-width:60ch;margin-top:18px;color:var(--muted)}.sh .lead b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols div{border-top:1px solid var(--line);padding-top:14px}.cols h3{font-size:26px;margin-bottom:8px}.cols p{font-size:15.5px;color:var(--muted)}
+.cols b.k{display:block;font:700 11px var(--mono);letter-spacing:.14em;color:var(--hot-ink);margin-bottom:8px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.parts{list-style:none;margin:0;padding:0}
+.parts li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.parts li b{font:700 12px var(--mono);color:var(--hot-ink)}.parts h3{font-size:20px}.parts p{font-size:14.5px;color:var(--muted);margin-top:3px}
+table.tbl{width:100%;border-collapse:collapse;font:13px/1.45 var(--body);font-variant-numeric:tabular-nums;border-top:2px solid currentColor;margin-top:22px}
+table.tbl th,table.tbl td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+table.tbl tbody th{font:700 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:600px){table.tbl th,table.tbl td{padding-right:8px}table.tbl td:last-child{display:none}table.tbl thead th:last-child{display:none}}
+.chipc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.chipc i{width:18px;height:18px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}.chipc b{font:700 11px var(--mono)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.pick{display:grid;gap:8px}
+.pick button{display:flex;align-items:center;gap:8px;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:46px;text-align:left}
+.pick button i{width:16px;height:16px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}.pick button span{margin-left:8px}
+.pick button:hover{border-color:var(--hot)}.pick button[aria-pressed=true]{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}
+.why{margin-top:18px;font-size:15.5px;line-height:1.55}
+.cwtag{position:absolute;left:12px;top:12px;font:700 11px var(--mono);letter-spacing:.14em;background:#0B0B0C;color:var(--hot);padding:6px 9px}
+.credit{margin-top:40px;border:1px dashed var(--line);padding:16px 18px;font-size:14px;color:var(--muted)}.credit b{color:var(--ink)}
+.back{display:inline-block;margin-top:40px;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--hot);padding-bottom:4px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.spectrum{height:6px;background:linear-gradient(90deg,#59C0E6 0%,#0036F9 20%,#E50000 36.5%,#FFB000 50%,#E50000 63.5%,#0036F9 80%,#59C0E6 100%)}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.sh{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.split,.cw{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<header class="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>/ TG-3</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#problem"><b>01</b><span>Problem</span></a><a href="#gripper"><b>02</b><span>Gripper</span></a><a href="#process"><b>03</b><span>Process</span></a><a href="#cmf"><b>04</b><span>CMF</span></a></nav>
+ <button class="tog" id="tog" type="button" aria-label="Toggle light and dark mode">PAPER / INK</button>
+</header>
+<main id="main">
+<section class="hero"><div class="wrap">
+ <p class="mono muted">Robotics · End-effector design · CMF · Tigre Studio · Dec 2026</p>
+ <h1 style="margin-top:14px">TG-3 · HANDS FOR A <em>HUMANOID</em></h1>
+ <p class="cap">An open humanoid model ended at a bare wrist. So it got hands: a three-finger industrial gripper designed from the flange up, sized to the robot, and dressed in three finishes.</p>
+ <dl class="facts mono"><div><dt>Role</dt><dd>Gripper design, wrist interface, CMF, renders</dd></div><div><dt>Base robot</dt><dd>Asimov 1 · NVIDIA SimReady</dd></div><div><dt>Tools</dt><dd>Blender · Python · OpenUSD</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+ <figure class="fig herofig"><img src="img/hero.webp" width="2560" height="1600" alt="Close-up of the Asimov 1 humanoid's left arm ending in the TG-3 gripper: amber quick-change plate, graphite body with a ribbed heat-sink and an amber status light, two fingers facing one, black ribbed silicone pads" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · Blender Cycles</figcaption></figure>
+</div></section>
+
+<section id="problem" class="band"><div class="wrap">
+ <div class="sh"><p class="num">01 / Problem</p><div><h2 class="rv">A ROBOT WITH NO HANDS</h2><p class="lead rv">The SimReady model is built for simulation: <b>26 rigid bodies, 35 kg, 1.25 m</b>, and every arm ends at a plain wrist flange. Before a gripper could go on, the arm had to be posed: in its zero pose the wrist sits right on top of the thigh.</p></div></div>
+ <div class="cols rv">
+  <div><b class="k">The interface</b><h3>Ø 43 MM FLANGE</h3><p>Measured off the USD: the wrist flange is about 43 mm across, 0.61 m off the ground. The quick-change plate matches it exactly, so the gripper bolts on with four screws and nothing else changes on the arm.</p></div>
+  <div><b class="k">The pose</b><h3>ELBOW AT 38°</h3><p>Arms hang straight down into the hips in the default pose. The forearm, wrist roll and gripper rotate together about the elbow disc, so the fingers clear the legs and land where work happens: in front of the body.</p></div>
+  <div><b class="k">The rule</b><h3>NO BORROWED MARKS</h3><p>The maker's logo is cut into the chest plate. It is covered with a blank plate shrink-fitted to the curve; the original mesh is left untouched. The gripper carries no brand at all, only a status light.</p></div>
+ </div>
+ <figure class="fig rv" style="margin-top:44px"><img src="img/full_graphite.webp" width="2560" height="1600" alt="The full Asimov 1 humanoid standing in a dark studio, elbows bent forward, a TG-3 gripper on each wrist" loading="lazy"><figcaption><b>FIG 1.1</b>Asimov 1 with a TG-3 on each wrist · Graphite / Amber</figcaption></figure>
+</div></section>
+
+<section id="gripper" class="band"><div class="wrap">
+ <div class="sh"><p class="num">02 / Gripper</p><div><h2 class="rv">TWO FINGERS FACE ONE</h2><p class="lead rv">A 2 + 1 layout is the simplest hand that can both pinch and wrap: the single finger closes between the pair, so the same three fingers hold a flat panel, a cylinder or a box corner. <b>Every size below is from the model.</b></p></div></div>
+ <div class="split">
+  <figure class="fig rv"><img src="img/tg_product.webp" width="2560" height="1600" alt="TG-3 gripper alone on a dark plinth, holding a 29 mm turned aluminium spool between its three fingers" loading="lazy"><figcaption><b>FIG 2.1</b>Holding a 29 mm spool · grip pose</figcaption></figure>
+  <ol class="parts rv">
+   <li><b>01</b><div><h3>Quick-change plate</h3><p>Ø 47 mm amber plate, four M3 bolts on a 34 mm circle. Matches the Asimov wrist flange.</p></div></li>
+   <li><b>02</b><div><h3>Sealed body</h3><p>54 × 46 × 44 mm, 9 mm radii, no exposed fasteners. The motor and controller live here.</p></div></li>
+   <li><b>03</b><div><h3>Heat-sink ribs</h3><p>Six black fins on the back face, away from what it is holding.</p></div></li>
+   <li><b>04</b><div><h3>Status light</h3><p>One amber light bar facing the operator. The only graphic on the part.</p></div></li>
+   <li><b>05</b><div><h3>Two-link fingers</h3><p>34 mm and 28 mm links, each a pair of side plates on steel pins, so they flex inward around an object.</p></div></li>
+   <li><b>06</b><div><h3>Ribbed pads</h3><p>Black silicone pads with five moulded ribs on the inner link: grip without crushing.</p></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<section id="process" class="band"><div class="wrap">
+ <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part is a primitive with real dimensions, placed in a hand frame that mounts on the measured flange. Shape is checked in clay before any colour goes on.</p></div></div>
+ <div class="pair rv">
+  <figure class="fig"><img src="img/tg_clay.webp" width="2560" height="1600" alt="TG-3 gripper in plain grey clay on a plinth" loading="lazy"><figcaption><b>01</b>Clay: proportion, link lengths, pad position</figcaption></figure>
+  <figure class="fig"><img src="img/tg_product.webp" width="2560" height="1600" alt="TG-3 gripper in graphite and amber on a plinth" loading="lazy"><figcaption><b>02</b>Colour: graphite body, amber interface, black silicone</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="cmf" class="band"><div class="wrap">
+ <div class="sh"><p class="num">04 / CMF</p><div><h2 class="rv">ONE ROBOT, THREE SHIFTS</h2><p class="lead rv">Three finishes for robot and gripper together. The rule is the same in every one: <b>covers carry the colour, the mechanism stays dark, and the accent marks the interfaces</b> (wrist plate, knuckles), so a technician sees where things come apart.</p></div></div>
+ <div class="cw rv">
+  <figure class="fig"><img id="cwImg" src="img/full_graphite.webp" width="2560" height="1600" alt="Asimov 1 with TG-3 grippers in the Graphite / Amber finish" loading="lazy"><span class="cwtag" id="cwTag">CW-01 · GRAPHITE / AMBER</span></figure>
+  <div>
+   <div class="pick" role="group" aria-label="Finish" id="pick"></div>
+   <p class="why" id="cwWhy"></p>
+   <table class="tbl"><thead><tr><th>Part</th><th>Colour</th><th>Finish</th></tr></thead><tbody id="cwT"></tbody></table>
+  </div>
+ </div>
+ <div class="credit"><b>Credit.</b> Base robot: <b>Asimov 1</b> by Asimov Inc., from NVIDIA SimReady Central, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Changes by Tigre Studio: arm pose, chest mark covered, colours, and the TG-3 grippers. The gripper is a Tigre Studio concept; it is not an Asimov product.</div>
+ <a class="back" href="../#/work">&larr; All work</a>
+</div></section>
+</main>
+<div class="spectrum" aria-hidden="true"></div>
+<footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>Blender Cycles · built from the model</span><span>Base robot CC BY 4.0 Asimov Inc.</span></div></footer>
+<script>
+(()=>{const D=document,R=D.documentElement;
+D.getElementById('tog').onclick=()=>{const n=R.dataset.theme==='light'?'dark':'light';R.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+D.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const CW=[
+ {k:'graphite',n:'Graphite / Amber',c:['#E08A2E','#3A3B40','#E08A2E','#121214'],why:'Closest to the original robot: amber covers on a graphite frame. The gripper takes the frame colour, and its wrist plate and knuckles take the amber, so it reads as part of the same product.'},
+ {k:'paper',n:'Paper / Hot',c:['#E7E2D8','#1C1D20','#FF5A1F','#0B0B0C'],why:'Tigre house colours for showrooms and labs: warm paper covers that look friendly next to people, an ink frame and mechanism, hot orange only where parts come apart.'},
+ {k:'night',n:'Night / Lime',c:['#2A2C30','#121316','#C6EE3A','#0B0B0C'],why:'Warehouse night shift: dark covers that disappear under work lights, and lime on every interface, the most visible colour in low light.'}];
+const rows=w=>[['Covers','The robot\'s body panels','Satin',w.c[0]],['Frame','Structure, gripper body and links','Satin, light clear coat',w.c[1]],['Accent','Interfaces: wrist plate, knuckles','Satin',w.c[2]],['Pads + fins','Silicone pads, heat-sink ribs','Matte',w.c[3]]].map(([p,z,f,h])=>`<tr><th>${p}<br><span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">${z}</span></th><td><span class="chipc"><i style="background:${h}"></i><b>${h}</b></span></td><td>${f}</td></tr>`).join('');
+const pick=D.getElementById('pick');
+pick.innerHTML=CW.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${w.c.slice(0,3).map(h=>`<i style="background:${h}"></i>`).join('')}<span>CW-0${i+1} · ${w.n}</span></button>`).join('');
+const set=i=>{const w=CW[i];pick.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ const img=D.getElementById('cwImg');img.src='img/full_'+w.k+'.webp';img.alt='Asimov 1 with TG-3 grippers in the '+w.n+' finish';
+ D.getElementById('cwTag').textContent='CW-0'+(i+1)+' · '+w.n.toUpperCase();D.getElementById('cwWhy').textContent=w.why;D.getElementById('cwT').innerHTML=rows(w)};
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(0);
+})();
+</script>
+</body>
+</html>

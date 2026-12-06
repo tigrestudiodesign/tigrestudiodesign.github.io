@@ -794,5 +794,18 @@
    "tools/arepa_still_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "project": "tg-3",
+  "change": "New case study (Henry's request): TG-3, an industrial three-finger gripper designed for the open Asimov 1 humanoid (NVIDIA SimReady, Asimov Inc., CC BY 4.0, credited). Wrist flange measured off the USD, elbow posed at 38 deg so hands clear the thighs, maker's chest mark covered with a blank plate, gripper built in Python/Blender (QC plate, sealed body, heat-sink ribs, status light, 2+1 two-link fingers, ribbed silicone pads). Page: problem, gripper parts list with model dimensions, clay-to-colour process, three colourways (Graphite/Amber, Paper/Hot, Night/Lime) with switcher and colour table. Added to #/work. Renders are Blender Cycles; Vizcom finals to follow from Henry.",
+  "files": [
+   "tg-3/index.html",
+   "tg-3/img/*",
+   "img/sel__tg-3.webp",
+   "index.html",
+   "tools/asimov_hand.py",
+   "data/improve-log.json"
+  ]
  }
 ]

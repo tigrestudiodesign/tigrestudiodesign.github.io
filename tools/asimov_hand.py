@@ -14,6 +14,8 @@ W = int(sys.argv[4]) if len(sys.argv) > 4 else 2560
 H = int(sys.argv[5]) if len(sys.argv) > 5 else 1600
 SPP = int(sys.argv[6]) if len(sys.argv) > 6 else 96
 POSE = sys.argv[7] if len(sys.argv) > 7 else 'relaxed'
+import os
+HAND = os.environ.get('HAND', 'gripper')   # gripper (TG-3, industrial) | hand (five-finger)
 
 bpy.ops.wm.open_mainfile(filepath=BLEND)
 sc = bpy.context.scene
@@ -38,12 +40,16 @@ def robot_col(name):
     return tuple(b.inputs['Base Color'].default_value)
 
 
-CLAY = SHOT.startswith('clay')
-GRAPHITE, AMBER, BLACK = '#3A3B40', '#E08A2E', '#121214'
+CLAY = 'clay' in SHOT
+CMF = os.environ.get('CMF', 'graphite')
+# four roles: PANEL = the robot's big covers, GRAPHITE = frame + gripper mechanism, AMBER = accent at interfaces, BLACK = pads/fins
+PANEL, GRAPHITE, AMBER, BLACK = {'graphite': ('#E08A2E', '#3A3B40', '#E08A2E', '#121214'),   # CW-01 Graphite / Amber (close to the SimReady original)
+                                 'paper':    ('#E7E2D8', '#1C1D20', '#FF5A1F', '#0B0B0C'),   # CW-02 Paper / Hot: Tigre house colours
+                                 'night':    ('#2A2C30', '#121316', '#C6EE3A', '#0B0B0C')}[CMF]  # CW-03 Night / Lime
 M_SHELL = mat('hand shell', GRAPHITE, .42, coat=.2)
 M_COVER = mat('hand cover', AMBER, .48)
 # robot: same three-colour CMF so the new hands and the SimReady body match exactly
-R_GREY = mat('robot graphite', GRAPHITE, .42, coat=.2); R_AMB = mat('robot amber', AMBER, .48); R_BLK = mat('robot black', BLACK, .55)
+R_GREY = mat('robot graphite', GRAPHITE, .42, coat=.2); R_AMB = mat('robot panel', PANEL, .48); R_BLK = mat('robot black', BLACK, .55)
 R_CLAY = mat('robot clay', '#CFCBC4', .7)
 for o in robot:
     for i, m in enumerate(o.data.materials):
@@ -139,6 +145,54 @@ def hand(side):
         root.location = (-.0308, -.1617, .6125); root.scale = (1, -1, 1)
     return root
 
+def link(name, parent, length, width, bend, pad=False):
+    """industrial finger link: two side plates on an axle, a cross block, optional silicone pad facing the centre"""
+    j = empty(name + ' joint', parent, rot=(math.radians(bend), 0, 0))
+    attach(cyl(name + ' pin', .0032, width + .004, M_AXLE, 'X', n=32), j)
+    for sx in (-1, 1):
+        attach(rbox(name + ' plate', (.0028, .011, length + .006), .0013, M_SHELL), j, (sx * width / 2, 0, -length / 2))
+    attach(rbox(name + ' web', (width - .002, .007, length * .55), .0015, M_COVER if not pad else M_SHELL), j, (0, .0015, -length * .5))
+    if pad:
+        attach(rbox(name + ' pad', (width + .001, .004, length * .82), .0018, M_PAD), j, (0, -.006, -length * .52))
+        for k in range(5):   # moulded grip ribs
+            attach(rbox(name + ' rib', (width + .0012, .0012, .0016), .0005, M_PAD), j, (0, -.0085, -length * (.22 + k * .14)))
+    return j, empty(name + ' end', j, (0, 0, -length))
+
+
+GRIP = {'relaxed': (18, 14), 'grip': (2, 2), 'open': (-6, 0)}
+
+
+def gripper(side):
+    """TG-3: three-finger adaptive gripper sized to the Asimov 1 wrist (quick-change plate, sealed body, 2 + 1 fingers)"""
+    root = empty('gripper ' + side)
+    attach(cyl('QC plate', .0235, .006, M_COVER, n=64), root, (0, 0, -.003))
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        attach(cyl('QC bolt', .0022, .0014, M_AXLE, n=16), root, (.017 * math.cos(a), .017 * math.sin(a), -.0067))
+    attach(cyl('QC collar', .0185, .008, M_SHELL, n=64), root, (0, 0, -.010))
+    wrist = empty('wrist pitch', root, (0, 0, -.014), (0, math.radians({'relaxed': 26, 'grip': 40, 'open': 20}[POSE]), 0))
+    BW, BD, BH = .054, .046, .044
+    attach(rbox('TG body', (BW, BD, BH), .009, M_SHELL, seg=6), wrist, (0, 0, -BH / 2))
+    for k in range(6):   # ribbed heat-sink on the back face
+        attach(rbox('fin', (.0016, .004, BH * .62), .0006, M_PAD), wrist, (-.012 + k * .0048, BD / 2 + .0012, -BH / 2))
+    attach(rbox('status', (.022, .0016, .003), .0008, mat('status LED', AMBER, .3) if not CLAY else M_CLAY), wrist, (0, -BD / 2 - .0006, -.010))
+    if not CLAY:
+        sl = bpy.data.materials['status LED']; b = sl.node_tree.nodes['Principled BSDF']
+        b.inputs['Emission Color'].default_value = lin(AMBER); b.inputs['Emission Strength'].default_value = 6
+    attach(rbox('palm pad', (BW * .74, BD * .7, .004), .0016, M_PAD), wrist, (0, 0, -BH - .001))
+    g = GRIP[POSE]
+    # two fingers on the +Y side, one on the -Y side; each base turned so its curl (+X rot) closes toward the centre
+    for nm, x, y, rz in (('F1', .015, .016, 180), ('F2', -.015, .016, 180), ('F3', 0, -.016, 0)):
+        base = empty(nm + ' base', wrist, (x, y, -BH - .002), (0, 0, math.radians(rz)))
+        attach(rbox(nm + ' knuckle', (.016, .012, .010), .003, M_COVER), base, (0, 0, .002))
+        j1, e1 = link(nm + ' 1', base, .034, .012, -g[0] + 4)
+        link(nm + ' 2', e1, .028, .011, g[1] + 6, pad=True)
+    if side == 'L':
+        root.location = (-.0284, .1624, .6125)
+    else:
+        root.location = (-.0308, -.1617, .6125); root.scale = (1, -1, 1)
+    return root
+
 
 # no third-party marks: the maker's 'm' is cut into the chest plate. Cover it with a thin amber patch shrink-wrapped
 # onto the plate's curve (a blank badge), instead of editing the SimReady mesh.
@@ -169,7 +223,7 @@ def chest_patch(zc, yc=.003, sy=.050, sz=.056, n=14):
     for f in me.polygons: f.use_smooth = True
     put(pt, R_CLAY if CLAY else R_AMB)
     return pt
-hL = hand('L'); hR = hand('R')
+hL, hR = (gripper('L'), gripper('R')) if HAND == 'gripper' else (hand('L'), hand('R'))
 CHEST_Z = float(__import__('os').environ.get('CHEST_Z', '.945')); chest_patch(CHEST_Z)
 bpy.context.view_layer.update()
 ELBOW = {'relaxed': -38, 'grip': -70, 'open': -30}[POSE]
@@ -190,6 +244,23 @@ def area(name, loc, tgt, size, power, col='#FFFFFF'):
     o = bpy.data.objects.new(name, l); bpy.context.collection.objects.link(o); o.location = loc; look(o, tgt)
 
 
+PRODUCT = SHOT.startswith('tg')
+if PRODUCT:
+    for o in robot + [o for o in bpy.data.objects if o.name.startswith('chest blank')]: o.hide_render = True
+    hR.hide_render = True
+    for c in hR.children_recursive: c.hide_render = True
+    hL.parent = None; hL.matrix_parent_inverse.identity(); hL.location = (0, 0, .2); hL.rotation_euler = (0, 0, math.radians(-30)); hL.scale = (1, 1, 1)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.07, depth=.08, vertices=96, location=(0, 0, .04)); pl = bpy.context.object
+    b = pl.modifiers.new('b', 'BEVEL'); b.width = .003; b.segments = 3; bpy.ops.object.shade_smooth(); pl.data.materials.append(mat('plinth', '#1C1D20', .5))
+    if POSE == 'grip':   # the part it holds: a turned aluminium spool, placed from the actual pad positions
+        bpy.context.view_layer.update()
+        pads = [bpy.data.objects[n].matrix_world.translation.copy() for n in ('F1 2 pad', 'F2 2 pad', 'F3 2 pad')]
+        mid = (pads[0] + pads[1]) / 2; c = (mid + pads[2]) / 2; r = (mid - pads[2]).length / 2 - .0035
+        ax = (pads[0] - pads[1]).normalized()
+        bpy.ops.mesh.primitive_cylinder_add(radius=max(r, .004), depth=.044, vertices=64, location=c); sp = bpy.context.object
+        sp.rotation_euler = ax.to_track_quat('Z', 'Y').to_euler()
+        bpy.ops.object.shade_smooth(); sp.data.materials.append(M_CLAY if CLAY else M_AXLE)
+        print('SPOOL r', round(r, 4), 'at', tuple(round(x, 3) for x in c))
 bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); fl = bpy.context.object
 put(fl, mat('floor', '#2A2A2E', .55))
 fl.data.materials.clear(); fl.data.materials.append(mat('floor', '#1E1E21', .5))
@@ -201,7 +272,10 @@ area('rim2', (-1.4, 1.2, 1.4), (0, 0, .8), 1.0, 180, '#FFFFFF')
 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 cam.clip_start = .005
-if SHOT == 'full':
+if PRODUCT:
+    co.location = (.34, -.38, .21); tgt = (0, 0, .135); cam.lens = 60; fs = 9
+    sc.view_settings.exposure = -1.0
+elif SHOT == 'full':
     co.location = (2.3, -1.25, .95); tgt = (0, 0, .64); cam.lens = 55; fs = 8
 elif SHOT == 'hero':
     co.location = (.62, .62, .74); tgt = (.13, .15, .6); cam.lens = 75; fs = 5.6
