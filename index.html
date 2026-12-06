@@ -195,6 +195,13 @@ body.is-404 .home,body.is-404 .case{display:none}
 .wipe i{background:var(--hot);transform:scaleX(0);transform-origin:left}
 
 /* reveals (only when motion is on) */
+.tm-tapewrap{overflow:hidden;padding:26px 0;position:relative;z-index:2}
+.tm-tape{background:var(--hot);color:var(--on-hot);border-block:2px solid var(--ink);transform:rotate(-1.2deg);width:104%;margin-left:-2%;padding:12px 0}
+.tm-tape span{font:400 clamp(34px,4.6vw,72px)/1 var(--disp);text-transform:uppercase;padding:0 .35em}.tm-tape i{font-style:normal;font-size:.5em;vertical-align:middle}
+.tm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 28px}
+.tm-stats div{background:var(--ground);padding:16px}.tm-stats b{display:block;font:400 clamp(48px,5vw,84px)/1 var(--disp)}.tm-stats span{display:block;margin-top:6px}
+@media(max-width:600px){.tm-stats{grid-template-columns:1fr}}
+.case-img[data-wipe],.case-pair figure[data-wipe]{overflow:hidden}
 .motion [data-r]{opacity:0;translate:0 40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -218,7 +225,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 @media(max-width:620px){.nav{min-width:0;flex:1 1 auto;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}.nav::-webkit-scrollbar{display:none}.knurl{flex:none}}
 </style>
 </head>
-<body>
+<body data-cursor>
 <a class="skip" href="#content">Skip to content</a>
 <canvas id="field" aria-hidden="true"></canvas>
 <svg id="field-fallback" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000"></svg>
@@ -253,9 +260,10 @@ body.is-404 .home,body.is-404 .case{display:none}
     </div>
   </section>
 
+  <div class="tm-tapewrap" aria-hidden="true"><div class="tm-tape" data-tape="60"><span>Footwear</span><i>●</i><span>CMF</span><i>●</i><span>Computational design</span><i>●</i><span>Rhino 9</span><i>●</i><span>Grasshopper</span><i>●</i><span>Karamba3D</span><i>●</i><span>Blender</span><i>●</i><span>Tech packs</span><i>●</i></div></div>
   <section class="fresh" id="new" aria-labelledby="h-new">
     <div class="wrap">
-      <div class="fresh-h"><h2 id="h-new" data-r>Just added</h2><a class="mono hot" href="#work" data-r>All 14 projects ↓</a></div>
+      <div class="fresh-h"><h2 id="h-new" data-split>Just added</h2><a class="mono hot" href="#work" data-r>All 14 projects ↓</a></div>
       <div class="fresh-g" id="fresh"></div>
     </div>
   </section>
@@ -291,17 +299,18 @@ body.is-404 .home,body.is-404 .case{display:none}
 
   <section class="band" id="work" aria-labelledby="h-work" data-dim=".2">
     <div class="wrap">
-      <div class="work-h"><h2 id="h-work" data-r>Work</h2><p class="mono muted" data-r>14 projects · 3 new · 2026</p></div>
+      <div class="work-h"><h2 id="h-work" data-split>Work</h2><p class="mono muted" data-r data-scramble>14 projects · 3 new · 2026</p></div>
       <ol class="idx" id="idx"></ol>
     </div>
   </section>
 
   <section class="band about" id="about" aria-labelledby="h-about" data-dim=".16">
     <div class="wrap grid">
-      <h2 id="h-about" class="big" data-r>Sixteen years on the factory side. Now writing the definitions.</h2>
+      <h2 id="h-about" class="big" data-split>Sixteen years on the factory side. Now writing the definitions.</h2>
       <div class="txt">
         <p data-r>I spent sixteen years in footwear innovation writing the tech manuals and tech packs that factories build from. Tigre Studio is what happens when that rulebook becomes code.</p>
         <p data-r>Today I model in Rhino 9, script in Grasshopper and C#, and render the results myself. I'm finishing a master's in parametric design at ControlMad.</p>
+        <div class="tm-stats" data-r><div><b data-odo="16">16</b><span class="mono muted">years on the factory side</span></div><div><b data-odo="14" id="tm-count">14</b><span class="mono muted">projects on this site</span></div><div><b data-odo="3">3</b><span class="mono muted">lanes: footwear, CMF, computational</span></div></div>
         <ul class="spec mono" data-r>
           <li><span>Base</span><span>Portland, OR · remote</span></li>
           <li><span>Tools</span><span>Rhino 9 · Grasshopper · C# · Blender</span></li>
@@ -314,8 +323,8 @@ body.is-404 .home,body.is-404 .case{display:none}
 
   <section class="contact" id="contact" aria-labelledby="h-contact" data-dim=".55">
     <div class="wrap">
-      <p class="mono hot" data-r>Open to roles and commissions</p>
-      <h2 id="h-contact" data-r>Let's draw<br>the field.</h2>
+      <p class="mono hot" data-r data-scramble>Open to roles and commissions</p>
+      <h2 id="h-contact" data-split>Let's draw<br>the field.</h2>
       <div class="ctas">
         <a class="cta" href="https://www.linkedin.com/in/henryortega/" target="_blank" rel="noopener"><span>Message on LinkedIn</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="cta" href="mailto:ortegatohenry@gmail.com"><span>ortegatohenry@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -353,6 +362,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="system/motion.js"></script>
 <script>
 (()=>{
 const W=window,D=document,R=D.documentElement;
@@ -617,17 +627,17 @@ setStage(0);
 const caseEl=D.getElementById('case');
 function renderCase(p,i){const nx=P[(i+1)%P.length];
  caseEl.innerHTML=`<header class="case-hero"><div class="wrap">
-  <p class="mono hot" data-r>Project ${String(i+1).padStart(2,'0')} of ${String(P.length).padStart(2,'0')} · ${p.d}</p>
-  <h1 id="h-case" data-r>${p.t}</h1>
+  <p class="mono hot" data-r data-scramble>Project ${String(i+1).padStart(2,'0')} of ${String(P.length).padStart(2,'0')} · ${p.d}</p>
+  <h1 id="h-case" data-split>${p.t}</h1>
   <p style="font-size:clamp(20px,1.8vw,26px);max-width:40ch;margin-top:18px" data-r>${p.sub}</p>
   <div class="case-meta mono" data-r><div><span class="muted">Role</span><span>${p.role}</span></div><div><span class="muted">Tools</span><span>${p.tools}</span></div><div><span class="muted">Year</span><span>${p.y}</span></div><div><span class="muted">Studio</span><span>Tigre Studio</span></div></div>
-  <figure class="case-img" data-r><img src="${p.img}" alt="${p.alt}"></figure></div></header>
+  <figure class="case-img" data-wipe="9"><img src="${p.img}" alt="${p.alt}"></figure></div></header>
   <section class="case-body scrimbox"><div class="wrap"><div class="grid">
    <div data-r><span class="mono hot">Problem</span><h2>The brief</h2><p>${p.brief}</p></div>
    <div data-r><span class="mono hot">Field</span><h2>The idea</h2><p>${p.idea}</p></div>
    <div data-r><span class="mono hot">Geometry</span><h2>The outcome</h2><p>${p.out}</p></div></div>
-   ${p.pair.length?`<div class="case-pair" style="margin-top:clamp(48px,6vw,88px)">${p.pair.map(([f,c])=>`<figure data-r><img src="${f.includes('/')?f:'img/'+f}" alt="${c}" loading="lazy"><figcaption class="mono muted">${c}</figcaption></figure>`).join('')}</div>`:''}
-   ${p.link?`<p style="margin-top:clamp(40px,5vw,72px)" data-r><a class="cta" href="${p.link}"><span>Open the full case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>`:''}
+   ${p.pair.length?`<div class="case-pair" style="margin-top:clamp(48px,6vw,88px)">${p.pair.map(([f,c])=>`<figure data-wipe="7"><img src="${f.includes('/')?f:'img/'+f}" alt="${c}" loading="lazy"><figcaption class="mono muted">${c}</figcaption></figure>`).join('')}</div>`:''}
+   ${p.link?`<p style="margin-top:clamp(40px,5vw,72px)" data-r><a class="cta" href="${p.link}" data-magnet="0.25"><span>Open the full case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>`:''}
    <a class="nextp" href="#/work/${nx.slug}"><span class="mono muted">Next project</span><h2>${nx.t}</h2></a></div></section>`;}
 function route(){
  const h=location.hash.replace(/^#/,'')||'/';const m=h.match(/^\/work\/([\w-]+)$/);
@@ -646,7 +656,7 @@ function go(){
   const target=where==='top'||where==='case'||where==='nf'?null:D.getElementById(where);
   if(target){const y=target.getBoundingClientRect().top+scrollY-20;lenis?lenis.scrollTo(y,{immediate:first}):scrollTo(0,y)}else{lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0)}
   if(!first)D.getElementById('content').focus({preventScroll:true});
-  reveals();first=false};
+  reveals();{const n=P.length,nw=P.filter(x=>x.nw).length,c=D.getElementById('tm-count');if(c&&!c.dataset.tmO){c.dataset.odo=n;c.textContent=n}D.querySelectorAll('a[href="#work"].mono').forEach(e=>{if(/All \d+ projects/.test(e.textContent))e.textContent=`All ${n} projects ↓`});const wl=D.querySelector('.work-h p.mono');if(wl&&!wl.dataset.tmS)wl.textContent=`${n} projects · ${nw} new · 2026`}if(W.TigreMotion){D.querySelectorAll('.cta:not([data-magnet])').forEach(a=>a.setAttribute('data-magnet','0.25'));D.querySelectorAll('.fcard:not([data-tilt])').forEach(c=>c.setAttribute('data-tilt','7'));TigreMotion.init()}first=false};
  const h=location.hash;const isPage=/^#\/work\//.test(h)||D.body.classList.contains('is-case')||D.body.classList.contains('is-404');
  if(first||RM||!hasGSAP||!isPage){doRoute();return}
  gsap.timeline().to(wipe,{scaleX:1,duration:.5,ease:'expo.in',stagger:{each:.035,from:'random'}})

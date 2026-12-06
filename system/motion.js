@@ -1,4 +1,4 @@
-/* TIGRE MOTION v1 · DOM motion components for the Tigre System.
+/* TIGRE MOTION v1.1 · DOM motion components for the Tigre System.
    Drop-in: add the data attribute, call TigreMotion.init() (auto-runs on DOMContentLoaded).
    Every component respects prefers-reduced-motion and settles to its final state instantly. */
 (function (W, D) {
@@ -8,7 +8,7 @@
   const tween = (dur, fn, ease = EASE.out) => new Promise(res => { if (RM) { fn(1); return res() } const t0 = performance.now(); const st = n => { const k = Math.min(1, (n - t0) / dur); fn(ease(k)); k < 1 ? requestAnimationFrame(st) : res() }; requestAnimationFrame(st) });
   const onView = (el, cb, th = .25) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); cb(e.target) } }), { threshold: th }); io.observe(el) };
   const css = `
-  [data-split] .tm-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+  [data-split] .tm-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .02em .14em;margin:-.1em -.02em -.14em}
   [data-split] .tm-c{display:inline-block;transform:translateY(105%) rotate(6deg);transform-origin:0 100%;transition:transform var(--tm-dur,900ms) cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * var(--tm-stagger,28ms))}
   [data-split].tm-in .tm-c{transform:none}
   [data-odo]{display:inline-flex;font-variant-numeric:tabular-nums}
@@ -36,14 +36,19 @@
 
   /* MO-01 SPLIT REVEAL · <h1 data-split> */
   function split(el) {
-    if (el.dataset.tmDone) return; el.dataset.tmDone = 1; const txt = el.textContent; el.setAttribute('aria-label', txt); el.textContent = ''; let i = 0;
-    txt.split(/(\s+)/).forEach(w => { if (/^\s+$/.test(w)) { el.appendChild(D.createTextNode(' ')); return } const ws = D.createElement('span'); ws.className = 'tm-w'; ws.setAttribute('aria-hidden', 'true');
-      [...w].forEach(ch => { const c = D.createElement('span'); c.className = 'tm-c'; c.textContent = ch; c.style.setProperty('--i', i++); ws.appendChild(c) }); el.appendChild(ws) });
-    if (RM) { el.classList.add('tm-in'); return } onView(el, e => requestAnimationFrame(() => e.classList.add('tm-in')));
+    if (el.dataset.tmDone) return; el.dataset.tmDone = 1; el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); let i = 0;
+    const walk = node => { [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const frag = D.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { frag.appendChild(D.createTextNode(' ')); return }
+          const ws = D.createElement('span'); ws.className = 'tm-w'; ws.setAttribute('aria-hidden', 'true'); [...w].forEach(ch => { const c = D.createElement('span'); c.className = 'tm-c'; c.textContent = ch; c.style.setProperty('--i', i++); ws.appendChild(c) }); frag.appendChild(ws) });
+        n.replaceWith(frag) }
+      else if (n.nodeType === 1 && n.tagName !== 'BR' && !n.matches('svg,img,canvas')) { n.setAttribute('aria-hidden', 'true'); walk(n) } }) };
+    walk(el);
+    if (RM) { el.classList.add('tm-in'); return } onView(el, e => requestAnimationFrame(() => e.classList.add('tm-in')), .1);
   }
   /* MO-02 SCRAMBLE · <span data-scramble> decodes on view and on hover */
   const GLY = '!<>-_\\/[]{}=+*^?#0123456789ABCDEF';
   function scramble(el) {
+    if (el.dataset.tmS) return; el.dataset.tmS = 1;
     const fin = el.dataset.tmText || (el.dataset.tmText = el.textContent); let run = 0;
     const go = () => { if (RM) { el.textContent = fin; return } const id = ++run, t0 = performance.now(), dur = +(el.dataset.scramble || 700);
       const st = n => { if (id !== run) return; const k = Math.min(1, (n - t0) / dur); el.textContent = [...fin].map((c, i) => c === ' ' ? ' ' : (i / fin.length < k ? c : GLY[(Math.random() * GLY.length) | 0])).join(''); if (k < 1) requestAnimationFrame(st) }; requestAnimationFrame(st) };
@@ -51,6 +56,7 @@
   }
   /* MO-03 ODOMETER · <b data-odo="2134"> rolls each digit like a mechanical counter */
   function odo(el) {
+    if (el.dataset.tmO) return; el.dataset.tmO = 1;
     const to = String(el.dataset.odo); el.setAttribute('aria-label', to); el.textContent = '';
     const cols = [...to].map((ch, i) => { const d = D.createElement('span'); d.className = 'tm-d'; d.setAttribute('aria-hidden', 'true'); const s = D.createElement('i'); s.style.setProperty('--i', i);
       if (/\d/.test(ch)) { s.innerHTML = Array.from({ length: 20 }, (_, k) => k % 10).join('<br>'); s.dataset.t = 10 + +ch } else { s.textContent = ch; s.dataset.t = 0 } d.appendChild(s); el.appendChild(d); return s });
@@ -59,6 +65,7 @@
   }
   /* MO-04 MAGNETIC · <a data-magnet="0.35"> pulls toward the pointer */
   function magnet(el) {
+    if (el.dataset.tmM) return; el.dataset.tmM = 1;
     if (!FINE || RM) return; const k = +(el.dataset.magnet || .35);
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * k}px,${(e.clientY - r.top - r.height / 2) * k}px)` });
     el.addEventListener('pointerleave', () => el.style.transform = '');
@@ -66,6 +73,7 @@
   /* MO-05 VELOCITY TAPE · <div data-tape="60"> marquee that speeds up and skews with scroll velocity */
   const tapes = []; let lastY = scrollY, vel = 0;
   function tape(el) {
+    if (el.dataset.tmT) return; el.dataset.tmT = 1;
     const inner = D.createElement('div'); inner.className = 'tm-track'; while (el.firstChild) inner.appendChild(el.firstChild); el.appendChild(inner);
     inner.innerHTML += inner.innerHTML; inner.innerHTML += inner.innerHTML; tapes.push({ el, inner, x: 0, base: +(el.dataset.tape || 60), dir: el.dataset.dir === 'right' ? 1 : -1 });
   }
@@ -77,6 +85,7 @@
   /* MO-06 STRIPE WIPE · <figure data-wipe> Tigre stripe bars lift off the image */
   const STR = ['#58BFE6', '#2D7BEF', '#0138F8', '#81176C', '#E92100', '#FCA000', '#EE4100', '#A30F47', '#1C2FDA'];
   function wipe(el) {
+    if (el.dataset.tmW) return; el.dataset.tmW = 1;
     const bars = D.createElement('span'); bars.className = 'tm-bars'; bars.setAttribute('aria-hidden', 'true'); const n = +(el.dataset.wipe || 9); bars.style.setProperty('--n', n);
     for (let i = 0; i < n; i++) { const b = D.createElement('i'); b.style.background = STR[i % STR.length]; b.style.setProperty('--i', i); bars.appendChild(b) } el.appendChild(bars);
     if (RM) { el.classList.add('tm-in'); return } onView(el, e => e.classList.add('tm-in'), .35);
@@ -84,6 +93,7 @@
   }
   /* MO-07 TILT · <div data-tilt="10"> perspective tilt with a soft specular glare */
   function tilt(el) {
+    if (el.dataset.tmL) return; el.dataset.tmL = 1;
     if (!FINE || RM) return; const max = +(el.dataset.tilt || 10); const g = D.createElement('span'); g.className = 'tm-glare'; el.appendChild(g);
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.transform = `perspective(900px) rotateX(${(.5 - y) * max}deg) rotateY(${(x - .5) * max}deg) scale(1.02)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%') });
@@ -98,8 +108,23 @@
     const loop = () => { rx += (px - rx) * .2; ry += (py - ry) * .2; x.style.top = py + 'px'; y.style.left = px + 'px'; ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
       rd.style.left = px + 14 + 'px'; rd.style.top = py + 14 + 'px'; rd.textContent = `X ${String(Math.round(px)).padStart(4, '0')} · Y ${String(Math.round(py)).padStart(4, '0')}`; requestAnimationFrame(loop) }; loop();
   }
+  /* AUTO MODE · <script src="motion.js" data-auto="full|light"> enhances a page with no markup changes.
+     light: cursor, split section heads, decoding eyebrows, magnetic buttons. full: also stripe wipes on figures below the fold.
+     Opt out per element with data-no-motion; nothing is applied inside [data-no-motion], svg, nav or the first screen's hero. */
+  const SCRIPT = D.currentScript; const AUTO = SCRIPT && SCRIPT.dataset.auto;
+  function auto(level) {
+    const skip = el => el.closest('[data-no-motion],svg,nav,header,[aria-hidden="true"],.sr,.sr-only,.skip,.visually-hidden');
+    if (D.body.dataset.cursor !== 'off') D.body.setAttribute('data-cursor', '');
+    D.querySelectorAll('h2').forEach(h => { if (skip(h) || h.dataset.split !== undefined || h.dataset.tmDone) return; const t = h.textContent.trim(); if (!t || t.length > 90) return;
+      if (h.querySelector(':scope *:not(br):not(em):not(span):not(b):not(i):not(strong)')) return; if (parseFloat(getComputedStyle(h).fontSize) < 26) return; if (getComputedStyle(h).display === 'none') return; h.setAttribute('data-split', '') });
+    D.querySelectorAll('.sh .num,.eyebrow,.sp-eyebrow,[data-eyebrow]').forEach(e => { if (skip(e) || e.children.length || e.textContent.length > 64) return; e.setAttribute('data-scramble', '') });
+    D.querySelectorAll('a.cta,a.btn,button.btn,.act,a.mb,.hitb,a.next,a.back').forEach(b => { if (skip(b) || b.closest('.panel,.sheet,form') || b.getBoundingClientRect().width > 520) return; if (!b.hasAttribute('data-magnet')) b.setAttribute('data-magnet', b.matches('a.back,a.next') ? '0.12' : '0.3') });
+    let wipes = 0; if (level === 'full') D.querySelectorAll('figure').forEach(f => { if (wipes >= 10 || skip(f) || f.hasAttribute('data-wipe') || f.querySelector('canvas,video,svg,figure')) return; const imgs = f.querySelectorAll(':scope > img'); if (imgs.length !== 1) return;
+      const r = f.getBoundingClientRect(), cs = getComputedStyle(f); if (r.width < 320 || r.top < innerHeight * .9 || cs.position !== 'static' || cs.display === 'contents') return; f.setAttribute('data-wipe', '9'); wipes++ });
+  }
   function init(root = D) {
     if (!D.getElementById('tm-css')) { const s = D.createElement('style'); s.id = 'tm-css'; s.textContent = css; D.head.appendChild(s) }
+    if (AUTO && !W.__tmAutoRan) { W.__tmAutoRan = 1; auto(AUTO) }
     root.querySelectorAll('[data-split]').forEach(split); root.querySelectorAll('[data-scramble]').forEach(scramble); root.querySelectorAll('[data-odo]').forEach(odo);
     root.querySelectorAll('[data-magnet]').forEach(magnet); root.querySelectorAll('[data-tape]').forEach(tape); root.querySelectorAll('[data-wipe]').forEach(wipe); root.querySelectorAll('[data-tilt]').forEach(tilt);
     if (D.body.hasAttribute('data-cursor')) cursor(); if (tapes.length && !W.__tmTape) { W.__tmTape = 1; tapeLoop() }

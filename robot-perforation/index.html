@@ -985,5 +985,6 @@ var w=document.getElementById('koW');if(w){var x=w.getContext('2d');UnitMark.dra
 <script>(function(){var b=document.getElementById('thm'),h=document.documentElement;if(!b)return;function sync(){var d=h.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',d?'true':'false');b.querySelector('span').textContent=d?'LIGHT':'DARK';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}sync();b.addEventListener('click',function(){var d=h.getAttribute('data-theme')!=='dark';h.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('tigre-theme',d?'dark':'light')}catch(e){}sync()})})();</script>
 <script src="nav.js?v=2"></script>
 <script src="rp-plus.js?v=2"></script>
+<script src="../system/motion.js" data-auto="full"></script>
 </body>
 </html>
