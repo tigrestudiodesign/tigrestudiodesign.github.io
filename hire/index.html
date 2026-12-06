@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tigrestudiodesign.github.io/img/og-card.jpg">
-<script>(function(){var h=location.hash.slice(1),keep=['','top','work','range','career','how','contact','fw','cm','dg','ux'];if(h&&keep.indexOf(h)<0)location.replace('../full/#'+h)})();</script>
+<script>(function(){var h=location.hash.slice(1),keep=['','top','work','range','career','how','contact','fw','cm','dg','ux','ai'];if(h&&keep.indexOf(h)<0)location.replace('../full/#'+h)})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../system/tokens.css">
@@ -305,6 +305,7 @@ dialog.ql[open]{animation:pop .3s var(--ease)}
    <a class="btn" href="https://www.linkedin.com/in/henryortega" target="_blank" rel="noopener">LinkedIn ↗</a>
    <a class="btn" href="../downloads/Henry-Ortega-Resume.pdf" download>Résumé (PDF)</a>
    <a class="btn" href="../system/">Tigre System v3</a>
+   <a class="btn" href="../claude/">Built with Claude</a>
    <a class="btn" href="../full/">Full portfolio →</a>
   </div>
   <p class="fine">Henry Mauricio Ortega · Tigre Studio · Portland, OR · English / Español</p>
@@ -343,14 +344,15 @@ const L=[
  {id:'fw',code:'FW',name:'Footwear',role:'Footwear designer & developer',pitch:'Sixteen years taking shoes from concept to the factory floor at Nike. At Tigre Studio I take them from sketch to last to pattern to colourway in Rhino, Grasshopper and Blender.',stats:[[16,'+','Years concept to production'],[50,'+','Launches built from my specs'],[19,'/19','PANTERA checks in tolerance']],work:['ohm','pantera','tuned','ml','hestia','city'],why:{ohm:'A full concept: 13 rounds from sketch to colourways.',pantera:'Pattern engineering on a real last, checked like a factory would.',tuned:'Production tech packs for a brand-new Air platform.',ml:'Materials specified the way a developer needs them.',hestia:'Soft goods and knit, chosen by rules.',city:'The computational toolkit I bring to soles and lasts.'}},
  {id:'cm',code:'CM',name:'CMF',role:'Colour, material & finish designer',pitch:'Colour, material and finish specified like production: every finish rendered, specced, range-planned and tested on paper before a sample is made.',stats:[[7,'','OHM-01 colourways, full spec'],[20,'','Material samples rebuilt'],[11,' × 10','Zones × knits in HESTIA']],work:['ohm','ml','hestia','ff','rp','bc'],why:{ohm:'Round 11 is a CMF lab: thin-film, reflective, glow, ombre, bio-EVA.',ml:'Twenty swatches read, rebuilt and specced.',hestia:'A data engine that picks the knit for every zone.',ff:'Eight forms, twelve materials, render vs viewport.',rp:'A mark that is a CMF process: perforation.',bc:'Finish choices made for repair, not just looks.'}},
  {id:'dg',code:'TD',name:'Docs + graphic',role:'Technical documentation & graphic design',pitch:'I owned Nike footwear technical documentation from 2018 to 2026: more than 50 manuals and quick start guides, drawn and written so factories around the world could build from them.',stats:[[50,'+','Manuals authored'],[5000,'+','Pages drawn and art-directed'],[8,'','Years owning the system']],work:['tuned','bc','rp','ts','pantera','ml'],why:{tuned:'The manuals and tech packs for Tuned Air.',bc:'My own product, in the same 8-chapter manual system.',rp:'A brand system with signage, decals and a print kit.',ts:'The rules behind every page, written down.',pantera:'Pattern pieces delivered as a printable tech pack.',ml:'A spec sheet for every swatch.'}},
- {id:'ux',code:'UX',name:'Product + digital',role:'Product & digital designer',pitch:'I’m moving into product and digital design, bringing the same rigour as a tech pack: design systems, interfaces and interactive prototypes that people can actually use.',stats:[[12,'','Components in Tigre System v3'],[2,'','Modes: Paper and Ink'],[12,'','Cities in a live 3D switch']],work:['ts','sy','city','rp','ohm','ff'],why:{ts:'A design system with tokens, components and a Figma library.',sy:'A working app: 5,000 sounds, six engines, on your phone.',city:'A live 3D viewer: switch cities, see the forces.',rp:'A system that scales a mark to every robot.',ohm:'An interactive CMF lab with a working dial.',ff:'Before/after sliders and viewport vs render.'}}
+ {id:'ux',code:'UX',name:'Product + digital',role:'Product & digital designer',pitch:'I’m moving into product and digital design, bringing the same rigour as a tech pack: design systems, interfaces and interactive prototypes that people can actually use.',stats:[[12,'','Components in Tigre System v3'],[2,'','Modes: Paper and Ink'],[12,'','Cities in a live 3D switch']],work:['ts','sy','city','rp','ohm','ff'],why:{ts:'A design system with tokens, components and a Figma library.',sy:'A working app: 5,000 sounds, six engines, on your phone.',city:'A live 3D viewer: switch cities, see the forces.',rp:'A system that scales a mark to every robot.',ohm:'An interactive CMF lab with a working dial.',ff:'Before/after sliders and viewport vs render.'}},
+ {id:'ai',code:'AI',name:'AI + prototyping',role:'Creative technologist & AI design engineer',pitch:'Since August I have built with AI every day: working tools, sites, plugins and a scheduled agent that runs my whole job search. I find the bottleneck in a real workflow, prototype the fix in code, and hand over something people can use.',stats:[[9,'','Tools and sites built with Claude'],[4,' ×','Agent runs a day, running daily'],[0,'','New subscriptions needed']],work:['sy','ts','hestia','rp','city','ff'],why:{sy:'A playable product I built in JavaScript with Claude: 5,000 sounds, six engines.',ts:'Tokens, components and a Figma library, so every prototype starts from a system.',hestia:'A data engine that picks the knit for each of 11 zones, written in Python with Claude.',rp:'A mark generated per robot, plus the design system and narrated films around it.',city:'A live 3D viewer: switch between 12 cities and see the forces.',ff:'Objects found by a Grasshopper solver, not drawn: design by rules.'}}
 ];
-const SK=[['Rhino + Grasshopper','core'],['Python with Claude','core'],['Spec writing','core'],['Exploded views + cross-sections','core'],
+const SK=[['Rhino + Grasshopper','core'],['Python with Claude','core'],['Agents + MCP tools','ai'],['Claude skills + scheduled agents','ai'],['GenAI pipelines (ComfyUI)','ai'],['Rapid code prototypes','ai ux'],['Spec writing','core'],['Exploded views + cross-sections','core'],
  ['Pattern engineering','fw'],['Lasts + tooling','fw'],['Tech packs','fw dg'],['Factory hand-off + training','fw dg'],['Materials + soft goods','fw cm'],
  ['Colourways + range plans','cm'],['Finish specs (CMF)','cm'],['Blender + KeyShot renders','cm ux'],['Vizcom','cm'],
  ['Technical manuals','dg'],['Adobe Creative Cloud','dg ux'],['Brand systems','dg ux'],['Team lead (US · Korea · Taiwan)','dg fw'],
- ['Figma','ux'],['Design tokens + components','ux'],['HTML · CSS · JS prototypes','ux'],['Interaction + motion','ux']];
-const SAY={fw:'“From the first sketch to the tooling: I’ve done every desk a shoe passes through.”',cm:'“A colourway is a bill of materials. I spec it that way.”',dg:'“If a factory in Taiwan can build it without calling me, the manual worked.”',ux:'“A design system is a tech pack for screens.”'};
+ ['Figma','ux ai'],['Design tokens + components','ux'],['HTML · CSS · JS prototypes','ux ai'],['Interaction + motion','ux']];
+const SAY={ai:'“Find where the work breaks, build the fix, prove it, hand it over.”',fw:'“From the first sketch to the tooling: I’ve done every desk a shoe passes through.”',cm:'“A colourway is a bill of materials. I spec it that way.”',dg:'“If a factory in Taiwan can build it without calling me, the manual worked.”',ux:'“A design system is a tech pack for screens.”'};
 const TL=[
  ['2005','Art Institute of Fort Lauderdale','Associate of Science, Graphic Design',['Where it started: type, layout, print.'],'ed'],
  ['2009','Portland Community College','One-Year Certificate, Multimedia',['Motion, web and interactive basics.'],'ed'],
@@ -412,7 +414,7 @@ function setDesk(id){desk.querySelectorAll('button').forEach(b=>b.setAttribute('
 const track=$('#track'),stop=$('#stop');const Y0=2005,Y1=2027.5;const pos=y=>((y-Y0)/(Y1-Y0)*100);
 const yr=s=>{const m=s.match(/(\d{4})/g);return m?+m[0]:2026};
 track.innerHTML='<div class="line"></div><div class="seg" style="left:'+pos(2005)+'%;width:'+(pos(2010)-pos(2005))+'%"></div><div class="seg nk" style="left:'+pos(2010)+'%;width:'+(pos(2026.65)-pos(2010))+'%"></div><div class="seg ts" style="left:'+pos(2026.65)+'%;width:'+(pos(Y1)-pos(2026.65))+'%"></div>'+[2005,2010,2015,2020,2026].map(y=>'<span class="yr" style="left:'+pos(y)+'%">'+y+'</span>').join('')+'<div class="knob" id="knob"></div>';
-const X=[2005,2009,2010,2011.5,2015,2018,2021,2024.5,2025.6,2026.7,2027.2];
+const X=[2005,2009,2010,2011.5,2015,2018,2021,2024.5,2025.4,2026.1,2026.7,2027.2];
 TL.forEach((t,i)=>{const b=document.createElement('button');b.className='pt';b.type='button';b.style.left=pos(X[i])+'%';b.setAttribute('aria-label',t[0]+' · '+t[2]);b.onclick=()=>show(i);track.appendChild(b)});
 let cur=0;
 function show(i){cur=Math.max(0,Math.min(TL.length-1,i));const t=TL[cur];track.querySelectorAll('.pt').forEach((b,j)=>b.classList.toggle('on',j===cur));$('#knob').style.left=pos(X[cur])+'%';
@@ -421,7 +423,7 @@ function show(i){cur=Math.max(0,Math.min(TL.length-1,i));const t=TL[cur];track.q
 function fromX(cx){const r=track.getBoundingClientRect();const y=Y0+(cx-r.left)/r.width*(Y1-Y0);let best=0,d=1e9;X.forEach((x,i)=>{const dd=Math.abs(x-y);if(dd<d){d=dd;best=i}});if(best!==cur)show(best)}
 let drag=false;track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);fromX(e.clientX)});track.addEventListener('pointermove',e=>{if(drag)fromX(e.clientX)});track.addEventListener('pointerup',()=>drag=false);
 track.tabIndex=0;track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){show(cur-1);e.preventDefault()}});
-show(9);
+show(10);
 
 /* ---------- T grid, stripe, progress, reveals, nav state ---------- */
 let g='';for(let x=0;x<=24;x++)g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="28"/>';for(let y=0;y<=28;y++)g+='<line x1="0" y1="'+y+'" x2="24" y2="'+y+'"/>';$('#gl').innerHTML=g;
@@ -432,7 +434,7 @@ document.querySelectorAll('.rv,#steps').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('.nav ul a')];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['work','range','career','how','contact'].forEach(id=>so.observe(document.getElementById(id)));
 
-/* start lens: #fw / #cm / #dg / #ux in the link, else last choice, else footwear */
+/* start lens: #fw / #cm / #dg / #ux / #ai in the link, else last choice, else footwear */
 let start=(location.hash||'').slice(1);if(!L.some(l=>l.id===start)){try{start=localStorage.getItem('tigre-lens')}catch(e){}}
 setLens(L.some(l=>l.id===start)?start:'fw',false);
 })();
