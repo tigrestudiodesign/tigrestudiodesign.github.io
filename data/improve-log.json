@@ -831,5 +831,18 @@
    "tools/asimov_web_export.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "project": "arepa-ai",
+  "change": "Two new Blender Cycles renders built from geometry: the plancha (three arepas on seasoned cast iron, one opened on molten queso, queso fresco and masa on a board) and the storefront at dusk on SE Division St (wordmark as lit channel letters on the Caribe fascia, scalloped Maiz/Masa awning, warm window, Aji door, seal blade sign). Placed in the 'In the real world' section. Scripts: tools/arepa_still_render.py (plancha), tools/arepa_storefront_render.py.",
+  "files": [
+   "img/ar__still_plancha.webp",
+   "img/ar__still_store.webp",
+   "full/index.html",
+   "tools/arepa_still_render.py",
+   "tools/arepa_storefront_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]

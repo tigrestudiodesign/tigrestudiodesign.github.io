@@ -225,10 +225,47 @@ def area(name, loc, look, size, power, col='#FFFFFF', sy=None):
 
 setdress()
 T = .024   # slab top
-bag((-.07, .07, T), -14)
-cup((.115, -.005, T), 105)
-arepa((-.005, -.095, T), (0, 0, .4), cut=False)
-arepa((.035, -.115, T + .016), (math.radians(4), math.radians(-3), 1.2))
+if SHOT == 'plancha':
+    # the plancha: a seasoned cast-iron griddle, three arepas griddling, one opened on its queso; masa dough and queso fresco beside it
+    import random; random.seed(4)
+    iron, nt, bi = newmat('cast iron'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 220; n.inputs['Detail'].default_value = 10
+    ri = nt.nodes.new('ShaderNodeValToRGB'); ri.color_ramp.elements[0].color = lin('#0E0D0C'); ri.color_ramp.elements[1].color = lin('#2A2522')
+    nt.links.new(n.outputs['Fac'], ri.inputs['Fac']); nt.links.new(ri.outputs['Color'], bi.inputs['Base Color']); bi.inputs['Roughness'].default_value = .45; bi.inputs['Metallic'].default_value = .6
+    bpi = nt.nodes.new('ShaderNodeBump'); bpi.inputs['Strength'].default_value = .25; nt.links.new(n.outputs['Fac'], bpi.inputs['Height']); nt.links.new(bpi.outputs['Normal'], bi.inputs['Normal'])
+    bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=.2, depth=.012, location=(-.03, .02, T + .006)); g = bpy.context.object
+    bv = g.modifiers.new('b', 'BEVEL'); bv.width = .003; bv.segments = 3; bpy.ops.object.shade_smooth(); link(g, iron)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.2, minor_radius=.006, major_segments=160, minor_segments=20, location=(-.03, .02, T + .013)); bpy.ops.object.shade_smooth(); link(bpy.context.object, iron)
+    G = T + .012
+    arepa((-.11, .08, G), (0, 0, .3)); arepa((.02, .10, G), (0, 0, 2.1))
+    # the opened one: bottom half, molten queso, top half leaning on it
+    bot = arepa((-.04, -.04, G), (0, 0, .8)); bot.scale = (1, 1, .55)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=.052, depth=.007, location=(-.04, -.04, G + .0095)); q = bpy.context.object
+    d = q.modifiers.new('d', 'DISPLACE'); tx = bpy.data.textures.new('melt', 'CLOUDS'); tx.noise_scale = .015; d.texture = tx; d.strength = .005
+    sb = q.modifiers.new('s', 'SUBSURF'); sb.levels = 2; sb.render_levels = 2; q.modifiers.move(1, 0)
+    bpy.ops.object.shade_smooth(); link(q, plain('melted queso', '#F2DFA8', .35, sss=.5))
+    top = arepa((.03, -.06, G + .012), (math.radians(-14), math.radians(6), .5)); top.scale = (1, 1, .55)
+    # board with queso fresco cubes and a bowl of masa
+    wood, ntw, bw = newmat('wood'); wv = ntw.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 2.5; wv.inputs['Distortion'].default_value = 14; wv.inputs['Detail'].default_value = 8
+    rw = ntw.nodes.new('ShaderNodeValToRGB'); rw.color_ramp.elements[0].color = lin('#6B4426'); rw.color_ramp.elements[1].color = lin('#9A6A40')
+    ntw.links.new(wv.outputs['Fac'], rw.inputs['Fac']); ntw.links.new(rw.outputs['Color'], bw.inputs['Base Color']); bw.inputs['Roughness'].default_value = .6
+    bpy.ops.mesh.primitive_cube_add(location=(.25, .02, T + .009)); bd = bpy.context.object; bd.scale = (.09, .15, .009); bv = bd.modifiers.new('b', 'BEVEL'); bv.width = .003; bv.segments = 3; link(bd, wood)
+    for k in range(9):
+        bpy.ops.mesh.primitive_cube_add(location=(.25 + random.uniform(-.05, .05), -.05 + random.uniform(-.05, .05), T + .022), rotation=(0, 0, random.uniform(0, 3)))
+        c = bpy.context.object; c.scale = [random.uniform(.007, .011)] * 3; bv = c.modifiers.new('b', 'BEVEL'); bv.width = .0025; bv.segments = 3; bpy.ops.object.shade_smooth(); link(c, M_CHEESE)
+    clay, ntc, bc = newmat('terracotta'); bc.inputs['Base Color'].default_value = lin('#A9532E'); bc.inputs['Roughness'].default_value = .8
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.055, segments=96, ring_count=48, location=(.25, .085, T + .05)); bo = bpy.context.object
+    bo.scale = (1, 1, .6); sl = bo.modifiers.new('s', 'SOLIDIFY'); sl.thickness = .005; bpy.ops.object.shade_smooth(); link(bo, clay)
+    bpy.ops.mesh.primitive_cube_add(location=(.25, .085, T + .09)); ct = bpy.context.object; ct.scale = (.08, .08, .04)
+    bb = bo.modifiers.new('cut', 'BOOLEAN'); bb.object = ct; bb.operation = 'DIFFERENCE'; ct.hide_render = True; ct.hide_viewport = True
+    masa = plain('masa dough', '#EFD9A4', .75)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.04, segments=64, ring_count=32, location=(.25, .085, T + .052)); mb = bpy.context.object; mb.scale = (1, 1, .75)
+    d = mb.modifiers.new('d', 'DISPLACE'); tx2 = bpy.data.textures.new('dough', 'CLOUDS'); tx2.noise_scale = .03; d.texture = tx2; d.strength = .004
+    bpy.ops.object.shade_smooth(); link(mb, masa)
+else:
+    bag((-.07, .07, T), -14)
+    cup((.115, -.005, T), 105)
+    arepa((-.005, -.095, T), (0, 0, .4), cut=False)
+    arepa((.035, -.115, T + .016), (math.radians(4), math.radians(-3), 1.2))
 
 # window light: big soft key from front-left, warm; cool fill; hard little rim for the kraft edge
 area('key', (-.75, -.55, .7), (0, 0, .1), 1.1, 40, '#FFF6EC', sy=.7)
@@ -241,6 +278,8 @@ if SHOT == 'hero':
     cam.lens = 50; co.location = (.1, -.78, .30); tgt = Vector((.0, -.01, .14)); fs = 6.3
 elif SHOT == 'bag':
     cam.lens = 70; co.location = (.03, -.62, .23); tgt = Vector((-.07, .03, .2)); fs = 4.5
+elif SHOT == 'plancha':
+    cam.lens = 42; co.location = (.17, -.56, .40); tgt = Vector((.06, .0, .03)); fs = 5.6
 elif SHOT == 'arepa':
     cam.lens = 90; co.location = (.05, -.42, .2); tgt = Vector((.02, -.1, .03)); fs = 5
 else:
