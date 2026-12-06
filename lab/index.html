@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--ground);color:var(--ink)}
 body{font:16px/1.55 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 .grid-bg{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px}
@@ -34,7 +34,7 @@ p{margin:0}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font:900 15px var(--font-head);text-transform:uppercase;text-decoration:none;letter-spacing:-.01em}
 .brand svg{width:20px;height:24px}
-.brand span{font:700 11px var(--font-mono);letter-spacing:.1em;color:var(--ink-muted)}
+.brand span{display:none}.brand{white-space:nowrap}.nav nav a,.tog,.cta{white-space:nowrap}
 .nav nav{margin-left:auto;display:flex;gap:4px}
 .nav nav a{font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 10px;color:var(--ink-muted)}
 .nav nav a:hover{color:var(--ink)}
@@ -126,7 +126,7 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
 <header class="nav">
  <div class="wrap">
   <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega<span>· PATTERN + TOOLING LAB</span></a>
-  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#pantera">PANTERA</a><a href="#contact">Contact</a><a href="../hire/#fw">Footwear portfolio</a></nav>
+  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode">Paper / Ink</button>
   <a class="cta" href="tel:+19712170821">Call 971.217.0821</a>
  </div>
@@ -142,7 +142,7 @@ section{padding:84px 0;border-bottom:1px solid var(--grid-line)}
    <div><b>02</b><span class="mono">Self-built schools</span></div>
    <div><b>16.5</b><span class="mono">Years in Nike footwear</span></div>
    <div><b>19/19</b><span class="mono">PANTERA checks in tolerance</span></div>
-   <div><b>04</b><span class="mono">Tier-1 factories worked with</span></div>
+   <div><b>4 mo</b><span class="mono">Since Nike. Not one week off.</span></div>
   </div>
  </div>
 </section>
