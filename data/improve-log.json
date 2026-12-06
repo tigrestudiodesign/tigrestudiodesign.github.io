@@ -779,5 +779,20 @@
    "tools/sy5000_hw_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "project": "arepa-ai",
+  "change": "Premium pass (Henry: 'cook it more', mascot stays as the wink): new photoreal hero and bag close-up rendered in Blender Cycles from geometry built at real size (15x9x26 cm kraft bag with folded top, 12 oz cup with domed lid, 11 cm griddled arepas) and new print art typeset in the brand fonts (Bricolage Grotesque condensed, Space Mono, DM Sans) and palette: one-ink Caribe on kraft, Aji seal with the Arepito face, Masa/Caribe cup wrap with pintas. New 'How this shot was made' strip on the page: print art flat, clay, final. Scripts: tools/arepa_print_art.py, tools/arepa_still_render.py.",
+  "files": [
+   "img/ar__still_hero.webp",
+   "img/ar__still_bag.webp",
+   "img/ar__still_clay.webp",
+   "img/ar__still_art.webp",
+   "full/index.html",
+   "tools/arepa_print_art.py",
+   "tools/arepa_still_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]
