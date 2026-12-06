@@ -807,5 +807,15 @@
    "tools/asimov_hand.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "project": "node-lab",
+  "change": "Method section: replaced the off-style baked image strip (white band, sentence-case caption, cut off at the right) with a live TEN RECIPES, ONE FILE slider board in house style: each joint's Grasshopper settings (material, wall and openings drawn as slider positions) beside its Karamba3D results (node mass bar, pothole sag, PASS/MARGINAL stamp), read from the page's own data; tap a row to load that joint in 3D; stacks into cards on mobile. Also moved the 67% SAFE / 100% BREAK labels in the verdict chart so the bars no longer cover them. Removed the now-unused img/gallery.webp.",
+  "files": [
+   "node-lab/index.html",
+   "node-lab/img/gallery.webp",
+   "data/improve-log.json"
+  ]
  }
 ]

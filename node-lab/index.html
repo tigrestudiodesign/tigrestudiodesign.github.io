@@ -262,8 +262,26 @@ tr{cursor:pointer}tr.on td{color:var(--hot-ink)}tbody tr:hover td{background:col
 .facts span{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 @media(max-width:900px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.strip{margin-top:clamp(50px,6vw,90px);overflow-x:auto;background:#F5F5F5}
-.strip img{display:block;height:clamp(180px,22vw,320px);width:auto;max-width:none}
+.rcp{margin-top:clamp(50px,6vw,90px);border-top:2px solid var(--ink);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.rcph{padding:22px 0 18px;background:var(--ground)}.rcph h3{font:400 clamp(30px,3.6vw,52px)/.95 var(--disp);text-transform:uppercase;margin:8px 0 8px}
+.rch,.rr{display:grid;grid-template-columns:minmax(190px,1.5fr) minmax(110px,.9fr) minmax(130px,1fr) minmax(130px,1fr) minmax(120px,1fr) minmax(110px,.8fr) 96px;gap:18px;align-items:center}
+.rch{padding:10px 14px;background:var(--ground);border-bottom:1px solid var(--line);font-size:10px}
+.rr{width:100%;text-align:left;font:inherit;color:inherit;background:color-mix(in srgb,var(--ground) 88%,transparent);border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer;position:relative;transition:background .25s}
+.rr:hover{background:var(--card)}.rr.on{background:var(--card);box-shadow:inset 4px 0 0 var(--hot)}
+.rr .jn{display:flex;align-items:center;gap:12px;min-width:0}.rr .jn img{width:58px;height:52px;object-fit:cover;background:#F5F5F5;flex:none;border:1px solid var(--line)}
+.rr .jn b{display:block;font:400 22px/1 var(--disp);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .jn small{display:block;font:600 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--hot-ink)}
+.rr .mat{font:600 11px/1.3 var(--mono);letter-spacing:.06em}
+.sl{position:relative;height:30px}.sl i{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.sl u{position:absolute;top:5px;width:2px;height:10px;background:var(--muted);transform:translateX(-1px)}
+.sl em{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:var(--ground);border:2px solid var(--ink);transform:translateX(-8px);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 25%,transparent)}
+.rr.on .sl em,.rr:hover .sl em{background:var(--hot);border-color:var(--hot)}
+.sl s{position:absolute;left:0;right:0;bottom:0;text-decoration:none;font:600 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--mono)}.ms i{display:block;height:8px;background:var(--ink);min-width:3px}.rr.on .ms i{background:var(--hot)}
+.rr .sag{font:400 26px/1 var(--disp)}.rr .sag small{font:600 10px var(--mono);margin-left:3px;color:var(--muted)}
+.vd2{justify-self:start;font:700 10px/1 var(--mono);letter-spacing:.1em;padding:6px 8px;border:1.5px solid currentColor;transform:rotate(-3deg)}.vd2.p{color:var(--pass)}.vd2.m{color:var(--marg)}
+@media(max-width:1000px){.rch{display:none}.rr{grid-template-columns:1fr 1fr;grid-template-areas:"jn jn" "mat vd" "wl op" "ms sg";gap:10px 16px;padding:14px}
+ .rr .jn{grid-area:jn}.rr .mat{grid-area:mat}.rr .vd2{grid-area:vd;justify-self:end}.rr .wl{grid-area:wl}.rr .op{grid-area:op}.rr .ms{grid-area:ms}.rr .sag{grid-area:sg;justify-self:end}
+ .rr [data-k]::before{content:attr(data-k);display:block;font:600 9px/1 var(--mono);letter-spacing:.1em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}.ms[data-k]{flex-wrap:wrap}.ms[data-k]::before{width:100%}.rr .sl[data-k]{height:54px}.rr .sl[data-k]::before{position:absolute;left:0;top:0;margin:0}.rr .sl[data-k] i{top:25px}.rr .sl[data-k] u{top:21px}.rr .sl[data-k] em{top:18px}.rr .sl[data-k] s{bottom:0}}
 .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .spectrum{height:10px;background:linear-gradient(90deg,#3d6bff,#1fc8e8,#2fd38a,#c8e83a,#FFB000,#FF3D00)}
 footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -616,8 +634,12 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
    <div><b data-count="5">0</b><span>pass</span></div><div><b data-count="5">0</b><span>marginal · 0 fail</span></div><div><b>1.5</b><span>safety factor</span></div>
   </div>
   <div class="dl rv"><a class="btn" href="data/nodelab_results.csv" download>Results CSV &darr;</a><a class="btn" href="data/nodelab.json" download>Full data JSON &darr;</a></div>
+ <div class="rcp rv" aria-labelledby="h-rcp">
+  <div class="rcph"><p class="mono hot">The sliders · one Grasshopper file, ten settings</p><h3 id="h-rcp">Ten recipes, one file</h3><p class="mono muted micro">Inputs on the left, Karamba3D results on the right · tap a row to load it in 3D</p></div>
+  <div class="rch mono muted" aria-hidden="true"><span>Joint</span><span>Material</span><span>Wall</span><span>Openings</span><span>Node mass</span><span>Pothole sag</span><span>Verdict</span></div>
+  <div id="rcpRows" role="list"></div>
  </div>
- <div class="strip rv" aria-label="All ten joints side by side"><img src="img/gallery.webp" alt="All ten joints rendered in a row" loading="lazy" width="2400" height="289"></div>
+ </div>
  </section>
 <section id="takeaways" class="band take" aria-labelledby="h-take">
  <div class="wrap">
@@ -857,7 +879,7 @@ D.querySelectorAll('.bn,.tk article').forEach(el=>io2.observe(el));
  c+=card(60,7,'var(--hot)','BENDIEST · 5.11 MM')+card(250,3,'var(--muted)','STIFFEST · 1.93 MM');c+='<path class="k" d="M40 262h360" style="stroke-width:1.5"/><text x="60" y="110" class="t2">≈ 7 CARDS</text><text x="250" y="182">≈ 2.5 CARDS</text>';g2.innerHTML=c;
  const g3=$('ill3');const pk=J.map(j=>j.peak_stress_pct);let b='';const X0=30,W=36,Y=250,H=200;
  pk.forEach((v,i)=>{const h=v/100*H;b+=`<rect class="bar" x="${X0+i*W}" y="${Y-h}" width="${W-8}" height="${h}" fill="${v<67?'var(--pass)':'var(--marg)'}" style="transition-delay:${.1+i*.08}s"/><text x="${X0+i*W+2}" y="${Y+16}" font-size="10">${J[i].code.slice(1)}</text>`});
- b+=`<path d="M20 ${Y-H}h370" stroke="#e50000" stroke-width="2" stroke-dasharray="6 5"/><text x="300" y="${Y-H-8}" fill="#e50000">100% BREAK</text><path d="M20 ${Y-H*.67}h370" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 4"/><text x="300" y="${Y-H*.67-8}">67% SAFE</text>`;g3.innerHTML=b})();
+ b+=`<path d="M20 ${Y-H}h370" stroke="#e50000" stroke-width="2" stroke-dasharray="6 5"/><text x="388" y="${Y-H-8}" text-anchor="end" fill="#e50000" paint-order="stroke" stroke="var(--ground)" stroke-width="5" stroke-linejoin="round">100% BREAK</text><path d="M20 ${Y-H*.67}h370" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 4"/><text x="24" y="${Y-H*.67-8}" paint-order="stroke" stroke="var(--ground)" stroke-width="5" stroke-linejoin="round">67% SAFE</text>`;g3.innerHTML=b})();
 /* v3: hit the pothole */
 let hitting=false;$('hitb').addEventListener('click',()=>{if(hitting)return;hitting=true;lc=1;D.querySelectorAll('.lc').forEach((x,i)=>x.setAttribute('aria-pressed',i===1));renderRows();cur=0;tgt=sagFor()*ex*PXMM;shake=1;
  const pnl=$('bike').closest('.panel');pnl.classList.remove('shake');void pnl.offsetWidth;pnl.classList.add('shake');
@@ -874,6 +896,17 @@ const reveal=i=>{const G=$('guess');if(G.classList.contains('guessed'))return;G.
  $('gres').innerHTML=r===1?`<b>Spot on.</b> ${w.code} ${esc(cap(w.name))} wins with ${w.stiffness_per_gram.toFixed(1)} N/mm per gram. You trusted the old craft.`:`You picked ${j.code} ${esc(cap(j.name))}: <b>#${r} of 10</b> (${j.stiffness_per_gram.toFixed(1)} N/mm per gram). The winner is <b>${w.code} ${esc(cap(w.name))}</b> at ${w.stiffness_per_gram.toFixed(1)}, a 1970s brazed steel lug.`;select(i,'guess')};
 $('gg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)reveal(+b.dataset.i)});$('gskip').addEventListener('click',()=>reveal(null));
 
+/* recipes: the slider settings behind each joint */
+{const rows=$('rcpRows');if(rows){
+ const WALL=['THINNEST','THIN','MID','THICK','THICKEST'],OPEN=['SOLID','EYE','HOLES','WEB','CELLS'];
+ const wi=t=>t==='THINNEST'?0:/^THIN/.test(t)?1:t==='MID'?2:t==='THICK'?3:4;
+ const oi=t=>t==='SOLID'?0:/EYE/.test(t)?1:/HOLE/.test(t)?2:/OPEN/.test(t)?3:4;
+ const track=(stops,i,lab,k,cls)=>`<span class="sl ${cls}" data-k="${k}" title="${esc(lab)}"><i></i>${stops.map((_,n)=>`<u style="left:${n*100/(stops.length-1)}%"></u>`).join('')}<em style="left:${i*100/(stops.length-1)}%"></em><s>${esc(lab)}</s></span>`;
+ const mx=Math.max(...J.map(j=>j.node_mass_g));
+ rows.innerHTML=J.map((j,i)=>`<button class="rr" role="listitem" data-i="${i}" aria-label="${j.code} ${esc(cap(j.name))}: ${esc(j.node_material)}, ${esc(j.thickness.toLowerCase())} wall, ${esc(j.holes.toLowerCase())}, ${j.node_mass_g} grams, ${j.saddle_deflection_mm.LC2} millimetres pothole sag, ${j.verdict.toLowerCase()}. Load in 3D."><span class="jn"><img src="img/${j.code}_th.webp" alt="" loading="lazy" width="260" height="235"><span><small>${j.code}</small><b>${esc(j.name)}</b></span></span><span class="mat" data-k="Material">${esc(j.node_material)}</span>${track(WALL,wi(j.thickness),j.thickness,'Wall','wl')}${track(OPEN,oi(j.holes),j.holes,'Openings','op')}<span class="ms" data-k="Node mass"><i style="width:${Math.max(4,Math.round(j.node_mass_g/mx*70))}px"></i>${j.node_mass_g} g</span><span class="sag" data-k="Pothole sag">${j.saddle_deflection_mm.LC2.toFixed(2)}<small>mm</small></span><span class="vd2 ${j.verdict==='PASS'?'p':'m'}">${j.verdict}</span></button>`).join('');
+ rows.addEventListener('click',e=>{const b=e.target.closest('.rr');if(!b)return;select(+b.dataset.i,'recipe');const t=$('joint');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ subs.push(()=>rows.querySelectorAll('.rr').forEach((b,i)=>{b.classList.toggle('on',i===sel);b.setAttribute('aria-current',i===sel?'true':'false')}));
+}}
 W.NLselect=select;W.NLstate=()=>({sel,lc});W.NLsubs=subs;
 subs.forEach(f=>f('init'));
 })();
