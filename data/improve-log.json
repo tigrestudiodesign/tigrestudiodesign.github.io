@@ -926,5 +926,19 @@
    "tools/talus_lab_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "Homepage · TALUS · Tigre System",
+  "change": "Homepage 'The computation, shown': 13 analysis plates from Henry's own models (TALUS GA and stride films, field, viewport, knit map; Node Lab, Textile Park, City Shells, Attractor Systems, Found Forms) on light plates with a hover control-point frame. TALUS: two films made from the analysis model (stride pressure, 60-generation evolution). Tigre System: new 'The Plate' imagery language (material, viewport, analysis, field + numbers; one colour per object; variants in a row; model beside graph), learned from Henry's Cademy references and Aman's class films, plus plate tokens.",
+  "files": [
+   "index.html",
+   "talus/index.html",
+   "talus/film/*",
+   "tools/talus_films.py",
+   "system/index.html",
+   "system/files/*",
+   "data/improve-log.json"
+  ]
  }
 ]

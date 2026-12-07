@@ -74,22 +74,22 @@
    {
     "name": "spectrum-yellow",
     "value": "#ffb000",
-    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 255-176-0, Pantone 7549 C. Gradient stop 0% (centre) of the mirrored spectrum bar. Never text on white (1.8:1); black text on it."
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1\u20266 and the stripe stops. Accent. RGB 255-176-0, Pantone 7549 C. Gradient stop 0% (centre) of the mirrored spectrum bar. Never text on white (1.8:1); black text on it."
    },
    {
     "name": "spectrum-red",
     "value": "#e50000",
-    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 229-0-0, Pantone 185 C. Gradient stop 27%; the warning/secondary line in figures. Holds 4.8:1 on white, so it may set large or bold text on white; on black only 24px+ (4.3:1)."
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1\u20266 and the stripe stops. Accent. RGB 229-0-0, Pantone 185 C. Gradient stop 27%; the warning/secondary line in figures. Holds 4.8:1 on white, so it may set large or bold text on white; on black only 24px+ (4.3:1)."
    },
    {
     "name": "spectrum-blue",
     "value": "#0036f9",
-    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 0-54-249, Pantone 2728 C. Gradient stop 60%; the active line, fill and dot in every figure, chart fills and the focus ring on white. 7.5:1 on white; fails on black (2.8:1), so lines only there."
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1\u20266 and the stripe stops. Accent. RGB 0-54-249, Pantone 2728 C. Gradient stop 60%; the active line, fill and dot in every figure, chart fills and the focus ring on white. 7.5:1 on white; fails on black (2.8:1), so lines only there."
    },
    {
     "name": "spectrum-sky",
     "value": "#59c0e6",
-    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1…6 and the stripe stops. Accent. RGB 89-192-230, Pantone 2985 C. Gradient stop 100% (edge). Focus ring on black. 10:1 on black; fails on white (2.1:1). Set black text on this fill (`on-light-accent`)."
+    "usage": "LEGACY v2 figure accent. Inside live Figures only; new work uses dv-1\u20266 and the stripe stops. Accent. RGB 89-192-230, Pantone 2985 C. Gradient stop 100% (edge). Focus ring on black. 10:1 on black; fails on white (2.1:1). Set black text on this fill (`on-light-accent`)."
    },
    {
     "name": "stripe-sky",
@@ -239,57 +239,57 @@
    {
     "name": "stripe-01",
     "value": "#58BFE6",
-    "usage": "Brand stripe stop · Sky. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Sky. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-02",
     "value": "#2D7BEF",
-    "usage": "Brand stripe stop · Cobalt. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Cobalt. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-03",
     "value": "#0138F8",
-    "usage": "Brand stripe stop · Electric. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Electric. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-04",
     "value": "#81176C",
-    "usage": "Brand stripe stop · Plum. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Plum. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-05",
     "value": "#E92100",
-    "usage": "Brand stripe stop · Signal red. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Signal red. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-06",
     "value": "#FCA000",
-    "usage": "Brand stripe stop · Amber, always the centre stop. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Amber, always the centre stop. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-07",
     "value": "#EE4100",
-    "usage": "Brand stripe stop · Ember. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Ember. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-08",
     "value": "#A30F47",
-    "usage": "Brand stripe stop · Crimson. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Crimson. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-09",
     "value": "#1C2FDA",
-    "usage": "Brand stripe stop · Ultra. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Ultra. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-10",
     "value": "#226BF1",
-    "usage": "Brand stripe stop · Cobalt. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Cobalt. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "stripe-11",
     "value": "#4DAEE8",
-    "usage": "Brand stripe stop · Sky. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
+    "usage": "Brand stripe stop \u00b7 Sky. The 11-stop stripe is mirrored around amber: one per layout, on a baseline, never behind type. Use .sp-stripe-v3, never rebuild by hand."
    },
    {
     "name": "dv-1",
@@ -479,7 +479,7 @@
       "lineHeight": "1",
       "fontWeight": 700,
       "letterSpacing": "0.02em",
-      "sample": "FIGURES · DRAWN IN CODE",
+      "sample": "FIGURES \u00b7 DRAWN IN CODE",
       "usage": "Eyebrows, running headers, figure numbers and figure-plate labels. Always uppercase."
      }
     ]
@@ -527,7 +527,7 @@
       "lineHeight": "1.2",
       "fontWeight": 700,
       "letterSpacing": "0.14em",
-      "sample": "FIG. 01 · PRODUCT LAUNCH",
+      "sample": "FIG. 01 \u00b7 PRODUCT LAUNCH",
       "usage": "Above every headline. Uppercase, accent-text. One per block."
      },
      {
@@ -554,7 +554,7 @@
       "lineHeight": "1.4",
       "fontWeight": 400,
       "letterSpacing": "0.06em",
-      "sample": "261 OBJECTS · 7 PARTS · 3 COLOURWAYS",
+      "sample": "261 OBJECTS \u00b7 7 PARTS \u00b7 3 COLOURWAYS",
       "usage": "Numbers only, separated by middots. ink-muted."
      },
      {
@@ -563,7 +563,7 @@
       "lineHeight": "1.4",
       "fontWeight": 400,
       "letterSpacing": "0",
-      "sample": "88.9 × 50.8 MM",
+      "sample": "88.9 \u00d7 50.8 MM",
       "usage": "Values in spec tables, dimensions, code. Tabular figures."
      }
     ]
@@ -645,7 +645,7 @@
    {
     "name": "space-84",
     "value": "84px",
-    "usage": "Side margin on a 1080 × 1350 carousel slide and on social banners' text block."
+    "usage": "Side margin on a 1080 \u00d7 1350 carousel slide and on social banners' text block."
    },
    {
     "name": "space-96",
@@ -823,5 +823,22 @@
     "usage": "Only for things floating above content: menus, toasts, dialogs."
    }
   ]
+ },
+ "plate": {
+  "ground": "#F4F4F2",
+  "curve": "#111214",
+  "controlPoint": {
+   "fill": "#FFFFFF",
+   "stroke": "#111214",
+   "size": "9px"
+  },
+  "hull": "1px dotted rgba(17,18,20,.45)",
+  "highlightCurve": "#FF5A1F",
+  "analysisRamp": "turbo",
+  "pass": "#2EB35C",
+  "warn": "#FAC729",
+  "fail": "#E5291F",
+  "caption": "lowercase mono \u00b7 tigre / project / topic",
+  "source": "learned from Cademy coursework references (Aman), rebuilt with Tigre models"
  }
 }

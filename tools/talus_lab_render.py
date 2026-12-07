@@ -15,6 +15,8 @@ PAL = {'basalt': dict(upper='#3B3F44', upper2='#24272B', mid='#E9E2D2', rub='#F2
        'ember':  dict(upper='#C8322B', upper2='#7E1A16', mid='#ECE6DA', rub='#17181A', lace='#F2EEE6', acc='#17181A', bg='#E8E7E3'),
        'bone':   dict(upper='#E8E2D6', upper2='#C9C0B0', mid='#E9E2D2', rub='#2A9AA8', lace='#2A9AA8', acc='#2A9AA8', bg='#E2E1DD')}[CW]
 
+if os.environ.get('MIDCOL'): PAL['mid'] = os.environ['MIDCOL']
+if os.environ.get('BG'): PAL['bg'] = os.environ['BG']
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 def lin(h):
     h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -244,7 +246,7 @@ if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
-     'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'explode': ((.62, -.62, .36), (.135, 0, .085), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
+     'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.62, -.62, .36), (.135, 0, .085), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.use_dof = True; cam.dof.focus_distance = (tg - co.location).length; cam.dof.aperture_fstop = V[3]; cam.clip_start = .005
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True

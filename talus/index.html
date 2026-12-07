@@ -173,7 +173,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <body>
 <header class="nav"><div class="wrap">
  <a class="brand" href="../"><svg width="20" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#0B0B0C"/><path d="M4 4h20v6h-7v14h-6V10H4z" fill="#FF5A1F"/></svg>Henry Ortega</a>
- <nav aria-label="Sections"><a href="techpack/" style="color:#C2410C">Tech pack →</a><a href="#builds">LAB-03</a><a href="#brief">Brief</a><a href="#approach">Approach</a><a href="#ride">Running geometry</a><a href="#last">Last</a><a href="#upper">Upper</a><a href="#cmf">CMF</a><a href="#traction">Traction</a><a href="#spin">360°</a><a href="#model3d">Build-up</a><a href="#rhino">Rhino</a><a href="#dev">Development</a><a href="#iter">Iterations</a></nav>
+ <nav aria-label="Sections"><a href="techpack/" style="color:#C2410C">Tech pack →</a><a href="#builds">LAB-03</a><a href="#films">Films</a><a href="#brief">Brief</a><a href="#approach">Approach</a><a href="#ride">Running geometry</a><a href="#last">Last</a><a href="#upper">Upper</a><a href="#cmf">CMF</a><a href="#traction">Traction</a><a href="#spin">360°</a><a href="#model3d">Build-up</a><a href="#rhino">Rhino</a><a href="#dev">Development</a><a href="#iter">Iterations</a></nav>
  <button class="tog" id="tog" type="button">Paper / Ink</button>
 </div></header>
 <main>
@@ -215,6 +215,15 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
   <div><b>10</b><span>Tech pack sheets</span></div>
  </div>
  <a class="tpk" href="techpack/" style="margin-top:18px"><span class="mono">LAB-03 · Tech pack</span><b>Exploded BOM, lattices, analysis, optimiser →</b><em>Ten drawing sheets, every image generated from the same geometry.</em></a>
+</div></section>
+
+<section id="films"><div class="wrap">
+ <div class="sh"><div><span class="mono">00b · Films</span><h2>Watch the<br>data move</h2></div>
+  <p>Two loops made straight from the analysis model, no renders and no generated imagery. Left: her pressure rolling from heel strike to toe-off with the ground-force curve. Right: the optimiser's sixty generations, the lattice evening out until 99 % of the midsole sits in the comfort band.</p></div>
+ <div class="gal">
+  <figure class="w" data-r><video src="film/stride.mp4" poster="film/stride.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="900" style="width:100%;height:auto;display:block;background:#F4F4F2" aria-label="Film: stride pressure field rolling heel to toe"></video><figcaption>Stride pressure · 5 s</figcaption></figure>
+  <figure class="w" data-r><video src="film/evolve.mp4" poster="film/evolve.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="900" style="width:100%;height:auto;display:block;background:#F4F4F2" aria-label="Film: strain per column evening out over 60 generations"></video><figcaption>Evolution · 60 generations</figcaption></figure>
+ </div>
 </div></section>
 
 <section id="brief"><div class="wrap">
@@ -563,5 +572,6 @@ let drag=false;const mv=e=>{if(!drag||cmp.classList.contains('single'))return;co
 cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',mv);addEventListener('pointerup',()=>drag=false);
 document.querySelectorAll('.tlb').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));show(2);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/1600);set(.5+.35*Math.sin(k*Math.PI*2)*(1-k));if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)})();
-</script></body>
+</script><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#films video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})</script>
+</body>
 </html>

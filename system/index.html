@@ -74,6 +74,7 @@ table.t td:first-child{font-weight:700}
 .dl span{font:12px var(--font-mono);color:inherit;opacity:.75}
 footer{padding:40px 0 28px;font:11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){.th,.row2,.ba{grid-template-columns:1fr}.type>div{grid-template-columns:1fr;gap:6px}.wrap{padding:0 20px}}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.pg figure{margin:0;background:#F4F4F2;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}.pg img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.pg figcaption{padding:12px 14px;font-size:13px;line-height:1.45;color:#111214}.pg figcaption b{display:block;font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#C2410C;margin-bottom:4px}@media(max-width:900px){.pg{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -171,6 +172,26 @@ footer{padding:40px 0 28px;font:11px var(--font-mono);letter-spacing:.08em;text-
 <p><a class="tg" href="motion/" style="display:inline-flex;align-items:center;text-decoration:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent)">Open the Motion Lab →</a> <a class="tg" href="motion.js" style="display:inline-flex;align-items:center;text-decoration:none">motion.js</a> <a class="tg" href="motion3d.js" style="display:inline-flex;align-items:center;text-decoration:none">motion3d.js</a></p>
 </div>
 </section>
+<section id="plates">
+<p class="eb">07b · Imagery</p>
+<h2 data-r>The Plate</h2>
+<p class="lede">How every project shows its geometry, learned from my Cademy coursework with Aman (the reference stills and the four class films) and rebuilt with my own models. One object, one idea, on a quiet light ground, then the same object again as the analysis that made it. Never a look for no reason: each plate type answers a question about the design.</p>
+<div class="pg">
+ <figure><img src="files/plate_material.webp" alt="Material plate: the TALUS gyroid midsole alone on a light ground" loading="lazy"><figcaption><b>P1 · Material</b>The object alone, one material, seamless #F4F4F2 ground, soft key, long lens. Answers: what is it made of?</figcaption></figure>
+ <figure><img src="files/plate_viewport.webp" alt="Viewport plate: shaded model with section curves, control points and the bite line" loading="lazy"><figcaption><b>P2 · Viewport</b>Shaded white model, black curves, white control points with ink rims, dotted hulls, one orange curve that matters. Answers: how is it built?</figcaption></figure>
+ <figure><img src="files/plate_analysis.webp" alt="Analysis plate: the midsole coloured by wall thickness" loading="lazy"><figcaption><b>P3 · Analysis</b>The same object painted by its data: turbo for fields, green/yellow/red for pass and fail, zebra for surface continuity. Always with a legend. Answers: does it work?</figcaption></figure>
+ <figure><img src="files/plate_field.jpg" alt="Field plate: strain per column in plan with control points and numbers" loading="lazy"><figcaption><b>P4 · Field + numbers</b>Plan view, control-point outline, the field, and the numbers beside it. Animate it when the numbers change over time. Answers: how much?</figcaption></figure>
+</div>
+<div class="dl" style="margin-top:22px">
+<div><b>Ground</b><span>#F4F4F2 light plate on any page, even dark ones. Caption bottom-right in lowercase mono: <code>tigre / project / topic</code>.</span></div>
+<div><b>One colour per object</b><span>Like the class films: a single saturated analysis colour per model (green, red, gold) or Tigre orange. Never two accents fighting.</span></div>
+<div><b>Variants in a row</b><span>Show options as a lined-up family (three objects, or a fading series), the way the Grasshopper slider would produce them.</span></div>
+<div><b>Model beside graph</b><span>When the process is the point, put the viewport next to its definition: Rhino left, Grasshopper right.</span></div>
+<div><b>Control frame</b><span>Interactive plates reveal a dotted frame with four control points on hover (<code>.pl</code> on the home page).</span></div>
+<div><b>Built, not generated</b><span>Every plate comes from the real model and its data. No image models, no stock, no third-party marks.</span></div>
+</div>
+</section>
+
 <section id="field">
 <p class="eb">07 · Motion</p>
 <h2 data-r>The Field</h2>
