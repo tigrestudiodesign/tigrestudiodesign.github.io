@@ -42,7 +42,7 @@ P3 = vv.astype(np.float32); PF = np.c_[V[nn, 0], s[nn], np.zeros(len(nn))].astyp
 # drop triangles that tear on the flat (seam at the bite line / big stretch)
 e = lambda P, a, b: np.linalg.norm(P[ff[:, a]] - P[ff[:, b]], axis=1)
 l3 = np.maximum.reduce([e(P3, 0, 1), e(P3, 1, 2), e(P3, 2, 0)]); lf = np.maximum.reduce([e(PF, 0, 1), e(PF, 1, 2), e(PF, 2, 0)])
-ff = ff[lf < np.maximum(3 * l3, 4.0)]
+ff = ff[lf < np.maximum(1.8 * l3, 3.0)]
 # centre both states on the same origin (mm -> m)
 cx = (P3[:, 0].min() + P3[:, 0].max()) / 2
 P3[:, 0] -= cx; PF[:, 0] -= cx; P3[:, 2] -= P3[:, 2].min()

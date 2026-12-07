@@ -347,14 +347,12 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 
 <section id="model3d"><div class="wrap">
  <div class="sh"><div><span class="mono">07 · Build-up</span><h2>Take it<br>apart</h2></div>
-  <p><b>The v9 foam build</b> (the LAB-03 lattice build is exploded in the <a href="techpack/#s2">tech pack</a>). Drag the slider and the real model comes apart in the order a factory puts it together: outsole segments, midsole and plate, the engineered-mesh upper with its TPU rand, collar, tongue, eyelets and laces. Every label is a part you could hold.</p></div>
- <div class="xp"><div class="panel xpv" id="xpv"><div class="xpl" id="xpl"></div><span class="mono xph" id="xph">LOADING 3D · 0.6 MB</span></div>
+  <p>Both builds, from the real models: <b>LAB-03</b> (printed gyroid, knit bootie, TPU cage) and <b>v9</b> (foam and rand). Drag the slider and the real model comes apart in the order a factory puts it together: outsole segments, midsole and plate, the engineered-mesh upper with its TPU rand, collar, tongue, eyelets and laces. Every label is a part you could hold.</p></div>
+ <div class="xp"><div class="panel xpv" id="xpv"><div class="xpl" id="xpl"></div><span class="mono xph" id="xph">LOADING 3D · 2.2 MB</span></div>
   <div class="xpc">
    <label class="mono xpr"><span>Assembled</span><input type="range" id="xps" min="0" max="1" step=".001" value="0"><span>Exploded</span></label>
-   <div class="xpb"><button class="playb" id="xpp" type="button">▶ Build it</button><div class="seg" id="xpa" style="display:flex;gap:8px"><button type="button" data-a="0" aria-pressed="true">Lateral</button><button type="button" data-a="1" aria-pressed="false">3/4 top</button><button type="button" data-a="2" aria-pressed="false">Medial</button></div></div>
-   <ol class="xpo">
-    <li><b>01</b>Outsole · wet-grip rubber, three segments, Y-lugs</li><li><b>02</b>Midsole · supercritical EVA blend with plate</li><li><b>03</b>Upper · engineered mesh, TPU rand on the bite line</li><li><b>04</b>Collar · brushed tricot over PU foam</li><li><b>05</b>Tongue · gusseted, padded</li><li><b>06</b>Eyelets + flat laces · TPU rings, 13 mm lace</li><li><b>07</b>Pull loop · webbing, finger-sized</li>
-   </ol>
+   <div class="xpb"><div class="seg" id="xpbuild" style="display:flex;gap:8px;width:100%"><button type="button" data-b="lab" aria-pressed="true">LAB-03 · lattice</button><button type="button" data-b="v9" aria-pressed="false">v9 · foam</button></div><button class="playb" id="xpp" type="button">▶ Build it</button><div class="seg" id="xpa" style="display:flex;gap:8px"><button type="button" data-a="0" aria-pressed="true">Lateral</button><button type="button" data-a="1" aria-pressed="false">3/4 top</button><button type="button" data-a="2" aria-pressed="false">Medial</button></div></div>
+   <ol class="xpo" id="xpo"></ol>
   </div></div>
  <figure class="fig xprender"><img src="img/explode.webp" width="2400" height="1500" alt="TALUS exploded: laces and eyelets above the tongue, the collar and upper with its black TPU rand, the lichen midsole, and the orange outsole split into three segments" loading="lazy"><figcaption class="mono">Exploded render · Blender Cycles from the same model</figcaption></figure>
 </div></section>
@@ -526,17 +524,24 @@ async function boot(){
  const cam=new THREE.PerspectiveCamera(28,1,.01,100);
  const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(2,4,3);sc.add(key);sc.add(new THREE.HemisphereLight(0xffffff,0x555555,.5));
  const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
- const g=await ld.loadAsync('talus.glb');const m=g.scene;
  const C={mesh:[0x5a5e62,.8,.5],overlay:[0x17181a,.4,0],collar:[0x1c1d1f,.9,.4],tongue:[0x2a2c2f,.9,.4],foam:[0xa3b07c,.65,0],plate:[0x16171a,.45,0],rubber:[0xf26a1b,.65,0],lace:[0xf26a1b,.55,.2],tab:[0xf26a1b,.35,0],web:[0xf26a1b,.7,.3]};
- m.traverse(o=>{if(!o.isMesh)return;const fix=mt=>{const c=C[mt.name]||[0x888888,.6,0];return new THREE.MeshPhysicalMaterial({color:c[0],roughness:c[1],sheen:c[2],sheenColor:new THREE.Color(0xffffff),side:THREE.DoubleSide})};o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)});
- const piv=new THREE.Group();sc.add(piv);piv.add(m);
- const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3()),S=bb.getSize(new THREE.Vector3());m.position.sub(c);
- // explode offsets in model units (Y up), in assembly order
- const OFF={lugs:-.55,mid:-.22,up:.22,collar_roll:.48,pull_loop:.48,tongue:.78,Cylinder:.78,bow1:1.05};
- const base=n=>n.replace(/_\d+$/,'');const parts=[];m.traverse(o=>{if(!o.isMesh)return;const nm=o.parent&&o.parent.type==='Group'&&o.parent!==m&&OFF[o.parent.name]!==undefined?o.parent.name:base(o.name);o.userData.k=nm;const k=nm.startsWith('Torus')?.92:(OFF[nm]??0);parts.push([o,o.position.y,k])});
- const LB=[['01','Outsole','lugs',-1],['02','Midsole + plate','mid',1],['03','Upper + TPU rand','up',-1],['04','Collar','collar_roll',-1],['05','Tongue','tongue',1],['06','Eyelets + laces','bow1',1],['07','Pull loop','pull_loop',-1]];
- lab.innerHTML=LB.map(l=>`<span data-k="${l[2]}"><b>${l[0]}</b>${l[1]}</span>`).join('');
- const spans=[...lab.children];
+ const C3={lattice:[0xECE6DA,.5,0],knit:[0xA8231C,.85,.15],tpu:[0x17181A,.35,0],collar:[0x6A140F,.9,.2],rubber:[0x17181A,.7,0],lace:[0xF2EEE6,.6,.3]};
+ const BUILD={v9:{url:'talus.glb',C,scale:1,OFF:{lugs:-.55,mid:-.22,up:.22,collar_roll:.48,pull_loop:.48,tongue:.78,Cylinder:.78,bow1:1.05},tor:.92,
+   LB:[['01','Outsole','lugs',-1],['02','Midsole + plate','mid',1],['03','Upper + TPU rand','up',-1],['04','Collar','collar_roll',-1],['05','Tongue','tongue',1],['06','Eyelets + laces','bow1',1],['07','Pull loop','pull_loop',-1]]},
+  lab:{url:'lab03.glb',C:C3,scale:10,OFF:{lugs:-.5,midsole:-.18,upper:.2,heelclip:.42,toecap:.42,cage:.55,collar:.62,pull_loop:.62,bow1:.95},tor:.8,
+   LB:[['01','Outsole · rubber','lugs',-1],['02','Gyroid lattice midsole','midsole',1],['03','Knit bootie','upper',-1],['04','Heel clip','heelclip',-1],['05','Toe cap','toecap',1],['06','TPU cable cage','cage',1],['07','Collar binding','collar',-1],['08','Laces + eyelets','bow1',1]]}};
+ const cache={};const piv=new THREE.Group();sc.add(piv);let m=null,parts=[],spans=[],S=new THREE.Vector3(1,1,1),cur='lab';
+ async function use(k){const B=BUILD[k];cur=k;const g=await (cache[k]||(cache[k]=ld.loadAsync(B.url)));if(m)piv.remove(m);m=g.scene;
+  if(!m.userData.done){m.userData.done=1;m.scale.setScalar(B.scale);
+   m.traverse(o=>{if(!o.isMesh)return;const fix=mt=>{const c=B.C[mt.name.replace(/\.\d+$/,'')]||[0x888888,.6,0];return new THREE.MeshPhysicalMaterial({color:c[0],roughness:c[1],sheen:c[2],sheenColor:new THREE.Color(0xffffff),side:THREE.DoubleSide})};o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)});
+   m.position.set(0,0,0);m.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3());m.position.sub(c);m.userData.S=bb.getSize(new THREE.Vector3())}
+  piv.add(m);S=m.userData.S;
+  const base=n=>n.replace(/_\d+$/,'').replace(/\.\d+$/,'');parts=[];m.traverse(o=>{if(!o.isMesh)return;const nm=o.parent&&o.parent.type==='Group'&&o.parent!==m&&B.OFF[o.parent.name]!==undefined?o.parent.name:base(o.name);o.userData.k=nm;const kk=nm.startsWith('Torus')?B.tor:(B.OFF[nm]??0);parts.push([o,o.position.y,kk])});
+  lab.innerHTML=B.LB.map(l=>`<span data-k="${l[2]}"><b>${l[0]}</b>${l[1]}</span>`).join('');spans=[...lab.children];
+  document.getElementById('xpo').innerHTML=B.LB.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('');
+  document.querySelectorAll('#xpbuild button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===k))}
+ await use('lab');
+ document.getElementById('xpbuild').addEventListener('click',e=>{const b=e.target.closest('button');if(b)use(b.dataset.b)});
  const ANG=[[.12,.1,1],[.62,.55,.62],[.12,.1,-1]];let ang=0,ca=ANG[0].slice();
  const fit=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();addEventListener('resize',fit);
  hint.remove();let t=0,target=0,play=false;
@@ -544,13 +549,13 @@ async function boot(){
  const pb=document.getElementById('xpp');pb.addEventListener('click',()=>{play=true;target=t>.5?0:1;pb.textContent=target?'◀ Put it back':'▶ Build it'});
  document.getElementById('xpa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ang=+b.dataset.a;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
  let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&t===0&&!RM&&!play){setTimeout(()=>{if(t===0){target=1;play=true;pb.textContent='◀ Put it back'}},600)}},{threshold:.4}).observe(box);
- const v=new THREE.Vector3(),D=S.length()*1.55;
+ const v=new THREE.Vector3();
  (function loop(){requestAnimationFrame(loop);if(!vis)return;
   t+=(target-t)*(RM?1:.06);if(play)sl.value=t;
   const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  for(const [o,y0,k] of parts){const tg=(o.parent&&o.parent!==m&&o.parent.type==='Group')?o.parent:o;if(tg.userData.y0===undefined)tg.userData.y0=tg.position.y;tg.position.y=tg.userData.y0+k*e*S.y*1.2}
+  for(const [o,y0,k] of parts){const tg=(o.parent&&o.parent!==m&&o.parent.type==='Group')?o.parent:o;if(tg.userData.y0===undefined)tg.userData.y0=tg.position.y;tg.position.y=tg.userData.y0+k*e*S.y*1.2/(cur==='lab'?BUILD.lab.scale:1)}
   const A=ANG[ang];for(let i=0;i<3;i++)ca[i]+=(A[i]-ca[i])*.08;
-  const zoom=1+e*.55;cam.position.set(ca[0]*D*zoom,(ca[1]+e*.1)*D*zoom,ca[2]*D*zoom);cam.lookAt(0,e*S.y*.3,0);
+  const D=S.length()*1.55*(cur==='lab'?1:1);const zoom=1+e*.55;cam.position.set(ca[0]*D*zoom,(ca[1]+e*.1)*D*zoom,ca[2]*D*zoom);cam.lookAt(0,e*S.y*.3,0);
   r.render(sc,cam);
   const W=box.clientWidth,H=box.clientHeight;
   spans.forEach(sp=>{const o=parts.find(p=>p[0].userData.k===sp.dataset.k);if(!o){sp.style.opacity=0;return}
