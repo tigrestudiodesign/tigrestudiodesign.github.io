@@ -9,6 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import talus_lab as T
 LAB, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 BG = '#F4F4F2'; INK = '#111214'
+if os.environ.get('DARK'): BG, INK = '#0B0B0C', '#F2EEE6'
+MUT = '#8A867E' if os.environ.get('DARK') else '#555'
+PT = '#0B0B0C' if os.environ.get('DARK') else 'white'
 plt.rcParams['font.family'] = 'DejaVu Sans Mono'
 
 
@@ -18,7 +21,7 @@ def outline(ax, step=12, pts=True):
     if pts:
         C = T.OUT[::step]
         ax.plot(np.r_[C[:, 0], C[0, 0]], np.r_[C[:, 1] * 1.08, C[0, 1] * 1.08], ':', color=INK, lw=.7, zorder=5)
-        ax.scatter(C[:, 0], C[:, 1] * 1.08, s=26, facecolor='white', edgecolor=INK, lw=.9, zorder=6)
+        ax.scatter(C[:, 0], C[:, 1] * 1.08, s=26, facecolor=PT, edgecolor=INK, lw=.9, zorder=6)
 
 
 # 1 · pressure field as a dot grid (oriented ellipses, size + colour by load)
@@ -37,7 +40,7 @@ outline(ax)
 ax.scatter(T.LUGS[:, 0], T.LUGS[:, 1], s=8, c=INK, marker='+', lw=.6, zorder=7)
 ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-12, 282); ax.set_ylim(-62, 60)
 ax.text(-10, 56, 'STRIDE PRESSURE FIELD · 69 SAMPLES → GAUSSIAN FIELD · PLAN, MM', fontsize=10, color=INK)
-ax.text(-10, -60, 'HEEL', fontsize=9, color='#666'); ax.text(262, -60, 'TOE', fontsize=9, color='#666')
+ax.text(-10, -60, 'HEEL', fontsize=9, color=MUT); ax.text(262, -60, 'TOE', fontsize=9, color=MUT)
 fig.savefig(os.path.join(OUT, 'pressure_dots.png'), facecolor=BG, bbox_inches='tight', pad_inches=.15); plt.close(fig)
 
 # 2 · GA generations: strain per column vs the comfort band
@@ -54,6 +57,6 @@ for ax, g in zip(axs.ravel(), gens):
     h = GA['history'][g]
     ax.set_title(f'GEN {g:02d} · {h["mass"]:.0f} g · {h["inband"]*100:.0f}% IN BAND', fontsize=10, color=INK, loc='left')
     ax.axis('off'); ax.set_facecolor(BG); ax.set_aspect('equal')
-fig.text(.01, .01, f'STRAIN PER COLUMN UNDER PEAK STANCE (2.5 × BW) · 0 % BLUE → 30 % RED · LINES: TARGET BAND {lo*100:.0f}-{hi*100:.0f} %', fontsize=9, color='#555')
+fig.text(.01, .01, f'STRAIN PER COLUMN UNDER PEAK STANCE (2.5 × BW) · 0 % BLUE → 30 % RED · LINES: TARGET BAND {lo*100:.0f}-{hi*100:.0f} %', fontsize=9, color=MUT)
 fig.tight_layout(rect=(0, .03, 1, 1)); fig.savefig(os.path.join(OUT, 'ga_gens.png'), facecolor=BG); plt.close(fig)
 print('ok')

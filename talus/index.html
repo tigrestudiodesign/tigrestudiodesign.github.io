@@ -177,6 +177,13 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .tplate .k{position:absolute;left:18px;top:16px;z-index:4;font:700 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:#111214;color:#F2EEE6;padding:4px 6px}.tplate .k b{color:#FF5A1F;margin-right:6px}
 .tplate .c{position:absolute;left:18px;right:18px;bottom:14px;z-index:4;font:600 10px var(--font-mono);color:rgba(17,18,20,.65)}
 @media(max-width:1000px){.tplate{display:none}}
+.cw3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:18px}
+.cw3img{margin:0;position:relative;background:#EDEDEB;border:1px solid var(--grid-line,#ddd)}.cw3img img{display:block;width:100%;height:auto;transition:opacity .25s}
+.cw3img figcaption{position:absolute;left:12px;bottom:10px;background:#111214;color:#F2EEE6;padding:5px 7px;font-size:10.5px;letter-spacing:.1em}
+.cw3strip{display:flex;height:46px;border:1px solid var(--ink);margin-top:14px}.cw3strip i{flex:1;border-right:1px solid rgba(0,0,0,.15)}.cw3strip i:last-child{border-right:0}
+.cwm td,.cwm th{vertical-align:middle}.cwm .cwc{opacity:.35;transition:opacity .25s;white-space:nowrap}.cwm .cwc.on{opacity:1;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.cwm .chip{display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.cwm code{font:600 11px var(--font-mono,monospace)}
+@media(max-width:900px){.cw3{grid-template-columns:1fr}.cwm{min-width:760px}}
 </style>
 </head>
 <body>
@@ -309,27 +316,15 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 </div></section>
 
 <section id="cmf"><div class="wrap">
- <div class="sh"><div><span class="mono">06 · CMF</span><h2>Three trails,<br>three colourways</h2></div>
-  <p>One model, three palettes swapped in the render, so every view stays in sync. Each colourway is a place and a season on the same trail.</p></div>
- <div class="cw">
-  <div class="cwimg"><img id="cwImg" src="img/basalt_hero.webp" alt="TALUS colourway" loading="lazy"></div>
-  <div>
-   <div class="sw" id="cwSw">
-    <button aria-pressed="true" data-c="basalt" type="button"><i><s style="background:#3a3d40"></s><s style="background:#a3b07c"></s><s style="background:#f26a1b"></s></i>Wet Basalt</button>
-    <button aria-pressed="false" data-c="glacier" type="button"><i><s style="background:#cfd9de"></s><s style="background:#f3f4f2"></s><s style="background:#2a9aa8"></s></i>Glacier Melt</button>
-    <button aria-pressed="false" data-c="alpenglow" type="button"><i><s style="background:#e2a08f"></s><s style="background:#f6e6d4"></s><s style="background:#6a3a86"></s></i>Alpenglow</button>
-   </div>
-   <p class="muted" id="cwNote" style="font-size:15px;margin-bottom:14px">Wet Basalt · PNW winter, the hero colourway: charcoal mesh, black TPU, lichen foam and a hot orange that you can find in the mud.</p>
-   <table class="bom"><thead><tr><th>Part</th><th>Material (proposed)</th></tr></thead><tbody>
-    <tr><td>Upper</td><td>Single-layer TPEE engineered mesh, ventilation zone at forefoot</td></tr>
-    <tr><td>Rand</td><td>0.5 mm matte TPU film, heat-pressed + stitched</td></tr>
-    <tr><td>Collar / tongue</td><td>Brushed tricot over PU foam, gusseted tongue</td></tr>
-    <tr><td>Laces · loop</td><td>Flat woven lace · 13 mm webbing pull loop</td></tr>
-    <tr><td>Midsole</td><td>Supercritical EVA blend, compression molded, speed-line channels in the mold</td></tr>
-    <tr><td>Outsole</td><td>Wet-grip rubber, 3 segments, Y-lugs co-molded</td></tr>
-   </tbody></table>
-  </div>
+ <div class="sh"><div><span class="mono">06 · CMF</span><h2>Three trails,<br>three builds</h2></div>
+  <p>Same last, same bite line, same parts list. Each build swaps the lattice, the upper finish and the palette, so the CMF table is one matrix: every part, its material and process, and its colour in all three builds. Pick a build to bring its column forward.</p></div>
+ <div class="cw3">
+  <figure class="cw3img"><img id="cwImg" src="img/cw3_ember.webp" alt="TALUS LAB-03 colourway" width="2000" height="1100" loading="lazy"><figcaption class="mono" id="cwCap">EMBER · GYROID LATTICE · FLOW KNIT</figcaption></figure>
+  <div class="cw3side"><div class="sw" id="cwSw"><button type="button" data-c="ember" aria-pressed="true"><i><s style='background:#C8322B'></s><s style='background:#ECE6DA'></s><s style='background:#17181A'></s></i>Ember</button><button type="button" data-c="basalt" aria-pressed="false"><i><s style='background:#3B3F44'></s><s style='background:#E9E2D2'></s><s style='background:#F26A1B'></s></i>Basalt</button><button type="button" data-c="bone" aria-pressed="false"><i><s style='background:#E8E2D6'></s><s style='background:#E9E2D2'></s><s style='background:#2A9AA8'></s></i>Bone</button></div><p class="muted" id="cwNote" style="font-size:15px">Late-autumn sunset on wet rock: a red knit that fades to oxblood at the heel, black TPU, ivory print.</p>
+   <div class="cw3strip" id="cwStrip"></div></div>
  </div>
+ <div class="bomw"><table class="bom cwm" id="cwm"><thead><tr><th>Part</th><th>Material · thickness</th><th>Process</th><th class="cwc" data-c="ember">Ember</th><th class="cwc" data-c="basalt">Basalt</th><th class="cwc" data-c="bone">Bone</th></tr></thead><tbody><tr><td>Upper</td><td>Knit bootie, zoned rib depth · ripstop on Bone</td><td>3D flat knit · PES / TPU yarn</td><td class="cwc" data-c="ember"><i class="chip" style="background:#C8322B"></i><code>#C8322B</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#3B3F44"></i><code>#3B3F44</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#E8E2D6"></i><code>#E8E2D6</code></td></tr><tr><td>Upper · heel fade</td><td>Yarn colour change toward the heel</td><td>Knit-in, no print</td><td class="cwc" data-c="ember"><i class="chip" style="background:#7E1A16"></i><code>#7E1A16</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#24272B"></i><code>#24272B</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#C9C0B0"></i><code>#C9C0B0</code></td></tr><tr><td>Eyestay + cable cage</td><td>TPU-backed eyestay 1.6 mm · TPU cables 1.0 mm</td><td>Printed onto the knit · hot-melt hubs</td><td class="cwc" data-c="ember"><i class="chip" style="background:#17181A"></i><code>#17181A</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#F26A1B"></i><code>#F26A1B</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#2A9AA8"></i><code>#2A9AA8</code></td></tr><tr><td>Heel clip · toe cap</td><td>TPU 1.2 / 0.9 mm, matte</td><td>Injection · hot-melt</td><td class="cwc" data-c="ember"><i class="chip" style="background:#17181A"></i><code>#17181A</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#F26A1B"></i><code>#F26A1B</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#2A9AA8"></i><code>#2A9AA8</code></td></tr><tr><td>Collar binding</td><td>Brushed tricot over foam</td><td>Cut + sew, tapered ends</td><td class="cwc" data-c="ember"><i class="chip" style="background:#6A140F"></i><code>#6A140F</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#24272B"></i><code>#24272B</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#C9C0B0"></i><code>#C9C0B0</code></td></tr><tr><td>Midsole</td><td>Printed elastomer lattice ~70A</td><td>DLS / SLS, graded walls</td><td class="cwc" data-c="ember"><i class="chip" style="background:#ECE6DA"></i><code>#ECE6DA</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#E9E2D2"></i><code>#E9E2D2</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#E9E2D2"></i><code>#E9E2D2</code></td></tr><tr><td>Outsole</td><td>Wet-grip rubber 65 A, 69 Y-lugs</td><td>Compression moulded, 3 segments</td><td class="cwc" data-c="ember"><i class="chip" style="background:#17181A"></i><code>#17181A</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#F26A1B"></i><code>#F26A1B</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#2A9AA8"></i><code>#2A9AA8</code></td></tr><tr><td>Laces</td><td>Flat braided PES, 8 ends, 6 mm</td><td>Braided · TPU aglets</td><td class="cwc" data-c="ember"><i class="chip" style="background:#F2EEE6"></i><code>#F2EEE6</code></td><td class="cwc" data-c="basalt"><i class="chip" style="background:#F2EEE6"></i><code>#F2EEE6</code></td><td class="cwc" data-c="bone"><i class="chip" style="background:#2A9AA8"></i><code>#2A9AA8</code></td></tr></tbody></table></div>
+ <p class="mono muted" style="margin-top:10px">Colours are sRGB targets for a concept; production would match to physical standards and CIELAB tolerances.</p>
 </div></section>
 
 <section id="traction"><div class="wrap">
@@ -508,8 +503,10 @@ function lugs(G){const P=document.getElementById('lugPanel'),out=document.getEle
  tx(s,16,22,'OUTSOLE · PLAN · HEEL ← → TOE · FROM THE MODEL',{c:M})}
 
 /* colourways */
-const notes={basalt:'Wet Basalt · PNW winter, the hero colourway: charcoal mesh, black TPU, lichen foam and a hot orange that you can find in the mud.',glacier:'Glacier Melt · spring runoff: ice-grey mesh, deep navy TPU, near-white foam and a glacial teal for the rubber and laces.',alpenglow:'Alpenglow · late-summer evenings: coral mesh, plum TPU, warm sand foam and a plum outsole.'};
-document.getElementById('cwSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const im=document.getElementById('cwImg');im.style.opacity=0;setTimeout(()=>{im.src='img/'+b.dataset.c+'_hero.webp';im.onload=()=>im.style.opacity=1},200);document.getElementById('cwNote').textContent=notes[b.dataset.c]});
+const CW={ember:{n:'Late-autumn sunset on wet rock: a red knit that fades to oxblood at the heel, black TPU, ivory print.',cap:'EMBER · GYROID LATTICE · FLOW KNIT',p:['#C8322B', '#7E1A16', '#17181A', '#17181A', '#6A140F', '#ECE6DA', '#17181A', '#F2EEE6']},basalt:{n:'PNW winter: charcoal knit, hot-orange TPU you can find in the mud, ivory print, orange rubber.',cap:'BASALT · VORONOI FOAM · FLOW KNIT',p:['#3B3F44', '#24272B', '#F26A1B', '#F26A1B', '#24272B', '#E9E2D2', '#F26A1B', '#F2EEE6']},bone:{n:'Spring runoff: an off-white ripstop with a fine grid, glacier-teal TPU, rubber and laces.',cap:'BONE · BCC STRUTS · RIPSTOP',p:['#E8E2D6', '#C9C0B0', '#2A9AA8', '#2A9AA8', '#C9C0B0', '#E9E2D2', '#2A9AA8', '#2A9AA8']}};
+const cwSet=k=>{const c=CW[k];document.querySelectorAll('#cwSw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===k));const im=document.getElementById('cwImg');im.style.opacity=0;setTimeout(()=>{im.src='img/cw3_'+k+'.webp';im.onload=()=>im.style.opacity=1},180);
+ document.getElementById('cwNote').textContent=c.n;document.getElementById('cwCap').textContent=c.cap;document.getElementById('cwStrip').innerHTML=c.p.map(x=>`<i style="background:${x}"></i>`).join('');document.querySelectorAll('#cwm .cwc').forEach(td=>td.classList.toggle('on',td.dataset.c===k))};
+document.getElementById('cwSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cwSet(b.dataset.c)});cwSet('ember');
 
 /* turntable */
 (function(){const tt=document.getElementById('tt'),im=document.getElementById('tti'),dg=document.getElementById('ttd');const N=36;let f=0,drag=false,x0=0,f0=0;let C=[],dir='tt3';const load=d=>{dir=d;C=[];for(let i=0;i<N;i++){const p=new Image();p.src='img/'+d+'/t_'+String(i).padStart(2,'0')+'.webp';C.push(p)}im.src=C[f].src};load('tt3');

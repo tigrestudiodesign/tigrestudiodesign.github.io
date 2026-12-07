@@ -13,6 +13,10 @@ from matplotlib.path import Path
 
 J = json.load(open(sys.argv[1])); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 BG, INK, HOT = '#F4F4F2', '#111214', '#FF5A1F'
+if os.environ.get('DARK'): BG, INK = '#0B0B0C', '#F2EEE6'
+MUT = '#8A867E' if os.environ.get('DARK') else '#555'
+PT = '#0B0B0C' if os.environ.get('DARK') else 'white'
+OVC = '#F2EEE6' if os.environ.get('DARK') else '#1B1C1F'
 plt.rcParams['font.family'] = 'DejaVu Sans Mono'
 cm = matplotlib.colormaps['turbo']
 nx, ny, res, x0, y0 = J['nx'], J['ny'], J['res'], J['x0'], J['y0']
@@ -38,7 +42,7 @@ def outline(ax, pts=True):
     Oc = np.vstack([O, O[:1]]); ax.plot(Oc[:, 0], Oc[:, 1], color=INK, lw=1.6, zorder=5)
     if pts:
         C = O[::3]; ax.plot(np.r_[C[:, 0], C[0, 0]], np.r_[C[:, 1] * 1.08, C[0, 1] * 1.08], ':', color=INK, lw=.7, zorder=5)
-        ax.scatter(C[:, 0], C[:, 1] * 1.08, s=30, facecolor='white', edgecolor=INK, lw=1, zorder=6)
+        ax.scatter(C[:, 0], C[:, 1] * 1.08, s=30, facecolor=PT, edgecolor=INK, lw=1, zorder=6)
 
 
 def base(ax):
@@ -66,10 +70,10 @@ for k in range(N):
     a2 = fig.add_axes([.06, .05, .88, .14]); a2.set_facecolor(BG); f = np.linspace(0, 1, 200)
     a2.plot(f, grf(f), color=HOT, lw=2.2); a2.axvline(ph, color=INK, lw=1); a2.scatter([ph], [grf(ph)], s=50, color=HOT, edgecolor=INK, zorder=5)
     a2.set_xlim(0, 1); a2.set_ylim(0, 2.8); a2.set_yticks([]); a2.set_xticks([])
-    for s_ in a2.spines.values(): s_.set_color('#bbb')
-    a2.text(0, 2.95, 'GROUND FORCE · × BODY WEIGHT', fontsize=9, color='#555'); a2.text(1, 2.95, f'{grf(ph):.2f} ×', fontsize=11, color=INK, ha='right')
+    for s_ in a2.spines.values(): s_.set_color(MUT)
+    a2.text(0, 2.95, 'GROUND FORCE · × BODY WEIGHT', fontsize=9, color=MUT); a2.text(1, 2.95, f'{grf(ph):.2f} ×', fontsize=11, color=INK, ha='right')
     fig.text(.03, .95, f'TALUS · STRIDE PRESSURE · {int(ph * 100):3d} % OF STANCE', fontsize=14, color=INK, weight='bold')
-    fig.text(.97, .95, 'HEEL STRIKE → TOE-OFF · 69 LUG SAMPLES', fontsize=10, color='#555', ha='right')
+    fig.text(.97, .95, 'HEEL STRIKE → TOE-OFF · 69 LUG SAMPLES', fontsize=10, color=MUT, ha='right')
     fig.savefig(os.path.join(d, f'f{k:04d}.png'), facecolor=BG); plt.close(fig)
 encode(d, 'stride')
 
@@ -90,17 +94,17 @@ for k, g in enumerate(frames):
     ax.contour(X, Y, np.where(M, st, np.nan).T, levels=[.10, .16], colors=[INK], linewidths=.8, linestyles=['--', '-'])
     outline(ax, pts=True)
     fig.text(.03, .93, f'TALUS · GYROID LATTICE · GEN {g[0]:02d} / 60', fontsize=14, color=INK, weight='bold')
-    fig.text(.03, .05, 'STRAIN PER COLUMN UNDER PEAK STANCE · BLUE 0 % → RED 30 % · LINES: COMFORT BAND 10–16 %', fontsize=9, color='#555')
+    fig.text(.03, .05, 'STRAIN PER COLUMN UNDER PEAK STANCE · BLUE 0 % → RED 30 % · LINES: COMFORT BAND 10–16 %', fontsize=9, color=MUT)
     ib = float(np.nanmean(np.where(M, (st >= .1) & (st <= .16), np.nan)))
     rows = [('IN BAND', f'{ib * 100:.0f} %'), ('MASS', f'{mass:.0f} g'), ('CELL', f'{cell:.2f} mm'), ('WALL t0 · t1', f'{t0:.3f} · {t1:.3f}'), ('GRADING γ', f'{gam:.2f}')]
     for i, (a, b) in enumerate(rows):
         yy = .82 - i * .12
-        fig.text(.70, yy, a, fontsize=9, color='#666'); fig.text(.70, yy - .055, b, fontsize=24, color=INK, weight='bold')
+        fig.text(.70, yy, a, fontsize=9, color=MUT); fig.text(.70, yy - .055, b, fontsize=24, color=INK, weight='bold')
         fig.add_artist(plt.Line2D([.70, .96], [yy + .03, yy + .03], color=HOT, lw=2))
     a3 = fig.add_axes([.70, .07, .26, .12]); a3.set_facecolor(BG); hv = [h[6] for h in gens[:g[0] + 1]]
     a3.plot(range(len(hv)), hv, color=HOT, lw=2); a3.set_xlim(0, 60); a3.set_ylim(.4, 1.02); a3.set_xticks([]); a3.set_yticks([])
-    for s_ in a3.spines.values(): s_.set_color('#bbb')
-    a3.text(0, 1.06, 'GA RECORD · % IN BAND', fontsize=8, color='#555', transform=a3.get_yaxis_transform())
+    for s_ in a3.spines.values(): s_.set_color(MUT)
+    a3.text(0, 1.06, 'GA RECORD · % IN BAND', fontsize=8, color=MUT, transform=a3.get_yaxis_transform())
     fig.savefig(os.path.join(d, f'f{k:04d}.png'), facecolor=BG); plt.close(fig)
 encode(d, 'evolve', fps=24)
 print('films done', os.listdir(OUT))

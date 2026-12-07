@@ -263,7 +263,7 @@ if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + 
     Os = _np.c_[O[:, 0], O[:, 1], TL.zb(O[:, 0]) - 4]
     tube(Os[::2], .0004, '#6E6F72', 'plan', cyclic=True)
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
-V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'lace': ((.215, -.15, .175), (.14, 0, .092), 85, 8), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
+V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'lace': ((.215, -.15, .175), (.14, 0, .092), 85, 8), 'toe': ((.36, -.16, .07), (.245, -.005, .035), 85, 7), 'heel': ((-.09, -.15, .09), (.035, -.01, .05), 80, 7), 'knit': ((.085, -.2, .07), (.085, -.03, .055), 90, 6), 'lattice': ((.2, -.16, .03), (.15, -.035, .022), 95, 5), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
      'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.66, -.66, .36), (.135, 0, .065), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
@@ -295,6 +295,13 @@ if os.environ.get('TRANSP'):   # cut-out for composites: transparent film, no fl
     sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'
     for o in list(bpy.data.objects):
         if o.type == 'MESH' and o.name.startswith('Plane'): o.hide_render = True
+PITCH = float(os.environ.get('PITCH', '0'))
+if PITCH:   # roll the shoe through the stride: rotate about the contact point (PIVX mm along the sole, on the ground)
+    import math as _m
+    pp = bpy.data.objects.new('pitch', None); bpy.context.collection.objects.link(pp); pp.location = (float(os.environ.get('PIVX', '135')) * .001, 0, 0); bpy.context.view_layer.update()
+    for o in parts:
+        if o.parent is None: mw = o.matrix_world.copy(); o.parent = pp; o.matrix_world = mw
+    pp.rotation_euler = (0, _m.radians(PITCH), 0)
 TURN = int(os.environ.get('TURN', '0'))
 if TURN:   # turntable: spin the shoe about its centre, one session, frames OUT % i
     import math as _m
