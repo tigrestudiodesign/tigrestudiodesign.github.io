@@ -993,5 +993,18 @@
    "tools/asimov_hand.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS",
+  "change": "Laces rebuilt as real braided laces: eight strands in a herringbone with over/under crossings, two ends criss-crossing (alternating over and under), a bow and aglets (tools/talus_laces.py). New eyestays: a TPU-backed strip each side of the throat carrying the eyelets. Renders, CMF row, take-apart GLB, BOM and a lace close-up updated.",
+  "files": [
+   "tools/talus_laces.py",
+   "tools/talus_lab.py",
+   "tools/talus_lab_render.py",
+   "tools/talus_lab_glb.py",
+   "talus/*",
+   "data/improve-log.json"
+  ]
  }
 ]
