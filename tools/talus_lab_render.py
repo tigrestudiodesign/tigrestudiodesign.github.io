@@ -149,7 +149,7 @@ if UP not in ('none',):
     bpy.context.view_layer.update()
 
 if SHOT == 'explode':
-    OFF = {'lugs': -.035, 'midsole': 0, 'upper': .05, 'heelclip': .085, 'toecap': .085, 'cage': .095, 'collar': .065, 'tongue': .12, 'bow1': .145, 'pull_loop': .075}
+    OFF = {'lugs': -.03, 'midsole': 0, 'upper': .045, 'heelclip': .075, 'toecap': .075, 'cage': .085, 'collar': .06, 'tongue': .1, 'bow1': .105, 'pull_loop': .07}
     for o in parts:
         k = o.name.split('.')[0]; dz = OFF.get(k, .135 if k.startswith('Torus') else 0)
         o.location.z += dz
@@ -246,7 +246,7 @@ if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
-     'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.62, -.62, .36), (.135, 0, .085), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
+     'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.66, -.66, .36), (.135, 0, .065), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.use_dof = True; cam.dof.focus_distance = (tg - co.location).length; cam.dof.aperture_fstop = V[3]; cam.clip_start = .005
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
