@@ -121,10 +121,13 @@ if UP not in ('none',):
             o.data.materials.append(plain('TPU ' + nm, PAL['acc'] if nm in ('heelclip', 'cage') else PAL['acc'], .55 if nm == 'toecap' else .38, coat=.15 if nm == 'toecap' else .4)); parts.append(o)
     cj = os.path.join(LAB, 'collar.json')
     if os.path.exists(cj):
-        P = json.load(open(cj)); cd = bpy.data.curves.new('collar', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = .0032; cd.bevel_resolution = 6
+        P = json.load(open(cj)); cd = bpy.data.curves.new('collar', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = .0027; cd.bevel_resolution = 6
         sp = cd.splines.new('POLY'); sp.points.add(len(P) - 1)
-        for k, (x, y, z) in enumerate(P): sp.points[k].co = (x * .001, y * .001, z * .001 - .001, 1)
-        sp.use_cyclic_u = True; co_ = bpy.data.objects.new('collar', cd); bpy.context.collection.objects.link(co_)
+        nP = len(P)
+        for k, (x, y, z) in enumerate(P):
+            sp.points[k].co = (x * .001, y * .001, z * .001 - .001, 1)
+            e = min(k, nP - 1 - k); sp.points[k].radius = .25 + .75 * min(1, e / 7) ** .7     # taper into the eyestay at both ends
+        sp.use_cyclic_u = False; cd.use_fill_caps = True; co_ = bpy.data.objects.new('collar', cd); bpy.context.collection.objects.link(co_)
         co_.data.materials.append(plain('collar tricot', PAL['upper2'], .85, sheen=.6)); parts.append(co_)
     # site model accessories, scaled from site units (cm/10) to metres
     bpy.ops.import_scene.gltf(filepath=GLB)
@@ -134,6 +137,9 @@ if UP not in ('none',):
             from mathutils import Matrix
             o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(Matrix.Scale(.1, 4))
             o.data.materials.clear()
+            if o.name == 'bow1' and os.environ.get('TONGUE', '1') == '0':   # no tongue: trim the lace ends that dropped into the old tongue pocket
+                bm2 = bmesh.new(); bm2.from_mesh(o.data)
+                bmesh.ops.delete(bm2, geom=[v for v in bm2.verts if (v.co.z < .091 and v.co.x < .118) or (v.co.z < .1005 and .1145 < v.co.x < .1215)], context='VERTS'); bm2.to_mesh(o.data); bm2.free()
             o.data.materials.append(plain('rubber', PAL['rub'], .7) if o.name == 'lugs' else plain('lace', PAL['lace'], .55, sheen=.4) if o.name == 'bow1' else plain('tongue', PAL['upper2'], .8, sheen=.5) if o.name == 'tongue' else plain('acc', PAL['acc'], .4, coat=.3))
             parts.append(o)
         else:
@@ -201,6 +207,40 @@ else:
     ctr = Vector((.135, 0, .045 if UP != 'none' else .02))
     area('key', (.35, -.45, .6), .6, 7, '#FFF6EC'); area('fill', (-.3, -.4, .2), .7, 1.8, '#E8EEF6'); area('rim', (-.2, .45, .35), .4, 4)
 
+if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + outlines, section curves with control points, bite line
+    import numpy as _np
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import talus_lab as TL
+    def vcol(o, hexc):
+        m = bpy.data.materials.new('vp ' + hexc); m.diffuse_color = lin(hexc); o.data.materials.clear(); o.data.materials.append(m)
+    for o in list(bpy.data.objects):
+        if o.type in ('MESH', 'CURVE'): vcol(o, '#E2E2E0' if o.name.startswith('midsole') else '#D4D4D2' if o.name.startswith(('upper', 'collar')) else '#B9B9B7')
+    def tube(P, r, hexc, name='crv', cyclic=False):
+        cd = bpy.data.curves.new(name, 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = r; cd.bevel_resolution = 3
+        sp = cd.splines.new('POLY'); sp.points.add(len(P) - 1)
+        for k, (x, y, z) in enumerate(P): sp.points[k].co = (x * .001, y * .001, z * .001 + ZL, 1)
+        sp.use_cyclic_u = cyclic; ob = bpy.data.objects.new(name, cd); bpy.context.collection.objects.link(ob); vcol(ob, hexc); return ob
+    def dot(p, r, hexc):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=12, ring_count=8, location=(p[0] * .001, p[1] * .001, p[2] * .001 + ZL)); vcol(bpy.context.object, hexc)
+    ZL = 0.0
+    L = TL.G['last']; lx, lw, lh, lc, lz = (_np.array(L[k]) for k in ('x', 'w', 'h', 'c', 'zb'))
+    off = 3.6
+    for j, xi in enumerate(range(6, len(lx) - 3, 9)):
+        x, w, h, c, z0 = lx[xi], lw[xi] / 2 + off, lh[xi] / 2 + off, lc[xi], lz[xi]
+        if w < 6: continue
+        zt_ = float(TL.zt(_np.array([x]))[0]); n = 2.7; T = _np.linspace(0, 2 * _np.pi, 120)
+        ys = c + w * _np.sign(_np.cos(T)) * _np.abs(_np.cos(T)) ** (2 / n); zs = z0 + lh[xi] / 2 + h * _np.sign(_np.sin(T)) * _np.abs(_np.sin(T)) ** (2 / n)
+        keep = zs > zt_ + 1.0
+        if keep.sum() < 10: continue
+        Pp = _np.c_[_np.full(keep.sum(), x), ys[keep], zs[keep]]
+        o = _np.argsort(_np.arctan2(Pp[:, 2] - (z0 + lh[xi] / 2), Pp[:, 1] - c)); Pp = Pp[o]
+        hl = (j == 4)
+        tube(Pp, .00045 if not hl else .0007, '#FF5A1F' if hl else '#2B2C2E')
+        for q in Pp[::12]: dot(q, .0011 if not hl else .0015, '#111214' if not hl else '#FF5A1F')
+    O = TL.OUT; Ob = _np.c_[O[:, 0], O[:, 1], TL.zt(O[:, 0]) - .2]
+    tube(Ob[::2], .0006, '#FF5A1F', 'bite', cyclic=True)
+    for q in Ob[::14]: dot(q, .0013, '#FF5A1F')
+    Os = _np.c_[O[:, 0], O[:, 1], TL.zb(O[:, 0]) - 4]
+    tube(Os[::2], .0004, '#6E6F72', 'plan', cyclic=True)
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
@@ -208,6 +248,13 @@ V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.use_dof = True; cam.dof.focus_distance = (tg - co.location).length; cam.dof.aperture_fstop = V[3]; cam.clip_start = .005
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
+if os.environ.get('VIEWPORT'):
+    sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading; sh.light = 'STUDIO'; sh.color_type = 'MATERIAL'
+    sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.show_object_outline = True; sh.object_outline_color = (0.07, 0.07, 0.08)
+    sc.display.render_aa = '16'; cam.dof.use_dof = False
+    w2 = bpy.data.worlds.new('vpw'); w2.color = lin('#E9E9E7')[:3]; sc.world = w2
+    for o in list(bpy.data.objects):
+        if o.name.startswith('Plane') or o.name == 'fl': o.hide_render = True
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'

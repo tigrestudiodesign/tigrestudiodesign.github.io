@@ -910,5 +910,21 @@
    "tools/lab_flat.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS · TG-3 · OHM-01 · Homepage",
+  "change": "TALUS LAB-03: tongue removed (knit bootie, throat closed from 106 mm), collar binding is now an open tapered binding that ends at the eyestays instead of a closed ring; Rhino-style viewport renders (sections with control points, bite line) on the TALUS page and in the definition graph; predicted coupon compression curves with a runner-weight slider on the test sheet. Shared tech-pack kit (system/techpack.css + icons) applied to TG-3 (title blocks, BOM table, process chain, spec row), OHM-01 (title block per section) and the homepage case view (title block + process chain).",
+  "files": [
+   "system/techpack.css",
+   "system/techpack.js",
+   "tg-3/index.html",
+   "ohm/index.html",
+   "index.html",
+   "talus/*",
+   "tools/talus_lab.py",
+   "tools/talus_lab_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]

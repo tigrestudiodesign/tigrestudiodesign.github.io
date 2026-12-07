@@ -296,7 +296,7 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
     d = ndimage.gaussian_filter(d, 2.2 / res)
     shell = np.abs(d - off - thick / 2) - thick / 2
     bite = (zt(x) - 1.2)[:, None, None]
-    collar = (z0 + np.interp(x, [0, 18, 45, 80, 112, 130], [64, 60, 50, 44, 50, 999]))[:, None, None]
+    collar = (z0 + np.interp(x, [0, 18, 45, 80, 98, 106], [64, 60, 50, 44, 50, 999]))[:, None, None]   # LAB-03: throat closed from 106 mm, a knit sock under the laces
     shell = np.maximum(shell, bite - Z)                                          # stop at the bite line
     shell = np.maximum(shell, np.where(X < 130, Z - collar, -9))                 # foot opening
     # overlays as volumes on the knit's outer face, so their edges are smooth and their bases seat on the bite line
@@ -349,9 +349,9 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
         om.export(os.path.join(out, name + '.ply')); print(name, len(om.faces), len(parts_), 'parts')
     # collar roll: along the opening edge, sampled from the outer surface
     pts = []
-    xsx = np.linspace(x[0] + 6, 128, 70)
-    for side in (1, -1):
-        seq = xsx if side > 0 else xsx[::-1]
+    xsx = np.linspace(x[0] + 6, 104, 70)
+    for side in (1, -1):                      # medial throat -> around the heel -> lateral throat: an open binding, not a ring
+        seq = xsx[::-1] if side > 0 else xsx
         for xv in seq:
             i = int((xv - x[0]) / res); zc_ = collar[i, 0, 0]; k = int((zc_ - z[0]) / res)
             if k >= len(z): continue
@@ -361,7 +361,7 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
             yv = y[js.max()] if side > 0 else y[js.min()]
             pts.append([xv, yv, zc_])
     P = np.array(pts)
-    for _ in range(5): P = (np.roll(P, 1, 0) + 2 * P + np.roll(P, -1, 0)) / 4
+    for _ in range(5): P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4      # smooth, ends stay put
     json.dump(P.round(2).tolist(), open(os.path.join(out, 'collar.json'), 'w'))
     print('upper sdf', len(m.faces), 'faces')
 

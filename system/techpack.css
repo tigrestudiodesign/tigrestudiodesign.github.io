@@ -1,0 +1,25 @@
+/* Tigre tech-pack kit: title blocks, BOM tables, process chains, spec rows, line icons.
+   Uses the page's own tokens when present (--ink, --line, --card, --muted, --hot), so it sits in light and dark. */
+.tp-tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--tp-ink,var(--ink));margin:0 0 clamp(22px,3vw,36px);background:var(--tp-card,var(--card));font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.tp-tb>div{padding:9px 12px;border-right:1px solid var(--tp-ink,var(--ink));min-width:0}.tp-tb>div:last-child{border-right:0}
+.tp-tb small{display:block;font-weight:600;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--tp-muted,var(--muted))}
+.tp-tb b{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-tb .sn{background:var(--tp-ink,var(--ink));color:var(--tp-ground,var(--ground))}.tp-tb .sn small{color:var(--hot,#FF5A1F)}
+.tp-bom{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.tp-bom th,.tp-bom td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--tp-line,var(--line));vertical-align:top}
+.tp-bom thead th{font:600 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tp-muted,var(--muted));border-bottom:2px solid var(--tp-ink,var(--ink))}
+.tp-bom td:first-child{font:700 12px "JetBrains Mono",monospace;color:var(--hot-ink,var(--hot,#FF5A1F));white-space:nowrap}
+.tp-bom td b{display:block;font-weight:600}.tp-bom td span{color:var(--tp-muted,var(--muted));font-size:13px}
+.tp-bom-w{overflow-x:auto}
+.tp-node{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:12px;margin-top:18px}
+.tp-node>div{border:1px solid var(--tp-ink,var(--ink));background:var(--tp-card,var(--card));padding:12px;position:relative;font-size:13px;line-height:1.45}
+.tp-node>div::after{content:"";position:absolute;right:-13px;top:50%;width:12px;height:2px;background:var(--hot,#FF5A1F)}.tp-node>div:last-child::after{display:none}
+.tp-node b{display:block;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink,var(--hot,#FF5A1F));margin:6px 0 4px}
+.tp-node .tp-i{width:28px;height:28px}
+.tp-spec{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border:1px solid var(--tp-ink,var(--ink));margin-top:16px}
+.tp-spec>div{padding:12px 14px;border-right:1px solid var(--tp-line,var(--line))}.tp-spec>div:last-child{border-right:0}
+.tp-spec small{display:block;font:600 9px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tp-muted,var(--muted))}
+.tp-spec b{display:block;font:900 clamp(22px,2.4vw,32px)/1.05 Inter,sans-serif;margin-top:4px}
+.tp-i{display:inline-block;width:22px;height:22px;vertical-align:-5px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tp-i .h{stroke:var(--hot,#FF5A1F)}
+@media(max-width:900px){.tp-tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-tb>div{border-bottom:1px solid var(--tp-ink,var(--ink))}.tp-node,.tp-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-node>div::after{display:none}.tp-bom{min-width:620px}}

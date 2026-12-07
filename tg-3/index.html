@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../system/techpack.css">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"../textile-park/vendor/three.module.min.js"}}</script>
 <script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -129,6 +130,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 </div></section>
 
 <section id="sim" class="band"><div class="wrap">
+<div class="tp-tb"><div class="sn"><small>Sheet</small><b>01 / 05</b></div><div><small>View</small><b>Live 3D</b></div><div><small>Joints</small><b>25 revolute</b></div><div><small>Source</small><b>asimov_1_physics.usd</b></div><div><small>Grippers</small><b>2 × TG-3</b></div><div><small>Rev</small><b>TG-3 · v2</b></div></div>
+
  <div class="sh"><p class="num">00 / Live</p><div><h2 class="rv">MOVE IT YOURSELF</h2><p class="lead rv">The SimReady file ships with the robot's real joint data: <b>25 revolute joints</b>, each with its pivot, axis and limits. This viewer rebuilds the robot from that data, so every slider moves a real joint within its real range, with TG-3 on both wrists.</p></div></div>
  <div class="sim">
   <div class="stage" id="stage"><div class="load" id="load">LOADING 3D · 4 MB</div><span class="hud" id="hud">POSE <b>REST</b></span><span class="hint">DRAG TO ORBIT · SCROLL TO ZOOM</span></div>
@@ -144,6 +147,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 </div></section>
 
 <section id="problem" class="band"><div class="wrap">
+<div class="tp-tb"><div class="sn"><small>Sheet</small><b>02 / 05</b></div><div><small>View</small><b>Interface</b></div><div><small>Flange</small><b>Ø 43 mm</b></div><div><small>Height</small><b>0.61 m</b></div><div><small>Pose</small><b>Elbow 38°</b></div><div><small>Rev</small><b>TG-3 · v2</b></div></div>
+<div class="tp-spec" style="--n:4;margin:0 0 28px"><div><small>Rigid bodies</small><b>26</b></div><div><small>Mass</small><b>35 kg</b></div><div><small>Height</small><b>1.25 m</b></div><div><small>Wrist flange</small><b>Ø 43 mm</b></div></div>
+
  <div class="sh"><p class="num">01 / Problem</p><div><h2 class="rv">A ROBOT WITH NO HANDS</h2><p class="lead rv">The SimReady model is built for simulation: <b>26 rigid bodies, 35 kg, 1.25 m</b>, and every arm ends at a plain wrist flange. Before a gripper could go on, the arm had to be posed: in its zero pose the wrist sits right on top of the thigh.</p></div></div>
  <div class="cols rv">
   <div><b class="k">The interface</b><h3>Ø 43 MM FLANGE</h3><p>Measured off the USD: the wrist flange is about 43 mm across, 0.61 m off the ground. The quick-change plate matches it exactly, so the gripper bolts on with four screws and nothing else changes on the arm.</p></div>
@@ -154,6 +160,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 </div></section>
 
 <section id="gripper" class="band"><div class="wrap">
+<div class="tp-tb"><div class="sn"><small>Sheet</small><b>03 / 05</b></div><div><small>View</small><b>Mechanism</b></div><div><small>Linkage</small><b>Parallel four-bar</b></div><div><small>Links</small><b>32 mm</b></div><div><small>Pins</small><b>Ø 3.8 · 9 mm</b></div><div><small>Rev</small><b>TG-3 · v2</b></div></div>
+
  <div class="sh"><p class="num">02 / Mechanism</p><div><h2 class="rv">A REAL FOUR-BAR, NOT A PROP</h2><p class="lead rv">Version 1 looked like fingers but could not move like them. In v2 every finger is a <b>parallelogram four-bar</b>: two equal 32 mm links on two pins 9 mm apart, top and bottom. As the links swing, the pad block stays upright, so the pads close flat on the part. One angle drives all three fingers, and every render and the 3D viewer use the same model.</p></div></div>
  <div class="mech rv">
   <figure class="fig mfig"><svg id="mech" viewBox="0 0 520 420" role="img" aria-label="Side view of one TG-3 finger: a parallelogram four-bar linkage hanging from the gripper body. Drag the slider to swing it; the pad block stays vertical and the grip diameter updates."></svg>
@@ -161,19 +169,29 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
   <div>
    <label class="jr big"><span>FINGER ANGLE</span><input type="range" id="th" min="-10" max="24" step=".5" value="8"><output id="thv">8°</output></label>
    <div class="kpi"><div><b id="gd">17.0</b><span>mm grip diameter</span></div><div><b id="tr">4.5</b><span>mm pad travel</span></div><div><b>0–37</b><span>mm part range</span></div></div>
-   <ol class="parts">
-    <li><b>01</b><div><h3>Quick-change plate</h3><p>Ø 47 mm, four M3 on a 34 mm circle. Matches the Asimov wrist flange (Ø 43 mm, measured off the USD).</p></div></li>
-    <li><b>02</b><div><h3>Split body</h3><p>56 × 48 × 46 mm. The upper shell holds the motor; the lower carries the three clevises. Side covers on four screws for service.</p></div></li>
-    <li><b>03</b><div><h3>Clevis + pins</h3><p>Ø 3.8 mm steel pins, 9 mm apart, in an amber clevis. Outer link is a pair of side plates; the inner link is one bar that runs between them.</p></div></li>
-    <li><b>04</b><div><h3>Pad block</h3><p>Two more pins keep the block parallel to the body. Silicone pad with six ribs; two screws hold it, so pads are a wear part.</p></div></li>
-    <li><b>05</b><div><h3>2 + 1 layout</h3><p>Two fingers face one, offset ±16.5 mm. The single finger closes between the pair: pinch a panel, wrap a tube, cup a box corner.</p></div></li>
-   </ol>
+   <div class="tp-bom-w"><table class="tp-bom"><thead><tr><th>#</th><th>Part</th><th>Spec</th><th>Why</th></tr></thead><tbody>
+    <tr><td>01</td><td><b><i data-tp-icon="flange"></i> Quick-change plate</b></td><td>Ø 47 mm · 4 × M3 on Ø 34</td><td><span>Matches the Ø 43 mm wrist flange measured off the USD</span></td></tr>
+    <tr><td>02</td><td><b><i data-tp-icon="cube"></i> Split body</b></td><td>56 × 48 × 46 mm</td><td><span>Upper shell holds the motor, lower carries three clevises; side covers on four screws</span></td></tr>
+    <tr><td>03</td><td><b><i data-tp-icon="joint"></i> Clevis + pins</b></td><td>Ø 3.8 mm steel · 9 mm apart</td><td><span>Outer link: a pair of side plates; inner link: one bar between them</span></td></tr>
+    <tr><td>04</td><td><b><i data-tp-icon="hand"></i> Pad block</b></td><td>Silicone · 6 ribs · 2 screws</td><td><span>Two pins keep it parallel; pads are a wear part</span></td></tr>
+    <tr><td>05</td><td><b><i data-tp-icon="link"></i> 2 + 1 layout</b></td><td>Fingers offset ±16.5 mm</td><td><span>Pinch a panel, wrap a tube, cup a box corner</span></td></tr>
+   </tbody></table></div>
   </div>
  </div>
  <figure class="fig rv" style="margin-top:28px"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 v2 on a dark plinth: graphite split body with side covers and screws, amber clevises, three parallel four-bar fingers closed on a 16.5 mm aluminium spool" loading="lazy"><figcaption><b>FIG 2.2</b>Closed at 8° on a 16.5 mm spool: the pads touch the part, the blocks stay vertical</figcaption></figure>
 </div></section>
 
 <section id="process" class="band"><div class="wrap">
+<div class="tp-tb"><div class="sn"><small>Sheet</small><b>04 / 05</b></div><div><small>View</small><b>Process</b></div><div><small>Method</small><b>Python in Blender</b></div><div><small>Check</small><b>Clay → colour</b></div><div><small>Out</small><b>GLB + joints.json</b></div><div><small>Rev</small><b>TG-3 · v2</b></div></div>
+<div class="tp-node" style="--n:6;margin-bottom:28px">
+ <div><i data-tp-icon="data"></i><b>01 Read</b>Asimov 1 USD: 25 joints, flange Ø 43 mm</div>
+ <div><i data-tp-icon="joint"></i><b>02 Pose</b>Elbow 38°, so the fingers clear the legs</div>
+ <div><i data-tp-icon="script"></i><b>03 Script</b>Every gripper part in Python, real mm</div>
+ <div><i data-tp-icon="clay"></i><b>04 Clay</b>Proportion and the four-bar, checked</div>
+ <div><i data-tp-icon="swatch"></i><b>05 CMF</b>Three finishes, CIELAB spec</div>
+ <div><i data-tp-icon="web"></i><b>06 Web</b>GLB + joints.json drive the live viewer</div>
+</div>
+
  <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part has real dimensions and mounts on the measured flange. Shape and the four-bar are checked in clay first; the colour render is the same file, same pose, same angle.</p></div></div>
  <div class="pair rv">
   <figure class="fig"><img src="img/tg_clay.webp" width="1920" height="1200" alt="TG-3 gripper in plain grey clay on a plinth" loading="lazy"><figcaption><b>01</b>Clay: proportion, link lengths, pad position</figcaption></figure>
@@ -182,6 +200,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 </div></section>
 
 <section id="cmf" class="band"><div class="wrap">
+<div class="tp-tb"><div class="sn"><small>Sheet</small><b>05 / 05</b></div><div><small>View</small><b>CMF</b></div><div><small>Finishes</small><b>3</b></div><div><small>Spec</small><b>CIELAB D65</b></div><div><small>Rules</small><b>3</b></div><div><small>Rev</small><b>TG-3 · v2</b></div></div>
+
  <div class="sh"><p class="num">04 / CMF</p><div><h2 class="rv">ONE ROBOT, THREE SHIFTS</h2><p class="lead rv">Three finishes for robot and gripper together. The rule is the same in every one: <b>covers carry the colour, the mechanism stays dark, and the accent marks the interfaces</b> (wrist plate, knuckles), so a technician sees where things come apart.</p></div></div>
  <div class="cw rv">
   <figure class="fig"><img id="cwImg" src="img/full_graphite.webp" width="1920" height="1200" alt="Asimov 1 with TG-3 grippers in the Graphite / Amber finish" loading="lazy"><span class="cwtag" id="cwTag">CW-01 · GRAPHITE / AMBER</span></figure>
@@ -333,5 +353,6 @@ function draw(th){const t=th*Math.PI/180,dx=-L*Math.sin(t),dy=L*Math.cos(t);
  document.getElementById('tr').textContent=(L*Math.sin(t)-L*Math.sin(-10*Math.PI/180)).toFixed(1)}
 const r=document.getElementById('th');r.addEventListener('input',()=>draw(+r.value));draw(+r.value)})();
 </script>
+<script src="../system/techpack.js"></script>
 </body>
 </html>

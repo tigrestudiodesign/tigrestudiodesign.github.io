@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://tigrestudiodesign.github.io/ohm/img/r11/range.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="ohm.css?v=20261201m">
-<link rel="stylesheet" href="../ts/ts-kit.css?v=3"><link rel="stylesheet" href="ohm-paper.css?v=1"><style id="tigre-v3">:root{--ink:#0B0B0C;--paper:#F2EEE6}</style><script src="../ts/ts-kit.js?v=3" defer></script></head>
+<link rel="stylesheet" href="../ts/ts-kit.css?v=3"><link rel="stylesheet" href="../system/techpack.css"><link rel="stylesheet" href="ohm-paper.css?v=1"><style id="tigre-v3">:root{--ink:#0B0B0C;--paper:#F2EEE6}</style><script src="../ts/ts-kit.js?v=3" defer></script></head>
 <body>
 <nav class="nav" aria-label="OHM-01 sections"><div class="wrap">
  <a data-ts-brand href="https://tigrestudiodesign.github.io/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ OHM-01</span></a>
@@ -454,5 +454,13 @@ function land(){if(moved)return;var el=document.getElementById(location.hash.sli
 addEventListener('load',land);if(document.fonts)document.fonts.ready.then(land);setTimeout(land,600)})();</script>
 <script src="../ts/field-kit.js?v=1" defer></script>
 <script src="../system/motion.js" data-auto="full"></script>
+<script>
+/* tech-pack title blocks over every section (Tigre kit) */
+(()=>{const S=[...document.querySelectorAll('section.sec')];const n=S.length;
+ S.forEach((sec,i)=>{const h=sec.querySelector('h2');if(!h)return;const w=sec.querySelector('.wrap')||sec;const d=document.createElement('div');d.className='tp-tb';
+  const cells=[['Sheet',String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')],['View',h.textContent.trim()],['Project','OHM-01'],['Brief','Women\'s puffer high-top'],['Rounds','13'],['Rev','R13 · CMF lab']];
+  d.innerHTML=cells.map(([a,b],k)=>`<div${k?'':' class="sn"'}><small>${a}</small><b>${b}</b></div>`).join('');w.prepend(d)})})();
+</script>
+<style>section.sec .tp-tb{--tp-ink:currentColor;--tp-card:transparent;--tp-muted:currentColor;margin-bottom:28px}section.sec .tp-tb small{opacity:.6}section.sec .tp-tb .sn{background:#FF5A1F;color:#0B0B0C}section.sec .tp-tb .sn small{color:#0B0B0C;opacity:.75}</style>
 </body>
 </html>
