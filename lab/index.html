@@ -181,12 +181,12 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 
 /* 3D draft check */
 .d3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:2px solid var(--ink);background:var(--surface-raised)}
-.d3v{position:relative;background:#0E0F11;min-height:480px;touch-action:none}
+.d3v{position:relative;background:#EDEDEB;min-height:480px;touch-action:none}
 .d3v canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.d3v .hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;color:#cfcac0;pointer-events:none}
-.d3v .leg{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;color:#cfcac0;pointer-events:none}
+.d3v .hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;color:#111214;pointer-events:none}
+.d3v .leg{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;color:#111214;pointer-events:none}
 .d3v .leg i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px}
-.d3v .hint{position:absolute;right:12px;bottom:12px;color:#8d8a84;pointer-events:none}
+.d3v .hint{position:absolute;right:12px;bottom:12px;color:#6b6862;pointer-events:none}
 .d3c{padding:20px 22px;display:flex;flex-direction:column;gap:14px;border-left:2px solid var(--ink)}
 .d3c h3{font-size:26px}.d3c p{font-size:14px;color:var(--ink-muted)}
 .d3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
@@ -970,17 +970,17 @@ async function boot(){
  const {OrbitControls}=await import('../vendor/three/OrbitControls.js');
  const {MeshoptDecoder}=await import('../vendor/three/libs/meshopt_decoder.module.js');
  const {RoomEnvironment}=await import('../vendor/three/RoomEnvironment.js');
- const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NeutralToneMapping;r.toneMappingExposure=1.0;r.setClearColor(0x0E0F11);box.prepend(r.domElement);
+ const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NeutralToneMapping;r.toneMappingExposure=1.0;r.setClearColor(0xEDEDEB);box.prepend(r.domElement);
  const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.005,20);cam.position.set(.42,-.52,.34);cam.up.set(0,0,1);
  const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(.135,0,.02);ctl.enableDamping=true;ctl.minDistance=.18;ctl.maxDistance=1.2;ctl.enablePan=false;
  sc.add(new THREE.HemisphereLight(0xffffff,0x333333,.6));const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(.5,-.6,.9);sc.add(k);
- const grid=new THREE.GridHelper(.6,24,0x2a2c30,0x1c1e21);grid.rotation.x=Math.PI/2;grid.position.set(.135,0,-.012);sc.add(grid);
+ const grid=new THREE.GridHelper(.6,24,0xc9c9c6,0xdcdcd9);grid.rotation.x=Math.PI/2;grid.position.set(.135,0,-.012);sc.add(grid);
  const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
  const info=await (await fetch('3d/mold.json')).json();
  const pl=new THREE.Line(new THREE.BufferGeometry().setFromPoints(info.parting.concat([info.parting[0]]).map(p=>new THREE.Vector3(p[0],p[1],p[2]+.0003))),new THREE.LineBasicMaterial({color:0xFF5A1F}));sc.add(pl);
  const partMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:0});
- const steel=new THREE.MeshStandardMaterial({color:0x9aa1a8,roughness:.32,metalness:.85,transparent:true,opacity:.92,side:THREE.DoubleSide});
+ const steel=new THREE.MeshStandardMaterial({color:0x8c939a,roughness:.3,metalness:.9,transparent:true,opacity:.9,side:THREE.DoubleSide});
  const slideMat=new THREE.MeshStandardMaterial({color:0x6f7882,roughness:.3,metalness:.85,side:THREE.DoubleSide});
  const cache={};const load=u=>cache[u]||(cache[u]=L.loadAsync(u));
  let cur=null,part=null,mold=null,open=0,show='part',var_='sketch';
@@ -1020,7 +1020,7 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=tru
 <script type="module">
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let T=null;const three=async()=>T||(T=await (async()=>{const THREE=await import('../vendor/three/three.module.min.js');const {OrbitControls}=await import('../vendor/three/OrbitControls.js');const {GLTFLoader}=await import('../vendor/three/GLTFLoader.js');const {MeshoptDecoder}=await import('../vendor/three/libs/meshopt_decoder.module.js');const {RoomEnvironment}=await import('../vendor/three/RoomEnvironment.js');return {THREE,OrbitControls,GLTFLoader,MeshoptDecoder,RoomEnvironment}})());
-const stage=(box,THREE,RoomEnvironment,bg=0x0E0F11)=>{const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NeutralToneMapping;r.setClearColor(bg);box.prepend(r.domElement);
+const stage=(box,THREE,RoomEnvironment,bg=0xEDEDEB)=>{const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NeutralToneMapping;r.setClearColor(bg);box.prepend(r.domElement);
  const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.add(new THREE.HemisphereLight(0xffffff,0x333333,.55));const k=new THREE.DirectionalLight(0xffffff,1.5);k.position.set(.4,-.6,.9);sc.add(k);
  const cam=new THREE.PerspectiveCamera(30,1,.005,20);cam.up.set(0,0,1);const rs=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();return {r,sc,cam}};
 const ease=q=>q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
@@ -1042,8 +1042,8 @@ if(fbox)lazy(fbox,async()=>{const {THREE,RoomEnvironment}=await three();const {r
  g.morphAttributes.position=[new THREE.BufferAttribute(new Float32Array(PF),3)];g.morphAttributes.normal=[new THREE.BufferAttribute(new Float32Array(nF),3)];
  const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,side:THREE.DoubleSide}));mesh.morphTargetInfluences=[0];sc.add(mesh);
  const wire=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x000000,wireframe:true,transparent:true,opacity:.05}));wire.morphTargetInfluences=mesh.morphTargetInfluences;sc.add(wire);
- const table=new THREE.Mesh(new THREE.PlaneGeometry(.42,.28),new THREE.MeshStandardMaterial({color:0x1A1C1F,roughness:.9}));table.position.z=-.0015;sc.add(table);
- const grid=new THREE.GridHelper(.42,21,0x33363b,0x24272b);grid.rotation.x=Math.PI/2;grid.position.z=-.001;sc.add(grid);
+ const table=new THREE.Mesh(new THREE.PlaneGeometry(.42,.28),new THREE.MeshStandardMaterial({color:0xF7F7F5,roughness:.95}));table.position.z=-.0015;sc.add(table);
+ const grid=new THREE.GridHelper(.42,21,0xbdbdba,0xd2d2cf);grid.rotation.x=Math.PI/2;grid.position.z=-.001;sc.add(grid);
  const A={p:new THREE.Vector3(.2,-.34,.17),t:new THREE.Vector3(0,0,.035)},B={p:new THREE.Vector3(0,-.16,.64),t:new THREE.Vector3(0,0,0)};
  let k=0,spin=0;const rng=document.getElementById('f3r');
  const set=v=>{k=v;mesh.morphTargetInfluences[0]=v;table.material.opacity=1;const e=v;cam.position.lerpVectors(A.p,B.p,e);const tg=new THREE.Vector3().lerpVectors(A.t,B.t,e);cam.lookAt(tg);
@@ -1062,7 +1062,7 @@ if(fbox)lazy(fbox,async()=>{const {THREE,RoomEnvironment}=await three();const {r
 const bbox=document.getElementById('b3v');
 if(bbox)lazy(bbox,async()=>{const {THREE,OrbitControls,GLTFLoader,MeshoptDecoder,RoomEnvironment}=await three();const {r,sc,cam}=stage(bbox,THREE,RoomEnvironment);
  cam.position.set(.36,-.42,.3);const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(0,0,.01);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=.2;ctl.maxDistance=1.4;
- const grid=new THREE.GridHelper(.8,32,0x2a2c30,0x1c1e21);grid.rotation.x=Math.PI/2;grid.position.z=-.001;sc.add(grid);
+ const grid=new THREE.GridHelper(.8,32,0xc9c9c6,0xdcdcd9);grid.rotation.x=Math.PI/2;grid.position.z=-.001;sc.add(grid);
  const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);const gl=await L.loadAsync('3d/part_flutes.glb');
  gl.scene.updateMatrixWorld(true);let geo=null;gl.scene.traverse(o=>{if(o.isMesh&&!geo){geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld)}});geo.deleteAttribute('color');geo.computeVertexNormals();geo.computeBoundingBox();
  const bb=geo.boundingBox,ctr=new THREE.Vector3();bb.getCenter(ctr);geo.translate(-ctr.x,-ctr.y,-bb.min.z);geo.computeBoundingBox();
