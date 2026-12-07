@@ -940,5 +940,15 @@
    "system/files/*",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "world-logos-3d",
+  "change": "Homepage case for World Logos 3D (first improvement): hero swapped from the flat top view (letterboxed with paper bands) to the lit Americas render; the uneven image pair (square beside 16:10, which left an empty card bottom) is now two matched squares, Colombia and Germany (the most detailed logo, 201 solid parts); new 'Open the full case study' link to full/#world-logos-3d, which the case had no route to; copy tightened with true numbers from the model (100 x 100 cell, solids only, 4,529 tagged parts, 22 UN regions, 18 x 11 grid, 23 parts on average); title block no longer truncates the discipline.",
+  "files": [
+   "index.html",
+   "tools/image_map.json",
+   "data/improve-log.json"
+  ]
  }
 ]
