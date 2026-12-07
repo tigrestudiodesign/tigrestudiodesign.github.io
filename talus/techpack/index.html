@@ -79,18 +79,65 @@ table.bom{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
 .list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;border-top:1px solid var(--ln);padding:10px 0;font-size:14px}.list li b{font:700 11px "JetBrains Mono",monospace;color:var(--hot-t)}
 footer{border-top:1px solid var(--ln);padding:24px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 @media(max-width:900px){.tb{grid-template-columns:repeat(2,1fr)}.tb div{border-bottom:1px solid var(--ink)}.sh,.cover,.ga,.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.spec,.kv{grid-template-columns:1fr 1fr}.node{grid-template-columns:1fr 1fr}.node div::after{display:none}.bomw{overflow-x:auto}.bom{min-width:640px}}
+
+/* sheet 04: the definition, Grasshopper style */
+.gh{display:grid;grid-template-columns:1fr;gap:14px}
+.ghc{position:relative;border:1px solid var(--ln);background:color-mix(in srgb,var(--ink) 4%,var(--card));overflow:auto}
+.ghc svg{display:block;width:100%;min-width:900px;height:auto}
+.ghc .gg rect{fill:color-mix(in srgb,var(--hot) 7%,transparent);stroke:color-mix(in srgb,var(--hot) 45%,transparent);stroke-dasharray:4 3}
+.ghc .gg text{font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;fill:var(--hot-t)}
+.ghc .w{fill:none;stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-width:1.6;transition:stroke .2s,stroke-width .2s}
+.ghc .w.loop{stroke-dasharray:5 4}
+.ghc .w.on{stroke:var(--hot);stroke-width:2.6}
+.ghc .n{cursor:pointer}
+.ghc .n rect.b{fill:var(--card);stroke:var(--ink);stroke-width:1.4;rx:5}
+.ghc .n.sl rect.b{fill:color-mix(in srgb,var(--ink) 8%,var(--card))}
+.ghc .n text{font:600 10.5px Inter,sans-serif;fill:var(--ink)}
+.ghc .n text.v{font:700 10px "JetBrains Mono",monospace;fill:var(--hot-t)}
+.ghc .n circle{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.ghc .n.on rect.b,.ghc .n:focus rect.b{stroke:var(--hot);stroke-width:2.4}
+.ghc .n.dim{opacity:.35}
+.ghc .n:focus{outline:none}
+.ghp{border:1px solid var(--ln);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.ghp .vp{position:relative;background:#E4E4E2;aspect-ratio:16/9;overflow:hidden;border-right:1px solid var(--ln)}
+.ghp .vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.ghp .vp span{position:absolute;left:8px;top:8px;font:700 9.5px "JetBrains Mono",monospace;letter-spacing:.12em;background:#111214;color:#F2EEE6;padding:4px 6px}
+.ghp .tx{padding:18px 22px}.ghp .tx b{display:block;font:900 22px/1.05 Inter,sans-serif;text-transform:uppercase;margin:4px 0 6px}
+.ghp .tx p{margin:0;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.ghp{grid-template-columns:1fr}.ghp .vp{border-right:0;border-bottom:1px solid var(--ln)}}
+
+/* live analysis */
+.lv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.lvc{position:relative;margin:0;border:1px solid var(--ln);background:#F4F4F2;min-height:260px}
+.lvc canvas{display:block;width:100%;height:auto}
+.lvc figcaption{position:absolute;left:10px;bottom:10px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;background:#111214;color:#F2EEE6;padding:6px 8px}
+.lvc figcaption b{color:var(--hot);margin-right:6px}
+.lvc .lg{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;font:700 9.5px "JetBrains Mono",monospace;letter-spacing:.1em;color:#111214}
+.lvc .lg i{display:block;width:120px;height:8px;background:linear-gradient(90deg,#30123b,#4686fb,#1be5b5,#a4fc3c,#fbb938,#e4460a,#7a0403)}
+.lvp{border:1px solid var(--ln);background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.lvp .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lvp button{font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.lvp button[aria-pressed=true]{background:var(--ink);color:var(--pg)}
+.lvp button.go{background:var(--hot);border-color:var(--hot);color:#111214}
+.sl{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:8px;align-items:center;font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sl input{width:100%;accent-color:var(--hot)}.sl output{color:var(--ink);text-align:right}
+.lvp svg{width:100%;height:auto;display:block;border:1px solid var(--ln);background:var(--pg)}
+.lvp svg text{font:600 9.5px "JetBrains Mono",monospace;fill:var(--mut)}
+.lvp .kv{grid-template-columns:1fr 1fr;margin-top:0}
+.lvp .md{font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--hot-t)}
+@media(max-width:900px){.lv{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
  <a class="brand" href="../" aria-label="Back to TALUS"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TALUS <span class="mono mut" style="margin-left:6px">/ TECH PACK</span></a>
- <nav aria-label="Sheets"><a href="#s1"><b>01</b>Cover</a><a href="#s2"><b>02</b>Exploded</a><a href="#s3"><b>03</b>Geometry</a><a href="#s4"><b>04</b>Lattice</a><a href="#s5"><b>05</b>Analysis</a><a href="#s6"><b>06</b>Optimise</a><a href="#s7"><b>07</b>Upper</a><a href="#s8"><b>08</b>CMF</a><a href="#s9"><b>09</b>Test</a></nav>
+ <nav aria-label="Sheets"><a href="#s1"><b>01</b>Cover</a><a href="#s2"><b>02</b>Exploded</a><a href="#s3"><b>03</b>Geometry</a><a href="#sd"><b>04</b>Definition</a><a href="#s4"><b>05</b>Lattice</a><a href="#s5"><b>06</b>Analysis</a><a href="#s6"><b>07</b>Optimise</a><a href="#s7"><b>08</b>Upper</a><a href="#s8"><b>09</b>CMF</a><a href="#s9"><b>10</b>Test</a></nav>
  <button class="tog" id="tog" type="button">Paper / Ink</button>
 </div></header>
 <main class="wrap">
 
 <section class="sheet" id="s1">
- <div class="tb"><div class="sn"><small>Sheet</small><b>01 / 09</b></div><div><small>Style</small><b>TALUS HP-01</b></div><div><small>Season</small><b>Concept · FA27</b></div><div><small>Last</small><b>W8 · 253 mm</b></div><div><small>Designer / Dev</small><b>H. Ortega</b></div><div><small>Rev</small><b>LAB-02 · 12/06/26</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>01 / 10</b></div><div><small>Style</small><b>TALUS HP-01</b></div><div><small>Season</small><b>Concept · FA27</b></div><div><small>Last</small><b>W8 · 253 mm</b></div><div><small>Designer / Dev</small><b>H. Ortega</b></div><div><small>Rev</small><b>LAB-02 · 12/06/26</b></div></div>
  <div class="body">
   <div class="cover">
    <div><p class="mono hot">Advanced concept · women's wet-rock trail · computational midsole</p>
@@ -103,7 +150,7 @@ footer{border-top:1px solid var(--ln);padding:24px 0 40px}footer .wrap{display:f
 </section>
 
 <section class="sheet" id="s2">
- <div class="tb"><div class="sn"><small>Sheet</small><b>02 / 09</b></div><div><small>View</small><b>Exploded · BOM</b></div><div><small>Units</small><b>mm</b></div><div><small>Parts</small><b>10</b></div><div><small>Source</small><b>talus_lab.py</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>02 / 10</b></div><div><small>View</small><b>Exploded · BOM</b></div><div><small>Units</small><b>mm</b></div><div><small>Parts</small><b>10</b></div><div><small>Source</small><b>talus_lab.py</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>Exploded,<br>part by part</h2><p>Lifted in the order a factory builds it. Every part is generated: the upper from the last, the overlays grown as layers on the upper's outer face, the midsole from the plan outline and the bite line. <b>Change the last and every part follows.</b></p></div>
   <figure class="fig"><img src="img/explode.webp" width="2400" height="1500" alt="TALUS exploded: lace and eyelets, tongue, collar roll, TPU cage, heel clip and toe cap, knit upper, gyroid lattice midsole, rubber outsole" loading="lazy"><figcaption><b>FIG 2.1</b>Exploded · Blender Cycles</figcaption></figure>
@@ -123,7 +170,7 @@ footer{border-top:1px solid var(--ln);padding:24px 0 40px}footer .wrap{display:f
 </section>
 
 <section class="sheet" id="s3">
- <div class="tb"><div class="sn"><small>Sheet</small><b>03 / 09</b></div><div><small>View</small><b>Geometry</b></div><div><small>Method</small><b>SDF + loft</b></div><div><small>Upper</small><b>Offset 1.8 mm</b></div><div><small>Mesh</small><b>365k faces</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>03 / 10</b></div><div><small>View</small><b>Geometry</b></div><div><small>Method</small><b>SDF + loft</b></div><div><small>Upper</small><b>Offset 1.8 mm</b></div><div><small>Mesh</small><b>365k faces</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>Built from<br>the last</h2><p>The upper is an offset shell of the women's W8 last volume, cut at a low collar and seated on the bite line, so it can't float off the midsole. The knit is displaced on the surface along two crossing flow fields. <b>Drag the line: control mesh on the left, finished upper on the right.</b></p></div>
   <div class="cmp" id="cmp"><img src="img/side_wire.webp" alt="TALUS side view as a red wireframe control mesh" loading="lazy"><div class="b"><img src="img/side_gyroid_ember.webp" alt="TALUS side view rendered" loading="lazy"></div><div class="h" id="cmph"><i></i></div></div>
@@ -139,51 +186,92 @@ footer{border-top:1px solid var(--ln);padding:24px 0 40px}footer .wrap{display:f
  </div>
 </section>
 
+<section class="sheet" id="sd">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>04 / 10</b></div><div><small>View</small><b>Definition</b></div><div><small>Style</small><b>Grasshopper graph</b></div><div><small>Nodes</small><b id="ghN">–</b></div><div><small>Source</small><b>talus_lab.py</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>One definition,<br>every part</h2><p>The whole shoe as a Grasshopper-style graph: sliders on the left, geometry on the right, the optimiser looping back into the lattice sliders. The values are the real ones from this build. <b>Hover or tap a node: the wires it drives light up and the viewport shows what it makes.</b></p></div>
+  <div class="gh">
+   <div class="ghc"><svg id="ghSvg" viewBox="0 0 1270 640" role="img" aria-label="Node graph of the TALUS definition"></svg></div>
+   <div class="ghp"><div class="vp"><img id="ghImg" src="img/side_wire.webp" alt="" loading="lazy"><span id="ghVp">VIEWPORT · PERSPECTIVE</span></div>
+    <div class="tx"><span class="mono hot" id="ghK">Pick a node</span><b id="ghT">Last → shoe</b><p id="ghD">Each node is one step of tools/talus_lab.py. Change a slider and everything downstream rebuilds: the upper, the overlays, the lattice and the renders.</p></div></div>
+  </div>
+  <p class="note">Python here, but every node has a Grasshopper twin: Loft · Mesh SDF (Dendro / Axolotl) · Offset · Trim · Weaverbird displacement · Galapagos. The graph is a map of the code, drawn by the page.</p>
+ </div>
+</section>
+
 <section class="sheet" id="s4">
- <div class="tb"><div class="sn"><small>Sheet</small><b>04 / 09</b></div><div><small>View</small><b>Midsole lattice</b></div><div><small>Variants</small><b>3</b></div><div><small>Grading</small><b>Stride pressure</b></div><div><small>Print</small><b>TPU ~70A</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>05 / 10</b></div><div><small>View</small><b>Midsole lattice</b></div><div><small>Variants</small><b>3</b></div><div><small>Grading</small><b>Stride pressure</b></div><div><small>Print</small><b>TPU ~70A</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>Three ways<br>to fill a midsole</h2><p>Each lattice is a field: a <b>gyroid</b> minimal surface, <b>BCC</b> struts with nodes, and an organic <b>Voronoi</b> strut foam. The midsole is that field clipped by the bite line and rocker, capped by a footbed and an outsole carrier, with a solid rim that wraps the upper.</p></div>
-  <figure class="fig"><img src="img/specimens.webp" width="1920" height="1080" alt="Three ivory lattice specimens: gyroid, BCC struts and Voronoi foam" loading="lazy"><figcaption><b>FIG 4.1</b>Specimens · gyroid · BCC · Voronoi</figcaption></figure>
+  <figure class="fig"><img src="img/specimens.webp" width="1920" height="1080" alt="Three ivory lattice specimens: gyroid, BCC struts and Voronoi foam" loading="lazy"><figcaption><b>FIG 5.1</b>Specimens · gyroid · BCC · Voronoi</figcaption></figure>
   <div class="tabs" id="latTabs" style="margin-top:18px"><button type="button" data-k="gyroid" aria-pressed="true">Gyroid · optimised</button><button type="button" data-k="voronoi" aria-pressed="false">Voronoi strut</button><button type="button" data-k="bcc" aria-pressed="false">BCC strut</button></div>
-  <div class="g2"><figure class="fig"><img id="latMid" src="img/mid_gyroid.webp" width="1600" height="1000" alt="Gyroid lattice midsole" loading="lazy"><figcaption id="latCap"><b>FIG 4.2</b>Midsole · gyroid</figcaption></figure>
-   <figure class="fig"><img id="latShoe" src="img/hero_gyroid_ember.webp" width="2000" height="1250" alt="Full shoe" loading="lazy"><figcaption id="latCap2"><b>FIG 4.3</b>On the shoe</figcaption></figure></div>
+  <div class="g2"><figure class="fig"><img id="latMid" src="img/mid_gyroid.webp" width="1600" height="1000" alt="Gyroid lattice midsole" loading="lazy"><figcaption id="latCap"><b>FIG 5.2</b>Midsole · gyroid</figcaption></figure>
+   <figure class="fig"><img id="latShoe" src="img/hero_gyroid_ember.webp" width="2000" height="1250" alt="Full shoe" loading="lazy"><figcaption id="latCap2"><b>FIG 5.3</b>On the shoe</figcaption></figure></div>
   <div class="kv" id="latKv"></div>
  </div>
 </section>
 
 <section class="sheet" id="s5">
- <div class="tb"><div class="sn"><small>Sheet</small><b>05 / 09</b></div><div><small>View</small><b>Analysis</b></div><div><small>Load</small><b>2.5 × BW · 60 kg</b></div><div><small>Samples</small><b>69</b></div><div><small>Model</small><b>Gibson–Ashby</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>06 / 10</b></div><div><small>View</small><b>Analysis</b></div><div><small>Load</small><b>2.5 × BW · 60 kg</b></div><div><small>Samples</small><b>69</b></div><div><small>Model</small><b>Gibson–Ashby</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>Where she<br>loads the shoe</h2><p>The outsole's stride-pressure samples become a continuous field. That field sets the lattice wall: thin where the foot barely loads, thick under the heel strike and the ball. <b>The heat map is the wall thickness the field asks for, painted on the real midsole.</b></p></div>
-  <figure class="fig"><img src="img/pressure_dots.webp" width="2032" height="871" alt="Plan view of the outsole outline with control points and a dot grid coloured by stride pressure" loading="lazy"><figcaption><b>FIG 5.1</b>Pressure field · plan</figcaption></figure>
-  <figure class="fig" style="margin-top:14px"><img src="img/heat_gyroid.webp" width="2000" height="1250" alt="The gyroid midsole coloured blue to red by the wall thickness the pressure field assigns" loading="lazy"><figcaption><b>FIG 5.2</b>Graded wall · blue thin → red thick</figcaption></figure>
+  <div class="lv">
+   <figure class="lvc"><canvas id="prCv" width="1400" height="860" aria-label="Live plan view of the stride pressure field as a dot grid"></canvas><span class="lg">LOW<i></i>HIGH</span><figcaption><b>FIG 6.1</b><span id="prCap">Pressure field · peak envelope</span></figcaption></figure>
+   <div class="lvp">
+    <span class="md" id="prMd">Peak envelope · all 69 samples</span>
+    <svg id="grfSvg" viewBox="0 0 360 120" aria-label="Ground reaction force over the stance phase"></svg>
+    <div class="row"><button type="button" class="go" id="prPlay">▶ Play the stride</button><button type="button" id="prEnv" aria-pressed="true">Peak envelope</button></div>
+    <label class="sl"><span>Stance</span><input type="range" id="prPh" min="0" max="100" value="50"><output id="prPhV">50 %</output></label>
+    <label class="sl"><span>Field σ</span><input type="range" id="prSig" min="6" max="30" value="16"><output id="prSigV">16 mm</output></label>
+    <div class="kv" id="prKv"></div>
+    <p class="note" style="margin:0">Each lug is a sample; a Gaussian of radius σ turns 69 samples into a field. Small σ: spotty, every lug its own island. Big σ: one blur. 16 mm is about one lug pitch.</p>
+   </div>
+  </div>
+  <figure class="fig" style="margin-top:14px"><img src="img/heat_gyroid.webp" width="2000" height="1250" alt="The gyroid midsole coloured blue to red by the wall thickness the pressure field assigns" loading="lazy"><figcaption><b>FIG 6.2</b>Graded wall · blue thin → red thick</figcaption></figure>
  </div>
 </section>
 
 <section class="sheet" id="s6">
- <div class="tb"><div class="sn"><small>Sheet</small><b>06 / 09</b></div><div><small>View</small><b>Optimisation</b></div><div><small>Method</small><b>Genetic algorithm</b></div><div><small>Population</small><b>32 × 60 gen</b></div><div><small>Genes</small><b>4</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>07 / 10</b></div><div><small>View</small><b>Optimisation</b></div><div><small>Method</small><b>Genetic algorithm</b></div><div><small>Population</small><b>32 × 60 gen</b></div><div><small>Genes</small><b>4</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>Evolved for<br>an even feel</h2><p>A Galapagos-style search over four genes: cell size, wall at zero load, wall at peak load, and the grading curve. Each design is scored on mass, on how many midsole columns land in a 10–16 % strain band under peak stance, and on printable walls. <b>Scrub the generations.</b></p></div>
   <div class="ga"><div><svg id="gaSvg" viewBox="0 0 720 360" role="img" aria-label="Fitness of every design per generation, with the best and median lines"></svg>
     <label class="ctl mono"><span>Gen</span><input type="range" id="gaGen" min="0" max="60" value="60"><span id="gaGenV">60</span></label></div>
    <div><div class="kv" style="grid-template-columns:1fr 1fr" id="gaKv"></div>
     <ol class="list" style="margin-top:14px" id="gaGenes"></ol></div></div>
-  <figure class="fig" style="margin-top:18px"><img src="img/ga_gens.webp" width="2400" height="1080" alt="Six plan maps of strain under peak load for generations 0 to 60, evening out from blue and red patches to an even field" loading="lazy"><figcaption><b>FIG 6.2</b>Strain per column · gen 0 → 60</figcaption></figure>
-  <p class="note">A screening model to rank designs (relative density from the actual lattice field, E = 0.9 · Es · ρ², Es 6 MPa), not FEA. Next step: validate the winner in Karamba3D / Abaqus and with printed coupons.</p>
+  <div class="lv" style="margin-top:18px">
+   <figure class="lvc"><canvas id="stCv" width="1400" height="860" aria-label="Live plan map of strain per midsole column"></canvas><span class="lg">0 %<i></i>30 %</span><figcaption><b>FIG 7.2</b><span id="stCap">Strain per column · gen 60</span></figcaption></figure>
+   <div class="lvp">
+    <span class="md" id="stMd">Following the GA · gen 60</span>
+    <label class="sl"><span>Cell</span><input type="range" id="gCell" min="7" max="18" step=".01"><output></output></label>
+    <label class="sl"><span>Wall t₀</span><input type="range" id="gT0" min=".10" max="1.0" step=".005"><output></output></label>
+    <label class="sl"><span>Wall t₁</span><input type="range" id="gT1" min=".30" max="1.45" step=".005"><output></output></label>
+    <label class="sl"><span>Grading γ</span><input type="range" id="gGam" min=".4" max="3" step=".01"><output></output></label>
+    <label class="sl"><span>Runner</span><input type="range" id="gBw" min="45" max="95" step="1" value="60"><output></output></label>
+    <div class="row"><button type="button" class="go" id="gBest">GA best</button><button type="button" id="gZero">Gen 0</button><button type="button" id="gEvo">▶ Replay evolution</button></div>
+    <svg id="stHist" viewBox="0 0 360 110" aria-label="Histogram of strain per column with the comfort band"></svg>
+    <div class="kv" id="stKv"></div>
+   </div>
+  </div>
+  <p class="note">A screening model to rank designs (relative density from the actual lattice field, E = 0.9 · Es · ρ², Es 6 MPa), not FEA. The live map re-runs it in your browser, calibrated on the final lattice, so early generations score a little differently than the GA’s own record above. Next step: validate the winner in Karamba3D / Abaqus and with printed coupons.</p>
  </div>
 </section>
 
 <section class="sheet" id="s7">
- <div class="tb"><div class="sn"><small>Sheet</small><b>07 / 09</b></div><div><small>View</small><b>Upper</b></div><div><small>Knit</small><b>Diamond 3D</b></div><div><small>Cage</small><b>2 fans · 7 cables</b></div><div><small>Overlays</small><b>Clip · cap</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>08 / 10</b></div><div><small>View</small><b>Upper</b></div><div><small>Knit</small><b>Diamond 3D</b></div><div><small>Cage</small><b>2 fans · 7 cables</b></div><div><small>Overlays</small><b>Clip · cap</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>A cage that<br>does the work</h2><p>Each eyelet anchors a TPU cable; the cables fan down to two hub pads on the bite line, one under the midfoot and one under the ball, so lacing pulls the foot onto the platform where it loads. The knit ribs are deepest at the heel and base, where they lock the foot, and fade to smooth over the vamp. The heel clip and toe cap are layers grown on the knit's outer face, trimmed at the bite line.</p></div>
-  <div class="g2"><figure class="fig"><img src="img/macro.webp" width="1400" height="875" alt="Close-up of the ivory rim cupping the knit, over gyroid walls that thicken from the midfoot toward the forefoot" loading="lazy"><figcaption><b>FIG 7.1</b>Rim over the knit · graded gyroid wall</figcaption></figure>
-   <figure class="fig"><img src="img/back_gyroid_ember.webp" width="2000" height="1250" alt="Rear three-quarter: heel clip, collar and pull loop" loading="lazy"><figcaption><b>FIG 7.2</b>Heel clip · collar</figcaption></figure></div>
+  <div class="g2"><figure class="fig"><img src="img/macro.webp" width="1400" height="875" alt="Close-up of the ivory rim cupping the knit, over gyroid walls that thicken from the midfoot toward the forefoot" loading="lazy"><figcaption><b>FIG 8.1</b>Rim over the knit · graded gyroid wall</figcaption></figure>
+   <figure class="fig"><img src="img/back_gyroid_ember.webp" width="2000" height="1250" alt="Rear three-quarter: heel clip, collar and pull loop" loading="lazy"><figcaption><b>FIG 8.2</b>Heel clip · collar</figcaption></figure></div>
+  <div class="g2" style="margin-top:14px;align-items:start"><figure class="fig" style="background:#F4F4F2"><img src="img/knit_map.webp" width="1593" height="1388" alt="The knit upper flattened from its top centre line into lateral and medial wings, coloured blue to red by engineered rib depth, with the TPU overlays in black, eyelets as circles and the four cable hubs as orange squares" loading="lazy"><figcaption><b>FIG 8.3</b>Knit map · flat · rib depth</figcaption></figure>
+   <div><figure class="fig"><img src="img/rib_3d.webp" width="2000" height="1250" alt="The upper in 3D coloured by the same rib-depth map: deepest ribs at the heel and the base, flat under the cage, clip and cap" loading="lazy"><figcaption><b>FIG 8.4</b>Rib depth · on the last</figcaption></figure>
+   <p class="note" style="margin-top:12px">The flat is what a knitting machine needs: every course knows how deep its rib is and where the TPU will sit, so the knit stays flat under the cage, clip and cap. Flattened by unrolling each 1 mm section from the top centre line; a production flat would be checked with Rhino Squish or a knit CAD. Ribs: deepest low and at the heel to lock the foot, fading to smooth over the vamp.</p></div></div>
+
  </div>
 </section>
 
 <section class="sheet" id="s8">
- <div class="tb"><div class="sn"><small>Sheet</small><b>08 / 09</b></div><div><small>View</small><b>CMF</b></div><div><small>Colourways</small><b>3</b></div><div><small>Upper finishes</small><b>Knit · ripstop</b></div><div><small>Midsoles</small><b>3</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>09 / 10</b></div><div><small>View</small><b>CMF</b></div><div><small>Colourways</small><b>3</b></div><div><small>Upper finishes</small><b>Knit · ripstop</b></div><div><small>Midsoles</small><b>3</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>One model,<br>three builds</h2><p>Each build pairs a lattice with an upper finish. Same last, same bite line, same geometry: only the field and the material change.</p></div>
   <div class="g3">
@@ -195,7 +283,7 @@ footer{border-top:1px solid var(--ln);padding:24px 0 40px}footer .wrap{display:f
 </section>
 
 <section class="sheet" id="s9">
- <div class="tb"><div class="sn"><small>Sheet</small><b>09 / 09</b></div><div><small>View</small><b>Test plan</b></div><div><small>Status</small><b>Concept</b></div><div><small>Next</small><b>Coupons</b></div><div><small>Owner</small><b>H. Ortega</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="tb"><div class="sn"><small>Sheet</small><b>10 / 10</b></div><div><small>View</small><b>Test plan</b></div><div><small>Status</small><b>Concept</b></div><div><small>Next</small><b>Coupons</b></div><div><small>Owner</small><b>H. Ortega</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
  <div class="body">
   <div class="sh"><h2>What I'd<br>prove first</h2><p>The geometry is a script, so every test result changes a number, not a drawing.</p></div>
   <ol class="list">
@@ -224,7 +312,7 @@ const LAT={gyroid:{shoe:'hero_gyroid_ember',n:'Gyroid · optimised',kv:[['13.4',
  bcc:{shoe:'hero_bcc_bone',n:'BCC strut',kv:[['11','mm cell'],['0.8→1.7','strut radius mm'],['32%','relative density'],['Nodes','smooth-union joints']]}};
 const kv=D.getElementById('latKv');
 function lat(k){const L=LAT[k];D.getElementById('latMid').src='img/mid_'+k+'.webp';D.getElementById('latShoe').src='img/'+L.shoe+'.webp';
- D.getElementById('latCap').innerHTML='<b>FIG 4.2</b>Midsole · '+L.n;kv.innerHTML=L.kv.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ D.getElementById('latCap').innerHTML='<b>FIG 5.2</b>Midsole · '+L.n;kv.innerHTML=L.kv.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  D.querySelectorAll('#latTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 D.getElementById('latTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lat(b.dataset.k)});lat('gyroid');
 // GA chart from the real run
@@ -246,6 +334,141 @@ fetch('../lab/ga.json').then(r=>r.json()).then(G=>{const H=G.history,S=D.getElem
   dots.querySelectorAll('circle').forEach(c=>c.setAttribute('fill-opacity',+c.dataset.g===g?.95:.18))}
  inp.addEventListener('input',()=>show(+inp.value));show(H.length-1)});
 })();
+</script>
+<script>
+(()=>{const S=document.getElementById('ghSvg');if(!S)return;const NS='http://www.w3.org/2000/svg';
+const E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+// [id, x, y, title, value or '', inputs, kind, viewport image, description]
+const N=[
+ ['last',20,40,'Last · W8','38 sections',[],'sl','side_wire','The women\'s W8 last as 38 sections: width, height, centre line and bottom. Everything starts here.'],
+ ['fl',20,104,'Flare inset','8.0 mm',[],'sl','side_gyroid_ember','How far inside the platform edge the knit lands. LAB-01 had none: the knit pushed through the rim.'],
+ ['off',20,152,'Offset · wall','1.8 · 1.6 mm',[],'sl','side_wire','Shell offset from the last and the knit wall thickness.'],
+ ['eye',20,214,'Eyelets','7 per side',[],'sl','hero_gyroid_ember','Seven eyelet points per side: the cable fans start here.'],
+ ['stride',20,300,'Stride samples','69 lugs',[],'sl','pressure_dots','Sixty-nine outsole lug positions with their share of the stride load.'],
+ ['sig',20,352,'σ field','16 mm',[],'sl','pressure_dots','Blur radius that turns 69 samples into a continuous pressure field.'],
+ ['cell',20,430,'Cell','13.37 mm',[],'sl','mid_gyroid','Gyroid cell size. Set by the optimiser, not by hand.'],
+ ['t0',20,478,'t₀ · t₁','0.226 · 0.987',[],'sl','heat_gyroid','Gyroid wall at zero load and at peak load. Set by the optimiser.'],
+ ['gam',20,526,'γ grading','1.01',[],'sl','heat_gyroid','How the wall follows pressure between t₀ and t₁: 1 is linear.'],
+ ['sec',230,40,'Superellipse sections','',['last'],'','side_wire','Each section becomes a superellipse; a round R27 heel cap closes the back.'],
+ ['sdf',420,70,'Volume SDF','',['sec','fl'],'','side_wire','A signed-distance volume of the last, pulled onto the flare line in the last 16 mm above the bite.'],
+ ['shell',600,90,'Offset shell','',['sdf','off'],'','side_wire','The knit is the band between 1.8 and 3.4 mm outside the last.'],
+ ['trim',780,90,'Trim · bite − 1.2 · collar','',['shell'],'','side_gyroid_ember','Cut at the bite line and at a 44–64 mm collar.'],
+ ['knit',950,60,'Knit displace','diamond 3D',['trim'],'','macro','Two crossing flow fields push the diamond ribs out; they fade to flat under every overlay.'],
+ ['fan',420,214,'Cable fans → 2 hubs','',['eye'],'','hero_gyroid_ember','Seven cables per side converge on two hub pads on the bite line: midfoot and ball.'],
+ ['ovl',780,190,'Layer volumes','clip · cap · cage',['fan','trim'],'','back_gyroid_ember','Heel clip, toe cap and cage grown as their own volumes on the knit\'s outer face, so edges are smooth.'],
+ ['field',230,320,'Gaussian field','',['stride','sig'],'','pressure_dots','Where she loads the shoe: heel strike, first and fifth metatarsal, hallux.'],
+ ['grade',420,420,'Wall grade','t₀+Δt·Pᵞ',['field','t0','gam'],'','heat_gyroid','Every point gets a wall thickness from the pressure at that point.'],
+ ['gyr',600,440,'Gyroid |g| − t','',['grade','cell'],'','mid_gyroid','The gyroid minimal surface thickened by the graded wall: a sheet lattice, no struts.'],
+ ['clip',780,440,'Clip · rim · plates','',['gyr'],'','mid_gyroid','Clipped to the outline and rocker, capped by a footbed, an outsole carrier and the rim that cups the knit.'],
+ ['mc',950,440,'Marching cubes','0.5 mm',['clip'],'','mid_gyroid','Meshed at a 0.5 mm voxel so every 0.96 mm wall survives.'],
+ ['ga',420,560,'Galapagos-style GA','32 × 60',['fit'],'','ga_gens','Thirty-two genomes, sixty generations: blend crossover, mutation, two elites.'],
+ ['fit',230,560,'Fitness','mass + band + print',['field','grade'],'','ga_gens','Gibson–Ashby E = 0.9·Es·ρ²; strain per column under 2.5× body weight; target 10–16 %; walls ≥ 0.9 mm.'],
+ ['out',1108,250,'Cycles render','',['knit','ovl','mc'],'','hero_gyroid_ember','Everything above, rendered: the same geometry feeds the tech pack, the site and the Vizcom pack.']];
+const LOOP=[['ga','cell'],['ga','t0'],['ga','gam']];
+const W=150,H=40,ix={};N.forEach(n=>ix[n[0]]=n);
+const gr=[['UPPER',210,22,900,148],['OVERLAYS',400,180,560,74],['MIDSOLE FIELD',210,300,900,190],['OPTIMISER',210,505,400,112]];
+const G=E('g',{},S);gr.forEach(([t,x,y,w,h])=>{const g=E('g',{class:'gg'},G);E('rect',{x,y,width:w,height:h,rx:8},g);E('text',{x:x+10,y:y+16},g).textContent=t});
+const WG=E('g',{},S),NG=E('g',{},S);const wires=[];
+const wire=(a,b,i,n,loop)=>{const A=ix[a],B=ix[b];const x1=A[1]+W,y1=A[2]+H/2,x2=B[1],y2=B[2]+H/2*(n>1?(.5+i)/n*2:1);
+ const dx=Math.max(40,Math.abs(x2-x1)/2);const d=loop?`M${x1} ${y1} C ${x1+60} ${y1+70}, ${x2-80} ${y2+90}, ${x2} ${y2}`:`M${x1} ${y1} C ${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`;
+ const p=E('path',{d,class:'w'+(loop?' loop':'')},WG);wires.push({a,b,p})};
+N.forEach(n=>n[5].forEach((a,i)=>wire(a,n[0],i,n[5].length,a==='fit'&&n[0]==='ga'?0:0)));LOOP.forEach(([a,b])=>wire(a,b,0,1,1));
+const els={};N.forEach(n=>{const [id,x,y,t,v,ins,k]=n;const g=E('g',{class:'n'+(k?' '+k:''),transform:`translate(${x},${y})`,tabindex:0,role:'button','aria-label':t},NG);
+ E('rect',{class:'b',width:W,height:H},g);E('text',{x:10,y:v?16:24},g).textContent=t;if(v)E('text',{x:10,y:31,class:'v'},g).textContent=v;
+ if(ins.length||k!=='sl')for(let i=0;i<Math.max(1,ins.length);i++)E('circle',{cx:0,cy:H/2*(ins.length>1?(.5+i)/ins.length*2:1),r:3.5},g);
+ E('circle',{cx:W,cy:H/2,r:3.5},g);els[id]=g});
+document.getElementById('ghN').textContent=N.length;
+const down=id=>{const s=new Set([id]);let ch=1;while(ch){ch=0;wires.forEach(w=>{if(s.has(w.a)&&!s.has(w.b)&&!LOOP.some(l=>l[0]===w.a&&l[1]===w.b)){s.add(w.b);ch=1}})}return s};
+const up=id=>{const s=new Set([id]);let ch=1;while(ch){ch=0;wires.forEach(w=>{if(s.has(w.b)&&!s.has(w.a)&&!LOOP.some(l=>l[0]===w.a&&l[1]===w.b)){s.add(w.a);ch=1}})}return s};
+const img=document.getElementById('ghImg');let want='',tm=0;
+const pick=id=>{const d=down(id),u=up(id),all=new Set([...d,...u]);
+ Object.entries(els).forEach(([k,g])=>{g.classList.toggle('on',k===id);g.classList.toggle('dim',!all.has(k))});
+ wires.forEach(w=>w.p.classList.toggle('on',(d.has(w.a)&&d.has(w.b))||(u.has(w.a)&&u.has(w.b))||(id==='ga'&&w.a==='ga')));
+ const n=ix[id];document.getElementById('ghK').textContent=(n[6]==='sl'?'Slider · ':'Component · ')+(n[4]||'geometry');document.getElementById('ghT').textContent=n[3];document.getElementById('ghD').textContent=n[8];
+ want='img/'+n[7]+'.webp';clearTimeout(tm);tm=setTimeout(()=>{if(img.src.endsWith(want)){img.style.opacity=1;return}img.style.opacity=0;setTimeout(()=>{img.onload=()=>img.style.opacity=1;img.src=want},160)},90)
+ document.getElementById('ghVp').textContent='VIEWPORT · '+n[3].toUpperCase()};
+Object.entries(els).forEach(([k,g])=>{g.addEventListener('pointerenter',()=>pick(k));g.addEventListener('focus',()=>pick(k));g.addEventListener('click',()=>pick(k))});
+})();
+</script>
+<script>
+/* live analysis: pressure through the stride (sheet 06) and strain per column (sheet 07), same model as tools/talus_opt.py */
+(()=>{const D=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const turbo=x=>{x=Math.max(0,Math.min(1,x));const r=.13572138+x*(4.6153926+x*(-42.66032258+x*(132.13108234+x*(-152.94239396+x*59.28637943)))),g=.09140261+x*(2.19418839+x*(4.84296658+x*(-14.18503333+x*(4.27729857+x*2.82956604)))),b=.1066733+x*(12.64194608+x*(-60.58204836+x*(110.36276771+x*(-89.90310912+x*27.34824973))));return `rgb(${Math.round(255*Math.max(0,Math.min(1,r)))},${Math.round(255*Math.max(0,Math.min(1,g)))},${Math.round(255*Math.max(0,Math.min(1,b)))})`};
+const NS='http://www.w3.org/2000/svg',el=(p,t,a)=>{const e=D.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+fetch('../lab/field.json').then(r=>r.json()).then(J=>{
+ const nx=J.nx,ny=J.ny,N=nx*ny,res=J.res,x0=J.x0,y0=J.y0;
+ const M=new Uint8Array(N),P=new Float32Array(N),R=new Float32Array(N),HC=new Float32Array(N);
+ for(let i=0;i<N;i++){M[i]=J.mask[i]==='1'?1:0;P[i]=J.P[i]/255;R[i]=J.r[i]/100;HC[i]=J.hc[i]}
+ const L=J.lugs,O=J.outline,vmin=Math.min(...L.map(l=>l[2])),vmax=Math.max(...L.map(l=>l[2]));
+ // plan -> canvas mapping (x right, y up), shared by both maps
+ const X0=-14,X1=284,Y0=-70,Y1=66;
+ const map=(cv)=>{const W=cv.width,H=cv.height,s=Math.min(W/(X1-X0),H/(Y1-Y0)),ox=(W-(X1-X0)*s)/2,oy=(H-(Y1-Y0)*s)/2;return {s,X:x=>ox+(x-X0)*s,Y:y=>H-oy-(y-Y0)*s}};
+ const outline=(c,m,pts)=>{c.beginPath();O.forEach((p,i)=>i?c.lineTo(m.X(p[0]),m.Y(p[1])):c.moveTo(m.X(p[0]),m.Y(p[1])));c.closePath();c.strokeStyle='#111214';c.lineWidth=2.2;c.stroke();
+  if(pts){c.setLineDash([3,4]);c.lineWidth=1;c.beginPath();const C=O.filter((p,i)=>i%3===0);C.forEach((p,i)=>i?c.lineTo(m.X(p[0]),m.Y(p[1]*1.08)):c.moveTo(m.X(p[0]),m.Y(p[1]*1.08)));c.closePath();c.stroke();c.setLineDash([]);
+   C.forEach(p=>{c.beginPath();c.arc(m.X(p[0]),m.Y(p[1]*1.08),5,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=1.4;c.stroke()})}};
+ /* ---------- sheet 06: pressure through the stride ---------- */
+ const pc=D.getElementById('prCv');if(pc){const c=pc.getContext('2d'),m=map(pc);
+  // dot grid inside the outline
+  const path=new Path2D();O.forEach((p,i)=>i?path.lineTo(m.X(p[0]),m.Y(p[1])):path.moveTo(m.X(p[0]),m.Y(p[1])));path.closePath();
+  const G=[];for(let x=4;x<272;x+=4.2)for(let y=-52;y<50;y+=4.2)if(c.isPointInPath(path,m.X(x),m.Y(y)))G.push([x,y]);
+  const grf=f=>.25+2.25*Math.exp(-(((f-.24)/.13)**2))+2.35*Math.exp(-(((f-.72)/.15)**2))-.35*Math.exp(-(((f-.48)/.1)**2));   // body weights, double hump
+  const GM=2.5;let env=true,ph=.5,sig=16;
+  const field=(x,y)=>{let sw=0,sv=0;const xc=24+214*ph;for(const l of L){const d=(x-l[0])**2+(y-l[1])**2,w=Math.exp(-d/(2*sig*sig));const v=env?l[2]:l[2]*Math.exp(-(((l[0]-xc)/46)**2));sw+=w;sv+=w*v}
+   const p=(sv/(sw+1e-6)-vmin)/(vmax-vmin);return Math.max(0,Math.min(1,env?p:p*grf(ph)/GM*1.6))};
+  const gs=D.getElementById('grfSvg');const gx=f=>20+330*f,gy=v=>100-v/2.7*86;
+  for(let i=0;i<=2;i++){el(gs,'line',{x1:20,x2:350,y1:gy(i*1.25),y2:gy(i*1.25),stroke:'currentColor','stroke-opacity':.12});el(gs,'text',{x:2,y:gy(i*1.25)+3}).textContent=(i*1.25).toFixed(1)}
+  let dd='';for(let i=0;i<=100;i++){const f=i/100;dd+=(i?'L':'M')+gx(f)+' '+gy(grf(f))}el(gs,'path',{d:dd,fill:'none',stroke:'#FF5A1F','stroke-width':2.2});
+  el(gs,'text',{x:22,y:116}).textContent='HEEL STRIKE';el(gs,'text',{x:350,y:116,'text-anchor':'end'}).textContent='TOE-OFF';el(gs,'text',{x:350,y:12,'text-anchor':'end'}).textContent='GROUND FORCE · × BODY WEIGHT';
+  const mk=el(gs,'line',{y1:8,y2:100,stroke:'#111214','stroke-width':1}),md=el(gs,'circle',{r:4.5,fill:'#FF5A1F',stroke:'#111214','stroke-width':1.5});
+  const kv=D.getElementById('prKv'),cap=D.getElementById('prCap'),mdl=D.getElementById('prMd');
+  function draw(){c.fillStyle='#F4F4F2';c.fillRect(0,0,pc.width,pc.height);let sx=0,sp=0,area=0,pk=0,pkx=0;
+   for(const [x,y] of G){const p=field(x,y);sx+=x*p;sp+=p;if(p>.25)area++;if(p>pk){pk=p;pkx=x}
+    const ang=(20*Math.sin(x/40)+35*(p-.5))*Math.PI/180;c.save();c.translate(m.X(x),m.Y(y));c.rotate(-ang);c.beginPath();c.ellipse(0,0,m.s*(.6+1.6*p),m.s*(.35+.5*p),0,0,7);c.fillStyle=turbo(.08+.9*p);c.fill();c.restore()}
+   outline(c,m,true);c.font='600 15px JetBrains Mono, monospace';c.fillStyle='#666';c.fillText('HEEL',m.X(-10),m.Y(-58));c.fillText('TOE',m.X(258),m.Y(-58));
+   if(!env){const xc=sx/sp;c.strokeStyle='#FF5A1F';c.lineWidth=2;c.setLineDash([6,5]);c.beginPath();c.moveTo(m.X(xc),m.Y(56));c.lineTo(m.X(xc),m.Y(-56));c.stroke();c.setLineDash([]);c.fillStyle='#C2410C';c.fillText('LOAD CENTRE',m.X(xc)+6,m.Y(52))}
+   mk.setAttribute('x1',gx(ph));mk.setAttribute('x2',gx(ph));md.setAttribute('cx',gx(ph));md.setAttribute('cy',gy(grf(ph)));mk.style.opacity=md.style.opacity=env?.25:1;
+   const zone=pkx<80?'Heel':pkx<160?'Midfoot':'Forefoot';
+   kv.innerHTML=(env?[['69','lug samples'],[sig+' mm','field σ'],['2.5×','peak, body weight'],['Envelope','every lug at its peak']]:[[(100*(sx/sp)/272).toFixed(0)+'%','load centre, % length'],[grf(ph).toFixed(2)+'×','ground force, BW'],[(100*area/G.length).toFixed(0)+'%','contact area'],[zone,'peak under']]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+   cap.textContent=env?'Pressure field · peak envelope':`Pressure field · ${Math.round(ph*100)}% of stance`;mdl.textContent=env?'Peak envelope · all 69 samples':'One moment of the stride';
+   D.getElementById('prPhV').textContent=Math.round(ph*100)+' %';D.getElementById('prSigV').textContent=sig+' mm'}
+  const phI=D.getElementById('prPh'),sgI=D.getElementById('prSig'),eb=D.getElementById('prEnv');
+  const setEnv=v=>{env=v;eb.setAttribute('aria-pressed',v)};
+  phI.addEventListener('input',()=>{ph=phI.value/100;setEnv(false);draw()});sgI.addEventListener('input',()=>{sig=+sgI.value;draw()});eb.addEventListener('click',()=>{setEnv(!env);draw()});
+  let raf=0;D.getElementById('prPlay').addEventListener('click',()=>{cancelAnimationFrame(raf);setEnv(false);const t0=performance.now(),T=RM?1:3200;(function f(t){ph=Math.min(1,(t-t0)/T);phI.value=ph*100;draw();if(ph<1)raf=requestAnimationFrame(f)})(t0)});
+  draw()}
+ /* ---------- sheet 07: strain per column ---------- */
+ const sc=D.getElementById('stCv');if(sc){const c=sc.getContext('2d'),m=map(sc);
+  const FT=J.ft,band=J.band,A=res*res;let wsum=0;for(let i=0;i<N;i++)if(M[i])wsum+=P[i];
+  const fOf=t=>{const k=t/J.tstep,i=Math.max(0,Math.min(FT.length-2,Math.floor(k))),u=Math.min(1,Math.max(0,k-i));return FT[i]*(1-u)+FT[i+1]*u};
+  const ids=['gCell','gT0','gT1','gGam','gBw'].map(k=>D.getElementById(k));const fmt=[v=>(+v).toFixed(2)+' mm',v=>(+v).toFixed(3),v=>(+v).toFixed(3),v=>(+v).toFixed(2),v=>v+' kg'];
+  const S=new Float32Array(N);let mode='ga',gen=J.gens.length-1;
+  function solve(){const [cell,t0,t1r,gam,bw]=ids.map(i=>+i.value);const t1=Math.max(t1r,t0+.02),F=J.mult*bw*9.81;let inb=0,over=0,under=0,n=0,mass=0;const hist=new Array(30).fill(0);
+   for(let i=0;i<N;i++){if(!M[i]){S[i]=0;continue}const t=t0+(t1-t0)*Math.pow(P[i],gam),rho=Math.max(1e-3,fOf(t)*R[i]);const st=(F*P[i]/wsum/A)/(J.C*J.Es*rho*rho);S[i]=st;n++;
+    if(st<band[0])under++;else if(st>band[1])over++;else inb++;hist[Math.min(29,Math.floor(st/.01))]++;mass+=rho*HC[i]*A}
+   mass=mass/1000*1.05*J.massk;const wall=t0*cell/Math.PI;return {inb:inb/n,over:over/n,under:under/n,mass,wall,hist,n}}
+  const hs=D.getElementById('stHist');const hx=v=>18+334*v/.30;
+  el(hs,'rect',{x:hx(band[0]),y:8,width:hx(band[1])-hx(band[0]),height:84,fill:'#2EB35C','fill-opacity':.14});
+  el(hs,'text',{x:hx(band[0])+3,y:18}).textContent='COMFORT BAND 10–16 %';
+  const bars=[];for(let i=0;i<30;i++)bars.push(el(hs,'rect',{x:hx(i*.01)+1,width:334/30-2,y:92,height:0}));
+  [0,.1,.2,.3].forEach(v=>{el(hs,'text',{x:hx(v),y:106,'text-anchor':'middle'}).textContent=Math.round(v*100)+'%'});el(hs,'text',{x:352,y:18,'text-anchor':'end'}).textContent='COLUMNS';
+  const kv=D.getElementById('stKv'),cap=D.getElementById('stCap'),mdl=D.getElementById('stMd');
+  function draw(){const r=solve();c.fillStyle='#F4F4F2';c.fillRect(0,0,sc.width,sc.height);const s=m.s*res;
+   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const k=i*ny+j;if(!M[k])continue;const x=x0+i*res,y=y0+j*res;c.fillStyle=turbo(S[k]/.30);c.fillRect(m.X(x-res/2)-.5,m.Y(y+res/2)-.5,s+1,s+1)}
+   // out-of-band columns: a fine ink tick so the band reads without colour
+   c.fillStyle='rgba(17,18,20,.55)';for(let i=0;i<nx;i+=1)for(let j=0;j<ny;j+=1){const k=i*ny+j;if(M[k]&&(S[k]<band[0]||S[k]>band[1])&&((i+j)%2===0)){const x=x0+i*res,y=y0+j*res;c.fillRect(m.X(x)-1.2,m.Y(y)-1.2,2.4,2.4)}}
+   outline(c,m,false);c.font='600 15px JetBrains Mono, monospace';c.fillStyle='#666';c.fillText('HEEL',m.X(-10),m.Y(-58));c.fillText('TOE',m.X(258),m.Y(-58));c.fillText('· OUT OF BAND',m.X(150),m.Y(-58));
+   const mx=Math.max(...r.hist);r.hist.forEach((v,i)=>{const h=78*v/mx;bars[i].setAttribute('y',92-h);bars[i].setAttribute('height',h);bars[i].setAttribute('fill',turbo((i+.5)/30))});
+   kv.innerHTML=[[(r.inb*100).toFixed(1)+'%','columns in band'],[r.mass.toFixed(0)+' g','lattice mass'],[r.wall.toFixed(2)+' mm','thinnest wall'+(r.wall<.9?' · too thin':'')],[(r.over*100).toFixed(0)+'% / '+(r.under*100).toFixed(0)+'%','too soft / too firm']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+   ids.forEach((inp,i)=>inp.nextElementSibling.textContent=fmt[i](inp.value));
+   cap.textContent=mode==='ga'?`Strain per column · gen ${gen}`:'Strain per column · your genome';mdl.textContent=mode==='ga'?`Following the GA · gen ${gen}`:'Your genome · drag any slider'}
+  const setGen=g=>{gen=g;const G=J.gens[g];ids[0].value=G[1];ids[1].value=G[2];ids[2].value=G[3];ids[3].value=G[4];mode='ga';draw()};
+  ids.forEach((inp,i)=>inp.addEventListener('input',()=>{if(i<4)mode='mine';draw()}));
+  D.getElementById('gBest').addEventListener('click',()=>{const g=J.gens.length-1;setGen(g);const s=D.getElementById('gaGen');if(s){s.value=g;s.dispatchEvent(new Event('input'))}});
+  D.getElementById('gZero').addEventListener('click',()=>{setGen(0);const s=D.getElementById('gaGen');if(s){s.value=0;s.dispatchEvent(new Event('input'))}});
+  const gs=D.getElementById('gaGen');if(gs)gs.addEventListener('input',()=>setGen(+gs.value));
+  let raf=0;D.getElementById('gEvo').addEventListener('click',()=>{cancelAnimationFrame(raf);const t0=performance.now(),T=RM?1:4200,n=J.gens.length-1;(function f(t){const g=Math.round(Math.min(1,(t-t0)/T)*n);if(gs&&+gs.value!==g){gs.value=g;gs.dispatchEvent(new Event('input'))}else setGen(g);if(g<n)raf=requestAnimationFrame(f)})(t0)});
+  setGen(J.gens.length-1)}
+});})();
 </script>
 </body>
 </html>

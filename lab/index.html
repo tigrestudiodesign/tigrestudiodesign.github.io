@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../system/tokens.css">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 html,body{margin:0;background:var(--ground);color:var(--ink)}
 body{font:16px/1.55 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
@@ -178,6 +178,22 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 @media(max-width:960px){.hero-g,.schools,.pan,.sh,.play{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.method div:nth-child(3){border-left:0}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(3){border-left:0}.log{grid-template-columns:1fr 1fr}.nav nav{display:none}}
 @media(max-width:600px){.wrap{padding:0 20px}.steps{grid-template-columns:1fr}section{padding:60px 0}.log{grid-template-columns:1fr}.log div{border-left:0;border-top:1px solid var(--grid-line)}.cta{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 3D draft check */
+.d3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:2px solid var(--ink);background:var(--surface-raised)}
+.d3v{position:relative;background:#0E0F11;min-height:480px;touch-action:none}
+.d3v canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.d3v .hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;color:#cfcac0;pointer-events:none}
+.d3v .leg{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;color:#cfcac0;pointer-events:none}
+.d3v .leg i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px}
+.d3v .hint{position:absolute;right:12px;bottom:12px;color:#8d8a84;pointer-events:none}
+.d3c{padding:20px 22px;display:flex;flex-direction:column;gap:14px;border-left:2px solid var(--ink)}
+.d3c h3{font-size:26px}.d3c p{font-size:14px;color:var(--ink-muted)}
+.d3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
+.d3s div{padding:10px 12px;border-left:1px solid var(--grid-line)}.d3s div:first-child{border-left:0}
+.d3s b{display:block;font:900 26px/1 var(--font-head)}.d3s span{font:700 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.d3n{font:700 10.5px/1.5 var(--font-mono);letter-spacing:.05em;color:var(--ink-muted)}
+@media(max-width:900px){.d3{grid-template-columns:1fr}.d3v{min-height:340px}.d3c{border-left:0;border-top:2px solid var(--ink)}}
 </style>
 </head>
 <body>
@@ -185,7 +201,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <header class="nav">
  <div class="wrap">
   <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega</a>
-  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#play">Play</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
+  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#play">Play</a><a href="#draft3d">3D</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode">Paper / Ink</button>
   <a class="cta" href="tel:+19712170821">Call 971.217.0821</a>
  </div>
@@ -327,6 +343,32 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
      <div class="readout" id="gradeOut">US 9 · base size</div>
     </div>
    </article>
+  </div>
+ </div>
+</section>
+
+<section id="draft3d" class="grid-bg">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">03b · In 3D</span><h2>Will it come<br>out of the steel?</h2></div>
+   <p>The sketch's wave sidewall, built as a real 3D midsole on my TALUS last and rocker, then checked the way a tooling engineer checks a file: every surface coloured by its draft against the direction the steel pulls away. Red hooks the steel. Pick a fix and open the mold.</p>
+  </div>
+  <div class="d3">
+   <div class="d3v" id="d3v" aria-label="3D draft analysis of a wave-sidewall midsole and its mold">
+    <div class="hud"><span class="mono" id="d3m">DRAFT MAP · PULL ±Z</span><span class="mono">US 9 · MM</span></div>
+    <div class="leg mono"><span><i style="background:#2EB35C"></i>≥ 3° draft</span><span><i style="background:#FAC729"></i>0–3°</span><span><i style="background:#E5291F"></i>Undercut</span><span><i style="background:#FF5A1F;height:3px;vertical-align:3px"></i>Parting line</span></div>
+    <span class="hint mono" id="d3h">Drag to orbit · scroll to zoom</span>
+   </div>
+   <div class="d3c">
+    <p class="mono hot">Tooling engineering · 3D</p>
+    <h3 id="d3t">As sketched</h3>
+    <p id="d3p">Diagonal waves across the sidewall. With a two-plate mold pulling straight up and down, the ridges hook the steel: the part tears on demold.</p>
+    <div class="row seg" id="d3var"><button type="button" aria-pressed="true" data-k="sketch">A · As sketched</button><button type="button" aria-pressed="false" data-k="slides">B · Side slides</button><button type="button" aria-pressed="false" data-k="flutes">C · Vertical flutes</button></div>
+    <div class="d3s"><div><b id="d3u">–</b><span>Undercut</span></div><div><b id="d3l">–</b><span>Under 3°</span></div><div><b id="d3o">–</b><span>Clears</span></div></div>
+    <div class="scrub"><span class="mono">Closed</span><input type="range" id="d3open" min="0" max="100" value="0" aria-label="Open the mold"><span class="mono">Open</span></div>
+    <div class="row"><button type="button" class="playb" id="d3play">▶ Open / close</button><div class="row seg" id="d3show"><button type="button" aria-pressed="true" data-s="part">Part</button><button type="button" aria-pressed="false" data-s="mold">+ Steel</button></div></div>
+    <p class="d3n">Geometry: my own TALUS outline, rocker and a parametric wave, meshed in Python (signed distance → marching cubes). Draft = angle between each surface and the pull: plates pull ±Z from a parting line at mid-sidewall; slides pull sideways. Simplified on purpose: no vents, pins or heating channels.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -819,6 +861,59 @@ function tween(fn,ms){const t0=performance.now();return new Promise(r=>{const f=
  const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();[...ck.children].forEach((c,i)=>setTimeout(()=>{c.classList.add('on');n.textContent=(i+1)+' / 19'},120*i))}},{threshold:.5});io2.observe(ck);
 })();
 })();
+</script>
+<script type="module">
+const box=document.getElementById('d3v');
+const TXT={sketch:['As sketched','Diagonal waves across the sidewall. With a two-plate mold pulling straight up and down, the ridges hook the steel: the part tears on demold.','DRAFT MAP · PULL ±Z'],
+ slides:['B · Side slides','Keep the wave, change the steel: four slides form the sidewall and pull sideways before the plates open. The design survives; the mold costs more and the slide lines need a home.','DRAFT MAP · PLATES ±Z · SLIDES SIDEWAYS'],
+ flutes:['C · Vertical flutes','Turn the waves to run with the pull and add 5° of draft away from the parting line. A plain two-plate mold releases it: cheapest steel, a different look.','DRAFT MAP · PULL ±Z']};
+let started=false;
+async function boot(){
+ const THREE=await import('../vendor/three/three.module.min.js');
+ const {GLTFLoader}=await import('../vendor/three/GLTFLoader.js');
+ const {OrbitControls}=await import('../vendor/three/OrbitControls.js');
+ const {MeshoptDecoder}=await import('../vendor/three/libs/meshopt_decoder.module.js');
+ const {RoomEnvironment}=await import('../vendor/three/RoomEnvironment.js');
+ const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NeutralToneMapping;r.toneMappingExposure=1.0;r.setClearColor(0x0E0F11);box.prepend(r.domElement);
+ const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.005,20);cam.position.set(.42,-.52,.34);cam.up.set(0,0,1);
+ const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(.135,0,.02);ctl.enableDamping=true;ctl.minDistance=.18;ctl.maxDistance=1.2;ctl.enablePan=false;
+ sc.add(new THREE.HemisphereLight(0xffffff,0x333333,.6));const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(.5,-.6,.9);sc.add(k);
+ const grid=new THREE.GridHelper(.6,24,0x2a2c30,0x1c1e21);grid.rotation.x=Math.PI/2;grid.position.set(.135,0,-.012);sc.add(grid);
+ const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
+ const info=await (await fetch('3d/mold.json')).json();
+ const pl=new THREE.Line(new THREE.BufferGeometry().setFromPoints(info.parting.concat([info.parting[0]]).map(p=>new THREE.Vector3(p[0],p[1],p[2]+.0003))),new THREE.LineBasicMaterial({color:0xFF5A1F}));sc.add(pl);
+ const partMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:0});
+ const steel=new THREE.MeshStandardMaterial({color:0x9aa1a8,roughness:.32,metalness:.85,transparent:true,opacity:.92,side:THREE.DoubleSide});
+ const slideMat=new THREE.MeshStandardMaterial({color:0x6f7882,roughness:.3,metalness:.85,side:THREE.DoubleSide});
+ const cache={};const load=u=>cache[u]||(cache[u]=L.loadAsync(u));
+ let cur=null,part=null,mold=null,open=0,show='part',var_='sketch';
+ const DIR={top:[0,0,1],bottom:[0,0,-1],slide_lat:[0,-1,0],slide_med:[0,1,0],slide_toe:[1,0,0],slide_heel:[-1,0,0]};
+ async function setVar(k){var_=k;const [pg,mg]=await Promise.all([load(`3d/part_${k}.glb`),load(`3d/mold_${k}.glb`)]);
+  if(part)sc.remove(part);if(mold)sc.remove(mold);
+  part=pg.scene.clone();part.traverse(o=>{if(o.isMesh){o.material=partMat;if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()}});sc.add(part);
+  mold=mg.scene.clone();mold.traverse(o=>{if(o.isMesh){if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();o.material=o.name.startsWith('slide')?slideMat:steel;o.userData.base=o.position.clone()}});sc.add(mold);
+  const t=TXT[k];document.getElementById('d3t').textContent=t[0];document.getElementById('d3p').textContent=t[1];document.getElementById('d3m').textContent=t[2];
+  const st=info[k].stats;document.getElementById('d3u').textContent=st.undercut+'%';document.getElementById('d3l').textContent=st.low+'%';document.getElementById('d3o').textContent=st.ok+'%';
+  document.querySelectorAll('#d3var button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));apply()}
+ function apply(){if(!mold)return;mold.visible=show==='mold';
+  mold.traverse(o=>{if(!o.isMesh)return;const d=DIR[o.name]||[0,0,0];const sl=o.name.startsWith('slide');
+   const m=var_==='slides'?(sl?.06*Math.min(1,open*2):.07*Math.max(0,(open-.5)*2)):.07*open;
+   o.position.set(o.userData.base.x+d[0]*m,o.userData.base.y+d[1]*m,o.userData.base.z+d[2]*m)});
+  // the part rides out with the ejectors once the top plate clears
+  if(part)part.position.z=show==='mold'?Math.max(0,open-.8)*.08:0;
+  pl.visible=open<.05||show==='part'}
+ const rng=document.getElementById('d3open');rng.addEventListener('input',()=>{open=rng.value/100;if(open>0&&show==='part'){show='mold';segS()}apply()});
+ const segS=()=>document.querySelectorAll('#d3show button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===show));
+ document.querySelectorAll('#d3show button').forEach(b=>b.addEventListener('click',()=>{show=b.dataset.s;segS();apply()}));
+ document.querySelectorAll('#d3var button').forEach(b=>b.addEventListener('click',()=>setVar(b.dataset.k)));
+ let anim=null;document.getElementById('d3play').addEventListener('click',()=>{show='mold';segS();const from=open,to=open>.5?0:1,t0=performance.now();cancelAnimationFrame(anim);
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;(function f(t){const q=RM?1:Math.min(1,(t-t0)/1600);const e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;open=from+(to-from)*e;rng.value=open*100;apply();if(q<1)anim=requestAnimationFrame(f)})(t0)});
+ const rs=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
+ await setVar('sketch');
+ r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)});
+}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();boot().catch(e=>{document.getElementById('d3h').textContent='3D NEEDS WEBGL';console.error(e)})}},{rootMargin:'300px'}).observe(box);
 </script>
 </body>
 </html>

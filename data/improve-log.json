@@ -877,5 +877,26 @@
    "tools/talus_diagrams.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS · Homepage · Pattern + Tooling Lab",
+  "change": "Homepage 'Hero projects' grid (TALUS, Lab, TG-3, OHM-01, SY-5000, arepa.ai) with TALUS on the new LAB-02 wet-basalt render; TALUS page leads with LAB-02, new 'One last, two midsoles' section, fourth iteration; tech pack grows to 10 sheets: Grasshopper-style definition graph with live viewport, live pressure field through the stride (stance + σ sliders, ground-force curve), live strain-per-column map re-running the optimiser model in the browser (generation scrub, genome and runner-weight sliders, histogram), flat knit map and rib-depth render; Lab page gets a 3D draft check (wave midsole coloured by draft, two-plate vs side-slide vs flute molds that open); hire page TALUS entry updated.",
+  "files": [
+   "index.html",
+   "talus/index.html",
+   "talus/techpack/*",
+   "talus/img/lab_*",
+   "talus/lab/field.json",
+   "lab/index.html",
+   "lab/3d/*",
+   "hire/index.html",
+   "tools/lab_mold.py",
+   "tools/talus_knitmap.py",
+   "tools/talus_webfield.py",
+   "tools/talus_lab.py",
+   "tools/talus_lab_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]

@@ -89,10 +89,14 @@ if os.environ.get('HEAT') == '1':   # analysis view: wall thickness from the str
 else:
     mid.data.materials.append(resin())
 if UP not in ('none',):
-    up = imp_ply(os.path.join(LAB, 'upper.ply'), 'upper')
+    RIB = os.environ.get('RIBMAP')       # path to upper_ribmap.ply: rib-depth analysis colours instead of the knit
+    up = imp_ply(RIB if RIB else os.path.join(LAB, 'upper.ply'), 'upper')
     pass
     if UP == 'wire':
         wm = up.modifiers.new('w', 'WIREFRAME'); wm.thickness = .00035; up.data.materials.append(plain('wire', '#D8231E', .4))
+    elif RIB:
+        rm, nt_, b_ = newmat('rib map'); at_ = nt_.nodes.new('ShaderNodeAttribute'); at_.attribute_name = up.data.color_attributes[0].name if up.data.color_attributes else 'Col'
+        nt_.links.new(at_.outputs['Color'], b_.inputs['Base Color']); b_.inputs['Roughness'].default_value = .6; up.data.materials.append(rm)
     else:
         up.data.materials.append(upper_mat(UP))
     parts.append(up)
@@ -126,7 +130,7 @@ if UP not in ('none',):
     bpy.ops.import_scene.gltf(filepath=GLB)
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or o in parts: continue
-        if o.name in ('bow1', 'pull_loop', 'lugs', 'tongue') or o.name.startswith('Torus'):
+        if o.name in ('bow1', 'pull_loop', 'lugs') + (('tongue',) if os.environ.get('TONGUE', '1') == '1' else ()) or o.name.startswith('Torus'):
             from mathutils import Matrix
             o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(Matrix.Scale(.1, 4))
             o.data.materials.clear()
@@ -141,25 +145,66 @@ if SHOT == 'explode':
     for o in parts:
         k = o.name.split('.')[0]; dz = OFF.get(k, .135 if k.startswith('Torus') else 0)
         o.location.z += dz
-# studio: soft grey cyc like the references
-bg = PAL['bg']
-bpy.ops.mesh.primitive_plane_add(size=3, location=(.14, .2, -.002)); fl = bpy.context.object
-bv = fl.data; bm_ = bmesh.new(); bm_.from_mesh(bv)
-for v in bm_.verts:
-    if v.co.y > .1: v.co.z += (v.co.y - .1) ** 2 * 1.4                    # curved sweep behind the shoe: no horizon line
-bm_.to_mesh(bv); bm_.free()
-sd = fl.modifiers.new('s', 'SUBSURF'); sd.levels = 3; sd.render_levels = 3; bpy.ops.object.shade_smooth()
-fl.data.materials.append(plain('cyc', bg, .85))
-w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin(bg); w.node_tree.nodes['Background'].inputs[1].default_value = 1.0; sc.world = w
 ctr = Vector((.135, 0, .045 if UP != 'none' else .02))
-def area(n, loc, size, e, col='#FFFFFF'):
+def area(n, loc, size, e, col='#FFFFFF', tgt=None):
     l = bpy.data.lights.new(n, 'AREA'); l.size = size; l.energy = e; l.color = lin(col)[:3]
-    o = bpy.data.objects.new(n, l); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (ctr - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-area('key', (.35, -.45, .6), .6, 7, '#FFF6EC'); area('fill', (-.3, -.4, .2), .7, 1.8, '#E8EEF6'); area('rim', (-.2, .45, .35), .4, 4)
+    o = bpy.data.objects.new(n, l); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = ((tgt or ctr) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+if SHOT == 'rock':
+    # wet basalt (same recipe as tools/talus_render.py, at 1/10 scale): displaced slab, glossy where water pools, moss in the cracks
+    ctr = Vector((.135, 0, .045))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=300, y_subdivisions=240, size=1, location=(.13, .02, -.004)); r = bpy.context.object; r.scale = (.9, .7, 1)
+    d = r.modifiers.new('d', 'DISPLACE'); t = bpy.data.textures.new('basalt', 'VORONOI'); t.noise_scale = .09; t.distance_metric = 'DISTANCE'; d.texture = t; d.strength = .045; d.mid_level = .6
+    d2 = r.modifiers.new('d2', 'DISPLACE'); t2 = bpy.data.textures.new('grit', 'CLOUDS'); t2.noise_scale = .025; d2.texture = t2; d2.strength = .005
+    bpy.ops.object.shade_smooth()
+    m, nt, b = newmat('wet basalt'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 30; n.inputs['Detail'].default_value = 8
+    wet = nt.nodes.new('ShaderNodeMapRange'); wet.inputs['From Min'].default_value = .45; wet.inputs['From Max'].default_value = .55; wet.inputs['To Min'].default_value = .62; wet.inputs['To Max'].default_value = .05
+    nt.links.new(n.outputs['Fac'], wet.inputs['Value']); nt.links.new(wet.outputs['Result'], b.inputs['Roughness'])
+    g = nt.nodes.new('ShaderNodeTexNoise'); g.inputs['Scale'].default_value = 600; g.inputs['Detail'].default_value = 10
+    rr = nt.nodes.new('ShaderNodeValToRGB'); rr.color_ramp.elements[0].color = lin('#0C0D0E'); rr.color_ramp.elements[1].position = .7; rr.color_ramp.elements[1].color = lin('#222325')
+    mo = rr.color_ramp.elements.new(.97); mo.color = lin('#2F3A1C')
+    nt.links.new(g.outputs['Fac'], rr.inputs['Fac']); nt.links.new(rr.outputs['Color'], b.inputs['Base Color'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .4; bp.inputs['Distance'].default_value = .001; nt.links.new(g.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    r.data.materials.append(m); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); re_ = r.evaluated_get(dg); rmi = r.matrix_world.inverted()
+    lg = [o for o in parts if o.name.startswith('lugs')][0]; lift = -1e9
+    for v in list(lg.data.vertices)[::25]:
+        p_ = lg.matrix_world @ v.co
+        ok, loc, nn, i = re_.ray_cast(rmi @ Vector((p_.x, p_.y, .5)), Vector((0, 0, -1)))
+        if ok: lift = max(lift, (r.matrix_world @ loc).z - p_.z)
+    for o in parts: o.location.z += lift - .0004
+    ctr = Vector((.135, 0, .045 + lift))
+    print('lift', round(lift, 4))
+    w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin('#6E7C88'); w.node_tree.nodes['Background'].inputs[1].default_value = .55; sc.world = w
+    E = float(os.environ.get('ROCK_E', .03))
+    area('sky', (.1, -.25, .4), .5, 260 * E, '#DCE6F0'); area('rim', (-.28, .2, .16), .2, 420 * E, '#FFB27A'); area('kick', (.45, -.1, .08), .25, 70 * E)
+    import random; random.seed(3)
+    for k in range(9):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=random.uniform(.05, .13), location=(random.uniform(-.3, .6), random.uniform(.18, .6), random.uniform(-.03, .01)))
+        bo = bpy.context.object; bo.scale = (1.3, 1, .55)
+        dd = bo.modifiers.new('d', 'DISPLACE'); dd.texture = t; dd.strength = .035
+        bpy.ops.object.shade_smooth(); bo.data.materials.append(m)
+    mist = bpy.data.materials.new('mist'); mist.use_nodes = True; nt2 = mist.node_tree; nt2.nodes.remove(nt2.nodes['Principled BSDF'])
+    vs = nt2.nodes.new('ShaderNodeVolumeScatter'); vs.inputs['Density'].default_value = float(os.environ.get('ROCK_FOG', .25)); vs.inputs['Color'].default_value = lin('#B8C4CE')
+    nt2.links.new(vs.outputs[0], nt2.nodes['Material Output'].inputs['Volume'])
+    bpy.ops.mesh.primitive_cube_add(location=(.13, .3, .15)); fog = bpy.context.object; fog.scale = (1.4, .7, .4); fog.data.materials.append(mist)
+else:
+    # studio: soft grey cyc like the references
+    bg = PAL['bg']
+    bpy.ops.mesh.primitive_plane_add(size=3, location=(.14, .2, -.002)); fl = bpy.context.object
+    bv = fl.data; bm_ = bmesh.new(); bm_.from_mesh(bv)
+    for v in bm_.verts:
+        if v.co.y > .1: v.co.z += (v.co.y - .1) ** 2 * 1.4                    # curved sweep behind the shoe: no horizon line
+    bm_.to_mesh(bv); bm_.free()
+    sd = fl.modifiers.new('s', 'SUBSURF'); sd.levels = 3; sd.render_levels = 3; bpy.ops.object.shade_smooth()
+    fl.data.materials.append(plain('cyc', bg, .85))
+    w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin(bg); w.node_tree.nodes['Background'].inputs[1].default_value = 1.0; sc.world = w
+    ctr = Vector((.135, 0, .045 if UP != 'none' else .02))
+    area('key', (.35, -.45, .6), .6, 7, '#FFF6EC'); area('fill', (-.3, -.4, .2), .7, 1.8, '#E8EEF6'); area('rim', (-.2, .45, .35), .4, 4)
+
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
-     'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'explode': ((.62, -.62, .36), (.135, 0, .085), 50, 14)}[SHOT]
+     'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'explode': ((.62, -.62, .36), (.135, 0, .085), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.use_dof = True; cam.dof.focus_distance = (tg - co.location).length; cam.dof.aperture_fstop = V[3]; cam.clip_start = .005
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True

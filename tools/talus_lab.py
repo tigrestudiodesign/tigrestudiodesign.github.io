@@ -332,6 +332,10 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
     disp = rib * zone * calm * (np.abs(np.sin(p1)) * np.abs(np.sin(p2))) ** 0.7 * (V[:, 2] > zt_v + 0.5)
     m.vertices = V + N * disp[:, None]
     m.export(os.path.join(out, 'upper.ply'))
+    np.savez_compressed(os.path.join(out, 'upper_zones.npz'), V=V.astype(np.float32), F=m.faces.astype(np.int32), zone=zone.astype(np.float32), calm=calm.astype(np.float32),
+                        disp=disp.astype(np.float32), s=s_.astype(np.float32), strap=strap_d(V[:, 0], V[:, 1], V[:, 2]).astype(np.float32),
+                        heel=heel_d(V[:, 0], V[:, 1], V[:, 2]).astype(np.float32), toe=toe_d(V[:, 0], V[:, 1], V[:, 2]).astype(np.float32),
+                        EY=np.array(EY), HUBS=np.array([[h, zt(h) + 1.0] for h, _ in HUBS]))
     lay0 = off + thick - 0.6
     for name, fn_, t_o in (('heelclip', heel_d, 2.2), ('toecap', toe_d, 1.8), ('cage', strap_d, 1.9)):
         lay = np.abs(d - lay0 - t_o / 2) - t_o / 2

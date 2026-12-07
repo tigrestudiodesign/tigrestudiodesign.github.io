@@ -318,7 +318,7 @@ body.is-404 .home,body.is-404 .case{display:none}
   <div class="tm-tapewrap" aria-hidden="true"><div class="tm-tape" data-tape="60"><span>Footwear</span><i>●</i><span>CMF</span><i>●</i><span>Computational design</span><i>●</i><span>Rhino 9</span><i>●</i><span>Grasshopper</span><i>●</i><span>Karamba3D</span><i>●</i><span>Blender</span><i>●</i><span>Tech packs</span><i>●</i></div></div>
   <section class="fresh" id="new" aria-labelledby="h-new">
     <div class="wrap">
-      <div class="fresh-h"><h2 id="h-new" data-split>Just added</h2><a class="mono hot" href="#work" data-r>All projects ↓</a></div>
+      <div class="fresh-h"><h2 id="h-new" data-split>Hero projects</h2><a class="mono hot" href="#work" data-r>All projects ↓</a></div>
       <div class="fresh-g" id="fresh"></div>
     </div>
   </section>
@@ -478,13 +478,13 @@ if(hasGSAP&&W.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------- content ---------------- */
 const P=[
- {slug:'talus',t:'TALUS HP-01',d:'Footwear concept · Trail running',y:'2026',nw:true,img:'talus/img/basalt_hero.webp',link:'talus/',alt:'TALUS HP-01 women\'s trail runner in Wet Basalt',
-  sub:'A women\'s wet-rock trail runner for Brooks Advanced R&D, built from the last up.',
-  role:'Concept, last, running geometry, pattern, CMF, tooling plan',tools:'Python · Blender · three.js',
+ {slug:'talus',t:'TALUS HP-01',d:'Footwear concept · Trail running · Computational',y:'2026',nw:true,img:'talus/img/lab_rock.webp',link:'talus/',alt:'TALUS HP-01 LAB-02 on wet basalt: ember diamond-knit upper with black TPU cable fans, on an ivory 3D-printed gyroid lattice midsole',
+  sub:'A women\'s wet-rock trail runner for Brooks Advanced R&D, built from the last up, then given a printed lattice midsole tuned by an optimiser.',
+  role:'Concept, last, running geometry, upper, lattice midsole, optimisation, tech pack',tools:'Python · Blender · three.js',
   brief:'Grip like a trail shoe, ride like a road shoe, on a women\'s last: for long, wet Pacific Northwest miles.',
-  idea:'Real rocker geometry (12 mm bevel, apex at 60%, 21 mm toe spring), one rounded TPU rand on the bite line, lugs placed by a stride-pressure field.',
-  out:'Microsite with live running-geometry drawing, outsole map, 360° turntable and an orbit-able 3D model. Unofficial concept; not affiliated with Brooks.',
-  pair:[['talus/img/basalt_lateral.webp','Lateral view']]},
+  idea:'One parametric model. The upper is an offset shell of the last, tucked inside the midsole rim. The midsole is a gyroid lattice whose walls follow her stride pressure, and a genetic algorithm tunes cell and wall until 99% of it lands in the comfort band.',
+  out:'A microsite and a ten-sheet tech pack: exploded BOM, three lattices, pressure analysis, the optimiser run, CMF builds and a test plan. Unofficial concept; not affiliated with Brooks.',
+  pair:[['talus/img/lab_side.webp','LAB-02: diamond knit, cable cage, gyroid midsole'],['talus/img/basalt_hero.webp','v9: the EVA build it grew from']]},
  {slug:'ohm-01',t:'OHM-01',d:'Footwear concept · CMF',y:'2026',img:'img/ohm__feat.webp',link:'ohm/',alt:'OHM-01 puffer high-top in coral and lavender with a heel warmth dial, on a white sole',
   sub:'An unofficial women\'s puffer high-top concept for lululemon, built around comfort.',
   role:'Concept, CMF, every design round',tools:'Blender · Python with Claude · Vizcom',
@@ -576,14 +576,14 @@ const P=[
   idea:'The same node wrapped in ten stitch families, from rib to cable, each simulated and coloured by strain.',
   out:'A visual library a soft-goods team can read in seconds: where each knit stretches, and where it fights back.',
   pair:[['kn__09_node_white.webp','The node in plain white, so every stitch reads'],['kn__06_detail.webp','Close-up: where the cable stitch takes the strain']]},
- {slug:'arepa-ai',t:'Arepa.AI',d:'Brand · Raytraced campaign',y:'2026',img:'img/ar__still_hero.webp',alt:'Raytraced still: an Arepa.AI kraft bag with a round mascot seal, a speckled blue coffee cup and two griddled arepas on a dark counter',
+ {slug:'arepa-ai',nw:1,t:'Arepa.AI',d:'Brand · Raytraced campaign',y:'2026',img:'img/ar__still_hero.webp',alt:'Raytraced still: an Arepa.AI kraft bag with a round mascot seal, a speckled blue coffee cup and two griddled arepas on a dark counter',
   sub:'A Colombian arepa brand that says it is powered by AI. It is not.',
   role:'Brand, art direction, 3D',tools:'Rhino 9 · Raytraced',
   brief:'A joke brand that had to look like a real launch: logo, mascot, packaging, a book and a campaign.',
   idea:'The campaign line is the truth: NOT GENERATED. Every frame raytraced from real Rhino scenes, no image models.',
   out:'A 46-page brand book, packaging, posters, social and out-of-home.',
   pair:[['ar__still_store.webp','The Division St counter at night'],['ar__ng_kv_run.webp','Key visual · NOT GENERATED']]},
- {slug:'sy-5000',t:'SY-5000',d:'Product · Hardware concept',y:'2026',img:'img/sy__hw_hero.webp',alt:'A white synthesizer with coloured knobs and coral keys on a light grid',
+ {slug:'sy-5000',nw:1,t:'SY-5000',d:'Product · Hardware concept',y:'2026',img:'img/sy__hw_hero.webp',alt:'A white synthesizer with coloured knobs and coral keys on a light grid',
   sub:'A pocket synthesizer with the sounds of the 70s, 80s and 90s.',
   role:'Product design, 3D',tools:'Rhino 9 · Grasshopper',
   brief:'An iPhone synth deserves a body. Design the hardware it would live in.',
@@ -718,7 +718,9 @@ const idx=D.getElementById('idx');
 idx.innerHTML=P.map((p,i)=>`<li><a class="row" href="#/work/${p.slug}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="th"><img src="${p.img}" alt="" loading="lazy" width="200" height="200"></span><h3>${p.t}${p.nw?'<span class="new">NEW</span>':''}</h3><span class="d">${p.d}</span><span class="y mono muted">${p.y}</span></a></li>`).join('');
 const fr=D.getElementById('fresh');
 const FW=p=>/footwear/i.test(p.d)?0:1;const LABC=`<a class="fcard" href="lab/" data-r><span class="im"><img src="pantera/img/tt22.webp" alt="PANTERA pattern pieces wrapped on the last" loading="lazy" width="400" height="300" style="object-fit:contain;background:#fff"></span><span class="new">NEW</span><span class="tx"><h3>Pattern + Tooling Lab</h3><span class="d">Footwear · Pattern · Tooling · Interactive</span><span class="go">Open the lab →</span></span></a>`;/* lab card */
-fr.innerHTML=LABC+P.map((p,i)=>[p,i]).filter(([p])=>p.nw||FW(p)===0).sort((a,b)=>FW(a[0])-FW(b[0])).slice(0,5).map(([p,i])=>`<a class="fcard" href="#/work/${p.slug}" data-r><span class="im"><img src="${p.img}" alt="${p.alt||''}" loading="lazy" width="400" height="300"></span><span class="new">NEW</span><span class="tx"><h3>${p.t}</h3><span class="d">${p.d}</span><span class="go">Open case →</span></span></a>`).join('');
+const HERO=['talus','tg-3','ohm-01','sy-5000','arepa-ai'];/* hero projects, in order; the lab card sits second */
+const hcard=p=>`<a class="fcard" href="#/work/${p.slug}" data-r><span class="im"><img src="${p.img}" alt="${p.alt||''}" loading="lazy" width="400" height="300"></span>${p.nw?'<span class="new">NEW</span>':''}<span class="tx"><h3>${p.t}</h3><span class="d">${p.d}</span><span class="go">Open case →</span></span></a>`;
+const HP=HERO.map(k=>P.find(p=>p.slug===k)).filter(Boolean);fr.innerHTML=hcard(HP[0])+LABC+HP.slice(1).map(hcard).join('');
 const pv=D.getElementById('preview'),pvi=D.getElementById('pv-img');
 let pvx=0,pvy=0,px=0,py=0;
 if(FINE){
