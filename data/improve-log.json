@@ -1006,5 +1006,17 @@
    "talus/*",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS · Home",
+  "change": "Built to roll: the LAB-03 model rendered through the stance on black with the ground-force curve (old drawing behind a toggle). Upper section rebuilt on material close-ups. CMF matrix: three LAB-03 builds, every part x material x process x colour. Iterations open on a crisp v9 vs LAB-03 compare; v8 re-matted. Glowing plantar-pressure film. Home 'The computation, shown' now Ink (black plates, white type, dark diagrams and films) with a Paper toggle, 17 plates.",
+  "files": [
+   "talus/*",
+   "index.html",
+   "tools/talus_glow.py",
+   "tools/talus_lab_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]

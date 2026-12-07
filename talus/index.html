@@ -404,7 +404,7 @@ for x, y, p in G['lugs']:
 
 <section id="iter"><div class="wrap">
  <div class="sh"><div><span class="mono">09 · Iterations</span><h2>How it<br>got here</h2></div>
-  <p>The honest version, in four acts. TALUS started as a pressure map, became a shoe that looked finished but wasn't, was rebuilt from the last up after a hard design review, then went computational. Drag the line to see v8 become v9.</p></div>
+  <p>The honest version, in four acts. TALUS started as a pressure map, became a shoe that looked finished but wasn't, was rebuilt from the last up after a hard design review, then went computational. Drag the line to see v9 become LAB-03.</p></div>
  <div class="tl" data-r>
   <button type="button" class="tlb" data-v="0" aria-pressed="false"><span class="mono">v1 · Habit Path</span><b>The bottom first</b></button>
   <button type="button" class="tlb" data-v="1" aria-pressed="false"><span class="mono">v8 · The readymade</span><b>Too flat, too boxy</b></button>
@@ -412,10 +412,10 @@ for x, y, p in G['lugs']:
   <button type="button" class="tlb" data-v="3" aria-pressed="false"><span class="mono">LAB-03 · Computational</span><b>Same last, printed ride</b></button>
  </div>
  <div class="cmp" id="cmp" data-r>
-  <img class="cmpa" src="img/v8_hero.webp" alt="TALUS v8: flat bottom, square toe, plastic-looking overlays" loading="lazy">
-  <div class="cmpb" id="cmpb"><img src="img/basalt_hero.webp" alt="TALUS v9: rocker, almond toe, one rounded TPU rand, engineered mesh" loading="lazy"></div>
+  <img class="cmpa" src="img/basalt_hero.webp" alt="TALUS v8: flat bottom, square toe, plastic-looking overlays" loading="lazy">
+  <div class="cmpb" id="cmpb"><img src="img/lab_hero.webp" alt="TALUS v9: rocker, almond toe, one rounded TPU rand, engineered mesh" loading="lazy"></div>
   <div class="cmph" id="cmph"><i></i></div>
-  <span class="mono cmpt l">v8 · BEFORE</span><span class="mono cmpt r">v9 · AFTER</span>
+  <span class="mono cmpt l" id="cmpL">v9 · BEFORE</span><span class="mono cmpt r" id="cmpR">LAB-03 · AFTER</span>
  </div>
  <div class="rev" id="rev"></div>
 </div></section>
@@ -583,14 +583,14 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();boot
 const V=[{a:null,b:'img/v1_field.webp',n:[['Start from the load, not the look','Pressure-mapped the stride first: 69 samples, one field. Every lug in v9 and every lattice wall in LAB-03 still sits on it.'],['A bottom unit is not a shoe','Good data, no upper, no last. Next: build a whole shoe on top.'],['Keep the map','The stride-pressure grid became geo.json, the file the Rhino script reads today.']]},
 {a:null,b:'img/v8_hero.webp',n:[['"It says rocker. The bottom is flat."','The midsole was a straight extrusion; the rocker only existed in the copy.'],['"The toe is square."','A men\'s-style box toe on a women\'s brief. Needed a new last.'],['"Parts look like plastic stickers."','Hard-edged overlays everywhere, none of them on a real pattern.']]},
 {a:'img/v8_hero.webp',b:'img/basalt_hero.webp',n:[['"Shoe parts always have round corners, or a factory can\'t cut them."','Every piece is now a filleted 2D pattern mapped on the upper, with a stitch margin.'],['"The upper doesn\'t sit on the bite line."','Midsole cup re-carved from the new last; one TPU rand offset from the bite line.'],['"Make the rocker real."','Rocker apex at 60% of length, 21 mm toe spring, a 12 mm heel bevel: all numbers in one file.']]},
-{a:null,b:'img/lab_hero.webp',n:[['"Analyse it like Galapagos and Ladybug, don\'t just style it."','A genetic algorithm tunes cell and wall over 60 generations: 54% → 99% of the midsole in the 10–16% strain band.'],['"Make it look fast: sportswear, not a hiking boot."','A diamond knit grown from the last, a lower collar and two fans of TPU cables from the eyelets.'],['"Some parts don\'t fit the bite line."','The knit now lands 8 mm inside the platform edge and tucks into the rim; the overlays are their own smooth volumes.']]}];
+{a:'img/basalt_hero.webp',b:'img/lab_hero.webp',n:[['"Analyse it like Galapagos and Ladybug, don\'t just style it."','A genetic algorithm tunes cell and wall over 60 generations: 54% → 99% of the midsole in the 10–16% strain band.'],['"Make it look fast: sportswear, not a hiking boot."','A diamond knit grown from the last, a lower collar and two fans of TPU cables from the eyelets.'],['"Some parts don\'t fit the bite line."','The knit now lands 8 mm inside the platform edge and tucks into the rim; the overlays are their own smooth volumes.']]}];
 let pos=.5;const set=x=>{if(cmp.classList.contains('single')){B.style.clipPath='none';Hn.style.left='50%';return}pos=Math.max(0,Math.min(1,x));B.style.clipPath=`inset(0 0 0 ${pos*100}%)`;Hn.style.left=pos*100+'%'};
 const show=i=>{const v=V[i];document.querySelectorAll('.tlb').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- Bi.src=v.b;if(v.a){A.src=v.a;cmp.classList.remove('single');set(.5)}else{cmp.classList.add('single');B.style.clipPath='none'}
+ Bi.src=v.b;const LB=[['',''],['',''],['v8 · BEFORE','v9 · AFTER'],['v9 · BEFORE','LAB-03 · AFTER']][i];if(document.getElementById('cmpL')){document.getElementById('cmpL').textContent=LB[0];document.getElementById('cmpR').textContent=LB[1]}if(v.a){A.src=v.a;cmp.classList.remove('single');set(.5)}else{cmp.classList.add('single');B.style.clipPath='none'}
  rev.innerHTML=v.n.map(([q,f],k)=>`<div><span class="mono">${i>=2?'Review note → fix':i===1?'Design review':'Lesson'} ${k+1}</span><p class="q">${q.replace(/^"|"$/g,'')}</p><p class="f"><b>${i>=2?'FIX':i===1?'WHY':'NEXT'}</b>${f}</p></div>`).join('')};
 let drag=false;const mv=e=>{if(!drag||cmp.classList.contains('single'))return;const r=cmp.getBoundingClientRect();set(((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width)};
 cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',mv);addEventListener('pointerup',()=>drag=false);
-document.querySelectorAll('.tlb').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));show(2);
+document.querySelectorAll('.tlb').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));show(3);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/1600);set(.5+.35*Math.sin(k*Math.PI*2)*(1-k));if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)})();
 </script><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#films video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})</script>
 </body>
