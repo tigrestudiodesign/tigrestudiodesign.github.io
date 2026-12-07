@@ -272,6 +272,10 @@ if os.environ.get('ZEBRA'):   # surface-continuity check: reflection stripes on 
     for o in parts:
         if o.type in ('MESH', 'CURVE') and not o.name.startswith(('lugs',)):
             o.data.materials.clear(); o.data.materials.append(zm)
+if os.environ.get('TRANSP'):   # cut-out for composites: transparent film, no floor
+    sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and o.name.startswith('Plane'): o.hide_render = True
 TURN = int(os.environ.get('TURN', '0'))
 if TURN:   # turntable: spin the shoe about its centre, one session, frames OUT % i
     import math as _m
