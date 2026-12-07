@@ -184,6 +184,8 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .cwm td,.cwm th{vertical-align:middle}.cwm .cwc{opacity:.35;transition:opacity .25s;white-space:nowrap}.cwm .cwc.on{opacity:1;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .cwm .chip{display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.cwm code{font:600 11px var(--font-mono,monospace)}
 @media(max-width:900px){.cw3{grid-template-columns:1fr}.cwm{min-width:760px}}
+.ridex summary{cursor:pointer;padding:12px 14px;border:1px solid var(--ink);display:inline-block}.ridex[open] summary{margin-bottom:12px}
+.bomw{overflow-x:auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -278,9 +280,13 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 
 <section id="ride"><div class="wrap">
  <div class="sh"><div><span class="mono">03 · Running geometry</span><h2>Built to roll</h2></div>
-  <p>This drawing is the model's own profile, not an illustration. Press play to roll the shoe through a stride: the heel bevel takes the landing, the flat platform carries midstance, and the rocker apex at 60% of length tips you into toe-off. The ghosts show five moments of the stance; the curve underneath is the force a runner puts through the shoe, so you can see which part of the geometry carries which peak.</p></div>
+  <p>The real LAB-03 model, rendered at four moments of one stance: the heel bevel takes the landing, the flat platform carries midstance, and the rocker apex at 60% of length tips you into toe-off. The ghosts show five moments of the stance; the curve underneath is the force a runner puts through the shoe, so you can see which part of the geometry carries which peak.</p></div>
+ <figure class="fig" data-r style="margin:0;background:#0B0B0C"><img src="img/roll.webp" width="2400" height="1300" alt="The TALUS LAB-03 shoe rendered four times on a black ground line: heel strike tilted up 14 degrees, midstance flat, rolling over the apex at minus 12, and toe-off at minus 24; below, the ground-force curve with the four moments marked" loading="lazy"></figure>
+ <details class="ridex" style="margin-top:14px"><summary class="mono">Open the profile drawing · roll it yourself</summary>
  <div class="panel" id="ridePanel"></div>
  <div class="ctl"><button class="playb" id="rideplay" type="button">▶ Roll a stride</button><div class="seg" id="rideSeg" style="display:flex;gap:8px"><button aria-pressed="true" data-s="0" type="button">Heel strike</button><button aria-pressed="false" data-s="1" type="button">Midstance</button><button aria-pressed="false" data-s="2" type="button">Toe-off</button></div><span class="readout" id="rideOut"></span></div>
+
+ </details>
 </div></section>
 
 <section id="last"><div class="wrap">
