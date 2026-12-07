@@ -162,7 +162,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .cmph{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#FF5A1F}.cmph i{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#FF5A1F;box-shadow:0 2px 8px #0006}
 .cmph i::before{content:"◀ ▶";position:absolute;inset:0;display:grid;place-items:center;font:700 10px monospace;color:#0B0B0C}
 .cmpt{position:absolute;top:12px;background:#0B0B0C;color:#F2EEE6;padding:6px 9px}.cmpt.l{left:12px}.cmpt.r{right:12px;color:#FF5A1F}
-.cmp.single .cmph,.cmp.single .cmpt{display:none}.cmp.single .cmpb{clip-path:none}
+.cmp.single .cmph,.cmp.single .cmpt{display:none}.cmp.single .cmpb{clip-path:none}.cmp.single .cmpa{visibility:hidden}
 .rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .rev div{border:2px solid var(--ink);padding:14px 16px;background:color-mix(in srgb,var(--ink) 4%,transparent)}.rev .q{font-size:16px;font-weight:600;margin:6px 0 10px}.rev .q::before{content:"“";color:#FF5A1F}.rev .q::after{content:"”";color:#FF5A1F}
 .rev .f{font-size:14px;opacity:.85}.rev .f b{color:#FF5A1F;font:700 11px 'JetBrains Mono',monospace;margin-right:6px}
@@ -347,7 +347,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 
 <section id="model3d"><div class="wrap">
  <div class="sh"><div><span class="mono">07 · Build-up</span><h2>Take it<br>apart</h2></div>
-  <p>Drag the slider and the real model comes apart in the order a factory puts it together: outsole segments, midsole and plate, the engineered-mesh upper with its TPU rand, collar, tongue, eyelets and laces. Every label is a part you could hold.</p></div>
+  <p><b>The v9 foam build</b> (the LAB-03 lattice build is exploded in the <a href="techpack/#s2">tech pack</a>). Drag the slider and the real model comes apart in the order a factory puts it together: outsole segments, midsole and plate, the engineered-mesh upper with its TPU rand, collar, tongue, eyelets and laces. Every label is a part you could hold.</p></div>
  <div class="xp"><div class="panel xpv" id="xpv"><div class="xpl" id="xpl"></div><span class="mono xph" id="xph">LOADING 3D · 0.6 MB</span></div>
   <div class="xpc">
    <label class="mono xpr"><span>Assembled</span><input type="range" id="xps" min="0" max="1" step=".001" value="0"><span>Exploded</span></label>
@@ -429,7 +429,7 @@ fetch('geo.json').then(r=>r.json()).then(G=>{ride(G);last(G);lugs(G);document.ge
 
 /* running geometry: real profile, rolled through a stride */
 function ride(G){const P=document.getElementById('ridePanel'),out=document.getElementById('rideOut');const Wd=1000,Hd=520,s=svg(Wd,Hd);P.appendChild(s);
- const K=2.3,ox=150;const gnd=345;el('line',{x1:0,y1:gnd,x2:Wd,y2:gnd,stroke:'#ffffff40'},s);tx(s,20,gnd+22,'GROUND',{c:M});
+ const K=2.3,ox=150;const gnd=345;el('line',{x1:0,y1:gnd,x2:Wd,y2:gnd,stroke:'#ffffff40'},s);tx(s,Wd-20,gnd-8,'GROUND',{c:M,a:'end'});
  const shoe=el('g',{},s);
  const pt=(x,z)=>[ox+x*K,gnd-z*K];
  const bot=G.xs.map((x,i)=>pt(x,G.zb[i])),top=G.xs.map((x,i)=>pt(x,G.zt[i]));
@@ -442,9 +442,9 @@ function ride(G){const P=document.getElementById('ridePanel'),out=document.getEl
  const ann=el('g',{},shoe);
  const ap=pt(G.apex,0);el('line',{x1:ap[0],y1:ap[1]+6,x2:ap[0],y2:ap[1]-150,stroke:A,'stroke-dasharray':'4 4'},ann);tx(ann,ap[0]+6,ap[1]-140,'ROCKER APEX · 60%',{c:A,w:700});
  const tp=pt(G.L,G.toe);tx(ann,tp[0]-6,tp[1]-10,'TOE SPRING 21 MM',{c:A,w:700,a:'end'});
- const hp=pt(0,G.bevel);tx(ann,hp[0]+4,hp[1]+30,'HEEL BEVEL 12 MM',{c:A,w:700});
+ const hp=pt(0,G.bevel);tx(ann,hp[0]-6,hp[1]+40,'HEEL BEVEL 12 MM',{c:A,w:700});
  tx(ann,pt(60,G.zt[30]+60)[0],pt(60,G.zt[30]+60)[1],'LAST · W8',{c:BL,w:700});
- tx(ann,pt(40,0)[0],pt(40,0)[1]-60,'36',{c:'#0B0B0C',w:700,s:15});tx(ann,pt(200,0)[0],pt(200,0)[1]-52,'30',{c:'#0B0B0C',w:700,s:15});
+ tx(ann,pt(40,0)[0],pt(40,0)[1]-60,'36',{c:'#0B0B0C',w:700,s:15});tx(ann,pt(200,0)[0],pt(200,0)[1]-52,'30',{c:'#0B0B0C',w:700,s:15});ann.querySelectorAll('text').forEach(t=>{if(t.getAttribute('fill')==='#0B0B0C')return;t.setAttribute('stroke','#0E0F11');t.setAttribute('stroke-width','5');t.setAttribute('stroke-linejoin','round');t.setAttribute('paint-order','stroke')});
  const pad=el('ellipse',{rx:30,ry:6,fill:A,opacity:.0},s);
  const ghosts=el('g',{opacity:.09},s);s.insertBefore(ghosts,shoe);
  /* ground reaction force: impact peak at heel strike, valley at midstance, push-off peak at toe-off (body weights) */
@@ -560,13 +560,13 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();boot
 </script>
 <script>
 (()=>{const cmp=document.getElementById('cmp');if(!cmp)return;const B=document.getElementById('cmpb'),Hn=document.getElementById('cmph'),A=cmp.querySelector('.cmpa'),Bi=B.querySelector('img'),rev=document.getElementById('rev');
-const V=[{a:null,b:'img/v1_habitpath.webp',n:[['Start from the load, not the look','Pressure-mapped the stride first: every lug in v9 still sits on this field.'],['A bottom unit is not a shoe','Good data, no upper, no last. Next: build a whole shoe on top.'],['Keep the map','The stride-pressure grid became geo.json, the file the Rhino script reads today.']]},
+const V=[{a:null,b:'img/v1_field.webp',n:[['Start from the load, not the look','Pressure-mapped the stride first: 69 samples, one field. Every lug in v9 and every lattice wall in LAB-03 still sits on it.'],['A bottom unit is not a shoe','Good data, no upper, no last. Next: build a whole shoe on top.'],['Keep the map','The stride-pressure grid became geo.json, the file the Rhino script reads today.']]},
 {a:null,b:'img/v8_hero.webp',n:[['"It says rocker. The bottom is flat."','The midsole was a straight extrusion; the rocker only existed in the copy.'],['"The toe is square."','A men\'s-style box toe on a women\'s brief. Needed a new last.'],['"Parts look like plastic stickers."','Hard-edged overlays everywhere, none of them on a real pattern.']]},
 {a:'img/v8_hero.webp',b:'img/basalt_hero.webp',n:[['"Shoe parts always have round corners, or a factory can\'t cut them."','Every piece is now a filleted 2D pattern mapped on the upper, with a stitch margin.'],['"The upper doesn\'t sit on the bite line."','Midsole cup re-carved from the new last; one TPU rand offset from the bite line.'],['"Make the rocker real."','Rocker apex at 60% of length, 21 mm toe spring, a 12 mm heel bevel: all numbers in one file.']]},
 {a:null,b:'img/lab_hero.webp',n:[['"Analyse it like Galapagos and Ladybug, don\'t just style it."','A genetic algorithm tunes cell and wall over 60 generations: 54% → 99% of the midsole in the 10–16% strain band.'],['"Make it look fast: sportswear, not a hiking boot."','A diamond knit grown from the last, a lower collar and two fans of TPU cables from the eyelets.'],['"Some parts don\'t fit the bite line."','The knit now lands 8 mm inside the platform edge and tucks into the rim; the overlays are their own smooth volumes.']]}];
-let pos=.5;const set=x=>{pos=Math.max(0,Math.min(1,x));B.style.clipPath=`inset(0 0 0 ${pos*100}%)`;Hn.style.left=pos*100+'%'};
+let pos=.5;const set=x=>{if(cmp.classList.contains('single')){B.style.clipPath='none';Hn.style.left='50%';return}pos=Math.max(0,Math.min(1,x));B.style.clipPath=`inset(0 0 0 ${pos*100}%)`;Hn.style.left=pos*100+'%'};
 const show=i=>{const v=V[i];document.querySelectorAll('.tlb').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- Bi.src=v.b;if(v.a){A.src=v.a;cmp.classList.remove('single');set(.5)}else{cmp.classList.add('single')}
+ Bi.src=v.b;if(v.a){A.src=v.a;cmp.classList.remove('single');set(.5)}else{cmp.classList.add('single');B.style.clipPath='none'}
  rev.innerHTML=v.n.map(([q,f],k)=>`<div><span class="mono">${i>=2?'Review note → fix':i===1?'Design review':'Lesson'} ${k+1}</span><p class="q">${q.replace(/^"|"$/g,'')}</p><p class="f"><b>${i>=2?'FIX':i===1?'WHY':'NEXT'}</b>${f}</p></div>`).join('')};
 let drag=false;const mv=e=>{if(!drag||cmp.classList.contains('single'))return;const r=cmp.getBoundingClientRect();set(((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width)};
 cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',mv);addEventListener('pointerup',()=>drag=false);

@@ -950,5 +950,17 @@
    "tools/image_map.json",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS",
+  "change": "Iterations: v1 now shows its real stride-pressure field; v8 render cleaned of quoted text marks; compare slider fixed so single images no longer show the previous build behind them. Running-geometry drawing: labels haloed so they read over the ghosts, GROUND label moved off the force-chart title. Tech pack BOM: line icons, per-part mass from the generated volumes with bars, a 394 g total, a mass stack and the next weight target. Take-apart viewer labelled as the v9 foam build.",
+  "files": [
+   "talus/index.html",
+   "talus/img/v8_hero.webp",
+   "talus/img/v1_field.webp",
+   "talus/techpack/index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
