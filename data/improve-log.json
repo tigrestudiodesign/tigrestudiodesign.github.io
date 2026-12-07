@@ -898,5 +898,17 @@
    "tools/talus_lab_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "Pattern + Tooling Lab",
+  "change": "New 'two crafts in plain English' primer (ten terms with line icons, an eight-stage brief-to-size-run flow that lights as you scroll); 3D 'Wrap it, flatten it' (TALUS upper as seven pattern parts morphing from the last to the flat, with shell vs flat area); 3D 'The cavity is not the part' (foam expansion from a steel cavity by ratio, and an eight-size graded run with a size table). All geometry Henry's own; no private study content.",
+  "files": [
+   "lab/index.html",
+   "lab/3d/flat.bin",
+   "lab/3d/flat.json",
+   "tools/lab_flat.py",
+   "data/improve-log.json"
+  ]
  }
 ]

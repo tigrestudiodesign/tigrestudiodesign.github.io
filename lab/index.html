@@ -194,6 +194,30 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .d3s b{display:block;font:900 26px/1 var(--font-head)}.d3s span{font:700 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 .d3n{font:700 10.5px/1.5 var(--font-mono);letter-spacing:.05em;color:var(--ink-muted)}
 @media(max-width:900px){.d3{grid-template-columns:1fr}.d3v{min-height:340px}.d3c{border-left:0;border-top:2px solid var(--ink)}}
+
+/* primer: the words, plainly */
+.terms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:2px solid var(--ink);background:var(--surface-raised)}
+.term{padding:16px 16px 18px;border-right:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line);display:flex;flex-direction:column;gap:8px;min-height:210px}
+.term:nth-child(5n){border-right:0}.term:nth-last-child(-n+5){border-bottom:0}
+.term svg{width:56px;height:56px;color:var(--ink)}.term svg .h{stroke:var(--accent)}.term svg .hf{fill:var(--accent)}
+.term b{font:900 20px/1 var(--font-head);text-transform:uppercase;letter-spacing:-.01em}
+.term span.k{font:700 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.term p{font-size:13.5px;color:var(--ink-muted)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2px solid var(--ink);margin-top:20px;background:var(--surface-raised);counter-reset:f}
+.flow div{padding:14px 12px;border-right:1px solid var(--grid-line);position:relative}.flow div:last-child{border-right:0}
+.flow div::before{counter-increment:f;content:counter(f,decimal-leading-zero);font:700 10px var(--font-mono);letter-spacing:.1em;color:var(--accent-text);display:block}
+.flow b{display:block;font:900 15px/1.05 var(--font-head);text-transform:uppercase;margin:4px 0 6px}
+.flow span{display:block;font-size:12px;color:var(--ink-muted)}
+.flow em{display:block;font:700 9.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;margin-top:8px;color:var(--ink)}
+.flow div.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.flow div i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.flow div.on i{transform:scaleX(1)}
+@media(max-width:1000px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}.term{border-right:1px solid var(--grid-line)!important;border-bottom:1px solid var(--grid-line)!important}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div{border-bottom:1px solid var(--grid-line)}}
+/* 3D: flatten + foam/grading (reuse .d3) */
+.d3 .parts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font:700 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.d3 .parts i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border:1px solid var(--ink)}
+.d3 table{width:100%;border-collapse:collapse;font:600 11px var(--font-mono)}.d3 th,.d3 td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--grid-line)}.d3 th:first-child,.d3 td:first-child{text-align:left}
+.d3 tr.on td{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:800}
 </style>
 </head>
 <body>
@@ -201,7 +225,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <header class="nav">
  <div class="wrap">
   <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega</a>
-  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#play">Play</a><a href="#draft3d">3D</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
+  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#primer">Words</a><a href="#play">Play</a><a href="#flat3d">3D</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode">Paper / Ink</button>
   <a class="cta" href="tel:+19712170821">Call 971.217.0821</a>
  </div>
@@ -272,6 +296,18 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
    <div><span class="mono hot">Nov</span><b>Two schools</b><p>Tooling + pattern programs; PANTERA built.</p></div>
    <div class="now"><span class="mono hot">Dec</span><b>This lab</b><p>Ready for the next team. Still learning every week.</p></div>
   </div>
+ </div>
+</section>
+
+<section id="primer">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">01b · The words</span><h2>The two crafts,<br>in plain English</h2></div>
+   <p>Pattern engineering decides how flat material wraps a 3D foot. Tooling engineering decides how a 3D bottom comes out of steel. Ten words carry most of both. General shop-floor knowledge, nothing from the private study sites.</p>
+  </div>
+  <div class="terms"><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 38c2-10 10-20 20-22 6-1 9 4 13 7 5 3 11 4 12 10 1 4-2 7-6 7H10c-3 0-5-1-4-2z"/><path class="h" d="M8 44h42"/></svg><b>Last</b><p>The foot-shaped form a shoe is built on. Every pattern line and every tooling surface is measured from it.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40c4-12 12-20 22-20 8 0 14 6 18 12"/><path class="h" d="M8 40h40" stroke-dasharray="3 4"/><path d="M8 40c4-6 12-10 22-10"/></svg><b>Mean form</b><p>The last's side surface averaged and flattened into one 2D shape: the honest outline of the 3D form on paper.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="2"/><path class="h" d="M14 36c4-10 12-16 22-16 4 0 7 2 9 5"/><path d="M14 36h30"/></svg><b>Standard</b><p>The master pattern drawn on the mean form, with the design lines, from which every part is cut.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 40c4-12 12-20 24-20"/><path class="h" d="M8 44c4-14 14-24 30-24" stroke-dasharray="3 3"/><path d="M36 20v6"/></svg><b>Allowance</b><p>Extra material added to a part: lasting allowance to pull under the last, seam allowance to stitch, folding allowance for edges.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40c3-8 9-14 16-14"/><path d="M10 40c4-11 12-19 22-19"/><path class="h" d="M10 40c5-14 15-24 28-24"/></svg><b>Grading</b><p>Making every size from the base size. Length steps a third of an inch; width and girth grow less, so it is not a scale-up.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="40" height="36" rx="2"/><path class="h" d="M4 28h48"/><path d="M18 22c4-3 16-3 20 0v12c-4 3-16 3-20 0z"/></svg><b>Parting line</b><p>Where the two halves of the mold meet. It leaves a fine line on the part, so it has to sit somewhere you can live with.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 46l6-36h16l6 36"/><path class="h" d="M20 10l-4 36"/><path d="M28 6v6"/></svg><b>Draft</b><p>A slight taper on every wall so the part slides out of the steel. No draft, and the part drags or tears.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h36v28H10z"/><path class="h" d="M18 22c6 0 6 12 12 12s6-12 12-12"/><path d="M28 4v8"/></svg><b>Undercut</b><p>A shape that hooks the steel when the mold opens straight. Fix the shape, or add slides that move sideways first.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="20" width="20" height="16" rx="2" stroke-dasharray="3 3"/><rect class="h" x="10" y="14" width="36" height="28" rx="3"/></svg><b>Expansion</b><p>Injection foam grows after it leaves the mold, so the cavity is cut smaller than the part by the foam's ratio.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="28" r="8"/><circle class="h" cx="38" cy="28" r="8"/><path d="M26 28h4"/></svg><b>T0 · T1</b><p>The first shots from new steel. They are measured against the CAD; corrections are cut into the tool before the next round.</p></article></div>
+  <div class="flow" id="flow" aria-label="From brief to size run, eight stages"><div><b>Brief</b><span>The runner, the use, the price</span><em>Product · design</em><i></i></div><div><b>Last</b><span>Fit and the bottom shape</span><em>Last maker</em><i></i></div><div><b>Sketch + 3D</b><span>Upper and bottom as models</span><em>Design · dev</em><i></i></div><div><b>Pattern</b><span>Standard, parts, allowances</span><em>Pattern engineer</em><i></i></div><div><b>Mock-up</b><span>Paper and fabric on the last</span><em>Pattern · sample room</em><i></i></div><div><b>Tooling file</b><span>3D at size, sections, draft</span><em>Tooling engineer</em><i></i></div><div><b>Steel</b><span>Molds cut, first shots</span><em>Mold maker · factory</em><i></i></div><div><b>Size run</b><span>Grade, correct, sign off</span><em>Dev · factory</em><i></i></div></div>
+  <p class="mono" style="margin-top:10px;color:var(--ink-muted)">From brief to size run · who usually owns each stage · it moves left to right as you scroll</p>
  </div>
 </section>
 
@@ -347,10 +383,35 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
  </div>
 </section>
 
+<section id="flat3d">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">03a · In 3D · Pattern</span><h2>Wrap it,<br>flatten it</h2></div>
+   <p>The core move of pattern engineering, on a real 3D upper: my TALUS knit cut into parts, then unrolled from the top centre line onto the table, the way a mean form comes off the last. Drag it flat and watch what stretches.</p>
+  </div>
+  <div class="d3">
+   <div class="d3v" id="f3v" aria-label="3D upper morphing between the last and its flat pattern">
+    <div class="hud"><span class="mono" id="f3m">ON THE LAST</span><span class="mono">TALUS UPPER · MM</span></div>
+    <span class="hint mono" id="f3h">Loading the upper…</span>
+   </div>
+   <div class="d3c">
+    <p class="mono hot">Pattern engineering · 3D</p>
+    <h3 id="f3t">On the last</h3>
+    <p id="f3p">Seven parts on one shell. Each part is a separate piece of material with its own grain and its own allowance.</p>
+    <div class="scrub"><span class="mono">Last</span><input type="range" id="f3r" min="0" max="100" value="0" aria-label="On the last to flat"><span class="mono">Flat</span></div>
+    <div class="row"><button type="button" class="playb" id="f3play">▶ Flatten / wrap</button></div>
+    <div class="parts" id="f3parts"></div>
+    <div class="d3s"><div><b id="f3a">–</b><span>Shell area</span></div><div><b id="f3b">–</b><span>Flat area</span></div><div><b id="f3c">–</b><span>Lost to curve</span></div></div>
+    <p class="d3n">A curved surface can't lie flat without stretching or splitting. That gap is why a standard is taken from the mean form, why patterns get darts and allowances, and why a mock-up on the last is the real check. Flattening here: each 1 mm section unrolled from the top centre line.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="draft3d" class="grid-bg">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">03b · In 3D</span><h2>Will it come<br>out of the steel?</h2></div>
+   <div><span class="mono">03b · In 3D · Mold</span><h2>Will it come<br>out of the steel?</h2></div>
    <p>The sketch's wave sidewall, built as a real 3D midsole on my TALUS last and rocker, then checked the way a tooling engineer checks a file: every surface coloured by its draft against the direction the steel pulls away. Red hooks the steel. Pick a fix and open the mold.</p>
   </div>
   <div class="d3">
@@ -368,6 +429,41 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
     <div class="scrub"><span class="mono">Closed</span><input type="range" id="d3open" min="0" max="100" value="0" aria-label="Open the mold"><span class="mono">Open</span></div>
     <div class="row"><button type="button" class="playb" id="d3play">▶ Open / close</button><div class="row seg" id="d3show"><button type="button" aria-pressed="true" data-s="part">Part</button><button type="button" aria-pressed="false" data-s="mold">+ Steel</button></div></div>
     <p class="d3n">Geometry: my own TALUS outline, rocker and a parametric wave, meshed in Python (signed distance → marching cubes). Draft = angle between each surface and the pull: plates pull ±Z from a parting line at mid-sidewall; slides pull sideways. Simplified on purpose: no vents, pins or heating channels.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="foam3d">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">03c · In 3D · Foam + sizes</span><h2>The cavity is not<br>the part</h2></div>
+   <p>Two numbers that surprise people outside the factory. Injection foam grows after it leaves the mold, so the steel is cut smaller than the shoe. And a size run is not a scale-up: length steps a third of an inch per size, width grows less, the stack barely moves.</p>
+  </div>
+  <div class="d3">
+   <div class="d3v" id="b3v" aria-label="3D midsole showing foam expansion from the cavity and a graded size run">
+    <div class="hud"><span class="mono" id="b3m">FOAM EXPANSION</span><span class="mono" id="b3u">US 9 · BASE</span></div>
+    <div class="leg mono"><span><i style="background:#58BFE6"></i>Cavity (steel)</span><span><i style="background:#ECE6DA"></i>Part</span></div>
+    <span class="hint mono" id="b3h">Drag to orbit</span>
+   </div>
+   <div class="d3c">
+    <p class="mono hot">Tooling engineering · 3D</p>
+    <div class="row seg" id="b3tab"><button type="button" aria-pressed="true" data-k="foam">Foam expansion</button><button type="button" aria-pressed="false" data-k="grade">Size run</button></div>
+    <div id="b3foam">
+     <h3>Shoot the foam</h3>
+     <p>Injection-moulded foam (an EVA-type compound) is shot into a small cavity and grows when the mold opens. The factory sets the ratio from its compound and curing; the designer sends CAD at final size.</p>
+     <div class="scrub" style="margin-top:10px"><span class="mono">1.2</span><input type="range" id="b3ratio" min="120" max="180" value="150" aria-label="Expansion ratio"><span class="mono">1.8</span></div>
+     <div class="row" style="margin-top:8px"><button type="button" class="playb" id="b3shoot">▶ Shoot the foam</button></div>
+     <div class="d3s" style="margin-top:10px"><div><b id="b3r">1.50</b><span>Ratio</span></div><div><b id="b3cl">–</b><span>Cavity length</span></div><div><b id="b3cv">–</b><span>Cavity volume</span></div></div>
+    </div>
+    <div id="b3grade" hidden>
+     <h3>Grade the run</h3>
+     <p>Eight sizes from one base. Length grows 8.5 mm a size; ball width about half as fast in percentage; the stack height stays put, so a big size is not a blown-up small one.</p>
+     <div class="scrub" style="margin-top:10px"><span class="mono">US 5</span><input type="range" id="b3size" min="5" max="12" value="9" step="1" aria-label="Size"><span class="mono">US 12</span></div>
+     <div class="row" style="margin-top:8px"><button type="button" class="playb" id="b3run">▶ Build the run</button></div>
+     <table style="margin-top:10px"><thead><tr><th>US</th><th>Length</th><th>Ball width</th><th>Height</th></tr></thead><tbody id="b3tb"></tbody></table>
+    </div>
+    <p class="d3n">The midsole is my own wave study from the draft check above. Ratios and grade steps are typical textbook values, simplified; real ones come from the factory's compound and the brand's grading rules.</p>
    </div>
   </div>
  </div>
@@ -914,6 +1010,88 @@ async function boot(){
  r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)});
 }
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();boot().catch(e=>{document.getElementById('d3h').textContent='3D NEEDS WEBGL';console.error(e)})}},{rootMargin:'300px'}).observe(box);
+</script>
+<script>
+/* flow strip: lights stage by stage as the section scrolls through */
+(()=>{const f=document.getElementById('flow');if(!f)return;const ds=[...f.children];const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const up=()=>{const r=f.getBoundingClientRect(),k=RM?1:Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.6)));const n=Math.round(k*ds.length);ds.forEach((d,i)=>d.classList.toggle('on',i<n))};
+ addEventListener('scroll',up,{passive:true});up()})();
+</script>
+<script type="module">
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=null;const three=async()=>T||(T=await (async()=>{const THREE=await import('../vendor/three/three.module.min.js');const {OrbitControls}=await import('../vendor/three/OrbitControls.js');const {GLTFLoader}=await import('../vendor/three/GLTFLoader.js');const {MeshoptDecoder}=await import('../vendor/three/libs/meshopt_decoder.module.js');const {RoomEnvironment}=await import('../vendor/three/RoomEnvironment.js');return {THREE,OrbitControls,GLTFLoader,MeshoptDecoder,RoomEnvironment}})());
+const stage=(box,THREE,RoomEnvironment,bg=0x0E0F11)=>{const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NeutralToneMapping;r.setClearColor(bg);box.prepend(r.domElement);
+ const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.add(new THREE.HemisphereLight(0xffffff,0x333333,.55));const k=new THREE.DirectionalLight(0xffffff,1.5);k.position.set(.4,-.6,.9);sc.add(k);
+ const cam=new THREE.PerspectiveCamera(30,1,.005,20);cam.up.set(0,0,1);const rs=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();return {r,sc,cam}};
+const ease=q=>q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+const tween=(from,to,ms,cb)=>{const t0=performance.now();let id;(function f(t){const q=RM?1:Math.min(1,(t-t0)/ms);cb(from+(to-from)*ease(q));if(q<1)id=requestAnimationFrame(f)})(t0);return ()=>cancelAnimationFrame(id)};
+const lazy=(el,fn)=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();fn().catch(e=>{console.error(e);const h=el.querySelector('.hint');if(h)h.textContent='3D NEEDS WEBGL'})}},{rootMargin:'300px'}).observe(el);
+
+/* ---------- wrap it, flatten it ---------- */
+const fbox=document.getElementById('f3v');
+if(fbox)lazy(fbox,async()=>{const {THREE,RoomEnvironment}=await three();const {r,sc,cam}=stage(fbox,THREE,RoomEnvironment);
+ const [buf,meta]=await Promise.all([fetch('3d/flat.bin').then(x=>x.arrayBuffer()),fetch('3d/flat.json').then(x=>x.json())]);
+ const H=new Uint32Array(buf,0,3),n=H[0],t=H[1];let o=12;const P3=new Float32Array(buf,o,n*3);o+=n*12;const PF=new Float32Array(buf,o,n*3);o+=n*12;const PA=new Uint8Array(buf,o,n);o+=n+(n%2);
+ const IDX=n<65535?new Uint16Array(buf,o,t*3):new Uint32Array(buf,o,t*3);
+ const PARTS=[['Vamp','#E9E4DA'],['Lateral quarter','#FF5A1F'],['Medial quarter','#F59A6E'],['Heel + collar','#7C838C'],['Heel counter','#2B2E33'],['Toe cap','#3F4650'],['Cage','#58BFE6']];
+ const col=new Float32Array(n*3),c=new THREE.Color();for(let i=0;i<n;i++){c.set(PARTS[PA[i]][1]).convertSRGBToLinear();col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P3),3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(IDX,1));
+ g.computeVertexNormals();const nA=g.attributes.normal.array.slice();
+ const gf=new THREE.BufferGeometry();gf.setAttribute('position',new THREE.BufferAttribute(new Float32Array(PF),3));gf.setIndex(new THREE.BufferAttribute(IDX,1));gf.computeVertexNormals();
+ const nF=gf.attributes.normal.array;for(let i=0;i<nF.length;i+=3){if(nF[i+2]<0){nF[i]*=-1;nF[i+1]*=-1;nF[i+2]*=-1}}
+ g.morphAttributes.position=[new THREE.BufferAttribute(new Float32Array(PF),3)];g.morphAttributes.normal=[new THREE.BufferAttribute(new Float32Array(nF),3)];
+ const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,side:THREE.DoubleSide}));mesh.morphTargetInfluences=[0];sc.add(mesh);
+ const wire=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x000000,wireframe:true,transparent:true,opacity:.05}));wire.morphTargetInfluences=mesh.morphTargetInfluences;sc.add(wire);
+ const table=new THREE.Mesh(new THREE.PlaneGeometry(.42,.28),new THREE.MeshStandardMaterial({color:0x1A1C1F,roughness:.9}));table.position.z=-.0015;sc.add(table);
+ const grid=new THREE.GridHelper(.42,21,0x33363b,0x24272b);grid.rotation.x=Math.PI/2;grid.position.z=-.001;sc.add(grid);
+ const A={p:new THREE.Vector3(.2,-.34,.17),t:new THREE.Vector3(0,0,.035)},B={p:new THREE.Vector3(0,-.16,.64),t:new THREE.Vector3(0,0,0)};
+ let k=0,spin=0;const rng=document.getElementById('f3r');
+ const set=v=>{k=v;mesh.morphTargetInfluences[0]=v;table.material.opacity=1;const e=v;cam.position.lerpVectors(A.p,B.p,e);const tg=new THREE.Vector3().lerpVectors(A.t,B.t,e);cam.lookAt(tg);
+  document.getElementById('f3m').textContent=v<.05?'ON THE LAST':v>.95?'FLAT ON THE TABLE':'UNROLLING · '+Math.round(v*100)+'%';
+  document.getElementById('f3t').textContent=v<.5?'On the last':'On the table';
+  document.getElementById('f3p').textContent=v<.5?'Seven parts on one shell. Each part is a separate piece of material with its own grain and its own allowance.':'Lateral wing below the centre line, medial above, heel on the left. This flat is the start of a standard: add allowances, then cut every part.'};
+ rng.addEventListener('input',()=>set(rng.value/100));
+ let stop=null;document.getElementById('f3play').addEventListener('click',()=>{stop&&stop();const to=k>.5?0:1;stop=tween(k,to,2200,v=>{set(v);rng.value=v*100})});
+ document.getElementById('f3parts').innerHTML=PARTS.map(([a,b])=>`<span><i style="background:${b}"></i>${a}</span>`).join('');
+ document.getElementById('f3a').textContent=meta.area3+' cm²';document.getElementById('f3b').textContent=meta.areaf+' cm²';document.getElementById('f3c').textContent=(100*(meta.area3-meta.areaf)/meta.area3).toFixed(1)+'%';
+ document.getElementById('f3h').textContent='Slide or press play';set(0);
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!RM){o.disconnect();setTimeout(()=>{stop=tween(0,1,2600,v=>{set(v);rng.value=v*100})},500)}},{threshold:.6}).observe(fbox);
+ r.setAnimationLoop(()=>r.render(sc,cam))});
+
+/* ---------- foam expansion + size run ---------- */
+const bbox=document.getElementById('b3v');
+if(bbox)lazy(bbox,async()=>{const {THREE,OrbitControls,GLTFLoader,MeshoptDecoder,RoomEnvironment}=await three();const {r,sc,cam}=stage(bbox,THREE,RoomEnvironment);
+ cam.position.set(.36,-.42,.3);const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(0,0,.01);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=.2;ctl.maxDistance=1.4;
+ const grid=new THREE.GridHelper(.8,32,0x2a2c30,0x1c1e21);grid.rotation.x=Math.PI/2;grid.position.z=-.001;sc.add(grid);
+ const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);const gl=await L.loadAsync('3d/part_flutes.glb');
+ gl.scene.updateMatrixWorld(true);let geo=null;gl.scene.traverse(o=>{if(o.isMesh&&!geo){geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld)}});geo.deleteAttribute('color');geo.computeVertexNormals();geo.computeBoundingBox();
+ const bb=geo.boundingBox,ctr=new THREE.Vector3();bb.getCenter(ctr);geo.translate(-ctr.x,-ctr.y,-bb.min.z);geo.computeBoundingBox();
+ const Lm=(bb.max.x-bb.min.x)*1000,Wm=(bb.max.y-bb.min.y)*1000,Hm=(bb.max.z-bb.min.z)*1000;
+ const foamM=new THREE.MeshStandardMaterial({color:0xECE6DA,roughness:.55});const cavM=new THREE.MeshStandardMaterial({color:0x58BFE6,roughness:.3,metalness:.2,transparent:true,opacity:.35,depthWrite:false});
+ const part=new THREE.Mesh(geo,foamM);const cav=new THREE.Mesh(geo,cavM);const cavW=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x58BFE6,wireframe:true,transparent:true,opacity:.12}));sc.add(part,cav,cavW);
+ // size run group
+ const run=new THREE.Group();sc.add(run);const SZ=[5,6,7,8,9,10,11,12];const step=8.47;
+ const sc_=u=>{const l=(Lm+(u-9)*step)/Lm;return [l,1+(l-1)*.5,1]};
+ SZ.forEach((u,i)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:u===9?0xFF5A1F:0xECE6DA,roughness:.55}));const [a,b,c]=sc_(u);m.scale.set(a,b,c);m.position.y=(i-3.5)*.115;m.position.x=0;m.userData.u=u;run.add(m)});run.visible=false;
+ let ratio=1.5,grow=1,mode='foam';
+ const setFoam=()=>{const cs=1/Math.cbrt(ratio);cav.scale.setScalar(cs);cavW.scale.setScalar(cs);const s=cs+(1-cs)*grow;part.scale.setScalar(s);
+  document.getElementById('b3r').textContent=ratio.toFixed(2);document.getElementById('b3cl').textContent=(Lm*cs).toFixed(0)+' mm';document.getElementById('b3cv').textContent=(100/ratio).toFixed(0)+'%';
+  document.getElementById('b3u').textContent=grow<.02?'IN THE MOLD':grow>.98?'OUT · FULL SIZE':'GROWING'};
+ const tb=document.getElementById('b3tb');let cur=9;
+ const setSize=(u,shown=8)=>{cur=u;run.children.forEach((m,i)=>{m.visible=i<shown;m.material.color.set(m.userData.u===u?0xFF5A1F:0xECE6DA)});
+  tb.innerHTML=SZ.map(v=>{const [a,b]=sc_(v);return `<tr class="${v===u?'on':''}"><td>${v}</td><td>${(Lm*a).toFixed(0)} mm</td><td>${(Wm*b).toFixed(1)} mm</td><td>${Hm.toFixed(0)} mm</td></tr>`}).join('');
+  document.getElementById('b3u').textContent='US '+u+(u===9?' · BASE':'')};
+ const ri=document.getElementById('b3ratio');ri.addEventListener('input',()=>{ratio=ri.value/100;grow=0;setFoam()});
+ let stop=null;document.getElementById('b3shoot').addEventListener('click',()=>{stop&&stop();grow=0;setFoam();stop=tween(0,1,1800,v=>{grow=v;setFoam()})});
+ const si=document.getElementById('b3size');si.addEventListener('input',()=>setSize(+si.value));
+ document.getElementById('b3run').addEventListener('click',()=>{stop&&stop();stop=tween(0,8,2400,v=>setSize(cur,Math.max(1,Math.ceil(v))))});
+ const tabs=document.querySelectorAll('#b3tab button');tabs.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.k;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=mode==='foam';document.getElementById('b3foam').hidden=!f;document.getElementById('b3grade').hidden=f;part.visible=cav.visible=cavW.visible=f;run.visible=!f;
+  document.getElementById('b3m').textContent=f?'FOAM EXPANSION':'SIZE RUN · US 5–12';bbox.querySelector('.leg').style.display=f?'':'none';
+  if(f){cam.position.set(.36,-.42,.3);ctl.target.set(0,0,.01);setFoam()}else{cam.position.set(.8,-1.0,.8);ctl.target.set(0,0,.01);setSize(cur)}}));
+ grow=0;setFoam();setSize(9);
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!RM){o.disconnect();setTimeout(()=>{stop=tween(0,1,1800,v=>{grow=v;setFoam()})},600)}},{threshold:.6}).observe(bbox);
+ r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)})});
 </script>
 </body>
 </html>
