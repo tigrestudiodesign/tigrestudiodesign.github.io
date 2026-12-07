@@ -244,7 +244,7 @@ if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + 
     Os = _np.c_[O[:, 0], O[:, 1], TL.zb(O[:, 0]) - 4]
     tube(Os[::2], .0004, '#6E6F72', 'plan', cyclic=True)
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
-V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
+V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
      'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.66, -.66, .36), (.135, 0, .065), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
@@ -260,4 +260,14 @@ if os.environ.get('VIEWPORT'):
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
-bpy.ops.render.render(write_still=True); print('DONE', OUT)
+TURN = int(os.environ.get('TURN', '0'))
+if TURN:   # turntable: spin the shoe about its centre, one session, frames OUT % i
+    import math as _m
+    pv = bpy.data.objects.new('turn', None); bpy.context.collection.objects.link(pv); pv.location = (.135, 0, 0); bpy.context.view_layer.update()
+    for o in parts:
+        if o.parent is None: mw = o.matrix_world.copy(); o.parent = pv; o.matrix_world = mw
+    for i in range(TURN):
+        pv.rotation_euler = (0, 0, 2 * _m.pi * i / TURN); sc.render.filepath = OUT % i
+        bpy.ops.render.render(write_still=True); print('FRAME', i, flush=True)
+else:
+    bpy.ops.render.render(write_still=True); print('DONE', OUT)
