@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TALUS HP-01 · Tech Pack · Henry Ortega</title>
+<meta name="description" content="TALUS HP-01 concept tech pack: last-built upper, pressure-graded 3D lattice midsoles, evolutionary optimisation, exploded BOM, CMF and test plan. Every image generated from geometry and code.">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/talus/techpack/">
+<meta property="og:title" content="TALUS HP-01 · Tech Pack">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/talus/techpack/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../system/tokens.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--pg:#F4F4F2;--ink:#111214;--mut:#6B6A66;--ln:#C9C7C1;--hot:#FF5A1F;--hot-t:#C2410C;--card:#FFFFFF}
+:root[data-theme=dark]{--pg:#0E0F11;--ink:#F2EEE6;--mut:#9A968E;--ln:#2C2D31;--card:#16171A;--hot-t:#FF6A30}
+html,body{margin:0;background:var(--pg);color:var(--ink)}
+body{font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}
+.mono{font:700 11px/1.45 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.mut{color:var(--mut)}.hot{color:var(--hot-t)}
+h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;margin:0;line-height:.92}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--pg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:54px}
+.brand{display:flex;align-items:center;gap:10px;font:900 15px Inter,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand svg{width:20px;height:24px;fill:var(--hot)}
+.nav nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 9px;color:var(--mut);white-space:nowrap}.nav nav a:hover{color:var(--ink)}
+.nav nav a b{color:var(--hot-t);margin-right:5px}
+.tog{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 10px;cursor:pointer;white-space:nowrap}
+/* sheet = one page of the tech pack, with a drawing title block */
+.sheet{margin:36px auto;border:2px solid var(--ink);background:var(--card);position:relative}
+.tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:2px solid var(--ink)}
+.tb div{padding:9px 12px;border-right:1px solid var(--ink)}.tb div:last-child{border-right:0}
+.tb small{display:block;font:600 9px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tb b{font:700 13px "JetBrains Mono",monospace;letter-spacing:.04em}
+.tb .sn{background:var(--ink);color:var(--pg)}.tb .sn small{color:var(--hot)}
+.body{padding:clamp(18px,2.6vw,36px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end;margin-bottom:24px}
+.sh h2{font-size:clamp(38px,5vw,76px)}.sh p{margin:0;color:var(--mut);max-width:62ch}.sh p b{color:var(--ink)}
+.fig{margin:0;position:relative;border:1px solid var(--ln);background:#E4E4E2;overflow:hidden}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{position:absolute;left:10px;bottom:10px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;background:#111214;color:#F2EEE6;padding:6px 8px}
+.fig figcaption b{color:var(--hot);margin-right:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ink);margin-top:18px}
+.spec div{padding:12px 14px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.spec small{display:block;font:600 9px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.spec b{font:900 clamp(22px,2.4vw,34px)/1.05 Inter,sans-serif}.spec b i{font-style:normal;font-size:.5em;color:var(--mut);margin-left:3px}
+table.bom{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+.bom th,.bom td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+.bom thead th{font:600 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink)}
+.bom td:first-child{font:700 12px "JetBrains Mono",monospace;color:var(--hot-t);white-space:nowrap}
+.bom i.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs button{font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--pg)}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.kv div{border-top:2px solid var(--hot);padding-top:8px}
+.kv b{display:block;font:900 26px/1 Inter,sans-serif}.kv span{font:600 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cmp{position:relative;aspect-ratio:16/10;border:1px solid var(--ln);overflow:hidden;background:#E4E4E2;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .b{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.cmp .h{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--hot)}.cmp .h i{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--hot)}
+.ga{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+#gaSvg{width:100%;height:auto;display:block;background:var(--pg);border:1px solid var(--ln)}
+#gaSvg text{font:600 10px "JetBrains Mono",monospace;fill:var(--mut)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px}.ctl input{width:100%;accent-color:var(--hot)}
+.node{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.node div{border:1px solid var(--ink);background:var(--pg);padding:10px;position:relative;font-size:12.5px}
+.node div::after{content:"";position:absolute;right:-11px;top:50%;width:10px;height:2px;background:var(--ink)}.node div:last-child::after{display:none}
+.node b{display:block;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--hot-t);margin-bottom:4px}
+.note{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mut);margin-top:12px}
+.cover{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.cover h1{font-size:clamp(64px,10vw,150px)}.cover h1 em{font-style:normal;color:var(--hot)}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;border-top:1px solid var(--ln);padding:10px 0;font-size:14px}.list li b{font:700 11px "JetBrains Mono",monospace;color:var(--hot-t)}
+footer{border-top:1px solid var(--ln);padding:24px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media(max-width:900px){.tb{grid-template-columns:repeat(2,1fr)}.tb div{border-bottom:1px solid var(--ink)}.sh,.cover,.ga,.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.spec,.kv{grid-template-columns:1fr 1fr}.node{grid-template-columns:1fr 1fr}.node div::after{display:none}.bomw{overflow-x:auto}.bom{min-width:640px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="../" aria-label="Back to TALUS"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TALUS <span class="mono mut" style="margin-left:6px">/ TECH PACK</span></a>
+ <nav aria-label="Sheets"><a href="#s1"><b>01</b>Cover</a><a href="#s2"><b>02</b>Exploded</a><a href="#s3"><b>03</b>Geometry</a><a href="#s4"><b>04</b>Lattice</a><a href="#s5"><b>05</b>Analysis</a><a href="#s6"><b>06</b>Optimise</a><a href="#s7"><b>07</b>Upper</a><a href="#s8"><b>08</b>CMF</a><a href="#s9"><b>09</b>Test</a></nav>
+ <button class="tog" id="tog" type="button">Paper / Ink</button>
+</div></header>
+<main class="wrap">
+
+<section class="sheet" id="s1">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>01 / 09</b></div><div><small>Style</small><b>TALUS HP-01</b></div><div><small>Season</small><b>Concept · FA27</b></div><div><small>Last</small><b>W8 · 253 mm</b></div><div><small>Designer / Dev</small><b>H. Ortega</b></div><div><small>Rev</small><b>LAB-02 · 12/06/26</b></div></div>
+ <div class="body">
+  <div class="cover">
+   <div><p class="mono hot">Advanced concept · women's wet-rock trail · computational midsole</p>
+    <h1 style="margin-top:12px">TALUS<em>.</em></h1>
+    <p style="max-width:44ch;margin-top:16px">A tech pack where every view is generated from the same geometry: a last-built upper, a 3D lattice midsole graded by the runner's own stride pressure, and an evolutionary search that tunes it for an even feel. Not developed; built to show how I would develop it.</p></div>
+   <figure class="fig"><img src="img/hero_gyroid_ember.webp" width="2400" height="1500" alt="TALUS HP-01 lab sample: ember diamond-knit upper with two fans of TPU cables from the eyelets, black TPU heel clip and toe cap, on an ivory pressure-graded gyroid lattice midsole" fetchpriority="high"><figcaption><b>LAB-02</b>Gyroid midsole · flow knit · Ember</figcaption></figure>
+  </div>
+  <div class="spec"><div><small>Size</small><b>W8<i>US</i></b></div><div><small>Stack heel / fore</small><b>36 / 30<i>mm</i></b></div><div><small>Drop</small><b>6<i>mm</i></b></div><div><small>Rocker apex</small><b>60<i>% L</i></b></div><div><small>Lattice</small><b>Gyroid<i>13.4 mm cell</i></b></div><div><small>Wall · graded</small><b>0.23→0.99<i>iso</i></b></div><div><small>Strain in band</small><b>99<i>%</i></b></div><div><small>Outsole</small><b>69<i>Y-lugs</i></b></div></div>
+ </div>
+</section>
+
+<section class="sheet" id="s2">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>02 / 09</b></div><div><small>View</small><b>Exploded · BOM</b></div><div><small>Units</small><b>mm</b></div><div><small>Parts</small><b>10</b></div><div><small>Source</small><b>talus_lab.py</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>Exploded,<br>part by part</h2><p>Lifted in the order a factory builds it. Every part is generated: the upper from the last, the overlays grown as layers on the upper's outer face, the midsole from the plan outline and the bite line. <b>Change the last and every part follows.</b></p></div>
+  <figure class="fig"><img src="img/explode.webp" width="2400" height="1500" alt="TALUS exploded: lace and eyelets, tongue, collar roll, TPU cage, heel clip and toe cap, knit upper, gyroid lattice midsole, rubber outsole" loading="lazy"><figcaption><b>FIG 2.1</b>Exploded · Blender Cycles</figcaption></figure>
+  <div class="bomw"><table class="bom"><thead><tr><th>#</th><th>Part</th><th>Material</th><th>Process</th><th>Colour · Ember</th></tr></thead><tbody>
+   <tr><td>01</td><td>Outsole · 3 segments, 69 Y-lugs</td><td>Wet-grip rubber, 65 Shore A</td><td>Compression moulded</td><td><i class="sw" style="background:#17181A"></i>Ink</td></tr>
+   <tr><td>02</td><td>Midsole · gyroid lattice + footbed + rim</td><td>TPU elastomer ~70A</td><td>Additive (DLS / SLS), graded walls</td><td><i class="sw" style="background:#ECE6DA"></i>Ivory</td></tr>
+   <tr><td>03</td><td>Upper · engineered diamond knit</td><td>PES / TPU-yarn blend</td><td>3D flat knit, zoned rib depth</td><td><i class="sw" style="background:#C8322B"></i>Ember → <i class="sw" style="background:#7E1A16"></i>Oxblood</td></tr>
+   <tr><td>04</td><td>Cable cage · 2 fans, 7 cables per side</td><td>TPU 1.0 mm over the knit</td><td>Printed onto the knit · hub pads hot-melt</td><td><i class="sw" style="background:#17181A"></i>Ink</td></tr>
+   <tr><td>05</td><td>Heel clip</td><td>TPU 1.2 mm</td><td>Injection, stitched to the knit</td><td><i class="sw" style="background:#17181A"></i>Ink</td></tr>
+   <tr><td>06</td><td>Toe cap</td><td>TPU 0.9 mm, matte</td><td>Hot-melt</td><td><i class="sw" style="background:#17181A"></i>Ink</td></tr>
+   <tr><td>07</td><td>Collar roll</td><td>Brushed tricot over PU foam</td><td>Cut + sew</td><td><i class="sw" style="background:#7E1A16"></i>Oxblood</td></tr>
+   <tr><td>08</td><td>Tongue · gusseted</td><td>Spacer mesh</td><td>Cut + sew</td><td><i class="sw" style="background:#7E1A16"></i>Oxblood</td></tr>
+   <tr><td>09</td><td>Laces + eyelets</td><td>Flat PES lace 13 mm · TPU rings</td><td>Braided · injected</td><td><i class="sw" style="background:#F2EEE6"></i>Bone</td></tr>
+   <tr><td>10</td><td>Pull loop</td><td>Webbing 15 mm</td><td>Bar-tacked</td><td><i class="sw" style="background:#17181A"></i>Ink</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="sheet" id="s3">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>03 / 09</b></div><div><small>View</small><b>Geometry</b></div><div><small>Method</small><b>SDF + loft</b></div><div><small>Upper</small><b>Offset 1.8 mm</b></div><div><small>Mesh</small><b>365k faces</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>Built from<br>the last</h2><p>The upper is an offset shell of the women's W8 last volume, cut at a low collar and seated on the bite line, so it can't float off the midsole. The knit is displaced on the surface along two crossing flow fields. <b>Drag the line: control mesh on the left, finished upper on the right.</b></p></div>
+  <div class="cmp" id="cmp"><img src="img/side_wire.webp" alt="TALUS side view as a red wireframe control mesh" loading="lazy"><div class="b"><img src="img/side_gyroid_ember.webp" alt="TALUS side view rendered" loading="lazy"></div><div class="h" id="cmph"><i></i></div></div>
+  <div class="node">
+   <div><b>01 LAST</b>W8 sections: width, height, centre, bottom</div><div><b>02 VOLUME</b>Superellipse per section, round heel R27</div><div><b>03 SHELL</b>Signed distance, offset 1.8, wall 1.6</div><div><b>04 TRIM</b>Lands 8 mm inside the platform edge · bite line − 1.2 · collar 44–64 mm</div><div><b>05 SKIN</b>Diamond knit · cage · clip · cap</div>
+  </div>
+  <p class="note">Python (numpy · scikit-image marching cubes · trimesh) → Blender Cycles. The same steps map one-to-one to Grasshopper: Loft → Mesh SDF → Offset → Trim by Plane → Weaverbird displacement.</p>
+  <div class="bomw"><table class="bom"><thead><tr><th>Rev</th><th>Problem on the sample</th><th>Change in the script</th></tr></thead><tbody>
+   <tr><td>LAB-01</td><td>The last is wider than the platform at the waist and the toe, so the knit pushed through the rim and the bite line read ragged.</td><td>Last 16 mm above the bite blend onto a flare line 8 mm inside the platform outline; the knit's outer face now sits ~4.6 mm inside the rim edge all round.</td></tr>
+   <tr><td>LAB-01</td><td>Cage straps were picked off the upper's triangles: stair-stepped edges, bases merging into one black block.</td><td>Cage, heel clip and toe cap are now their own volumes on the knit's outer face (smooth edges); the cables converge on two hub pads over the bite line; the knit goes flat under every overlay.</td></tr>
+   <tr><td>LAB-01</td><td>Optimised gyroid walls (0.96 mm in the midfoot) blurred away at a 0.8 mm voxel.</td><td>Midsole meshed at 0.5 mm: every wall the optimiser kept is in the mesh.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="sheet" id="s4">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>04 / 09</b></div><div><small>View</small><b>Midsole lattice</b></div><div><small>Variants</small><b>3</b></div><div><small>Grading</small><b>Stride pressure</b></div><div><small>Print</small><b>TPU ~70A</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>Three ways<br>to fill a midsole</h2><p>Each lattice is a field: a <b>gyroid</b> minimal surface, <b>BCC</b> struts with nodes, and an organic <b>Voronoi</b> strut foam. The midsole is that field clipped by the bite line and rocker, capped by a footbed and an outsole carrier, with a solid rim that wraps the upper.</p></div>
+  <figure class="fig"><img src="img/specimens.webp" width="1920" height="1080" alt="Three ivory lattice specimens: gyroid, BCC struts and Voronoi foam" loading="lazy"><figcaption><b>FIG 4.1</b>Specimens · gyroid · BCC · Voronoi</figcaption></figure>
+  <div class="tabs" id="latTabs" style="margin-top:18px"><button type="button" data-k="gyroid" aria-pressed="true">Gyroid · optimised</button><button type="button" data-k="voronoi" aria-pressed="false">Voronoi strut</button><button type="button" data-k="bcc" aria-pressed="false">BCC strut</button></div>
+  <div class="g2"><figure class="fig"><img id="latMid" src="img/mid_gyroid.webp" width="1600" height="1000" alt="Gyroid lattice midsole" loading="lazy"><figcaption id="latCap"><b>FIG 4.2</b>Midsole · gyroid</figcaption></figure>
+   <figure class="fig"><img id="latShoe" src="img/hero_gyroid_ember.webp" width="2000" height="1250" alt="Full shoe" loading="lazy"><figcaption id="latCap2"><b>FIG 4.3</b>On the shoe</figcaption></figure></div>
+  <div class="kv" id="latKv"></div>
+ </div>
+</section>
+
+<section class="sheet" id="s5">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>05 / 09</b></div><div><small>View</small><b>Analysis</b></div><div><small>Load</small><b>2.5 × BW · 60 kg</b></div><div><small>Samples</small><b>69</b></div><div><small>Model</small><b>Gibson–Ashby</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>Where she<br>loads the shoe</h2><p>The outsole's stride-pressure samples become a continuous field. That field sets the lattice wall: thin where the foot barely loads, thick under the heel strike and the ball. <b>The heat map is the wall thickness the field asks for, painted on the real midsole.</b></p></div>
+  <figure class="fig"><img src="img/pressure_dots.webp" width="2032" height="871" alt="Plan view of the outsole outline with control points and a dot grid coloured by stride pressure" loading="lazy"><figcaption><b>FIG 5.1</b>Pressure field · plan</figcaption></figure>
+  <figure class="fig" style="margin-top:14px"><img src="img/heat_gyroid.webp" width="2000" height="1250" alt="The gyroid midsole coloured blue to red by the wall thickness the pressure field assigns" loading="lazy"><figcaption><b>FIG 5.2</b>Graded wall · blue thin → red thick</figcaption></figure>
+ </div>
+</section>
+
+<section class="sheet" id="s6">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>06 / 09</b></div><div><small>View</small><b>Optimisation</b></div><div><small>Method</small><b>Genetic algorithm</b></div><div><small>Population</small><b>32 × 60 gen</b></div><div><small>Genes</small><b>4</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>Evolved for<br>an even feel</h2><p>A Galapagos-style search over four genes: cell size, wall at zero load, wall at peak load, and the grading curve. Each design is scored on mass, on how many midsole columns land in a 10–16 % strain band under peak stance, and on printable walls. <b>Scrub the generations.</b></p></div>
+  <div class="ga"><div><svg id="gaSvg" viewBox="0 0 720 360" role="img" aria-label="Fitness of every design per generation, with the best and median lines"></svg>
+    <label class="ctl mono"><span>Gen</span><input type="range" id="gaGen" min="0" max="60" value="60"><span id="gaGenV">60</span></label></div>
+   <div><div class="kv" style="grid-template-columns:1fr 1fr" id="gaKv"></div>
+    <ol class="list" style="margin-top:14px" id="gaGenes"></ol></div></div>
+  <figure class="fig" style="margin-top:18px"><img src="img/ga_gens.webp" width="2400" height="1080" alt="Six plan maps of strain under peak load for generations 0 to 60, evening out from blue and red patches to an even field" loading="lazy"><figcaption><b>FIG 6.2</b>Strain per column · gen 0 → 60</figcaption></figure>
+  <p class="note">A screening model to rank designs (relative density from the actual lattice field, E = 0.9 · Es · ρ², Es 6 MPa), not FEA. Next step: validate the winner in Karamba3D / Abaqus and with printed coupons.</p>
+ </div>
+</section>
+
+<section class="sheet" id="s7">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>07 / 09</b></div><div><small>View</small><b>Upper</b></div><div><small>Knit</small><b>Diamond 3D</b></div><div><small>Cage</small><b>2 fans · 7 cables</b></div><div><small>Overlays</small><b>Clip · cap</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>A cage that<br>does the work</h2><p>Each eyelet anchors a TPU cable; the cables fan down to two hub pads on the bite line, one under the midfoot and one under the ball, so lacing pulls the foot onto the platform where it loads. The knit ribs are deepest at the heel and base, where they lock the foot, and fade to smooth over the vamp. The heel clip and toe cap are layers grown on the knit's outer face, trimmed at the bite line.</p></div>
+  <div class="g2"><figure class="fig"><img src="img/macro.webp" width="1400" height="875" alt="Close-up of the ivory rim cupping the knit, over gyroid walls that thicken from the midfoot toward the forefoot" loading="lazy"><figcaption><b>FIG 7.1</b>Rim over the knit · graded gyroid wall</figcaption></figure>
+   <figure class="fig"><img src="img/back_gyroid_ember.webp" width="2000" height="1250" alt="Rear three-quarter: heel clip, collar and pull loop" loading="lazy"><figcaption><b>FIG 7.2</b>Heel clip · collar</figcaption></figure></div>
+ </div>
+</section>
+
+<section class="sheet" id="s8">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>08 / 09</b></div><div><small>View</small><b>CMF</b></div><div><small>Colourways</small><b>3</b></div><div><small>Upper finishes</small><b>Knit · ripstop</b></div><div><small>Midsoles</small><b>3</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>One model,<br>three builds</h2><p>Each build pairs a lattice with an upper finish. Same last, same bite line, same geometry: only the field and the material change.</p></div>
+  <div class="g3">
+   <figure class="fig"><img src="img/hero_gyroid_ember.webp" width="2400" height="1500" alt="Ember build: gyroid midsole, knit upper" loading="lazy"><figcaption><b>EMBER</b>Gyroid · knit</figcaption></figure>
+   <figure class="fig"><img src="img/hero_voronoi_basalt.webp" width="2000" height="1250" alt="Basalt build: Voronoi midsole, knit upper" loading="lazy"><figcaption><b>BASALT</b>Voronoi · knit</figcaption></figure>
+   <figure class="fig"><img src="img/hero_bcc_bone.webp" width="2000" height="1250" alt="Bone build: BCC midsole, ripstop upper" loading="lazy"><figcaption><b>BONE</b>BCC · ripstop</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sheet" id="s9">
+ <div class="tb"><div class="sn"><small>Sheet</small><b>09 / 09</b></div><div><small>View</small><b>Test plan</b></div><div><small>Status</small><b>Concept</b></div><div><small>Next</small><b>Coupons</b></div><div><small>Owner</small><b>H. Ortega</b></div><div><small>Rev</small><b>LAB-02</b></div></div>
+ <div class="body">
+  <div class="sh"><h2>What I'd<br>prove first</h2><p>The geometry is a script, so every test result changes a number, not a drawing.</p></div>
+  <ol class="list">
+   <li><b>T1</b>Print 40 × 40 × 30 mm coupons of the three lattices at three wall values; compression curves vs the Gibson–Ashby screen.</li>
+   <li><b>T2</b>Re-run the optimiser with the measured modulus; regenerate the midsole.</li>
+   <li><b>T3</b>Heel-strike and forefoot impact (ASTM F1976) on a printed half-sole.</li>
+   <li><b>T4</b>Wet-rock traction of the Y-lug outsole on wet basalt and steel.</li>
+   <li><b>T5</b>Fit on the W8 last: knit tucked ≥ 4 mm inside the rim, no rim-to-upper gap > 1 mm after lasting, cable tension at the eyelets.</li>
+  </ol>
+  <p class="note">Concept for an interview; not affiliated with or endorsed by Brooks Running. Code: tools/talus_lab.py (geometry), talus_opt.py (optimiser), talus_lab_render.py (renders).</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap mono mut"><span>Henry Ortega · Tigre Studio · 2026</span><span>Every image from geometry and code</span><a href="../">← TALUS case study</a></div></footer>
+<script>
+(()=>{const D=document,R=D.documentElement;
+D.getElementById('tog').onclick=()=>{const n=R.dataset.theme==='dark'?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}};
+// wire / solid compare
+const cmp=D.getElementById('cmp'),B=cmp.querySelector('.b'),Hh=D.getElementById('cmph');let drag=false;
+const set=x=>{x=Math.max(0,Math.min(1,x));B.style.clipPath=`inset(0 0 0 ${x*100}%)`;Hh.style.left=x*100+'%'};
+const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();set((e.clientX-r.left)/r.width)};
+cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',mv);addEventListener('pointerup',()=>drag=false);
+// lattice switcher
+const LAT={gyroid:{shoe:'hero_gyroid_ember',n:'Gyroid · optimised',kv:[['13.4','mm cell'],['0.23→0.99','graded wall'],['44%','relative density'],['Sheet','TPMS, no struts']]},
+ voronoi:{shoe:'hero_voronoi_basalt',n:'Voronoi strut',kv:[['~6.7','mm cell'],['1.0→2.2','strut iso'],['35%','relative density'],['Organic','cells shrink under load']]},
+ bcc:{shoe:'hero_bcc_bone',n:'BCC strut',kv:[['11','mm cell'],['0.8→1.7','strut radius mm'],['32%','relative density'],['Nodes','smooth-union joints']]}};
+const kv=D.getElementById('latKv');
+function lat(k){const L=LAT[k];D.getElementById('latMid').src='img/mid_'+k+'.webp';D.getElementById('latShoe').src='img/'+L.shoe+'.webp';
+ D.getElementById('latCap').innerHTML='<b>FIG 4.2</b>Midsole · '+L.n;kv.innerHTML=L.kv.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ D.querySelectorAll('#latTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+D.getElementById('latTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lat(b.dataset.k)});lat('gyroid');
+// GA chart from the real run
+fetch('../lab/ga.json').then(r=>r.json()).then(G=>{const H=G.history,S=D.getElementById('gaSvg'),NS='http://www.w3.org/2000/svg';
+ const W=720,Ht=360,pl=54,pr=14,pt=16,pb=36;const all=H.flatMap(h=>h.pop.map(p=>p[4]));const ymax=Math.min(Math.max(...all),700),ymin=Math.min(...all)*.95;
+ const X=g=>pl+(W-pl-pr)*g/(H.length-1),Y=v=>pt+(Ht-pt-pb)*(1-(Math.min(v,ymax)-ymin)/(ymax-ymin));
+ const el=(t,a)=>{const e=D.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);S.appendChild(e);return e};
+ for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4,y=Y(v);el('line',{x1:pl,x2:W-pr,y1:y,y2:y,stroke:'currentColor','stroke-opacity':.1});const t=el('text',{x:pl-8,y:y+3,'text-anchor':'end'});t.textContent=Math.round(v)}
+ const dots=el('g',{});H.forEach((h,g)=>h.pop.forEach(p=>{el('circle',{cx:X(g)+(Math.random()-.5)*4,cy:Y(p[4]),r:1.8,fill:'#58BFE6','fill-opacity':.45,'data-g':g})}));
+ const line=k=>'M'+H.map((h,g)=>X(g)+' '+Y(h[k])).join('L');
+ el('path',{d:line('mean'),fill:'none',stroke:'#8d8a84','stroke-width':1.5,'stroke-dasharray':'4 4'});el('path',{d:line('best'),fill:'none',stroke:'#FF5A1F','stroke-width':2.5});
+ const t1=el('text',{x:pl,y:Ht-10});t1.textContent='GENERATION →';const t2=el('text',{x:W-pr,y:pt+10,'text-anchor':'end'});t2.textContent='FITNESS (LOWER = BETTER) · ORANGE BEST · GREY MEDIAN';
+ const cur=el('line',{y1:pt,y2:Ht-pb,stroke:'#FF5A1F','stroke-width':1}),cd=el('circle',{r:6,fill:'#FF5A1F',stroke:'#111214','stroke-width':2});
+ const inp=D.getElementById('gaGen'),kv2=D.getElementById('gaKv'),gl=D.getElementById('gaGenes');inp.max=H.length-1;inp.value=H.length-1;
+ const names=['Cell size','Wall · zero load','Wall · peak load','Grading exponent'],units=[' mm','','',''];
+ function show(g){const h=H[g];cur.setAttribute('x1',X(g));cur.setAttribute('x2',X(g));cd.setAttribute('cx',X(g));cd.setAttribute('cy',Y(h.best));D.getElementById('gaGenV').textContent=g;
+  kv2.innerHTML=[[h.mass.toFixed(0)+' g','lattice mass'],[(h.inband*100).toFixed(0)+'%','columns in band'],[h.wall+' mm','thinnest wall'],[h.rho_mean,'mean density']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  gl.innerHTML=h.genome.map((v,i)=>`<li><b>G${i+1}</b>${names[i]} · ${v}${units[i]}</li>`).join('');
+  dots.querySelectorAll('circle').forEach(c=>c.setAttribute('fill-opacity',+c.dataset.g===g?.95:.18))}
+ inp.addEventListener('input',()=>show(+inp.value));show(H.length-1)});
+})();
+</script>
+</body>
+</html>

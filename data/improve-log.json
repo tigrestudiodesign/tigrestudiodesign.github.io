@@ -861,5 +861,21 @@
    "tools/talus_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "project": "TALUS",
+  "change": "New TALUS tech pack (talus/techpack/): 9 drawing sheets with title blocks — cover spec, exploded view + BOM, geometry (wire/render drag compare, node chain, LAB-01→LAB-02 revision table), three lattice midsoles with specimens, stride-pressure analysis + heat-mapped midsole, genetic-algorithm optimisation (live GA chart with generation slider, strain maps 54%→99% in band), upper, CMF builds, test plan. Fit pass LAB-02: upper lands inside the platform rim all round, cage/heel clip/toe cap rebuilt as smooth volumes with two converging cable fans to hub pads, optimised gyroid meshed at 0.5 mm. Tools: talus_lab.py, talus_opt.py, talus_lab_render.py, talus_spec_render.py, talus_diagrams.py.",
+  "files": [
+   "talus/techpack/*",
+   "talus/index.html",
+   "talus/lab/ga.json",
+   "tools/talus_lab.py",
+   "tools/talus_opt.py",
+   "tools/talus_lab_render.py",
+   "tools/talus_spec_render.py",
+   "tools/talus_diagrams.py",
+   "data/improve-log.json"
+  ]
  }
 ]
