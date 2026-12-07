@@ -260,6 +260,18 @@ if os.environ.get('VIEWPORT'):
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
+if os.environ.get('ZEBRA'):   # surface-continuity check: reflection stripes on every part, like Rhino's Zebra
+    zm = bpy.data.materials.new('zebra'); zm.use_nodes = True; nt = zm.node_tree; nt.nodes.clear()
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp_ = nt.nodes.new('ShaderNodeSeparateXYZ'); wv = nt.nodes.new('ShaderNodeMath'); wv.operation = 'SINE'
+    mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 34.0
+    st_ = nt.nodes.new('ShaderNodeMath'); st_.operation = 'GREATER_THAN'; st_.inputs[1].default_value = 0.0
+    em = nt.nodes.new('ShaderNodeEmission'); mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['A'].default_value = lin('#111214'); mx.inputs['B'].default_value = lin('#F4F4F2')
+    out_ = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(tc.outputs['Reflection'], sp_.inputs[0]); nt.links.new(sp_.outputs['Z'], mu.inputs[0]); nt.links.new(mu.outputs[0], wv.inputs[0]); nt.links.new(wv.outputs[0], st_.inputs[0])
+    nt.links.new(st_.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], em.inputs['Color']); nt.links.new(em.outputs[0], out_.inputs['Surface'])
+    for o in parts:
+        if o.type in ('MESH', 'CURVE') and not o.name.startswith(('lugs',)):
+            o.data.materials.clear(); o.data.materials.append(zm)
 TURN = int(os.environ.get('TURN', '0'))
 if TURN:   # turntable: spin the shoe about its centre, one session, frames OUT % i
     import math as _m
