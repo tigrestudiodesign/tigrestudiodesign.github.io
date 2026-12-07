@@ -333,6 +333,13 @@ sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; 
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
+if os.environ.get('VIEWPORT'):   # Rhino-style shaded viewport: light grey, cavity, black outlines, no DOF
+    sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading; sh.light = 'STUDIO'; sh.color_type = 'SINGLE'; sh.single_color = (.9, .9, .89); sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0; sh.cavity_ridge_factor = 1.4; sh.cavity_valley_factor = 1.4; sh.show_specular_highlight = True
+    sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.show_object_outline = True; sh.object_outline_color = (.07, .07, .08); sc.display.render_aa = '16'; cam.dof.use_dof = False
+    w2 = bpy.data.worlds.new('vpw'); w2.color = (.9, .9, .89); sc.world = w2
+    for o in sc.objects:
+        if o.type == 'MESH' and ((o.location.z < .005 and max(o.dimensions) > 2) or (abs(o.location.z - .04) < 1e-4 and abs(o.dimensions.x - .14) < 2e-3)): o.hide_render = True
+    w2.color = (.957, .957, .949)
 bpy.ops.render.render(write_still=True)
 bpy.ops.wm.save_as_mainfile(filepath=OUT.rsplit('.', 1)[0] + '.blend')
 print('DONE', OUT)
