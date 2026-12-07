@@ -168,6 +168,15 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .rev .f{font-size:14px;opacity:.85}.rev .f b{color:#FF5A1F;font:700 11px 'JetBrains Mono',monospace;margin-right:6px}
 @media(max-width:900px){.tl,.rev{grid-template-columns:1fr}.tlb{border-right:0;border-bottom:2px solid var(--ink)}.tlb:last-child{border-bottom:0}}
 .tpk{display:grid;gap:4px;margin:0 0 18px;padding:16px 18px;border:2px solid var(--ink);text-decoration:none;background:color-mix(in srgb,#FF5A1F 8%,transparent)}.tpk b{font:900 clamp(20px,2.4vw,30px)/1.05 var(--font-head);text-transform:uppercase}.tpk em{font-style:normal;opacity:.75;font-size:14px}.tpk:hover{background:#FF5A1F;color:#0B0B0C}
+.hero .wrap{position:relative}
+.tplate{position:absolute;right:var(--tpr,32px);top:44px;width:min(31%,400px);aspect-ratio:16/9;background:#F4F4F2;display:block;color:#111214;text-decoration:none;box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.tplate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}.tplate:hover img{transform:scale(1.04) rotate(-1deg)}
+.tplate::before{content:"";position:absolute;inset:12px;border:1px dotted rgba(17,18,20,.4);z-index:2;pointer-events:none}
+.tplate i.cp{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;border:1.3px solid #111214;z-index:3}
+.tplate i.cp:nth-of-type(1){left:8px;top:8px}.tplate i.cp:nth-of-type(2){right:8px;top:8px}.tplate i.cp:nth-of-type(3){left:8px;bottom:8px}.tplate i.cp:nth-of-type(4){right:8px;bottom:8px}
+.tplate .k{position:absolute;left:18px;top:16px;z-index:4;font:700 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:#111214;color:#F2EEE6;padding:4px 6px}.tplate .k b{color:#FF5A1F;margin-right:6px}
+.tplate .c{position:absolute;left:18px;right:18px;bottom:14px;z-index:4;font:600 10px var(--font-mono);color:rgba(17,18,20,.65)}
+@media(max-width:1000px){.tplate{display:none}}
 </style>
 </head>
 <body>
@@ -180,6 +189,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <section class="hero" style="padding-bottom:0">
  <div class="wrap">
   <div class="kick"><span class="mono hot">Advanced R&amp;D concept · women's trail</span><span class="mono muted">Designed + developed by Henry Ortega · Tigre Studio · Dec 2026</span></div>
+  <a class="tplate" href="#builds" aria-label="The LAB-03 midsole"><img src="img/mid_plate.webp" alt="The LAB-03 gyroid midsole printed in black elastomer on a light plate" width="1875" height="1054"><i class="cp"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i><span class="k"><b>LAB-03</b>The part that changed</span><span class="c">gyroid · 13.4 mm cell · 0.23→0.99 wall · 99 % in band</span></a>
   <h1>TALUS<em>.</em></h1>
   <div class="sub">
    <p class="lede"><b>HP-01 · a women's trail runner for wet rock.</b> Talus is the broken rock under a cliff: wet, loose, technical. I designed TALUS the way I'd develop it inside a brand: start from a women's last, set the running geometry, cut the upper into pieces a factory can actually cut, then plan the tooling. Then I pushed it: LAB-03 keeps the same last and bite line, and swaps the foam for a 3D-printed lattice tuned by an optimiser.</p>
