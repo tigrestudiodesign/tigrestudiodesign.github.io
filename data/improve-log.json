@@ -977,5 +977,21 @@
    "tools/talus_lab_glb.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS · TG-3 · Tigre System · Home",
+  "change": "New analysis plates built from the models: generation series (gen 0→60 midsoles each meshed from its genome), 3D load arrows gen 0 vs 60, zebra continuity, 'one last, three builds' CMF row; TG-3 viewport + render pair (Workbench viewport mode added to the gripper script); TALUS hero midsole plate, light tech-pack cover, LAB-03 exploded under the take-apart; Tigre System Plate language extended to 8 types; home plate wall refreshed.",
+  "files": [
+   "talus/*",
+   "tg-3/*",
+   "system/*",
+   "index.html",
+   "lab/index.html",
+   "tools/talus_arrows.py",
+   "tools/talus_lab_render.py",
+   "tools/asimov_hand.py",
+   "data/improve-log.json"
+  ]
  }
 ]
