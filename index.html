@@ -79,7 +79,18 @@ main{position:relative;z-index:2}
 section{position:relative}
 
 /* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 calc(28px + env(safe-area-inset-bottom))}
+.hplate{position:absolute;right:var(--pad,clamp(16px,3.2vw,48px));top:clamp(130px,16vh,180px);width:min(35vw,600px);aspect-ratio:16/10;background:#F1F1F1;color:#111214;z-index:3;text-decoration:none;display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);cursor:grab;touch-action:pan-y}
+.hplate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.hplate::before{content:"";position:absolute;inset:14px;border:1px dotted rgba(17,18,20,.4);pointer-events:none;z-index:2}
+.hplate i.cp{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:1.4px solid #111214;z-index:3}
+.hplate i.cp:nth-of-type(1){left:10px;top:10px}.hplate i.cp:nth-of-type(2){right:10px;top:10px}.hplate i.cp:nth-of-type(3){left:10px;bottom:10px}.hplate i.cp:nth-of-type(4){right:10px;bottom:10px}
+.hplate .k{position:absolute;left:22px;top:20px;z-index:4;font:700 10.5px var(--mono,"JetBrains Mono",monospace);letter-spacing:.1em;text-transform:uppercase;background:#111214;color:#F2EEE6;padding:5px 7px}.hplate .k b{color:#FF5A1F;margin-right:6px}
+.hplate .d{position:absolute;right:22px;top:20px;z-index:4;font:700 11px var(--mono,"JetBrains Mono",monospace);letter-spacing:.06em;color:#111214}
+.hplate .c{position:absolute;left:22px;right:22px;bottom:18px;z-index:4;display:flex;justify-content:space-between;gap:10px;font:600 11px var(--mono,"JetBrains Mono",monospace);color:rgba(17,18,20,.6)}
+.hplate .c b{color:#111214;font-weight:700}
+@media(max-width:1000px){.hplate{position:relative;right:auto;top:auto;width:auto;margin:0 var(--pad,16px) 24px;order:-1}.hplate .c>span:last-child{display:none}}
+@media(max-width:1000px){.hero .wrap{display:flex;flex-direction:column}}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 calc(28px + env(safe-area-inset-bottom))}
 .hero h1{font-size:clamp(96px,27.5vw,460px);line-height:.78;letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap;color:var(--ink);mix-blend-mode:normal}
 .hero h1 .ch{display:inline-block;will-change:transform}
 .hero .cap{grid-column:1/6;font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin-top:28px}
@@ -329,6 +340,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 <div class="home">
   <section class="hero" aria-labelledby="h-home">
     <p class="mono muted hint" aria-hidden="true">Move to bend the coat<br><span class="hot" id="hint-xy">X 0.50 · Y 0.50</span></p>
+    <a class="hplate" id="hplate" href="talus/" aria-label="TALUS HP-01 LAB-03: drag to turn, click to open the project"><img id="hpi" src="talus/img/tt3/t_00.webp" alt="TALUS HP-01 LAB-03 on a light plate: ember knit bootie, black TPU cable cage, ivory gyroid lattice midsole" width="960" height="600" fetchpriority="high"><i class="cp"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i><span class="k"><b>NOW</b>On the bench · TALUS LAB-03</span><span class="d" id="hpd">000°</span><span class="c"><span><b>Gyroid lattice</b> · 165 g · 99 % in band</span><span>drag to turn →</span></span></a>
     <div class="wrap">
       <h1 id="h-home" aria-label="TIGRE"><span aria-hidden="true" class="chars">TIGRE</span></h1>
       <div class="grid">
@@ -719,7 +731,7 @@ const field=(()=>{
   gl.uniform4fv(U.u_q,quietRects());
   gl.drawArrays(gl.TRIANGLES,0,3);
  }
- const QSEL='.hero h1,.hero .cap,.hero .read,.hint,.bar .brand,.nav,.knurl,.manifest .lead,.manifest .cols>div,.stage-copy,.stage-ticks,.work-h,.idx a,.about .big,.about .txt,.contact .mono,.contact h2,.ctas,.case-hero .wrap>*,.case-body .grid>div,.case-pair figure,.nextp,.nf .wrap>*,footer .wrap';
+ const QSEL='.hplate,.hero h1,.hero .cap,.hero .read,.hint,.bar .brand,.nav,.knurl,.manifest .lead,.manifest .cols>div,.stage-copy,.stage-ticks,.work-h,.idx a,.about .big,.about .txt,.contact .mono,.contact h2,.ctas,.case-hero .wrap>*,.case-body .grid>div,.case-pair figure,.nextp,.nf .wrap>*,footer .wrap';
  const QA=new Float32Array(40);
  function quietRects(){QA.fill(0);let k=0;const vw=innerWidth,vh=innerHeight,pd=14;
   for(const el of D.querySelectorAll(QSEL)){if(k>=10)break;if(!el.offsetParent&&el.tagName!=='FOOTER')continue;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh||r.width<2)continue;
@@ -855,5 +867,13 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
 <script>(()=>{const b=document.getElementById('bar');if(!b)return;const f=()=>b.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()})()</script>
 <script src="system/techpack.js"></script>
 <script>(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});document.querySelectorAll('video[data-pv]').forEach(v=>io.observe(v))})();</script>
+<script>(()=>{const a=document.getElementById('hplate'),im=document.getElementById('hpi'),dl=document.getElementById('hpd');if(!a)return;const N=36,F=[...Array(N)].map((_,i)=>`talus/img/tt3/t_${String(i).padStart(2,'0')}.webp`);
+ let i=0,loaded=false,drag=null,moved=false,last=performance.now();const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=k=>{i=((k%N)+N)%N;im.src=F[i];dl.textContent=String(i*10).padStart(3,'0')+'°'};
+ const pre=()=>{if(loaded)return;loaded=true;F.forEach(f=>{const x=new Image();x.src=f})};setTimeout(pre,1800);
+ a.addEventListener('pointerdown',e=>{drag={x:e.clientX,i};moved=false;pre();a.setPointerCapture(e.pointerId)});
+ a.addEventListener('pointermove',e=>{if(!drag)return;const d=Math.round((e.clientX-drag.x)/14);if(d)moved=true;show(drag.i-d);last=performance.now()});
+ a.addEventListener('pointerup',()=>{drag=null});a.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
+ if(!RM){let t0=0;(function f(t){requestAnimationFrame(f);if(drag||!loaded||t-last<2500)return;if(t-t0>110){t0=t;show(i+1)}})(0)}})();</script>
 </body>
 </html>

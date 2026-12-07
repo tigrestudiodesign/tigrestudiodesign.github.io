@@ -962,5 +962,20 @@
    "talus/techpack/index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "Homepage · TALUS · Portfolio",
+  "change": "Homepage hero gets a live 'On the bench' plate: a 36-frame LAB-03 turntable on a light control-point plate that auto-turns and drags. TALUS: new LAB-03 turntable (v9 kept as a toggle), take-apart viewer now explodes the LAB-03 lattice build in 3D (v9 toggle). Portfolio: tech-pack title blocks on SY-5000, Arepa.AI and BASECAMP. Lab flat pattern without tear slivers.",
+  "files": [
+   "index.html",
+   "talus/index.html",
+   "talus/img/tt3/*",
+   "talus/lab03.glb",
+   "full/index.html",
+   "lab/3d/flat.bin",
+   "tools/talus_lab_glb.py",
+   "data/improve-log.json"
+  ]
  }
 ]

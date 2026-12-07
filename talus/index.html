@@ -340,8 +340,9 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 
 <section id="spin"><div class="wrap">
  <div class="sh"><div><span class="mono">360°</span><h2>Spin it</h2></div>
-  <p>Thirty-six frames rendered from the same model on a turntable. Drag the shoe or use the arrow keys.</p></div>
- <div class="tt" id="tt" tabindex="0" role="slider" aria-label="Rotate TALUS" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img id="tti" src="img/tt/t_00.webp" alt="TALUS turntable" width="800" height="500"><span class="mono deg" id="ttd">0°</span></div>
+  <p>Thirty-six frames per build, rendered from the same models on a turntable. Drag the shoe or use the arrow keys.</p></div>
+ <div class="seg" id="ttb" style="display:flex;gap:8px;margin:0 0 12px"><button type="button" data-d="tt3" aria-pressed="true">LAB-03 · lattice</button><button type="button" data-d="tt" aria-pressed="false">v9 · foam</button></div>
+ <div class="tt" id="tt" tabindex="0" role="slider" aria-label="Rotate TALUS" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><img id="tti" src="img/tt3/t_00.webp" alt="TALUS LAB-03 turntable" width="960" height="600"><span class="mono deg" id="ttd">0°</span></div>
 </div></section>
 
 
@@ -501,8 +502,8 @@ const notes={basalt:'Wet Basalt · PNW winter, the hero colourway: charcoal mesh
 document.getElementById('cwSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const im=document.getElementById('cwImg');im.style.opacity=0;setTimeout(()=>{im.src='img/'+b.dataset.c+'_hero.webp';im.onload=()=>im.style.opacity=1},200);document.getElementById('cwNote').textContent=notes[b.dataset.c]});
 
 /* turntable */
-(function(){const tt=document.getElementById('tt'),im=document.getElementById('tti'),dg=document.getElementById('ttd');const N=36;let f=0,drag=false,x0=0,f0=0;const C=[];
- for(let i=0;i<N;i++){const p=new Image();p.src='img/tt/t_'+String(i).padStart(2,'0')+'.webp';C.push(p)}
+(function(){const tt=document.getElementById('tt'),im=document.getElementById('tti'),dg=document.getElementById('ttd');const N=36;let f=0,drag=false,x0=0,f0=0;let C=[],dir='tt3';const load=d=>{dir=d;C=[];for(let i=0;i<N;i++){const p=new Image();p.src='img/'+d+'/t_'+String(i).padStart(2,'0')+'.webp';C.push(p)}im.src=C[f].src};load('tt3');
+ document.getElementById('ttb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));load(b.dataset.d)});
  const set=n=>{f=((n%N)+N)%N;im.src=C[f].src;dg.textContent=(f*10)+'°';tt.setAttribute('aria-valuenow',f*10)};
  tt.addEventListener('pointerdown',e=>{drag=true;x0=e.clientX;f0=f;tt.setPointerCapture(e.pointerId);auto=false});
  tt.addEventListener('pointermove',e=>{if(drag)set(f0+Math.round((x0-e.clientX)/12))});
