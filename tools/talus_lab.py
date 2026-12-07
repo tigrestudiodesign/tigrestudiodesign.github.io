@@ -318,6 +318,11 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
         return np.maximum(zz - (zt(xx) + 34 - 0.42 * np.clip(xx - 9, 0, 80)), xx - 72)
     def toe_d(xx, yy, zz):
         return np.maximum(zz - (zt(xx) + 8 + 0.55 * np.clip(xx - 215, 0, 60)), 205 - xx)
+    EYX = np.array([e[0] for e in EY]); EYM = np.array([17.3, 16.9, 16.5, 15.4, 13.9, 11.5, 9.9]); EYL = np.array([13.6, 13.1, 13.1, 13.5, 13.6, 13.3, 12.4])
+    def eyestay_d(xx, yy, zz):                     # eyestays: a TPU-backed strip each side of the throat that carries the eyelets
+        cen = (np.interp(xx, EYX, EYM) - np.interp(xx, EYX, EYL)) / 2; half = (np.interp(xx, EYX, EYM) + np.interp(xx, EYX, EYL)) / 2
+        r = np.abs(np.abs(yy - cen) - half) - 5.2 * np.clip((xx - 98) / 8, 0, 1) * np.clip((196 - xx) / 8, 0, 1)
+        return np.maximum(np.maximum(r, 99 - xx), xx - 192)
     v, f, nrm, _ = measure.marching_cubes(shell, 0.0, spacing=(res, res, res))
     v += np.array([x[0], y[0], z[0]])
     m = trimesh.Trimesh(v, f, process=True); trimesh.smoothing.filter_taubin(m, iterations=8)
@@ -327,7 +332,7 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
     flow = 9 * np.sin(V[:, 0] / 40 + s_ * 2.0)
     p1 = 0.36 * (V[:, 0] + 0.9 * (V[:, 2] - zt_v)) + flow; p2 = 0.36 * (V[:, 0] - 0.9 * (V[:, 2] - zt_v)) - flow
     zone = np.clip(1.25 - s_ * 1.3, 0, 1) * np.clip(1.15 - (V[:, 0] - lx[0]) / 230, .25, 1)
-    ov = np.minimum(np.minimum(strap_d(V[:, 0], V[:, 1], V[:, 2]), heel_d(V[:, 0], V[:, 1], V[:, 2])), toe_d(V[:, 0], V[:, 1], V[:, 2]))
+    ov = np.minimum(np.minimum(np.minimum(strap_d(V[:, 0], V[:, 1], V[:, 2]), heel_d(V[:, 0], V[:, 1], V[:, 2])), toe_d(V[:, 0], V[:, 1], V[:, 2])), eyestay_d(V[:, 0], V[:, 1], V[:, 2]))
     calm = np.clip(ov / 2.0, 0, 1)                # knit goes flat under an overlay so the TPU sits flush
     disp = rib * zone * calm * (np.abs(np.sin(p1)) * np.abs(np.sin(p2))) ** 0.7 * (V[:, 2] > zt_v + 0.5)
     m.vertices = V + N * disp[:, None]
@@ -337,7 +342,7 @@ def build_upper_sdf(out, res=0.75, rib=1.3, off=1.8, thick=1.6):
                         heel=heel_d(V[:, 0], V[:, 1], V[:, 2]).astype(np.float32), toe=toe_d(V[:, 0], V[:, 1], V[:, 2]).astype(np.float32),
                         EY=np.array(EY), HUBS=np.array([[h, zt(h) + 1.0] for h, _ in HUBS]))
     lay0 = off + thick - 0.6
-    for name, fn_, t_o in (('heelclip', heel_d, 2.2), ('toecap', toe_d, 1.8), ('cage', strap_d, 1.9)):
+    for name, fn_, t_o in (('heelclip', heel_d, 2.2), ('toecap', toe_d, 1.8), ('cage', strap_d, 1.9), ('eyestay', eyestay_d, 1.6)):
         lay = np.abs(d - lay0 - t_o / 2) - t_o / 2
         fld = np.maximum(np.maximum(lay, fn_(X, Y, Z)), bite - Z)
         fld = np.maximum(fld, np.where(X < 130, Z - collar, -9))

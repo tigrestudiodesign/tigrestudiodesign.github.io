@@ -14,7 +14,7 @@ def mat(name, col, rough):
     b.inputs['Base Color'].default_value = lin(col); b.inputs['Roughness'].default_value = rough; return m
 M = {'lattice': mat('lattice', '#ECE6DA', .5), 'knit': mat('knit', '#C8322B', .8), 'tpu': mat('tpu', '#17181A', .35), 'collar': mat('collar', '#7E1A16', .9),
      'rubber': mat('rubber', '#17181A', .7), 'lace': mat('lace', '#F2EEE6', .6)}
-for n, mk in [('midsole', 'lattice'), ('upper', 'knit'), ('cage', 'tpu'), ('heelclip', 'tpu'), ('toecap', 'tpu')]:
+for n, mk in [('midsole', 'lattice'), ('upper', 'knit'), ('cage', 'tpu'), ('heelclip', 'tpu'), ('toecap', 'tpu'), ('eyestay', 'tpu')]:
     bpy.ops.wm.ply_import(filepath=os.path.join(DEC, n + '.ply')); o = bpy.context.selected_objects[0]; o.name = n
     o.scale = (.001,) * 3; bpy.ops.object.transform_apply(scale=True); bpy.ops.object.shade_smooth(); o.data.materials.append(M[mk])
 P = json.load(open(os.path.join(LAB, 'collar.json')))
@@ -24,12 +24,22 @@ for k, (x, y, z) in enumerate(P):
     sp.points[k].co = (x * .001, y * .001, z * .001 - .001, 1); e = min(k, len(P) - 1 - k); sp.points[k].radius = .25 + .75 * min(1, e / 7) ** .7
 co = bpy.data.objects.new('collar', cd); bpy.context.collection.objects.link(co); co.data.materials.append(M['collar'])
 bpy.context.view_layer.objects.active = co; co.select_set(True); bpy.ops.object.convert(target='MESH')
+LJ = os.path.join(LAB, 'laces.json')
+if os.path.exists(LJ):   # braided lace: every other strand, light bevel, for the web
+    Ld = json.load(open(LJ)); cd = bpy.data.curves.new('bow1', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = Ld['r'] * .0013; cd.bevel_resolution = 1
+    for S in Ld['strands'][::2]:
+        S = S[::3]; sp = cd.splines.new('POLY'); sp.points.add(len(S) - 1)
+        for k, (x, y, z) in enumerate(S): sp.points[k].co = (x * .001, y * .001, z * .001, 1)
+    lo = bpy.data.objects.new('bow1', cd); bpy.context.collection.objects.link(lo); lo.data.materials.append(M['lace'])
+    bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = lo; lo.select_set(True); bpy.ops.object.convert(target='MESH')
 before = set(bpy.data.objects)
 bpy.ops.import_scene.gltf(filepath=GLB)
 for o in list(bpy.data.objects):
     if o in before or o.type != 'MESH': continue
+    if o.name.startswith('bow1') and 'bow1' in [x.name for x in before]: bpy.data.objects.remove(o); continue
     if o.name in ('bow1', 'pull_loop', 'lugs') or o.name.startswith('Torus'):
         o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(Matrix.Scale(.1, 4))
+        if o.name.startswith('Torus'): o.data.transform(Matrix.Translation((0, 0, .0016)))
         o.data.materials.clear(); o.data.materials.append(M['rubber'] if o.name == 'lugs' else M['lace'] if o.name == 'bow1' else M['tpu'])
         if o.name == 'bow1':
             bm = bmesh.new(); bm.from_mesh(o.data)

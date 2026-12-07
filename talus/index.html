@@ -539,8 +539,8 @@ async function boot(){
  const C3={lattice:[0xECE6DA,.5,0],knit:[0xA8231C,.85,.15],tpu:[0x17181A,.35,0],collar:[0x6A140F,.9,.2],rubber:[0x17181A,.7,0],lace:[0xF2EEE6,.6,.3]};
  const BUILD={v9:{url:'talus.glb',C,scale:1,OFF:{lugs:-.55,mid:-.22,up:.22,collar_roll:.48,pull_loop:.48,tongue:.78,Cylinder:.78,bow1:1.05},tor:.92,
    LB:[['01','Outsole','lugs',-1],['02','Midsole + plate','mid',1],['03','Upper + TPU rand','up',-1],['04','Collar','collar_roll',-1],['05','Tongue','tongue',1],['06','Eyelets + laces','bow1',1],['07','Pull loop','pull_loop',-1]]},
-  lab:{url:'lab03.glb',C:C3,scale:10,OFF:{lugs:-.5,midsole:-.18,upper:.2,heelclip:.42,toecap:.42,cage:.55,collar:.62,pull_loop:.62,bow1:.95},tor:.8,
-   LB:[['01','Outsole · rubber','lugs',-1],['02','Gyroid lattice midsole','midsole',1],['03','Knit bootie','upper',-1],['04','Heel clip','heelclip',-1],['05','Toe cap','toecap',1],['06','TPU cable cage','cage',1],['07','Collar binding','collar',-1],['08','Laces + eyelets','bow1',1]]}};
+  lab:{url:'lab03.glb',C:C3,scale:10,OFF:{lugs:-.5,midsole:-.18,upper:.2,heelclip:.42,toecap:.42,eyestay:.46,cage:.64,collar:.74,pull_loop:.74,bow1:1.02},tor:.8,
+   LB:[['01','Outsole · rubber','lugs',-1],['02','Gyroid lattice midsole','midsole',1],['03','Knit bootie','upper',-1],['04','Heel clip','heelclip',-1],['05','Toe cap','toecap',1],['06','Eyestays','eyestay',-1],['07','TPU cable cage','cage',1],['08','Collar binding','collar',-1],['09','Braided laces + eyelets','bow1',1]]}};
  const cache={};const piv=new THREE.Group();sc.add(piv);let m=null,parts=[],spans=[],S=new THREE.Vector3(1,1,1),cur='lab';
  async function use(k){const B=BUILD[k];cur=k;const g=await (cache[k]||(cache[k]=ld.loadAsync(B.url)));if(m)piv.remove(m);m=g.scene;
   if(!m.userData.done){m.userData.done=1;m.scale.setScalar(B.scale);

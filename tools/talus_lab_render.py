@@ -115,12 +115,12 @@ if UP not in ('none',):
                     target = Vector((x, side * .2, .035 + j * step + zoff))
                     best = min(kd_pts, key=lambda v: (v.co.x - target.x) ** 2 + (v.co.z - target.z) ** 2 + (0 if v.co.y * side > 0 else 9)) if False else None
         bm.free()
-    for nm, th in (('heelclip', .0012), ('toecap', .0009), ('cage', .0010)):
+    for nm, th in (('heelclip', .0012), ('toecap', .0009), ('cage', .0010), ('eyestay', .0010)):
         f = os.path.join(LAB, nm + '.ply')
         if os.path.exists(f):
             o = imp_ply(f, nm)
             if os.environ.get('OVVOL') != '1': sl = o.modifiers.new('s', 'SOLIDIFY'); sl.thickness = th; sl.offset = 0   # old open overlays need thickness; volume overlays don't
-            o.data.materials.append(plain('TPU ' + nm, PAL['acc'] if nm in ('heelclip', 'cage') else PAL['acc'], .55 if nm == 'toecap' else .38, coat=.15 if nm == 'toecap' else .4)); parts.append(o)
+            o.data.materials.append(plain('TPU ' + nm, PAL['acc'], .55 if nm in ('toecap', 'eyestay') else .38, coat=.15 if nm in ('toecap', 'eyestay') else .4, sheen=.3 if nm == 'eyestay' else 0)); parts.append(o)
     cj = os.path.join(LAB, 'collar.json')
     if os.path.exists(cj):
         P = json.load(open(cj)); cd = bpy.data.curves.new('collar', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = .0027; cd.bevel_resolution = 6
@@ -135,9 +135,11 @@ if UP not in ('none',):
     bpy.ops.import_scene.gltf(filepath=GLB)
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or o in parts: continue
+        if o.name == 'bow1' and os.path.exists(os.path.join(LAB, 'laces.json')) and os.environ.get('LACES', 'multi') == 'multi': bpy.data.objects.remove(o); continue
         if o.name in ('bow1', 'pull_loop', 'lugs') + (('tongue',) if os.environ.get('TONGUE', '1') == '1' else ()) or o.name.startswith('Torus'):
             from mathutils import Matrix
             o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(Matrix.Scale(.1, 4))
+            if o.name.startswith('Torus') and os.path.exists(os.path.join(LAB, 'eyestay.ply')): o.data.transform(Matrix.Translation((0, 0, .0016)))   # seat the eyelets on the eyestay
             o.data.materials.clear()
             if o.name == 'bow1' and os.environ.get('TONGUE', '1') == '0':   # no tongue: trim the lace ends that dropped into the old tongue pocket
                 bm2 = bmesh.new(); bm2.from_mesh(o.data)
@@ -146,10 +148,27 @@ if UP not in ('none',):
             parts.append(o)
         else:
             bpy.data.objects.remove(o)
+    LJ = os.path.join(LAB, 'laces.json')
+    if os.path.exists(LJ) and os.environ.get('LACES', 'multi') == 'multi':   # braided multi-pipe lace
+        Ld = json.load(open(LJ)); cd = bpy.data.curves.new('bow1', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = Ld['r'] * .001; cd.bevel_resolution = 3; cd.use_fill_caps = True
+        for S in Ld['strands']:
+            sp = cd.splines.new('POLY'); sp.points.add(len(S) - 1)
+            for k, (x, y, z) in enumerate(S): sp.points[k].co = (x * .001, y * .001, z * .001, 1)
+        lo = bpy.data.objects.new('bow1', cd); bpy.context.collection.objects.link(lo)
+        lm, lnt, lb = newmat('braided lace'); lb.inputs['Base Color'].default_value = lin(PAL['lace']); lb.inputs['Roughness'].default_value = .62
+        lb.inputs['Sheen Weight'].default_value = .6; lb.inputs['Sheen Roughness'].default_value = .4
+        lao = lnt.nodes.new('ShaderNodeAmbientOcclusion'); lao.inputs['Distance'].default_value = .0012
+        lmx = lnt.nodes.new('ShaderNodeMix'); lmx.data_type = 'RGBA'; lmx.inputs['A'].default_value = lin('#8E8A82'); lmx.inputs['B'].default_value = lin(PAL['lace'])
+        lnt.links.new(lao.outputs['AO'], lmx.inputs['Factor']); lnt.links.new(lmx.outputs['Result'], lb.inputs['Base Color'])
+        lo.data.materials.append(lm); parts.append(lo)
+        for a, b in Ld['aglets']:
+            ad = bpy.data.curves.new('aglet', 'CURVE'); ad.dimensions = '3D'; ad.bevel_depth = .0021; ad.bevel_resolution = 4; ad.use_fill_caps = True
+            sp = ad.splines.new('POLY'); sp.points.add(1); sp.points[0].co = (*[v * .001 for v in a], 1); sp.points[1].co = (*[v * .001 for v in b], 1)
+            ao = bpy.data.objects.new('bow1_aglet', ad); bpy.context.collection.objects.link(ao); ao.data.materials.append(plain('aglet', PAL['acc'], .3, coat=.6)); parts.append(ao)
     bpy.context.view_layer.update()
 
 if SHOT == 'explode':
-    OFF = {'lugs': -.03, 'midsole': 0, 'upper': .045, 'heelclip': .075, 'toecap': .075, 'cage': .085, 'collar': .06, 'tongue': .1, 'bow1': .105, 'pull_loop': .07}
+    OFF = {'lugs': -.03, 'midsole': 0, 'upper': .045, 'heelclip': .075, 'toecap': .075, 'eyestay': .08, 'cage': .085, 'collar': .06, 'tongue': .1, 'bow1': .105, 'pull_loop': .07}
     for o in parts:
         k = o.name.split('.')[0]; dz = OFF.get(k, .135 if k.startswith('Torus') else 0)
         o.location.z += dz
@@ -244,7 +263,7 @@ if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + 
     Os = _np.c_[O[:, 0], O[:, 1], TL.zb(O[:, 0]) - 4]
     tube(Os[::2], .0004, '#6E6F72', 'plan', cyclic=True)
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
-V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
+V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'lace': ((.215, -.15, .175), (.14, 0, .092), 85, 8), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
      'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.66, -.66, .36), (.135, 0, .065), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
