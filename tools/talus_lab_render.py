@@ -13,6 +13,10 @@ SPP = int(sys.argv[9]) if len(sys.argv) > 9 else 32
 CW = sys.argv[10] if len(sys.argv) > 10 else 'basalt'
 PAL = {'basalt': dict(upper='#3B3F44', upper2='#24272B', mid='#E9E2D2', rub='#F26A1B', lace='#F2EEE6', acc='#F26A1B', bg='#E6E5E1'),
        'ember':  dict(upper='#C8322B', upper2='#7E1A16', mid='#ECE6DA', rub='#17181A', lace='#F2EEE6', acc='#17181A', bg='#E8E7E3'),
+       'hp_ember':  dict(upper='#D8321F', upper2='#7A140D', mid='#F1ECE3', rub='#17181A', lace='#F4F1EA', acc='#17181A', bg='#E8E7E3', liner='#2A0E0B'),
+       'hp_glacier': dict(upper='#DCE5E8', upper2='#9FB4BC', mid='#F3F5F4', rub='#0E6E7E', lace='#0E6E7E', acc='#0E6E7E', bg='#E6E8E8', liner='#163A44'),
+       'hp_lichen': dict(upper='#5E6266', upper2='#2E3134', mid='#B9C48C', rub='#F26A1B', lace='#F26A1B', acc='#17181A', bg='#E4E4E0', liner='#141516'),
+       'hp_volt':   dict(upper='#1B1C1F', upper2='#0E0F11', mid='#D7F23A', rub='#1B1C1F', lace='#D7F23A', acc='#D7F23A', bg='#E3E3E1', liner='#050505'),
        'bone':   dict(upper='#E8E2D6', upper2='#C9C0B0', mid='#E9E2D2', rub='#2A9AA8', lace='#2A9AA8', acc='#2A9AA8', bg='#E2E1DD')}[CW]
 
 if os.environ.get('MIDCOL'): PAL['mid'] = os.environ['MIDCOL']
@@ -67,6 +71,34 @@ def upper_mat(kind):
     cav.inputs['To Min'].default_value = .55; cav.inputs['To Max'].default_value = 1.15; nt.links.new(gm.outputs['Pointiness'], cav.inputs['Value'])
     mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1
     nt.links.new(pt.outputs['Color'], mul.inputs['A']); nt.links.new(cav.outputs['Result'], mul.inputs['B'])
+    if os.environ.get('LIGHTKNIT'):   # HP-02 light knit: open-mesh vent zone over the forefoot, holes show the dark liner; two-yarn mélange
+        ob = nt.nodes.new('ShaderNodeTexCoord'); so = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(ob.outputs['Object'], so.inputs[0])
+        def M(op, a_, b_=None, v=None):
+            n_ = nt.nodes.new('ShaderNodeMath'); n_.operation = op
+            for k_, x_ in enumerate((a_, b_)):
+                if x_ is None: continue
+                if isinstance(x_, (int, float)): n_.inputs[k_].default_value = x_
+                else: nt.links.new(x_, n_.inputs[k_])
+            return n_.outputs[0]
+        S_ = 2 * math.pi / .0042                                     # engineered-mesh pitch 4.2 mm, diamond grid on the side
+        u_ = M('MULTIPLY', M('ADD', so.outputs['X'], so.outputs['Z']), S_); v_ = M('MULTIPLY', M('SUBTRACT', so.outputs['X'], so.outputs['Z']), S_)
+        g_ = M('ABSOLUTE', M('MULTIPLY', M('SINE', u_), M('SINE', v_)))
+        hole = nt.nodes.new('ShaderNodeMapRange'); hole.inputs['From Min'].default_value = .62; hole.inputs['From Max'].default_value = .7; nt.links.new(g_, hole.inputs['Value'])
+        sx = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sx.inputs[0])
+        zx = nt.nodes.new('ShaderNodeMapRange'); zx.inputs['From Min'].default_value = .42; zx.inputs['From Max'].default_value = .56; nt.links.new(sx.outputs['X'], zx.inputs['Value'])
+        zz = nt.nodes.new('ShaderNodeMapRange'); zz.inputs['From Min'].default_value = .92; zz.inputs['From Max'].default_value = .62; nt.links.new(sx.outputs['Z'], zz.inputs['Value'])
+        zm = nt.nodes.new('ShaderNodeMath'); zm.operation = 'MULTIPLY'; nt.links.new(zx.outputs['Result'], zm.inputs[0]); nt.links.new(zz.outputs['Result'], zm.inputs[1])
+        hm = nt.nodes.new('ShaderNodeMath'); hm.operation = 'MULTIPLY'; nt.links.new(hole.outputs['Result'], hm.inputs[0]); nt.links.new(zm.outputs[0], hm.inputs[1])
+        mel = nt.nodes.new('ShaderNodeTexNoise'); mel.inputs['Scale'].default_value = 1800; mel.inputs['Detail'].default_value = 2
+        mm = nt.nodes.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'OVERLAY'; mm.inputs['Factor'].default_value = .35
+        nt.links.new(mul.outputs['Result'], mm.inputs['A']); nt.links.new(mel.outputs['Fac'], mm.inputs['B'])
+        dk = nt.nodes.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.inputs['B'].default_value = lin(PAL.get('liner', '#1A1416'))
+        nt.links.new(hm.outputs[0], dk.inputs['Factor']); nt.links.new(mm.outputs['Result'], dk.inputs['A']); nt.links.new(dk.outputs['Result'], b.inputs['Base Color'])
+        b.inputs['Sheen Weight'].default_value = .7; b.inputs['Sheen Tint'].default_value = lin('#FFFFFF')
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .5; bp.inputs['Distance'].default_value = .0003
+        ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'SUBTRACT'; nt.links.new(wv.outputs['Fac'], ad.inputs[0]); nt.links.new(hm.outputs[0], ad.inputs[1])
+        nt.links.new(ad.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+        return m
     nt.links.new(mul.outputs['Result'], b.inputs['Base Color'])
     bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .35; bp.inputs['Distance'].default_value = .0002
     nt.links.new(wv.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
@@ -263,7 +295,7 @@ if os.environ.get('VIEWPORT'):   # Rhino-style viewport: shaded white, cavity + 
     Os = _np.c_[O[:, 0], O[:, 1], TL.zb(O[:, 0]) - 4]
     tube(Os[::2], .0004, '#6E6F72', 'plan', cyclic=True)
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
-V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'lace': ((.215, -.15, .175), (.14, 0, .092), 85, 8), 'toe': ((.36, -.16, .07), (.245, -.005, .035), 85, 7), 'heel': ((-.09, -.15, .09), (.035, -.01, .05), 80, 7), 'knit': ((.085, -.2, .07), (.085, -.03, .055), 90, 6), 'lattice': ((.2, -.16, .03), (.15, -.035, .022), 95, 5), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
+V = {'hero': ((.52, -.47, .21), (.135, 0, .045), 62, 9), 'side': ((.137, -.72, .05), (.137, 0, .045), 50, 16), 'lace': ((.215, -.15, .175), (.14, 0, .092), 85, 8), 'toe': ((.36, -.16, .07), (.245, -.005, .035), 85, 7), 'heel': ((-.09, -.15, .09), (.035, -.01, .05), 80, 7), 'knit': ((.085, -.2, .07), (.085, -.03, .055), 90, 6), 'lattice': ((.2, -.16, .03), (.15, -.035, .022), 95, 5), 'ribs': ((.205, -.175, .035), (.175, -.05, .02), 80, 11), 'vent': ((.27, -.17, .13), (.2, -.03, .062), 80, 11), 'turn': ((.137, -.66, .17), (.137, 0, .036), 66, 16), 'back': ((-.32, -.3, .2), (.08, 0, .045), 60, 9),
      'top': ((.137, -.001, .72), (.137, 0, 0), 50, 16), 'macro': ((.2, -.16, .05), (.11, -.035, .024), 100, 5.6),
      'mid_only': ((.47, -.44, .32), (.135, 0, .02), 58, 11), 'mid_side': ((.137, -.62, .07), (.137, 0, .02), 50, 16), 'mid_macro': ((.21, -.13, .05), (.15, -.03, .018), 90, 4.0), 'explode': ((.66, -.66, .36), (.135, 0, .065), 50, 14), 'rock': ((.44, -.36, .13 + ctr.z - .045), (.13, 0, ctr.z + .028), 38, 5.6)}[SHOT]
 co.location = V[0]; tg = Vector(V[1]); cam.lens = V[2]; co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
@@ -308,7 +340,7 @@ if TURN:   # turntable: spin the shoe about its centre, one session, frames OUT 
     pv = bpy.data.objects.new('turn', None); bpy.context.collection.objects.link(pv); pv.location = (.135, 0, 0); bpy.context.view_layer.update()
     for o in parts:
         if o.parent is None: mw = o.matrix_world.copy(); o.parent = pv; o.matrix_world = mw
-    for i in range(TURN):
+    for i in range(int(os.environ.get('TURN0', '0')), TURN):
         pv.rotation_euler = (0, 0, 2 * _m.pi * i / TURN); sc.render.filepath = OUT % i
         bpy.ops.render.render(write_still=True); print('FRAME', i, flush=True)
 else:

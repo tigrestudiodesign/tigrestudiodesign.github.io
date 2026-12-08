@@ -344,7 +344,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 <div class="home">
   <section class="hero" aria-labelledby="h-home">
     <p class="mono muted hint" aria-hidden="true">Move to bend the coat<br><span class="hot" id="hint-xy">X 0.50 · Y 0.50</span></p>
-    <a class="hplate" id="hplate" href="talus/" aria-label="TALUS HP-01 LAB-03: drag to turn, click to open the project"><img id="hpi" src="talus/img/tt3/t_00.webp" alt="TALUS HP-01 LAB-03 on a light plate: ember knit bootie, black TPU cable cage, ivory gyroid lattice midsole" width="960" height="600" fetchpriority="high"><i class="cp"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i><span class="k"><b>NOW</b>On the bench · TALUS LAB-03</span><span class="d" id="hpd">000°</span><span class="c"><span><b>Gyroid lattice</b> · 165 g · 99 % in band</span><span>drag to turn →</span></span></a>
+    <a class="hplate" id="hplate" href="talus/hp02/" aria-label="TALUS HP-02: drag to turn, click to open the final concept"><img id="hpi" src="talus/hp02/img/tt/t_00.webp" alt="TALUS HP-02 on a light plate: red vent-knit bootie, black TPU cable cage, ivory printed midsole with four ribs around a gyroid lattice" width="960" height="600" fetchpriority="high"><i class="cp"></i><i class="cp"></i><i class="cp"></i><i class="cp"></i><span class="k"><b>NOW</b>Final concept · TALUS HP-02</span><span class="d" id="hpd">000°</span><span class="c"><span><b>Ribbed gyroid</b> · 99 % in band</span><span>drag to turn →</span></span></a>
     <div class="wrap">
       <h1 id="h-home" aria-label="TIGRE"><span aria-hidden="true" class="chars">TIGRE</span></h1>
       <div class="grid">
@@ -529,13 +529,13 @@ if(hasGSAP&&W.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------- content ---------------- */
 const P=[
- {slug:'talus',t:'TALUS HP-01',d:'Footwear concept · Trail running · Computational',y:'2026',nw:true,img:'talus/img/lab_rock.webp',link:'talus/',alt:'TALUS HP-01 LAB-03 on wet basalt: ember diamond-knit upper with black TPU cable fans, on an ivory 3D-printed gyroid lattice midsole',
+ {slug:'talus',t:'TALUS HP-02',d:'Footwear concept · Trail running · Computational',y:'2026',nw:true,img:'talus/hp02/img/rock.webp',link:'talus/hp02/',alt:'TALUS HP-02 on wet basalt: red vent-knit bootie with black TPU cage, on an ivory printed midsole whose four sidewall ribs frame a gyroid lattice',
   sub:'A women\'s wet-rock trail runner for Brooks Advanced R&D, built from the last up, then given a printed lattice midsole tuned by an optimiser.',
   role:'Concept, last, running geometry, upper, lattice midsole, optimisation, tech pack',tools:'Python · Blender · three.js',
   brief:'Grip like a trail shoe, ride like a road shoe, on a women\'s last: for long, wet Pacific Northwest miles.',
   idea:'One parametric model. The upper is an offset shell of the last, tucked inside the midsole rim. The midsole is a gyroid lattice whose walls follow her stride pressure, and a genetic algorithm tunes cell and wall until 99% of it lands in the comfort band.',
-  out:'A microsite and a ten-sheet tech pack: exploded BOM, three lattices, pressure analysis, the optimiser run, CMF builds and a test plan. Unofficial concept; not affiliated with Brooks.',
-  pair:[['talus/img/lab_side.webp','LAB-03: diamond knit, cable cage, gyroid midsole'],['talus/img/basalt_hero.webp','v9: the EVA build it grew from']]},
+  out:'A final-concept page (HP-02: v9 geometry, LAB-03 lattice, light vent knit, four colourways, live 3D take-apart), a process microsite and a ten-sheet tech pack: exploded BOM, three lattices, pressure analysis, the optimiser run, CMF builds and a test plan. Unofficial concept; not affiliated with Brooks.',
+  pair:[['talus/hp02/img/side.webp','HP-02: v9 rocker printed as ribs around the graded gyroid'],['talus/img/lab_side.webp','LAB-03: the lattice build it grew from']]},
  {slug:'ohm-01',t:'OHM-01',d:'Footwear concept · CMF',y:'2026',img:'img/ohm__feat.webp',link:'ohm/',alt:'OHM-01 puffer high-top in coral and lavender with a heel warmth dial, on a white sole',
   sub:'An unofficial women\'s puffer high-top concept for lululemon, built around comfort.',
   role:'Concept, CMF, every design round',tools:'Blender · Python with Claude · Vizcom',
@@ -871,7 +871,7 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
 <script>(()=>{const b=document.getElementById('bar');if(!b)return;const f=()=>b.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()})()</script>
 <script src="system/techpack.js"></script>
 <script>(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});document.querySelectorAll('video[data-pv]').forEach(v=>io.observe(v))})();</script>
-<script>(()=>{const a=document.getElementById('hplate'),im=document.getElementById('hpi'),dl=document.getElementById('hpd');if(!a)return;const N=36,F=[...Array(N)].map((_,i)=>`talus/img/tt3/t_${String(i).padStart(2,'0')}.webp`);
+<script>(()=>{const a=document.getElementById('hplate'),im=document.getElementById('hpi'),dl=document.getElementById('hpd');if(!a)return;const N=36,F=[...Array(N)].map((_,i)=>`talus/hp02/img/tt/t_${String(i).padStart(2,'0')}.webp`);
  let i=0,loaded=false,drag=null,moved=false,last=performance.now();const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const show=k=>{i=((k%N)+N)%N;im.src=F[i];dl.textContent=String(i*10).padStart(3,'0')+'°'};
  const pre=()=>{if(loaded)return;loaded=true;F.forEach(f=>{const x=new Image();x.src=f})};setTimeout(pre,1800);

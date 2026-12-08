@@ -152,6 +152,43 @@ def build_midsole(kind, res, prm, out):
 
 
 # ---------------------------------------------------------------- upper from the last
+
+def build_hp02(res, prm, out, nrib=4, rib_w=.4, skin=2.6, bulge=1.8, top_t=3.4, bot_t=2.8):
+    """TALUS HP-02 midsole: v9 geometry (rocker, bevel, toe spring, stacked sidewall lines) printed as a part.
+    The sidewall lines become solid printed ribs that follow the rocker; the stride-graded gyroid shows between them."""
+    sdf, (x, y, z), X, Y = midsole_sdf(res)
+    X3 = np.broadcast_to(X[:, :, None], sdf.shape); Y3 = np.broadcast_to(Y[:, :, None], sdf.shape); Z3 = np.broadcast_to(z[None, None, :], sdf.shape)
+    P = pressure(X, Y); P3 = np.broadcast_to(P[:, :, None], sdf.shape)
+    lo = zb(x)[:, None, None]; hi = zt(x)[:, None, None]
+    t = np.clip((Z3 - lo) / np.maximum(hi - lo, 1), 0, 1.2)
+    # band field: 1 at a rib centre, 0 between; ribs thicken toward the heel the way v9's shelves do
+    ph = t * nrib - .35
+    band = np.cos(2 * np.pi * ph)
+    wid = rib_w * (1 + .35 * np.clip(1 - X3 / 140, 0, 1))
+    rib_d = (np.arccos(np.clip(band, -1, 1)) / (2 * np.pi) - wid / 2) * (hi - lo) / nrib      # mm from rib edge (<0 inside a rib)
+    d2, _, _ = plan_sdf(x, y, res)
+    outer = sdf - bulge * np.clip(-rib_d / 1.2, 0, 1)                                       # ribs stand proud of the lattice
+    shell = np.maximum(outer, -(sdf + skin))                                               # a skin of thickness 'skin' at the sidewall
+    ribs = np.maximum(shell, rib_d)
+    lat = lattice_field('gyroid', P3, X3, Y3, Z3, prm)
+    core = np.maximum(lat, sdf)
+    solid = np.minimum(np.minimum(core, ribs), np.maximum(plates(Z3, x, d2, top_t, bot_t), sdf))
+    solid = ndimage.gaussian_filter(solid, .6)
+    parts = {}
+    for nm_, fld_ in (('core', core), ('ribs', ribs), ('plates', np.maximum(plates(Z3, x, d2, top_t, bot_t), sdf))):
+        parts[nm_] = round(float((fld_ < 0).sum()) * res ** 3 / 1000 * 1.05, 1)
+    if os.environ.get('NOMESH'):
+        print('parts g', parts, 'total', round(float((solid < 0).sum()) * res ** 3 / 1000 * 1.05, 1)); return parts
+    v, f, n, _ = measure.marching_cubes(solid, 0.0, spacing=(res, res, res))
+    v += np.array([x[0], y[0], z[0]])
+    m = trimesh.Trimesh(v, f, process=True)
+    m = max(m.split(only_watertight=False), key=lambda c: len(c.faces))
+    trimesh.smoothing.filter_taubin(m, iterations=6)
+    m.export(os.path.join(out, 'mid_hp02.ply'))
+    vol_full = float((sdf < 0).sum()) * res ** 3; vol = float((solid < 0).sum()) * res ** 3
+    st = dict(kind='hp02', res=res, faces=len(m.faces), rel_density=round(vol / vol_full, 3), mass_g=round(vol / 1000 * 1.05, 1), params=prm, nrib=nrib)
+    json.dump(st, open(os.path.join(out, 'mid_hp02.json'), 'w'), indent=1); print(st); return st
+
 def build_upper(out, nu=480, nv=360, rib=1.3):
     L = G['last']; lx = np.array(L['x']); lw = np.array(L['w']); lh = np.array(L['h']); lc = np.array(L['c']); lz = np.array(L['zb'])
     u = np.linspace(0, 1, nu)
@@ -398,6 +435,7 @@ if __name__ == '__main__':
          'hex': dict(cell=7.5, tmin=.7, tmax=1.8, gamma=1.0), 'bcc': dict(cell=11.0, tmin=.8, tmax=1.7, node=1.6, gamma=1.0)}
     for k in (['gyroid', 'voronoi', 'bcc'] if what == 'all' else [what]):
         if k in D: build_midsole(k, res, {**D[k], **over}, out)
+    if what == 'hp02': build_hp02(res, {**D['gyroid'], **over}, out)
     if what in ('upper', 'all'): build_upper_sdf(out)
     if what == 'upper_loft': build_upper(out)
     if what in ('field', 'all'): field_png(out)

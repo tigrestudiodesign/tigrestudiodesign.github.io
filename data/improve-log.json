@@ -1018,5 +1018,19 @@
    "tools/talus_lab_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS · HP-02",
+  "change": "New final-concept page talus/hp02/: v9 rocker and stacked sidewall rebuilt as four printed ribs around the stride-graded gyroid (new build_hp02 in talus_lab.py), light vent-knit bootie (LIGHTKNIT shader), eyestays and braided laces. Hero on basalt, lineage table, exploded render plus a live three.js take-apart with four colourways, interactive strain/mass science panel, built-to-roll plate, 4 colourways + CMF matrix, 36-frame turntable, viewport plate, weight waterfall 415 -> 304 g, test plan. Home and hire cards now open HP-02.",
+  "files": [
+   "talus/hp02/*",
+   "talus/index.html",
+   "index.html",
+   "hire/index.html",
+   "tools/talus_lab.py",
+   "tools/talus_lab_render.py",
+   "data/improve-log.json"
+  ]
  }
 ]
