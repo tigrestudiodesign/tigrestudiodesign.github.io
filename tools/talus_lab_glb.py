@@ -40,6 +40,9 @@ for o in list(bpy.data.objects):
     if o.name in ('bow1', 'pull_loop', 'lugs') or o.name.startswith('Torus'):
         o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(Matrix.Scale(.1, 4))
         if o.name.startswith('Torus'): o.data.transform(Matrix.Translation((0, 0, .0016)))
+        if o.name == 'lugs' and os.environ.get('ZBLIFT'):   # HP-03: the outsole follows the trimmed bottom
+            import numpy as _np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import talus_lab as _TL; LX, LZ = _TL.HP03_LIFT
+            for v in o.data.vertices: v.co.z += float(_np.interp(v.co.x * 1000, LX, LZ)) / 1000
         o.data.materials.clear(); o.data.materials.append(M['rubber'] if o.name == 'lugs' else M['lace'] if o.name == 'bow1' else M['tpu'])
         if o.name == 'bow1':
             bm = bmesh.new(); bm.from_mesh(o.data)

@@ -226,6 +226,10 @@ if SHOT == 'rock':
     r.data.materials.append(m); bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get(); re_ = r.evaluated_get(dg); rmi = r.matrix_world.inverted()
     lg = [o for o in parts if o.name.startswith('lugs')][0]; lift = -1e9
+    if os.environ.get('ZBLIFT'):   # HP-03: the outsole follows the trimmed bottom
+        import numpy as _np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import talus_lab as _TL; LX, LZ = _TL.HP03_LIFT
+        for v in lg.data.vertices: v.co.z += float(_np.interp(v.co.x * 1000, LX, LZ)) / 1000
+        lg.data.update()
     for v in list(lg.data.vertices)[::25]:
         p_ = lg.matrix_world @ v.co
         ok, loc, nn, i = re_.ray_cast(rmi @ Vector((p_.x, p_.y, .5)), Vector((0, 0, -1)))

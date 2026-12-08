@@ -26,7 +26,8 @@ LUGS = np.array(G['lugs'])
 CUP, CUPW = 8.0, 4.2
 def cup_h(x): return np.interp(x, [0, 40, 120, 200, 272], [13, 11, 7, 6, 9])
 def _np_ones(n): return np.ones(n)
-def zb(x): return np.interp(x, XS, ZB)
+ZB_LIFT = None   # HP-03: (xs, lift mm) raises the bottom, trimming stack (heel a little, forefoot more)
+def zb(x): return np.interp(x, XS, ZB) + (np.interp(x, *ZB_LIFT) if ZB_LIFT is not None else 0)
 def zt(x): return np.interp(x, XS, ZT)
 
 
@@ -149,6 +150,81 @@ def build_midsole(kind, res, prm, out):
     json.dump(stats, open(os.path.join(out, f'mid_{kind}.json'), 'w'), indent=1)
     print(stats)
     return stats
+
+
+HP03_LIFT = ([0, 110, 150, 185, 210, 272], [2.0, 2.0, 2.5, 3.6, 4.5, 4.5])   # 36/30 -> 34/26 mm, 8 mm drop (Brooks trail lab drops run 8-9)
+
+
+def build_hp03(res, prm, out, wsc=.71, rake=.22, skin_h=2.2, skin_f=1.4, bulge=1.6, top_t=2.2, bot_t=2.0, nrib=3, rib_w=.42,
+               xend=(300, 182, 228, 300), arch=(92, 140, 6.0), name='mid_hp03', style='blade', rail=(.84, .95), tfloor=.21):
+    """TALUS HP-03 midsole: HP-02 made commercial. Heel keeps its stack, the forefoot drops 4 mm; three ribs rake down toward the
+    toe and the middle ones run out at the midfoot and the ball, so the side reads as a wedge; thinner footbed and carrier; an arch
+    window where nothing loads; walls re-graded for a stiffer resin (wsc)."""
+    global ZB_LIFT
+    ZB_LIFT = HP03_LIFT
+    sdf, (x, y, z), X, Y = midsole_sdf(res)
+    X3 = np.broadcast_to(X[:, :, None], sdf.shape); Y3 = np.broadcast_to(Y[:, :, None], sdf.shape); Z3 = np.broadcast_to(z[None, None, :], sdf.shape)
+    P = pressure(X, Y); P3 = np.broadcast_to(P[:, :, None], sdf.shape)
+    lo = zb(x)[:, None, None]; hi = zt(x)[:, None, None]
+    t = np.clip((Z3 - lo) / np.maximum(hi - lo, 1), 0, 1.2)
+    ph = t * nrib - .35 + rake * (X3 - 140) / 100
+    k = np.clip(np.round(ph), 0, len(xend) - 1).astype(int)
+    xe = np.asarray(xend, float)[k]
+    fk = np.clip((xe - X3) / 28, 0, 1) ** .7                                                  # each rib tapers out at its own station
+    wid = rib_w * fk * (1 + .3 * np.clip(1 - X3 / 140, 0, 1))
+    band = np.cos(2 * np.pi * ph)
+    rib_d = (np.arccos(np.clip(band, -1, 1)) / (2 * np.pi) - wid / 2) * (hi - lo) / nrib
+    rib_d = np.where(wid > .02, rib_d, 9.0)
+    if style == 'blade':
+        # a solid heel haunch that sweeps down to a thin toe blade (the car's rear quarter), plus one rail under the rim;
+        # the open lattice shows above the blade from midfoot to toe, where the foot flexes and wants to feel light
+        st_ = hi - lo
+        u_ = np.clip((168 - X3) / 138, 0, 1)                                              # 1 at the heel, 0 from the ball forward
+        hb2 = (.19 + .76 * u_ ** 1.5 + .12 * np.clip((X3 - 215) / 60, 0, 1) ** 2) * st_   # blade top: a concave sweep, kicking up with the toe spring
+        blade = (Z3 - lo) - hb2
+        tn = (Z3 - lo) / np.maximum(st_, 1)
+        rail_d = np.maximum(rail[0] - tn, tn - rail[1]) * st_
+        rail_d = np.where(X3 > 18, rail_d, 9.0)
+        rib_d = np.minimum(blade, rail_d)
+    d2, _, _ = plan_sdf(x, y, res)
+    skin = (skin_f + (skin_h - skin_f) * np.clip(1 - (X3 - 60) / 140, 0, 1))
+    outer = sdf - bulge * np.clip(-rib_d / 1.2, 0, 1)
+    if style == 'blade':   # v9's stacked lines survive as two debossed grooves in the heel haunch, running out along the blade
+        for lv in (.36, .62):
+            outer = outer + .7 * np.exp(-((tn - lv) * st_ / .75) ** 2) * np.clip((hb2 / st_ - lv - .05) / .06, 0, 1)
+    shell = np.maximum(outer, -(sdf + skin))
+    ribs = np.maximum(shell, rib_d)
+    pr = dict(prm); pr['tmin'] *= wsc; pr['tmax'] *= wsc
+    k_ = 2 * np.pi / pr['cell']; g_ = np.sin(k_ * X3) * np.cos(k_ * Y3) + np.sin(k_ * Y3) * np.cos(k_ * Z3) + np.sin(k_ * Z3) * np.cos(k_ * X3)
+    edge = .1 * np.clip(1 + sdf / 5, 0, 1)                                                     # a slightly denser band at the sidewall: edge stability, and it reads solid
+    lat = (np.abs(g_) - np.maximum(pr['tmin'] + (pr['tmax'] - pr['tmin']) * P3 ** pr['gamma'], tfloor) - edge) / k_      # printable floor on the thinnest walls
+    core = np.maximum(lat, sdf)
+    pl = np.maximum(plates(Z3, x, d2, top_t, bot_t), sdf)
+    # arch window: the carrier and the bottom of the lattice are carved away where the stride never loads
+    a0, a1, dep = arch
+    win = np.clip((X3 - a0) / 12, 0, 1) * np.clip((a1 - X3) / 12, 0, 1)
+    gz = dep * win * np.clip((-d2[:, :, None] - 10) / 6, 0, 1)
+    cut = (lo + gz) - Z3                                                                       # >0 inside the window
+    solid = np.minimum(np.minimum(core, ribs), pl)
+    solid = np.where(gz > .3, np.maximum(solid, cut), solid)
+    parts = {}
+    for nm_, fld_ in (('core', np.where(gz > .3, np.maximum(core, cut), core)), ('ribs', ribs), ('plates', np.where(gz > .3, np.maximum(pl, cut), pl))):
+        parts[nm_] = round(float((fld_ < 0).sum()) * res ** 3 / 1000 * 1.05, 1)
+    tot = round(float((solid < 0).sum()) * res ** 3 / 1000 * 1.05, 1)
+    pl_in = np.where(gz > .3, np.maximum(pl, cut), pl) < 0; rb_in = (ribs < 0) & ~pl_in; cr_in = (solid < 0) & ~pl_in & ~rb_in
+    parts['disjoint'] = {k_: round(float(v_.sum()) * res ** 3 / 1000 * 1.05, 1) for k_, v_ in (('plates', pl_in), ('blade', rb_in), ('core', cr_in))}
+    ZB_LIFT = None
+    if os.environ.get('NOMESH'):
+        print('parts g', parts, 'total', tot); return parts
+    solid = ndimage.gaussian_filter(solid, .6)
+    v, f, n, _ = measure.marching_cubes(solid, 0.0, spacing=(res, res, res))
+    v += np.array([x[0], y[0], z[0]])
+    m = trimesh.Trimesh(v, f, process=True)
+    m = max(m.split(only_watertight=False), key=lambda c: len(c.faces))
+    trimesh.smoothing.filter_taubin(m, iterations=6)
+    m.export(os.path.join(out, name + '.ply'))
+    st = dict(kind='hp03', res=res, faces=len(m.faces), mass_g=tot, parts=parts, params=pr, wsc=wsc, nrib=nrib, lift=HP03_LIFT)
+    json.dump(st, open(os.path.join(out, name + '.json'), 'w'), indent=1); print(st); return st
 
 
 # ---------------------------------------------------------------- upper from the last
@@ -436,6 +512,7 @@ if __name__ == '__main__':
     for k in (['gyroid', 'voronoi', 'bcc'] if what == 'all' else [what]):
         if k in D: build_midsole(k, res, {**D[k], **over}, out)
     if what == 'hp02': build_hp02(res, {**D['gyroid'], **over}, out)
+    if what == 'hp03': build_hp03(res, {**D['gyroid'], **{k: v for k, v in over.items() if k in ('cell', 'tmin', 'tmax', 'gamma')}}, out, **{k: v for k, v in over.items() if k not in ('cell', 'tmin', 'tmax', 'gamma')})
     if what in ('upper', 'all'): build_upper_sdf(out)
     if what == 'upper_loft': build_upper(out)
     if what in ('field', 'all'): field_png(out)

@@ -1032,5 +1032,21 @@
    "tools/talus_lab_render.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "project": "TALUS · HP-03",
+  "change": "HP-03, the commercial cut of HP-02 (new build_hp03): stack 36/30 -> 34/26 mm (8 mm drop, like Brooks trail lab drops), a solid heel haunch sweeping on a concave line into a thin toe blade with one rail and two debossed v9 lines, open gyroid above it from midfoot to toe, 2.0 mm footbed, 1.8 mm carrier, arch window, walls re-graded to 71 % for a 12 MPa resin with a 0.21 printable floor. 415 -> 319 g modelled, 98 % in band. New page talus/hp03/ with a Brooks trail benchmark (Catamount 4, Cascadia 19, Caldera 8), HP-02/HP-03 compare slider, new BOM, live 3D, computed weight waterfall with next steps to 297 g. Links moved to HP-03.",
+  "files": [
+   "talus/hp03/*",
+   "talus/hp02/index.html",
+   "talus/index.html",
+   "index.html",
+   "hire/index.html",
+   "tools/talus_lab.py",
+   "tools/talus_lab_render.py",
+   "tools/talus_lab_glb.py",
+   "data/improve-log.json"
+  ]
  }
 ]
