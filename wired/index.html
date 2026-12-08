@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WIRED · A Grasshopper you can hold · TIGRE · Henry Ortega</title>
+<meta name="description" content="WIRED: a tabletop game that turns the Grasshopper canvas into wooden tiles and magnetic wires, with a phone app that teaches the same moves. Play it here. A Tigre Studio product exercise.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WIRED · A Grasshopper you can hold · Tigre Studio">
+<meta property="og:description" content="Wooden components, magnetic wires that only fit the right socket, and a game you can play right now.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/wired/img/og.jpg">
+<meta property="og:url" content="https://tigrestudiodesign.github.io/wired/">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/wired/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Ccircle cx='10' cy='11' r='5' fill='%23FCA000'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%232D7BEF'/%3E%3Cpath d='M14 11C20 11 16 22 18 22' stroke='%23FF3D00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+/* VOICE technical but fun: a game you can play before you read about it
+   IDEA the Grasshopper canvas, made of maple and magnets
+   PICTURE a live tabletop: drag tiles, plug wires, watch the preview build
+   COLOUR Field system: carbon ground, bone ink, hot orange for the one output; four data-type colours, each paired with a jack shape
+   TYPE Anton display + Inter text + JetBrains Mono readouts */
+:root{--hot:#FF3D00;--ease:cubic-bezier(.16,1,.3,1);--disp:Anton,"Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:max(16px,3vw,env(safe-area-inset-left,0px));
+ --num:#FCA000;--pt:#2D7BEF;--crv:#E0457B;--brep:#58BFE6}
+:root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);--mat:#151517;--dot:#2A2B2E;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);--mat:#FBF9F5;--dot:#D8D1C4;color-scheme:light}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#121214;--hot-ink:#FF5A26;--scrim:rgba(11,11,12,.9);--mat:#151517;--dot:#2A2B2E;color-scheme:dark}
+:root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--scrim:rgba(242,238,230,.92);--mat:#FBF9F5;--dot:#D8D1C4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.9;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.muted{color:var(--muted)}.hot{color:var(--hot-ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--pad) 12px;background:color-mix(in srgb,var(--ground) 86%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);flex:none}
+.brand i{width:22px;height:22px;background:var(--hot);display:inline-block;transition:transform .6s var(--ease)}.brand:hover i{transform:rotate(45deg)}
+.brand small{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;text-decoration:none;font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
+@media(max-width:1100px){.nav a span{display:none}.nav a b{margin:0}}
+@media(max-width:520px){.brand small{display:none}}
+.knurl{position:relative;width:60px;height:32px;flex:none;border:1px solid var(--line);border-radius:16px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 4px),var(--card)}
+.knurl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);transition:transform .45s var(--ease)}
+:root.is-dark .knurl::after{transform:translateX(28px);background:radial-gradient(circle at 35% 30%,#ffb08f,#FF3D00 55%,#9a2400)}
+
+/* hero + game */
+.hero{padding:calc(84px + env(safe-area-inset-top,0px)) 0 40px}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:22px}
+.htop h1{font-size:clamp(72px,11vw,176px);letter-spacing:-.01em}.htop h1 span{color:var(--hot-ink)}
+.htop p{font-size:clamp(17px,1.4vw,21px);max-width:44ch;margin-top:12px}.htop p.mono{font-size:12px;max-width:none;margin:0 0 10px}
+.htop .meta{text-align:right}
+@media(max-width:800px){.htop{grid-template-columns:1fr}.htop .meta{text-align:left}}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);background:var(--card)}
+@media(max-width:1060px){.game{grid-template-columns:1fr}}
+.gbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.lv{display:flex;gap:4px}
+.lv button{border:1px solid var(--line);background:transparent;padding:9px 11px;cursor:pointer;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;min-height:36px}
+.lv button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.lv button .ck{color:var(--num);margin-left:6px}
+.gbar .goal{font:400 24px/1 var(--disp);text-transform:uppercase;margin-right:auto}
+.gbar .goal small{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.tb{border:1px solid var(--line);background:var(--ground);padding:9px 12px;cursor:pointer;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:36px}
+.tb:hover{border-color:var(--hot);color:var(--hot-ink)}
+.matwrap{overflow:auto;position:relative;overscroll-behavior-x:contain;background:var(--mat);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.5px);background-size:24px 24px;touch-action:pan-x pan-y}
+.mat{position:relative;width:960px;height:540px;transform-origin:0 0}
+.wires{position:absolute;inset:0;overflow:visible}
+.wires path.w{fill:none;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.wires path.hit{fill:none;stroke:transparent;stroke-width:20;cursor:pointer;pointer-events:stroke}
+.wires path.tmp{fill:none;stroke-width:5;stroke-dasharray:8 8;opacity:.8}
+.tile{position:absolute;width:156px;background:repeating-linear-gradient(92deg,#E9D9BC 0 7px,#E2CFAE 7px 9px,#EBDDC3 9px 15px);color:#3A2A14;box-shadow:0 6px 0 -1px #B99E72,0 10px 18px rgba(0,0,0,.25);user-select:none;-webkit-user-select:none;touch-action:none;transition:box-shadow .2s}
+.tile.drag{box-shadow:0 10px 0 -1px #B99E72,0 22px 30px rgba(0,0,0,.35);z-index:5}
+.tile .band{height:24px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font:700 10.5px/1 var(--mono);letter-spacing:.1em;color:#0B0B0C;cursor:grab}
+.tile .nm{font:400 22px/1 var(--disp);text-transform:uppercase;text-align:center;padding:10px 26px 4px;cursor:grab}
+.tile .vl{font:700 11px/1 var(--mono);text-align:center;color:#6B5532;padding-bottom:6px}
+.tile.out{background:var(--hot);box-shadow:0 6px 0 -1px #9a2400,0 10px 18px rgba(0,0,0,.25);color:#0B0B0C;border-top-right-radius:12px}
+.tile.out .band{background:#0B0B0C;color:var(--hot);border-top-right-radius:12px}
+.tile.err{outline:3px solid var(--hot);outline-offset:3px}
+.tile.ok .nm::after{content:" ✓";color:#1E7A45}
+.tile input[type=range]{width:calc(100% - 20px);margin:0 10px 10px;accent-color:#0B0B0C}
+.pl{position:absolute;font:700 10px/1 var(--mono);color:#6B5532}
+.port{position:absolute;width:22px;height:22px;padding:0;touch-action:none;border:0;cursor:crosshair;background:transparent;display:grid;place-items:center}
+.port::before{content:"";width:16px;height:16px;background:var(--c);box-shadow:0 0 0 3px #0B0B0C}
+.port.num::before{border-radius:50%}
+.port.crv::before{clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:none;width:18px;height:17px;outline:0}
+.port.brep::before{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:none;width:18px;height:18px}
+.port.any::before{border-radius:50%;background:#0B0B0C;box-shadow:0 0 0 3px var(--num),0 0 0 6px var(--pt)}
+.port.in{left:-11px}.port.o{right:-11px}
+.port[aria-pressed=true]::before{transform:scale(1.35)}
+.port:hover::before{transform:scale(1.25)}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column}
+@media(max-width:1060px){.side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:620px){.side{grid-template-columns:1fr}}
+.pv{position:relative;aspect-ratio:1/1;max-height:340px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--ink) 6%,var(--ground)),var(--ground) 75%);display:grid;place-items:center;overflow:hidden}
+.pv svg{width:100%;height:100%}
+.pv .tag{position:absolute;left:12px;top:12px}
+.rd{padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+@media(max-width:1060px){.rd{border-top:0;border-left:1px solid var(--line)}}
+@media(max-width:620px){.rd{border-left:0;border-top:1px solid var(--line)}}
+.rd .st{font:400 30px/1 var(--disp);text-transform:uppercase}
+.rd .st.win{color:var(--hot-ink)}
+.rd .msg{font-size:15px;line-height:1.5;color:var(--muted)}.rd .msg b{color:var(--ink)}
+.rd .row{display:flex;gap:16px}.rd .row div b{display:block;font:400 30px/1 var(--disp)}.rd .row div span{font:700 10px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.next{border:0;background:var(--hot);color:#0B0B0C;padding:13px 14px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:none}
+.next.on{display:block}
+.swipe{display:none}@media(max-width:900px){.swipe{display:block}}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-top:1px solid var(--line);grid-column:1/-1}
+.key span{display:inline-flex;align-items:center;gap:7px;font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.key i{width:13px;height:13px;display:inline-block;background:var(--c)}
+.key i.num{border-radius:50%}.key i.crv{clip-path:polygon(50% 0,100% 100%,0 100%)}.key i.brep{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--hot);color:#0B0B0C;font:700 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;z-index:60;transition:all .4s var(--ease);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* story */
+section.band{padding:clamp(80px,9vw,140px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:clamp(34px,4vw,60px)}
+.sh .num{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);text-transform:uppercase;padding-top:10px}
+.sh h2{font-size:clamp(44px,6.4vw,100px)}
+.sh .lead{font-size:clamp(17px,1.35vw,21px);max-width:60ch;margin-top:16px;color:var(--muted)}.sh .lead b{color:var(--ink)}
+@media(max-width:800px){.sh{grid-template-columns:1fr;gap:6px}}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
+.cd{border:1px solid var(--line);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.cd b.n{font:700 11px var(--mono);letter-spacing:.12em;color:var(--hot-ink)}
+.cd h3{font-size:30px}.cd p{font-size:15px;color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.why div{padding:22px 22px 0 0}.why b{display:block;font:400 clamp(56px,6vw,96px)/1 var(--disp);color:var(--hot-ink)}.why p{font-size:15px;color:var(--muted);margin-top:6px;max-width:32ch}
+@media(max-width:760px){.why{grid-template-columns:1fr}}
+/* tile anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:900px){.anat{grid-template-columns:1fr}}
+.big{position:relative;width:min(100% - 48px,440px);aspect-ratio:1/1;margin:30px auto;background:repeating-linear-gradient(92deg,#E9D9BC 0 9px,#E2CFAE 9px 12px,#EBDDC3 12px 20px);box-shadow:0 16px 0 -4px #B99E72,0 30px 50px rgba(0,0,0,.3);color:#3A2A14}
+.big .bd{height:17%;background:var(--crv);display:flex;align-items:center;padding:0 6%;font:700 clamp(14px,2vw,20px)/1 var(--mono);letter-spacing:.1em;color:#0B0B0C}
+.big .bn{text-align:center;font:400 clamp(44px,7vw,76px)/1 var(--disp);margin-top:12%}
+.big .bc{width:22%;aspect-ratio:1;border:4px solid #3A2A14;border-radius:50%;margin:8% auto 0;opacity:.7}
+.big .j{position:absolute;width:11%;aspect-ratio:1;background:#0B0B0C;display:grid;place-items:center}
+.big .j i{width:60%;height:60%;background:var(--c);display:block}
+.callouts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.callouts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.callouts li b{font:700 12px var(--mono);background:var(--hot);color:#0B0B0C;height:24px;display:grid;place-items:center}
+.callouts li h3{font-size:24px}.callouts li p{font-size:15px;color:var(--muted);margin-top:2px}
+.sizes{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:26px}
+.sizes div{display:flex;flex-direction:column;gap:8px}
+.sizes .w{background:repeating-linear-gradient(92deg,#E9D9BC 0 7px,#E2CFAE 7px 9px,#EBDDC3 9px 15px);width:108px;box-shadow:0 6px 0 -1px #B99E72;color:#3A2A14;font:400 18px/1 var(--disp);text-align:center}
+.sizes .w i{display:block;height:14px;margin-bottom:12px}
+/* jacks */
+.jk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.jk{grid-template-columns:1fr 1fr}}
+.jk div{border:1px solid var(--line);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px}
+.jk svg{width:64px;height:64px}
+.jk h3{font-size:30px}.jk p{font-size:14.5px;color:var(--muted)}
+.jk .hex{font:700 11px var(--mono)}
+/* box */
+.boxs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:900px){.boxs{grid-template-columns:1fr}}
+.stage3{height:520px;perspective:1600px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--ink) 9%,var(--ground)),var(--ground) 72%);cursor:grab;touch-action:pan-y;user-select:none}
+.stage3:active{cursor:grabbing}
+.cube{position:relative;width:320px;height:320px;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-32deg)}
+.cube>div{position:absolute;backface-visibility:hidden}
+.f-front{inset:0;transform:translateZ(38px);background:#0B0B0C;background-image:radial-gradient(#26272A 1.1px,transparent 1.3px);background-size:16px 16px;color:#F2EEE6;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.f-back{inset:0;transform:rotateY(180deg) translateZ(38px);background:#0B0B0C;color:#F2EEE6;padding:22px;font:500 10px/1.6 var(--mono);letter-spacing:.06em}
+.f-right,.f-left{top:0;left:122px;width:76px;height:320px;background:#141416;display:grid;place-items:center}
+.f-right{transform:rotateY(90deg) translateZ(160px)}.f-left{transform:rotateY(-90deg) translateZ(160px)}
+.f-right span,.f-left span{transform:rotate(90deg);white-space:nowrap;font:400 30px/1 var(--disp);color:#F2EEE6}
+.f-right span i{color:var(--hot);font-style:normal}
+.f-top,.f-bot{left:0;top:122px;width:320px;height:76px;background:#101012}
+.f-top{transform:rotateX(90deg) translateZ(160px)}.f-bot{transform:rotateX(-90deg) translateZ(160px)}
+.stripe{height:7px;background:linear-gradient(90deg,#58BFE6,#2D7BEF,#0138F8,#81176C,#E92100,#FCA000,#EE4100,#A30F47,#1C2FDA,#226BF1,#4DAEE8)}
+.f-front .wm{font:400 84px/.85 var(--disp);letter-spacing:.01em}
+.mini{position:relative;height:110px}
+.mini i{position:absolute;display:block;background:repeating-linear-gradient(92deg,#E9D9BC 0 5px,#E2CFAE 5px 7px);border-top:7px solid}
+.tray{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:#0B0B0C;padding:8px;margin-top:20px}
+.tray div{background:#1D1E21;color:#F2EEE6;padding:10px;font:700 10.5px/1.3 var(--mono);letter-spacing:.06em;min-height:64px}
+.tray div.h{background:var(--hot);color:#0B0B0C}.tray div.p{background:#E9E4DA;color:#0B0B0C}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,330px));gap:24px;justify-content:start}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{aspect-ratio:63/88;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform .6s var(--ease)}
+.card:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.card.dk{background:#0B0B0C;color:#F2EEE6;border:1px solid var(--line)}.card.lt{background:#FBF9F5;color:#0B0B0C;border:1.5px solid #0B0B0C}.card.ht{background:var(--hot);color:#0B0B0C}
+.card h3{font-size:clamp(34px,3vw,44px)}.card p{font-size:14.5px;line-height:1.45}
+.card .ch{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font:700 10.5px var(--mono)}.card .ch s{text-decoration:none;padding:3px 6px;color:#0B0B0C}
+.card pre{margin:0;background:#0B0B0C;color:#F2EEE6;padding:12px;font:500 11.5px/1.7 var(--mono);white-space:pre-wrap}
+/* app */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.phones{grid-template-columns:1fr 1fr}}@media(max-width:520px){.phones{grid-template-columns:1fr}}
+.ph{aspect-ratio:390/844;border-radius:40px;border:9px solid #1D1E21;background:#0B0B0C;color:#F2EEE6;overflow:hidden;position:relative;max-width:340px;width:100%;margin:0 auto;background-image:radial-gradient(#1c1d20 1px,transparent 1.2px);background-size:16px 16px}
+.ph .in{position:absolute;inset:0;padding:26px 18px;display:flex;flex-direction:column;gap:12px}
+.ph .tp{display:flex;justify-content:space-between;font:700 10.5px var(--mono);letter-spacing:.08em}
+.ph h4{margin:0;font:700 20px/1.2 var(--body)}
+.ph .bt{margin-top:auto;background:var(--hot);color:#0B0B0C;font:700 14px var(--body);text-align:center;padding:13px}
+.ph .tl{background:#1D1E21;border-top:5px solid;font:400 15px/1 var(--disp);padding:7px 8px;text-transform:uppercase;width:max-content}
+.cap{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;margin-top:10px}
+/* real */
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:1000px){.stages{grid-template-columns:1fr 1fr}}@media(max-width:520px){.stages{grid-template-columns:1fr}}
+.stages div{border:1px solid var(--line);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:6px}
+.stages div.now{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}.stages div.now p{color:#0B0B0C}
+.stages b{font:700 11px var(--mono);letter-spacing:.1em}.stages h3{font-size:28px}.stages p{font-size:14.5px;color:var(--muted)}
+.tbl{overflow-x:auto;margin-top:34px}table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px}
+@media(max-width:760px){.chk{grid-template-columns:1fr}}
+.chk div{border-left:3px solid var(--hot);padding:4px 0 4px 16px}.chk h3{font-size:24px}.chk p{font-size:15px;color:var(--muted);margin-top:4px}
+.spectrum{height:10px;background:linear-gradient(90deg,#58BFE6,#2D7BEF,#0138F8,#81176C,#E92100,#FCA000,#EE4100,#A30F47,#1C2FDA,#226BF1,#4DAEE8)}
+footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.back{display:inline-flex;margin-top:40px;font:400 clamp(40px,6vw,90px)/1 var(--disp);text-transform:uppercase;text-decoration:none}.back:hover{color:var(--hot-ink)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><i></i><span>TIGRE</span><small>/ WIRED</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#play"><b>01</b><span>Play</span></a><a href="#idea"><b>02</b><span>Idea</span></a><a href="#tile"><b>03</b><span>Tile</span></a><a href="#jacks"><b>04</b><span>Jacks</span></a><a href="#box"><b>05</b><span>Box</span></a><a href="#cards"><b>06</b><span>Cards</span></a><a href="#app"><b>07</b><span>App</span></a><a href="#real"><b>08</b><span>Real</span></a></nav>
+ <button class="knurl" id="theme" type="button" aria-label="Switch theme"></button>
+</header>
+<main>
+<section class="hero" id="play"><div class="wrap">
+ <div class="htop">
+  <div><p class="mono hot">TIGRE › WIRED › 01 · Product exercise · 2026</p>
+  <h1>WIRED<span>.</span></h1>
+  <p>A Grasshopper you can hold. Maple tiles are the components, magnetic cords are the wires, and a cord only clicks into the socket that fits its data. Try it below: drag tiles, then pull a wire from an output to an input.</p></div>
+  <div class="meta mono muted">2–4 players · 20–40 min · 14+<br>Tabletop + phone app</div>
+ </div>
+
+ <div class="game" id="game">
+  <div class="gbar">
+   <div class="goal" id="goal">A circle<small>Level 1</small></div>
+   <div class="lv" id="lv" role="group" aria-label="Levels"></div>
+   <button class="tb" id="hint" type="button">Hint</button>
+   <button class="tb" id="reset" type="button">Reset</button>
+  </div>
+  <div class="matwrap" id="mw"><div class="mat" id="mat"><svg class="wires" id="wires" width="960" height="540" aria-hidden="true"></svg></div></div>
+  <aside class="side" aria-label="Preview">
+   <div class="pv"><span class="tag mono muted">Preview</span><svg id="pv" viewBox="0 0 300 300" role="img" aria-label="Preview of your definition"></svg></div>
+   <div class="rd">
+    <div class="st" id="st">Empty</div>
+    <p class="msg" id="msg">Pull a wire from the <b>Point</b> output into the <b>P</b> socket on Circle.</p>
+    <div class="row"><div><b id="ct">0</b><span>Tiles wired</span></div><div><b id="xp">0</b><span>XP</span></div></div>
+    <button class="next" id="next" type="button">Next level →</button>
+   </div>
+  </aside>
+  <p class="mono muted swipe" style="padding:8px 14px;border-top:1px solid var(--line);grid-column:1/-1">Slide the mat sideways to reach every tile →</p><div class="key"><span><i class="num" style="--c:var(--num)"></i>Number</span><span><i style="--c:var(--pt)"></i>Point / vector</span><span><i class="crv" style="--c:var(--crv)"></i>Curve</span><span><i class="brep" style="--c:var(--brep)"></i>Surface</span><span class="muted">Tap a wire to unplug it · keyboard: Tab to a socket, Enter on an output, then Enter on an input</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="idea"><div class="wrap">
+ <div class="sh rv"><div class="num">02 · The idea</div><div><h2>Learn the canvas with your hands</h2><p class="lead">Grasshopper is hard to start. You look at a wall of icons and tangled wires, and nothing tells you why a wire turned red. <b>WIRED takes the screen away</b>: you pick up a component, feel which socket a wire fits, and turn a real dial to see what a slider does. Then the app and the card backs walk you straight back to the real thing.</p></div></div>
+ <div class="why rv"><div><b>60</b><p>Maple component tiles across six tabs, the same bands as the Grasshopper ribbon.</p></div><div><b>4</b><p>Data types, each with its own colour and jack shape, so a wrong connection physically won't click.</p></div><div><b>84</b><p>Build and debug cards in three levels, from one circle to data trees.</p></div></div>
+ <div class="g3 rv" style="margin-top:40px">
+  <div class="cd"><b class="n">MODE A</b><h3>Build</h3><p>Flip a challenge card and build the definition that makes the target shape. Fewest tiles wins.</p></div>
+  <div class="cd"><b class="n">MODE B</b><h3>Debug</h3><p>One player sets up a broken definition. Everyone races to find the faulty tile, just like a red component on screen.</p></div>
+  <div class="cd"><b class="n">MODE C</b><h3>Chain</h3><p>Take turns adding one tile to a shared definition. Every move has to keep it running.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="tile"><div class="wrap">
+ <div class="sh rv"><div class="num">03 · The tile</div><div><h2>Same layout as the screen</h2><p class="lead">Inputs on the left, outputs on the right, the name in the middle. <b>Every tile sits on a 24 mm grid</b>, so a definition on the table lines up like nodes on the canvas.</p></div></div>
+ <div class="anat">
+  <div class="big rv" role="img" aria-label="A Circle tile: magenta Curve band, the name etched into maple, a square point socket and a round number socket on the left, a triangle curve jack on the right">
+   <div class="bd">CURVE</div><div class="bn">CIRCLE</div><div class="bc"></div>
+   <span class="j" style="left:-5.5%;top:52%"><i style="--c:var(--pt)"></i></span>
+   <span class="j" style="left:-5.5%;top:72%"><i style="--c:var(--num);border-radius:50%"></i></span>
+   <span class="j" style="right:-5.5%;top:62%"><i style="--c:var(--crv);clip-path:polygon(50% 0,100% 100%,0 100%)"></i></span>
+  </div>
+  <div class="rv">
+   <ol class="callouts">
+    <li><b>01</b><div><h3>Tab band</h3><p>UV-printed in the tab colour, so you can sort a pile in seconds.</p></div></li>
+    <li><b>02</b><div><h3>Etched name</h3><p>Laser-etched into 14 mm hard maple. It never rubs off.</p></div></li>
+    <li><b>03</b><div><h3>Shaped sockets</h3><p>A 6 mm magnet sits under each socket. The shape decides what can plug in.</p></div></li>
+    <li><b>04</b><div><h3>Felt feet</h3><p>Four dots on the underside lock the tile to the mat grid.</p></div></li>
+   </ol>
+   <div class="sizes" aria-label="Three tile sizes">
+    <div><span class="w" style="height:72px"><i style="background:var(--pt)"></i>UNIT Z</span><span class="mono muted">S · 72×48</span></div>
+    <div><span class="w" style="height:108px"><i style="background:var(--brep)"></i>EXTRUDE</span><span class="mono muted">M · 72×72</span></div>
+    <div><span class="w" style="height:144px"><i style="background:var(--brep)"></i>LOFT</span><span class="mono muted">L · 72×96</span></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="jacks"><div class="wrap">
+ <div class="sh rv"><div class="num">04 · The jacks</div><div><h2>Shape teaches, colour helps</h2><p class="lead">On screen, a wrong wire just turns red. On the table, <b>it won't fit</b>. Every data type has its own jack shape and colour, so the game works for colour-blind players too.</p></div></div>
+ <div class="jk rv">
+  <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FCA000"/></svg><h3>Number</h3><p>Round jack. Sliders, maths, series, domains.</p><span class="hex muted">#FCA000</span></div>
+  <div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" fill="#2D7BEF"/></svg><h3>Point / vector</h3><p>Square jack. Points, planes, moves, directions.</p><span class="hex muted">#2D7BEF</span></div>
+  <div><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,5 60,58 4,58" fill="#E0457B"/></svg><h3>Curve</h3><p>Triangle jack. Lines, circles, polylines, NURBS.</p><span class="hex muted">#E0457B</span></div>
+  <div><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#58BFE6"/></svg><h3>Surface / Brep</h3><p>Hex jack. Lofts, extrusions and solids.</p><span class="hex muted">#58BFE6</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="box"><div class="wrap">
+ <div class="sh rv"><div class="num">05 · The box</div><div><h2>A home for every part</h2><p class="lead">A 300 × 300 × 72 mm telescoping box in matte black, with orange spot UV. Inside, one moulded pulp tray <b>sorted by tab band</b>, so packing up is part of learning the ribbon. Drag to turn it.</p></div></div>
+ <div class="boxs">
+  <div class="stage3 rv" id="stage3" aria-label="WIRED box, drag to rotate" role="img">
+   <div class="cube" id="cube">
+    <div class="f-front">
+     <div class="mono" style="display:flex;justify-content:space-between;color:#8C8C8C;font-size:9.5px"><span>TIGRE STUDIO</span><span>2–4 · 20–40 MIN · 14+</span></div>
+     <div class="mini" aria-hidden="true">
+      <svg width="276" height="110" viewBox="0 0 276 110" style="position:absolute;inset:0"><path d="M52 30 C 80 30, 80 60, 110 60" stroke="#2D7BEF" stroke-width="4" fill="none"/><path d="M52 86 C 80 86, 80 72, 110 72" stroke="#FCA000" stroke-width="4" fill="none"/><path d="M168 66 C 190 66, 190 52, 214 52" stroke="#58BFE6" stroke-width="4" fill="none"/></svg>
+      <i style="left:0;top:14px;width:52px;height:32px;border-color:#2D7BEF"></i><i style="left:0;top:70px;width:52px;height:32px;border-color:#FCA000"></i><i style="left:110px;top:38px;width:58px;height:58px;border-color:#E0457B"></i><i style="left:214px;top:24px;width:58px;height:58px;background:#FF3D00;border-color:#0B0B0C;border-top-right-radius:8px"></i>
+     </div>
+     <div><div class="wm">WIRED</div><div style="font:700 12px var(--body);margin-top:6px">A GRASSHOPPER YOU CAN HOLD.</div></div>
+     <div class="stripe" style="position:absolute;left:0;right:0;bottom:0"></div>
+    </div>
+    <div class="f-back">IN THE BOX<br>60 MAPLE COMPONENT TILES<br>24 MAGNETIC WIRE CORDS<br>6 SLIDER DIALS · 20 TOKENS<br>1 CANVAS MAT 600 × 400<br>72 BUILD + 12 DEBUG CARDS<br>1 RULEBOOK · 24 PP<br><br>SCAN FOR THE APP →<br><br><span style="color:#8C8C8C">CONTAINS SMALL MAGNETS. NOT FOR CHILDREN UNDER 14.</span></div>
+    <div class="f-right"><span>WIRED <i>01</i></span></div><div class="f-left"><span>TIGRE STUDIO</span></div>
+    <div class="f-top"></div><div class="f-bot"></div>
+   </div>
+  </div>
+  <div class="rv">
+   <div class="tray" aria-label="Inner tray layout">
+    <div style="grid-column:span 2">A · PARAMS + MATHS</div><div style="grid-column:span 2">B · SETS + VECTOR</div><div style="grid-column:span 2">C · CURVE + SURFACE</div>
+    <div style="grid-column:span 3">D · WIRE COIL · 24 CORDS</div><div style="grid-column:span 2">E · DIALS + TOKENS</div><div class="h">F · PREVIEW</div>
+    <div class="p" style="grid-column:span 4">G · MAT + RULEBOOK UNDER THE TRAY</div><div class="p" style="grid-column:span 2">H · 84 CARDS</div>
+   </div>
+   <ol class="callouts" style="margin-top:20px">
+    <li><b>01</b><div><h3>Pulp, not plastic</h3><p>Recyclable, and it quiets the clatter of 60 wooden tiles.</p></div></li>
+    <li><b>02</b><div><h3>Back of the lid</h3><p>The full component list, plus a code that opens the app.</p></div></li>
+    <li><b>03</b><div><h3>Numbered spine</h3><p>Expansions (Data trees, Kangaroo) line up on a shelf.</p></div></li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="cards"><div class="wrap">
+ <div class="sh rv"><div class="num">06 · The cards</div><div><h2>Every card leads back to the screen</h2><p class="lead">Build cards show a target shape and the tiles you are allowed. The back shows one answer and <b>a code that opens it as a real .gh file</b>. Debug cards hand you a broken definition and a 60-second timer.</p></div></div>
+ <div class="cards rv">
+  <div class="card dk"><div class="mono" style="display:flex;justify-content:space-between"><span class="hot">BUILD · 014</span><span>●●○</span></div><h3>Twisted tower</h3>
+   <svg viewBox="0 0 200 130" role="img" aria-label="Target: six squares stacked and twisting upward" style="width:100%;height:auto"><g fill="none" stroke="#58BFE6" stroke-width="2"><polygon points="60,120 130,120 142,110 72,110"/><polygon points="64,100 126,96 138,84 74,88"/><polygon points="70,78 122,70 132,60 78,66"/><polygon points="76,56 118,46 126,36 82,44"/><polygon points="82,36 114,24 120,16 86,24"/><polygon points="88,18 110,6 114,0 90,8"/></g></svg>
+   <p style="color:#B5B0A8">Loft 6 squares. Each floor turns 15° more than the one below.</p><p class="mono" style="margin-top:auto">Allowed: Rectangle · Series · Rotate · Move · Loft · 2 sliders</p><p class="mono" style="color:#FCA000">Par 7 tiles</p></div>
+  <div class="card lt"><div class="mono" style="color:#4F4B45">014 · One answer</div>
+   <div class="ch"><s style="background:#E9E4DA;border:1px solid #0B0B0C">RECTANGLE</s>→<s style="background:#2D7BEF">ROTATE</s></div>
+   <div class="ch"><s style="background:#FCA000">SERIES 0·15·6</s>→<s style="background:#FCA000">RADIANS</s>→ A</div>
+   <div class="ch"><s style="background:#FCA000">SERIES 0·30·6</s>→<s style="background:#2D7BEF">MOVE Z</s></div>
+   <div class="ch">→<s style="background:#58BFE6">LOFT</s>→<s style="background:#FF3D00">PREVIEW</s></div>
+   <p style="border-top:1px solid #0B0B0C;padding-top:10px">The trick: one <b>Series</b> feeds the angle and another feeds the height, so each floor knows where it is.</p>
+   <p class="mono" style="margin-top:auto;color:#4F4B45">Scan to open as a .gh file</p></div>
+  <div class="card ht"><div class="mono" style="display:flex;justify-content:space-between"><b>DEBUG · 03</b><span>●○○</span></div><h3>The flat cylinder</h3><p>The preview should be a can. It comes out flat as a coin.</p>
+   <pre>POINT → CIRCLE
+SLIDER 40 → CIRCLE.R
+SLIDER 0 → UNIT Z
+CIRCLE + UNIT Z → EXTRUDE</pre>
+   <p style="margin-top:auto;font-weight:700">Find the faulty tile in 60 seconds.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="app"><div class="wrap">
+ <div class="sh rv"><div class="num">07 · The app</div><div><h2>Five minutes a day</h2><p class="lead">The same tiles and wires on your phone: a level map through the six tabs, build puzzles, a daily bug hunt, streaks and XP. <b>Point the camera at your mat</b> and it checks your build against the card. The game at the top of this page is the first playable piece of it.</p></div></div>
+ <div class="phones rv">
+  <div><div class="ph"><div class="in"><div class="tp"><span>WIRED</span><span style="color:#FCA000">7 DAY STREAK · 340 XP</span></div><p style="font-size:14px;color:#B5B0A8">Unit 3 · Sets</p><h4>Lists and series</h4>
+   <svg viewBox="0 0 280 360" aria-hidden="true" style="width:100%;flex:1"><path d="M140 20 C 50 60, 50 100, 100 140 S 230 210, 170 250 S 60 320, 140 350" stroke="#2A2B2E" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="140" cy="22" r="22" fill="#FCA000"/><circle cx="84" cy="112" r="22" fill="#FCA000"/><circle cx="186" cy="196" r="32" fill="#FF3D00" stroke="#0B0B0C" stroke-width="6"/><text x="186" y="201" text-anchor="middle" font-family="Inter" font-weight="900" font-size="13" fill="#0B0B0C">PLAY</text><circle cx="96" cy="276" r="22" fill="#2A2B2E"/><circle cx="140" cy="340" r="18" fill="#2A2B2E"/></svg>
+  </div></div><p class="cap">01 · Level map</p></div>
+  <div><div class="ph"><div class="in"><div class="tp"><span>SERIES · 2 OF 5</span><span style="color:#FCA000">PAR 4</span></div>
+   <div style="background:#161618;padding:12px;display:flex;gap:12px;align-items:center"><svg viewBox="0 0 92 30" width="92" height="30" aria-hidden="true"><g fill="none" stroke="#58BFE6" stroke-width="2.5"><circle cx="10" cy="15" r="8"/><circle cx="28" cy="15" r="8"/><circle cx="46" cy="15" r="8"/><circle cx="64" cy="15" r="8"/><circle cx="82" cy="15" r="8"/></g></svg><span style="font:700 13px var(--body)">5 circles, 18 apart</span></div>
+   <span class="tl" style="border-color:#FCA000">Series</span><span class="tl" style="border-color:#2D7BEF;margin-left:40%">Unit X</span><span class="tl" style="border-color:#E0457B;outline:2px dashed #FF3D00;outline-offset:3px">Circle</span>
+   <div class="bt">Run definition</div></div></div><p class="cap">02 · Build puzzle</p></div>
+  <div><div class="ph"><div class="in"><div class="tp"><span>DEBUG · DAILY</span><span style="color:#FF5A26;font-size:16px">0:42</span></div><h4>The can came out flat. Tap the faulty part.</h4>
+   <span class="tl" style="border-color:#2D7BEF">Point</span><span class="tl" style="border-color:#FCA000">R = 40</span><span class="tl" style="border-color:#FCA000;outline:3px solid #FF3D00;outline-offset:3px">H = 0</span><span class="tl" style="border-color:#E0457B;margin-left:40%">Circle</span>
+   <div style="margin-top:auto;background:#161618;padding:12px"><b style="font:700 14px var(--body)">Found it. +30 XP</b><p style="font-size:12.5px;color:#B5B0A8">A slider at 0 gives Extrude nothing to push.</p></div></div></div><p class="cap">03 · Find the bug</p></div>
+  <div><div class="ph" style="background:#3A3428;background-image:repeating-linear-gradient(0deg,#4A4234 0 3px,#433B2E 3px 6px)"><div class="in"><div class="tp"><span style="background:#0B0B0CCC;padding:5px 7px">SCAN YOUR MAT</span><span style="background:#0B0B0CCC;padding:5px 7px">014</span></div>
+   <div style="position:relative;flex:1"><i style="position:absolute;left:6%;top:24%;width:18%;height:11%;background:#E9D9BC;border-top:6px solid #2D7BEF;outline:3px solid #FF3D00;outline-offset:3px"></i><i style="position:absolute;left:6%;top:52%;width:18%;height:11%;background:#E9D9BC;border-top:6px solid #FCA000;outline:3px solid #FF3D00;outline-offset:3px"></i><i style="position:absolute;left:42%;top:34%;width:20%;height:16%;background:#E9D9BC;border-top:6px solid #E0457B;outline:3px solid #FF3D00;outline-offset:3px"></i><i style="position:absolute;left:76%;top:36%;width:17%;height:13%;background:#FF3D00;outline:3px solid #F2EEE6;outline-offset:3px"></i></div>
+   <div style="background:#0B0B0C;padding:12px"><p class="mono" style="color:#FCA000">4 tiles · 3 wires found</p><b style="font:700 14px var(--body)">Close. Your Circle has no radius wire yet.</b></div></div></div><p class="cap">04 · Scan the mat</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <div class="sh rv"><div class="num">08 · Making it real</div><div><h2>Prototype cheap, then make it properly</h2><p class="lead">WIRED is a concept today. This is the plan to find out <b>if it works in real hands</b> before anything gets manufactured.</p></div></div>
+ <div class="stages rv">
+  <div class="now"><b>STAGE 01 · NOW</b><h3>Paper kit</h3><p>Printed card tiles and jumper cables. Ten challenges, played with classmates.</p></div>
+  <div><b class="hot">STAGE 02</b><h3>Maker proto</h3><p>Laser-cut plywood, 6 mm magnets, 3D-printed sockets. Do the jacks really click?</p></div>
+  <div><b class="hot">STAGE 03</b><h3>Web app beta</h3><p>This game, grown into an installable web app for iPhone. See where people get stuck.</p></div>
+  <div><b class="hot">STAGE 04</b><h3>50-unit pilot</h3><p>A CNC maple run for schools and workshops. Real playtests, real photos.</p></div>
+  <div><b class="hot">STAGE 05</b><h3>Launch</h3><p>Crowdfund the first run, with the app in the App Store alongside it.</p></div>
+ </div>
+ <div class="tbl rv"><table><caption class="mono muted" style="text-align:left;padding-bottom:10px">Bill of materials · base set</caption><thead><tr><th>Qty</th><th>Part</th><th>Material</th></tr></thead><tbody>
+  <tr><td>60</td><td>Component tiles, S / M / L</td><td>14 mm hard maple, oiled</td></tr>
+  <tr><td>~180</td><td>Shaped sockets with 6 mm magnets</td><td>PA12 nylon, enclosed NdFeB</td></tr>
+  <tr><td>24</td><td>Wire cords in four lengths</td><td>Silicone, steel tips</td></tr>
+  <tr><td>6</td><td>Slider dials with range rings</td><td>Knurled aluminium</td></tr>
+  <tr><td>1</td><td>Canvas mat 600 × 400 mm</td><td>Printed felt</td></tr>
+  <tr><td>84</td><td>Build and debug cards</td><td>350 gsm linen stock</td></tr>
+  <tr><td>1</td><td>Box, tray and 24-page rulebook</td><td>Greyboard, moulded pulp</td></tr>
+ </tbody></table></div>
+ <div class="chk rv">
+  <div><h3>Magnet safety</h3><p>Small, strong magnets fall under strict toy-safety rules, so every magnet is fully enclosed and the box is rated 14+.</p></div>
+  <div><h3>One code, two worlds</h3><p>Each card's .gh file means the table never becomes a dead end. Every build can continue on screen.</p></div>
+ </div>
+ <p class="mono muted" style="margin-top:40px">A product exercise by Tigre Studio. Not affiliated with or endorsed by Robert McNeel &amp; Associates. Rhino and Grasshopper are trademarks of Robert McNeel &amp; Associates.</p>
+ <a class="back" href="../#/work">&larr; All work</a>
+</div></section>
+</main>
+<div class="spectrum" aria-hidden="true"></div>
+<footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>Product exercise · game logic written in plain JavaScript</span><a href="../node-kit/">Node Kit →</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{const D=document,R=D.documentElement;
+const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const sync=()=>R.classList.toggle('is-dark',eff()==='dark');sync();
+D.getElementById('theme').addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';sync();try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});D.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- box: drag to rotate ---------- */
+const st=D.getElementById('stage3'),cube=D.getElementById('cube');let ry=-32,rx=-16,dr=null;
+const setC=()=>cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+st.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,ry,rx};st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(!dr)return;ry=dr.ry+(e.clientX-dr.x)*.4;rx=Math.max(-40,Math.min(20,dr.rx-(e.clientY-dr.y)*.25));setC()});
+st.addEventListener('pointerup',()=>dr=null);st.addEventListener('pointercancel',()=>dr=null);
+
+/* ---------- the game ---------- */
+const C={num:'#FCA000',pt:'#2D7BEF',crv:'#E0457B',brep:'#58BFE6',any:'#FF3D00'};
+const TN={num:'number',pt:'point',crv:'curve',brep:'surface',any:'anything'};
+const DEF={
+ POINT:{tab:'PARAMS',band:'#E9E4DA',ins:[],outs:[['Pt','pt']],ev:()=>[[{x:0,y:0,z:0}]]},
+ SLIDER:{tab:'MATHS',band:'#FCA000',ins:[],outs:[['N','num']],ev:t=>[[t.v]],slider:true},
+ SERIES:{tab:'SETS',band:'#B5B0A8',ins:[],outs:[['S','num']],ev:t=>[[...Array(t.c)].map((_,i)=>i*t.v)],slider:true},
+ 'UNIT Z':{tab:'VECTOR',band:'#2D7BEF',ins:[['F','num']],outs:[['V','pt']],ev:(t,a)=>[bc(a,(f)=>({x:0,y:0,z:f}))]},
+ CIRCLE:{tab:'CURVE',band:'#E0457B',ins:[['P','pt'],['R','num']],outs:[['C','crv']],ev:(t,a)=>[bc(a,(p,r)=>({k:'c',c:p,r:Math.max(0,r)}))]},
+ MOVE:{tab:'VECTOR',band:'#2D7BEF',ins:[['G','crv'],['T','pt']],outs:[['G','crv']],ev:(t,a)=>[bc(a,(g,v)=>({...g,c:{x:g.c.x+v.x,y:g.c.y+v.y,z:g.c.z+v.z}}))]},
+ EXTRUDE:{tab:'SURFACE',band:'#58BFE6',ins:[['B','crv'],['D','pt']],outs:[['E','brep']],ev:(t,a)=>[bc(a,(b,d)=>({k:'x',c:b.c,r:b.r,h:d.z}))]},
+ PREVIEW:{tab:'OUTPUT',ins:[['G','any']],outs:[],ev:()=>[],out:true}
+};
+function bc(a,f){if(a.some(l=>!l||!l.length))return null;const n=Math.max(...a.map(l=>l.length));return[...Array(n)].map((_,i)=>f(...a.map(l=>l[Math.min(i,l.length-1)])))}
+const LV=[
+ {name:'A circle',sub:'Level 1 · one wire at a time',tiles:[['p','POINT',40,60],['r','SLIDER',40,250,{v:40,min:5,max:90,lab:'R'}],['c','CIRCLE',330,140],['o','PREVIEW',640,150]],
+  sol:[['p',0,'c',0],['r',0,'c',1],['c',0,'o',0]],goal:g=>g.some(x=>x.k==='c'&&x.r>0),win:'A circle, made from a point and a number.'},
+ {name:'A can',sub:'Level 2 · push a curve into a solid',tiles:[['p','POINT',30,30],['r','SLIDER',30,170,{v:40,min:5,max:90,lab:'R'}],['h','SLIDER',30,350,{v:0,min:0,max:120,lab:'H'}],['z','UNIT Z',260,360],['c','CIRCLE',260,110],['x','EXTRUDE',500,220],['o','PREVIEW',740,190]],
+  sol:[['p',0,'c',0],['r',0,'c',1],['h',0,'z',0],['c',0,'x',0],['z',0,'x',1],['x',0,'o',0]],goal:g=>g.some(x=>x.k==='x'&&x.h>0&&x.r>0),win:'A can. Did you spot the slider set to 0? That is Debug card 03.'},
+ {name:'A stack of rings',sub:'Level 3 · one tile, many things',tiles:[['p','POINT',30,30],['r','SLIDER',30,170,{v:30,min:5,max:90,lab:'R'}],['s','SERIES',30,350,{v:20,min:5,max:40,lab:'STEP',c:6}],['c','CIRCLE',260,90],['z','UNIT Z',260,360],['m','MOVE',500,210],['x','EXTRUDE',500,30],['o','PREVIEW',740,190]],
+  sol:[['p',0,'c',0],['r',0,'c',1],['s',0,'z',0],['c',0,'m',0],['z',0,'m',1],['m',0,'o',0]],goal:g=>g.filter(x=>x.k==='c').length>=5&&new Set(g.map(x=>x.c.z)).size>=5,win:'Six rings from one Series. That is the list idea that unlocks Grasshopper.'}
+];
+const mat=D.getElementById('mat'),mw=D.getElementById('mw'),svg=D.getElementById('wires'),pv=D.getElementById('pv');
+let L=0,T={},W=[],sel=null,won=[false,false,false],xp=0,scale=1;
+try{const s=JSON.parse(localStorage.getItem('wired-progress')||'null');if(s){won=s.won||won;xp=s.xp||0}}catch(e){}
+const save=()=>{try{localStorage.setItem('wired-progress',JSON.stringify({won,xp}))}catch(e){}};
+const toast=(t)=>{const el=D.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)};
+const lvb=D.getElementById('lv');
+function drawLv(){lvb.innerHTML='';LV.forEach((l,i)=>{const b=D.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===L);b.innerHTML=`L${i+1}${won[i]?'<span class="ck">✓</span>':''}`;b.setAttribute('aria-label',`Level ${i+1}: ${l.name}${won[i]?', cleared':''}`);b.onclick=()=>load(i);lvb.appendChild(b)})}
+function portY(i){return 58+i*30}
+function tileH(d){const n=Math.max(d.ins.length,d.outs.length,1);return(d.slider?96:64)+Math.max(0,n-1)*30}
+function load(i){L=i;T={};W=[];sel=null;mat.querySelectorAll('.tile').forEach(t=>t.remove());
+ const lv=LV[i];D.getElementById('goal').innerHTML=`${lv.name}<small>${lv.sub}</small>`;
+ lv.tiles.forEach(([id,type,x,y,o])=>{const d=DEF[type];const t={id,type,x,y,d,...(o||{})};if(type==='SERIES')t.c=o.c;T[id]=t;mkTile(t)});
+ D.getElementById('next').classList.remove('on');drawLv();update()}
+function mkTile(t){const d=t.d,el=D.createElement('div');el.className='tile'+(d.out?' out':'');el.style.left=t.x+'px';el.style.top=t.y+'px';el.style.height=tileH(d)+(d.out?40:0)+'px';t.el=el;
+ const band=D.createElement('div');band.className='band';band.style.background=d.band||'';band.innerHTML=`<span>${d.tab}</span><span>${t.lab||''}</span>`;el.appendChild(band);
+ const nm=D.createElement('div');nm.className='nm';nm.textContent=t.type==='SLIDER'?'Slider':t.type;el.appendChild(nm);
+ if(d.slider){const vl=D.createElement('div');vl.className='vl';el.appendChild(vl);t.vl=vl;const r=D.createElement('input');r.type='range';r.min=t.min;r.max=t.max;r.value=t.v;r.setAttribute('aria-label',`${t.lab} value`);r.addEventListener('input',()=>{t.v=+r.value;update()});r.addEventListener('pointerdown',e=>e.stopPropagation());el.appendChild(r)}
+ d.ins.forEach(([n,ty],i)=>{const b=D.createElement('button');b.type='button';b.className='port in '+ty;b.style.setProperty('--c',C[ty]);b.style.top=(portY(i)-11)+'px';b.setAttribute('aria-label',`${t.type} input ${n}, takes ${TN[ty]}`);b.dataset.t=t.id;b.dataset.i=i;b.dataset.k='in';b.onclick=()=>clickPort(t,'in',i);el.appendChild(b);
+  const l=D.createElement('span');l.className='pl';l.textContent=n;l.style.left='14px';l.style.top=(portY(i)-5)+'px';if(d.out)l.style.color='#0B0B0C';el.appendChild(l)});
+ d.outs.forEach(([n,ty],i)=>{const b=D.createElement('button');b.type='button';b.className='port o '+ty;b.style.setProperty('--c',C[ty]);b.style.top=(portY(i)-11)+'px';b.setAttribute('aria-label',`${t.type} output ${n}, sends ${TN[ty]}`);b.setAttribute('aria-pressed','false');b.dataset.t=t.id;b.dataset.i=i;b.dataset.k='o';b.onclick=()=>clickPort(t,'o',i);b.addEventListener('pointerdown',e=>startWire(e,t,i));el.appendChild(b);
+  const l=D.createElement('span');l.className='pl';l.textContent=n;l.style.right='14px';l.style.top=(portY(i)-5)+'px';el.appendChild(l)});
+ if(d.out){const s=D.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 60 50');s.setAttribute('aria-hidden','true');s.style.cssText='display:block;width:60px;margin:4px auto 0';s.innerHTML='<ellipse cx="30" cy="10" rx="22" ry="7" fill="none" stroke="#0B0B0C" stroke-width="3"/><path d="M8 10V40A22 7 0 0 0 52 40V10" fill="none" stroke="#0B0B0C" stroke-width="3"/>';el.appendChild(s)}
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('.port')||e.target.tagName==='INPUT')return;const p=pt(e);const o={dx:p.x-t.x,dy:p.y-t.y};el.classList.add('drag');el.setPointerCapture(e.pointerId);
+  const mv=ev=>{const q=pt(ev);t.x=Math.max(0,Math.min(960-156,Math.round((q.x-o.dx)/12)*12));t.y=Math.max(0,Math.min(540-60,Math.round((q.y-o.dy)/12)*12));el.style.left=t.x+'px';el.style.top=t.y+'px';drawWires()};
+  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+ mat.appendChild(el)}
+function pt(e){const r=mat.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
+function pos(t,k,i){return{x:t.x+(k==='o'?156:0),y:t.y+portY(i)}}
+function path(a,b){const dx=Math.max(40,Math.abs(b.x-a.x)*.5);return`M${a.x} ${a.y} C ${a.x+dx} ${a.y}, ${b.x-dx} ${b.y}, ${b.x} ${b.y}`}
+function drawWires(tmp){let h='';W.forEach((w,k)=>{const a=pos(T[w.a],'o',w.ai),b=pos(T[w.b],'in',w.bi);const ty=T[w.a].d.outs[w.ai][1];const p=path(a,b);h+=`<path class="w" d="${p}" stroke="${C[ty]}"/><path class="hit" d="${p}" data-k="${k}"><title>Unplug this wire</title></path>`});
+ if(tmp)h+=`<path class="tmp" d="${path(tmp.a,tmp.b)}" stroke="${tmp.c}"/>`;svg.innerHTML=h;svg.querySelectorAll('.hit').forEach(p=>p.addEventListener('click',()=>{W.splice(+p.dataset.k,1);update();toast('Wire unplugged')}))}
+function fits(from,to){return to==='any'||from===to}
+function connect(a,ai,b,bi){const ft=T[a].d.outs[ai][1],tt=T[b].d.ins[bi][1];
+ if(a===b){return}
+ if(!fits(ft,tt)){const el=T[b].el;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');toast(`Won't click: that's a ${TN[ft]} jack. ${T[b].type} ${T[b].d.ins[bi][0]} takes a ${TN[tt]}.`);return}
+ W=W.filter(w=>!(w.b===b&&w.bi===bi));W.push({a,ai,b,bi});update()}
+function startWire(e,t,i){e.preventDefault();e.stopPropagation();const a=pos(t,'o',i),c=C[t.d.outs[i][1]];let moved=false;
+ const mv=ev=>{moved=true;drawWires({a,b:pt(ev),c})};
+ const up=ev=>{D.removeEventListener('pointermove',mv);D.removeEventListener('pointerup',up);if(!moved){drawWires();return}
+  const el=D.elementFromPoint(ev.clientX,ev.clientY);const p=el&&el.closest('.port.in');if(p)connect(t.id,i,p.dataset.t,+p.dataset.i);else drawWires();sel=null;marks()};
+ D.addEventListener('pointermove',mv);D.addEventListener('pointerup',up)}
+function clickPort(t,k,i){if(k==='o'){sel=sel&&sel.t===t.id&&sel.i===i?null:{t:t.id,i};marks();if(sel)toast(`Now pick an input for ${t.type} ${t.d.outs[i][0]}`);return}
+ if(sel){connect(sel.t,sel.i,t.id,i);sel=null;marks();return}
+ const n=W.length;W=W.filter(w=>!(w.b===t.id&&w.bi===i));if(W.length<n){update();toast('Wire unplugged')}}
+function marks(){mat.querySelectorAll('.port.o').forEach(b=>b.setAttribute('aria-pressed',!!(sel&&sel.t===b.dataset.t&&+b.dataset.i===sel.i)))}
+function evaluate(){const memo={};const get=(id)=>{if(memo[id]!==undefined)return memo[id];memo[id]=null;const t=T[id];
+  const a=t.d.ins.map((_,bi)=>{const w=W.find(w=>w.b===id&&w.bi===bi);if(!w)return null;const o=get(w.a);return o?o[w.ai]:null});
+  if(t.d.out){memo[id]=a;return a}
+  if(a.some(x=>!x)&&t.d.ins.length){memo[id]=null;return null}
+  const r=t.d.ev(t,a);memo[id]=r&&r[0]?r:null;return memo[id]};
+ Object.keys(T).forEach(get);return memo}
+function update(){drawWires();const m=evaluate();
+ Object.values(T).forEach(t=>{const wiredIn=t.d.ins.some((_,bi)=>W.some(w=>w.b===t.id&&w.bi===bi));const missing=t.d.ins.length&&!t.d.out&&wiredIn&&!m[t.id];t.el.classList.toggle('err',!!missing);t.el.classList.toggle('ok',!!m[t.id]&&!t.d.out&&W.some(w=>w.a===t.id));
+  if(t.vl)t.vl.textContent=t.type==='SERIES'?`0 · ${t.v} · ${t.c}`:`${t.lab} = ${t.v}`});
+ const o=Object.values(T).find(t=>t.d.out);const g=(m[o.id]&&m[o.id][0])||[];
+ const used=new Set();W.forEach(w=>{used.add(w.a);used.add(w.b)});D.getElementById('ct').textContent=used.size;
+ render(g);const lv=LV[L],ok=g.length&&lv.goal(g);const sEl=D.getElementById('st'),msg=D.getElementById('msg');
+ if(ok){sEl.textContent='Level clear';sEl.classList.add('win');msg.innerHTML=lv.win;if(!won[L]){won[L]=true;xp+=50;save();drawLv();toast('+50 XP')}D.getElementById('next').classList.toggle('on',L<LV.length-1)}
+ else{sEl.classList.remove('win');D.getElementById('next').classList.remove('on');
+  if(!g.length){sEl.textContent=W.length?'Not yet':'Empty';msg.innerHTML=nextHint(true)}
+  else{sEl.textContent='Almost';msg.innerHTML=g.some(x=>x.k==='x'&&x.h<=0)?'It came out flat. Check the <b>H</b> slider: a height of 0 gives Extrude nothing to push.':'Something reaches the preview, but it is not the target yet. '+nextHint(true)}}
+ D.getElementById('xp').textContent=xp}
+function nextHint(txt){const s=LV[L].sol.find(([a,ai,b,bi])=>!W.some(w=>w.a===a&&w.ai===ai&&w.b===b&&w.bi===bi));if(!s)return txt?'Every wire is in. Adjust the sliders.':null;
+ const [a,ai,b,bi]=s;if(!txt)return s;return`Next: pull a wire from <b>${T[a].type==='SLIDER'?'Slider '+T[a].lab:T[a].type}</b> into the <b>${T[b].d.ins[bi][0]}</b> socket on <b>${T[b].type}</b>.`}
+function render(g){const pts=[];g.forEach(x=>{pts.push([x.c.x-x.r,x.c.z],[x.c.x+x.r,x.c.z+(x.h||0)])});
+ let h='<g stroke-linecap="round">';h+='<ellipse cx="150" cy="232" rx="110" ry="22" fill="none" stroke="currentColor" stroke-opacity=".12"/>';
+ if(!g.length){pv.innerHTML=h+'<text x="150" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="currentColor" opacity=".5">NOTHING WIRED TO PREVIEW</text></g>';return}
+ const maxR=Math.max(...g.map(x=>x.r),1),zs=g.map(x=>x.c.z+(x.h||0)).concat(g.map(x=>x.c.z)),zmax=Math.max(...zs,1);const s=Math.min(110/maxR,170/Math.max(zmax,maxR*.6));
+ const P=(z)=>232-z*s;
+ g.slice().sort((a,b)=>a.c.z-b.c.z).forEach(x=>{const rx=x.r*s,ry=rx*.2,cy=P(x.c.z);
+  if(x.k==='x'&&x.h>0){const ty=P(x.c.z+x.h);h+=`<path d="M${150-rx} ${cy} L${150-rx} ${ty} A${rx} ${ry} 0 0 1 ${150+rx} ${ty} L${150+rx} ${cy} A${rx} ${ry} 0 0 1 ${150-rx} ${cy}Z" fill="${C.brep}" fill-opacity=".22" stroke="${C.brep}" stroke-width="2.5"/><ellipse cx="150" cy="${ty}" rx="${rx}" ry="${ry}" fill="${C.brep}" fill-opacity=".35" stroke="${C.brep}" stroke-width="2.5"/>`}
+  else h+=`<ellipse cx="150" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${x.k==='x'?C.brep:C.crv}" stroke-width="3"/>`});
+ pv.innerHTML=h+'</g>'}
+D.getElementById('reset').onclick=()=>load(L);
+D.getElementById('next').onclick=()=>load(Math.min(L+1,LV.length-1));
+D.getElementById('hint').onclick=()=>{const s=nextHint(false);if(!s){toast('Every wire is in. Try the sliders.');return}const [a,ai,b,bi]=s;
+ const p1=T[a].el.querySelector(`.port.o[data-i="${ai}"]`),p2=T[b].el.querySelector(`.port.in[data-i="${bi}"]`);[p1,p2].forEach(p=>{p.animate([{transform:'scale(1)'},{transform:'scale(1.8)'},{transform:'scale(1)'}],{duration:500,iterations:3})});
+ toast(`Hint: ${T[a].type==='SLIDER'?'Slider '+T[a].lab:T[a].type} → ${T[b].type} ${T[b].d.ins[bi][0]}`)};
+function fit(){const w=mw.clientWidth;scale=Math.max(.62,Math.min(1,w/960));mat.style.transform=`scale(${scale})`;mat.style.width='960px';mw.style.height=(540*scale)+'px';mat.style.marginRight=(960*scale-960)+'px';mat.style.marginBottom=(540*scale-540)+'px'}
+new ResizeObserver(fit).observe(mw);fit();load(won[0]&&!won[1]?1:0);
+})();
+</script>
+<script src="../system/motion.js" data-auto="full"></script>
+</body>
+</html>
