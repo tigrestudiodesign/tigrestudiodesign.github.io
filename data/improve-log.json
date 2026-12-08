@@ -1048,5 +1048,14 @@
    "tools/talus_lab_glb.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-08",
+  "project": "pantera",
+  "change": "DOES IT FIT?: the empty right column under Girth Fit now carries a live FLATTENING · 3D TO FLAT panel computed from the flatten data: edge-stretch band (middle 90 % of edges, 5th to 95th percentile) for the inside and outside forme on a 0.95-1.05 scale, area kept flat vs 3D (99.97 % / 99.96 %) and the forme spring (2.3° V1 / 2.0° V2), switching with V1/V2. Fixed the HOW CLOSE copy, which read only the 95th percentile ('within 1.6 %'); it now states the true band (3.0 % shorter to 1.9 % longer on V2). Mobile layout tuned at 390.",
+  "files": [
+   "pantera/index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
