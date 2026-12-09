@@ -195,6 +195,25 @@ footer{padding:36px 0 calc(48px + env(safe-area-inset-bottom,0px))}footer .wrap{
 &lt;/script&gt;</pre>
  <p style="margin-top:28px"><a class="mb" href="../" data-magnet="0.3">← Back to the Tigre System</a></p>
 </div></section>
+<section id="layer" class="band" aria-labelledby="h-layer"><div class="wrap">
+ <div class="sh"><p class="mono hot">07 / Tigre Layer</p><div><h2 id="h-layer" data-split>One line, every page moves</h2><p class="lead">Added Dec 2026. A site-wide layer that gives every project page the same motion language and the same way forward, without touching its own design.</p></div></div>
+<pre><span class="c">&lt;!-- last line of any page --&gt;</span>
+&lt;script src="/tl/layer.js" defer&gt;&lt;/script&gt;
+
+<span class="c">&lt;!-- optional: a project film right after the hero --&gt;</span>
+&lt;meta <span class="k">name="tl-film"</span> content="img/film.mp4|img/film.jpg|Caption"&gt;</pre>
+<pre><span class="c">What it does                              Rule</span>
+Title rise       h1 lifts out of a mask      once, on load
+Reveals          h2/h3/tables fade up        when 8 % in view
+Image wipe       figures open top-down       1.1 s, cubic-bezier(.2,.7,.1,1)
+H2 tick          a 42 px accent rule draws   with the heading
+Count-up         big stats count to value    tabular numerals, ends on the real text
+Draw-on          line drawings stroke in     SVGs over 160 px, unfilled strokes only
+Story rail       previous / next project     25 projects, one order
+Progress         2 px accent bar             reading position
+Transitions      cross-page fade             @view-transition, Chrome
+Access           skip link, main landmark    reduced motion turns all of it off</pre>
+</div></section>
 </main>
 <div class="stripe" aria-hidden="true"><i style="background:#58BFE6"></i><i style="background:#2D7BEF"></i><i style="background:#0138F8"></i><i style="background:#81176C"></i><i style="background:#E92100"></i><i style="background:#FCA000"></i><i style="background:#EE4100"></i><i style="background:#A30F47"></i><i style="background:#1C2FDA"></i><i style="background:#226BF1"></i><i style="background:#4DAEE8"></i></div>
 <footer><div class="wrap mono muted"><span>Tigre Studio · Henry Ortega · 2026</span><span>TIGRE MOTION v1 · vanilla JS + three.js</span><a href="../">Tigre System V3</a></div></footer>
