@@ -56,6 +56,7 @@
     '.tl-skip:focus{top:12px}',
     ':focus-visible{outline:2px solid var(--tl-acc);outline-offset:3px}',
     '.tl-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--tl-acc);z-index:2147482000;pointer-events:none}',
+    '.tl-hov{box-shadow:inset 0 -2px 0 var(--tl-acc)!important;transition:box-shadow .2s}',
     '.tl-rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--tl-ease),transform .9s var(--tl-ease);transition-delay:var(--tl-d,0s)}',
     '.tl-rv.tl-in{opacity:1;transform:none}',
     '.tl-wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--tl-ease);transition-delay:var(--tl-d,0s)}',
@@ -169,6 +170,25 @@
         if (RM || !('IntersectionObserver' in W)) lab(true);
         else new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !v.__u) { v.play().catch(function () {}); lab(false); } else if (!e.isIntersecting) v.pause(); }); }, { threshold: 0.3 }).observe(v);
       }
+    }
+
+
+    /* ---------- hover feedback where a control has none ---------- */
+    if (W.matchMedia && W.matchMedia('(hover:hover)').matches) {
+      var sig = function (el) { var c = getComputedStyle(el); return [c.transform, c.boxShadow, c.backgroundColor, c.color, c.borderColor, c.textDecorationLine, c.opacity, c.filter].join('|'); };
+      d.addEventListener('pointerover', function (e) {
+        var el = e.target.closest && e.target.closest('a[href],button,[role=button]');
+        if (!el || el.closest('.tl-rail,.tl-film,header,nav') || el.__tlh === 0) return;
+        if (el.__tlh === 1) { el.classList.add('tl-hov'); return; }
+        var before = el.__tls || '';
+        setTimeout(function () { if (!el.matches(':hover')) return; var now = sig(el); var kids = el.querySelector('*') ? sig(el.querySelector('*')) : '';
+          if (before && now === before && kids === el.__tlk) { el.__tlh = 1; el.classList.add('tl-hov'); } else el.__tlh = 0; }, 260);
+      }, true);
+      d.addEventListener('pointerout', function (e) { var el = e.target.closest && e.target.closest('.tl-hov'); if (el && !el.contains(e.relatedTarget)) el.classList.remove('tl-hov'); }, true);
+      // record resting styles lazily, before the first hover lands
+      d.addEventListener('pointermove', function (e) { var el = e.target.closest && e.target.closest('a[href],button,[role=button]'); if (el && el.__tls === undefined) { el.__tls = ''; } }, { passive: true, capture: true });
+      var rest = function () { d.querySelectorAll('main a[href],main button,[role=main] a[href],[role=main] button').forEach(function (el, i) { if (i < 400 && el.__tls === undefined) { el.__tls = sig(el); el.__tlk = el.querySelector('*') ? sig(el.querySelector('*')) : ''; } }); };
+      setTimeout(rest, 1200);
     }
 
     if (RM || !('IntersectionObserver' in W)) return;

@@ -902,6 +902,6 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
   els.forEach(e=>{const want=m==='ink'?e.dataset.dk:e.dataset.lt;if(e.getAttribute('src')!==want){e.setAttribute('src',want);if(e.tagName==='VIDEO'){e.poster=m==='ink'?e.dataset.dkp:e.dataset.ltp;e.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.play().catch(()=>{})}}});try{localStorage.setItem('tigre-plates',m)}catch(e){}};
  S.querySelector('.pl-tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)});let m='ink';try{m=localStorage.getItem('tigre-plates')||'ink'}catch(e){}set(m)})();</script>
 <script src="synth/hw01-play.js" defer></script>
-<script src="/tl/layer.js?v=4" defer></script>
+<script src="/tl/layer.js?v=5" defer></script>
 </body>
 </html>
