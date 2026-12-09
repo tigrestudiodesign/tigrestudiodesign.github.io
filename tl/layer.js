@@ -136,6 +136,7 @@
         var t = el.placeholder || (el.closest('label,div,li') && (el.closest('label,div,li').textContent || '').trim().slice(0, 40)) || el.name || el.id || 'Control';
         el.setAttribute('aria-label', t);
       });
+      d.querySelectorAll('span[aria-label],b[aria-label],i[aria-label],em[aria-label],strong[aria-label],p[data-split][aria-label]').forEach(function (el) { if (el.getAttribute('role') || el.querySelector('a,button,input,select,textarea')) return; if ([].every.call(el.children, function (c) { return c.getAttribute('aria-hidden') === 'true' || !c.textContent.trim() || el.tagName === 'P'; })) el.setAttribute('role', 'img'); });
       d.querySelectorAll('body *').forEach(function (el) {
         if (el.hasAttribute('tabindex') || el.closest('.tl-rail')) return;
         var c = getComputedStyle(el); if (!/auto|scroll/.test(c.overflowX + c.overflowY)) return;

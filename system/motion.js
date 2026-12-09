@@ -57,7 +57,7 @@
   /* MO-03 ODOMETER · <b data-odo="2134"> rolls each digit like a mechanical counter */
   function odo(el) {
     if (el.dataset.tmO) return; el.dataset.tmO = 1;
-    const to = String(el.dataset.odo); el.setAttribute('aria-label', to); el.textContent = '';
+    const to = String(el.dataset.odo); el.setAttribute('aria-label', to); if (!el.getAttribute('role')) el.setAttribute('role', 'img'); el.textContent = '';
     const cols = [...to].map((ch, i) => { const d = D.createElement('span'); d.className = 'tm-d'; d.setAttribute('aria-hidden', 'true'); const s = D.createElement('i'); s.style.setProperty('--i', i);
       if (/\d/.test(ch)) { s.innerHTML = Array.from({ length: 20 }, (_, k) => k % 10).join('<br>'); s.dataset.t = 10 + +ch } else { s.textContent = ch; s.dataset.t = 0 } d.appendChild(s); el.appendChild(d); return s });
     const play = () => { cols.forEach(s => { s.style.transition = 'none'; s.style.transform = 'translateY(0)' }); requestAnimationFrame(() => requestAnimationFrame(() => cols.forEach(s => { s.style.transition = ''; s.style.transform = `translateY(-${s.dataset.t}em)` }))) };
