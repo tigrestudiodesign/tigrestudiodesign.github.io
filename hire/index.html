@@ -253,6 +253,27 @@ dialog.ql[open]{animation:pop .3s var(--ease)}
  </div>
 </section>
 
+<section id="reel" class="tl-reel" aria-label="28-second reel">
+ <style>
+ .tl-reel{padding:clamp(28px,5vw,64px) clamp(20px,5vw,72px);background:#0B0B0C;color:#F2EEE6}
+ .tl-reel .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(18px,3vw,40px);align-items:end}
+ @media(max-width:760px){.tl-reel .wrap{grid-template-columns:1fr}}
+ .tl-reel .eb{font:700 11px/1.3 var(--font-mono,"JetBrains Mono",monospace);letter-spacing:.16em;text-transform:uppercase;color:#FF5A26;margin:0 0 10px}
+ .tl-reel h2{font:900 clamp(30px,4vw,54px)/.92 var(--font-display,Inter,sans-serif);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 12px}
+ .tl-reel p{color:#CFC9BF;margin:0;max-width:34ch}
+ .tl-reel figure{margin:0;position:relative;border:1px solid #2A2A2C;border-radius:6px;overflow:hidden;background:#000}
+ .tl-reel video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+ .tl-reel button{position:absolute;right:12px;bottom:12px;font:700 11px/1 var(--font-mono,monospace);letter-spacing:.12em;background:#0B0B0C;color:#F2EEE6;border:1px solid #F2EEE6;padding:9px 12px;border-radius:3px;cursor:pointer}
+ .tl-reel button:hover{background:#FF3D00;border-color:#FF3D00;color:#0B0B0C}
+ </style>
+ <div class="wrap">
+  <div><p class="eb">00 · The reel · 28 s</p><h2>Six projects, one way of working</h2><p>Footwear, pattern engineering, CMF, soft goods, brand systems and computational structures, each taken from concept to something a factory or a team can build.</p></div>
+  <figure><video id="reelV" src="../img/reel/tigre-reel.mp4" poster="../img/reel/tigre-reel.jpg" muted loop playsinline preload="metadata" aria-label="Reel: TALUS, PANTERA, OHM-01, BrosRob, Robot Perforation and City Shells"></video><button type="button" id="reelB" aria-pressed="false">PAUSE</button></figure>
+ </div>
+ <script>(function(){var v=document.getElementById('reelV'),b=document.getElementById('reelB');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;function set(p){b.textContent=p?'PLAY':'PAUSE';b.setAttribute('aria-pressed',p?'true':'false')}
+ if(rm){set(true)}else{new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting&&!v.__u){v.play().catch(function(){});set(false)}else if(!x.isIntersecting)v.pause()})},{threshold:.35}).observe(v)}
+ b.onclick=function(){v.__u=1;if(v.paused){v.play();set(false)}else{v.pause();set(true)}}})();</script>
+</section>
 <section id="work">
  <div class="wrap">
   <div class="work-head rv">
@@ -343,7 +364,7 @@ const P={
  ts:{c:'TS-03',t:'Tigre System v3',k:'Design system · Figma',img:null,href:'../system/',d:'The design system behind everything here: tokens in light and dark, 12 product components, voice and naming rules, and a matching Figma library.',s:'52 colour tokens · 2 modes · 12 components',me:'All of it: tokens, components, docs, Figma library',tools:'Figma, HTML/CSS, JSON tokens'}
 };
 const L=[
- {id:'fw',code:'FW',name:'Footwear',role:'Footwear designer & developer',pitch:'Sixteen and a half years taking shoes from concept to the factory floor at Nike, three of them living in Taiwan. Since August I have built my own schools in pattern engineering and bottom tooling, and I take shoes from sketch to last to pattern to tooling in Rhino and Grasshopper.',stats:[[16,'+','Years concept to production'],[50,'+','Launches built from my specs'],[19,'/19','PANTERA checks in tolerance']],work:['talus','lab','pantera','ohm','tuned','ml'],why:{lab:'The two disciplines that decide whether a shoe can be made, studied every week.',ohm:'A full concept: 13 rounds from sketch to colourways.',pantera:'Pattern engineering on a real last, checked like a factory would.',tuned:'Production tech packs for a brand-new Air platform.',ml:'Materials specified the way a developer needs them.',hestia:'Soft goods and knit, chosen by rules.',city:'The computational toolkit I bring to soles and lasts.'}},
+ {id:'fw',code:'FW',name:'Footwear',role:'Footwear designer & developer',pitch:'Sixteen and a half years taking shoes from concept to the factory floor at Nike, three of them living in Taiwan. Since August I have built my own schools in pattern engineering and bottom tooling, and I take shoes from sketch to last to pattern to tooling in Rhino and Grasshopper.',stats:[[16,'+','Years concept to production'],[50,'+','Launches built from my specs'],[19,'/19','PANTERA checks in tolerance']],work:['talus','lab','pantera','ohm','tuned','ml'],why:{talus:'A full shoe from the last up: 3D-printed gyroid midsole tuned to her stride, and a ten-sheet tech pack.',lab:'The two disciplines that decide whether a shoe can be made, studied every week.',ohm:'A full concept: 13 rounds from sketch to colourways.',pantera:'Pattern engineering on a real last, checked like a factory would.',tuned:'Production tech packs for a brand-new Air platform.',ml:'Materials specified the way a developer needs them.',hestia:'Soft goods and knit, chosen by rules.',city:'The computational toolkit I bring to soles and lasts.'}},
  {id:'cm',code:'CM',name:'CMF',role:'Colour, material & finish designer',pitch:'Colour, material and finish specified like production: every finish rendered, specced, range-planned and tested on paper before a sample is made.',stats:[[7,'','OHM-01 colourways, full spec'],[20,'','Material samples rebuilt'],[11,' × 10','Zones × knits in HESTIA']],work:['ohm','ml','hestia','ff','rp','bc'],why:{ohm:'Round 11 is a CMF lab: thin-film, reflective, glow, ombre, bio-EVA.',ml:'Twenty swatches read, rebuilt and specced.',hestia:'A data engine that picks the knit for every zone.',ff:'Eight forms, twelve materials, render vs viewport.',rp:'A mark that is a CMF process: perforation.',bc:'Finish choices made for repair, not just looks.'}},
  {id:'dg',code:'TD',name:'Docs + graphic',role:'Technical documentation & graphic design',pitch:'I owned Nike footwear technical documentation from 2018 to 2026: more than 50 manuals and quick start guides, drawn and written so factories around the world could build from them.',stats:[[50,'+','Manuals authored'],[5000,'+','Pages drawn and art-directed'],[8,'','Years owning the system']],work:['tuned','bc','rp','ts','pantera','ml'],why:{tuned:'The manuals and tech packs for Tuned Air.',bc:'My own product, in the same 8-chapter manual system.',rp:'A brand system with signage, decals and a print kit.',ts:'The rules behind every page, written down.',pantera:'Pattern pieces delivered as a printable tech pack.',ml:'A spec sheet for every swatch.'}},
  {id:'ux',code:'UX',name:'Product + digital',role:'Product & digital designer',pitch:'I’m moving into product and digital design, bringing the same rigour as a tech pack: design systems, interfaces and interactive prototypes that people can actually use.',stats:[[12,'','Components in Tigre System v3'],[2,'','Modes: Paper and Ink'],[12,'','Cities in a live 3D switch']],work:['ts','sy','city','rp','ohm','ff'],why:{ts:'A design system with tokens, components and a Figma library.',sy:'A working app: 5,000 sounds, six engines, on your phone.',city:'A live 3D viewer: switch cities, see the forces.',rp:'A system that scales a mark to every robot.',ohm:'An interactive CMF lab with a working dial.',ff:'Before/after sliders and viewport vs render.'}},
@@ -396,7 +417,7 @@ function tsArt(){return '<svg viewBox="0 0 160 100" width="100%" height="100%" p
 function renderCards(l){
  cards.innerHTML='';
  l.work.forEach((k,i)=>{const p=P[k];const b=document.createElement('button');b.type='button';b.className='card'+(RM?'':' enter');b.style.animationDelay=(i*60)+'ms';
-  b.innerHTML='<div class="im">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="">':tsArt())+'<span class="peek">Quick look +</span></div><div class="meta"><span class="sp-part"><b>'+p.c+'</b>'+p.k+'</span></div><h3>'+p.t+'</h3><p class="why"><b>Why it’s here</b>'+l.why[k]+'</p>';
+  b.innerHTML='<div class="im">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="">':tsArt())+'<span class="peek">Quick look +</span></div><div class="meta"><span class="sp-part"><b>'+p.c+'</b>'+p.k+'</span></div><h3>'+p.t+'</h3><p class="why"><b>Why it’s here</b>'+(l.why[k]||p.s||'')+'</p>';
   b.onclick=()=>openQL(k);cards.appendChild(b);tilt(b)});
 }
 function openQL(k){const p=P[k];
