@@ -146,7 +146,7 @@ open(_ix, 'w').write(s)
 
 # ---------- the artifact's file list ----------
 files = ['index.html'] + sorted(n for b in BUN.values() for n in b['f'])
-for f in sorted(set(re.findall(r'url\((fonts/[^)]+)\)', s)) | css | {'data/ka_atlas.json', 'figures.js'} | set(glob.glob('games/*.html')) | set(MP4) | POSTERS):
+for f in sorted(set(re.findall(r'url\((fonts/[^)]+)\)', s)) | css | {'data/ka_atlas.json', 'figures.js', 'synth/hw01-play.js'} | set(glob.glob('games/*.html')) | set(MP4) | POSTERS):
     if os.path.exists(f):
         os.makedirs(os.path.dirname(OUT + '/' + f) or OUT, exist_ok=True)
         if f != 'index.html':

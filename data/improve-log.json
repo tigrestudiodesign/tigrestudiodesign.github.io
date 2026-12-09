@@ -1057,5 +1057,17 @@
    "pantera/index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-09",
+  "project": "sy-5000",
+  "change": "PLAY THE BOX: a live HW-01 control panel on the homepage case and the full case page (and so the artifact). Eight keys, four knurled knobs (octave, vibrato/glide, decay, tempo) and the MODE button with the same logic as the Arduino sketch: low-note priority and glide in PLAY, up-down arpeggio of held keys in ARP, the sketch's 16-step beat in DRUM with held keys replacing hats, voiced in Web Audio; tap, drag, arrow keys or A-K / M on a keyboard, LED and OLED step readout, pin map under the box. One shared module (synth/hw01-play.js) mounts itself from a data-syp placeholder. Homepage case copy rewritten with true numbers (22 mA, 9.6 kB of 32 kB, 168 x 96 x 26 mm), tools corrected from 'Rhino 9 · Grasshopper' to Web Audio · Arduino · Blender (also on the full page title blocks), and the case now links to the full case study.",
+  "files": [
+   "index.html",
+   "full/index.html",
+   "synth/hw01-play.js",
+   "tools/build_artifact.py",
+   "data/improve-log.json"
+  ]
  }
 ]

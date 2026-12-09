@@ -650,11 +650,13 @@ const P=[
   pair:[['ar__still_store.webp','The Division St counter at night'],['ar__ng_kv_run.webp','Key visual · NOT GENERATED']]},
  {slug:'sy-5000',nw:1,t:'SY-5000',d:'Product · Hardware concept',y:'2026',img:'img/sy__hw_hero.webp',alt:'A white synthesizer with coloured knobs and coral keys on a light grid',
   sub:'A pocket synthesizer with the sounds of the 70s, 80s and 90s.',
-  role:'Product design, 3D',tools:'Rhino 9 · Grasshopper',
-  brief:'An iPhone synth deserves a body. Design the hardware it would live in.',
-  idea:'A tactile slab: big knurled knobs, chunky keys, colour only where your fingers go.',
-  out:'Hero renders and an exploded build that shows every board and key cap.',
-  pair:[['sy__cw_tigre.webp','Tigre colourway'],['sy__hw_exploded.webp','Exploded build']]},
+  role:'Product design, interface, hardware concept, 3D',tools:'Web Audio · Arduino · Blender',
+  brief:'A browser synth with 5,000 sounds, six engines and no samples deserves a body. Design the hardware it would live in, and prove the controls on a real chip first.',
+  idea:'Cut the phone interface down to what fingers need: eight keys, four knurled knobs that keep the app\'s colour code (octave, vibrato, decay, tempo) and one MODE button for play, arpeggio and drums. Wire it on an Arduino Uno, then build the box around the circuit.',
+  out:'A Tinkercad-verified circuit (22 mA, 9.6 kB of 32 kB flash), the HW-01 enclosure at 168 × 96 × 26 mm rendered in Cycles, four colourways on one tooling and an eight-part CMF spec. The controls are playable below.',
+  pair:[['sy__cw_tigre.webp','Tigre colourway'],['sy__hw_exploded.webp','Exploded build: lid, pots, key board, Uno, tray']],
+  link:'full/#sy-5000',
+  x:'<div data-syp="04 · Live · HW-01 controls"></div>'},
  {slug:'parametric-keypad',t:'Parametric Keypad',d:'Product · Electronics',y:'2026',img:'img/kp__render.webp',alt:'A macro keypad with a white Voronoi-patterned shell, an orange key and a black knob',
   sub:'A macro keypad whose shell is grown from five sliders.',
   role:'Product design, Grasshopper',tools:'Rhino 9 · Grasshopper',
@@ -823,7 +825,7 @@ function renderCase(p,i){const nx=P[(i+1)%P.length];
    <div data-r class="cn"><span class="mono hot"><i data-tp-icon="ruler"></i> 01 · Problem</span><h2>The brief</h2><p>${p.brief}</p></div>
    <div data-r class="cn"><span class="mono hot"><i data-tp-icon="gear"></i> 02 · Field</span><h2>The idea</h2><p>${p.idea}</p></div>
    <div data-r class="cn"><span class="mono hot"><i data-tp-icon="check"></i> 03 · Geometry</span><h2>The outcome</h2><p>${p.out}</p></div></div>
-   ${p.pair.length?`<div class="case-pair" style="margin-top:clamp(48px,6vw,88px)">${p.pair.map(([f,c])=>`<figure data-wipe="7"><img src="${f.includes('/')?f:'img/'+f}" alt="${c}" loading="lazy"><figcaption class="mono muted">${c}</figcaption></figure>`).join('')}</div>`:''}
+   ${p.pair.length?`<div class="case-pair" style="margin-top:clamp(48px,6vw,88px)">${p.pair.map(([f,c])=>`<figure data-wipe="7"><img src="${f.includes('/')?f:'img/'+f}" alt="${c}" loading="lazy"><figcaption class="mono muted">${c}</figcaption></figure>`).join('')}</div>`:''}${p.x||''}
    ${p.link?`<p style="margin-top:clamp(40px,5vw,72px)" data-r><a class="cta" href="${p.link}" data-magnet="0.25"><span>Open the full case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>`:''}
    <a class="nextp" href="#/work/${nx.slug}"><span class="mono muted">Next project</span><h2>${nx.t}</h2></a></div></section>`;if(W.TigreTP)TigreTP.render();}
 function route(){
@@ -898,5 +900,6 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
  const set=m=>{S.classList.toggle('ink',m==='ink');S.querySelectorAll('.pl-tg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   els.forEach(e=>{const want=m==='ink'?e.dataset.dk:e.dataset.lt;if(e.getAttribute('src')!==want){e.setAttribute('src',want);if(e.tagName==='VIDEO'){e.poster=m==='ink'?e.dataset.dkp:e.dataset.ltp;e.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.play().catch(()=>{})}}});try{localStorage.setItem('tigre-plates',m)}catch(e){}};
  S.querySelector('.pl-tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)});let m='ink';try{m=localStorage.getItem('tigre-plates')||'ink'}catch(e){}set(m)})();</script>
+<script src="synth/hw01-play.js" defer></script>
 </body>
 </html>
