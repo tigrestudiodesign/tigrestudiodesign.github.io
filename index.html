@@ -320,6 +320,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 @media(max-width:620px){.nav{min-width:0;flex:1 1 auto;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}.nav::-webkit-scrollbar{display:none}.knurl{flex:none}}
 </style>
 <link rel="stylesheet" href="system/techpack.css">
+<meta name="tl-film" content="img/reel/tigre-reel.mp4|img/reel/tigre-reel.jpg|The reel · six projects in 28 seconds|section.hero">
 </head>
 <body data-cursor>
 <a class="skip" href="#content">Skip to content</a>
@@ -901,6 +902,6 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
   els.forEach(e=>{const want=m==='ink'?e.dataset.dk:e.dataset.lt;if(e.getAttribute('src')!==want){e.setAttribute('src',want);if(e.tagName==='VIDEO'){e.poster=m==='ink'?e.dataset.dkp:e.dataset.ltp;e.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.play().catch(()=>{})}}});try{localStorage.setItem('tigre-plates',m)}catch(e){}};
  S.querySelector('.pl-tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)});let m='ink';try{m=localStorage.getItem('tigre-plates')||'ink'}catch(e){}set(m)})();</script>
 <script src="synth/hw01-play.js" defer></script>
-<script src="/tl/layer.js?v=3" defer></script>
+<script src="/tl/layer.js?v=4" defer></script>
 </body>
 </html>

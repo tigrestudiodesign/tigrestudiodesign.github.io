@@ -158,6 +158,7 @@
       var fp = fm.content.split('|'), h1f = d.querySelector('h1'), hero = h1f;
       var host = d.querySelector('main,[role=main]') || body;
       while (hero && hero.parentElement && hero.parentElement !== host && hero.parentElement !== body) hero = hero.parentElement;
+      if (fp[3] && d.querySelector(fp[3])) hero = d.querySelector(fp[3]);
       if (hero && hero !== host) {
         var sec = d.createElement('section'); sec.className = 'tl-film'; sec.setAttribute('aria-label', 'Project film');
         sec.innerHTML = '<div class="tl-fw"><div class="tl-k"><span><b>FILM</b> \u00b7 ' + (fp[2] || '') + '</span><span>LOOP \u00b7 NO SOUND <button type="button" aria-pressed="false">PAUSE</button></span></div><figure><video muted loop playsinline preload="metadata" poster="' + fp[1] + '" src="' + fp[0] + '" aria-label="' + (fp[2] || 'Project film') + '"></video></figure></div>';
