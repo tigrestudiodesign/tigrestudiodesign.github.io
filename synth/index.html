@@ -405,4 +405,24 @@ renderBrowse();renderLoops();dialUpd=slider($('dial'),'Patch',()=>P.n,v=>{const 
 let start=0;try{start=+localStorage.getItem('sy5k')||0}catch(e){}loadPatch(start);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script><script src="/tl/layer.js?v=5" defer></script>
+<aside class="sy-side" aria-label="About SY-5000">
+<style>
+.sy-side{display:none}
+@media (min-width:1180px){.sy-side{display:block;position:fixed;left:clamp(24px,4vw,72px);top:50%;transform:translateY(-50%);width:min(330px,24vw);font:500 14px/1.5 Inter,system-ui,sans-serif;color:#2b2926;z-index:3}
+.sy-side .k{font:700 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#B02C00;margin-bottom:10px}
+.sy-side h2{font:900 64px/.88 "Inter Display",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;color:#0B0B0C}.sy-side h2 b{color:#FF3D00}
+.sy-side p{margin:0 0 16px}.sy-side dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 18px;font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}
+.sy-side dt{color:#6b675f;text-transform:uppercase}.sy-side dd{margin:0}
+.sy-side kbd{display:inline-block;min-width:20px;padding:2px 5px;border:1px solid #0B0B0C;border-bottom-width:3px;border-radius:3px;font:700 11px/1 "JetBrains Mono",monospace;text-align:center;background:#fff;margin:0 2px 4px 0}
+.sy-side a{color:#0B0B0C;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #FF3D00;padding-bottom:3px}
+.sy-side a:hover{color:#B02C00}}
+</style>
+<div class="k">Tigre Studio · Interaction · 2026</div>
+<h2>SY-<b>5000</b></h2>
+<p>A pocket synthesizer built for the iPhone: 5,000 sounds from the 70s, 80s and 90s, synthesized live, with a hardware look drawn in Rhino and Grasshopper.</p>
+<dl><dt>Engines</dt><dd>Six synthesis engines</dd><dt>Built</dt><dd>JavaScript + Web Audio</dd><dt>Best on</dt><dd>A phone, ringer on, or headphones</dd></dl>
+<p style="margin-bottom:6px">On a laptop, play it from the keyboard:</p>
+<p><kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd><kbd>F</kbd><kbd>T</kbd><kbd>G</kbd><kbd>Y</kbd><kbd>H</kbd><kbd>U</kbd><kbd>J</kbd><kbd>K</kbd></p>
+<a href="../">← All work</a>
+</aside>
 </body></html>
