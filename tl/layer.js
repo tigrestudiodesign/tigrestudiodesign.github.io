@@ -246,7 +246,7 @@
       var b = el.getBoundingClientRect(); if (b.top < vh * 0.92 || b.height === 0) return; // already visible: leave alone
       el.classList.add(cls); if (delay) el.style.setProperty('--tl-d', delay + 's'); io.observe(el); pend.push(el); n++;
     }
-    d.querySelectorAll('h2').forEach(function (el) { if (!skip(el)) { el.classList.add('tl-tick'); } arm(el, 'tl-rv'); });
+    d.querySelectorAll('h2').forEach(function (el) { arm(el, 'tl-rv'); });
     d.querySelectorAll('h3,blockquote,table,figcaption').forEach(function (el) { arm(el, 'tl-rv'); });
     d.querySelectorAll('figure,picture,img,video').forEach(function (el) {
       if (el.tagName === 'IMG' && el.closest('figure,picture')) return;

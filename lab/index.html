@@ -1094,6 +1094,6 @@ if(bbox)lazy(bbox,async()=>{const {THREE,OrbitControls,GLTFLoader,MeshoptDecoder
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!RM){o.disconnect();setTimeout(()=>{stop=tween(0,1,1800,v=>{grow=v;setFoam()})},600)}},{threshold:.6}).observe(bbox);
  r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)})});
 </script>
-<script src="/tl/layer.js?v=7" defer></script>
+<script src="/tl/layer.js?v=8" defer></script>
 </body>
 </html>
