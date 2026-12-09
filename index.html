@@ -513,7 +513,7 @@ body.is-404 .home,body.is-404 .case{display:none}
   </div>
 </footer>
 
-<div class="preview" id="preview" aria-hidden="true"><img alt="" id="pv-img"><i></i></div>
+<div class="preview" id="preview" aria-hidden="true"><img alt="" id="pv-img"><video id="pv-vid" muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s"></video><i></i></div>
 <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <script src="vendor/gsap.min.js"></script>
@@ -790,10 +790,14 @@ const HERO=['talus','tg-3','ohm-01','sy-5000','arepa-ai'];/* hero projects, in o
 const hcard=p=>`<a class="fcard" href="#/work/${p.slug}" data-r><span class="im"><img src="${p.img}" alt="${p.alt||''}" loading="lazy" width="400" height="300"></span>${p.nw?'<span class="new">NEW</span>':''}<span class="tx"><h3>${p.t}</h3><span class="d">${p.d}</span><span class="go">Open case →</span></span></a>`;
 const HP=HERO.map(k=>P.find(p=>p.slug===k)).filter(Boolean);fr.innerHTML=hcard(HP[0])+LABC+HP.slice(1).map(hcard).join('');
 const pv=D.getElementById('preview'),pvi=D.getElementById('pv-img');
+/* motion previews: projects with a film loop play it in the hover preview */
+const PVF={'talus':'talus/img/film.mp4','ohm-01':'ohm/img/film.mp4','tg-3':'tg-3/img/film.mp4','brosrob':'brosrob/img/film.mp4','city-shells':'city-shells/img/film.mp4','robot-perforation':'robot-perforation/img/rp__cu_states_loop.mp4?v=8'};
+const pvv=D.getElementById('pv-vid');let pvT=0;
+function pvFilm(slug){clearTimeout(pvT);pvv.style.opacity=0;pvv.pause();const src=PVF[slug];if(!src||matchMedia('(prefers-reduced-motion: reduce)').matches)return;pvT=setTimeout(()=>{if(pvv.getAttribute('src')!==src)pvv.src=src;pvv.currentTime=0;pvv.play().then(()=>{pvv.style.opacity=1}).catch(()=>{})},220)}
 let pvx=0,pvy=0,px=0,py=0;
 if(FINE){
- idx.addEventListener('pointerover',e=>{const a=e.target.closest('.row');if(!a)return;const p=P[+a.dataset.i];pvi.src=p.img;pv.classList.add('on');field.S.tboost=1;const r=a.getBoundingClientRect();field.S.ty=1-(r.top+r.height/2)/innerHeight;lastMove=performance.now()});
- idx.addEventListener('pointerleave',()=>{pv.classList.remove('on');field.S.tboost=0});
+ idx.addEventListener('pointerover',e=>{const a=e.target.closest('.row');if(!a)return;const p=P[+a.dataset.i];pvi.src=p.img;pvFilm(p.slug);pv.classList.add('on');field.S.tboost=1;const r=a.getBoundingClientRect();field.S.ty=1-(r.top+r.height/2)/innerHeight;lastMove=performance.now()});
+ idx.addEventListener('pointerleave',()=>{clearTimeout(pvT);pvv.pause();pvv.style.opacity=0;pv.classList.remove('on');field.S.tboost=0});
  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
  if(hasGSAP)gsap.ticker.add(()=>{pvx+=(px+28-pvx)*.14;pvy+=(py-160-pvy)*.14;pv.style.transform=`translate3d(${Math.min(pvx,innerWidth-pv.offsetWidth-16)}px,${Math.max(16,pvy)}px,0) rotate(${(px-pvx)*.02}deg)`});
 }
