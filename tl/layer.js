@@ -128,6 +128,24 @@
       body.insertBefore(sk, body.firstChild);
     }
 
+
+    /* ---------- a11y patches: unlabeled inputs, keyboard-unreachable scroll regions ---------- */
+    setTimeout(function () {
+      d.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function (el) {
+        if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || (el.labels && el.labels.length) || el.title) return;
+        var t = el.placeholder || (el.closest('label,div,li') && (el.closest('label,div,li').textContent || '').trim().slice(0, 40)) || el.name || el.id || 'Control';
+        el.setAttribute('aria-label', t);
+      });
+      d.querySelectorAll('body *').forEach(function (el) {
+        if (el.hasAttribute('tabindex') || el.closest('.tl-rail')) return;
+        var c = getComputedStyle(el); if (!/auto|scroll/.test(c.overflowX + c.overflowY)) return;
+        if (el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2) return;
+        if (el.querySelector('a[href],button,input,select,textarea,[tabindex]')) return;
+        el.setAttribute('tabindex', '0'); if (!el.getAttribute('role')) el.setAttribute('role', 'region');
+        if (!el.getAttribute('aria-label')) { var h = el.querySelector('h2,h3,h4,figcaption,caption'); el.setAttribute('aria-label', h ? h.textContent.trim().slice(0, 60) : 'Scrollable content'); }
+      });
+    }, 1500);
+
     /* ---------- scroll progress ---------- */
     var pr = d.createElement('div'); pr.className = 'tl-prog'; pr.setAttribute('aria-hidden', 'true'); body.appendChild(pr);
     var tick = false;
