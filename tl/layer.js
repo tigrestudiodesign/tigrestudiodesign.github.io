@@ -66,6 +66,17 @@
     '.tl-tick{position:relative}',
     '.tl-tick::before{content:"";position:absolute;left:0;top:-.55em;height:2px;width:0;background:var(--tl-acc);transition:width .9s var(--tl-ease) .15s}',
     '.tl-tick.tl-in::before{width:42px}',
+    '.tl-mood{position:relative;z-index:1;height:clamp(260px,52vh,560px);overflow:hidden;background:#0B0B0C;color:#F2EEE6;isolation:isolate}',
+    '.tl-mood .tl-mm{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform;transform:translate3d(0,0,0) scale(1.08)}',
+    '.tl-mood::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.78) 0%,rgba(11,11,12,.25) 45%,rgba(11,11,12,0) 70%),linear-gradient(180deg,rgba(11,11,12,.35),rgba(11,11,12,0) 30%,rgba(11,11,12,0) 70%,rgba(11,11,12,.55));z-index:1;pointer-events:none}',
+    '.tl-mood .tl-mg{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:linear-gradient(90deg,#000,transparent 60%);mask:linear-gradient(90deg,#000,transparent 60%)}',
+    '.tl-mood .tl-mt{position:absolute;left:clamp(16px,5vw,72px);bottom:clamp(18px,4vw,44px);z-index:2;max-width:min(560px,80vw)}',
+    '.tl-mood .tl-mt p{margin:0;font:800 clamp(28px,4.6vw,64px)/.92 var(--disp,var(--font-head,Inter,system-ui,sans-serif));text-transform:uppercase;letter-spacing:-.005em;color:#F2EEE6;clip-path:inset(0 0 100% 0);transform:translateY(18px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}',
+    '.tl-mood.tl-in .tl-mt p{clip-path:inset(0 0 -10% 0);transform:none}',
+    '.tl-mood .tl-mk{display:block;margin-bottom:12px;font:700 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--tl-acc-l,#FF5A26)}',
+    '.tl-mood .tl-mc{position:absolute;right:16px;bottom:12px;z-index:2;font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#F2EEE6;opacity:.55}',
+    '.tl-mood .tl-mx{position:absolute;right:16px;top:14px;z-index:2;font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;color:#F2EEE6;opacity:.55}',
+    '@media(prefers-reduced-motion:reduce){.tl-mood .tl-mm{transform:none!important}.tl-mood .tl-mt p{clip-path:none;transform:none;transition:none}}',
     '.tl-film{position:relative;z-index:2;background:#0B0B0C;color:#F2EEE6;padding:clamp(22px,4vw,56px) clamp(16px,5vw,72px)}',
     '.tl-film .tl-fw{max-width:1280px;margin:0 auto}',
     '.tl-film .tl-k{align-items:center;font:700 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#A8A39A;display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}',
@@ -328,5 +339,36 @@
       var pt = false;
       addEventListener('scroll', function () { if (pt) return; pt = true; requestAnimationFrame(function () { pt = false; var y = Math.min(scrollY, innerHeight); par.forEach(function (m) { m.style.transform = 'translate3d(0,' + (y * 0.05).toFixed(1) + 'px,0)'; }); }); }, { passive: true });
     }
+  });
+
+  /* ---------- mood plates (Midjourney stills / loops) ---------- */
+  ready(function () {
+    var mm = d.querySelector('meta[name="tl-mood"]');
+    if (!mm || d.querySelector('.tl-mood')) return;
+    var q = mm.content.split('|'), src = q[0], line = q[1] || '', kick = q[2] || 'Mood plate', at = q[3] && d.querySelector(q[3]), poster = q[4] || '';
+    var band = d.createElement('section');
+    band.className = 'tl-mood'; band.setAttribute('aria-label', line || 'Mood plate');
+    var isV = /\.mp4(\?|$)/.test(src);
+    var media = isV ? '<video class="tl-mm" muted loop playsinline preload="metadata"' + (poster ? ' poster="' + poster + '"' : '') + ' src="' + src + '" aria-hidden="true"></video>' : '<img class="tl-mm" src="' + src + '" alt="" loading="lazy" decoding="async">';
+    band.innerHTML = media + '<i class="tl-mg" aria-hidden="true"></i><div class="tl-mt"><span class="tl-mk">' + kick + '</span>' + (line ? '<p>' + line + '</p>' : '') + '</div><span class="tl-mx" aria-hidden="true">X 0.00 · Y 0.00</span><span class="tl-mc" aria-hidden="true">Mood plate · Midjourney V9' + (isV ? ' · loop' : '') + '</span>';
+    var foot = d.querySelector('body > footer, footer.foot, footer');
+    if (at) at.parentNode.insertBefore(band, at);
+    else if (foot) foot.parentNode.insertBefore(band, foot);
+    else (d.querySelector('main') || d.body).appendChild(band);
+    function bleed() { band.style.marginLeft = ''; band.style.width = ''; var r = band.getBoundingClientRect(), cw = d.documentElement.clientWidth; if (r.width < cw - 2) { band.style.width = cw + 'px'; band.style.marginLeft = (-r.left) + 'px'; band.style.maxWidth = 'none'; } }
+    bleed(); addEventListener('resize', bleed);
+    var m = band.querySelector('.tl-mm'), xy = band.querySelector('.tl-mx');
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) {
+        if (e.isIntersecting) { band.classList.add('tl-in'); if (isV && !rm) { var pr = m.play(); pr && pr.catch && pr.catch(function () {}); } }
+        else if (isV) m.pause();
+      }); }, { threshold: 0.25 }).observe(band);
+    } else band.classList.add('tl-in');
+    if (rm) return;
+    var tk = false;
+    function upd() { tk = false; var r = band.getBoundingClientRect(), h = innerHeight; if (r.bottom < 0 || r.top > h) return; var t = 1 - (r.top + r.height) / (h + r.height); t = Math.max(0, Math.min(1, t)); m.style.transform = 'translate3d(0,' + ((t - 0.5) * -10).toFixed(2) + '%,0) scale(' + (1.12 - t * 0.08).toFixed(3) + ')'; }
+    addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    band.addEventListener('pointermove', function (e) { var r = band.getBoundingClientRect(); xy.textContent = 'X ' + ((e.clientX - r.left) / r.width).toFixed(2) + ' · Y ' + ((e.clientY - r.top) / r.height).toFixed(2); });
   });
 })();
