@@ -409,6 +409,12 @@ html[data-theme=dark] .caught b{color:#fff}
 @media(max-width:640px){.ev,.chips,.macros,.steps8,.ro{grid-template-columns:1fr}.macros .shot{aspect-ratio:auto}}
 
 </style>
+<style id="tl-contrast">
+/* contrast pass (Dec 9) */
+.rpn-chips a span,ul li a[href^="#"]>span{color:#56636a}
+:root[data-theme=dark] .rpn-chips a span,:root[data-theme=dark] ul li a[href^="#"]>span{color:#a9b4b9}
+.btn{color:#0b1317}
+</style>
 </head>
 <body id="top">
 <nav class="rpn" aria-label="Robot Perforation" id="top-nav">
@@ -609,5 +615,6 @@ box.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){auto=false;s
 
 <script src="../nav.js?v=2"></script>
 <script src="../rp-plus.js?v=2"></script>
+<script src="/tl/layer.js?v=2" defer></script>
 </body>
 </html>

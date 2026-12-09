@@ -187,6 +187,14 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .ridex summary{cursor:pointer;padding:12px 14px;border:1px solid var(--ink);display:inline-block}.ridex[open] summary{margin-bottom:12px}
 .bomw{overflow-x:auto;max-width:100%}
 </style>
+<style id="tl-contrast">
+/* contrast pass (Dec 9): small orange labels use the darker ink on paper; dimmed colourway cells stay readable */
+:root:not([data-theme=dark]) .xpo li b,:root:not([data-theme=dark]) .rev .f b,:root:not([data-theme=dark]) .xpl span b,:root:not([data-theme=dark]) .cmpt.r{color:#8F2C08!important}
+.cwc{opacity:.78!important}.cwc code{color:var(--ink)!important}
+th:nth-child(n+5){opacity:1!important;color:var(--ink-muted)!important}
+nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
+:root[data-theme=dark] nav[aria-label="Sections"] a[href$="hp03/"]{color:#FF7A45!important}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -594,5 +602,6 @@ cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('point
 document.querySelectorAll('.tlb').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));show(3);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/1600);set(.5+.35*Math.sin(k*Math.PI*2)*(1-k));if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)})();
 </script><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#films video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})</script>
+<script src="/tl/layer.js?v=2" defer></script>
 </body>
 </html>
