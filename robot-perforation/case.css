@@ -29,7 +29,7 @@ h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-hei
 /* hero */
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,64px)}
 .hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.hero h1{font-size:clamp(44px,13vw,220px);overflow-wrap:anywhere}
+.hero h1{font-size:clamp(44px,13vw,220px);overflow-wrap:normal}
 .hero h1 span{color:var(--hot)}
 .tag{font-family:var(--mono);font-size:clamp(14px,1.6vw,18px);letter-spacing:.14em;color:var(--hot);margin:18px 0 0}
 .lede{max-width:62ch;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:#d9d8d4;margin:22px 0 0}
@@ -63,7 +63,7 @@ h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-hei
 .ot .num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--hot)}
 .ot h3{font-size:clamp(34px,4vw,58px);margin:8px 0 14px}
 .ot p{color:#cfcfd3;font-size:16.5px;margin:0 0 18px}
-.logic{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:12.5px;line-height:1.7;background:#141416;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:#e6e6e8;margin:0 0 16px}
+.logic{white-space:pre-wrap;overflow-wrap:normal;font-family:var(--mono);font-size:12.5px;line-height:1.7;background:#141416;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:#e6e6e8;margin:0 0 16px}
 .logic b{color:var(--hot);font-weight:700}
 .cmf{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:18px}
 .cmf th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:9px 12px 9px 0;width:34%;vertical-align:top;border-bottom:1px solid var(--line)}
