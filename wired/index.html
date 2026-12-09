@@ -220,6 +220,34 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 <meta name="tl-mood" content="../img/mood/loop/nodes.mp4|Learn it by wiring it.|Mood · node graph||../img/mood/nodes.webp">
+<style id="wi-what">
+.wi-what{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin:28px 0 36px}
+.wi-ph{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);background:#111;min-height:280px}
+.wi-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.wi-ph:hover img{transform:scale(1)}
+.wi-ph figcaption{position:absolute;left:12px;bottom:10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#F2EEE6;opacity:.75}
+.wi-ph .wi-chip{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.wi-ph .wi-chip span{background:#0B0B0C;color:#F2EEE6;font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border:1px solid #2A2A2C}
+.wi-ph .wi-chip span:first-child{background:var(--hot);color:#0B0B0C;border-color:var(--hot)}
+.wi-steps{display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.wi-steps h2{font:400 clamp(30px,3.4vw,46px)/.92 var(--disp);text-transform:uppercase;margin:16px 0 6px}
+.wi-steps>p{margin:0 0 14px;color:var(--muted);max-width:46ch}
+.wi-steps ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.wi-steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.wi-steps li b{font:400 30px/1 var(--disp);color:var(--hot)}
+.wi-steps li h3{font:400 22px/1 var(--disp);text-transform:uppercase;margin:0 0 6px}
+.wi-steps li p{margin:0;font-size:15px;line-height:1.45}
+.wi-win{margin-top:auto;padding:12px 14px;background:var(--card);border-left:3px solid var(--hot);font-size:14px;line-height:1.45}
+.wi-win b{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--hot)}
+.wi-try{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;border-top:1px solid var(--line);padding-top:16px}
+.wi-try h2{font:400 clamp(26px,2.6vw,36px)/1 var(--disp);text-transform:uppercase;margin:0}
+.wi-kit{margin:28px 0 0;position:relative;border:1px solid var(--line);overflow:hidden}
+.wi-kit img{width:100%;display:block}
+.wi-kit figcaption{position:absolute;left:12px;bottom:10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#0B0B0C;background:#F2EEE6;padding:6px 8px}
+@media(max-width:900px){.wi-what{grid-template-columns:1fr}.wi-ph{min-height:220px;aspect-ratio:16/9}}
+@media(max-width:600px){.gbar .goal{flex-basis:100%}.gbar .lv{margin-right:auto}}
+@media(prefers-reduced-motion:reduce){.wi-ph img{transform:none;transition:none}}
+</style>
 </head>
 <body>
 <header class="bar" id="bar">
@@ -232,10 +260,25 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
  <div class="htop">
   <div><p class="mono hot">TIGRE › WIRED › 01 · Product exercise · 2026</p>
   <h1>WIRED<span>.</span></h1>
-  <p>A Grasshopper you can hold. Maple tiles are the components, magnetic cords are the wires, and a cord only clicks into the socket that fits its data. Try it below: drag tiles, then pull a wire from an output to an input.</p></div>
+  <p>A Grasshopper you can hold. Maple tiles are the components, magnetic cords are the wires, and a cord only clicks into the socket that fits its data. </p></div>
   <div class="meta mono muted">2–4 players · 20–40 min · 14+<br>Tabletop + phone app</div>
  </div>
 
+
+ <div class="wi-what rv">
+  <figure class="wi-ph"><img src="../img/mood/wired-play.webp" alt="Concept visual: hands placing maple component tiles on a felt mat and clicking coloured cords into their sockets" width="1456" height="816" loading="eager"><div class="wi-chip"><span>Board game</span><span>2–4 players</span><span>20–40 min</span><span>14+</span></div><figcaption>Concept visual · Midjourney V9</figcaption></figure>
+  <div class="wi-steps">
+   <h2>The game in 30 seconds</h2>
+   <p>WIRED is a tabletop game that teaches Grasshopper, the visual coding tool inside Rhino. No screen needed to start.</p>
+   <ol>
+    <li><b>1</b><div><h3>Draw a card</h3><p>Each card shows a target shape, like a twisted tower, and the tiles you are allowed to use.</p></div></li>
+    <li><b>2</b><div><h3>Build it on the mat</h3><p>Lay maple tiles left to right and connect them with magnetic cords. A cord only clicks into a socket that fits its data.</p></div></li>
+    <li><b>3</b><div><h3>Scan to check</h3><p>Point the phone app at your mat. It reads the build, shows the shape you made, and scores it.</p></div></li>
+   </ol>
+   <div class="wi-win"><b>How you win</b>Make the target shape with the fewest tiles. Three modes: Build, Debug and Chain.</div>
+  </div>
+ </div>
+ <div class="wi-try"><h2>Try one level now</h2><span class="mono muted">Drag tiles · pull a wire from an output to an input</span></div>
  <div class="game" id="game">
   <div class="gbar">
    <div class="goal" id="goal">A circle<small>Level 1</small></div>
@@ -334,6 +377,8 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
    </ol>
   </div>
  </div>
+
+ <figure class="wi-kit rv"><img src="../img/mood/wired-kit.webp" alt="Concept visual: the WIRED kit laid out, black box with orange spine, maple tiles, coiled cords, cards and felt mat" width="1456" height="816" loading="lazy"><figcaption>What's in the box · concept visual · Midjourney V9</figcaption></figure>
 </div></section>
 
 <section class="band" id="cards"><div class="wrap">
@@ -522,11 +567,11 @@ D.getElementById('next').onclick=()=>load(Math.min(L+1,LV.length-1));
 D.getElementById('hint').onclick=()=>{const s=nextHint(false);if(!s){toast('Every wire is in. Try the sliders.');return}const [a,ai,b,bi]=s;
  const p1=T[a].el.querySelector(`.port.o[data-i="${ai}"]`),p2=T[b].el.querySelector(`.port.in[data-i="${bi}"]`);[p1,p2].forEach(p=>{p.animate([{transform:'scale(1)'},{transform:'scale(1.8)'},{transform:'scale(1)'}],{duration:500,iterations:3})});
  toast(`Hint: ${T[a].type==='SLIDER'?'Slider '+T[a].lab:T[a].type} → ${T[b].type} ${T[b].d.ins[bi][0]}`)};
-function fit(){const w=mw.clientWidth;scale=Math.max(.62,Math.min(1,w/960));mat.style.transform=`scale(${scale})`;mat.style.width='960px';mw.style.height=(540*scale)+'px';mat.style.marginRight=(960*scale-960)+'px';mat.style.marginBottom=(540*scale-540)+'px'}
+function fit(){const w=mw.clientWidth;scale=Math.max(.45,Math.min(1,w/960));mat.style.transform=`scale(${scale})`;mat.style.width='960px';mw.style.height=(540*scale)+'px';mat.style.marginRight=(960*scale-960)+'px';mat.style.marginBottom=(540*scale-540)+'px'}
 new ResizeObserver(fit).observe(mw);fit();load(won[0]&&!won[1]?1:0);
 })();
 </script>
 <script src="../system/motion.js" data-auto="full"></script>
-<script src="/tl/layer.js?v=10" defer></script>
+<script src="/tl/layer.js?v=11" defer></script>
 </body>
 </html>

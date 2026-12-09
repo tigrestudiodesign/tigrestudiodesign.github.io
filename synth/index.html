@@ -404,7 +404,7 @@ document.addEventListener('touchmove',e=>{if(!e.target.closest('.mid,.cats'))e.p
 renderBrowse();renderLoops();dialUpd=slider($('dial'),'Patch',()=>P.n,v=>{const n=Math.round(v);if(n!==P.n)loadPatch(n)},0,N-1,v=>String(Math.round(v)).padStart(4,'0'));
 let start=0;try{start=+localStorage.getItem('sy5k')||0}catch(e){}loadPatch(start);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script src="/tl/layer.js?v=10" defer></script>
+</script><script src="/tl/layer.js?v=11" defer></script>
 <aside class="sy-side" aria-label="About SY-5000">
 <style>
 .sy-side{display:none}

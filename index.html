@@ -917,7 +917,7 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
   els.forEach(e=>{const want=m==='ink'?e.dataset.dk:e.dataset.lt;if(e.getAttribute('src')!==want){e.setAttribute('src',want);if(e.tagName==='VIDEO'){e.poster=m==='ink'?e.dataset.dkp:e.dataset.ltp;e.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.play().catch(()=>{})}}});try{localStorage.setItem('tigre-plates',m)}catch(e){}};
  S.querySelector('.pl-tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)});let m='ink';try{m=localStorage.getItem('tigre-plates')||'ink'}catch(e){}set(m)})();</script>
 <script src="synth/hw01-play.js" defer></script>
-<script src="/tl/layer.js?v=10" defer></script>
+<script src="/tl/layer.js?v=11" defer></script>
 <script>(function(){var m=document.querySelectorAll('.mood');if(!('IntersectionObserver'in window))return m.forEach(function(e){e.classList.add('in')});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});m.forEach(function(e){o.observe(e)})})();</script>
 </body>
 </html>

@@ -273,7 +273,7 @@ function playground(){
   {id:'out',name:'RESULT',c:'cyan',ins:['IN'],outs:[],fx:.8,fy:.44,studs:3}];
  const links0=[['r',0,'ci',1],['h',0,'uz',0],['ci',0,'ex',0],['uz',0,'ex',1],['ex',0,'out',0]];
  let B=[],links=[],drag=null,tip=null;
- function layout(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;S=Math.max(.62,Math.min(1.15,W/1300))}
+ function layout(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;S=Math.max(W<700?.36:.62,Math.min(1.15,W/1300))}
  function reset(){layout();B=spec.map(s=>({...s,x:0,y:s.fy*Hh+70,vx:0,vy:0,wob:0}));B.forEach(b=>{b.x=Math.max(10,Math.min(b.fx*W,W-bw(b)-34*S))});links=links0.map(l=>({a:l[0],ao:l[1],b:l[2],bi:l[3],broken:false,tx:0,ty:0,tvx:0,tvy:0}))}
  const get=id=>B.find(b=>b.id===id);
  const bw=b=>(b.round?64:Math.max(118,b.studs*38))*S,bh=b=>(b.round?64:70)*S;

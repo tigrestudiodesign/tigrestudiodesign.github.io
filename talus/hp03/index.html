@@ -461,6 +461,6 @@ async function boot(){
    sp.style.left=((v.x+1)/2*W)+'px';sp.style.top=((1-v.y)/2*H)+'px';sp.style.opacity=e>.35?Math.min(1,(e-.35)*3):0})})()}
 new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();boot().catch(e=>{hint.textContent='3D NEEDS WEBGL';console.error(e)})}},{rootMargin:'400px'}).observe(box);
 </script>
-<script src="/tl/layer.js?v=10" defer></script>
+<script src="/tl/layer.js?v=11" defer></script>
 </body>
 </html>
