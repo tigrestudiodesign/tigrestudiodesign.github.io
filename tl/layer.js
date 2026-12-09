@@ -65,6 +65,14 @@
     '.tl-tick{position:relative}',
     '.tl-tick::before{content:"";position:absolute;left:0;top:-.55em;height:2px;width:0;background:var(--tl-acc);transition:width .9s var(--tl-ease) .15s}',
     '.tl-tick.tl-in::before{width:42px}',
+    '.tl-film{position:relative;z-index:2;background:#0B0B0C;color:#F2EEE6;padding:clamp(22px,4vw,56px) clamp(16px,5vw,72px)}',
+    '.tl-film .tl-fw{max-width:1280px;margin:0 auto}',
+    '.tl-film .tl-k{align-items:center;font:700 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#A8A39A;display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}',
+    '.tl-film .tl-k b{color:var(--tl-acc-l,#FF5A26);font-weight:700}',
+    '.tl-film figure{margin:0;position:relative;border:1px solid #2A2A2C;border-radius:6px;overflow:hidden;background:#000}',
+    '.tl-film video{display:block;width:100%;height:auto;aspect-ratio:16/9}',
+    '.tl-film button{margin-left:12px;font:700 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;background:rgba(11,11,12,.8);color:#F2EEE6;border:1px solid rgba(242,238,230,.6);padding:8px 10px;border-radius:3px;cursor:pointer}',
+    '.tl-film button:hover{background:var(--tl-acc-src);color:#0B0B0C;border-color:transparent}',
     /* story rail */
     '.tl-rail{position:relative;z-index:5;background:#0B0B0C;color:#F2EEE6;font-family:Inter,ui-sans-serif,system-ui,sans-serif;padding:56px clamp(20px,5vw,72px) 40px;margin-top:0;border-top:1px solid #2A2A2C;overflow:hidden}',
     '.tl-rail *{box-sizing:border-box}',
@@ -141,6 +149,25 @@
         '<div class="tl-row">' + card(pv, 'tl-prev', 'PREVIOUS') + card(nx, 'tl-next', 'NEXT PROJECT') + '</div>' +
         '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="mailto:ortegatohenry@gmail.com">ORTEGATOHENRY@GMAIL.COM</a></div>';
       body.appendChild(rail);
+    }
+
+
+    /* ---------- project film (opt-in: <meta name="tl-film" content="src|poster|caption">) ---------- */
+    var fm = d.querySelector('meta[name="tl-film"]');
+    if (fm && !d.querySelector('.tl-film')) {
+      var fp = fm.content.split('|'), h1f = d.querySelector('h1'), hero = h1f;
+      var host = d.querySelector('main,[role=main]') || body;
+      while (hero && hero.parentElement && hero.parentElement !== host && hero.parentElement !== body) hero = hero.parentElement;
+      if (hero && hero !== host) {
+        var sec = d.createElement('section'); sec.className = 'tl-film'; sec.setAttribute('aria-label', 'Project film');
+        sec.innerHTML = '<div class="tl-fw"><div class="tl-k"><span><b>FILM</b> \u00b7 ' + (fp[2] || '') + '</span><span>LOOP \u00b7 NO SOUND <button type="button" aria-pressed="false">PAUSE</button></span></div><figure><video muted loop playsinline preload="metadata" poster="' + fp[1] + '" src="' + fp[0] + '" aria-label="' + (fp[2] || 'Project film') + '"></video></figure></div>';
+        hero.parentNode.insertBefore(sec, hero.nextSibling);
+        var v = sec.querySelector('video'), bt = sec.querySelector('button');
+        function lab(p) { bt.textContent = p ? 'PLAY' : 'PAUSE'; bt.setAttribute('aria-pressed', p ? 'true' : 'false'); }
+        bt.onclick = function () { v.__u = 1; if (v.paused) { v.play(); lab(false); } else { v.pause(); lab(true); } };
+        if (RM || !('IntersectionObserver' in W)) lab(true);
+        else new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !v.__u) { v.play().catch(function () {}); lab(false); } else if (!e.isIntersecting) v.pause(); }); }, { threshold: 0.3 }).observe(v);
+      }
     }
 
     if (RM || !('IntersectionObserver' in W)) return;
