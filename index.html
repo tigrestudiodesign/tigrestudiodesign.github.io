@@ -655,11 +655,12 @@ const P=[
   pair:[['kn__09_node_white.webp','The node in plain white, so every stitch reads'],['kn__06_detail.webp','Close-up: where the cable stitch takes the strain']]},
  {slug:'arepa-ai',nw:1,t:'Arepa.AI',d:'Brand · Raytraced campaign',y:'2026',img:'img/ar__still_hero.webp',alt:'Raytraced still: an Arepa.AI kraft bag with a round mascot seal, a speckled blue coffee cup and two griddled arepas on a dark counter',
   sub:'A Colombian arepa brand that says it is powered by AI. It is not.',
-  role:'Brand, art direction, 3D',tools:'Rhino 9 · Raytraced',
+  role:'Brand, art direction, 3D',tools:'Rhino 9 · Blender Cycles',
   brief:'A joke brand that had to look like a real launch: logo, mascot, packaging, a book and a campaign.',
-  idea:'The campaign line is the truth: NOT GENERATED. Every frame raytraced from real Rhino scenes, no image models.',
+  idea:'The campaign line is the truth: NOT GENERATED. Every frame raytraced from real 3D scenes built in Rhino and Blender, no image models.',
   out:'A 46-page brand book, packaging, posters, social and out-of-home.',
-  pair:[['ar__still_store.webp','The Division St counter at night'],['ar__ng_kv_run.webp','Key visual · NOT GENERATED']]},
+  pair:[['ar__still_store.webp','The Division St counter at night'],['ar__ng_kv_run.webp','Key visual · NOT GENERATED']],
+  x:'<div style="--cw-hw:400" data-cw="04 · Live · Clay / Final" data-a="img/ar__still_clay.webp" data-b="img/ar__still_hero.webp" data-a-alt="Clay pass: the bag, cup and two arepas in plain grey material, same camera as the hero" data-b-alt="Final render: kraft bag with Caribe print and seal, blue-lidded cup, griddled arepas" data-t="The campaign says NOT GENERATED, so here is the proof. Drag across the hero shot: left of the line is the clay pass straight out of Blender, right of it is the final frame with kraft, one-ink print and griddle char. Same camera, same lights, same geometry." data-specs="Camera:50 mm · f/6.3|Lights:4 area lights|Bag:15 × 9 × 26 cm kraft|Cup · arepas:12 oz · 11 cm|Engine:Blender Cycles|Frame:2560 × 1600"></div>'},
  {slug:'sy-5000',nw:1,t:'SY-5000',d:'Product · Hardware concept',y:'2026',img:'img/sy__hw_hero.webp',alt:'A white synthesizer with coloured knobs and coral keys on a light grid',
   sub:'A pocket synthesizer with the sounds of the 70s, 80s and 90s.',
   role:'Product design, interface, hardware concept, 3D',tools:'Web Audio · Arduino · Blender',
@@ -917,6 +918,7 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
   els.forEach(e=>{const want=m==='ink'?e.dataset.dk:e.dataset.lt;if(e.getAttribute('src')!==want){e.setAttribute('src',want);if(e.tagName==='VIDEO'){e.poster=m==='ink'?e.dataset.dkp:e.dataset.ltp;e.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.play().catch(()=>{})}}});try{localStorage.setItem('tigre-plates',m)}catch(e){}};
  S.querySelector('.pl-tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)});let m='ink';try{m=localStorage.getItem('tigre-plates')||'ink'}catch(e){}set(m)})();</script>
 <script src="synth/hw01-play.js" defer></script>
+<script src="system/clay-wipe.js" defer></script>
 <script src="/tl/layer.js?v=14" defer></script>
 <script>(function(){var m=document.querySelectorAll('.mood');if(!('IntersectionObserver'in window))return m.forEach(function(e){e.classList.add('in')});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});m.forEach(function(e){o.observe(e)})})();</script>
 </body>

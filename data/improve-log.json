@@ -1069,5 +1069,18 @@
    "tools/build_artifact.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-10",
+  "project": "arepa-ai",
+  "change": "SEE UNDER THE SHOT: a live clay/final wipe on the homepage case and in the full case study's 'How this shot was made'. Drag (or arrow keys) across the hero still: left of the line is the Blender clay pass, right of it the final frame, same camera and scene file, as proof of the NOT GENERATED line. Knurled orange handle on a grid plate, X readout and tick ruler, one sweep on first view (off for reduced motion), spec cells with the real render settings (50 mm f/6.3, 4 area lights, 15 x 9 x 26 cm bag, 12 oz cup, 11 cm arepas, 2560 x 1600 Cycles). One shared module (system/clay-wipe.js) mounts from a data-cw placeholder. Homepage tools corrected from 'Rhino 9 · Raytraced' to 'Rhino 9 · Blender Cycles' (title blocks too) and the idea line now credits Rhino and Blender scenes.",
+  "files": [
+   "system/clay-wipe.js",
+   "index.html",
+   "full/index.html",
+   "tools/build_artifact.py",
+   "tools/image_map.json",
+   "data/improve-log.json"
+  ]
  }
 ]

@@ -3815,6 +3815,7 @@ function arPage(){
   <p class="intro">The food packaging is deliberately quiet: Caribe Blue on unbleached kraft, one ink, the wordmark and a round Arepito seal that closes the bag. Colour and the full mascot are kept for the cup, the shop sign and the campaign, so the brand reads loud on the street and calm in your hands.</p>
   <div class="mono ar-real">${fig(ARI('still_bag',2560,1600),'Takeaway bag: unbleached kraft, one-ink Caribe print, folded top closed with the Ají seal. Blender Cycles, built from the print files.')}</div>
   <div class="ar-how"><p class="eyebrow" style="margin-top:40px">How this shot was made</p><div class="ar-how-g">${fig(ARI('still_art',2400,1500),'01 · Print art. Bag, seal and cup wrap typeset flat in the brand fonts and palette.')}${fig(ARI('still_clay',1600,1000),'02 · Clay. Bag, cup and arepas modelled in Blender at real size: 15 × 9 × 26 cm bag, 12 oz cup, 11 cm arepas.')}${fig(ARI('still_hero',2560,1600),'03 · Final. Kraft fibre and one-ink coverage, Caribe lid, griddle char on the masa. Lit like a window, rendered in Cycles.')}</div><p class="fine" style="margin-top:12px">Every pixel comes from geometry and print files built for this brand; no generated imagery. Scripts: tools/arepa_print_art.py and tools/arepa_still_render.py.</p></div>
+  <div data-cw="Live · 02 Clay → 03 Final" data-a="../img/ar__still_clay.webp" data-b="../img/ar__still_hero.webp" data-a-alt="Clay pass: the bag, cup and two arepas in plain grey material, same camera as the final" data-b-alt="Final render: kraft bag with Caribe print and seal, blue-lidded cup, griddled arepas" data-t="Steps 02 and 03 on top of each other. Drag the line: everything that changes is material and print, nothing moves, because both frames come from the same scene file. That is what NOT GENERATED means in practice." data-specs="Camera:50 mm · f/6.3|Lights:4 area lights|Bag:15 × 9 × 26 cm kraft|Cup · arepas:12 oz · 11 cm|Engine:Blender Cycles|Frame:2560 × 1600"></div>
   <div class="kn-duo ar-real">${fig(ARI('still_plancha',1920,1200),'The plancha: three arepas on seasoned cast iron, one opened on molten queso; queso fresco and a bowl of masa on the board. Blender Cycles.')}${fig(ARI('real_cup',1600,1000),'12 oz tinto cup: Masa Cream wrap with a Caribe band and lid; the seal on the back, the wordmark on the front.')}</div>
   <div class="mono ar-real">${fig(ARI('still_store',1920,1200),'Storefront at dusk on SE Division St: the wordmark as lit channel letters on the Caribe fascia, Maíz and Masa scalloped awning, warm window, Ají door, seal blade sign. Built in Blender from the flat storefront drawing.')}</div>
   <p class="fine">Photoreal renders built in 3D from the brand's own vector files and lit like a product shoot. No AI-generated imagery; the models and print files are included in the kit.</p>
@@ -5965,7 +5966,7 @@ window.addEventListener('hashchange',function(){setTimeout(tag,60);setTimeout(ta
 </script><script src="../system/motion.js" data-auto="light"></script>
 <script>
 /* Tigre tech-pack title blocks on the hero project pages (same kit as TALUS, TG-3, OHM) */
-(()=>{const META={'sy-5000':['TIGRE SY-5000','Product · audio','Web Audio · Blender','SY · v3'],'arepa-ai':['Arepa.AI','Brand · identity','Rhino 9 · Raytraced','AR · v2'],'basecamp':['BASECAMP','Product · documentation','Python · Blender','BC · v2']};
+(()=>{const META={'sy-5000':['TIGRE SY-5000','Product · audio','Web Audio · Blender','SY · v3'],'arepa-ai':['Arepa.AI','Brand · identity','Rhino 9 · Cycles','AR · v2'],'basecamp':['BASECAMP','Product · documentation','Python · Blender','BC · v2']};
  function go(){const id=location.hash.slice(1);const M=META[id];const app=document.getElementById('app');if(!M||!app||app.dataset.tp===id)return;app.dataset.tp=id;
   const hs=[...app.querySelectorAll('h2')].filter(h=>!h.closest('.tp-tb')&&h.offsetParent);const n=hs.length;
   hs.forEach((h,i)=>{const d=document.createElement('div');d.className='tp-tb tp-auto';
@@ -5975,5 +5976,6 @@ window.addEventListener('hashchange',function(){setTimeout(tag,60);setTimeout(ta
 </script>
 <style>.tp-auto{--tp-ink:currentColor;--tp-card:transparent;--tp-muted:currentColor;--tp-line:currentColor;margin:0 0 22px!important}.tp-auto small{opacity:.6}.tp-auto .sn{background:#FF5A1F!important;color:#0B0B0C!important}.tp-auto .sn small{color:#0B0B0C!important;opacity:.75}</style>
 <script src="../synth/hw01-play.js" defer></script>
+<script src="../system/clay-wipe.js" defer></script>
 <script src="/tl/layer.js?v=14" defer></script>
 </body></html>

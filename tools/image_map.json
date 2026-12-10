@@ -7,6 +7,8 @@
 "img/ar__still_hero.webp": 863,
 "img/sel__pantera.webp": 288,
 "img/sel__brosrob.webp": 288,
+"img/sel__wired.webp": 288,
+"img/sel__brick.webp": 288,
 "img/sel__node-lab.webp": 288,
 "img/sel__twisted-lamp.webp": 288,
 "img/sel__city-shells.webp": 288,
@@ -16,31 +18,37 @@
 "img/hs__hero.webp": 288,
 "img/wl__americas.webp": 288,
 "img/kn__01_hero.webp": 288,
-"img/kp__render.webp": 288
+"img/kp__render.webp": 288,
+"img/mood/machine.webp": 0,
+"img/mood/dial.webp": 0
 },
 "work": {
 "img/sel__pantera.webp": 1050,
 "img/sel__ohm.webp": 1050,
 "img/ta__key1.webp": 1050,
-"img/ml__board_vz.webp": 1050
+"img/ml__board_vz.webp": 1050,
+"img/mood/lattice.webp": 0
 },
 "range": {
 "img/sel__pantera.webp": 1050,
 "img/sel__ohm.webp": 1050,
 "img/ta__key1.webp": 1050,
-"img/ml__board_vz.webp": 1050
+"img/ml__board_vz.webp": 1050,
+"img/mood/lattice.webp": 0
 },
 "career": {
 "img/sel__pantera.webp": 1050,
 "img/sel__ohm.webp": 1050,
 "img/ta__key1.webp": 1050,
-"img/ml__board_vz.webp": 1050
+"img/ml__board_vz.webp": 1050,
+"img/mood/lattice.webp": 0
 },
 "how": {
 "img/sel__pantera.webp": 1050,
 "img/sel__ohm.webp": 1050,
 "img/ta__key1.webp": 1050,
-"img/ml__board_vz.webp": 1050
+"img/ml__board_vz.webp": 1050,
+"img/mood/lattice.webp": 0
 },
 "contact": {
 "img/stripe-hero.webp": 3840,
@@ -966,7 +974,7 @@
 "img/ar__still_hero.webp": 2880,
 "img/ar__still_bag.webp": 2880,
 "img/ar__still_art.webp": 1074,
-"img/ar__still_clay.webp": 1074,
+"img/ar__still_clay.webp": 1818,
 "img/ar__still_plancha.webp": 1416,
 "img/ar__real_cup.webp": 1416,
 "img/ar__still_store.webp": 2880,
@@ -1041,6 +1049,33 @@
 "img/cb__co02.webp": 1074,
 "img/cb__co03.webp": 1074,
 "img/cb__co04.webp": 1074,
+"img/stripe-band.webp": 3840
+},
+"main": {
+"img/stripe-hero.webp": 3840,
+"img/ta__key1.webp": 1074,
+"img/sel__pantera.webp": 1416,
+"img/sel__ohm.webp": 1416,
+"img/sel__city-shells.webp": 1074,
+"img/ml__board_vz.webp": 1074,
+"img/hk__hero.webp": 1074,
+"img/sel__robot-perforation.webp": 1416,
+"img/bc2__hero.webp": 1416,
+"img/sel__found-forms.webp": 1416,
+"img/sel__attractor-systems.webp": 1416,
+"img/imgw__hd_012_nike-alphafly-4-1.webp": 551,
+"img/imgw__hd_008_nike-air-liquid-max-8.webp": 551,
+"img/imgw__hd_005_nike-air-max-95000-1.webp": 551,
+"img/imgw__hd_014_nike-mind-6.webp": 551,
+"img/imgw__hd_013_acg-picklejus-11.webp": 551,
+"img/imgw__hd_007_project-amplify-2.webp": 551,
+"img/imgw__hd_pg_001_pegpremium-24018-nike-peg-pickup-shoe.webp": 551,
+"img/imgw__hd_001_nike-motiva-ftwr-hero-bty-03.webp": 551,
+"img/imgw__hd_001_nike-air-zoom-hyperslide-1.webp": 551,
+"img/imgw__hd_001_nike-x-hyperice-boot-1.webp": 551,
+"img/ff__081.webp": 1545,
+"img/bm__p08.webp": 1545,
+"img/henry-portrait.webp": 900,
 "img/stripe-band.webp": 3840
 },
 "brand": {
@@ -1186,7 +1221,7 @@
 "img/ar__stickers.webp": 544,
 "img/ar__still_art.webp": 1074,
 "img/ar__still_bag.webp": 2560,
-"img/ar__still_clay.webp": 1074,
+"img/ar__still_clay.webp": 1600,
 "img/ar__still_hero.webp": 2560,
 "img/ar__still_plancha.webp": 1416,
 "img/ar__still_store.webp": 1920,
@@ -1650,6 +1685,9 @@
 "img/mlvz__trans_sole.webp": 1074,
 "img/mlvz__volt_wave.webp": 1074,
 "img/mlvz__white_rib.webp": 1074,
+"img/mood/dial.webp": 1456,
+"img/mood/lattice.webp": 1456,
+"img/mood/machine.webp": 1680,
 "img/nt2__apart.webp": 1408,
 "img/nt2__chips.webp": 1303,
 "img/nt2__hero.webp": 2000,
@@ -1704,6 +1742,7 @@
 "img/rst__hero.webp": 1600,
 "img/rst__row.webp": 1600,
 "img/sel__attractor-systems.webp": 1416,
+"img/sel__brick.webp": 320,
 "img/sel__brosrob.webp": 320,
 "img/sel__city-shells.webp": 1074,
 "img/sel__found-forms.webp": 1416,
@@ -1714,6 +1753,7 @@
 "img/sel__textile-park.webp": 320,
 "img/sel__tg-3.webp": 863,
 "img/sel__twisted-lamp.webp": 320,
+"img/sel__wired.webp": 320,
 "img/spc__c46.webp": 320,
 "img/spc__shelf.webp": 320,
 "img/spc__t120.webp": 320,
@@ -1906,6 +1946,9 @@
 "css": [
 "img/cb__co01.webp",
 "img/ka2/sprite_th.webp",
-"img/kp__cmf.webp"
+"img/kp__cmf.webp",
+"img/mood/dial.webp",
+"img/mood/lattice.webp",
+"img/mood/machine.webp"
 ]
 }
