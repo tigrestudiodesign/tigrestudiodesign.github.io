@@ -39,7 +39,7 @@
     ['/brick/', 'BRICK BY BRICK', 'Grasshopper, one LEGO brick at a time', 'brick/img/og.jpg', 'Teaching'],
     ['/synth/', 'SY-5000', '5,000 sounds on your phone', 'tl/thumbs/synth.jpg', 'Interaction'],
     ['/system/', 'TIGRE SYSTEM V3', 'The design system behind all of it', 'tl/thumbs/system.jpg', 'Design system'],
-    ['/ai-cad/', 'FULL AI · CAD TO IMAGERY', '7 Rhino renders through Midjourney', 'tl/thumbs/ai-cad.jpg', 'AI exploration'],
+    ['/cad-to-ai/', 'CAD TO AI IMAGERY', '7 Rhino renders through Midjourney', 'tl/thumbs/cad-to-ai.jpg', 'AI exploration'],
     ['/play/', 'BUILT FOR PLAY', 'I think through making', 'tl/thumbs/play.jpg', 'About']
   ];
   var idx = -1; P.forEach(function (p, i) { if (path === p[0] || path.slice(-p[0].length) === p[0]) idx = i; });

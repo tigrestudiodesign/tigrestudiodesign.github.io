@@ -604,6 +604,6 @@ cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('point
 document.querySelectorAll('.tlb').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));show(3);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/1600);set(.5+.35*Math.sin(k*Math.PI*2)*(1-k));if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)})();
 </script><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#films video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})</script>
-<script src="/tl/layer.js?v=12" defer></script>
+<script src="/tl/layer.js?v=13" defer></script>
 </body>
 </html>
