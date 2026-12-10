@@ -1,0 +1,90 @@
+{
+  "course": "Parametric Footwear Texture",
+  "aka": "Midsole lattice",
+  "school": "Cademy.xyz",
+  "teacher": "Aman Agrawal",
+  "software": ["Rhino 6+ (files saved in Rhino 7)", "Grasshopper", "LunchBox", "Weaverbird", "Kangaroo 2 (hexagon file)", "KeyShot 9+ (scene saved in KeyShot 2023)"],
+  "note": "To add a video: add an object to a lesson's videos list. To add a lesson: add an object to a chapter's lessons list. Optional video.src plays the video on the page; leave it out to list the video only.",
+  "chapters": [
+    {
+      "n": "00", "title": "Welcome", "lessons": [
+        { "n": "0.1", "title": "Course intro", "videos": [{ "file": "Parametric Footwear Texture - Cademy (1).mp4", "dur": "1:02" }],
+          "files": [{ "name": "Software requirements (screenshot)", "kind": "png" }],
+          "screen": ["Aman on camera, holding a 3D-printed texture strip", "Software list: Rhino 6 or above, KeyShot 9 or above"] }
+      ]
+    },
+    {
+      "n": "01", "title": "From scan to surface", "lessons": [
+        { "n": "1.1", "title": "Import, scale & orient", "img": "img/v02.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (2).mp4", "dur": "4:16" }],
+          "files": [{ "name": "1.1 START HERE - 3D Scan.zip", "kind": "zip", "size": "29 MB", "info": "OBJ + MTL + 21 MB diffuse texture" }, { "name": "1.1_Import_Scale_Orient_Cademy.3dm", "kind": "3dm", "size": "34 MB" }],
+          "screen": ["Import the OBJ shoe scan into Rhino", "Scale it to size against a reference length", "Orient it in top and side views", "Check it in Rendered mode with the scan texture on"] },
+        { "n": "1.2", "title": "Split, trim & clean", "img": "img/v03.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (3).mp4", "dur": "8:43" }],
+          "files": [{ "name": "1.2_Split_Trim_Clean_Cademy.3dm", "kind": "3dm", "size": "50 MB" }],
+          "screen": ["Trace curves on the scan in the side view", "Split the mesh along them", "Keep only the midsole sidewall band"] },
+        { "n": "1.3", "title": "Recreating the surface in NURBS", "img": "img/v04.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (4).mp4", "dur": "9:47" }],
+          "files": [{ "name": "1.3_Recreating_Srf_NURBS_Cademy.3dm", "kind": "3dm", "size": "52 MB" }],
+          "screen": ["Draw the midsole outline curves, then offset them", "Array section lines around the outline", "Loft the sections into a clean, closed NURBS band over the scan"] }
+      ]
+    },
+    {
+      "n": "02", "title": "Grasshopper texture", "lessons": [
+        { "n": "2.1", "title": "Grasshopper & LunchBox setup", "img": "img/vw.webp", "videos": [{ "file": "w28yjrqqc5.mp4", "dur": "2:53" }],
+          "files": [{ "name": "2.1_Grasshopper_Lunchbox_Cademy.3dm", "kind": "3dm", "size": "44 MB" }],
+          "screen": ["Install LunchBox from Rhino's Package Manager", "Open Grasshopper and find the new LunchBox tab"] },
+        { "n": "2.2", "title": "Diamond texture with LunchBox", "img": "img/v05.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (5).mp4", "dur": "15:21" }],
+          "files": [{ "name": "2.2_Gh_Texture_Lunchbox_Cademy.gh", "kind": "gh", "size": "49 KB" }],
+          "chain": "Surface → Diamond Panels (U/V divisions) → Area (centroid) → Evaluate Surface (normal) → Move · Scale",
+          "screen": ["Reference the midsole band as a Surface", "Panel it with LunchBox Diamond Panels", "Push each panel's centroid out along the surface normal"] },
+        { "n": "2.3", "title": "Join, loft & mesh", "img": "img/v06.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (6).mp4", "dur": "18:08" }],
+          "files": [{ "name": "2.3_Gh_Join_Loft_Mesh_Cademy.gh", "kind": "gh", "size": "488 KB" }],
+          "chain": "Graft → Loft → Brep Join → Flatten → Simple Mesh → Weaverbird Constant Quads Split → Catmull-Clark → Custom Preview",
+          "screen": ["Graft the panel edges and loft them into pyramids", "Join and mesh the result", "Smooth it with Weaverbird subdivision into a soft lattice", "Tip in the file: Ctrl+M toggles mesh-edge preview"] }
+      ]
+    },
+    {
+      "n": "03", "title": "Pattern variations", "lessons": [
+        { "n": "3.1", "title": "Point attractor", "img": "img/v07.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (7).mp4", "dur": "4:01", "label": "Part 1" }, { "file": "Parametric Footwear Texture - Cademy (8).mp4", "dur": "10:01", "label": "Part 2 · Graph Mapper" }],
+          "files": [{ "name": "3.1_Gh_Attractor_V1_Cademy.gh", "kind": "gh", "size": "491 KB" }],
+          "chain": "Point → Line → Length → Remap Numbers (Construct Domain) → texture depth",
+          "screen": ["Draw lines from an attractor point to every panel", "Remap their lengths into a depth range", "Part 2 sketches the remap by hand, then shapes the falloff with a Graph Mapper"] },
+        { "n": "3.2", "title": "Square texture · V2", "videos": [],
+          "files": [{ "name": "3.2_Gh_Square_V2_Cademy.gh", "kind": "gh", "size": "511 KB" }],
+          "chain": "Surface → Quad Panels → attractor remap + Graph Mapper → Loft → Weaverbird mesh",
+          "screen": ["File only, no video in this set yet", "Same attractor logic on LunchBox Quad Panels"] },
+        { "n": "3.3", "title": "Hexagon texture · V3", "videos": [],
+          "files": [{ "name": "3.3_Gh_Hexagon_V3_Cademy.gh", "kind": "gh", "size": "536 KB" }],
+          "chain": "Hexagon Cells → Discontinuity · Average → Brep Closest Point → Extrude Point → Combine&Clean → Weaverbird",
+          "screen": ["File only, no video in this set yet", "Hexagon cells pulled to a point over each cell centre", "Loads Kangaroo 2 for Combine&Clean"] }
+      ]
+    },
+    {
+      "n": "04", "title": "Export", "lessons": [
+        { "n": "4.1", "title": "Bake & export for render", "img": "img/v09.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (9).mp4", "dur": "2:43" }],
+          "files": [{ "name": "4.1_Export_Render_Cademy.3dm", "kind": "3dm", "size": "56 MB" }],
+          "screen": ["Bake the textured mesh to its own layer", "Fit it on the shoe", "Export Selected for KeyShot"] },
+        { "n": "4.2", "title": "Mesh check & repair", "img": "img/v10.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (10).mp4", "dur": "3:59" }],
+          "files": [],
+          "screen": ["Find naked edges with Edge Analysis", "Close gaps with MatchMeshEdge", "Fill the holes left in the outsole mesh"] },
+        { "n": "4.3", "title": "STL settings for 3D printing", "videos": [], "reading": true,
+          "files": [{ "name": "4.3 STL settings (lesson PDF)", "kind": "pdf", "size": "1.2 MB" }, { "name": "4.3_STL_Settings_Cademy.3dm", "kind": "3dm", "size": "311 MB" }],
+          "screen": ["Bake the texture, or open 4.3_STL_Settings_Cademy", "OffsetMesh to thicken it", "Turn Dynamic Preview off, set the thickness, delete input, Solid = Yes", "Clean small errors here or in the slicer"] }
+      ]
+    },
+    {
+      "n": "05", "title": "KeyShot", "lessons": [
+        { "n": "5.1", "title": "Import into KeyShot", "img": "img/v11.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (11).mp4", "dur": "7:06" }],
+          "files": [{ "name": "5.1_Import_Keyshot_Cademy.3dm", "kind": "3dm", "size": "56 MB", "info": "same file as 4.1" }],
+          "screen": ["Import the Rhino model", "Assign materials and edit the HDRI environment", "Map the scan texture in the Material Graph"] },
+        { "n": "5.2", "title": "Rendering", "img": "img/v12.webp", "videos": [{ "file": "Parametric Footwear Texture - Cademy (12).mp4", "dur": "7:38" }],
+          "files": [{ "name": "5.2_Rendering_Cademy.bip", "kind": "bip", "size": "37 MB", "info": "KeyShot 2023" }],
+          "screen": ["Lighting presets and environment", "Camera, focal length and render output settings", "Render the final shot", "Colour tweaks in the Material Graph"] }
+      ]
+    },
+    {
+      "n": "06", "title": "Wrap-up", "lessons": [
+        { "n": "6.1", "title": "Outro", "videos": [{ "file": "Parametric Footwear Texture - Cademy (13).mp4", "dur": "0:34" }], "files": [],
+          "screen": ["Aman on camera closing the course"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PARAMETRIC FOOTWEAR TEXTURE · Course index · Henry Ortega · Tigre Studio</title>
+<meta name="description" content="Henry Ortega's chapter index of the Cademy.xyz Parametric Footwear Texture course with Aman Agrawal: from a 3D shoe scan to a Grasshopper midsole lattice, 3D-print export and a KeyShot render.">
+<meta property="og:type" content="website"><meta property="og:title" content="PARAMETRIC FOOTWEAR TEXTURE · Course index">
+<meta property="og:description" content="Scan → NURBS → LunchBox lattice → STL → KeyShot. Every lesson, video and class file, by chapter.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/footwear-texture/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/footwear-texture/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('ft-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--hot:#FF3D00;--hot-ink:#B02C00;--lime:#9BE22A;--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--disp:'Anton',Impact,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--hot-ink:#FF5A26;color-scheme:dark}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--hot-ink:#FF5A26;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--hot);color:#0B0B0C}
+a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.mono{font:700 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.hot{color:var(--hot-ink)}.mut{color:var(--muted)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.005em;text-wrap:balance}
+p{text-wrap:pretty}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.brand i{width:14px;height:14px;background:var(--hot);display:block;transition:transform .4s}
+.brand:hover i{transform:rotate(180deg)}
+.bar nav{display:flex;gap:14px;margin-left:auto;overflow:auto;scrollbar-width:none}
+.bar nav a{font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap;padding:8px 0}
+.bar nav a:hover{color:var(--hot-ink)}
+.tog{font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:9px 12px;cursor:pointer;border-radius:3px;min-height:32px;white-space:nowrap}
+.tog:hover{background:var(--ink);color:var(--ground)}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 30%,transparent 40%,var(--ground) 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.62fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(54px,9.4vw,156px);margin:18px 0 0}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero h1 small{display:block;font-size:.36em;color:var(--muted);margin-top:.22em}
+.lead{max-width:62ch;font-size:clamp(17px,1.5vw,20px);margin:24px 0 0}
+.lead b{font-weight:600}
+.shot{margin:0;background:#A9A9A9;border:1px solid var(--line);aspect-ratio:510/960;max-height:560px;overflow:hidden;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:10px;bottom:10px}
+.tag{display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;background:#0B0B0C;color:#F2EEE6}
+.tag.h{background:var(--hot);color:#0B0B0C}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:36px;max-width:900px}
+.stats div{padding:14px 12px 0 0}
+.stats b{display:block;font:400 clamp(36px,4.6vw,64px)/1 var(--disp);font-variant-numeric:tabular-nums}
+.stats span{font:700 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.band{padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--line)}
+.band h2{font-size:clamp(34px,4.6vw,64px)}
+.soft{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.soft span{font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:10px 12px;background:var(--card)}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line)}
+.pipe a{padding:16px 16px 18px 0;border-right:1px solid var(--line);text-decoration:none;transition:background .2s}
+.pipe a+a{padding-left:16px}.pipe a:last-child{border-right:0}
+.pipe a:hover{background:var(--card)}
+.pipe b{font:400 26px/1 var(--disp);color:var(--hot)}
+.pipe h3{font-size:24px;margin:10px 0 6px}
+.pipe p{margin:0;font-size:14px;color:var(--muted)}
+.ch{padding:clamp(36px,4.5vw,64px) 0;border-bottom:1px solid var(--line);scroll-margin-top:56px}
+.ch-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.ch-h .num{font:400 clamp(48px,6vw,88px)/.8 var(--disp);color:var(--hot)}
+.ch-h h2{font-size:clamp(34px,4.4vw,60px)}
+.ch-h .meta{margin-left:auto}
+.ls{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);padding:22px 0;border-bottom:1px solid var(--line)}
+.ls:last-child{border-bottom:0}
+.ls figure{margin:0;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative}
+.ls figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.ls:hover figure img{transform:scale(1.04)}
+.ls figure.ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--card) 0 10px,transparent 10px 20px)}
+.ls figure.ph span{font:400 clamp(40px,5vw,72px)/1 var(--disp);color:var(--line)}
+.ls figure video{width:100%;height:100%;display:block;background:#000}
+.ls h3{font-size:clamp(26px,2.6vw,38px);display:flex;gap:12px;align-items:baseline}
+.ls h3 span{color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.vid{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;background:var(--ink);color:var(--ground);display:inline-flex;gap:8px;align-items:center}
+.vid i{width:0;height:0;border-left:7px solid var(--hot);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid.none{background:none;color:var(--muted);border:1px dashed var(--line)}
+.fl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.fl li{display:flex;gap:10px;align-items:baseline;font:500 13px/1.35 var(--mono)}
+.fl .k{font:700 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid currentColor;min-width:36px;text-align:center}
+.fl .k.gh{color:#2f8f00}:root[data-theme=dark] .fl .k.gh{color:var(--lime)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fl .k.gh{color:var(--lime)}}
+.fl .k.r3dm{color:var(--hot-ink)}
+.fl small{color:var(--muted);font:500 12px/1 var(--mono)}
+.chain{margin:12px 0 0;padding:10px 12px;background:var(--card);border-left:3px solid var(--hot);font:500 12.5px/1.5 var(--mono);overflow-wrap:anywhere}
+.scr{margin:12px 0 0;padding-left:18px;color:var(--ink)}
+.scr li{margin:2px 0}
+.done{margin-top:14px;display:inline-flex;gap:8px;align-items:center;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:24px;color:var(--muted)}
+.done input{accent-color:var(--hot);width:16px;height:16px}
+.ls.is-done h3{opacity:.55}
+.prog{height:4px;background:var(--line);margin-top:20px;max-width:900px}.prog i{display:block;height:100%;background:var(--hot);width:0;transition:width .5s}
+.src{font-size:14px;color:var(--muted);max-width:80ch}
+footer{padding:40px 0 64px}
+footer p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:320px}.pipe{grid-template-columns:1fr 1fr}.pipe a,.pipe a+a{padding:14px 12px 14px 0;border-right:0;border-bottom:1px solid var(--line)}.ls{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ch-h .meta{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="../"><i></i>Tigre Studio</a><span class="mono mut">/ Footwear texture</span><nav aria-label="Sections" id="nav"><a href="#course">Course</a></nav><button class="tog" id="tog" type="button">Paper / Ink</button></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="mono hot">Course index · Cademy.xyz · with Aman Agrawal</p>
+  <h1>PARAMETRIC <em>FOOTWEAR</em> TEXTURE<small>Midsole lattice, scan to render</small></h1>
+  <p class="lead">A shoe scan becomes a clean <b>NURBS</b> midsole band, <b>Grasshopper</b> and <b>LunchBox</b> grow a lattice over it, attractors shape the depth, and the result goes out as a printable <b>STL</b> and a <b>KeyShot</b> render. Every lesson, video and class file, sorted by chapter so I can find the exact minute again.</p>
+  <div class="stats" id="stats" aria-label="Course size"></div>
+  <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+  <p class="mono mut" id="ptxt" style="margin-top:8px"></p>
+ </div>
+ <figure class="shot"><img src="img/hero.webp" alt="KeyShot render from lesson 5.2: a running shoe with the lattice texture on its midsole sidewall" width="510" height="960" fetchpriority="high"><figcaption><span class="tag h">5.2 · Final render</span></figcaption></figure>
+</div></section>
+
+<section class="band" id="course"><div class="wrap">
+ <p class="mono hot">The pipeline</p>
+ <h2>Five moves, one midsole</h2>
+ <div class="pipe" id="pipe"></div>
+ <p class="mono" style="margin-top:28px">Software</p>
+ <div class="soft" id="soft"></div>
+</div></section>
+
+<div id="chapters"><div class="wrap band"><p class="mono mut">Loading the course index…</p></div></div>
+
+<section class="band"><div class="wrap">
+ <p class="mono hot">About this index</p>
+ <p class="src">Lesson notes come from the class files (component names read from each .gh) and from stills of each video, not from the narration. The class files and full videos stay in my private class archive; this page lists them so I know where each one lives. Chapter 3 has files for the square and hexagon versions without their own videos yet, and 4.3 is a reading lesson.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <p>Course by <b>Aman Agrawal</b>, <a href="https://www.cademy.xyz/">Cademy.xyz</a>. Stills © Cademy.xyz, shown for study.</p>
+ <p>Index by Henry Ortega · Tigre Studio · <a href="../class-to-ai/">More from my Cademy classes →</a></p>
+</div></footer>
+<script>
+(function(){
+var de=document.documentElement,tog=document.getElementById('tog');
+tog.onclick=function(){var dark=de.dataset.theme?de.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;de.dataset.theme=dark?'light':'dark';try{localStorage.setItem('ft-theme',de.dataset.theme)}catch(e){}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sec(d){var p=d.split(':');return(+p[0])*60+(+p[1])}
+var KEY='ft-done',done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+fetch('course.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(c){
+ var L=[],V=[],gh=0;c.chapters.forEach(function(ch){ch.lessons.forEach(function(l){L.push(l);(l.videos||[]).forEach(function(v){V.push(v)});(l.files||[]).forEach(function(f){if(f.kind==='gh')gh++})})});
+ var mins=Math.round(V.reduce(function(a,v){return a+sec(v.dur)},0)/60);
+ document.getElementById('stats').innerHTML=[[c.chapters.length,'Chapters'],[L.length,'Lessons'],[V.length,'Videos'],[mins,'Minutes'],[gh,'GH files']].map(function(s){return '<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
+ document.getElementById('soft').innerHTML=c.software.map(function(s){return '<span>'+esc(s)+'</span>'}).join('');
+ var nav=document.getElementById('nav');nav.innerHTML='<a href="#course">Course</a>'+c.chapters.map(function(ch){return '<a href="#ch'+ch.n+'">'+ch.n+' '+esc(ch.title)+'</a>'}).join('');
+ document.getElementById('pipe').innerHTML=c.chapters.filter(function(ch){return +ch.n>0&&+ch.n<6}).map(function(ch){return '<a href="#ch'+ch.n+'"><b>'+ch.n+'</b><h3>'+esc(ch.title)+'</h3><p>'+ch.lessons.map(function(l){return esc(l.title)}).join(' · ')+'</p></a>'}).join('');
+ var h='';c.chapters.forEach(function(ch){
+  var cm=Math.round(ch.lessons.reduce(function(a,l){return a+(l.videos||[]).reduce(function(b,v){return b+sec(v.dur)},0)},0)/60);
+  h+='<section class="ch" id="ch'+ch.n+'" aria-labelledby="h'+ch.n+'"><div class="wrap"><div class="ch-h"><span class="num" aria-hidden="true">'+ch.n+'</span><h2 id="h'+ch.n+'">'+esc(ch.title)+'</h2><span class="mono mut meta">'+ch.lessons.length+' lesson'+(ch.lessons.length>1?'s':'')+(cm?' · '+cm+' min':'')+'</span></div>';
+  ch.lessons.forEach(function(l){
+   var v0=(l.videos||[]).filter(function(v){return v.src})[0],fig;
+   if(v0)fig='<figure><video controls preload="none" src="'+esc(v0.src)+'"'+(l.img?' poster="'+esc(l.img)+'"':'')+'></video></figure>';
+   else if(l.img)fig='<figure><img src="'+esc(l.img)+'" alt="Still from lesson '+esc(l.n)+', '+esc(l.title)+'" loading="lazy" width="960" height="540"></figure>';
+   else fig='<figure class="ph" aria-hidden="true"><span>'+esc(l.n)+'</span></figure>';
+   var vids=(l.videos||[]).length?l.videos.map(function(v){return '<span class="vid"><i></i>'+(v.label?esc(v.label)+' · ':'')+esc(v.dur)+'<span class="mut" style="color:inherit;opacity:.65">'+esc(v.file.replace('Parametric Footwear Texture - Cademy ','Video '))+'</span></span>'}).join(''):'<span class="vid none">'+(l.reading?'Reading lesson':'No video yet')+'</span>';
+   var files=(l.files||[]).length?'<ul class="fl">'+l.files.map(function(f){return '<li><span class="k '+(f.kind==='gh'?'gh':f.kind==='3dm'?'r3dm':'')+'">'+esc(f.kind)+'</span><span>'+esc(f.name)+(f.size?' <small>'+esc(f.size)+'</small>':'')+(f.info?' <small>· '+esc(f.info)+'</small>':'')+'</span></li>'}).join('')+'</ul>':'';
+   var id='l'+l.n.replace('.','-'),isd=!!done[l.n];
+   h+='<article class="ls'+(isd?' is-done':'')+'" id="'+id+'">'+fig+'<div><h3><span>'+esc(l.n)+'</span>'+esc(l.title)+'</h3><div class="row">'+vids+'</div>'+(l.chain?'<p class="chain">'+esc(l.chain)+'</p>':'')+'<ul class="scr">'+(l.screen||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>'+files+'<label class="done"><input type="checkbox" data-n="'+esc(l.n)+'"'+(isd?' checked':'')+'> Watched</label></div></article>';
+  });
+  h+='</div></section>';
+ });
+ var box=document.getElementById('chapters');box.innerHTML=h;
+ function prog(){var n=L.filter(function(l){return done[l.n]}).length;document.getElementById('pbar').style.width=(100*n/L.length)+'%';document.getElementById('ptxt').textContent=n+' of '+L.length+' lessons watched'}
+ box.addEventListener('change',function(e){var t=e.target;if(!t.dataset.n)return;if(t.checked)done[t.dataset.n]=1;else delete done[t.dataset.n];t.closest('.ls').classList.toggle('is-done',t.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()});
+ prog();if(location.hash){var el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
+}).catch(function(){document.getElementById('chapters').innerHTML='<div class="wrap band"><p>Could not load course.json.</p></div>'});
+})();
+</script>
+<script src="/tl/layer.js?v=14" defer></script>
+</body>
+</html>
