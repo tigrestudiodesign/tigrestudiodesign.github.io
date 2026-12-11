@@ -6,6 +6,7 @@ Live: https://tigrestudiodesign.github.io/ · Mirror: claude.ai artifact `847d3d
 ## House style (Henry's rules)
 - Headers in ALL CAPS. Peter Tarka feel: technical but fun, hot orange accent (#FF5A1F), technical micro-type, grid backdrops, knurled hardware.
 - Tigre brand: ink #0B0B0C, paper #F2EEE6, the T mark on a 24 x 28 grid, the mirrored spectrum stripe (amber at centre).
+- Henry (Dec 11 2026, asked repeatedly): dark headers in the full portfolio use the LIVE Tigre Field, the same animated coat as the homepage, not the static stripe image. It is system/tigre-field.js, switched on by `data-field` on the section's `<img class="stripes">` (the image stays only as the no-WebGL fallback). Keep it on the portfolio hero, Index of Figures and Contact; any new dark header should get it too. Never remove it or go back to the static image.
 - Never publish Nike-proprietary specifics. Never render, animate or extend other companies' characters, logos, liveries or campaign art (Sanrio, F1 teams, sponsors, Uniqlo/Coca-Cola/Vans/Adidas posters). Improve those pages only through layout, copy, credits and Henry's own technique.
 - Every image must come from geometry Henry or Claude actually built. No generated images.
 - Henry signs in to sites himself; never enter passwords.
