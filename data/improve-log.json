@@ -1090,5 +1090,32 @@
   "files": [
    "ohm/index.html"
   ]
+ },
+ {
+  "date": "2026-12-11",
+  "project": "parametric-keypad",
+  "change": "GROW THE SHELL: a live Voronoi top face on the homepage case and in the full case study. The case outline, 2x2 key pocket, orange power key, knurled knob and USB-C are traced from Henry's Rhino top wireframe; seeded Voronoi cells are clipped to the case, each tile inset by half the groove, and keep-out zones (pocket + margin) stay plain, as in the Grasshopper definition. Sliders: cell count, seed, groove width, keep-out margin; readouts for cells seeded, tiles on the face, cleared by keep-outs. Starts at 107 cells / seed 70 like the GH canvas. New system/voronoi-shell.js (also shipped with the artifact).",
+  "files": [
+   "system/voronoi-shell.js",
+   "index.html",
+   "full/index.html",
+   "tools/build_artifact.py"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "project": "arepa-ai · hestia · knit-nodes · parametric-keypad",
+  "change": "Portfolio scan: four homepage cases were dead ends although each has a full case study. Their cases now end with 'Open the full case study' (full/#arepa-ai, full/#hestia, full/#knit-nodes, full/#parametric-keypad).",
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "project": "wired",
+  "change": "Mobile: the concept figure in WHAT IT IS pushed the page 17 px wider than a 390 px phone; the grid column now shrinks to fit (no horizontal scroll).",
+  "files": [
+   "wired/index.html"
+  ]
  }
 ]

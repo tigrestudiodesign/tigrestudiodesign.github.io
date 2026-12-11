@@ -244,7 +244,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 .wi-kit{margin:28px 0 0;position:relative;border:1px solid var(--line);overflow:hidden}
 .wi-kit img{width:100%;display:block}
 .wi-kit figcaption{position:absolute;left:12px;bottom:10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#0B0B0C;background:#F2EEE6;padding:6px 8px}
-@media(max-width:900px){.wi-what{grid-template-columns:1fr}.wi-ph{min-height:220px;aspect-ratio:16/9}}
+@media(max-width:900px){.wi-what{grid-template-columns:minmax(0,1fr)}.wi-what>*{min-width:0}.wi-ph{min-height:220px;aspect-ratio:16/9;max-width:100%}}
 @media(max-width:600px){.gbar .goal{flex-basis:100%}.gbar .lv{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.wi-ph img{transform:none;transition:none}}
 </style>

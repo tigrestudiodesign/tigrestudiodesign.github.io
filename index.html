@@ -632,7 +632,7 @@ const P=[
   idea:'Exploded views, cross-sections and step-by-step methods, written for operators as much as engineers.',
   out:'Announced Nov 2026. Product imagery shown to illustrate my role; no confidential information.',
   pair:[['ta__key2.webp','Key visual']]},
- {slug:'hestia',t:'HESTIA',d:'Soft goods · Robotics CMF',y:'2026',img:'img/hs__hero.webp',alt:'A home humanoid robot standing on a round base, dressed in a pale knitted textile skin with orange accents',
+ {slug:'hestia',t:'HESTIA',d:'Soft goods · Robotics CMF',y:'2026',img:'img/hs__hero.webp',link:'full/#hestia',alt:'A home humanoid robot standing on a round base, dressed in a pale knitted textile skin with orange accents',
   sub:'A soft textile skin for a home humanoid, so a robot can live on the couch.',
   role:'CMF, soft goods, 3D',tools:'Rhino 9 · Grasshopper',
   brief:'Home robots are hard plastic shells. Homes are made of fabric. The skin has to touch people, flex at every joint and survive a washing machine.',
@@ -646,14 +646,14 @@ const P=[
   idea:'Each logo fits a 100 × 100 cell and is built from solids only. One C# engine reads the Rhino library, finds 4,529 parts by their tags and bakes clean named blocks. 198 buttons, grouped into 22 UN regions.',
   out:'One click bakes one logo; Bake All lays the world out on an 18 × 11 grid, with one undo. A logo averages 23 parts.',
   pair:[['wl__s_colombia.webp','Colombia, baked as solids'],['wl__s_germany.webp','Germany: the most detailed logo, 201 solid parts']]},
-{slug:'knit-nodes',t:'Knit Nodes',d:'Computational textiles',y:'2026',img:'img/kn__01_hero.webp',alt:'Ten X-shaped robotic joint nodes wrapped in knit, coloured by strain from blue to red',
+{slug:'knit-nodes',t:'Knit Nodes',d:'Computational textiles',y:'2026',img:'img/kn__01_hero.webp',link:'full/#knit-nodes',alt:'Ten X-shaped robotic joint nodes wrapped in knit, coloured by strain from blue to red',
   sub:'Ten knit structures on one robotic joint, compared by strain.',
   role:'Research, Grasshopper',tools:'Rhino 9 · Grasshopper · Kangaroo',
   brief:'Which knit belongs on a joint that bends? Answer it with geometry, not guesses.',
   idea:'The same node wrapped in ten stitch families, from rib to cable, each simulated and coloured by strain.',
   out:'A visual library a soft-goods team can read in seconds: where each knit stretches, and where it fights back.',
   pair:[['kn__09_node_white.webp','The node in plain white, so every stitch reads'],['kn__06_detail.webp','Close-up: where the cable stitch takes the strain']]},
- {slug:'arepa-ai',nw:1,t:'Arepa.AI',d:'Brand · Raytraced campaign',y:'2026',img:'img/ar__still_hero.webp',alt:'Raytraced still: an Arepa.AI kraft bag with a round mascot seal, a speckled blue coffee cup and two griddled arepas on a dark counter',
+ {slug:'arepa-ai',nw:1,t:'Arepa.AI',d:'Brand · Raytraced campaign',y:'2026',img:'img/ar__still_hero.webp',link:'full/#arepa-ai',alt:'Raytraced still: an Arepa.AI kraft bag with a round mascot seal, a speckled blue coffee cup and two griddled arepas on a dark counter',
   sub:'A Colombian arepa brand that says it is powered by AI. It is not.',
   role:'Brand, art direction, 3D',tools:'Rhino 9 · Blender Cycles',
   brief:'A joke brand that had to look like a real launch: logo, mascot, packaging, a book and a campaign.',
@@ -670,13 +670,14 @@ const P=[
   pair:[['sy__cw_tigre.webp','Tigre colourway'],['sy__hw_exploded.webp','Exploded build: lid, pots, key board, Uno, tray']],
   link:'full/#sy-5000',
   x:'<div data-syp="04 · Live · HW-01 controls"></div>'},
- {slug:'parametric-keypad',t:'Parametric Keypad',d:'Product · Electronics',y:'2026',img:'img/kp__render.webp',alt:'A macro keypad with a white Voronoi-patterned shell, an orange key and a black knob',
+ {slug:'parametric-keypad',t:'Parametric Keypad',d:'Product · Electronics',y:'2026',img:'img/kp__render.webp',link:'full/#parametric-keypad',alt:'A macro keypad with a white Voronoi-patterned shell, an orange key and a black knob',
   sub:'A macro keypad whose shell is grown from five sliders.',
   role:'Product design, Grasshopper',tools:'Rhino 9 · Grasshopper',
   brief:'Make a keypad where the texture is not decoration but a setting you can change.',
   idea:'A Voronoi shell driven by five sliders, then an electronics prototype to prove everything fits.',
   out:'A family of shells from one definition, ready to print.',
-  pair:[['kp__gh.webp','The five sliders that drive the shell'],['kp__el-proto.webp','The electronics prototype: keys, knob, encoder and screen']]}
+  pair:[['kp__gh.webp','The five sliders that drive the shell'],['kp__el-proto.webp','The electronics prototype: keys, knob, encoder and screen']],
+  x:'<div data-vk="04 · Live · Grow the shell"></div>'}
 ];
 
 /* ---------------- theme ---------------- */
@@ -919,6 +920,7 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
  S.querySelector('.pl-tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)});let m='ink';try{m=localStorage.getItem('tigre-plates')||'ink'}catch(e){}set(m)})();</script>
 <script src="synth/hw01-play.js" defer></script>
 <script src="system/clay-wipe.js" defer></script>
+<script src="system/voronoi-shell.js" defer></script>
 <script src="/tl/layer.js?v=14" defer></script>
 <script>(function(){var m=document.querySelectorAll('.mood');if(!('IntersectionObserver'in window))return m.forEach(function(e){e.classList.add('in')});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});m.forEach(function(e){o.observe(e)})})();</script>
 </body>
