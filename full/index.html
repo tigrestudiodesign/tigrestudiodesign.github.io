@@ -2397,7 +2397,7 @@ function figuresHome(){
 function figuresPage(){
  const L=FGS(); const G=[...new Set(L.map(f=>f.g))];
  return head('figures','Index')+`<main>
- <section class="band dark rel stripey"><img class="stripes" src="../img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap case">
+ <section class="band dark rel stripey"><img class="stripes" data-field src="../img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap case">
   <p class="num">Index · Computational Design Primer</p><h1>Index Of Figures</h1>
   <p class="meta">${L.length} ideas · ${G.length} families · drawn live in the browser</p>
   <p class="note">Every figure here is a small program, not a picture. Move across one to change its single parameter and watch the idea behave: a curve finding its degree, a field pulling panels, a part shedding material it doesn't need. These are the building blocks behind every project in this portfolio.</p>
@@ -2926,7 +2926,7 @@ function home(){
  const lane=l=>`<div class="lane"><p class="lane-k">${l.k}</p><h3>${esc(l.t)}</h3><p class="lane-b">${esc(l.b)}</p><ul class="lane-p">${l.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="lane-e">See it in</p><div class="lane-l">${l.ev.map(([id,t])=>`<a href="${href(id)}">${esc(t)} →</a>`).join('')}</div></div>`;
  const heroImgs=[['../ohm/img/dial/lv2.webp',800,1000],NK('p11').hero,['../img/sel__pantera.webp',1760,902]];
  return nav()+`<main id="top">
- <section class="band dark rel stripey"><img class="stripes" src="../img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap hero v19h">
+ <section class="band dark rel stripey"><img class="stripes" data-field src="../img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap hero v19h">
   <div class="v19h-t">
    <p class="avail">Available now · Footwear design &amp; development · CMF · Computational design · Portland, OR · Remote (US)</p>
    <h1 class="name">Henry Ortega</h1>
@@ -4063,7 +4063,7 @@ function resume(){
  </div></section>`;
 }
 function contact(){
- return `<section id="contact" class="band dark contact rel stripey"><img class="stripes" src="../img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap">
+ return `<section id="contact" class="band dark contact rel stripey"><img class="stripes" data-field src="../img/stripe-hero.webp" alt="" aria-hidden="true"><div class="wrap">
   <div class="ct-grid"><div><p class="eyebrow">Contact</p><h2>Let's Talk</h2><p class="intro" style="margin-top:0">Tell me a little about what you need and I'll get back to you.</p>
   <ul class="contact-list" style="max-width:640px;margin-top:32px"><li><span>Email</span><span>${EMAIL}<button class="copy" data-copy="${EMAIL}">Copy</button></span></li><li><span>Phone</span><span>${PHONE}<button class="copy" data-copy="${PHONE}">Copy</button></span></li><li><span>LinkedIn</span><span><a href="${LI}" target="_blank" rel="noopener">linkedin.com/in/henryortega</a></span></li></ul>
   <p class="eyebrow" style="margin-top:40px">Follow Tigre Studio</p>${socials()}</div>
@@ -5979,5 +5979,6 @@ window.addEventListener('hashchange',function(){setTimeout(tag,60);setTimeout(ta
 <script src="../synth/hw01-play.js" defer></script>
 <script src="../system/clay-wipe.js" defer></script>
 <script src="../system/voronoi-shell.js" defer></script>
+<script src="../system/tigre-field.js" defer></script>
 <script src="/tl/layer.js?v=14" defer></script>
 </body></html>

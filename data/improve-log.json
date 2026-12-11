@@ -1117,5 +1117,15 @@
   "files": [
    "wired/index.html"
   ]
+ },
+ {
+  "date": "2026-12-11",
+  "project": "portfolio · figures-index · contact",
+  "change": "Henry: the full portfolio header still showed the static gradient-ribbon image instead of the animated Tigre Field from the homepage. New system/tigre-field.js runs the homepage's coat shader (warped-noise isocurves, pointer attractor with idle orbit, comb-in intro, tapered tiger stripes) as the background of the full portfolio hero, the Index of Figures header and the Contact section. Text, buttons and the contact list get clean ground (quiet zones); the photo cards sit on the live field. Pauses off-screen, one still frame with reduced motion, and the static image stays as the no-WebGL fallback. Shipped with the artifact too.",
+  "files": [
+   "system/tigre-field.js",
+   "full/index.html",
+   "tools/build_artifact.py"
+  ]
  }
 ]
