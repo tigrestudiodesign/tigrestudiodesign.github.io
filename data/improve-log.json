@@ -1082,5 +1082,13 @@
    "tools/image_map.json",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-11",
+  "project": "ohm-01",
+  "change": "ONE COLOUR, FIVE MATERIALS: new colour-match sheet after ALL COLOUR OPTIONS. For each colourway it lists every colour shared across different processes (PUNCH yellow on webbing, anodised bezel, pad print, gloss TPU core and rubber lugs; violet, orange; OBSIDIAN and MANGA sets), with the exact render hex, CIELAB D65 computed live, a ΔE00 tolerance per process (labelled design targets) and what drifts in each process. A live MATCH CHECK compares a sample lot to the standard: ΔL*/Δa*/Δb* sliders, CIEDE2000 (verified against Sharma test pairs), PASS/REJECT against the tolerance, and PULL A LOT for a random drift sized to the process. Works in paper/ink themes; mobile collapses rows into cards with no overflow at 390.",
+  "files": [
+   "ohm/index.html"
+  ]
  }
 ]
