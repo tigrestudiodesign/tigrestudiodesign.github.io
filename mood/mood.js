@@ -35,7 +35,7 @@ document.querySelectorAll('[data-tmood]').forEach(function(sec){
   sec.classList.add('tmood');sec.setAttribute('aria-label','Mood reference images');
   var h='<div class="tmood-hd"><div><p class="tmood-k">// REFERENCE · NOT GEOMETRY</p><h2>'+title+'</h2></div><p class="tmood-note">'+note+'</p></div><div class="tmood-field">';
   var maxB=0;
-  items.forEach(function(it,i){var s=SLOTS[i%SLOTS.length];maxB=Math.max(maxB,s[1]+s[2]*1.25+40);
+  items.forEach(function(it,i){var b=SLOTS[i%SLOTS.length],s=[b[0],b[1]+860*Math.floor(i/SLOTS.length),b[2],b[3],b[4]];maxB=Math.max(maxB,s[1]+s[2]*1.25+40);
     h+='<a class="tmood-c" href="'+PG+it.id+'" target="_blank" rel="noopener" data-d="'+s[4]+'" style="--x:'+s[0]+'%;--y:'+s[1]+';--w:'+s[2]+';--r:'+s[3]+'deg;--z:'+(i+1)+'"><figure style="margin:0"><img loading="lazy" decoding="async" src="'+IMG+'t400/'+it.id+'.webp" srcset="'+IMG+'t400/'+it.id+'.webp 400w, '+IMG+'v1600/'+it.id+'.webp 1600w" sizes="(max-width:760px) 45vw, 300px" alt="'+(it.c||'Reference image').replace(/"/g,'')+' (AI image by Tatiana Tsiguleva)"><figcaption><span>'+(it.c||'')+'</span><b>MJ·'+String(i+1).padStart(2,'0')+'</b></figcaption></figure></a>';});
   h+='<i class="tmood-x" style="left:47%;top:30cqw" aria-hidden="true"></i><i class="tmood-x" style="left:92%;top:3cqw" aria-hidden="true"></i><i class="tmood-x" style="left:1%;top:59cqw" aria-hidden="true"></i></div>';
   h+='<div class="tmood-ft"><span>Images: Tatiana Tsiguleva · <a href="https://mjpro.ai" target="_blank" rel="noopener">MJ Pro by ciguleva</a></span><span>AI-generated reference · tap an image for its page</span></div>';
@@ -43,6 +43,6 @@ document.querySelectorAll('[data-tmood]').forEach(function(sec){
 });
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var cards=[].slice.call(document.querySelectorAll('.tmood-c')),tick=false;
-function run(){tick=false;if(innerWidth<=760)return;var vh=innerHeight;cards.forEach(function(c){var r=c.parentNode.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var p=(r.top+r.height/2-vh/2);c.style.setProperty('--py',(p*parseFloat(c.dataset.d)).toFixed(1)+'px')})}
+function run(){tick=false;if(innerWidth<=760)return;var vh=innerHeight;cards.forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom<-400||r.top>vh+400)return;var p=(r.top-parseFloat(c.style.getPropertyValue('--py')||0)+r.height/2-vh/2);var v=Math.max(-56,Math.min(56,p*parseFloat(c.dataset.d)));c.style.setProperty('--py',v.toFixed(1)+'px')})}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();
 })();
