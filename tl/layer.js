@@ -112,10 +112,11 @@
     '.tl-foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid #2A2A2C}',
     '.tl-foot a{font:600 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#F2EEE6;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .25s,color .25s}',
     '.tl-foot a:hover{color:var(--tl-acc);border-color:var(--tl-acc)}',
+    '.tl-foot-ix{color:var(--tl-acc)!important}html:not(.tl-has-ix) .tl-foot-ix{display:none}',
     '.tl-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}',
     '.tl-dots a{display:block;width:14px;height:4px;padding:10px 0;box-sizing:content-box!important;background:#2A2A2C;background-clip:content-box;border-radius:1px;transition:background .25s,width .3s var(--tl-ease)}',
-    '.tl-dots a:hover{background:#6b675f}',
-    '.tl-dots a[aria-current]{background:var(--tl-acc);width:28px}',
+    '.tl-dots a:hover{background-color:#6b675f}',
+    '.tl-dots a[aria-current]{background-color:var(--tl-acc);width:28px}',
     '@media (prefers-reduced-motion:reduce){.tl-rv,.tl-wipe,.tl-h1{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}.tl-prog{display:none}}',
     /* project index (⌘K) */
     '.tl-ix-b{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 12px;border:1px solid #3A3A3C;border-radius:999px;background:rgba(11,11,12,.88);color:#F2EEE6;font:700 11px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .4s var(--tl-ease),border-color .2s}',
@@ -219,7 +220,7 @@
       rail.innerHTML = '<div class="tl-k"><b>' + String(idx + 1).padStart(2, '0') + '</b> / ' + String(P.length).padStart(2, '0') + ' · TIGRE STUDIO · HENRY ORTEGA</div>' +
         '<div class="tl-dots">' + dots + '</div>' +
         '<div class="tl-row">' + card(pv, 'tl-prev', 'PREVIOUS') + card(nx, 'tl-next', 'NEXT PROJECT') + '</div>' +
-        '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="mailto:ortegatohenry@gmail.com">ORTEGATOHENRY@GMAIL.COM</a></div>';
+        '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="#" class="tl-foot-ix">INDEX · ALL ' + String(P.length).padStart(2, '0') + ' PROJECTS</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="mailto:ortegatohenry@gmail.com">ORTEGATOHENRY@GMAIL.COM</a></div>';
       body.appendChild(rail);
     }
 
@@ -282,7 +283,8 @@
       body.appendChild(ov);
       var btn = d.createElement('button'); btn.type = 'button'; btn.className = 'tl-ix-b'; btn.setAttribute('aria-label', 'Open the project index'); btn.setAttribute('aria-haspopup', 'dialog');
       btn.innerHTML = '<i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i>INDEX<span class="tl-ix-sec" hidden></span><kbd>' + (/Mac|iP/.test(navigator.platform) ? '⌘K' : 'CTRL K') + '</kbd>';
-      btn.addEventListener('click', open); body.appendChild(btn);
+      btn.addEventListener('click', open); body.appendChild(btn); de.classList.add('tl-has-ix');
+      d.querySelectorAll('.tl-foot-ix').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
       var railEl = d.querySelector('.tl-rail'), railIn = false;
       if (railEl && 'IntersectionObserver' in W) new IntersectionObserver(function (es) { railIn = es[0].isIntersecting; vis(); }).observe(railEl);
       var lab = btn.querySelector('.tl-ix-sec'), curS = '';
