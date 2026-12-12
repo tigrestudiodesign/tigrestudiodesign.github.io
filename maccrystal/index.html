@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
   <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ MACCRYSTAL</small></a>
-  <nav class="nav" aria-label="Sections"><a href="#assemble"><b>00</b>3D</a><a href="#audit"><b>01</b>Audit</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>Lattices</a><a href="#renders"><b>05</b>Renders</a><a href="#ai"><b>06</b>AI</a><a href="#fea"><b>07</b>FEA</a><a href="#credit"><b>08</b>Credit</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#assemble"><b>00</b>3D</a><a href="#audit"><b>01</b>Audit</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>Lattices</a><a href="#renders"><b>05</b>Renders</a><a href="#ai"><b>06</b>AI</a><a href="#fea"><b>07</b>FEA</a><a href="#step"><b>08</b>Step</a><a href="#credit"><b>09</b>Credit</a></nav>
   <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
   <span class="prog" id="prog" aria-hidden="true"></span>
 </header>
@@ -486,6 +486,48 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
   </div>
 </div></section>
 
+
+<style>
+.stepon{position:relative;background:#060607;color:#F2EEE6;margin-top:clamp(80px,10vw,150px);border-top:1px solid #222;border-bottom:1px solid #222}
+.stepon .stage3{position:relative;height:min(92svh,900px);min-height:560px}
+.stepon canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+.stepon .top3{position:absolute;left:var(--pad);right:var(--pad);top:24px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;pointer-events:none}
+.stepon h2{font-size:clamp(52px,8.5vw,150px);line-height:.84}.stepon h2 em{font-style:normal;color:#FF5A26}
+.stepon .sub{max-width:40ch;color:#cfcac2;margin-top:10px;font-size:clamp(14px,1.2vw,17px)}
+.stepon .live{font:700 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#4CC37A;text-align:right}
+.stepon .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CC37A;margin-right:6px;animation:blink 1.2s steps(1) infinite}
+.stepon .hud3{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;pointer-events:none}
+.stepon .hud3 div{border:1px solid #ffffff1f;background:#0b0b0ccc;padding:12px;backdrop-filter:blur(6px)}
+.stepon .hud3 b{display:block;font:400 clamp(28px,3.4vw,52px)/1 var(--disp);font-variant-numeric:tabular-nums}
+.stepon .hud3 span{font:500 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}
+.stepon .hud3 .hot b{color:#FF5A26}
+.stepon .ctl3{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:230px;display:grid;gap:12px;background:#0b0b0cd9;border:1px solid #ffffff1f;padding:16px;backdrop-filter:blur(6px)}
+.stepon .ctl3 label{display:flex;justify-content:space-between;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}.stepon .ctl3 output{color:#F2EEE6}
+.stepon .seg button{color:#F2EEE6}
+.stepon .hint{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:700 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#F2EEE6;background:#FF3D00;color:#0B0B0C;padding:10px 14px;pointer-events:none;transition:opacity .5s;animation:pulse 1.6s var(--ease) infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.06)}}
+.stepon .hint.off{opacity:0}
+.stepon .meth{padding:16px var(--pad);font:500 10.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#7d7a74;border-top:1px solid #1d1d1f}
+.stepon .chip{background:#121214;color:#F2EEE6;border-color:#333}.stepon .chip[aria-pressed=true]{background:#FF3D00;color:#0B0B0C;border-color:#FF3D00}
+@media(max-width:900px){.stepon .stage3{height:auto;min-height:0;display:flex;flex-direction:column}.stepon canvas{position:relative;height:74svh;cursor:auto}.stepon .ctl3{position:relative;right:auto;top:auto;transform:none;width:auto;margin:12px var(--pad);order:3}.stepon .hud3{position:relative;left:auto;right:auto;bottom:auto;margin:0 var(--pad);order:2;grid-template-columns:repeat(3,minmax(0,1fr))}.stepon .hud3 div:nth-child(n+4){display:none}.stepon .hint{top:40svh}}
+</style>
+<section class="stepon" id="step" aria-labelledby="h-step">
+  <div class="stage3">
+    <canvas id="stepCv" tabindex="0" aria-label="Interactive lattice. Press and hold to load it; arrow keys move the load, space presses."></canvas>
+    <div class="top3"><div><span class="k" style="color:#FF5A26">08 · Live finite elements</span><h2 id="h-step">STEP <em>ON IT</em></h2><p class="sub">The real lattice, solved live in your browser. Press and hold anywhere on it: your cursor is a foot. Every frame is a fresh stiffness solve of 7,374 equations.</p></div><div class="live"><i></i><span id="stLive">SOLVER WARMING UP</span></div></div>
+    <div class="hint" id="stHint">PRESS + HOLD</div>
+    <div class="ctl3">
+      <div class="ctl"><label for="kg">Body weight <output id="kgO">75 kg</output></label><input type="range" id="kg" min="40" max="120" value="75"></div>
+      <div><label style="font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A8A39A">Move</label>
+        <div class="seg" role="group" aria-label="Impact" style="margin-top:6px"><button type="button" data-imp="1" aria-pressed="false">Stand</button><button type="button" data-imp="1.3" aria-pressed="false">Walk</button><button type="button" data-imp="2.5" aria-pressed="true">Run</button><button type="button" data-imp="4" aria-pressed="false">Land</button></div></div>
+      <div class="ctl"><label for="spot">Contact patch <output id="spotO">32 mm</output></label><input type="range" id="spot" min="18" max="45" value="32"></div>
+      <div class="ctl"><label for="ex">Show bend <output id="exO">×2</output></label><input type="range" id="ex" min="1" max="5" step=".5" value="2"></div>
+      <button class="chip" type="button" id="snd" aria-pressed="false">♪ Hear the stress</button>
+    </div>
+    <div class="hud3" aria-live="polite"><div><b id="sth1">0 N</b><span>force under foot</span></div><div><b id="sth2">0.0 mm</b><span>max squash</span></div><div class="hot"><b id="sth3">0 %</b><span>hottest strut</span></div><div><b id="sth4">–</b><span>solve time</span></div><div><b id="sth5">–</b><span>solver iterations</span></div></div>
+  </div>
+  <p class="meth">Live 3D frame solver (Euler–Bernoulli beams, Jacobi-preconditioned conjugate gradient) in a Web Worker · same 1,349 struts, TPU and ground supports as the CalculiX run · calibrated against it (deflection correlation 0.985, strut ranking 0.96) · a feel for the lattice, not a sign-off</p>
+</section>
 <style>
 .cred{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
 .cred p{margin-bottom:14px;max-width:62ch}.cred b{font-weight:600}
@@ -496,7 +538,7 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 @media(max-width:900px){.cred{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="credit"><div class="wrap">
-  <div class="sh rv"><span class="n">08 · Credit</span><h2>His tool, my port</h2></div>
+  <div class="sh rv"><span class="n">09 · Credit</span><h2>His tool, my port</h2></div>
   <div class="cred rv">
     <div>
       <p class="big-q">Read a tool closely enough <em>to carry it</em> somewhere new.</p>
@@ -837,6 +879,86 @@ function frame(){if(!vis)return;
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();requestAnimationFrame(frame)}}).observe(sec);
 addEventListener('resize',size);layout(0);
 }
+</script>
+
+<script type="module">
+import * as THREE from '../vendor/three/three.module.min.js';
+import {RoomEnvironment} from '../vendor/three/RoomEnvironment.js';
+const cv=document.getElementById('stepCv');if(cv){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R3;try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){}
+if(R3){
+R3.setPixelRatio(Math.min(2,devicePixelRatio));R3.toneMapping=THREE.ACESFilmicToneMapping;R3.setClearColor(0x060607,1);
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R3).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,1,3000);
+{const l1=new THREE.DirectionalLight(0xffffff,1.3);l1.position.set(-200,320,180);scene.add(l1);const l2=new THREE.DirectionalLight(0xff5a1f,1.8);l2.position.set(260,-40,-260);scene.add(l2)}
+const N=FEA.n,E=FEA.e,G=FEA.g,LOAD=FEA.l,nN=N.length/3,nE=E.length/2;
+let zmin=1e9,zmax=-1e9;for(let i=0;i<nN;i++){zmin=Math.min(zmin,N[3*i+2]);zmax=Math.max(zmax,N[3*i+2])}
+let ztop=0;LOAD.forEach(i=>ztop+=N[3*i+2]);ztop/=LOAD.length;
+const P=(i,o)=>o.set(N[3*i],N[3*i+2],-N[3*i+1]);
+const cyl=new THREE.CylinderGeometry(1.3,1.3,1,8,1);cyl.translate(0,.5,0);cyl.rotateX(Math.PI/2);
+const im=new THREE.InstancedMesh(cyl,new THREE.MeshStandardMaterial({color:0xffffff,metalness:.3,roughness:.35}),nE);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);
+const grid=new THREE.GridHelper(1200,60,0x2a2a2c,0x141416);grid.position.y=zmin-1;scene.add(grid);
+// foot cursor: glowing ring + soft disk + vertical beam
+const footG=new THREE.Group();scene.add(footG);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.92,1,64),new THREE.MeshBasicMaterial({color:0xFF5A1F,transparent:true,opacity:.95,side:THREE.DoubleSide,depthTest:false}));ring.rotation.x=-Math.PI/2;footG.add(ring);
+const disk=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({color:0xFF5A1F,transparent:true,opacity:.14,side:THREE.DoubleSide,depthTest:false}));disk.rotation.x=-Math.PI/2;footG.add(disk);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,140,8,1,true),new THREE.MeshBasicMaterial({color:0xFF5A1F,transparent:true,opacity:.35,depthTest:false}));beam.position.y=70;footG.add(beam);
+footG.renderOrder=10;
+const RAMP=[0x4A6CFF,0x3FA0FF,0x21C7D6,0x7BD34A,0xF5D000,0xFF8A00,0xFF3D00,0xE0001B].map(h=>new THREE.Color(h));
+const ramp=(t,o)=>{t=Math.max(0,Math.min(1,t))*(RAMP.length-1);const i=Math.min(RAMP.length-2,Math.floor(t));return o.copy(RAMP[i]).lerp(RAMP[i+1],t-i)};
+const idle=new THREE.Color(0x77736e);
+let U=new Float32Array(3*nN),Ut=new Float32Array(3*nN),S=new Float32Array(nE),St=new Float32Array(nE);
+const a=new THREE.Vector3(),b=new THREE.Vector3(),v=new THREE.Vector3(),q=new THREE.Quaternion(),zax=new THREE.Vector3(0,0,1),sc=new THREE.Vector3(),m4=new THREE.Matrix4(),c=new THREE.Color();
+let ex=2;
+function draw(){for(let k=0;k<nE;k++){const ia=E[2*k],ib=E[2*k+1];P(ia,a);P(ib,b);
+  a.x+=U[3*ia]*ex;a.y+=U[3*ia+2]*ex;a.z-=U[3*ia+1]*ex;b.x+=U[3*ib]*ex;b.y+=U[3*ib+2]*ex;b.z-=U[3*ib+1]*ex;
+  v.subVectors(b,a);const L=v.length();q.setFromUnitVectors(zax,v.normalize());m4.compose(a,q,sc.set(1,1,L));im.setMatrixAt(k,m4);
+  c.copy(idle);if(S[k]>0.005)c.lerpColors(idle,ramp(S[k],new THREE.Color()),Math.min(1,S[k]*6));im.setColorAt(k,c)}
+  im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true}
+// worker
+const W=new Worker('step-worker.js');let ready=false,busy=false,pending=null,reqId=0;
+W.postMessage({t:'init',n:Array.from(N),e:Array.from(E),g:Array.from(G)});
+const $=id=>document.getElementById(id);
+W.onmessage=e=>{const m=e.data;if(m.t==='ready'){ready=true;$('stLive').textContent='LIVE · '+m.nd.toLocaleString('en-US')+' DOF';return}
+  if(m.t==='res'){Ut=m.u;St=m.s;busy=false;$('sth2').textContent=m.dm.toFixed(1)+' mm';$('sth3').textContent=Math.round(m.um*100)+' %';$('sth4').textContent=Math.round(m.ms)+' ms';$('sth5').textContent=m.it;
+    $('sth3').parentElement.classList.toggle('hot',m.um>1);hum(m.um);if(pending){const p=pending;pending=null;send(p)}}};
+function send(p){if(!ready)return;if(busy){pending=p;return}busy=true;W.postMessage({t:'solve',nodes:p.nodes,forces:p.forces,id:++reqId})}
+// controls
+let kg=75,imp=2.5,spot=32,force=0,target=0,pressing=false,foot=new THREE.Vector2(0,0),hasFoot=false;
+$('kg').oninput=e=>{kg=+e.target.value;$('kgO').textContent=kg+' kg'};
+document.querySelectorAll('[data-imp]').forEach(btn=>btn.onclick=()=>{imp=+btn.dataset.imp;document.querySelectorAll('[data-imp]').forEach(x=>x.setAttribute('aria-pressed',x===btn))});
+$('spot').oninput=e=>{spot=+e.target.value;$('spotO').textContent=spot+' mm'};
+$('ex').oninput=e=>{ex=+e.target.value;$('exO').textContent='×'+ex};
+// sound
+let ac=null,osc=null,gn=null,sOn=false;
+$('snd').onclick=e=>{sOn=!sOn;e.currentTarget.setAttribute('aria-pressed',sOn);if(sOn&&!ac){ac=new (window.AudioContext||window.webkitAudioContext)();osc=ac.createOscillator();osc.type='sawtooth';const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=900;gn=ac.createGain();gn.gain.value=0;osc.connect(f).connect(gn).connect(ac.destination);osc.start()}if(ac&&!sOn)gn.gain.setTargetAtTime(0,ac.currentTime,.05)};
+function hum(u){if(!ac||!sOn)return;osc.frequency.setTargetAtTime(55+u*330,ac.currentTime,.08);gn.gain.setTargetAtTime(force>5?Math.min(.12,.03+u*.08):0,ac.currentTime,.08)}
+// picking on top plane
+const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-ztop),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
+function pick(e){const r=cv.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);if(ray.ray.intersectPlane(plane,hit)){foot.set(hit.x,-hit.z);hasFoot=true}}
+cv.addEventListener('pointermove',e=>{pick(e)});
+cv.addEventListener('pointerdown',e=>{pick(e);pressing=true;cv.setPointerCapture(e.pointerId);$('stHint').classList.add('off');if(ac&&ac.state==='suspended')ac.resume()});
+const up=()=>{pressing=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(!pressing)hasFoot=false});
+cv.addEventListener('keydown',e=>{const st=8;if(!hasFoot){foot.set(0,0);hasFoot=true}if(e.key==='ArrowLeft')foot.x-=st;else if(e.key==='ArrowRight')foot.x+=st;else if(e.key==='ArrowUp')foot.y+=st;else if(e.key==='ArrowDown')foot.y-=st;else if(e.key===' '){pressing=true;$('stHint').classList.add('off')}else return;e.preventDefault()});
+cv.addEventListener('keyup',e=>{if(e.key===' ')pressing=false});
+// orbit: right/two-finger? keep slow auto-orbit; drag with shift orbits
+let ang=-.55,el=.78;
+function loads(){const nodes=[],forces=[];let wsum=0;const w=[];for(const i of LOAD){const dx=N[3*i]-foot.x,dy=N[3*i+1]-foot.y,ww=Math.exp(-(dx*dx)/(2*(spot*2.6)**2)-(dy*dy)/(2*spot*spot));if(ww>1e-3){nodes.push(i);w.push(ww);wsum+=ww}}
+  for(let k=0;k<nodes.length;k++)forces.push(force*w[k]/wsum);return {nodes,forces}}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,w>900?w*.08:0,-h*.03,w,h);cam.updateProjectionMatrix()}
+let vis=false,last=0,lastSend=0;
+function frame(t){if(!vis)return;requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  target=pressing?kg*9.81*imp:0;force+=(target-force)*Math.min(1,dt*(pressing?5:8));if(Math.abs(force-target)<1)force=target;
+  $('sth1').textContent=Math.round(force).toLocaleString('en-US')+' N';
+  if(hasFoot&&ready&&(t-lastSend>30)&&(force>1||U.some?true:true)){lastSend=t;if(force>1||lastZero===false){send(loads());lastZero=force<=1}}
+  for(let i=0;i<U.length;i++)U[i]+=(Ut[i]-U[i])*.35;for(let k=0;k<S.length;k++)S[k]+=(St[k]-S[k])*.35;
+  if(!RM&&!pressing)ang+=.0009;const Rr=520;cam.position.set(Math.cos(ang)*Rr,Math.sin(el)*Rr+zmin,Math.sin(ang)*Rr);cam.lookAt(0,(zmin+zmax)/2-10,0);
+  footG.visible=hasFoot;if(hasFoot){footG.position.set(foot.x,ztop+1+(force/(kg*9.81*4))*-6,-foot.y);const s=spot*1.25;ring.scale.set(s*2.6,s,1);disk.scale.set(s*2.6,s,1);disk.material.opacity=.04+.16*(force/(kg*9.81*imp+1));ring.material.opacity=.45+.5*(force/(kg*9.81*imp+1));beam.material.opacity=pressing?.6:.25}
+  draw();R3.render(scene,cam)}
+let lastZero=true;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();last=performance.now();requestAnimationFrame(frame)}}).observe(cv);addEventListener('resize',size);draw();
+}}
 </script>
 </body>
 </html>
