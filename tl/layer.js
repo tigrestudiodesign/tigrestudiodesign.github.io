@@ -512,6 +512,20 @@
     var probe = d.createElement('span');
     probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0';
     d.body.appendChild(probe);
+    /* hyphenated words (FOUR-BAR, HP-03, 2-PAGE) must not break at the hyphen inside big headings */
+    d.querySelectorAll('h1,h2,h3').forEach(function (h) {
+      if (h.closest('.tl-rail,.tl-ix,svg')) return;
+      var w = d.createTreeWalker(h, NodeFilter.SHOW_TEXT), n, list = [];
+      while ((n = w.nextNode())) if (/\S-\S/.test(n.data)) list.push(n);
+      list.forEach(function (t) {
+        var f = d.createDocumentFragment();
+        t.data.split(/(\S*\S-\S\S*)/).forEach(function (part, i) {
+          if (!part) return;
+          if (i % 2) { var sp = d.createElement('span'); sp.style.whiteSpace = 'nowrap'; sp.textContent = part; f.appendChild(sp); } else f.appendChild(d.createTextNode(part));
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+    });
     function fit() {
       d.querySelectorAll('h1,h2,.big,.lead').forEach(function (e) {
         if (e.closest('.tl-rail,.tl-mood,svg')) return;
