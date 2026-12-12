@@ -1,7 +1,7 @@
 # Daily improvement runbook (Tigre Studio portfolio)
 
 Layout (Dec 4 2026): `/` is the Tigre Field home (`index.html`, cases at `#/work/<slug>`); the full portfolio is `full/index.html` (all pages are JS templates routed by `#hash`, paths `../img/`); case studies live in their own folders (`pantera/`, `city-shells/`, `ohm/`, ...). Images in `img/`, PDFs in `downloads/`.
-Live: https://tigrestudiodesign.github.io/ · Mirror: claude.ai artifact `847d3d62-0b4d-4884-8882-b925a16c168e` (shared "public", title "Henry Ortega · Portfolio").
+Live: https://tigrestudio.co/ · Mirror: claude.ai artifact `847d3d62-0b4d-4884-8882-b925a16c168e` (shared "public", title "Henry Ortega · Portfolio").
 
 ## House style (Henry's rules)
 - Headers in ALL CAPS. Peter Tarka feel: technical but fun, hot orange accent (#FF5A1F), technical micro-type, grid backdrops, knurled hardware.
@@ -38,4 +38,4 @@ Live: https://tigrestudiodesign.github.io/ · Mirror: claude.ai artifact `847d3d
 Henry runs `tools/local-ai/tigre_local_review.py` on his Mac mini (Ollama, qwen3.5:9b). It writes one markdown review per page to `LaCie/LOCAL-AI/INBOX/site-review/<date>/` plus `00-SUMMARY.md`. When he attaches those notes and says "apply the local review": treat each note as a lead, never as fact. Verify every claim on the real page (screenshots), reject invented facts or anything against the house rules, apply what holds, and log each applied fix in data/improve-log.json with "(from local review)" in the change text.
 
 ## LIVE ADDRESS (Henry, Dec 12 2026)
-The site is served at https://tigrestudio.co (Cloudflare DNS -> GitHub Pages). The file `CNAME` at the repo root holds `tigrestudio.co`: never delete, rename or empty it, or the live address breaks. Every push to `main` deploys to tigrestudio.co automatically; tigrestudiodesign.github.io redirects there.
+The site is served at https://tigrestudio.co (Cloudflare DNS -> GitHub Pages). The file `CNAME` at the repo root holds `tigrestudio.co`: never delete, rename or empty it, or the live address breaks. Every push to `main` deploys to tigrestudio.co automatically; tigrestudio.co redirects there.

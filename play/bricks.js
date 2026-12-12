@@ -165,7 +165,7 @@ function builder(root){
   // share
   function enc(){return sc.bricks.map(function(b){return [b.x,b.y,b.z,b.w,b.d,PAL.indexOf(b.c)].map(function(v){return v.toString(36)}).join('')}).join('.')}
   $('.bshare').onclick=function(){var u=location.origin+location.pathname+'#build='+enc();try{history.replaceState(null,'','#build='+enc())}catch(e){}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){flash('Link copied. Send it to ortegatohenry@gmail.com')},function(){flash(u)});else flash(u)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){flash('Link copied. Send it to me at tigrestudio.co/contact')},function(){flash(u)});else flash(u)};
   var m=location.hash.match(/#build=([0-9a-z.]+)/);if(m){m[1].split('.').forEach(function(s){if(s.length<6)return;var v=s.split('').map(function(ch){return parseInt(ch,36)});sc.bricks.push({id:nid++,x:v[0],y:v[1],z:v[2],w:v[3],d:v[4],c:PAL[v[5]]||'red'})});flash('Someone built this for you.')}
   else{PRE.tiger().forEach(function(b){b.id=nid++;sc.bricks.push(b)});flash('A tiger cub, built from '+sc.bricks.length+' bricks. Your turn.')}
   sc.draw();upd();

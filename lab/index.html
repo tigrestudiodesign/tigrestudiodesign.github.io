@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pattern + Tooling Lab · Henry Ortega · Tigre Studio</title>
 <meta name="description" content="Henry Ortega's footwear engineering lab: two study programs he built for himself, one for bottom tooling and one for upper pattern engineering, with interactive explainers and his PANTERA pattern case study.">
-<link rel="canonical" href="https://tigrestudiodesign.github.io/lab/">
+<link rel="canonical" href="//tigrestudio.co/lab/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tigrestudiodesign.github.io/lab/">
+<meta property="og:url" content="https://tigrestudio.co/lab/">
 <meta property="og:title" content="Pattern + Tooling Lab · Henry Ortega">
 <meta property="og:description" content="Sketch to pattern to tooling: the footwear engineering programs I built for myself, and the work they produce.">
-<meta property="og:image" content="https://tigrestudiodesign.github.io/pantera/img/og-card.jpg">
+<meta property="og:image" content="https://tigrestudio.co/pantera/img/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -229,7 +229,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
   <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega</a>
   <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#primer">Words</a><a href="#play">Play</a><a href="#flat3d">3D</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode">Paper / Ink</button>
-  <a class="cta" href="tel:+19712170821">Call 971.217.0821</a>
+  <a class="cta" href="#contact">Contact</a>
  </div>
 </header>
 
@@ -522,11 +522,10 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
   <h2>Let's talk<br>pattern<em>+</em>tooling</h2>
   <p>I am looking for a footwear design, development or engineering role where pattern and tooling knowledge counts. A 15-minute call is all it takes: weekdays 1–4 PM Pacific, and I can start in 1–2 weeks.</p>
   <div class="row">
-   <a class="btn pri" href="tel:+19712170821">Call 971.217.0821</a>
-   <a class="btn" href="mailto:ortegatohenry@gmail.com">ortegatohenry@gmail.com</a>
    <a class="btn" href="https://www.linkedin.com/in/henryortega" target="_blank" rel="noopener">LinkedIn ↗</a>
    <a class="btn" href="../hire/#fw">Footwear portfolio →</a>
   </div>
+  <div data-tcontact style="margin-top:28px"></div>
   <p class="fine">Henry Mauricio Ortega · Tigre Studio · Beaverton, OR · English / Español · Study sites and source material are private. Explainers are simplified for illustration.</p>
  </div>
 </section>
@@ -1095,6 +1094,7 @@ if(bbox)lazy(bbox,async()=>{const {THREE,OrbitControls,GLTFLoader,MeshoptDecoder
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!RM){o.disconnect();setTimeout(()=>{stop=tween(0,1,1800,v=>{grow=v;setFoam()})},600)}},{threshold:.6}).observe(bbox);
  r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)})});
 </script>
-<script src="/tl/layer.js?v=22" defer></script>
+<script src="/tl/layer.js?v=23" defer></script>
+<script src="../contact/contact.js?v=2" defer></script>
 </body>
 </html>

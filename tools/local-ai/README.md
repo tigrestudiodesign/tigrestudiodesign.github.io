@@ -14,7 +14,7 @@ The local model reads only text, which makes it cheap. Claude is still the one t
 
 ```bash
 # one time: get the script
-curl -O https://tigrestudiodesign.github.io/tools/local-ai/tigre_local_review.py
+curl -O https://tigrestudio.co/tools/local-ai/tigre_local_review.py
 
 # make sure Ollama is open (menu-bar llama icon), then:
 python3 tigre_local_review.py --list                    # see the 28 pages

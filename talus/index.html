@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TALUS HP-01 · Women's wet-rock trail runner · Henry Ortega · Tigre Studio</title>
 <meta name="description" content="TALUS HP-01: an unofficial advanced R&amp;D concept for a women's wet-rock trail runner, designed and developed by Henry Ortega from the last up: running geometry, upper pattern, CMF, traction and tooling.">
-<link rel="canonical" href="https://tigrestudiodesign.github.io/talus/">
+<link rel="canonical" href="//tigrestudio.co/talus/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TALUS HP-01 · Henry Ortega">
 <meta property="og:description" content="A women's wet-rock trail runner, built from the last up: rocker, pattern, CMF, traction and tooling.">
-<meta property="og:image" content="https://tigrestudiodesign.github.io/talus/img/og_lab.jpg">
+<meta property="og:image" content="https://tigrestudio.co/talus/img/og_lab.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -434,7 +434,8 @@ for x, y, p in G['lugs']:
 <section class="contact" id="contact"><div class="wrap">
  <h2>Let's talk<br>trail<em>.</em></h2>
  <p>TALUS is how I like to work: start from the runner and the last, make the geometry parametric, document it like it's going to a factory tomorrow, and keep it fun. Sixteen and a half years in Nike footwear, three of them on the factory floor in Taiwan, and since August, two self-built schools in pattern engineering and tooling.</p>
- <div class="row"><a class="btn pri" href="tel:+19712170821">Call 971.217.0821</a><a class="btn" href="mailto:ortegatohenry@gmail.com">ortegatohenry@gmail.com</a><a class="btn" href="../lab/">Pattern + Tooling Lab →</a><a class="btn" href="../hire/#fw">Footwear portfolio →</a></div>
+ <div class="row"><a class="btn" href="../lab/">Pattern + Tooling Lab →</a><a class="btn" href="../hire/#fw">Footwear portfolio →</a></div>
+ <div data-tcontact style="margin-top:28px"></div>
  <p class="fine">Henry Mauricio Ortega · Tigre Studio · Beaverton, OR · Unofficial concept; not affiliated with or endorsed by Brooks Running. Renders from Henry's own parametric model.</p>
 </div></section>
 </main>
@@ -607,6 +608,7 @@ cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('point
 document.querySelectorAll('.tlb').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));show(3);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/1600);set(.5+.35*Math.sin(k*Math.PI*2)*(1-k));if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)})();
 </script><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#films video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})</script>
-<script src="/tl/layer.js?v=22" defer></script>
+<script src="/tl/layer.js?v=23" defer></script>
+<script src="../contact/contact.js?v=2" defer></script>
 </body>
 </html>

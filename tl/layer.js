@@ -221,7 +221,7 @@
       rail.innerHTML = '<div class="tl-k"><b>' + String(idx + 1).padStart(2, '0') + '</b> / ' + String(P.length).padStart(2, '0') + ' · TIGRE STUDIO · HENRY ORTEGA</div>' +
         '<div class="tl-dots">' + dots + '</div>' +
         '<div class="tl-row">' + card(pv, 'tl-prev', 'PREVIOUS') + card(nx, 'tl-next', 'NEXT PROJECT') + '</div>' +
-        '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="#" class="tl-foot-ix">INDEX · ALL ' + String(P.length).padStart(2, '0') + ' PROJECTS</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="mailto:ortegatohenry@gmail.com">ORTEGATOHENRY@GMAIL.COM</a></div>';
+        '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="#" class="tl-foot-ix">INDEX · ALL ' + String(P.length).padStart(2, '0') + ' PROJECTS</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="' + BASE + 'contact/">CONTACT →</a></div>';
       body.appendChild(rail);
     }
 
