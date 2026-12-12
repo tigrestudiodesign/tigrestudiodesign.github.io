@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MacCrystal · Crystallon V3 on the Mac · TIGRE · Henry Ortega</title>
+<meta name="description" content="An unofficial Mac port of the open-source CrystallonV3 lattice plugin for Grasshopper: no changes to its code, 11 bug fixes, 4 programs rebuilt for Apple Silicon, and 10 lattice types tested on one midsole.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MacCrystal · Crystallon V3 on the Mac · Tigre Studio">
+<meta property="og:description" content="An open-source lattice plugin brought to Rhino 9 for Mac. 43 components, 0 code changes, 10 lattices on one midsole.">
+<meta property="og:image" content="https://tigrestudiodesign.github.io/maccrystal/img/og.jpg">
+<meta property="og:url" content="https://tigrestudiodesign.github.io/maccrystal/">
+<link rel="canonical" href="https://tigrestudiodesign.github.io/maccrystal/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cpath d='M4 9c8-4 16 4 24 0M4 16c8-4 16 4 24 0M4 23c8-4 16 4 24 0' stroke='%23FF3D00' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+:root{--hot:#FF3D00;--ease:cubic-bezier(.16,1,.3,1);
+  --disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,3.2vw,48px);--gut:24px}
+:root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--scrim:rgba(11,11,12,.94);--card:#121214;--hot-ink:#FF5A26;--ok:#4CC37A;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--scrim:rgba(242,238,230,.95);--card:#E9E4DA;--hot-ink:#B02C00;--ok:#1F7A44;color-scheme:light}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--scrim:rgba(11,11,12,.94);--card:#121214;--hot-ink:#FF5A26;--ok:#4CC37A;color-scheme:dark}
+:root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--scrim:rgba(242,238,230,.95);--card:#E9E4DA;--hot-ink:#B02C00;--ok:#1F7A44;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);color:var(--ink);scroll-padding-top:80px}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--hot);color:#0B0B0C}
+a{color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}.hot{color:var(--hot-ink)}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--hot);color:#0B0B0C;padding:12px 16px;text-decoration:none;font:700 12px/1 var(--mono)}.skip:focus{top:12px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:16px var(--pad);background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.02em;flex:none}
+.brand svg{width:26px;height:26px;transition:transform .7s var(--ease)}.brand:hover svg{transform:rotate(90deg)}
+.brand small{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--scrim)}
+.nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
+.knurl{position:relative;width:64px;height:34px;flex:none;border:1px solid var(--line);border-radius:17px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 4px),var(--card)}
+.knurl::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);box-shadow:inset 0 0 0 1px #000,0 2px 4px #0008;transition:transform .45s var(--ease),background .3s}
+:root.is-dark .knurl::after{transform:translateX(30px);background:radial-gradient(circle at 35% 30%,#ffb08f,#FF3D00 55%,#9a2400)}
+.knurl:hover{border-color:var(--hot)}
+@media(max-width:860px){.nav{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ MACCRYSTAL</small></a>
+  <nav class="nav" aria-label="Sections"><a href="#why"><b>01</b>Why</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>10 Lattices</a><a href="#fea"><b>05</b>FEA</a><a href="#credit"><b>06</b>Credit</a></nav>
+  <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
+</header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 0 40px;overflow:hidden;background:#08080a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.1) 30%,rgba(8,8,10,.92) 88%)}
+.hero .wrap{position:relative;z-index:2;color:#F2EEE6}
+.hero h1{font-size:clamp(64px,12vw,200px);line-height:.86;margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:#FF5A26}
+.lede{max-width:44ch;font-size:clamp(18px,1.6vw,23px);line-height:1.38}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,60px);margin-top:34px;border-top:1px solid #ffffff2a;padding-top:18px}
+.stat b{display:block;font:400 clamp(44px,5vw,76px)/.9 var(--disp)}
+.stat b.h{color:#FF5A26}
+.stat span{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;gap:8px;align-items:center;font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}
+.tag b{color:#FF5A26;border:1px solid #FF5A26;padding:4px 6px}
+</style>
+<main id="content" tabindex="-1">
+<section class="hero" aria-labelledby="h1">
+  <img src="img/ALL10_lowangle_dark.webp" alt="Ten lattice midsoles in ten colours, seen from a low angle on black" fetchpriority="high">
+  <div class="wrap">
+    <div class="tagrow"><span class="tag"><b>CD</b>Computational · Open-source tooling · Rhino 9 for Mac · 2026</span></div>
+    <h1 id="h1">MAC<em>CRYSTAL</em></h1>
+    <p class="lede">Crystallon V3 is an open-source lattice toolkit for Grasshopper, built for Windows. I brought it to Rhino 9 on my Mac without changing a line of its code, fixed what I found on the way, and filled one midsole with ten different lattices to prove it works.</p>
+    <div class="stats">
+      <div class="stat"><b>43</b><span>components on Mac</span></div>
+      <div class="stat"><b class="h">0</b><span>lines of CV3 changed for Mac</span></div>
+      <div class="stat"><b>11</b><span>bugs found + fixed</span></div>
+      <div class="stat"><b>10/10</b><span>lattices pass the hole check</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(72px,9vw,140px) 0 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--gut);align-items:end;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:32px}
+.sh .n{font:700 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink)}
+.sh h2{font-size:clamp(44px,6.4vw,104px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px)}
+.copy p{margin-bottom:14px;max-width:62ch}
+.copy b{font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);padding:22px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink)}
+.flow div{padding:18px;border-right:1px solid var(--line)}.flow div:last-child{border-right:0}
+.flow i{font:700 11px/1 var(--mono);font-style:normal;color:var(--hot-ink);letter-spacing:.1em}
+.flow h3{font-size:30px;margin:10px 0 8px}
+.flow p{font-size:14.5px;color:var(--muted)}
+pre{margin:0;background:var(--card);border:1px solid var(--line);padding:16px;font:500 12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+table{width:100%;border-collapse:collapse;font:500 13px/1.45 var(--mono)}
+th{text-align:left;font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}.ok{color:var(--ok);font-weight:700}
+@media(max-width:860px){.sh,.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2){border-right:0}.flow div{border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec" id="why"><div class="wrap">
+  <div class="sh"><span class="n">01 · Why</span><h2>A Windows tool, a Mac designer</h2></div>
+  <div class="two">
+    <div class="copy">
+      <p>In the ControlMad parametric design master, Crystallon's author, <b>Aaron Porterfield</b>, taught a week on lattices with the brand-new V3. It is open source (MIT), and it only shipped for Windows.</p>
+      <p>I design on a Mac. So the question was simple: <b>what actually stops it?</b> Not a guess, an audit.</p>
+    </div>
+    <div class="card copy">
+      <p class="mono hot" style="margin-bottom:10px">The audit · 43 scripts read</p>
+      <table><thead><tr><th>Looked for</th><th>Found</th></tr></thead><tbody>
+        <tr><td>Windows UI, DllImport, registry, C:\ paths</td><td class="ok">None</td></tr>
+        <tr><td>How tools are found</td><td>By file name, a cross-platform API</td></tr>
+        <tr><td>Windows programs in CV3/bin</td><td class="hot">4 · TetGen, MMG ×2, BFF</td></tr>
+      </tbody></table>
+      <p style="margin-top:14px">38 of 43 components already ran on a Mac. The other five only needed their programs.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="port"><div class="wrap">
+  <div class="sh"><span class="n">02 · The port</span><h2>Same names, native code</h2></div>
+  <div class="flow">
+    <div><i>A</i><h3>Audit</h3><p>Pull the C# out of every cluster and search it for anything Windows-only.</p></div>
+    <div><i>B</i><h3>Build</h3><p>Compile TetGen 1.6, MMG 5.6 and BFF from their official sources for Apple Silicon.</p></div>
+    <div><i>C</i><h3>Trick</h3><p>Save them as <code>tetgen.exe</code> and friends. macOS ignores the extension, the scripts find them unchanged.</p></div>
+    <div><i>D</i><h3>Install</h3><p>One double-click installer: finds Grasshopper, backs up, copies, builds, signs, smoke-tests.</p></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div class="copy"><p>The first real run on my Mac mini failed: current CMake refuses MMG's old build file. One flag fixed it, and both class workflows then ran <b>8 of 8</b> with native TetGen and MMG.</p></div>
+    <pre>cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -S mmg -B b-mmg \
+      -DCMAKE_BUILD_TYPE=Release -DUSE_SCOTCH=OFF
+cmake --build b-mmg --target mmgs mmg3d
+cp b-mmg/bin/mmgs_O3 "$BIN/mmgs_O3.exe"   # same name, Mac binary
+codesign --force -s - "$BIN/mmgs_O3.exe"  # Apple Silicon</pre>
+  </div>
+</div></section>
+
+<section class="sec" id="fix"><div class="wrap">
+  <div class="sh"><span class="n">03 · Fix</span><h2>Test everything, by the numbers</h2></div>
+  <div class="two">
+    <div class="copy">
+      <p>Before porting, I tested all 43 components on Windows and checked each result with numbers: closed cells, volumes that add up, convexity, flatness. <b>40 of 43 worked.</b></p>
+      <p>The biggest lesson: a Grasshopper cluster hides the errors of the script inside it. A component that doesn't compile just shows nothing. Every fix was an exact text patch, then all 43 scripts were compiled against Rhino 9: <b>0 errors</b>.</p>
+    </div>
+    <table><thead><tr><th>Component</th><th>What was wrong</th></tr></thead><tbody>
+      <tr><td>Graded Prism Fill</td><td>Did not compile, so it output nothing</td></tr>
+      <tr><td>Graded Cell Fill</td><td>Blended cells came out spiky: the bundled TetGen ignores weights</td></tr>
+      <tr><td>Graded Cell Morph</td><td>Same, plus trimmed cells lost their cap</td></tr>
+      <tr><td>Fill Geometry</td><td>Cells only touching the mesh counted as inside</td></tr>
+      <tr><td>Alpha Lattice</td><td>Up to 4× too many struts</td></tr>
+      <tr><td>38 components</td><td>Errors now show on the canvas</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<style>
+.lat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gut);align-items:start}
+.stage{position:relative;background:#08080a;border:1px solid var(--line);aspect-ratio:16/9;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.views{position:absolute;left:10px;bottom:10px;display:flex;gap:4px}
+.views button,.picker button{font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:36px;padding:0 12px;border:1px solid #ffffff33;background:#0B0B0Ccc;color:#F2EEE6;cursor:pointer}
+.views button[aria-pressed=true]{background:#FF3D00;color:#0B0B0C;border-color:#FF3D00}
+.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:16px}
+.picker button{background:var(--card);color:var(--ink);border-color:var(--line);display:flex;align-items:center;gap:6px;justify-content:center;min-height:44px}
+.picker button i{width:10px;height:10px;border-radius:50%;flex:none}
+.picker button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--hot)}
+.info h3{font-size:clamp(34px,3.4vw,52px);margin:6px 0 10px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0;font:500 13px/1.4 var(--mono)}
+.info dt{color:var(--muted);text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;padding-top:2px}
+.info dd{margin:0}
+.pass{display:inline-block;margin-top:14px;font:700 11px/1 var(--mono);letter-spacing:.1em;background:var(--ok);color:#0B0B0C;padding:6px 8px}
+.wide{margin-top:var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.wide img{width:100%;display:block;border:1px solid var(--line)}
+.wide p{margin-top:8px}
+@media(max-width:860px){.lat,.wide{grid-template-columns:1fr}.picker{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<section class="sec" id="lattices"><div class="wrap">
+  <div class="sh"><span class="n">04 · Proof</span><h2>Ten lattices, one midsole</h2></div>
+  <p class="copy" style="max-width:70ch;margin-bottom:26px">The same pressure-graded midsole from the class slide, filled ten different ways: seven on tetrahedral cells from the native Mac TetGen, three on regular grids. Every one is checked the same way: <b>one connected piece, no loose ends, and no empty pocket bigger than 6.5 mm</b> anywhere inside.</p>
+  <div class="lat">
+    <div>
+      <div class="picker" id="picker" role="group" aria-label="Choose a lattice"></div>
+      <figure class="stage" style="margin:0"><img id="shot" src="img/L10_kelvin-foam_core_dark.webp" alt=""><div class="views" role="group" aria-label="Choose a view"><button type="button" data-v="core_dark" aria-pressed="true">Core</button><button type="button" data-v="hero_light" aria-pressed="false">Hero</button><button type="button" data-v="macro_dark" aria-pressed="false">Macro</button></div></figure>
+    </div>
+    <div class="info card" aria-live="polite">
+      <p class="mono hot" id="iN">L10</p>
+      <h3 id="iT">Kelvin foam</h3>
+      <p id="iD"></p>
+      <dl><dt>Cells</dt><dd id="iC"></dd><dt>Struts + skin</dt><dd id="iS"></dd><dt>Biggest pocket</dt><dd id="iG"></dd></dl>
+      <span class="pass">PASS · 1 piece · 0 loose ends</span>
+    </div>
+  </div>
+  <div class="wide">
+    <figure style="margin:0"><img src="img/ALL10_catalogue_light.webp" alt="All ten lattices in two rows on a light background" loading="lazy"><figcaption class="mono muted"><p>All ten · same midsole · light</p></figcaption></figure>
+    <figure style="margin:0"><img src="img/ALL10_flatlay_dark.webp" alt="All ten lattices from above on black" loading="lazy"><figcaption class="mono muted"><p>Flat lay · Rhino viewport captures, Rendered mode</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec" id="fea"><div class="wrap">
+  <div class="sh"><span class="n">05 · Analyse</span><h2>Open-source FEA, on a Mac</h2></div>
+  <div class="two">
+    <div class="copy">
+      <p>Karamba3D isn't on my Mac, so I solved the lattice with <b>CalculiX</b>, an open-source solver installed with Homebrew. A small script turns every strut into a beam, fixes the ground nodes, loads the top with the measured foot pressure from class, solves and colours each strut by how hard it works.</p>
+      <p>A Kelvin lattice in the slide: <b>1,349 beams solved in half a second</b>. A few struts at the load peaks run hot, which is exactly what graded cells are for.</p>
+      <p class="mono muted">Material and allowable stress are teaching assumptions, not a spec.</p>
+    </div>
+    <table><thead><tr><th>Measure</th><th class="r">Value</th></tr></thead><tbody>
+      <tr><td>Beams · nodes</td><td class="r">1,349 · 1,229</td></tr>
+      <tr><td>Solve time</td><td class="r ok">0.5 s</td></tr>
+      <tr><td>Max displacement</td><td class="r">16.7 mm</td></tr>
+      <tr><td>Hottest strut</td><td class="r">104 % of assumed limit</td></tr>
+      <tr><td>90 % of struts below</td><td class="r">36 % utilisation</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="sec" id="credit"><div class="wrap">
+  <div class="sh"><span class="n">06 · Credit</span><h2>His tool, my port</h2></div>
+  <div class="two">
+    <div class="copy">
+      <p><b>CrystallonV3 is Aaron Porterfield's work</b> (fequalsf, MIT License). Every component, cell and idea on this page comes from his toolkit. MacCrystal is an unofficial port, and I've shared it with him first, to fold into the official project if he wants it.</p>
+      <p>I'm a designer still learning this world, and this was the most fun I've had in Grasshopper: reading someone else's tool closely enough to carry it to a new platform.</p>
+    </div>
+    <div class="card">
+      <p class="mono hot" style="margin-bottom:10px">What I did</p>
+      <p>Code audit, testing and the 11 fixes, the macOS build script and installer, the CalculiX example, the 10-lattice study and its check, documentation. Built with Claude.</p>
+      <p class="mono muted" style="margin-top:16px">Tools · Rhino 9 · Grasshopper · Crystallon V3 · C# · Homebrew · CMake · TetGen · MMG · BFF · CalculiX</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer style="margin-top:120px;border-top:1px solid var(--line);padding:30px 0 40px"><div class="wrap mono muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span>Tigre Studio · Henry Ortega · 2026</span><span>CrystallonV3 © 2026 fequalsf (Aaron Porterfield) · MIT</span><a href="../#/work">All work →</a></div></footer>
+
+<script>
+{
+const R=document.documentElement,tb=document.getElementById('theme');
+const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const sync=()=>{R.classList.toggle('is-dark',eff()==='dark');tb.setAttribute('aria-label',eff()==='dark'?'Switch to light mode':'Switch to dark mode')};sync();
+tb.addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';sync();try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}});
+const L=[
+ ['L01','dual-foam','Dual foam','#FF3B30','tet · mode 0','13,460 + 4,646','6.01 mm','Joins neighbouring cell centres across their shared face. Long, open struts: the softest, most foam-like tet lattice.'],
+ ['L02','primal-truss','Primal truss','#FF9500','tet · mode 1','3,799 + 5,379','3.75 mm','The tetrahedra\u2019s own edges as struts. Fully triangulated, so the stiffest pattern.'],
+ ['L03','centre-vertex-star','Centre → vertex star','#FFCC00','tet · mode 2','21,852 + 10,774','2.99 mm','Each cell centre joined to its four corners: a star in every tet that locks into its neighbours.'],
+ ['L04','centre-edgemid-star','Centre → edge-mid star','#34C759','tet · mode 3','32,782 + 10,778','4.69 mm','Each cell centre joined to its six edge midpoints. Denser star, well connected.'],
+ ['L05','face-face','Face → face','#00C7BE','tet · mode 4','33,124 + 4,638','5.11 mm','Face centres joined to each other: a small tetrahedron inside every cell, linked across faces.'],
+ ['L06','face-edgemid','Face → edge-mid','#32ADE6','tet · mode 5','27,423 + 10,758','4.57 mm','Face centres joined to the midpoints of their own edges. Many short struts, very even support.'],
+ ['L07','octet','Octet','#007AFF','tet · mode 6','27,415 + 10,766','3.79 mm','Edge midpoints joined together: an octahedron in every tet. Short struts, stiff and even in every direction.'],
+ ['L08','bcc-grid','BCC grid','#5856D6','6 mm box grid · mode 2','14,644 + 11,435','2.24 mm','The classic body-centred cubic lattice on a regular grid, trimmed and pulled onto the midsole.'],
+ ['L09','honeycomb','Honeycomb','#AF52DE','hex prism grid · mode 1','10,966 + 7,716','2.84 mm','Hexagonal prism cells: vertical honeycomb walls of struts, stiff up and down, softer sideways.'],
+ ['L10','kelvin-foam','Kelvin foam','#FF2D55','truncated octahedra · mode 1','37,264 + 29,727','2.92 mm','Space-filling truncated octahedra: an even, bending-dominated foam, soft and springy.']];
+let cur=9,view='core_dark';
+const P=document.getElementById('picker'),img=document.getElementById('shot');
+P.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}"><i style="background:${l[3]}"></i>${l[0]}</button>`).join('');
+const $=id=>document.getElementById(id);
+function show(){const l=L[cur];img.src=`img/${l[0]}_${l[1]}_${view}.webp`;img.alt=`${l[2]} lattice in the midsole, ${view.split('_')[0]} view`;
+ $('iN').textContent=l[0];$('iT').textContent=l[2];$('iD').textContent=l[7];$('iC').textContent=l[4];$('iS').textContent=l[5];$('iG').textContent=l[6]+' (limit 6.5 mm)';
+ P.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+ document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view))}
+P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;show()});
+document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;show()});
+show();
+}
+</script>
+</body>
+</html>
