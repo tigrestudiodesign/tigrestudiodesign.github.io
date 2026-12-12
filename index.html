@@ -371,7 +371,7 @@ body.is-404 .home,body.is-404 .case{display:none}
     </div>
   </section>
 <style>
-.defn{position:relative;min-height:max(100svh,760px);overflow:hidden;background:var(--ground,#0b0b0c);border-top:1px solid var(--line,#2a2a2c);border-bottom:1px solid var(--line,#2a2a2c);isolation:isolate}
+.defn{position:relative;min-height:max(112svh,940px);overflow:hidden;background:var(--ground,#0b0b0c);border-top:1px solid var(--line,#2a2a2c);border-bottom:1px solid var(--line,#2a2a2c);isolation:isolate}
 .defn canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .defn canvas.grab{cursor:grabbing}.defn canvas.pt{cursor:pointer}
 .defn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -390,18 +390,32 @@ body.is-404 .home,body.is-404 .case{display:none}
 .defn .panel b{color:#FF3D00}
 .defn .chipset{display:flex;gap:4px}.defn .chipset button{flex:1;min-height:30px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:700 10px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .defn .chipset button[aria-pressed=true]{background:#FF3D00;border-color:#FF3D00;color:#0B0B0C}
+.defn .dsearch{position:absolute;z-index:6;width:280px;border:1.5px solid #FF3D00;border-radius:8px;background:var(--ground,#0b0b0c);box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.defn .dsearch input{width:100%;border:0;border-bottom:1px solid var(--line,#333);background:transparent;color:inherit;font:700 13px/1 var(--mono,monospace);letter-spacing:.06em;padding:12px;outline:none;text-transform:uppercase}
+.defn .dsearch ul{list-style:none;margin:0;padding:4px}
+.defn .dsearch li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px;border-radius:5px;cursor:pointer;font:400 15px/1 var(--disp,Anton,sans-serif);text-transform:uppercase}
+.defn .dsearch li i{width:8px;height:8px;border-radius:50%}
+.defn .dsearch li small{font:700 9px/1 var(--mono,monospace);letter-spacing:.08em;opacity:.6}
+.defn .dsearch li.on{background:#FF3D00;color:#0B0B0C}
+.dbake{position:fixed;z-index:200;display:none;border-radius:8px;background:#FF3D00 center/cover no-repeat;transition:all .8s cubic-bezier(.7,0,.2,1);overflow:hidden;pointer-events:none}
+.dbake.on{display:block}.dbake.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
+.dbake b{position:absolute;left:24px;bottom:24px;font:700 12px/1 var(--mono,monospace);letter-spacing:.14em;color:#0B0B0C;background:#FF3D00;padding:10px 12px}
+.dbake::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,61,0,.0) 0 3px,rgba(255,61,0,.25) 3px 4px);mix-blend-mode:multiply}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.defn .gh{display:none}.defn .dh{max-width:none;right:16px}.defn .panel{right:16px;min-width:0}}
 </style>
 <section class="defn" id="definition" aria-labelledby="h-defn">
   <canvas id="defnCv" aria-hidden="true"></canvas>
-  <div class="dh"><span class="k">Live graph · drag anything</span><h2 id="h-defn"><span class="w">THE</span> <span class="w">PORTFOLIO</span> <span class="w">IS</span> <span class="w">A</span> <em class="w">DEFINITION</em></h2><p>Every project is a component, every tool is a parameter, and the wires are what actually flowed between them. Hover to trace a tool, click a component to open it.</p></div>
+  <div class="dh"><span class="k">Live graph · drag anything</span><h2 id="h-defn"><span class="w">THE</span> <span class="w">PORTFOLIO</span> <span class="w">IS</span> <span class="w">A</span> <em class="w">DEFINITION</em></h2><p>Every project is a component, every tool is a parameter, and the wires are what actually flowed between them. Hover to trace a tool, click a component to bake it. Double-click the canvas to search, like Grasshopper. ⌥ / Ctrl + scroll zooms, shift-drag pans.</p></div>
   <div class="panel" id="defnPanel" aria-live="polite"></div>
   <div class="gh">
     <label class="sl">Sag<input type="range" id="dSag" min="0" max="100" value="35"><output id="dSagO">35</output></label>
     <label class="sl">Flow<input type="range" id="dFlow" min="0" max="100" value="40"><output id="dFlowO">40</output></label>
+    <div class="chipset"><button type="button" id="defnFind">⌕ Search</button><button type="button" id="defnReset">Reset</button></div>
     <div class="chipset" role="group" aria-label="Layout"><button type="button" data-lay="graph" aria-pressed="true">Graph</button><button type="button" data-lay="year" aria-pressed="false">Discipline</button><button type="button" data-lay="burst" aria-pressed="false">Explode</button></div>
   </div>
+  <div class="dsearch" id="defnSearch" hidden><input type="text" placeholder="Search components…" aria-label="Search projects and tools"><ul></ul></div>
+  <div class="dbake" id="defnBake" aria-hidden="true"><b></b></div>
   <ul class="sr" id="defnList"></ul>
 </section>
 
@@ -996,94 +1010,140 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
 <script>(function(){var m=document.querySelectorAll('.mood');if(!('IntersectionObserver'in window))return m.forEach(function(e){e.classList.add('in')});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});m.forEach(function(e){o.observe(e)})})();</script>
 
 <script>
-(()=>{const cv=document.getElementById('defnCv');if(!cv)return;const P=window.__TP||[];const ctx=cv.getContext('2d');const R=document.documentElement;
+(()=>{const cv=document.getElementById('defnCv');if(!cv)return;const P=window.__TP||[];const ctx=cv.getContext('2d');const R=document.documentElement;const sec=document.querySelector('.defn');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
 const PAL=['#FF3D00','#2D7BEF','#FCA000','#81176C','#E92100','#58BFE6','#0138F8','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8','#FF8A00','#7BD34A','#F5D000'];
 const toolsOf=p=>{const out=new Set();(p.tools||'').split('·').map(x=>x.trim()).forEach(t=>{for(const [n,re] of CANON)if(re.test(t))out.add(n)});return [...out]};
-const projects=P.map((p,i)=>({kind:'p',i,slug:p.slug,t:(p.t||'').toUpperCase(),d:p.d||'',disc:(p.d||'').split('·')[0].trim(),img:p.img,tools:toolsOf(p),x:0,y:0,vx:0,vy:0,w:0,h:44}));
+const projects=P.map((p,i)=>({kind:'p',i,slug:p.slug,t:(p.t||'').toUpperCase(),d:p.d||'',disc:(p.d||'').split('·')[0].trim(),img:p.img,role:p.role||'',sub:p.sub||'',tools:toolsOf(p),x:0,y:0,vx:0,vy:0,w:0,h:44,pulse:0}));
 const cnt={};projects.forEach(p=>p.tools.forEach(t=>cnt[t]=(cnt[t]||0)+1));
-const tools=CANON.map(c=>c[0]).filter(n=>cnt[n]).map((n,k)=>({kind:'t',name:n,n:cnt[n],col:PAL[k%PAL.length],x:0,y:0,vx:0,vy:0,w:0,h:30}));
+const tools=CANON.map(c=>c[0]).filter(n=>cnt[n]).map((n,k)=>({kind:'t',name:n,n:cnt[n],col:PAL[k%PAL.length],x:0,y:0,vx:0,vy:0,w:0,h:30,pulse:0}));
 const T=Object.fromEntries(tools.map(t=>[t.name,t]));
-const wires=[];projects.forEach(p=>p.tools.forEach((tn,k)=>wires.push({a:T[tn],b:p,k,ph:Math.random()})));
+const SEG=14;const wires=[];projects.forEach(p=>p.tools.forEach((tn,k)=>wires.push({a:T[tn],b:p,k,ph:Math.random(),pts:null,prev:null,hit:0})));
 const nodes=[...tools,...projects];
 document.getElementById('defnList').innerHTML=P.map(p=>`<li><a href="#/work/${p.slug}">${p.t}</a></li>`).join('');
-const imgs={};
-let W=0,H=0,dpr=1,col={},sag=.35,flow=.4,lay='graph',hover=null,drag=null,dragOff=[0,0],mx=-1e4,my=-1e4,t0=performance.now(),vis=false,settled=0;
-function colors(){const cs=getComputedStyle(R);const g=cs.getPropertyValue('--ground').trim()||'#0B0B0C';const ink=cs.getPropertyValue('--ink').trim()||'#F2EEE6';col={g,ink,mut:cs.getPropertyValue('--muted').trim()||'#8c8c8c',card:cs.getPropertyValue('--card').trim()||cs.getPropertyValue('--alt').trim()||g,disp:cs.getPropertyValue('--disp').trim()||'Anton, Impact, sans-serif',mono:cs.getPropertyValue('--mono').trim()||'ui-monospace, monospace'};document.querySelector('.defn').style.color=ink}
+const imgs={};const getImg=src=>imgs[src]||(imgs[src]=Object.assign(new Image(),{src}));
+let W=0,H=0,dpr=1,col={},sag=.35,flow=.4,lay='graph',hover=null,drag=null,dragOff=[0,0],panning=null,mx=-1e4,my=-1e4,t0=performance.now(),vis=false,settled=0,FS=17;
+let zoom=1,panX=0,panY=0,zT=1,pxT=0,pyT=0;
+const toW=(x,y)=>[(x-panX)/zoom,(y-panY)/zoom];
+function colors(){const cs=getComputedStyle(R);const g=cs.getPropertyValue('--ground').trim()||'#0B0B0C';const ink=cs.getPropertyValue('--ink').trim()||'#F2EEE6';col={g,ink,mut:cs.getPropertyValue('--muted').trim()||'#8c8c8c',card:cs.getPropertyValue('--card').trim()||g,disp:cs.getPropertyValue('--disp').trim()||'Anton, Impact, sans-serif',mono:cs.getPropertyValue('--mono').trim()||'ui-monospace, monospace'};sec.style.color=ink}
 new MutationObserver(colors).observe(R,{attributes:true,attributeFilter:['class','data-theme']});
-let FS=17;function measure(){FS=W<760?13:17;projects.forEach(p=>p.h=W<760?34:44);ctx.font=`400 ${FS}px ${col.disp}`;projects.forEach(p=>{p.w=Math.max(W<760?120:150,ctx.measureText(p.t).width+(W<760?44:64))});ctx.font=`700 11px ${col.mono}`;tools.forEach(t=>{t.w=ctx.measureText(t.name.toUpperCase()).width+46})}
+function measure(){FS=W<760?13:17;projects.forEach(p=>p.h=W<760?34:44);ctx.font=`400 ${FS}px ${col.disp}`;projects.forEach(p=>{p.w=Math.max(W<760?120:150,ctx.measureText(p.t).width+(W<760?44:64))});ctx.font=`700 11px ${col.mono}`;tools.forEach(t=>{t.w=ctx.measureText(t.name.toUpperCase()).width+46})}
+let groups=[];
 function targets(){const L=W<760;const dh=document.querySelector('.defn .dh').getBoundingClientRect().height;const top=(L?dh+60:Math.max(250,dh+70)),bot=H-(L?110:190);
   tools.sort((a,b)=>b.n-a.n);const rank=Object.fromEntries(tools.map((t,k)=>[t.name,k]));
   tools.forEach((t,k)=>{t.tx=L?Math.max(t.w/2+10,W*.2):Math.max(t.w/2+30,W*.08);t.ty=top+k*((bot-top)/Math.max(1,tools.length-1))});
-  const ord=[...projects].sort((a,b)=>{const m=p=>p.tools.length?p.tools.reduce((s,n)=>s+rank[n],0)/p.tools.length:99;return m(a)-m(b)});
+  const ord=[...projects].sort((a,b)=>{const m=p=>p.tools.length?p.tools.reduce((s,n)=>s+rank[n],0)/p.tools.length:99;return m(a)-m(b)});groups=[];
   if(lay==='graph'){if(L){ord.forEach((p,k)=>{p.tx=W-p.w/2-10;p.ty=top+k*((bot-top)/Math.max(1,ord.length-1))})}
     else{const cols=3,rows=Math.ceil(ord.length/cols);ord.forEach((p,k)=>{const c=k%cols,r=Math.floor(k/cols);p.tx=W*(.4+c*.2)+(r%2?W*.04:0);p.ty=top+r*((bot-top)/Math.max(1,rows-1))})}}
-  else if(lay==='year'){const discs=[...new Set(projects.map(p=>p.disc))];const cols=L?1:Math.min(4,discs.length);let rowY={};discs.forEach((d,c)=>{rowY[d]=0});
-    const per={};projects.forEach(p=>{(per[p.disc]=per[p.disc]||[]).push(p)});let y0=top;const colH=new Array(cols).fill(top);
-    discs.forEach((d,c)=>{const cc=L?0:colH.indexOf(Math.min(...colH));per[d].forEach((p,k)=>{p.tx=L?W-p.w/2-10:W*(.36+cc*.16);p.ty=colH[cc]+k*(L?40:52)});colH[cc]+=per[d].length*(L?40:52)+(L?20:34)})}
+  else if(lay==='year'){const per={};projects.forEach(p=>{(per[p.disc]=per[p.disc]||[]).push(p)});const discs=Object.keys(per).sort((a,b)=>per[b].length-per[a].length);const cols=L?1:4;const colH=new Array(cols).fill(top+10);const gap=L?40:50;
+    discs.forEach(d=>{const cc=L?0:colH.indexOf(Math.min(...colH));const x=L?W-110:W*(.36+cc*.165);const y0=colH[cc]+22;per[d].forEach((p,k)=>{p.tx=L?W-p.w/2-10:x;p.ty=y0+k*gap});groups.push({name:d.toUpperCase(),list:per[d],c:PAL[groups.length%PAL.length]});colH[cc]=y0+per[d].length*gap+(L?16:26)})}
   else{const cx=L?W*.6:W*.62,cy=(top+bot)/2,rx=L?W*.3:Math.min(W*.3,520),ry=(bot-top)/2;projects.forEach(p=>{const a=p.i/projects.length*Math.PI*2;p.tx=cx+Math.cos(a)*rx;p.ty=cy+Math.sin(a)*ry})}}
-function fitH(){const L=innerWidth<760;const sec=document.querySelector('.defn');if(L){sec.style.minHeight=(Math.max(projects.length*44,tools.length*40)+document.querySelector('.defn .dh').getBoundingClientRect().height+200)+'px'}else sec.style.minHeight=''}
+function fitH(){const L=innerWidth<760;if(L){sec.style.minHeight=(Math.max(projects.length*44,tools.length*40)+document.querySelector('.defn .dh').getBoundingClientRect().height+200)+'px'}else sec.style.minHeight=''}
 function size(){fitH();const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;colors();measure();targets();
   if(!nodes[0].x){nodes.forEach(n=>{n.x=(n.tx||W/2)+(Math.random()-.5)*200;n.y=(n.ty||H/2)+(Math.random()-.5)*200})}settled=0}
-function physics(dt){const k=lay==='burst'?0.06:0.035;
-  for(const n of nodes){if(n===drag)continue;const tx=n.tx??n.x,ty=n.ty??n.y;n.vx+=(tx-n.x)*k*(n.kind==='t'?1.8:1);n.vy+=(ty-n.y)*k*(n.kind==='t'?1.8:.6)}
-  // springs along wires (projects pulled toward their tools vertically)
-  if(lay==='graph')for(const w of wires){const dy=(w.a.y-w.b.y);w.b.vy+=dy*0.004}
-  // collision (boxes)
-  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];const dx=b.x-a.x,dy=b.y-a.y,ox=(a.w+b.w)/2+16-Math.abs(dx),oy=(a.h+b.h)/2+10-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){const s=Math.sign(dx)||1,f=ox*.12;if(a!==drag)a.vx-=s*f;if(b!==drag)b.vx+=s*f}else{const s=Math.sign(dy)||1,f=oy*.12;if(a!==drag)a.vy-=s*f;if(b!==drag)b.vy+=s*f}}}
-  for(const n of nodes){if(n===drag)continue;n.vx*=.78;n.vy*=.78;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(n.w/2+8,Math.min(W-n.w/2-8,n.x));n.y=Math.max(n.h/2+8,Math.min(H-n.h/2-8,n.y))}}
-function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function pinIn(p,k){const n=Math.max(1,p.tools.length);return [p.x-p.w/2,p.y-p.h/2+8+(p.h-16)*(n===1?.5:k/(n-1))]}
-function link(w){const [x1,y1]=[w.a.x+w.a.w/2,w.a.y],[x2,y2]=pinIn(w.b,w.k);const dx=Math.max(60,Math.abs(x2-x1)*.5),s=sag*Math.min(160,Math.abs(x2-x1)*.35);return [x1,y1,x1+dx,y1+s,x2-dx,y2+s,x2,y2]}
-function bez(c,t){const u=1-t;return [u*u*u*c[0]+3*u*u*t*c[2]+3*u*t*t*c[4]+t*t*t*c[6],u*u*u*c[1]+3*u*u*t*c[3]+3*u*t*t*c[5]+t*t*t*c[7]]}
+function pinOut(t){return [t.x+t.w/2,t.y]}
+/* ---------- rope wires (verlet) ---------- */
+function ropeInit(w){const [x1,y1]=pinOut(w.a),[x2,y2]=pinIn(w.b,w.k);w.pts=new Float32Array((SEG+1)*2);w.prev=new Float32Array((SEG+1)*2);for(let i=0;i<=SEG;i++){const t=i/SEG;w.pts[2*i]=w.prev[2*i]=x1+(x2-x1)*t;w.pts[2*i+1]=w.prev[2*i+1]=y1+(y2-y1)*t}}
+function ropeStep(w){if(!w.pts)ropeInit(w);const p=w.pts,q=w.prev;const [x1,y1]=pinOut(w.a),[x2,y2]=pinIn(w.b,w.k);const dist=Math.hypot(x2-x1,y2-y1);const L=dist*(1+sag*.22)/SEG;const g=.25+sag*1.2;
+  for(let i=1;i<SEG;i++){const vx=(p[2*i]-q[2*i])*.96,vy=(p[2*i+1]-q[2*i+1])*.96;q[2*i]=p[2*i];q[2*i+1]=p[2*i+1];p[2*i]+=vx;p[2*i+1]+=vy+g}
+  p[0]=x1;p[1]=y1;p[2*SEG]=x2;p[2*SEG+1]=y2;
+  // tangent handles like GH: first & last segments want to leave horizontally
+  for(let it=0;it<3;it++){for(let i=0;i<SEG;i++){const ax=p[2*i],ay=p[2*i+1],bx=p[2*i+2],by=p[2*i+3];const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1e-6,df=(d-L)/d*.5;if(i>0){p[2*i]+=dx*df;p[2*i+1]+=dy*df}if(i+1<SEG){p[2*i+2]-=dx*df;p[2*i+3]-=dy*df}}
+    p[2]=p[2]*.6+(x1+L)*.4;p[3]=p[3]*.6+y1*.4;p[2*SEG-2]=p[2*SEG-2]*.6+(x2-L)*.4;p[2*SEG-1]=p[2*SEG-1]*.6+y2*.4}}
+function ropeAt(w,t){const f=t*SEG,i=Math.min(SEG-1,Math.floor(f)),u=f-i,p=w.pts;return [p[2*i]+(p[2*i+2]-p[2*i])*u,p[2*i+1]+(p[2*i+3]-p[2*i+1])*u]}
+function physics(){const k=lay==='burst'?0.06:0.035;
+  for(const n of nodes){if(n===drag)continue;const tx=n.tx??n.x,ty=n.ty??n.y;n.vx+=(tx-n.x)*k*(n.kind==='t'?1.8:1);n.vy+=(ty-n.y)*k*(n.kind==='t'?1.8:.6)}
+  if(lay==='graph')for(const w of wires){const dy=(w.a.y-w.b.y);w.b.vy+=dy*0.004}
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];const dx=b.x-a.x,dy=b.y-a.y,ox=(a.w+b.w)/2+16-Math.abs(dx),oy=(a.h+b.h)/2+10-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){const s=Math.sign(dx)||1,f=ox*.12;if(a!==drag)a.vx-=s*f;if(b!==drag)b.vx+=s*f}else{const s=Math.sign(dy)||1,f=oy*.12;if(a!==drag)a.vy-=s*f;if(b!==drag)b.vy+=s*f}}}
+  for(const n of nodes){if(n===drag)continue;n.vx*=.78;n.vy*=.78;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(n.w/2+8,Math.min(W-n.w/2-8,n.x));n.y=Math.max(n.h/2+8,Math.min(H-n.h/2-8,n.y))}
+  for(const w of wires)ropeStep(w)}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function related(n){if(!n)return null;const set=new Set([n]);wires.forEach(w=>{if(w.a===n)set.add(w.b);if(w.b===n)set.add(w.a)});return set}
+let focus=null;// search result focus
 function draw(now){const t=(now-t0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  // dot grid
-  ctx.fillStyle=col.mut;ctx.globalAlpha=.18;for(let x=24;x<W;x+=24)for(let y=24;y<H;y+=24)ctx.fillRect(x,y,1,1);ctx.globalAlpha=1;
-  const rel=related(hover);
+  zoom+=(zT-zoom)*.15;panX+=(pxT-panX)*.15;panY+=(pyT-panY)*.15;
+  // dot grid (screen space, scaled)
+  ctx.fillStyle=col.mut;ctx.globalAlpha=.18;const gs=24*zoom,ox=((panX%gs)+gs)%gs,oy=((panY%gs)+gs)%gs;for(let x=ox;x<W;x+=gs)for(let y=oy;y<H;y+=gs)ctx.fillRect(x,y,1,1);ctx.globalAlpha=1;
+  ctx.setTransform(dpr*zoom,0,0,dpr*zoom,dpr*panX,dpr*panY);
+  const rel=related(hover||focus);
+  // groups (GH coloured group boxes)
+  for(const g of groups){let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;g.list.forEach(p=>{x1=Math.min(x1,p.x-p.w/2);y1=Math.min(y1,p.y-p.h/2);x2=Math.max(x2,p.x+p.w/2);y2=Math.max(y2,p.y+p.h/2)});x1-=12;y1-=26;x2+=12;y2+=10;
+    rr(x1,y1,x2-x1,y2-y1,10);ctx.globalAlpha=.10;ctx.fillStyle=g.c;ctx.fill();ctx.globalAlpha=.6;ctx.strokeStyle=g.c;ctx.setLineDash([5,4]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle=g.c;ctx.font=`700 9.5px ${col.mono}`;ctx.textBaseline='middle';ctx.fillText(g.name+' · '+g.list.length,x1+10,y1+12)}
   // wires
-  for(const w of wires){const c=link(w);const on=!rel||(rel.has(w.a)&&rel.has(w.b));ctx.globalAlpha=on?(rel?1:.55):.07;ctx.strokeStyle=w.a.col;ctx.lineWidth=on&&rel?2.6:1.6;ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.bezierCurveTo(c[2],c[3],c[4],c[5],c[6],c[7]);ctx.stroke();
-    if(!RM&&flow>0&&on){const n=rel?3:1;for(let q=0;q<n;q++){const tt=((t*flow*.6+w.ph+q/n)%1);const [px,py]=bez(c,tt);ctx.fillStyle=w.a.col;ctx.beginPath();ctx.arc(px,py,rel?3.2:2.2,0,7);ctx.fill()}}}
+  for(const w of wires){if(!w.pts)continue;const on=!rel||(rel.has(w.a)&&rel.has(w.b));ctx.globalAlpha=on?(rel?1:.55):.06;ctx.strokeStyle=w.a.col;ctx.lineWidth=(on&&rel?2.6:1.6)/Math.sqrt(zoom);
+    const p=w.pts;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=1;i<SEG;i++){const xc=(p[2*i]+p[2*i+2])/2,yc=(p[2*i+1]+p[2*i+3])/2;ctx.quadraticCurveTo(p[2*i],p[2*i+1],xc,yc)}ctx.lineTo(p[2*SEG],p[2*SEG+1]);ctx.stroke();
+    if(!RM&&flow>0&&on){const n=rel?3:1;for(let q=0;q<n;q++){const prev=w.hitT||0;const tt=((t*flow*.6+w.ph+q/n)%1);if(q===0){if(tt<prev)w.b.pulse=1;w.hitT=tt}const [px,py]=ropeAt(w,tt);ctx.fillStyle=w.a.col;ctx.beginPath();ctx.arc(px,py,rel?3.2:2.2,0,7);ctx.fill()}}}
   ctx.globalAlpha=1;
-  // tool params
   for(const n of tools){const on=!rel||rel.has(n);ctx.globalAlpha=on?1:.25;const x=n.x-n.w/2,y=n.y-n.h/2;rr(x,y,n.w,n.h,n.h/2);ctx.fillStyle=col.g;ctx.fill();ctx.lineWidth=n===hover?2.5:1.3;ctx.strokeStyle=col.ink;ctx.stroke();
     ctx.fillStyle=n.col;ctx.beginPath();ctx.arc(x+15,n.y,6,0,7);ctx.fill();ctx.fillStyle=col.ink;ctx.font=`700 11px ${col.mono}`;ctx.textBaseline='middle';ctx.fillText(n.name.toUpperCase(),x+27,n.y+1);
-    ctx.beginPath();ctx.arc(n.x+n.w/2,n.y,4.5,0,7);ctx.fillStyle=col.g;ctx.fill();ctx.strokeStyle=col.ink;ctx.lineWidth=1.3;ctx.stroke()}
-  // project components
-  for(const p of projects){const on=!rel||rel.has(p);ctx.globalAlpha=on?1:.22;const x=p.x-p.w/2,y=p.y-p.h/2,isH=p===hover;
-    ctx.save();if(isH){ctx.shadowColor='rgba(255,61,0,.45)';ctx.shadowBlur=24}
-    rr(x,y,p.w,p.h,7);ctx.fillStyle=isH?'#FF3D00':col.card;ctx.fill();ctx.restore();rr(x,y,p.w,p.h,7);ctx.lineWidth=1.4;ctx.strokeStyle=isH?'#FF3D00':col.ink;ctx.stroke();
-    // GH component band
-    ctx.fillStyle=isH?'#0B0B0C':col.ink;ctx.globalAlpha*=.9;ctx.fillRect(x+14,y+7,2,p.h-14);ctx.globalAlpha=on?1:.22;
-    ctx.fillStyle=isH?'#0B0B0C':col.ink;ctx.font=`400 ${FS}px ${col.disp}`;ctx.textBaseline='middle';ctx.fillText(p.t,x+24,p.y-(W<760?4:5));
+    const [ox2,oy2]=pinOut(n);ctx.beginPath();ctx.arc(ox2,oy2,4.5,0,7);ctx.fillStyle=col.g;ctx.fill();ctx.strokeStyle=col.ink;ctx.lineWidth=1.3;ctx.stroke()}
+  for(const p of projects){p.pulse*=.92;const on=!rel||rel.has(p);ctx.globalAlpha=on?1:.22;const x=p.x-p.w/2,y=p.y-p.h/2,isH=p===hover||p===focus;
+    ctx.save();if(isH||p.pulse>.05){ctx.shadowColor='rgba(255,61,0,'+(isH?.5:p.pulse*.6)+')';ctx.shadowBlur=isH?26:18*p.pulse}
+    rr(x,y,p.w,p.h,7);ctx.fillStyle=isH?'#FF3D00':col.card;ctx.fill();ctx.restore();rr(x,y,p.w,p.h,7);ctx.lineWidth=1.4+p.pulse*1.4;ctx.strokeStyle=isH||p.pulse>.3?'#FF3D00':col.ink;ctx.stroke();
+    ctx.fillStyle=isH?'#0B0B0C':col.ink;ctx.fillRect(x+14,y+7,2,p.h-14);
+    ctx.font=`400 ${FS}px ${col.disp}`;ctx.textBaseline='middle';ctx.fillText(p.t,x+24,p.y-(W<760?4:5));
     ctx.font=`700 8.5px ${col.mono}`;ctx.fillStyle=isH?'#0B0B0C':col.mut;ctx.fillText(p.disc.toUpperCase(),x+24,p.y+11);
     p.tools.forEach((_,k)=>{const [px,py]=pinIn(p,k);ctx.beginPath();ctx.arc(px,py,3.6,0,7);ctx.fillStyle=col.g;ctx.fill();ctx.strokeStyle=isH?'#FF3D00':col.ink;ctx.lineWidth=1.2;ctx.stroke()});
     ctx.beginPath();ctx.arc(x+p.w,p.y,4.5,0,7);ctx.fillStyle='#FF3D00';ctx.fill()}
   ctx.globalAlpha=1;
-  // hover preview card
-  if(hover&&hover.kind==='p'){const im=imgs[hover.img]||(imgs[hover.img]=Object.assign(new Image(),{src:hover.img}));const cw=Math.min(300,W*.35),ch=cw*0.62;let px=hover.x+hover.w/2+18,py=hover.y-ch-14;if(px+cw>W-10)px=hover.x-hover.w/2-cw-18;if(py<10)py=hover.y+hover.h/2+14;
-    ctx.save();rr(px,py,cw,ch,8);ctx.clip();if(im.complete&&im.naturalWidth){const r=Math.max(cw/im.naturalWidth,ch/im.naturalHeight);const iw=im.naturalWidth*r,ih=im.naturalHeight*r;ctx.drawImage(im,px+(cw-iw)/2,py+(ch-ih)/2,iw,ih)}else{ctx.fillStyle=col.card;ctx.fillRect(px,py,cw,ch)}ctx.restore();rr(px,py,cw,ch,8);ctx.strokeStyle='#FF3D00';ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle='#FF3D00';ctx.fillRect(px,py+ch-22,cw,22);ctx.fillStyle='#0B0B0C';ctx.font=`700 10px ${col.mono}`;ctx.fillText('OPEN '+hover.t+' →',px+10,py+ch-11)}
+  // hover: GH "Bitmap" + "Panel" components wired to the output pin
+  const hp=(hover&&hover.kind==='p')?hover:null;
+  if(hp){const im=getImg(hp.img);const cw=Math.min(280,W*.3),ch=cw*.6,pw=cw,ph=78;const ox3=hp.x+hp.w/2,oy3=hp.y;let bx=ox3+70,by=oy3-ch-ph/2;if(bx+cw>W/zoom-10-panX/zoom)bx=hp.x-hp.w/2-cw-70;if(by<10)by=10;
+    const wireTo=(tx,ty)=>{ctx.strokeStyle='#FF3D00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox3,oy3);ctx.bezierCurveTo(ox3+40,oy3,tx-40,ty,tx,ty);ctx.stroke()};
+    const bxl=bx>hp.x?bx:bx+cw;wireTo(bxl,by+ch/2);wireTo(bxl,by+ch+12+ph/2);
+    // bitmap
+    rr(bx,by,cw,ch,8);ctx.fillStyle=col.g;ctx.fill();ctx.save();rr(bx+6,by+20,cw-12,ch-26,5);ctx.clip();if(im.complete&&im.naturalWidth){const r=Math.max((cw-12)/im.naturalWidth,(ch-26)/im.naturalHeight);const iw=im.naturalWidth*r,ih=im.naturalHeight*r;ctx.drawImage(im,bx+6+(cw-12-iw)/2,by+20+(ch-26-ih)/2,iw,ih)}ctx.restore();
+    rr(bx,by,cw,ch,8);ctx.strokeStyle='#FF3D00';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#FF3D00';ctx.font=`700 9px ${col.mono}`;ctx.fillText('BITMAP · '+hp.t,bx+10,by+11);
+    // panel
+    const py2=by+ch+12;rr(bx,py2,pw,ph,8);ctx.fillStyle='#FF3D00';ctx.fill();ctx.fillStyle='#0B0B0C';ctx.font=`700 9px ${col.mono}`;ctx.fillText('PANEL',bx+10,py2+12);
+    ctx.font=`500 10.5px ${col.mono}`;wrap((hp.sub||hp.d),bx+10,py2+28,pw-20,13,3);
+    ctx.font=`700 9px ${col.mono}`;ctx.fillText('CLICK TO BAKE →',bx+10,py2+ph-10)}
 }
+function wrap(txt,x,y,maxw,lh,maxl){const words=txt.split(' ');let line='',n=0;for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxw&&line){ctx.fillText(line,x,y+n*lh);n++;line=w;if(n>=maxl-1){const rest=words.slice(words.indexOf(w)).join(' ');let r=rest;while(ctx.measureText(r+'…').width>maxw&&r.length)r=r.slice(0,-1);ctx.fillText(r+(r.length<rest.length?'…':''),x,y+n*lh);return}}else line=test}ctx.fillText(line,x,y+n*lh)}
 const pan=document.getElementById('defnPanel');
-function panel(){if(hover&&hover.kind==='t'){pan.innerHTML=`<b>${hover.name.toUpperCase()}</b> → ${hover.n} project${hover.n>1?'s':''}<br>${projects.filter(p=>p.tools.includes(hover.name)).map(p=>p.t).slice(0,6).join(' · ')}${hover.n>6?' …':''}`}
-  else if(hover&&hover.kind==='p'){pan.innerHTML=`<b>${hover.t}</b><br>${hover.d}<br>IN: ${hover.tools.join(' · ')||'—'}`}
-  else pan.innerHTML=`<b>${projects.length}</b> components · <b>${tools.length}</b> parameters · <b>${wires.length}</b> wires<br>Hover a parameter to trace it`}
+function panel(){const h=hover||focus;if(h&&h.kind==='t'){pan.innerHTML=`<b>${h.name.toUpperCase()}</b> → ${h.n} project${h.n>1?'s':''}<br>${projects.filter(p=>p.tools.includes(h.name)).map(p=>p.t).slice(0,6).join(' · ')}${h.n>6?' …':''}`}
+  else if(h&&h.kind==='p'){pan.innerHTML=`<b>${h.t}</b><br>${h.d}<br>IN: ${h.tools.join(' · ')||'—'}`}
+  else pan.innerHTML=`<b>${projects.length}</b> components · <b>${tools.length}</b> parameters · <b>${wires.length}</b> wires<br>Double-click to search · scroll to zoom`}
 function hit(x,y){for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];if(Math.abs(x-n.x)<=n.w/2&&Math.abs(y-n.y)<=n.h/2)return n}return null}
+/* ---------- bake: zoom into the component, flash, open ---------- */
+const bake=document.getElementById('defnBake');
+function doBake(p){if(RM){location.hash='#/work/'+p.slug;return}const r=cv.getBoundingClientRect();const sx=r.left+panX+p.x*zoom,sy=r.top+panY+p.y*zoom;
+  bake.style.cssText=`left:${sx-p.w*zoom/2}px;top:${sy-p.h*zoom/2}px;width:${p.w*zoom}px;height:${p.h*zoom}px;background-image:url(${p.img})`;bake.querySelector('b').textContent='BAKING '+p.t;bake.classList.add('on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{bake.classList.add('go')}));setTimeout(()=>{location.hash='#/work/'+p.slug;setTimeout(()=>bake.classList.remove('on','go'),500)},850)}
 let downAt=null;
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(drag){drag.x=mx-dragOff[0];drag.y=my-dragOff[1];drag.tx=drag.x;drag.ty=drag.y;settled=0;return}const h=hit(mx,my);if(h!==hover){hover=h;panel()}cv.classList.toggle('pt',!!h)});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;const [wx,wy]=toW(mx,my);
+  if(drag){drag.x=wx-dragOff[0];drag.y=wy-dragOff[1];drag.tx=drag.x;drag.ty=drag.y;settled=0;return}
+  if(panning){pxT=panX=panning[2]+(mx-panning[0]);pyT=panY=panning[3]+(my-panning[1]);return}
+  const h=hit(wx,wy);if(h!==hover){hover=h;panel()}cv.classList.toggle('pt',!!h)});
 cv.addEventListener('pointerleave',()=>{if(!drag){hover=null;panel()}});
-cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const h=hit(x,y);downAt=[x,y,performance.now()];if(h){drag=h;dragOff=[x-h.x,y-h.y];cv.setPointerCapture(e.pointerId);cv.classList.add('grab');hover=h;panel()}});
-cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const n=drag;drag=null;cv.classList.remove('grab');
-  if(n&&downAt&&Math.hypot(x-downAt[0],y-downAt[1])<6&&performance.now()-downAt[2]<500&&n.kind==='p'){location.hash='#/work/'+n.slug}});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const [wx,wy]=toW(x,y);const h=hit(wx,wy);downAt=[x,y,performance.now()];closeSearch();
+  if(h){drag=h;dragOff=[wx-h.x,wy-h.y];hover=h;panel()}else if(zoom!==1||e.shiftKey){panning=[x,y,panX,panY]}cv.setPointerCapture(e.pointerId);cv.classList.add('grab')});
+cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const n=drag;drag=null;panning=null;cv.classList.remove('grab');
+  if(n&&downAt&&Math.hypot(x-downAt[0],y-downAt[1])<6&&performance.now()-downAt[2]<500&&n.kind==='p')doBake(n);
+  if(n&&n.kind==='t'&&downAt&&Math.hypot(x-downAt[0],y-downAt[1])<6){focus=focus===n?null:n;panel()}});
+cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||e.altKey))return;e.preventDefault();const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const nz=Math.max(.6,Math.min(2.6,zT*Math.exp(-e.deltaY*.0018)));pxT=x-(x-pxT)*nz/zT;pyT=y-(y-pyT)*nz/zT;zT=nz;if(Math.abs(zT-1)<.04){zT=1;pxT=0;pyT=0}},{passive:false});
+/* ---------- GH double-click search ---------- */
+const sb=document.getElementById('defnSearch'),si=sb.querySelector('input'),sl=sb.querySelector('ul');let sres=[],ssel=0;
+function openSearch(x,y){sb.style.left=Math.min(x,W-300)+'px';sb.style.top=Math.min(y,H-260)+'px';sb.hidden=false;si.value='';renderSearch();si.focus()}
+function closeSearch(){if(!sb.hidden){sb.hidden=true}}
+function renderSearch(){const q=si.value.trim().toLowerCase();sres=nodes.filter(n=>{const s=(n.kind==='p'?n.t+' '+n.d+' '+n.tools.join(' '):n.name).toLowerCase();return !q||s.includes(q)}).slice(0,8);ssel=0;
+  sl.innerHTML=sres.map((n,i)=>`<li data-i="${i}" class="${i===ssel?'on':''}"><i style="background:${n.kind==='t'?n.col:'#FF3D00'}"></i>${n.kind==='t'?n.name.toUpperCase():n.t}<small>${n.kind==='t'?'PARAM · '+n.n:n.disc.toUpperCase()}</small></li>`).join('')}
+function pickSearch(i){const n=sres[i];if(!n)return;closeSearch();if(n.kind==='p'){zT=1.6;pxT=W/2-n.x*zT;pyT=H/2-n.y*zT;focus=n;panel();setTimeout(()=>doBake(n),900)}else{focus=n;panel()}}
+si.addEventListener('input',renderSearch);
+si.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){ssel=Math.min(sres.length-1,ssel+1)}else if(e.key==='ArrowUp'){ssel=Math.max(0,ssel-1)}else if(e.key==='Enter'){pickSearch(ssel);return}else if(e.key==='Escape'){closeSearch();cv.focus();return}else return;e.preventDefault();sl.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',i===ssel))});
+sl.addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pickSearch(+li.dataset.i)}});
+cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();const [wx,wy]=toW(e.clientX-r.left,e.clientY-r.top);if(!hit(wx,wy))openSearch(e.clientX-r.left,e.clientY-r.top)});
+sec.addEventListener('keydown',e=>{if(e.key==='/'&&sb.hidden){e.preventDefault();openSearch(W/2-140,H/2-100)}});
+document.getElementById('defnFind').onclick=()=>openSearch(W/2-140,H/2-100);
+document.getElementById('defnReset').onclick=()=>{zT=1;pxT=0;pyT=0;focus=null;panel();targets();settled=0};
 const dS=document.getElementById('dSag'),dF=document.getElementById('dFlow');
 dS.oninput=()=>{sag=dS.value/100;document.getElementById('dSagO').textContent=dS.value};dF.oninput=()=>{flow=dF.value/100;document.getElementById('dFlowO').textContent=dF.value};
 document.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{lay=b.dataset.lay;document.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',x===b));targets();settled=0});
-// kinetic heading: words lean toward cursor
 const words=[...document.querySelectorAll('.defn .dh .w')];
-document.querySelector('.defn').addEventListener('pointermove',e=>{if(RM)return;words.forEach((w,i)=>{const r=w.getBoundingClientRect();const dx=(e.clientX-(r.left+r.width/2))/window.innerWidth,dy=(e.clientY-(r.top+r.height/2))/window.innerHeight;w.style.transform=`translate(${dx*-14}px,${dy*-10}px) skewX(${dx*-6}deg)`})});
-function loop(now){if(!vis)return;requestAnimationFrame(loop);if(settled<600||drag||!RM){physics();settled++}draw(now)}
+sec.addEventListener('pointermove',e=>{if(RM)return;words.forEach(w=>{const r=w.getBoundingClientRect();const dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;w.style.transform=`translate(${dx*-14}px,${dy*-10}px) skewX(${dx*-6}deg)`})});
+function loop(now){if(!vis)return;requestAnimationFrame(loop);if(settled<900||drag||!RM){physics();settled++}draw(now)}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!W)size();requestAnimationFrame(loop)}},{rootMargin:'100px'}).observe(cv);
 addEventListener('resize',()=>{if(vis)size()});
 colors();panel();
