@@ -1148,5 +1148,18 @@
    "img/gb1__sheet02.webp",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-12",
+  "project": "site-wide",
+  "change": "Live session with Henry (10:45–12:00): site-wide navigation and UX pass. New project INDEX on every case study (⌘K / Ctrl+K / '/' or a floating INDEX pill): search all 34 projects by name, discipline or tool, ON THIS PAGE section jumps, live section readout on the pill, dodges page widgets, focus-trapped and keyboard-driven; INDEX link in the story rail footer; story-rail dots get 24 px tap targets; same-site prefetch on hover/touch (Speculation Rules) for faster page changes; headings never break at a hyphen on phones; home WORK heading no longer splits into WO/RK on mobile and the field stage tabs are ALL CAPS; branded 404 page (OFF THE GRID). Plus tools/local-ai: an Ollama (qwen3.5:9b) page-review script for Henry's Mac mini whose notes Claude applies next.",
+  "files": [
+   "tl/layer.js",
+   "index.html",
+   "404.html",
+   "tools/local-ai/",
+   "tools/IMPROVE.md",
+   "*/index.html (layer version)"
+  ]
  }
 ]
