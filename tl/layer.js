@@ -226,9 +226,16 @@
 
     /* ---------- project index: ⌘K / Ctrl+K / "/" or the INDEX pill (opt out: data-tl-noindex) ---------- */
     if (!d.querySelector('[data-tl-noindex]') && !/\/(synth|robot-perforation|full)\/|\/deck\//.test(path) && path.replace(BASE.replace(/^https?:\/\/[^/]+/, ''), '') !== '') (function () {
+      var X = [['full/#p11', 'TUNED AIR', 'Tech packs for a new Air platform', 'img/ta__key1.webp', 'Footwear · Docs'],
+        ['full/#hestia', 'HESTIA', 'A knitted skin for a home robot', 'img/hs__hero.webp', 'Soft goods · CMF'],
+        ['full/#knit-nodes', 'KNIT NODES', 'Robot joints wrapped in knit', 'img/kn__01_hero.webp', 'Computational textiles'],
+        ['full/#world-logos-3d', 'WORLD LOGOS 3D', 'Every flag, extruded and baked', 'img/wl__americas.webp', 'Computational design'],
+        ['full/#arepa-ai', 'AREPA.AI', 'A raytraced brand campaign', 'img/ar__still_hero.webp', 'Brand · Render'],
+        ['full/#sy-5000', 'SY-5000', '5,000 sounds on your phone', 'img/sy__hw_hero.webp', 'Product · Hardware'],
+        ['full/#parametric-keypad', 'PARAMETRIC KEYPAD', 'A macro pad with a grown Voronoi shell', 'img/kp__render.webp', 'Product · Electronics']];
       var Q = [['Home · Tigre Field', BASE], ['Full portfolio', BASE + 'full/'], ['Hire Henry', BASE + 'hire/'], ['Tigre System', BASE + 'system/']];
       var ov = d.createElement('div'); ov.className = 'tl-ix'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Project index');
-      ov.innerHTML = '<div class="tl-ix-p"><div class="tl-ix-h"><b>INDEX · ' + String(P.length).padStart(2, '0') + '</b><input type="search" placeholder="Jump to a project, tool or discipline…" aria-label="Search projects" autocomplete="off" spellcheck="false"><button type="button" aria-label="Close">ESC</button></div><ul class="tl-ix-l" role="listbox" aria-label="Projects"></ul><div class="tl-ix-f"><span><kbd>↑</kbd><kbd>↓</kbd>MOVE</span><span><kbd>↵</kbd>OPEN</span><span><kbd>ESC</kbd>CLOSE</span><span><kbd>⌘K</kbd>TOGGLE</span></div></div>';
+      ov.innerHTML = '<div class="tl-ix-p"><div class="tl-ix-h"><b>INDEX · ' + String(P.length + X.length).padStart(2, '0') + '</b><input type="search" placeholder="Jump to a project, tool or discipline…" aria-label="Search projects" autocomplete="off" spellcheck="false"><button type="button" aria-label="Close">ESC</button></div><ul class="tl-ix-l" role="listbox" aria-label="Projects"></ul><div class="tl-ix-f"><span><kbd>↑</kbd><kbd>↓</kbd>MOVE</span><span><kbd>↵</kbd>OPEN</span><span><kbd>ESC</kbd>CLOSE</span><span><kbd>⌘K</kbd>TOGGLE</span></div></div>';
       var inp = ov.querySelector('input'), ul = ov.querySelector('ul'), sel = 0, last = null;
       /* sections of this page: h2s (ids added when missing), so the index also jumps within long case studies */
       var S = [];
@@ -249,9 +256,11 @@
         if (hits.length) h += '<li class="tl-ix-g" role="presentation">' + (q ? hits.length + ' MATCH' + (hits.length > 1 ? 'ES' : '') : 'ALL PROJECTS · IN STORY ORDER') + '</li>';
         hits.forEach(function (x) { var p = x[0], i = x[1];
           h += '<li><a role="option" href="' + BASE + p[0].slice(1) + '"' + (i === idx ? ' aria-current="page"' : '') + '><span class="tl-ix-n">' + String(i + 1).padStart(2, '0') + '</span><img src="' + BASE + p[3] + '" alt="" loading="lazy" decoding="async"><span><span class="tl-ix-t">' + esc(p[1]) + '</span><span class="tl-ix-s">' + esc(p[2]) + '</span></span><span class="tl-ix-c">' + esc(p[4]) + '</span></a></li>'; n++; });
+        var xs = X.filter(function (p) { return !q || (p[1] + ' ' + p[2] + ' ' + p[4]).toLowerCase().indexOf(q) >= 0; });
+        if (xs.length) h += '<li class="tl-ix-g" role="presentation">MORE IN THE FULL PORTFOLIO</li>' + xs.map(function (p) { return '<li><a role="option" href="' + BASE + p[0] + '"><span class="tl-ix-n">+</span><img src="' + BASE + p[3] + '" alt="" loading="lazy" decoding="async"><span><span class="tl-ix-t">' + esc(p[1]) + '</span><span class="tl-ix-s">' + esc(p[2]) + '</span></span><span class="tl-ix-c">' + esc(p[4]) + '</span></a></li>'; }).join('');
         var qs = Q.filter(function (x) { return !q || x[0].toLowerCase().indexOf(q) >= 0; });
         if (qs.length) h += '<li class="tl-ix-g" role="presentation">GO TO</li>' + qs.map(function (x) { return '<li class="tl-ix-q"><a role="option" href="' + x[1] + '"><span class="tl-ix-n">→</span><span class="tl-ix-t">' + x[0] + '</span><span class="tl-ix-c">PAGE</span></a></li>'; }).join('');
-        if (!hits.length && !qs.length) h = '<li class="tl-ix-e">Nothing called “' + esc(inp.value) + '”. Try “footwear”, “CMF” or “robot”.</li>';
+        if (!hits.length && !qs.length && !xs.length && !ss.length) h = '<li class="tl-ix-e">Nothing called “' + esc(inp.value) + '”. Try “footwear”, “CMF” or “robot”.</li>';
         ul.innerHTML = h; sel = 0; mark();
       }
       function opts() { return ul.querySelectorAll('a[role=option]'); }
