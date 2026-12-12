@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
   <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ MACCRYSTAL</small></a>
-  <nav class="nav" aria-label="Sections"><a href="#audit"><b>01</b>Audit</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>Lattices</a><a href="#renders"><b>05</b>Renders</a><a href="#fea"><b>06</b>FEA</a><a href="#credit"><b>07</b>Credit</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#audit"><b>01</b>Audit</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>Lattices</a><a href="#renders"><b>05</b>Renders</a><a href="#ai"><b>06</b>AI</a><a href="#fea"><b>07</b>FEA</a><a href="#credit"><b>08</b>Credit</a></nav>
   <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
   <span class="prog" id="prog" aria-hidden="true"></span>
 </header>
@@ -360,6 +360,39 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 </div></section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Render viewer"><img id="lbImg" alt=""><p class="mono" id="lbCap"></p><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><button class="nx" type="button" aria-label="Next">→</button></div>
 
+
+<style>
+.aip{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gut);align-items:start}
+.astage{position:relative;background:#08080a;border:1px solid var(--line);overflow:hidden;margin:0;user-select:none;touch-action:pan-y;cursor:ew-resize;aspect-ratio:16/9}
+.astage.sq{aspect-ratio:1/1;max-height:640px;margin-inline:auto}
+.astage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.astage .mj{clip-path:inset(0 0 0 var(--aw,50%))}
+.astage .wipe{display:block;left:var(--aw,50%)}
+.astage .tg{position:absolute;top:10px;font:700 10.5px/1 var(--mono);letter-spacing:.1em;padding:6px 8px;color:#F2EEE6;background:#0B0B0Ccc}
+.astage .tg.r{right:10px;background:#FF3D00;color:#0B0B0C}
+.aichips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.ainote{font-size:15px}
+.ainote b{font-weight:600}
+.aiwarn{margin-top:14px;border:1px dashed var(--hot);padding:12px;font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hot-ink)}
+@media(max-width:900px){.aip{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="ai"><div class="wrap">
+  <div class="sh rv"><span class="n">06 · AI pass</span><h2>Rhino in, Midjourney out</h2></div>
+  <p class="intro rv">For fun, I ran the Rhino captures through <b>Midjourney V9 in Edit mode</b>: it keeps the model's outline and camera and rebuilds the material and the world around it. One prompt per lattice. <b>Drag across the image</b> to compare my Rhino render with the AI pass.</p>
+  <div class="aip rv">
+    <div>
+      <div class="aichips" id="aiChips" role="group" aria-label="Choose a lattice"></div>
+      <figure class="astage" id="aStage"><img id="aR" alt=""><img class="mj" id="aM" alt=""><span class="wipe" aria-hidden="true"></span><span class="tg">RHINO 9</span><span class="tg r">MIDJOURNEY V9</span></figure>
+    </div>
+    <div class="card screw ainote" aria-live="polite">
+      <p class="k" id="aiK">AI pass · L10</p>
+      <h3 id="aiT" style="font-size:clamp(30px,3vw,44px);margin:10px 0">Kelvin foam</h3>
+      <p class="mono muted" style="margin-bottom:6px">Prompt</p>
+      <p id="aiP"></p>
+      <p class="aiwarn">AI image, not geometry. Outline and camera come from my Rhino model; the cell pattern is often Midjourney's own.</p>
+    </div>
+  </div>
+</div></section>
 <style>
 .fea{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gut);align-items:start}
 .view3d{position:relative;border:1px solid var(--line);background:#08080a;aspect-ratio:16/10}
@@ -379,7 +412,7 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 @media(max-width:900px){.fea{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="fea"><div class="wrap">
-  <div class="sh rv"><span class="n">06 · Analyse</span><h2>Open-source FEA, on a Mac</h2></div>
+  <div class="sh rv"><span class="n">07 · Analyse</span><h2>Open-source FEA, on a Mac</h2></div>
   <p class="intro rv">Karamba3D isn't on my Mac, so I solved a Kelvin lattice in the slide with <b>CalculiX</b>, an open-source solver installed with Homebrew. Every strut becomes a beam, the ground nodes are fixed and the top takes the measured foot pressure from class. This is that real model: <b>1,349 beams, solved in half a second.</b> Drag to orbit, exaggerate the bend, and filter for the hot struts.</p>
   <div class="fea rv">
     <div class="view3d"><span class="k mono">CalculiX · B31 beams · TPU</span><span class="tip">Drag · orbit<br>Scroll · zoom</span><canvas id="fcv" aria-label="3D view of the analysed lattice, struts coloured by result"></canvas></div>
@@ -405,7 +438,7 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 @media(max-width:900px){.cred{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="credit"><div class="wrap">
-  <div class="sh rv"><span class="n">07 · Credit</span><h2>His tool, my port</h2></div>
+  <div class="sh rv"><span class="n">08 · Credit</span><h2>His tool, my port</h2></div>
   <div class="cred rv">
     <div>
       <p class="big-q">Read a tool closely enough <em>to carry it</em> somewhere new.</p>
@@ -417,7 +450,7 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
       <p>Code audit, testing and the 11 fixes, the macOS build script and one-click installer, the CalculiX example, the 10-lattice study and its gap check, documentation. Built with Claude.</p>
       <p class="k" style="margin:18px 0 0">Still to verify on Mac</p>
       <p class="muted" style="font-size:14.5px">MMG3D Optimize, Boundary First Flattening, Flatten Sim Mesh, and Intel Macs.</p>
-      <div class="tools"><span>Rhino 9</span><span>Grasshopper</span><span>Crystallon V3</span><span>C#</span><span>Homebrew</span><span>CMake</span><span>TetGen</span><span>MMG</span><span>BFF</span><span>CalculiX</span></div>
+      <div class="tools"><span>Rhino 9</span><span>Grasshopper</span><span>Crystallon V3</span><span>C#</span><span>Homebrew</span><span>CMake</span><span>TetGen</span><span>MMG</span><span>BFF</span><span>CalculiX</span><span>Midjourney V9</span></div>
     </div>
   </div>
 </div></section>
@@ -609,6 +642,22 @@ lb.querySelector('.pv').addEventListener('click',()=>openLb(li-1));lb.querySelec
 lb.addEventListener('click',e=>{if(e.target===lb){lb.classList.remove('open');lastF&&lastF.focus()}});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape'){lb.classList.remove('open');lastF&&lastF.focus()}if(e.key==='ArrowRight'){e.stopImmediatePropagation();openLb(li+1)}if(e.key==='ArrowLeft'){e.stopImmediatePropagation();openLb(li-1)}},true);
 
+
+/* ---------- AI PASS ---------- */
+const AIP={L01:'Open-cell foam lattice in coral red TPU, floating above a pale concrete plinth, raking morning sun casting lattice shadows.',L02:'Triangulated truss lattice in burnt orange nylon, SLS powder texture, matte white sweep, hard studio key light.',L03:'Star lattice in sunflower yellow translucent resin, light glowing through the struts, deep charcoal backdrop.',L04:'Dense lattice in acid green matte TPU on wet black basalt, overcast light, water droplets on the struts.',L05:'Tetrahedral lattice in teal TPU in a minimal white gallery, a thin hot orange laser line on the floor.',L06:'Lattice in sky blue pearlescent TPU, from above on white sand, crisp shadows, bright summer light.',L07:'Extreme macro of an octet truss in cobalt blue SLA resin, fine layer lines, hot orange rim light.',L08:'BCC grid lattice in deep indigo TPU on a brushed aluminium bench next to a knurled metal tool, lab light.',L09:'Hexagonal honeycomb lattice in lilac TPU on a soft pastel backdrop, gentle gradient light.',L10:'Kelvin foam lattice in translucent hot pink TPU over a warm grey studio sweep, soft shadow.',ALL10:'All ten midsoles on a polished black floor, low angle, haze and a hot orange accent light.'};
+const AIL=[...L.map(l=>[l[0],l[2],l[3],l[0]==='L07'?`img/${l[0]}_${l[1]}_macro_dark.webp`:`img/${l[0]}_${l[1]}_hero_light.webp`]),['ALL10','All ten','#FF3D00','img/ALL10_lowangle_dark.webp']];
+let ai=9;
+$('#aiChips').innerHTML=AIL.map((a,i)=>`<button class="chip" type="button" data-ai="${i}" aria-pressed="${i===ai}"><i style="background:${a[2]}"></i>${a[0]}</button>`).join('');
+function aiShow(){const a=AIL[ai];$('#aR').src=a[3];$('#aR').alt=`${a[1]}: Rhino 9 render`;$('#aM').src=`img/mj/${a[0]}.webp`;$('#aM').alt=`${a[1]}: Midjourney V9 edit of the same render`;
+  $('#aStage').classList.toggle('sq',a[0]==='L07');$('#aiK').textContent='AI pass · '+a[0];$('#aiT').textContent=a[1];$('#aiP').textContent=AIP[a[0]];
+  $$('[data-ai]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ai===ai))}
+$('#aiChips').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;ai=+b.dataset.ai;aiShow()});
+const ast=$('#aStage');let aw=false;
+const setAW=x=>{const r=ast.getBoundingClientRect();ast.style.setProperty('--aw',Math.max(0,Math.min(100,100*(x-r.left)/r.width))+'%')};
+ast.addEventListener('pointerdown',e=>{aw=true;ast.setPointerCapture(e.pointerId);setAW(e.clientX)});
+ast.addEventListener('pointermove',e=>{if(aw||e.pointerType==='mouse')setAW(e.clientX)});
+ast.addEventListener('pointerup',()=>aw=false);
+aiShow();
 /* ---------- FEA VIEWER ---------- */
 const N=FEA.n,U=FEA.u,E=FEA.e,S=FEA.s,nE=S.length;
 const dmag=[];for(let i=0;i<N.length/3;i++)dmag.push(Math.hypot(U[3*i],U[3*i+1],U[3*i+2]));
