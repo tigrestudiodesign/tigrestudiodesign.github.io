@@ -1137,5 +1137,16 @@
   "date": "2026-12-11",
   "page": "home+full",
   "summary": "Added Node Kit, Found Forms, Attractor Systems, CAD to AI to the homepage (24 cases); added TALUS, TG-3, BrosRob, Node Lab, Node Kit, Twisted Lamp, Textile Park, WIRED, CAD to AI to the full portfolio lists; new sel__cad-to-ai and sel__talus covers"
+ },
+ {
+  "date": "2026-12-12",
+  "project": "brick-by-brick",
+  "change": "First pass on the Brick by Brick homepage case: the hero/cover was a crop that cut off the Point and Result bricks and the drag hint, and the same image was repeated in the figure pair. New hero captured from the live brick/ playground at 2x showing the whole first build (Radius, Circle, Height, Unit Z, Extrude, Result, Point); the duplicate is replaced by a Vol. 01 drawing sheet (Fig 02, studs + tubes = wires) at the same 16:10 as the Vol. 02 figure so the pair lines up; outcome copy corrected from 26 to 25 pairs (14 + 11) and says which PDF has a Spanish edition; hero alt text describes the full build.",
+  "files": [
+   "index.html",
+   "img/sel__brick.webp",
+   "img/gb1__sheet02.webp",
+   "data/improve-log.json"
+  ]
  }
 ]
