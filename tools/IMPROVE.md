@@ -9,6 +9,7 @@ Live: https://tigrestudiodesign.github.io/ · Mirror: claude.ai artifact `847d3d
 - Henry (Dec 11 2026, asked repeatedly): dark headers in the full portfolio use the LIVE Tigre Field, the same animated coat as the homepage, not the static stripe image. It is system/tigre-field.js, switched on by `data-field` on the section's `<img class="stripes">` (the image stays only as the no-WebGL fallback). Keep it on the portfolio hero, Index of Figures and Contact; any new dark header should get it too. Never remove it or go back to the static image.
 - Never publish Nike-proprietary specifics. Never render, animate or extend other companies' characters, logos, liveries or campaign art (Sanrio, F1 teams, sponsors, Uniqlo/Coca-Cola/Vans/Adidas posters). Improve those pages only through layout, copy, credits and Henry's own technique.
 - Every image must come from geometry Henry or Claude actually built. No generated images.
+  One exception, approved by Henry (Dec 12 2026): the MOOD FIELD sections (`<section data-tmood>` + `mood/mood.js`) show AI reference images by Tatiana Tsiguleva from MJ Pro (mjpro.ai), clearly labelled "REFERENCE · NOT GEOMETRY" and credited "Images: Tatiana Tsiguleva · MJ Pro by ciguleva". Keep them, keep the credit, never move these images into the project's own image slots, never present them as Henry's renders, and never download them in bulk.
 - Henry signs in to sites himself; never enter passwords.
 
 ## One run = one finished improvement
