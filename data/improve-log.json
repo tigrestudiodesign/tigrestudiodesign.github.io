@@ -1132,5 +1132,10 @@
   "date": "2026-12-11",
   "page": "maccrystal",
   "summary": "New MacCrystal case page (interactive audit, port inspector, fix switch, unit-cell lab, compare wipe, charts, render lightbox, CalculiX 3D viewer, Midjourney AI-pass wipe); listed on home + full; ControlMad u3d card; CAD to AI study 08"
+ },
+ {
+  "date": "2026-12-11",
+  "page": "home+full",
+  "summary": "Added Node Kit, Found Forms, Attractor Systems, CAD to AI to the homepage (24 cases); added TALUS, TG-3, BrosRob, Node Lab, Node Kit, Twisted Lamp, Textile Park, WIRED, CAD to AI to the full portfolio lists; new sel__cad-to-ai and sel__talus covers"
  }
 ]
