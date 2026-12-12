@@ -303,6 +303,21 @@
     })();
 
 
+    /* ---------- instant navigation: prefetch same-site pages on hover / touch (Speculation Rules where supported) ---------- */
+    (function () {
+      var c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        var sr = d.createElement('script'); sr.type = 'speculationrules';
+        sr.textContent = JSON.stringify({ prefetch: [{ source: 'document', where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/*.pdf', '/*.zip', '/*.mp4', '/downloads/*'] } }] }, eagerness: 'moderate' }] });
+        d.head.appendChild(sr); return;
+      }
+      var done = {};
+      function pf(e) { var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.origin !== location.origin || a.pathname === location.pathname || /\.(pdf|zip|mp4)$/i.test(a.pathname) || done[a.pathname]) return;
+        done[a.pathname] = 1; var l = d.createElement('link'); l.rel = 'prefetch'; l.href = a.pathname; d.head.appendChild(l); }
+      d.addEventListener('pointerover', pf, { passive: true }); d.addEventListener('touchstart', pf, { passive: true });
+    })();
+
+
     /* ---------- project film (opt-in: <meta name="tl-film" content="src|poster|caption">) ---------- */
     var fm = d.querySelector('meta[name="tl-film"]');
     if (fm && !d.querySelector('.tl-film')) {
