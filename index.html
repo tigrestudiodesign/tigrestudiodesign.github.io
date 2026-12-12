@@ -1013,7 +1013,7 @@ let W=0,H=0,dpr=1,col={},sag=.35,flow=.4,lay='graph',hover=null,drag=null,dragOf
 function colors(){const cs=getComputedStyle(R);const g=cs.getPropertyValue('--ground').trim()||'#0B0B0C';const ink=cs.getPropertyValue('--ink').trim()||'#F2EEE6';col={g,ink,mut:cs.getPropertyValue('--muted').trim()||'#8c8c8c',card:cs.getPropertyValue('--card').trim()||cs.getPropertyValue('--alt').trim()||g,disp:cs.getPropertyValue('--disp').trim()||'Anton, Impact, sans-serif',mono:cs.getPropertyValue('--mono').trim()||'ui-monospace, monospace'};document.querySelector('.defn').style.color=ink}
 new MutationObserver(colors).observe(R,{attributes:true,attributeFilter:['class','data-theme']});
 let FS=17;function measure(){FS=W<760?13:17;projects.forEach(p=>p.h=W<760?34:44);ctx.font=`400 ${FS}px ${col.disp}`;projects.forEach(p=>{p.w=Math.max(W<760?120:150,ctx.measureText(p.t).width+(W<760?44:64))});ctx.font=`700 11px ${col.mono}`;tools.forEach(t=>{t.w=ctx.measureText(t.name.toUpperCase()).width+46})}
-function targets(){const L=W<760;const dh=document.querySelector('.defn .dh').getBoundingClientRect().height;const top=(L?dh+60:Math.max(250,dh+70)),bot=H-(L?110:120);
+function targets(){const L=W<760;const dh=document.querySelector('.defn .dh').getBoundingClientRect().height;const top=(L?dh+60:Math.max(250,dh+70)),bot=H-(L?110:190);
   tools.sort((a,b)=>b.n-a.n);const rank=Object.fromEntries(tools.map((t,k)=>[t.name,k]));
   tools.forEach((t,k)=>{t.tx=L?Math.max(t.w/2+10,W*.2):Math.max(t.w/2+30,W*.08);t.ty=top+k*((bot-top)/Math.max(1,tools.length-1))});
   const ord=[...projects].sort((a,b)=>{const m=p=>p.tools.length?p.tools.reduce((s,n)=>s+rank[n],0)/p.tools.length:99;return m(a)-m(b)});
