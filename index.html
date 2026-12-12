@@ -370,6 +370,41 @@ body.is-404 .home,body.is-404 .case{display:none}
       </div>
     </div>
   </section>
+<style>
+.defn{position:relative;min-height:max(100svh,760px);overflow:hidden;background:var(--ground,#0b0b0c);border-top:1px solid var(--line,#2a2a2c);border-bottom:1px solid var(--line,#2a2a2c);isolation:isolate}
+.defn canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.defn canvas.grab{cursor:grabbing}.defn canvas.pt{cursor:pointer}
+.defn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.defn .dh{position:absolute;left:clamp(16px,3.2vw,48px);top:28px;z-index:2;pointer-events:none;max-width:min(720px,60vw)}
+.defn .dh h2{font-family:var(--disp,Anton,Impact,sans-serif);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.6vw,108px);line-height:.86;margin:10px 0 12px;letter-spacing:-.005em}
+.defn .dh h2 .w{display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.defn .dh h2 em{font-style:normal;color:#FF3D00}
+.defn .dh p{max-width:46ch;font-size:clamp(14px,1.15vw,17px);opacity:.85}
+.defn .k{font:700 11px/1.4 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:#FF3D00}
+.defn .gh{position:absolute;right:clamp(16px,3.2vw,48px);bottom:24px;z-index:3;display:grid;gap:8px;width:250px}
+.defn .sl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 8px;border:1px solid currentColor;border-radius:6px;background:color-mix(in srgb,var(--ground,#0b0b0c) 88%,transparent);font:700 10px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.defn .sl input{width:100%;accent-color:#FF3D00}
+.defn .sl output{min-width:3ch;text-align:right;color:#FF3D00}
+.defn .sl::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF3D00;box-shadow:0 0 0 2px var(--ground,#0b0b0c),0 0 0 3px currentColor;margin-left:-12px}
+.defn .panel{position:absolute;left:clamp(16px,3.2vw,48px);bottom:24px;z-index:3;font:500 11px/1.55 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:6px;padding:10px 12px;background:color-mix(in srgb,var(--ground,#0b0b0c) 88%,transparent);min-width:240px;pointer-events:none}
+.defn .panel b{color:#FF3D00}
+.defn .chipset{display:flex;gap:4px}.defn .chipset button{flex:1;min-height:30px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:700 10px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.defn .chipset button[aria-pressed=true]{background:#FF3D00;border-color:#FF3D00;color:#0B0B0C}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.defn .gh{display:none}.defn .dh{max-width:none;right:16px}.defn .panel{right:16px;min-width:0}}
+</style>
+<section class="defn" id="definition" aria-labelledby="h-defn">
+  <canvas id="defnCv" aria-hidden="true"></canvas>
+  <div class="dh"><span class="k">Live graph · drag anything</span><h2 id="h-defn"><span class="w">THE</span> <span class="w">PORTFOLIO</span> <span class="w">IS</span> <span class="w">A</span> <em class="w">DEFINITION</em></h2><p>Every project is a component, every tool is a parameter, and the wires are what actually flowed between them. Hover to trace a tool, click a component to open it.</p></div>
+  <div class="panel" id="defnPanel" aria-live="polite"></div>
+  <div class="gh">
+    <label class="sl">Sag<input type="range" id="dSag" min="0" max="100" value="35"><output id="dSagO">35</output></label>
+    <label class="sl">Flow<input type="range" id="dFlow" min="0" max="100" value="40"><output id="dFlowO">40</output></label>
+    <div class="chipset" role="group" aria-label="Layout"><button type="button" data-lay="graph" aria-pressed="true">Graph</button><button type="button" data-lay="year" aria-pressed="false">Discipline</button><button type="button" data-lay="burst" aria-pressed="false">Explode</button></div>
+  </div>
+  <ul class="sr" id="defnList"></ul>
+</section>
+
 
   <div class="tm-tapewrap" aria-hidden="true"><div class="tm-tape" data-tape="60"><span>Footwear</span><i>●</i><span>CMF</span><i>●</i><span>Computational design</span><i>●</i><span>Rhino 9</span><i>●</i><span>Grasshopper</span><i>●</i><span>Karamba3D</span><i>●</i><span>Blender</span><i>●</i><span>Tech packs</span><i>●</i></div></div>
   <section class="fresh" id="new" aria-labelledby="h-new">
@@ -714,6 +749,7 @@ const P=[
   pair:[['kp__gh.webp','The five sliders that drive the shell'],['kp__el-proto.webp','The electronics prototype: keys, knob, encoder and screen']],
   x:'<div data-vk="04 · Live · Grow the shell"></div>'}
 ];
+W.__TP=P;
 
 /* ---------------- theme ---------------- */
 const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
@@ -958,5 +994,101 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
 <script src="system/voronoi-shell.js" defer></script>
 <script src="/tl/layer.js?v=14" defer></script>
 <script>(function(){var m=document.querySelectorAll('.mood');if(!('IntersectionObserver'in window))return m.forEach(function(e){e.classList.add('in')});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});m.forEach(function(e){o.observe(e)})})();</script>
+
+<script>
+(()=>{const cv=document.getElementById('defnCv');if(!cv)return;const P=window.__TP||[];const ctx=cv.getContext('2d');const R=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
+const PAL=['#FF3D00','#2D7BEF','#FCA000','#81176C','#E92100','#58BFE6','#0138F8','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8','#FF8A00','#7BD34A','#F5D000'];
+const toolsOf=p=>{const out=new Set();(p.tools||'').split('·').map(x=>x.trim()).forEach(t=>{for(const [n,re] of CANON)if(re.test(t))out.add(n)});return [...out]};
+const projects=P.map((p,i)=>({kind:'p',i,slug:p.slug,t:(p.t||'').toUpperCase(),d:p.d||'',disc:(p.d||'').split('·')[0].trim(),img:p.img,tools:toolsOf(p),x:0,y:0,vx:0,vy:0,w:0,h:44}));
+const cnt={};projects.forEach(p=>p.tools.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+const tools=CANON.map(c=>c[0]).filter(n=>cnt[n]).map((n,k)=>({kind:'t',name:n,n:cnt[n],col:PAL[k%PAL.length],x:0,y:0,vx:0,vy:0,w:0,h:30}));
+const T=Object.fromEntries(tools.map(t=>[t.name,t]));
+const wires=[];projects.forEach(p=>p.tools.forEach((tn,k)=>wires.push({a:T[tn],b:p,k,ph:Math.random()})));
+const nodes=[...tools,...projects];
+document.getElementById('defnList').innerHTML=P.map(p=>`<li><a href="#/work/${p.slug}">${p.t}</a></li>`).join('');
+const imgs={};
+let W=0,H=0,dpr=1,col={},sag=.35,flow=.4,lay='graph',hover=null,drag=null,dragOff=[0,0],mx=-1e4,my=-1e4,t0=performance.now(),vis=false,settled=0;
+function colors(){const cs=getComputedStyle(R);const g=cs.getPropertyValue('--ground').trim()||'#0B0B0C';const ink=cs.getPropertyValue('--ink').trim()||'#F2EEE6';col={g,ink,mut:cs.getPropertyValue('--muted').trim()||'#8c8c8c',card:cs.getPropertyValue('--card').trim()||cs.getPropertyValue('--alt').trim()||g,disp:cs.getPropertyValue('--disp').trim()||'Anton, Impact, sans-serif',mono:cs.getPropertyValue('--mono').trim()||'ui-monospace, monospace'};document.querySelector('.defn').style.color=ink}
+new MutationObserver(colors).observe(R,{attributes:true,attributeFilter:['class','data-theme']});
+let FS=17;function measure(){FS=W<760?13:17;projects.forEach(p=>p.h=W<760?34:44);ctx.font=`400 ${FS}px ${col.disp}`;projects.forEach(p=>{p.w=Math.max(W<760?120:150,ctx.measureText(p.t).width+(W<760?44:64))});ctx.font=`700 11px ${col.mono}`;tools.forEach(t=>{t.w=ctx.measureText(t.name.toUpperCase()).width+46})}
+function targets(){const L=W<760;const dh=document.querySelector('.defn .dh').getBoundingClientRect().height;const top=(L?dh+60:Math.max(250,dh+70)),bot=H-(L?110:120);
+  tools.sort((a,b)=>b.n-a.n);const rank=Object.fromEntries(tools.map((t,k)=>[t.name,k]));
+  tools.forEach((t,k)=>{t.tx=L?Math.max(t.w/2+10,W*.2):Math.max(t.w/2+30,W*.08);t.ty=top+k*((bot-top)/Math.max(1,tools.length-1))});
+  const ord=[...projects].sort((a,b)=>{const m=p=>p.tools.length?p.tools.reduce((s,n)=>s+rank[n],0)/p.tools.length:99;return m(a)-m(b)});
+  if(lay==='graph'){if(L){ord.forEach((p,k)=>{p.tx=W-p.w/2-10;p.ty=top+k*((bot-top)/Math.max(1,ord.length-1))})}
+    else{const cols=3,rows=Math.ceil(ord.length/cols);ord.forEach((p,k)=>{const c=k%cols,r=Math.floor(k/cols);p.tx=W*(.4+c*.2)+(r%2?W*.04:0);p.ty=top+r*((bot-top)/Math.max(1,rows-1))})}}
+  else if(lay==='year'){const discs=[...new Set(projects.map(p=>p.disc))];const cols=L?1:Math.min(4,discs.length);let rowY={};discs.forEach((d,c)=>{rowY[d]=0});
+    const per={};projects.forEach(p=>{(per[p.disc]=per[p.disc]||[]).push(p)});let y0=top;const colH=new Array(cols).fill(top);
+    discs.forEach((d,c)=>{const cc=L?0:colH.indexOf(Math.min(...colH));per[d].forEach((p,k)=>{p.tx=L?W-p.w/2-10:W*(.36+cc*.16);p.ty=colH[cc]+k*(L?40:52)});colH[cc]+=per[d].length*(L?40:52)+(L?20:34)})}
+  else{const cx=L?W*.6:W*.62,cy=(top+bot)/2,rx=L?W*.3:Math.min(W*.3,520),ry=(bot-top)/2;projects.forEach(p=>{const a=p.i/projects.length*Math.PI*2;p.tx=cx+Math.cos(a)*rx;p.ty=cy+Math.sin(a)*ry})}}
+function fitH(){const L=innerWidth<760;const sec=document.querySelector('.defn');if(L){sec.style.minHeight=(Math.max(projects.length*44,tools.length*40)+document.querySelector('.defn .dh').getBoundingClientRect().height+200)+'px'}else sec.style.minHeight=''}
+function size(){fitH();const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;colors();measure();targets();
+  if(!nodes[0].x){nodes.forEach(n=>{n.x=(n.tx||W/2)+(Math.random()-.5)*200;n.y=(n.ty||H/2)+(Math.random()-.5)*200})}settled=0}
+function physics(dt){const k=lay==='burst'?0.06:0.035;
+  for(const n of nodes){if(n===drag)continue;const tx=n.tx??n.x,ty=n.ty??n.y;n.vx+=(tx-n.x)*k*(n.kind==='t'?1.8:1);n.vy+=(ty-n.y)*k*(n.kind==='t'?1.8:.6)}
+  // springs along wires (projects pulled toward their tools vertically)
+  if(lay==='graph')for(const w of wires){const dy=(w.a.y-w.b.y);w.b.vy+=dy*0.004}
+  // collision (boxes)
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];const dx=b.x-a.x,dy=b.y-a.y,ox=(a.w+b.w)/2+16-Math.abs(dx),oy=(a.h+b.h)/2+10-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){const s=Math.sign(dx)||1,f=ox*.12;if(a!==drag)a.vx-=s*f;if(b!==drag)b.vx+=s*f}else{const s=Math.sign(dy)||1,f=oy*.12;if(a!==drag)a.vy-=s*f;if(b!==drag)b.vy+=s*f}}}
+  for(const n of nodes){if(n===drag)continue;n.vx*=.78;n.vy*=.78;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(n.w/2+8,Math.min(W-n.w/2-8,n.x));n.y=Math.max(n.h/2+8,Math.min(H-n.h/2-8,n.y))}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function pinIn(p,k){const n=Math.max(1,p.tools.length);return [p.x-p.w/2,p.y-p.h/2+8+(p.h-16)*(n===1?.5:k/(n-1))]}
+function link(w){const [x1,y1]=[w.a.x+w.a.w/2,w.a.y],[x2,y2]=pinIn(w.b,w.k);const dx=Math.max(60,Math.abs(x2-x1)*.5),s=sag*Math.min(160,Math.abs(x2-x1)*.35);return [x1,y1,x1+dx,y1+s,x2-dx,y2+s,x2,y2]}
+function bez(c,t){const u=1-t;return [u*u*u*c[0]+3*u*u*t*c[2]+3*u*t*t*c[4]+t*t*t*c[6],u*u*u*c[1]+3*u*u*t*c[3]+3*u*t*t*c[5]+t*t*t*c[7]]}
+function related(n){if(!n)return null;const set=new Set([n]);wires.forEach(w=>{if(w.a===n)set.add(w.b);if(w.b===n)set.add(w.a)});return set}
+function draw(now){const t=(now-t0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  // dot grid
+  ctx.fillStyle=col.mut;ctx.globalAlpha=.18;for(let x=24;x<W;x+=24)for(let y=24;y<H;y+=24)ctx.fillRect(x,y,1,1);ctx.globalAlpha=1;
+  const rel=related(hover);
+  // wires
+  for(const w of wires){const c=link(w);const on=!rel||(rel.has(w.a)&&rel.has(w.b));ctx.globalAlpha=on?(rel?1:.55):.07;ctx.strokeStyle=w.a.col;ctx.lineWidth=on&&rel?2.6:1.6;ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.bezierCurveTo(c[2],c[3],c[4],c[5],c[6],c[7]);ctx.stroke();
+    if(!RM&&flow>0&&on){const n=rel?3:1;for(let q=0;q<n;q++){const tt=((t*flow*.6+w.ph+q/n)%1);const [px,py]=bez(c,tt);ctx.fillStyle=w.a.col;ctx.beginPath();ctx.arc(px,py,rel?3.2:2.2,0,7);ctx.fill()}}}
+  ctx.globalAlpha=1;
+  // tool params
+  for(const n of tools){const on=!rel||rel.has(n);ctx.globalAlpha=on?1:.25;const x=n.x-n.w/2,y=n.y-n.h/2;rr(x,y,n.w,n.h,n.h/2);ctx.fillStyle=col.g;ctx.fill();ctx.lineWidth=n===hover?2.5:1.3;ctx.strokeStyle=col.ink;ctx.stroke();
+    ctx.fillStyle=n.col;ctx.beginPath();ctx.arc(x+15,n.y,6,0,7);ctx.fill();ctx.fillStyle=col.ink;ctx.font=`700 11px ${col.mono}`;ctx.textBaseline='middle';ctx.fillText(n.name.toUpperCase(),x+27,n.y+1);
+    ctx.beginPath();ctx.arc(n.x+n.w/2,n.y,4.5,0,7);ctx.fillStyle=col.g;ctx.fill();ctx.strokeStyle=col.ink;ctx.lineWidth=1.3;ctx.stroke()}
+  // project components
+  for(const p of projects){const on=!rel||rel.has(p);ctx.globalAlpha=on?1:.22;const x=p.x-p.w/2,y=p.y-p.h/2,isH=p===hover;
+    ctx.save();if(isH){ctx.shadowColor='rgba(255,61,0,.45)';ctx.shadowBlur=24}
+    rr(x,y,p.w,p.h,7);ctx.fillStyle=isH?'#FF3D00':col.card;ctx.fill();ctx.restore();rr(x,y,p.w,p.h,7);ctx.lineWidth=1.4;ctx.strokeStyle=isH?'#FF3D00':col.ink;ctx.stroke();
+    // GH component band
+    ctx.fillStyle=isH?'#0B0B0C':col.ink;ctx.globalAlpha*=.9;ctx.fillRect(x+14,y+7,2,p.h-14);ctx.globalAlpha=on?1:.22;
+    ctx.fillStyle=isH?'#0B0B0C':col.ink;ctx.font=`400 ${FS}px ${col.disp}`;ctx.textBaseline='middle';ctx.fillText(p.t,x+24,p.y-(W<760?4:5));
+    ctx.font=`700 8.5px ${col.mono}`;ctx.fillStyle=isH?'#0B0B0C':col.mut;ctx.fillText(p.disc.toUpperCase(),x+24,p.y+11);
+    p.tools.forEach((_,k)=>{const [px,py]=pinIn(p,k);ctx.beginPath();ctx.arc(px,py,3.6,0,7);ctx.fillStyle=col.g;ctx.fill();ctx.strokeStyle=isH?'#FF3D00':col.ink;ctx.lineWidth=1.2;ctx.stroke()});
+    ctx.beginPath();ctx.arc(x+p.w,p.y,4.5,0,7);ctx.fillStyle='#FF3D00';ctx.fill()}
+  ctx.globalAlpha=1;
+  // hover preview card
+  if(hover&&hover.kind==='p'){const im=imgs[hover.img]||(imgs[hover.img]=Object.assign(new Image(),{src:hover.img}));const cw=Math.min(300,W*.35),ch=cw*0.62;let px=hover.x+hover.w/2+18,py=hover.y-ch-14;if(px+cw>W-10)px=hover.x-hover.w/2-cw-18;if(py<10)py=hover.y+hover.h/2+14;
+    ctx.save();rr(px,py,cw,ch,8);ctx.clip();if(im.complete&&im.naturalWidth){const r=Math.max(cw/im.naturalWidth,ch/im.naturalHeight);const iw=im.naturalWidth*r,ih=im.naturalHeight*r;ctx.drawImage(im,px+(cw-iw)/2,py+(ch-ih)/2,iw,ih)}else{ctx.fillStyle=col.card;ctx.fillRect(px,py,cw,ch)}ctx.restore();rr(px,py,cw,ch,8);ctx.strokeStyle='#FF3D00';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#FF3D00';ctx.fillRect(px,py+ch-22,cw,22);ctx.fillStyle='#0B0B0C';ctx.font=`700 10px ${col.mono}`;ctx.fillText('OPEN '+hover.t+' →',px+10,py+ch-11)}
+}
+const pan=document.getElementById('defnPanel');
+function panel(){if(hover&&hover.kind==='t'){pan.innerHTML=`<b>${hover.name.toUpperCase()}</b> → ${hover.n} project${hover.n>1?'s':''}<br>${projects.filter(p=>p.tools.includes(hover.name)).map(p=>p.t).slice(0,6).join(' · ')}${hover.n>6?' …':''}`}
+  else if(hover&&hover.kind==='p'){pan.innerHTML=`<b>${hover.t}</b><br>${hover.d}<br>IN: ${hover.tools.join(' · ')||'—'}`}
+  else pan.innerHTML=`<b>${projects.length}</b> components · <b>${tools.length}</b> parameters · <b>${wires.length}</b> wires<br>Hover a parameter to trace it`}
+function hit(x,y){for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];if(Math.abs(x-n.x)<=n.w/2&&Math.abs(y-n.y)<=n.h/2)return n}return null}
+let downAt=null;
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(drag){drag.x=mx-dragOff[0];drag.y=my-dragOff[1];drag.tx=drag.x;drag.ty=drag.y;settled=0;return}const h=hit(mx,my);if(h!==hover){hover=h;panel()}cv.classList.toggle('pt',!!h)});
+cv.addEventListener('pointerleave',()=>{if(!drag){hover=null;panel()}});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const h=hit(x,y);downAt=[x,y,performance.now()];if(h){drag=h;dragOff=[x-h.x,y-h.y];cv.setPointerCapture(e.pointerId);cv.classList.add('grab');hover=h;panel()}});
+cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const n=drag;drag=null;cv.classList.remove('grab');
+  if(n&&downAt&&Math.hypot(x-downAt[0],y-downAt[1])<6&&performance.now()-downAt[2]<500&&n.kind==='p'){location.hash='#/work/'+n.slug}});
+const dS=document.getElementById('dSag'),dF=document.getElementById('dFlow');
+dS.oninput=()=>{sag=dS.value/100;document.getElementById('dSagO').textContent=dS.value};dF.oninput=()=>{flow=dF.value/100;document.getElementById('dFlowO').textContent=dF.value};
+document.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{lay=b.dataset.lay;document.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',x===b));targets();settled=0});
+// kinetic heading: words lean toward cursor
+const words=[...document.querySelectorAll('.defn .dh .w')];
+document.querySelector('.defn').addEventListener('pointermove',e=>{if(RM)return;words.forEach((w,i)=>{const r=w.getBoundingClientRect();const dx=(e.clientX-(r.left+r.width/2))/window.innerWidth,dy=(e.clientY-(r.top+r.height/2))/window.innerHeight;w.style.transform=`translate(${dx*-14}px,${dy*-10}px) skewX(${dx*-6}deg)`})});
+function loop(now){if(!vis)return;requestAnimationFrame(loop);if(settled<600||drag||!RM){physics();settled++}draw(now)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!W)size();requestAnimationFrame(loop)}},{rootMargin:'100px'}).observe(cv);
+addEventListener('resize',()=>{if(vis)size()});
+colors();panel();
+if(RM){size();for(let i=0;i<400;i++)physics()}
+})();
+</script>
 </body>
 </html>
