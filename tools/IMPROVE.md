@@ -36,3 +36,6 @@ Live: https://tigrestudiodesign.github.io/ · Mirror: claude.ai artifact `847d3d
 
 ## Local model reviews (Ollama, Dec 12 2026)
 Henry runs `tools/local-ai/tigre_local_review.py` on his Mac mini (Ollama, qwen3.5:9b). It writes one markdown review per page to `LaCie/LOCAL-AI/INBOX/site-review/<date>/` plus `00-SUMMARY.md`. When he attaches those notes and says "apply the local review": treat each note as a lead, never as fact. Verify every claim on the real page (screenshots), reject invented facts or anything against the house rules, apply what holds, and log each applied fix in data/improve-log.json with "(from local review)" in the change text.
+
+## LIVE ADDRESS (Henry, Dec 12 2026)
+The site is served at https://tigrestudio.co (Cloudflare DNS -> GitHub Pages). The file `CNAME` at the repo root holds `tigrestudio.co`: never delete, rename or empty it, or the live address breaks. Every push to `main` deploys to tigrestudio.co automatically; tigrestudiodesign.github.io redirects there.
