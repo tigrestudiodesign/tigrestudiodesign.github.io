@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
   <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span><small>/ MACCRYSTAL</small></a>
-  <nav class="nav" aria-label="Sections"><a href="#audit"><b>01</b>Audit</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>Lattices</a><a href="#renders"><b>05</b>Renders</a><a href="#ai"><b>06</b>AI</a><a href="#fea"><b>07</b>FEA</a><a href="#credit"><b>08</b>Credit</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#assemble"><b>00</b>3D</a><a href="#audit"><b>01</b>Audit</a><a href="#port"><b>02</b>Port</a><a href="#fix"><b>03</b>Fix</a><a href="#lattices"><b>04</b>Lattices</a><a href="#renders"><b>05</b>Renders</a><a href="#ai"><b>06</b>AI</a><a href="#fea"><b>07</b>FEA</a><a href="#credit"><b>08</b>Credit</a></nav>
   <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
   <span class="prog" id="prog" aria-hidden="true"></span>
 </header>
@@ -118,6 +118,45 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </div>
 </section>
 
+
+<style>
+.asm{position:relative;height:320vh;background:#060607;color:#F2EEE6}
+.asm .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.asm canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.asm .hud{position:absolute;inset:auto var(--pad) clamp(28px,6vh,64px) var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;pointer-events:none}
+.asm .st{display:none}.asm .st.on{display:block;animation:stIn .7s var(--ease)}
+@keyframes stIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.asm h2{font-size:clamp(46px,7vw,120px);margin:10px 0 12px}.asm h2 em{font-style:normal;color:#FF5A26}
+.asm .st p{max-width:44ch;color:#cfcac2;font-size:clamp(15px,1.25vw,18px)}
+.asm .tk{font:700 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#FF5A26}
+.asm .meter{justify-self:end;text-align:right;font:500 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}
+.asm .meter b{display:block;font:400 clamp(54px,7vw,110px)/.9 var(--disp);color:#F2EEE6;letter-spacing:0}
+.asm .bar2{position:absolute;left:var(--pad);right:var(--pad);top:88px;height:2px;background:#ffffff1a}.asm .bar2 i{position:absolute;inset:0 auto 0 0;background:#FF3D00;width:0}
+.asm .ticks{position:absolute;left:var(--pad);right:var(--pad);top:98px;display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.12em;color:#7d7a74;text-transform:uppercase}
+.asm .ticks span.on{color:#F2EEE6}
+.asm .legend2{position:absolute;right:var(--pad);top:130px;width:200px;opacity:0;transition:opacity .6s}
+.asm .legend2.on{opacity:1}.asm .legend2 div{height:6px;background:linear-gradient(90deg,#4A6CFF,#3FA0FF,#21C7D6,#7BD34A,#F5D000,#FF8A00,#FF3D00,#E0001B)}
+.asm .legend2 p{display:flex;justify-content:space-between;font:500 10px/1.8 var(--mono);color:#A8A39A}
+@media(max-width:760px){.asm .hud{grid-template-columns:1fr}.asm .meter{justify-self:start;text-align:left}.asm .legend2{display:none}}
+@media (prefers-reduced-motion:reduce){.asm{height:auto}.asm .pin{position:relative}}
+</style>
+<section class="asm" id="assemble" aria-label="The real lattice, assembled and loaded in 3D">
+  <div class="pin">
+    <canvas id="glc" aria-hidden="true"></canvas>
+    <div class="bar2" aria-hidden="true"><i id="asmBar"></i></div>
+    <div class="ticks" aria-hidden="true"><span data-s="0">01 Struts</span><span data-s="1">02 Nodes</span><span data-s="2">03 Load</span><span data-s="3">04 Stress</span></div>
+    <div class="legend2" id="leg2" aria-hidden="true"><div></div><p><span>0 %</span><span>utilisation</span><span>100 %+</span></p></div>
+    <div class="hud">
+      <div>
+        <div class="st on" data-s="0"><span class="tk">The real thing · CalculiX model</span><h2>1,349 <em>struts</em></h2><p>This isn't a render. It's the actual Kelvin lattice I solved on the Mac, every strut a beam, flying into place as you scroll.</p></div>
+        <div class="st" data-s="1"><span class="tk">Joints</span><h2>1,229 <em>nodes</em></h2><p>Every strut end becomes a node in the solver. The bottom ones are fixed to the ground; the top ones will carry the foot.</p></div>
+        <div class="st" data-s="2"><span class="tk">Foot strike · 2.5× body weight</span><h2>1,820 <em>newtons</em></h2><p>The top takes the measured foot pressure from class and the lattice squashes. The bend here is exaggerated so you can see it.</p></div>
+        <div class="st" data-s="3"><span class="tk">Result</span><h2>Where it <em>works</em></h2><p>Each strut coloured by how hard it works. 90 % stay below 36 %; a few at the load peaks run hot, which is what grading is for.</p></div>
+      </div>
+      <div class="meter"><b id="asmN">0</b><span id="asmL">struts placed</span></div>
+    </div>
+  </div>
+</section>
 <style>
 .sec{padding:clamp(80px,10vw,150px) 0 0}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--gut);align-items:end;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
@@ -344,6 +383,11 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .duo button{border:1px solid var(--line);padding:0;background:none;cursor:zoom-in}
 .duo img{display:block;width:100%}
+
+.strip button,.duo button{transition:transform .5s var(--ease);transform-style:preserve-3d;will-change:transform}
+.strip button::after,.duo button::after,.csg button::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.strip button.tl::after,.duo button.tl::after,.csg button.tl::after{opacity:1}
+.duo button{position:relative}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(8,8,10,.96);display:none;align-items:center;justify-content:center;padding:4vw}
 .lb.open{display:flex}
 .lb img{max-width:100%;max-height:84vh;object-fit:contain}
@@ -373,6 +417,14 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 .aichips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
 .ainote{font-size:15px}
 .ainote b{font-weight:600}
+
+.csg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.csg button{position:relative;border:1px solid var(--line);padding:0;background:#08080a;cursor:zoom-in;overflow:hidden;aspect-ratio:16/10;transition:transform .5s var(--ease),border-color .3s}
+.csg button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease),filter .5s}
+.csg button:hover img{transform:scale(1.07)}
+.csg button span{position:absolute;left:6px;top:6px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;background:#0B0B0Ccc;color:#F2EEE6;padding:4px 5px}
+.csg button.pick span{background:#FF3D00;color:#0B0B0C}
+.csg button.hide{display:none}
 .aiwarn{margin-top:14px;border:1px dashed var(--hot);padding:12px;font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hot-ink)}
 @media(max-width:900px){.aip{grid-template-columns:1fr}}
 </style>
@@ -391,6 +443,12 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
       <p id="aiP"></p>
       <p class="aiwarn">AI image, not geometry. Outline and camera come from my Rhino model; the cell pattern is often Midjourney's own.</p>
     </div>
+  </div>
+
+  <div class="sheet rv">
+    <div class="chead" style="margin-top:28px"><h3 style="font-size:30px">Contact sheet · 44 frames</h3><div class="chips" id="csChips" role="group" aria-label="Filter frames"></div></div>
+    <div class="csg" id="csGrid"></div>
+    <p class="mono muted" style="margin-top:10px">Every Midjourney V9 output, four per prompt, unedited · tap to enlarge · ★ = the pick above</p>
   </div>
 </div></section>
 <style>
@@ -658,6 +716,21 @@ ast.addEventListener('pointerdown',e=>{aw=true;ast.setPointerCapture(e.pointerId
 ast.addEventListener('pointermove',e=>{if(aw||e.pointerType==='mouse')setAW(e.clientX)});
 ast.addEventListener('pointerup',()=>aw=false);
 aiShow();
+
+/* ---------- CONTACT SHEET ---------- */
+const PICK={L01:3,L02:0,L03:3,L04:0,L05:3,L06:2,L07:2,L08:3,L09:3,L10:1,ALL10:2};
+const csItems=[];AIL.forEach(a=>{for(let k=0;k<4;k++)csItems.push([a[0],k,a[1]])});
+const csBase=GAL.length;csItems.forEach(c=>GAL.push([`img/mj/all/${c[0]}_${c[1]}.webp`,`Midjourney · ${c[0]} ${c[2]} · frame ${c[1]+1}`,1]));
+$('#csGrid').innerHTML=csItems.map((c,i)=>`<button type="button" class="${PICK[c[0]]===c[1]?'pick':''}" data-lb="${csBase+i}" data-g="${c[0]}"><img src="img/mj/all/${c[0]}_${c[1]}.webp" alt="Midjourney frame ${c[1]+1} for ${c[2]}" loading="lazy"><span>${PICK[c[0]]===c[1]?'★ ':''}${c[0]}·${c[1]+1}</span></button>`).join('');
+$('#csChips').innerHTML=['ALL'].concat(AIL.map(a=>a[0])).map((g,i)=>`<button class="chip" type="button" data-cs="${g}" aria-pressed="${i===0}">${g}</button>`).join('');
+$('#csChips').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b)return;const g=b.dataset.cs;$$('[data-cs]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#csGrid button').forEach(x=>x.classList.toggle('hide',g!=='ALL'&&x.dataset.g!==g))});
+
+/* ---------- TILT + GLARE ---------- */
+if(!RM&&matchMedia('(hover:hover)').matches){
+  const tilt=sel=>document.addEventListener('pointermove',e=>{const c=e.target.closest(sel);$$(sel+'.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform='';x.style.removeProperty('--gx')}});if(!c)return;
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(0)`;c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%')});
+  tilt('.strip button');tilt('.duo button');tilt('.csg button');
+}
 /* ---------- FEA VIEWER ---------- */
 const N=FEA.n,U=FEA.u,E=FEA.e,S=FEA.s,nE=S.length;
 const dmag=[];for(let i=0;i<N.length/3;i++)dmag.push(Math.hypot(U[3*i],U[3*i+1],U[3*i+2]));
@@ -696,6 +769,74 @@ let feaVis=false;new IntersectionObserver(es=>feaVis=es[0].isIntersecting).obser
 addEventListener('resize',()=>fdirty=true);
 (function floop(){if(feaVis){if(fauto&&!RM){fry+=.0025;fdirty=true}if(fdirty){fdraw();fdirty=false}}requestAnimationFrame(floop)})();
 })();
+</script>
+
+<script type="module">
+import * as THREE from '../vendor/three/three.module.min.js';
+import {RoomEnvironment} from '../vendor/three/RoomEnvironment.js';
+const sec=document.getElementById('assemble'),cv=document.getElementById('glc');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){sec.style.display='none'}
+if(renderer){
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0x060607,1);
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+scene.fog=new THREE.Fog(0x060607,380,900);
+const cam=new THREE.PerspectiveCamera(32,1,1,3000);
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(-200,300,200);scene.add(key);
+const rim=new THREE.DirectionalLight(0xff5a1f,2.2);rim.position.set(260,-60,-240);scene.add(rim);
+const N=FEA.n,U=FEA.u,E=FEA.e,S=FEA.s,nE=S.length,nN=N.length/3;
+// three is y-up: (x, z, -y)
+const P=i=>new THREE.Vector3(N[3*i],N[3*i+2],-N[3*i+1]),D=i=>new THREE.Vector3(U[3*i],U[3*i+2],-U[3*i+1]);
+let zmin=1e9,zmax=-1e9;for(let i=0;i<nN;i++){zmin=Math.min(zmin,N[3*i+2]);zmax=Math.max(zmax,N[3*i+2])}
+const grp=new THREE.Group();scene.add(grp);
+const cyl=new THREE.CylinderGeometry(1.25,1.25,1,7,1,false);cyl.translate(0,.5,0);cyl.rotateX(Math.PI/2);
+const mat=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.35,roughness:.32,envMapIntensity:1.2});
+const im=new THREE.InstancedMesh(cyl,mat,nE);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);grp.add(im);
+const sph=new THREE.IcosahedronGeometry(1.15,1);
+const nm=new THREE.InstancedMesh(sph,new THREE.MeshStandardMaterial({color:0x2a2a2c,metalness:.8,roughness:.3}),nN);grp.add(nm);
+// ground plate
+const plate=new THREE.Mesh(new THREE.CircleGeometry(520,64),new THREE.MeshBasicMaterial({color:0x0d0d0f}));plate.rotation.x=-Math.PI/2;plate.position.y=zmin-1;scene.add(plate);
+const grid=new THREE.GridHelper(1000,50,0x2a2a2c,0x161618);grid.position.y=zmin-.5;scene.add(grid);
+// per-strut randoms
+const rnd=(a=>()=>(a=(a*1664525+1013904223)>>>0)/4294967296)(7);
+const off=[],dl=[];for(let k=0;k<nE;k++){const a=P(E[2*k]),b=P(E[2*k+1]),c=a.clone().add(b).multiplyScalar(.5);
+  const dir=new THREE.Vector3(rnd()-.5,rnd()*.9+.2,rnd()-.5).normalize().multiplyScalar(160+rnd()*260);off.push(dir);dl.push(((c.y-zmin)/(zmax-zmin))*.55+rnd()*.25)}
+const RAMP=[0x4A6CFF,0x3FA0FF,0x21C7D6,0x7BD34A,0xF5D000,0xFF8A00,0xFF3D00,0xE0001B].map(h=>new THREE.Color(h));
+const ramp=(t,o)=>{t=Math.max(0,Math.min(1,t))*(RAMP.length-1);const i=Math.min(RAMP.length-2,Math.floor(t));return o.copy(RAMP[i]).lerp(RAMP[i+1],t-i)};
+const steel=new THREE.Color(0x8d8a86),tmpC=new THREE.Color(),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,0,1),v=new THREE.Vector3(),sc=new THREE.Vector3();
+const ez=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+let prog=0,shown=-1;
+function layout(p){
+  const pa=Math.min(1,p/.42),pn=Math.max(0,Math.min(1,(p-.36)/.14)),pl=Math.max(0,Math.min(1,(p-.52)/.2)),pc=Math.max(0,Math.min(1,(p-.7)/.18));
+  const def=3.2*ez(pl);let placed=0;
+  for(let k=0;k<nE;k++){const ia=E[2*k],ib=E[2*k+1];const a=P(ia).addScaledVector(D(ia),def),b=P(ib).addScaledVector(D(ib),def);
+    const t=ez((pa-dl[k])/.25);if(t>=.999)placed++;
+    const o=off[k].clone().multiplyScalar(1-t);a.add(o);b.add(o);
+    v.subVectors(b,a);const L=v.length();q.setFromUnitVectors(up,v.normalize());
+    const w=.4+.6*t;sc.set(w,w,L);m4.compose(a,q,sc);im.setMatrixAt(k,m4);
+    tmpC.copy(steel);if(pc>0){ramp(Math.min(1,S[k]),tmpC.clone());tmpC.lerpColors(steel,ramp(Math.min(1,S[k]),new THREE.Color()),ez(pc))}
+    if(t<1)tmpC.lerp(new THREE.Color(0xFF5A1F),(1-t)*.8);im.setColorAt(k,tmpC)}
+  im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;
+  for(let i=0;i<nN;i++){const s=ez(pn);const p3=P(i).addScaledVector(D(i),def);m4.compose(p3,q.identity(),sc.set(s,s,s));nm.setMatrixAt(i,m4)}nm.instanceMatrix.needsUpdate=true;
+  const st=p<.36?0:p<.52?1:p<.7?2:3;
+  if(st!==shown){shown=st;document.querySelectorAll('.asm .st').forEach(e=>e.classList.toggle('on',+e.dataset.s===st));document.querySelectorAll('.asm .ticks span').forEach(e=>e.classList.toggle('on',+e.dataset.s<=st));document.getElementById('leg2').classList.toggle('on',st===3)}
+  const nEl=document.getElementById('asmN'),lEl=document.getElementById('asmL');
+  if(st===0){nEl.textContent=placed.toLocaleString('en-US');lEl.textContent='struts placed'}
+  else if(st===1){nEl.textContent=Math.round(1229*ez(pn)).toLocaleString('en-US');lEl.textContent='nodes connected'}
+  else if(st===2){nEl.textContent=(16.7*ez(pl)).toFixed(1)+' mm';lEl.textContent='max displacement'}
+  else{nEl.textContent=Math.round(104*ez(pc))+' %';lEl.textContent='hottest strut'}
+  document.getElementById('asmBar').style.width=(p*100)+'%';
+}
+let ang=-.7,vis=false,needs=true;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const mob=w<760;cam.setViewOffset(w,h,mob?-w*.1:-w*.14,mob?h*.12:h*.06,w,h);cam.updateProjectionMatrix();needs=true}
+function frame(){if(!vis)return;
+  const r=sec.getBoundingClientRect(),p=RM?1:Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+  if(Math.abs(p-prog)>1e-4||needs){prog+= (p-prog)*.18;if(Math.abs(p-prog)<1e-3)prog=p;layout(prog);needs=false}
+  if(!RM)ang+=.0016;const R=470-50*prog,el=.62-.22*prog;cam.position.set(Math.cos(ang)*R,Math.sin(el)*R+zmin+20,Math.sin(ang)*R);cam.lookAt(0,(zmin+zmax)/2,0);
+  renderer.render(scene,cam);requestAnimationFrame(frame)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();requestAnimationFrame(frame)}}).observe(sec);
+addEventListener('resize',size);layout(0);
+}
 </script>
 </body>
 </html>
