@@ -221,7 +221,7 @@
       rail.innerHTML = '<div class="tl-k"><b>' + String(idx + 1).padStart(2, '0') + '</b> / ' + String(P.length).padStart(2, '0') + ' · TIGRE STUDIO · HENRY ORTEGA</div>' +
         '<div class="tl-dots">' + dots + '</div>' +
         '<div class="tl-row">' + card(pv, 'tl-prev', 'PREVIOUS') + card(nx, 'tl-next', 'NEXT PROJECT') + '</div>' +
-        '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="#" class="tl-foot-ix">INDEX · ALL ' + String(P.length).padStart(2, '0') + ' PROJECTS</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="' + BASE + 'contact/">CONTACT →</a></div>';
+        '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="#" class="tl-foot-ix">INDEX · ALL ' + String(P.length).padStart(2, '0') + ' PROJECTS</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="https://wa.me/19712170821?text=Hi%20Henry%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20with%20Tigre%20Studio." target="_blank" rel="noopener">WHATSAPP</a><a href="' + BASE + 'contact/">CONTACT →</a></div>';
       body.appendChild(rail);
     }
 
