@@ -1172,5 +1172,14 @@
    "tl/thumbs/class-to-ai.jpg",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-13",
+  "project": "brosrob",
+  "change": "WHAT CHANGES: the COMPARE panel in 04 / VIEWS had an empty column under its buttons. It now shows a live per-zone diff for the two stories being compared: all 15 zones ranked by CIEDE2000 colour difference (computed in the page from the spec-table hex, checked against the Sharma reference pairs), a left/right swatch pair per zone, and a count of colour and material changes. Updates with every left/right pick; works at 390 wide.",
+  "files": [
+   "brosrob/index.html",
+   "data/improve-log.json"
+  ]
  }
 ]

@@ -145,6 +145,17 @@ table.tbl{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 .vside h3{font-size:clamp(30px,3vw,44px);margin-bottom:12px}
 .vside .row{margin-top:22px}
 @media(max-width:900px){.viewer{grid-template-columns:1fr}}
+.vdiff{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.vdiff .vdh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vdiff .vdh b{font:400 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.vdiff .vdh b em{font-style:normal;color:var(--hot-ink)}
+.vdiff ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px}
+.vdiff li{display:grid;grid-template-columns:minmax(0,9em) 34px minmax(0,1fr) 3.4em;gap:8px;align-items:center;font:500 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 0;min-height:22px}
+.vdiff li .pair{display:flex}.vdiff li .pair i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003,0 0 0 1px var(--line)}.vdiff li .pair i+i{margin-left:-4px}
+.vdiff li .dbar{height:6px;background:var(--line);position:relative;overflow:hidden}.vdiff li .dbar s{position:absolute;inset:0 auto 0 0;background:var(--hot);transition:width .5s var(--ease)}
+.vdiff li .de{text-align:right;font-variant-numeric:tabular-nums}
+.vdiff li.same{color:var(--muted)}.vdiff li.same .dbar s{background:var(--muted)}
+.vdiff .note{margin-top:12px;font-size:10.5px}
 /* macros */
 .macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.macros figure{margin:0;border:1px solid var(--line);background:var(--card);overflow:hidden}.macros img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s}.macros figure:hover img{transform:scale(1.04)}.macros figcaption{padding:10px 12px}
 @media(max-width:800px){.macros{grid-template-columns:1fr}}
@@ -288,6 +299,7 @@ a{text-underline-offset:.18em}
     <div class="row"><p class="mono muted">Left</p><div class="chips" id="vLeft" role="group" aria-label="Left story"></div></div>
     <div class="row"><p class="mono muted">Right</p><div class="chips" id="vRight" role="group" aria-label="Right story"></div></div>
     <div class="row"><p class="mono muted">Camera</p><div class="chips" id="vCam" role="group" aria-label="Camera"></div></div>
+    <div class="vdiff" aria-live="polite"><div class="vdh"><p class="mono muted">What changes · ΔE00 per zone</p><b id="vdSum"></b></div><ol id="vdList"></ol><p class="mono muted note">ΔE00 (CIEDE2000) between the two zone colours, computed live from the hex in the spec table. Under 2 reads as the same colour; the bar tops out at 60. Material swaps count even when the colour holds.</p></div>
    </div>
   </div>
   <div class="macros"><figure class="rv"><img src="img/knit_06_macro.webp" alt="Macro of the Performance Knit torso fabric, piping and shoulder disc" loading="lazy" width="1600" height="1200"><figcaption class="mono muted">PERFORMANCE KNIT · macro</figcaption></figure><figure class="rv"><img src="img/home_06_macro.webp" alt="Macro of the Warm Home torso fabric, piping and shoulder disc" loading="lazy" width="1600" height="1200"><figcaption class="mono muted">WARM HOME · macro</figcaption></figure><figure class="rv"><img src="img/utility_06_macro.webp" alt="Macro of the Utility Outdoor torso fabric, piping and shoulder disc" loading="lazy" width="1600" height="1200"><figcaption class="mono muted">UTILITY OUTDOOR · macro</figcaption></figure></div>
@@ -386,7 +398,23 @@ group($('sFilter'),[['ALL','All'],...S.map(s=>[s,T(s),Z(s,'TORSO').hex])],'ALL',
 const V=[["01_hero_3q", "3/4"], ["02_front", "Front"], ["03_side", "Side"], ["04_back", "Back"], ["05_detail_head_torso", "Close-up"]];
 let L='KNIT',Rr='HOME',cam='01_hero_3q';
 const src=(s,c)=>'img/'+CMF.stories[s].slug+'_'+c+'.webp';
-const drawV=()=>{$('vA').src=src(L,cam);$('vA').alt='BrosRob in '+T(L)+', '+cam.slice(3).replace(/_/g,' ');$('vB').src=src(Rr,cam);$('vB').alt='BrosRob in '+T(Rr)+', '+cam.slice(3).replace(/_/g,' ');$('vTagA').textContent=T(L);$('vTagB').textContent=T(Rr)};
+/* CIEDE2000 between two hex colours */
+const de00=(h1,h2)=>{const [L1,a1,b1]=hexLab(h1).map(Number),[L2,a2,b2]=hexLab(h2).map(Number),R=Math.PI/180;
+ const C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cm=(C1+C2)/2,G=.5*(1-Math.sqrt(Math.pow(Cm,7)/(Math.pow(Cm,7)+Math.pow(25,7))));
+ const A1=(1+G)*a1,A2=(1+G)*a2,c1=Math.hypot(A1,b1),c2=Math.hypot(A2,b2);
+ const hh=(b,a)=>{if(!a&&!b)return 0;const x=Math.atan2(b,a)/R;return x<0?x+360:x},h1p=hh(b1,A1),h2p=hh(b2,A2);
+ const dL=L2-L1,dC=c2-c1;let dh=0;if(c1*c2){dh=h2p-h1p;if(dh>180)dh-=360;else if(dh<-180)dh+=360}
+ const dH=2*Math.sqrt(c1*c2)*Math.sin(dh*R/2),Lm=(L1+L2)/2,cm=(c1+c2)/2;
+ let hm=h1p+h2p;if(c1*c2){hm=Math.abs(h1p-h2p)>180?(h1p+h2p<360?(h1p+h2p+360)/2:(h1p+h2p-360)/2):(h1p+h2p)/2}
+ const Tt=1-.17*Math.cos((hm-30)*R)+.24*Math.cos(2*hm*R)+.32*Math.cos((3*hm+6)*R)-.2*Math.cos((4*hm-63)*R);
+ const SL=1+.015*Math.pow(Lm-50,2)/Math.sqrt(20+Math.pow(Lm-50,2)),SC=1+.045*cm,SH=1+.015*cm*Tt;
+ const RT=-2*Math.sqrt(Math.pow(cm,7)/(Math.pow(cm,7)+Math.pow(25,7)))*Math.sin(60*Math.exp(-Math.pow((hm-275)/25,2))*R);
+ return Math.sqrt(Math.pow(dL/SL,2)+Math.pow(dC/SC,2)+Math.pow(dH/SH,2)+RT*(dC/SC)*(dH/SH))};
+const drawDiff=()=>{const rows=CMF.order.map(k=>{const a=Z(L,k),b=Z(Rr,k);if(!a||!b)return null;return{k,a,b,d:de00(a.hex,b.hex),sw:a.mat!==b.mat}}).filter(Boolean).sort((x,y)=>y.d-x.d);
+ const col=rows.filter(r=>r.d>=2).length,mat=rows.filter(r=>r.sw).length;
+ $('vdSum').innerHTML=L===Rr?'Same story · <em>0</em> changes':'<em>'+col+'</em> / '+rows.length+' colours · <em>'+mat+'</em> materials';
+ $('vdList').innerHTML=rows.map(r=>'<li class="'+(r.d<2?'same':'')+'" title="'+CMF.labels[r.k]+': '+r.a.mat+' '+r.a.hex+' → '+r.b.mat+' '+r.b.hex+'"><span>'+CMF.labels[r.k]+'</span><span class="pair"><i style="background:'+r.a.hex+'"></i><i style="background:'+r.b.hex+'"></i></span><span class="dbar"><s style="width:'+Math.min(100,r.d/60*100).toFixed(1)+'%"></s></span><span class="de">'+r.d.toFixed(1)+'</span></li>').join('')};
+const drawV=()=>{drawDiff();$('vA').src=src(L,cam);$('vA').alt='BrosRob in '+T(L)+', '+cam.slice(3).replace(/_/g,' ');$('vB').src=src(Rr,cam);$('vB').alt='BrosRob in '+T(Rr)+', '+cam.slice(3).replace(/_/g,' ');$('vTagA').textContent=T(L);$('vTagB').textContent=T(Rr)};
 group($('vLeft'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),L,s=>{L=s;drawV()});group($('vRight'),S.map(s=>[s,T(s),Z(s,'TORSO').hex]),Rr,s=>{Rr=s;drawV()});group($('vCam'),V,cam,c=>{cam=c;drawV()});drawV();
 /* V1 vs V2 */
 let s2='KNIT',c2='01_hero_3q';const V2V=V.filter(v=>!['06_macro','07_hand','08_foot'].includes(v[0]));
