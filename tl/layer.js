@@ -13,6 +13,41 @@
   if (!acc) acc = '#FF3D00';
   de.style.setProperty('--tl-acc', acc); de.style.setProperty('--tl-acc-src', acc);
 
+  /* ---------- depth layer (tl/depth.js) + page morphs, registered early so pagereveal is caught ---------- */
+  (function () {
+    var sc = d.createElement('script'); sc.src = BASE + 'tl/depth.js?v=1'; sc.defer = true; d.head.appendChild(sc);
+  /* ---------- 1 · page morphs ---------- */
+  var bar = d.querySelector('body > header, header.bar, header');
+  if (bar) { var bp = getComputedStyle(bar).position; if ((bp === 'sticky' || bp === 'fixed') && bar.getBoundingClientRect().top <= 1) bar.style.viewTransitionName = 'td-bar'; }
+  var lastImg = null;
+  d.addEventListener('pointerdown', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); lastImg = null;
+    if (!a || a.target === '_blank') return;
+    try { var u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname === location.pathname) return; } catch (x) { return; }
+    var im = a.querySelector('img'); if (im && im.getBoundingClientRect().width > 120) lastImg = im;
+  }, true);
+  W.addEventListener('pageswap', function (e) {
+    if (RM || !e.viewTransition || !lastImg) return;
+    lastImg.style.viewTransitionName = 'td-hero';
+    e.viewTransition.finished.then(function () { if (lastImg) lastImg.style.viewTransitionName = ''; });
+  });
+  function heroImg() {
+    var best = null;
+    d.querySelectorAll('main img, header img, section img').forEach(function (im) {
+      if (best) return; var b = im.getBoundingClientRect();
+      if (b.top < innerHeight * 0.8 && b.bottom > 0 && b.width > innerWidth * 0.3 && b.height > 160) best = im;
+    });
+    return best;
+  }
+  W.addEventListener('pagereveal', function (e) {
+    if (RM || !e.viewTransition) return;
+    var h = heroImg(); if (!h) return;
+    h.style.viewTransitionName = 'td-hero';
+    e.viewTransition.finished.then(function () { h.style.viewTransitionName = ''; });
+  });
+
+  })();
+
   /* ---------- the project story: order of the portfolio ---------- */
   var P = [
     ['/talus/', 'TALUS HP-01', 'Women’s wet-rock trail runner', 'talus/img/og_lab.jpg', 'Footwear'],
@@ -51,10 +86,13 @@
     ':root{--tl-ease:cubic-bezier(.2,.7,.1,1)}',
     '.tl-rail{--tl-acc:color-mix(in oklab,var(--tl-acc-src) 72%,#fff)}',
     '@view-transition{navigation:auto}',
-    '::view-transition-old(root){animation:tl-vt-out .28s var(--tl-ease) both}',
-    '::view-transition-new(root){animation:tl-vt-in .42s var(--tl-ease) both}',
-    '@keyframes tl-vt-out{to{opacity:0;transform:translateY(-10px)}}',
-    '@keyframes tl-vt-in{from{opacity:0;transform:translateY(14px)}}',
+    '::view-transition-old(root){animation:tl-vt-out .5s cubic-bezier(.7,0,.3,1) both}',
+    '::view-transition-new(root){animation:tl-vt-in .62s cubic-bezier(.7,0,.2,1) both}',
+    '@keyframes tl-vt-out{to{transform:scale(.94) translateY(-2%);opacity:.35;filter:blur(2px)}}',
+    '@keyframes tl-vt-in{from{clip-path:inset(100% 0 0 0 round 28px 28px 0 0);transform:translateY(8%)}to{clip-path:inset(0 0 0 0 round 0);transform:none}}',
+    '::view-transition-group(td-bar){animation-duration:.5s;z-index:3}',
+    '::view-transition-group(td-hero){animation-duration:.7s;animation-timing-function:cubic-bezier(.7,0,.2,1);z-index:2}',
+    '::view-transition-old(td-hero),::view-transition-new(td-hero){height:100%;object-fit:cover;overflow:clip}',
     '.tl-skip{position:fixed;left:12px;top:-60px;z-index:2147483000;background:#0a0a0a;color:#fff;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:12px 16px;border:2px solid var(--tl-acc);border-radius:4px;text-decoration:none;transition:top .2s}',
     '.tl-skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;padding:0;border:0}','.tl-skip:focus{top:12px}',
     ':focus-visible{outline:2px solid var(--tl-acc);outline-offset:3px}',
@@ -118,7 +156,7 @@
     '.tl-dots a{display:block;width:14px;height:4px;padding:10px 0;box-sizing:content-box!important;background:#2A2A2C;background-clip:content-box;border-radius:1px;transition:background .25s,width .3s var(--tl-ease)}',
     '.tl-dots a:hover{background-color:#6b675f}',
     '.tl-dots a[aria-current]{background-color:var(--tl-acc);width:28px}',
-    '@media (prefers-reduced-motion:reduce){.tl-rv,.tl-wipe,.tl-h1{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}.tl-prog{display:none}}',
+    '@media (prefers-reduced-motion:reduce){.tl-rv,.tl-wipe,.tl-h1{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none!important}.tl-prog{display:none}}',
     /* project index (⌘K) */
     '.tl-ix-b{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 12px;border:1px solid #3A3A3C;border-radius:999px;background:rgba(11,11,12,.88);color:#F2EEE6;font:700 11px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .4s var(--tl-ease),border-color .2s}',
     '.tl-ix-b.tl-l{right:auto;left:max(16px,env(safe-area-inset-left))}',

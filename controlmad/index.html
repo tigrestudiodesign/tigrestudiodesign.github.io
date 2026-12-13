@@ -509,6 +509,22 @@ p,li{text-wrap:pretty}
 .clsb:hover img,.strip button:hover img,.steps button:hover img{transform:scale(1.04)}
 .stop{transition:transform .25s}.stop:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---- DEPTH v1 · scroll-driven dimension (compositor-only, reduced-motion safe) ---- */
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+ .hero .in{perspective:1400px;perspective-origin:70% 0}
+ .hero .field{transform-origin:50% 100%;animation:cmFieldTilt linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+ @keyframes cmFieldTilt{to{transform:rotateX(38deg) translateZ(-120px);opacity:.25;filter:saturate(.6)}}
+ .hero .txt{animation:cmTxtLift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ @keyframes cmTxtLift{to{translate:0 -14vh;opacity:.15}}
+ .plate{animation:cmPlateOpen linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ @keyframes cmPlateOpen{from{clip-path:inset(7% 5% 0 5% round 36px 36px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+ .plate .big{animation:cmBigDrift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ @keyframes cmBigDrift{from{translate:0 34%}to{translate:0 -18%}}
+ .plate .screws i{animation:cmScrew linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+ @keyframes cmScrew{from{rotate:-200deg;scale:.4}to{rotate:0deg;scale:1}}
+}}
 </style>
 </head>
 <body>
@@ -568,7 +584,7 @@ p,li{text-wrap:pretty}
 </section>
 
 
-<section class="band dark grid ia" id="ia" aria-labelledby="iaH" style="--c:var(--hot)">
+<section data-td-spot class="band dark grid ia" id="ia" aria-labelledby="iaH" style="--c:var(--hot)">
   <div class="wrap">
     <div class="ia-h">
       <div><p class="lab">CAD → IA · Midjourney V9 · 9 dic 2026</p><h2 id="iaH" style="margin-top:10px">MIS MODELOS, <em>OTRO MUNDO</em></h2></div>
@@ -585,7 +601,7 @@ p,li{text-wrap:pretty}
   </div>
 </section>
 
-<section class="band dark" id="archivos">
+<section data-td-spot class="band dark" id="archivos">
   <div class="wrap fhero">
     <div><p class="lab">Para los profesores</p><h2 style="font-size:clamp(34px,4.4vw,64px);margin-top:10px">DESCARGA MIS ARCHIVOS .3DM Y .GH</h2>
     <p style="margin-top:14px;max-width:60ch;color:#cfcec9;font-size:17px">Cada ejercicio trae sus archivos originales de Rhino y Grasshopper. Se abren en Rhino 9; algunas definiciones necesitan Kangaroo, LunchBox, Ladybug o Weaverbird. Los archivos grandes (renders, escenas) muestran un aviso de Google Drive antes de bajar.</p></div>
@@ -626,7 +642,7 @@ p,li{text-wrap:pretty}
   </div>
 </section>
 
-<section class="band dark grid os" style="--c:var(--hot)" data-tl-off>
+<section data-td-spot class="band dark grid os" style="--c:var(--hot)" data-tl-off>
   <div class="wrap">
     <figure class="os-hero">
       <img src="img/vz__os2_lat.webp" alt="Render de Vizcom sobre mi línea de la horma: una sola línea de TPU naranja sobre un botín de malla negra, en la horma TS-LAST-01" loading="lazy">
@@ -784,7 +800,7 @@ p,li{text-wrap:pretty}
   </div>
 </section>
 
-<section class="band dark film" id="film" aria-labelledby="filmH">
+<section data-td-spot class="band dark film" id="film" aria-labelledby="filmH">
   <div class="wrap">
     <div class="sec-h" style="border-color:#f1f0ec"><h2 id="filmH" style="font-size:clamp(34px,5vw,72px)">EL MÁSTER EN <em>70 SEGUNDOS</em></h2><p class="lab">Cierre · todas las unidades</p></div>
     <div class="filmbox"><video id="filmV" src="media/reel.mp4?v=6" poster="media/reel-poster.webp?v=4" muted loop playsinline preload="none" aria-label="Vídeo resumen del máster: las piezas de cada unidad"></video>
@@ -1594,6 +1610,6 @@ function labNet(cv,ctrl){let x,W,H,raf=0,run=true,vis=false;const N=15;let pts=[
 </script>
 <script src="os-data.js" defer></script>
 <script src="os-labs.js" defer></script>
-<script src="/tl/layer.js?v=23" defer></script>
+<script src="/tl/layer.js?v=24" defer></script>
 </body>
 </html>
