@@ -1161,5 +1161,16 @@
    "tools/IMPROVE.md",
    "*/index.html (layer version)"
   ]
+ },
+ {
+  "date": "2026-12-12",
+  "project": "graphics-audit",
+  "change": "Graphics audit of all visible pages (85 views, 1440px): fixed BrosRob 'Chapter 02' card whose three robot renders stretched to 2000px-tall strips (missing height:auto); replaced the soft CLASS FILES TO AI thumbnail (480px upscaled to 752px) with the 1200px version; stopped the Factory Floor Flyknit hero and the Parametric Keypad Rhino AI notes from upscaling past their real size.",
+  "files": [
+   "brosrob/index.html",
+   "full/index.html",
+   "tl/thumbs/class-to-ai.jpg",
+   "data/improve-log.json"
+  ]
  }
 ]

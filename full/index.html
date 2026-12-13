@@ -2536,7 +2536,7 @@ function ffPage(){
  <section class="band dark"><div class="wrap case"><p class="num">New · Footwear production · Photo essay</p><h1>FROM THE FACTORY FLOOR</h1><p class="meta">My own photos from the factory line in Asia · released product only</p>
   <p class="note">Colour and material choices are made in the studio, but they succeed or fail on the factory line. I worked on the factory floor in Asia alongside the teams turning designs into production. These are my photos from that year: pattern panels on the cutting board, Flyknit coming off the machine, colour-matched components, lasting and the final check. Every product shown is released product.</p>
   <dl class="facts"><div><dt>Role</dt><dd>On the line with factory teams</dd></div><div><dt>Where</dt><dd>Footwear factories in Asia</dd></div><div><dt>Product</dt><dd>Released running, football and basketball styles</dd></div><div><dt>Photos</dt><dd>Mine, taken on the line</dd></div></dl></div></section>
- <section class="band dark" style="padding-top:0"><div class="wrap"><figure class="kh-f">${im(FF_CH[1][2][1],'Flyknit upper on the knitting machine')}<figcaption>A Flyknit upper still on the machine: colour, texture and Swoosh are all knitted in one pass.</figcaption></figure></div></section>
+ <section class="band dark" style="padding-top:0"><div class="wrap"><figure class="kh-f" style="max-width:1024px;margin-inline:auto">${im(FF_CH[1][2][1],'Flyknit upper on the knitting machine')}<figcaption>A Flyknit upper still on the machine: colour, texture and Swoosh are all knitted in one pass.</figcaption></figure></div></section>
  ${FF_CH.map(([t,d,ims],k)=>`<section class="band ${k%2?'dark':'light'} section"><div class="wrap"><p class="ff-n">${String(k+1).padStart(2,'0')} / ${String(FF_CH.length).padStart(2,'0')}</p><h2 class="sh-title" style="font-size:32px">${t}</h2><p class="ff-d">${d}</p>
   <div class="ff-grid">${ims.map((r,j)=>`<figure class="ff-f${j===0?' ff-big':''}">${im(r,t+' · photo '+(j+1))}</figure>`).join('')}</div></div></section>`).join('')}
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">WHY THIS MATTERS FOR CMF</h2>
@@ -4191,7 +4191,7 @@ function keypadPage(){
    <p>I made the design calls: which surfaces get texture, which pattern to use, and which features must stay clear. I built it with Claude working inside Rhino 9, which wrote the Grasshopper 2 definition from those choices.</p>
    <p>Then I tuned the sliders, checked the booleans and reviewed each bake against the base model. The definition reports its own failures, so a bad seed or gap shows up as a message, not a broken file.</p>
    <ul class="tags"><li>Grasshopper 2</li><li>Voronoi</li><li>Solid booleans</li><li>Keep-out zones</li><li>Parametric texture</li><li>AI-assisted CAD</li></ul></div>
-   <figure>${im(I.ai,'Notes from the Rhino AI panel on baking, previews, speed and failed booleans')}<figcaption style="font-family:var(--serif);font-style:italic;color:var(--muted-d);margin-top:8px">The build notes inside Rhino: bake behavior, speed and how to recover a failed boolean.</figcaption></figure></div>
+   <figure style="max-width:552px">${im(I.ai,'Notes from the Rhino AI panel on baking, previews, speed and failed booleans')}<figcaption style="font-family:var(--serif);font-style:italic;color:var(--muted-d);margin-top:8px">The build notes inside Rhino: bake behavior, speed and how to recover a failed boolean.</figcaption></figure></div>
  </div></section>
 
  ${kpCMF()}
