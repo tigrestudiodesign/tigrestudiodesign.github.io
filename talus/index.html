@@ -201,7 +201,7 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
 <body>
 <header class="nav"><div class="wrap">
  <a class="brand" href="../"><svg width="20" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#0B0B0C"/><path d="M4 4h20v6h-7v14h-6V10H4z" fill="#FF5A1F"/></svg>Henry Ortega</a>
- <nav aria-label="Sections"><a href="hp03/" style="color:#C2410C">HP-03 final →</a><a href="techpack/">Tech pack</a><a href="#builds">LAB-03</a><a href="#films">Films</a><a href="#brief">Brief</a><a href="#approach">Approach</a><a href="#ride">Running geometry</a><a href="#last">Last</a><a href="#upper">Upper</a><a href="#cmf">CMF</a><a href="#traction">Traction</a><a href="#spin">360°</a><a href="#model3d">Build-up</a><a href="#rhino">Rhino</a><a href="#dev">Development</a><a href="#iter">Iterations</a></nav>
+ <nav aria-label="Sections"><a href="hp03/" style="color:#C2410C">HP-03 final →</a><a href="techpack/">Tech pack</a><a href="#builds">LAB-03</a><a href="#films">Films</a><a href="#brief">Brief</a><a href="#approach">Approach</a><a href="#ride">Running geometry</a><a href="#last">Last</a><a href="#upper">Upper</a><a href="#cmf">CMF</a><a href="#traction">Traction</a><a href="#tested">Tested</a><a href="#spin">360°</a><a href="#model3d">Build-up</a><a href="#rhino">Rhino</a><a href="#dev">Development</a><a href="#iter">Iterations</a></nav>
  <button class="tog" id="tog" type="button">Paper / Ink</button>
 </div></header>
 <main>
@@ -361,6 +361,36 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
  </div>
 </div></section>
 
+
+<section id="tested"><div class="wrap">
+ <div class="sh"><div><span class="mono">08 · Tested</span><h2>Pressed and<br>slid</h2></div>
+  <p>Before a sample exists, two free simulators put numbers on the brief. CalculiX presses a runner's load into the real TALUS midsole at three moments of the stride and shows where the foam squashes. MuJoCo drops a loaded shoe onto rough, wet rock and measures how far it slides before it stops. Both run on the same geo.json the Rhino model is built from.</p></div>
+ <div class="two">
+  <div>
+   <div class="panel" id="feaPanel"></div>
+   <div class="ctl" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div class="seg" id="feaSeg" style="display:flex;gap:8px"><button aria-pressed="true" data-p="heel" type="button">Heel strike</button><button aria-pressed="false" data-p="mid" type="button">Midstance</button><button aria-pressed="false" data-p="toe" type="button">Toe-off</button></div></div>
+   <p class="readout" id="feaOut" style="margin-top:12px"></p>
+  </div>
+  <div>
+   <div class="panel" id="gripPanel"></div>
+   <p class="readout" id="gripOut" style="margin-top:12px">Wet-grip target ≥0.55 · see where the curve flattens</p>
+  </div>
+ </div>
+ <div class="notes" data-r style="margin-top:22px">
+  <div><b>01 · Even squash, heel to toe</b><p>The foam squashes 1.5–2.5 mm at every moment of the stride, under 8% of the stack. Midstance carries the biggest load (2.5× body weight), but the flat platform spreads it between heel and forefoot, so it squashes less than the heel landing.</p></div>
+  <div><b>02 · Toe-off has one hot spot</b><p>At toe-off the load gathers under the first metatarsal, on the inside of the foot: about 2 mm of squash. That's where the lattice walls should be thickest, and where push-off energy is won or lost.</p></div>
+  <div><b>03 · On wet rock, the rubber decides</b><p>Below a grip of 0.55 the slide distance more than doubles: about 470 mm at 0.35 against 180 mm at 0.55. Above 0.65 it barely improves. That's why the brief sets ≥0.55 wet grip on slate as the target.</p></div>
+  <div><b>04 · What the lugs don't do</b><p>On bare, wet rock the lug pattern made no steady difference across four rock surfaces. Lugs earn their place in mud and loose ground; on slabs the compound carries the grip. An honest result, so it's in.</p></div>
+ </div>
+ <details style="margin-top:16px"><summary class="mono">Method · simplified studies, not lab results</summary>
+  <div class="notes" style="margin-top:12px">
+   <div><b>CalculiX · midsole</b><p>7,242 brick elements built from the TALUS plan outline and stack profile. Lattice treated as one even material (4 MPa, linear), ground fixed under the contact patch. Foot load from a pressure map for a 60 kg runner: 1.6×, 2.5× and 1.8× body weight.</p></div>
+   <div><b>MuJoCo · wet rock</b><p>A rigid shoe with all 69 lugs, loaded to 61 kg, lands at 1.2 m/s on a 12° slab with 4 mm of rock texture and brakes to a stop. Five grip levels, three rock surfaces each. Rubber flex and water film are not modelled.</p></div>
+  </div>
+  <div class="xpb" style="margin-top:12px"><a class="playb" href="sim/calculix_build.py" download>↓ calculix_build.py</a><a class="playb" href="sim/mujoco_slip.py" download style="background:transparent;color:var(--ink);border:2px solid var(--ink)">↓ mujoco_slip.py</a><a class="playb" href="sim/tested.json" download style="background:transparent;color:var(--ink);border:2px solid var(--ink)">↓ results.json</a></div>
+ </details>
+</div></section>
+
 <section id="spin"><div class="wrap">
  <div class="sh"><div><span class="mono">360°</span><h2>Spin it</h2></div>
   <p>Thirty-six frames per build, rendered from the same models on a turntable. Drag the shoe or use the arrow keys.</p></div>
@@ -370,7 +400,7 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
 
 
 <section id="model3d"><div class="wrap">
- <div class="sh"><div><span class="mono">07 · Build-up</span><h2>Take it<br>apart</h2></div>
+ <div class="sh"><div><span class="mono">09 · Build-up</span><h2>Take it<br>apart</h2></div>
   <p>Both builds, from the real models: <b>LAB-03</b> (printed gyroid, knit bootie, TPU cage) and <b>v9</b> (foam and rand). Drag the slider and the real model comes apart in the order a factory puts it together: outsole segments, midsole and plate, the engineered-mesh upper with its TPU rand, collar, tongue, eyelets and laces. Every label is a part you could hold.</p></div>
  <div class="xp"><div class="panel xpv" id="xpv"><div class="xpl" id="xpl"></div><span class="mono xph" id="xph">LOADING 3D · 2.2 MB</span></div>
   <div class="xpc">
@@ -404,7 +434,7 @@ for x, y, p in G['lugs']:
  <p class="mono" style="margin-top:10px;color:var(--ink-muted,#6b675f)">Every 9th last section drawn over the shell with its control points; the orange loop is the bite line every part is trimmed to. Change a section and the knit, overlays and lattice rebuild.</p>
 </div></section>
 <section id="dev"><div class="wrap">
- <div class="sh"><div><span class="mono">08 · Development</span><h2>From model<br>to proto</h2></div>
+ <div class="sh"><div><span class="mono">10 · Development</span><h2>From model<br>to proto</h2></div>
   <p>How TALUS goes from a parametric model to a wearable sample, and what I'd test first. Because the geometry is a script, a test result changes a number, not a drawing.</p></div>
  <div class="plan">
   <div class="card" data-r><span class="mono">Tooling</span><h3>Plan the steel</h3><ul><li>Parting line on the bite line: one clean shoulder, easy trimming</li><li>3° draft on every sidewall; speed-line channels run with the pull</li><li>Midsole CAD sent at final size; factory scales the cavity for its foam</li><li>Outsole: three segments nested in one rubber plate</li></ul></div>
@@ -414,7 +444,7 @@ for x, y, p in G['lugs']:
 </div></section>
 
 <section id="iter"><div class="wrap">
- <div class="sh"><div><span class="mono">09 · Iterations</span><h2>How it<br>got here</h2></div>
+ <div class="sh"><div><span class="mono">11 · Iterations</span><h2>How it<br>got here</h2></div>
   <p>The honest version, in four acts. TALUS started as a pressure map, became a shoe that looked finished but wasn't, was rebuilt from the last up after a hard design review, then went computational. Drag the line to see v9 become LAB-03.</p></div>
  <div class="tl" data-r>
   <button type="button" class="tlb" data-v="0" aria-pressed="false"><span class="mono">v1 · Habit Path</span><b>The bottom first</b></button>
@@ -452,6 +482,47 @@ const tx=(p,x,y,t,o={})=>{const e=el('text',{x,y,fill:o.c||'#bdb8ae','font-famil
 const svg=(w,h)=>{const s=el('svg',{viewBox:`0 0 ${w} ${h}`,'aria-hidden':'true'});const g=el('g',{stroke:'#ffffff08'},s);for(let x=0;x<=w;x+=20)el('line',{x1:x,y1:0,x2:x,y2:h},g);for(let y=0;y<=h;y+=20)el('line',{x1:0,y1:y,x2:w,y2:y},g);return s};
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 fetch('geo.json').then(r=>r.json()).then(G=>{ride(G);last(G);lugs(G);document.getElementById('nLugs').textContent=G.lugs.length});
+Promise.all([fetch('geo.json').then(r=>r.json()),fetch('sim/tested.json').then(r=>r.json())]).then(([G,T])=>tested(G,T)).catch(()=>{});
+function tested(G,T){
+ const heat=v=>{v=Math.max(0,Math.min(1,v));const h=210-200*v,l=18+42*v;return `hsl(${h} ${60+35*v}% ${l}%)`};
+ /* plan heat map */
+ const P=document.getElementById('feaPanel'),out=document.getElementById('feaOut');const Wd=700,Hd=430,s=svg(Wd,Hd);P.appendChild(s);
+ const K=2.3,ox=40,oy=160,X=T.X,Y=T.Y,dx=X[1]-X[0];const CM=4;
+ const cl=el('clipPath',{id:'tsClip'},s);el('path',{d:'M'+G.outline.map(([x,y])=>(ox+x*K).toFixed(1)+' '+(oy-y*K).toFixed(1)).join('L')+'Z'},cl);
+ const gH=el('g',{'clip-path':'url(#tsClip)'},s);
+ el('path',{d:'M'+G.outline.map(([x,y])=>(ox+x*K).toFixed(1)+' '+(oy-y*K).toFixed(1)).join('L')+'Z',fill:'none',stroke:'#F2EEE6','stroke-width':1.6},s);
+ tx(s,16,22,'MIDSOLE · FOAM SQUASH · PLAN · HEEL ← → TOE',{c:M});tx(s,ox+268*K,oy+50*K,'↓ MEDIAL',{c:M,s:10,a:'end'});tx(s,ox+268*K,oy-50*K+4,'↑ LATERAL',{c:M,s:10,a:'end'});
+ /* side section */
+ const sy=320,SK=2.3,ZK=1.5;tx(s,16,310,'CENTRE SECTION · STRESS THROUGH THE STACK',{c:M});const gS=el('g',{},s);
+ const xs=G.xs,zb=G.zb,zt=G.zt,itp=(a,x)=>{let i=0;while(i<xs.length-2&&xs[i+1]<x)i++;const t=(x-xs[i])/(xs[i+1]-xs[i]);return a[i]+(a[i+1]-a[i])*Math.max(0,Math.min(1,t))};
+ /* legend */
+ const lg=el('defs',{},s),gr=el('linearGradient',{id:'tsLeg'},lg);for(let k=0;k<=10;k++)el('stop',{offset:k*10+'%','stop-color':heat(k/10)},gr);
+ el('rect',{x:Wd-200,y:12,width:150,height:8,fill:'url(#tsLeg)'},s);tx(s,Wd-200,34,'0',{c:M,s:10});tx(s,Wd-50,34,CM+' MM',{c:M,s:10,a:'end'});
+ const ann=el('g',{},s);
+ const draw=ph=>{const D=T.ph[ph];gH.innerHTML='';gS.innerHTML='';ann.innerHTML='';
+  for(let i=0;i<X.length;i++)for(let j=0;j<Y.length;j++){const v=D.c[i]&&D.c[i][j];if(v==null)continue;el('rect',{x:ox+(X[i]-dx/2)*K,y:oy-(Y[j]+dx/2)*K,width:dx*K+.6,height:dx*K+.6,fill:heat(v/CM)},gH)}
+  let smax=1;D.s.forEach(c=>c&&c.forEach(v=>{if(v!=null&&v>smax)smax=v}));
+  D.s.forEach((col,i)=>{if(!col)return;const x=X[i];if(x<0||x>272)return;const b=itp(zb,x),t=itp(zt,x),n=col.length-1;col.forEach((v,k)=>{if(v==null||k==n)return;const z0=b+(t-b)*k/n,z1=b+(t-b)*(k+1)/n;el('rect',{x:ox+(x-dx/2)*SK,y:sy+60-z1*ZK,width:dx*SK+.6,height:(z1-z0)*ZK+.6,fill:heat(Math.min(1,(v+(col[k+1]||v))/2/450))},gS)})});
+  const [ax,ay]=D.at;el('circle',{cx:ox+ax*K,cy:oy-ay*K,r:9,fill:'none',stroke:'#fff','stroke-width':2},ann);tx(ann,ox+ax*K+14,oy-ay*K+4,D.maxc.toFixed(1)+' MM',{c:'#fff',w:700,s:12});
+  const where={heel:'heel pad',mid:'spread heel + forefoot',toe:'1st metatarsal, medial'}[ph],bw={heel:1.6,mid:2.5,toe:1.8}[ph];
+  out.textContent=`${bw}× body weight · max squash ${D.maxc.toFixed(1)} mm · ${where}`};
+ draw('heel');
+ document.getElementById('feaSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.p)});
+ /* grip chart */
+ const Q=document.getElementById('gripPanel'),go=document.getElementById('gripOut');const W2=700,H2=400,c=svg(W2,H2);Q.appendChild(c);
+ tx(c,16,22,'WET ROCK · BRAKING SLIDE vs RUBBER GRIP · MUJOCO',{c:M});
+ const L0=70,R0=670,T0=50,B0=340,fx=m=>L0+(m-0.3)/(0.85-0.3)*(R0-L0),fy=v=>B0-v/550*(B0-T0);
+ [0,100,200,300,400,500].forEach(v=>{el('line',{x1:L0,y1:fy(v),x2:R0,y2:fy(v),stroke:'#ffffff14'},c);tx(c,L0-10,fy(v)+4,v,{c:M,s:10,a:'end'})});
+ [0.35,0.45,0.55,0.65,0.8].forEach(m=>tx(c,fx(m),B0+20,m.toFixed(2),{c:M,s:10,a:'middle'}));
+ tx(c,(L0+R0)/2,B0+44,'WET COEFFICIENT OF FRICTION (RUBBER ON ROCK)',{c:M,s:10,a:'middle'});tx(c,L0,T0-12,'SLIDE · MM',{c:M,s:10});
+ el('rect',{x:fx(0.55),y:T0,width:R0-fx(0.55),height:B0-T0,fill:'#FF5A1F10'},c);el('line',{x1:fx(0.55),y1:T0,x2:fx(0.55),y2:B0,stroke:A,'stroke-dasharray':'5 4','stroke-width':1.5},c);tx(c,fx(0.55)+8,T0+16,'TALUS TARGET ≥0.55',{c:A,w:700,s:11});
+ T.mu.forEach(m=>m.runs.forEach(v=>el('circle',{cx:fx(m.mu),cy:fy(v),r:4,fill:'none',stroke:'#58BFE6','stroke-width':1.4},c)));
+ el('path',{d:'M'+T.mu.map(m=>fx(m.mu)+' '+fy(m.mean)).join('L'),fill:'none',stroke:'#F2EEE6','stroke-width':2.4},c);
+ T.mu.forEach(m=>{const g=el('g',{style:'cursor:pointer'},c);el('circle',{cx:fx(m.mu),cy:fy(m.mean),r:7,fill:A},g);tx(c,fx(m.mu),fy(m.mean)-14,m.mean+'',{c:'#fff',w:700,s:12,a:'middle'});
+  g.addEventListener('pointerenter',()=>{go.textContent=`Grip ${m.mu.toFixed(2)} · average slide ${m.mean} mm · ${m.runs.length} rock surfaces`})});
+ tx(c,R0,B0-12,'○ ONE ROCK SURFACE   ● AVERAGE',{c:M,s:10,a:'end'});
+}
+
 
 /* running geometry: real profile, rolled through a stride */
 function ride(G){const P=document.getElementById('ridePanel'),out=document.getElementById('rideOut');const Wd=1000,Hd=520,s=svg(Wd,Hd);P.appendChild(s);
