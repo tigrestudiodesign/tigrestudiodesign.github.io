@@ -18,8 +18,9 @@
 
   var css = [
     /* 2 · masked heading rise (replaces the plain fade for h2 only) */
-    'h2.td-mask.tl-rv{opacity:1;transform:translate3d(0,.42em,0);clip-path:inset(-.25em -.4em 100% -.4em);transition:clip-path 1s ' + EASE + ',transform 1.05s ' + EASE + ';transition-delay:var(--tl-d,0s)}',
-    'h2.td-mask.tl-rv.tl-in{transform:none;clip-path:inset(-.25em -.4em -.35em -.4em)}',
+    'h2.td-mask.tl-rv{opacity:1;transform:translate3d(0,.4em,0);-webkit-mask-image:linear-gradient(to bottom,transparent 44%,#000 56%);mask-image:linear-gradient(to bottom,transparent 44%,#000 56%);-webkit-mask-size:100% 220%;mask-size:100% 220%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;transition:mask-position 1.1s ' + EASE + ',-webkit-mask-position 1.1s ' + EASE + ',transform 1.05s ' + EASE + ';transition-delay:var(--tl-d,0s)}',
+    'h2.td-mask.tl-rv.tl-in{transform:none;-webkit-mask-position:0 100%;mask-position:0 100%}',
+    'h2.td-mask.td-done{-webkit-mask-image:none;mask-image:none}',
     /* 3 · scroll-driven depth on cover images */
     '@supports (animation-timeline:view()){',
     ' .td-sd{animation:td-sd linear both;animation-timeline:view();animation-range:cover 0% cover 100%}',
@@ -35,7 +36,7 @@
     /* 5 · pointer light on dark bands */
     '.td-spot{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s;mix-blend-mode:screen;background:radial-gradient(560px circle at var(--td-sx,50%) var(--td-sy,50%),color-mix(in oklab,var(--c,var(--tl-acc,#ff3d00)) 16%,transparent),transparent 70%)}',
     '[data-td-spot]:hover>.td-spot{opacity:1}',
-    '@media (prefers-reduced-motion:reduce){h2.td-mask.tl-rv{clip-path:none!important;transform:none!important;transition:none!important}.td-sd{animation:none!important}.td-tilt,.td-mag{rotate:none!important;translate:none!important;scale:none!important}.td-glare,.td-spot{display:none}}'
+    '@media (prefers-reduced-motion:reduce){h2.td-mask.tl-rv{-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;transition:none!important}.td-sd{animation:none!important}.td-tilt,.td-mag{rotate:none!important;translate:none!important;scale:none!important}.td-glare,.td-spot{display:none}}'
   ].join('\n');
   var st = d.createElement('style'); st.id = 'tigre-depth'; st.textContent = css; d.head.appendChild(st);
 
@@ -43,7 +44,7 @@
 
   function go() {
     /* ---------- 2 · masked headings ---------- */
-    d.querySelectorAll('h2.tl-rv:not(.tl-in)').forEach(function (h) { if (parseFloat(getComputedStyle(h).fontSize) >= 28) h.classList.add('td-mask'); });
+    d.querySelectorAll('h2.tl-rv:not(.tl-in)').forEach(function (h) { if (parseFloat(getComputedStyle(h).fontSize) >= 28) { h.classList.add('td-mask'); h.addEventListener('transitionend', function f(e) { if (/mask-position/.test(e.propertyName) && h.classList.contains('tl-in')) { h.classList.add('td-done'); h.removeEventListener('transitionend', f); } }); } });
 
     /* ---------- 3 · scroll-driven cover images ---------- */
     if (!RM && W.CSS && CSS.supports('animation-timeline:view()')) {

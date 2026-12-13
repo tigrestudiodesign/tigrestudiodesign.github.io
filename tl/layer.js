@@ -15,7 +15,7 @@
 
   /* ---------- depth layer (tl/depth.js) + page morphs, registered early so pagereveal is caught ---------- */
   (function () {
-    var sc = d.createElement('script'); sc.src = BASE + 'tl/depth.js?v=1'; sc.defer = true; d.head.appendChild(sc);
+    var sc = d.createElement('script'); sc.src = BASE + 'tl/depth.js?v=2'; sc.defer = true; d.head.appendChild(sc);
   /* ---------- 1 · page morphs ---------- */
   var bar = d.querySelector('body > header, header.bar, header');
   if (bar) { var bp = getComputedStyle(bar).position; if ((bp === 'sticky' || bp === 'fixed') && bar.getBoundingClientRect().top <= 1) bar.style.viewTransitionName = 'td-bar'; }
