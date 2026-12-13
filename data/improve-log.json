@@ -1181,5 +1181,17 @@
    "brosrob/index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-13",
+  "project": "tg-01",
+  "change": "New case study TG-01 Upper: original home humanoid with footwear-built soft goods, A100 knee actuator and B25 hot-swap battery; exploded service-manual illustrations, 3D take-apart viewer, live joint and battery configurators; added to home Selected Work and full portfolio",
+  "files": [
+   "tg-01/",
+   "img/sel__tg-01.webp",
+   "img/tg01__feat.webp",
+   "index.html",
+   "full/index.html"
+  ]
  }
 ]
