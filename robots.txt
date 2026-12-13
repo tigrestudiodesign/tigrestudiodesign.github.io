@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /controlmad/
+Disallow: /pattern-book/
+Disallow: /adidas-bottom-unit-review/
+Disallow: /claude/
+
+Sitemap: https://tigrestudio.co/sitemap.xml
