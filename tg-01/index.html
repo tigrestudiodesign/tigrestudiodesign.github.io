@@ -30,6 +30,8 @@
    LAYOUT laptop: title and spec plate left, render right; sections alternate text beside picture; phone: stacked, render in first screen */
 :root{--hot:#FF5A1F;--ease:cubic-bezier(.16,1,.3,1);--disp:Anton,"Futura Condensed ExtraBold","Arial Narrow",sans-serif;--pad:clamp(16px,3.2vw,48px)}
 :root{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--hot-ink:#FF6A30;--ok:#3fd27a;--sheetbg:#F7F4EE;color-scheme:dark}
+img.blue{filter:invert(1) hue-rotate(180deg) contrast(1.1);mix-blend-mode:screen;border:1px solid var(--line)}
+:root[data-theme=light] img.blue{filter:none;mix-blend-mode:normal}
 :root[data-theme=light]{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--card:#E9E4DA;--hot-ink:#B02C00;--ok:#127a3c;color-scheme:light}
 :root{--bg:var(--ground);--alt:var(--card);--mut:var(--muted);--hotx:var(--hot-ink)}
 
@@ -317,7 +319,7 @@ dialog.lb button{border:1px solid var(--ink);background:none;color:var(--ink);mi
   <p>Front and side orthographic views, drawn straight from the Rhino model. The same file carries every part on its own construction layer, so a pattern maker or a supplier can pull one layer at a time.</p>
   <p class="mono mut">Rhino layers: 10 Skeleton · 30 Knit · 40 Overlay · 50 Counters · 60 Closure · 70 Sole · 80 Visor</p>
  </div>
- <figure class="fig"><img src="img/lines.webp" alt="Line drawing of TG-01 in front and side orthographic views."></figure>
+ <figure class="fig"><img class="blue" src="img/lines.webp" alt="Line drawing of TG-01 in front and side orthographic views."></figure>
 </div></section>
 
 
