@@ -1205,5 +1205,14 @@
    "tools/tg3_exploded.py",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-14",
+  "project": "tg-3",
+  "change": "Fix (Henry: live 3D viewer looked wrong): since the Dec 13 space pass quantized tg-3/data/*.glb (KHR_mesh_quantization, Int16 positions), the MOVE IT YOURSELF viewer baked each part's transform into 16-bit vertices, which clamp at ±1 m, so the robot rendered as stretched orange/black columns with no head. The viewer now converts positions and normals to float before baking. The files stay small, and the robot, grippers and all poses render correctly at 1440 and 390. Checked the other quantized models (node-lab, lab/3d, node-kit): none bake transforms into vertices.",
+  "files": [
+   "tg-3/index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
