@@ -111,6 +111,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 .jr input{width:100%;accent-color:var(--hot)}
 .simnote{font-size:13px;color:var(--muted);margin-top:12px}
 @media(max-width:900px){.sim{grid-template-columns:1fr}.stage{aspect-ratio:1/1.05}}
+.xv{margin-top:28px}.xv-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.xv-h p{margin:0}
+.xv-t{display:flex;gap:6px}.xv-t button{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.xv-t button:hover{border-color:var(--hot)}.xv-t button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+.xv-s{position:relative;overflow:hidden;background:#141416}.xv-s img{display:block;width:100%;height:auto}
+.xv-s .xv-c{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease)}.xv.clay .xv-c{opacity:1}
+.xv-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xv-l line{stroke:#FF5A1F;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.75;transition:opacity .25s}.xv-l line.ax{stroke:#F2EEE6;opacity:.32;stroke-dasharray:14 4 2 4}
+.xpin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0B0B0C;color:#FF5A1F;border:1.5px solid #FF5A1F;font:700 11px/1 var(--mono);letter-spacing:.04em;transition:background .2s,color .2s,transform .2s var(--ease)}
+.xdot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#FF5A1F;box-shadow:0 0 0 3px rgba(255,90,31,.28)}
+.xv-s.hl .xpin,.xv-s.hl .xdot,.xv-s.hl line:not(.ax){opacity:.25}.xv-s.hl .on{opacity:1!important}.xv-s .xpin.on{background:#FF5A1F;color:#0B0B0C;transform:translate(-50%,-50%) scale(1.15)}
+.xv-k{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.xv-k button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;width:100%;height:100%;text-align:left;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.xv-k button:hover,.xv-k button:focus-visible,.xv-k button.on{border-color:var(--hot)}
+.xv-k b{grid-row:span 2;font:700 12px/1.3 var(--mono);color:var(--hot-ink)}.xv-k span{font:400 19px/1 var(--disp);text-transform:uppercase}.xv-k small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+@media(max-width:1000px){.xv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.xpin{width:22px;height:22px;font-size:9px}.xdot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}.xv-k{grid-template-columns:1fr}}
 </style>
 <meta name="tl-film" content="img/film.mp4|img/film.jpg|Clay to product to finish">
 <meta name="tl-mood" content="../img/mood/loop/tg3.mp4|Grip without crushing.|Mood · soft gripper||../img/mood/tg3.webp">
@@ -182,6 +198,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
   </div>
  </div>
  <figure class="fig rv" style="margin-top:28px"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 v2 on a dark plinth: graphite split body with side covers and screws, amber clevises, three parallel four-bar fingers closed on a 16.5 mm aluminium spool" loading="lazy"><figcaption><b>FIG 2.2</b>Closed at 8° on a 16.5 mm spool: the pads touch the part, the blocks stay vertical</figcaption></figure>
+
+ <div class="xv rv">
+  <div class="xv-h"><p class="mono"><b class="hot">FIG 2.3</b> · EXPLODED ON ONE AXIS · 103 PARTS</p><div class="xv-t" role="group" aria-label="Render"><button type="button" aria-pressed="true" data-m="fin">Finish</button><button type="button" aria-pressed="false" data-m="clay">Clay</button></div></div>
+  <figure class="fig xv-f">
+   <div class="xv-s"><img src="img/tg_exploded.webp" width="2400" height="1350" alt="TG-3 exploded along its axis, left to right: amber quick-change plate, graphite collar, upper body with heat-sink fins, black seal, lower body, side covers and palm plate, three amber clevises with steel pins, then the three four-bar fingers with their silicone pads" loading="lazy"><img class="xv-c" src="img/tg_exploded_clay.webp" width="2400" height="1350" alt="" aria-hidden="true" loading="lazy">
+    <svg class="xv-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="ax" x1="5.26" y1="62.95" x2="87.22" y2="37.73"/><line data-k="01" x1="12.91" y1="61.48" x2="12.9" y2="84"/><line data-k="02" x1="42.49" y1="51.49" x2="40" y2="84"/><line data-k="03" x1="61.5" y1="34" x2="55" y2="10"/><line data-k="04" x1="83.12" y1="25.47" x2="92" y2="9"/><line data-k="05" x1="76.57" y1="47.05" x2="90" y2="76"/></svg><span class="xpin" data-k="01" style="left:12.9%;top:84%">01</span><i class="xdot" data-k="01" style="left:12.91%;top:61.48%"></i><span class="xpin" data-k="02" style="left:40%;top:84%">02</span><i class="xdot" data-k="02" style="left:42.49%;top:51.49%"></i><span class="xpin" data-k="03" style="left:55%;top:10%">03</span><i class="xdot" data-k="03" style="left:61.5%;top:34%"></i><span class="xpin" data-k="04" style="left:92%;top:9%">04</span><i class="xdot" data-k="04" style="left:83.12%;top:25.47%"></i><span class="xpin" data-k="05" style="left:90%;top:76%">05</span><i class="xdot" data-k="05" style="left:76.57%;top:47.05%"></i></div>
+   <figcaption><b>FIG 2.3</b>The same Blender file as every other view, pulled apart along the assembly axis (dash-dot line). Nothing is drawn on: each part is the real piece from the gripper script.</figcaption></figure>
+  <ol class="xv-k"><li><button type="button" data-k="01"><b>01</b><span>Quick-change plate</span><small>Ø 47 mm · 4 × M3, on top of the collar</small></button></li><li><button type="button" data-k="02"><b>02</b><span>Split body</span><small>Upper shell, seal, lower shell, two side covers</small></button></li><li><button type="button" data-k="03"><b>03</b><span>Clevis + pins</span><small>Three amber clevises, Ø 3.8 mm steel pins</small></button></li><li><button type="button" data-k="04"><b>04</b><span>Pad block</span><small>Links, block, then the silicone pad</small></button></li><li><button type="button" data-k="05"><b>05</b><span>2 + 1 layout</span><small>Two fingers one side, one opposite</small></button></li></ol>
+ </div>
 </div></section>
 
 <section id="process" class="band"><div class="wrap">
@@ -356,6 +381,10 @@ function draw(th){const t=th*Math.PI/180,dx=-L*Math.sin(t),dy=L*Math.cos(t);
  document.getElementById('thv').textContent=th+'°';document.getElementById('gd').textContent=Math.max(0,2*gap).toFixed(1);
  document.getElementById('tr').textContent=(L*Math.sin(t)-L*Math.sin(-10*Math.PI/180)).toFixed(1)}
 const r=document.getElementById('th');r.addEventListener('input',()=>draw(+r.value));draw(+r.value)})();
+(()=>{const x=document.querySelector('.xv');if(!x)return;const st=x.querySelector('.xv-s');
+x.querySelectorAll('.xv-t button').forEach(b=>b.onclick=()=>{x.classList.toggle('clay',b.dataset.m==='clay');x.querySelectorAll('.xv-t button').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+const hl=k=>{st.classList.toggle('hl',!!k);x.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k))};
+x.querySelectorAll('.xv-k button').forEach(b=>{b.onmouseenter=b.onfocus=()=>hl(b.dataset.k);b.onmouseleave=b.onblur=()=>hl(null);b.onclick=()=>hl(b.dataset.k)})})();
 </script>
 <script src="../system/techpack.js"></script>
 <script src="/tl/layer.js?v=25" defer></script>

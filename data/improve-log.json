@@ -1193,5 +1193,17 @@
    "index.html",
    "full/index.html"
   ]
+ },
+ {
+  "date": "2026-12-14",
+  "project": "tg-3",
+  "change": "EXPLODED ON ONE AXIS: new FIG 2.3 in 02 Mechanism. The real TG-3 gripper geometry (tg-3/data/tg3.glb from asimov_hand.py) pulled apart along its assembly axis in Blender Cycles: quick-change plate, collar, finned upper body, seal, lower body, side covers and palm plate, three clevises with steel pins, then the three four-bar fingers with pads (103 parts). Numbered pins 01-05 are projected from the 3D parts and match the BOM table; FINISH / CLAY toggle crossfades two renders of the same camera; hovering a legend card highlights its pin. 2400 px webp, 50 KB + 41 KB. Mobile 390: no overflow, legend stacks.",
+  "files": [
+   "tg-3/index.html",
+   "tg-3/img/tg_exploded.webp",
+   "tg-3/img/tg_exploded_clay.webp",
+   "tools/tg3_exploded.py",
+   "data/improve-log.json"
+  ]
  }
 ]
