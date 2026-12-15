@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-ts-toggle data-ts-code="CD-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture Lab · Tigre Studio</title>
+<meta name="description" content="Three computational recipes for textiles, textures and graphics: a woven knit on a seat bolster, a graded perforation field and a field-line graphic, each built in Grasshopper and rendered in Rhino 9.">
+<meta property="og:title" content="Texture Lab · Tigre Studio">
+<meta property="og:description" content="Woven knit, graded perforation and field-line graphics for automotive, footwear and textile surfaces, built as Grasshopper recipes.">
+<meta property="og:image" content="https://tigrestudio.co/texture-lab/img/weave_hero_light.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css?v=4">
+<script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script>
+<style>
+html[data-theme=light] .shot .dk,html:not([data-theme=light]) .shot .lt{display:none}
+.flat{margin:14px 0 0}.flat figcaption{margin-top:8px}
+.steps{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.steps summary{cursor:pointer;list-style:none}.steps summary::-webkit-details-marker{display:none}
+.steps ol{margin:14px 0 0;padding-left:22px}.steps li{margin:0 0 12px}.steps li p{margin:3px 0 0;font-size:15px}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.chain div{background:#111113;padding:16px}.chain b{display:block;font:900 22px/1 var(--font-head,inherit);text-transform:uppercase;margin:6px 0 4px}
+html[data-theme=light] .chain div{background:#ebe8e1}
+@media(max-width:760px){.chain{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<nav class="nav" aria-label="TEXTURE LAB sections"><div class="wrap">
+ <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ TEXTURE LAB</span></a>
+ <ul><li><a href="#onda-tejida">Woven wave</a></li><li><a href="#campo-perforado">Perforation</a></li><li><a href="#lineas-de-campo">Field lines</a></li><li><a href="//tigrestudio.co/">Portfolio ↗</a></li></ul>
+</div></nav>
+<div class="stripe"></div>
+<main id="main">
+<header class="hero grid"><div class="wrap">
+ <div class="hero-top"><span class="mono">Computational CMF · textiles · textures · 2026</span><span class="mono">Grasshopper → Rhino 9</span></div>
+ <h1>TEXTURE<span>.</span><br>LAB</h1>
+ <p class="tag">EVERYTHING I LEARNED, COMBINED.</p>
+ <p class="lede">Single techniques make exercises; chains of them make products. Every recipe here picks one piece from each of five families, a source that says where, a pattern that says what, a mapping that puts it on the real part, a simulation or attractor that makes it believable, and a material that makes it buildable, and aims the result at car interiors, footwear and textile graphics.</p>
+ <div class="spec"><div><span class="mono">Recipes</span><b>3</b></div><div><span class="mono">Holes / yarns / lines</span><b>657 · 74 · 84</b></div><div><span class="mono">Plugins needed</span><b>0</b></div><div><span class="mono">Outputs</span><b>Render · cut file</b></div></div>
+ <div class="chain">
+  <div><span class="mono">01</span><b>Source</b><p class="mono">Image · attractor · data</p></div>
+  <div><span class="mono">02</span><b>Pattern</b><p class="mono">Weave · hex · field</p></div>
+  <div><span class="mono">03</span><b>Map</b><p class="mono">Evaluate · morph</p></div>
+  <div><span class="mono">04</span><b>Shape</b><p class="mono">Falloff · charges</p></div>
+  <div><span class="mono">05</span><b>Material</b><p class="mono">Pipe · offset · cut</p></div>
+ </div>
+</div></header>
+
+<section class="sec" id="onda-tejida"><div class="wrap">
+ <div class="sec-h"><h2>02 · <em>ONDA TEJIDA</em></h2><span class="mono">WOVEN WAVE · Knit / spacer mesh on a seat bolster</span></div>
+ <article class="obj" style="border-top:0;padding-top:0">
+  <div class="om"><button class="shot " type="button" aria-label="Enlarge: Onda Tejida: hero render"><img class="lt" src="img/weave_hero_light.webp" alt="Onda Tejida: hero render" loading="lazy"><img class="dk" src="img/weave_hero_dark.webp" alt="Onda Tejida: hero render" loading="lazy"></button><div class="pair"><button class="shot " type="button" aria-label="Enlarge: Onda Tejida: Macro: warp and weft crossing over and under"><img class="lt" src="img/weave_macro_light.webp" alt="Onda Tejida: Macro: warp and weft crossing over and under" loading="lazy"><img class="dk" src="img/weave_macro_dark.webp" alt="Onda Tejida: Macro: warp and weft crossing over and under" loading="lazy"></button><button class="shot " type="button" aria-label="Enlarge: Onda Tejida: Top view"><img class="lt" src="img/weave_top_light.webp" alt="Onda Tejida: Top view" loading="lazy"><img class="dk" src="img/weave_top_dark.webp" alt="Onda Tejida: Top view" loading="lazy"></button></div>
+   <figure class="flat"><button class="shot " type="button" aria-label="Enlarge: Onda Tejida: flat production pattern"><img class="lt" src="img/weave_flat_light.webp" alt="Onda Tejida: flat production pattern" loading="lazy"><img class="dk" src="img/weave_flat_dark.webp" alt="Onda Tejida: flat production pattern" loading="lazy"></button><figcaption class="mono">Flat pattern · the file that goes to print, laser or knit</figcaption></figure></div>
+  <div class="ot"><p class="num">Recipe 02 · 16 steps · Grasshopper, no plugins</p><h3>ONDA TEJIDA</h3><p>Warp and weft yarns follow cosines in counter-phase, so every crossing goes over, then under, like a real weave. A sine seam pulls the yarns thicker and warmer, and the whole swatch is wrapped onto a curved bolster along its normals.</p>
+  <pre class="logic"><b>INPUT</b> bolster surface · seam curve · pitch 4 mm
+<b>FIELD</b> cos(πx/s + iπ) warp · −cos(πy/s + jπ) weft
+<b>ATTRACTOR</b> distance to seam → radius, amplitude, colour
+<b>OUTPUT</b> 74 yarn pipes wrapped on the bolster</pre>
+  <table class="cmf"><tbody><tr><th scope="row">Swatch</th><td>180 × 110 mm</td></tr><tr><th scope="row">Yarn pitch s</th><td>4.0 mm</td></tr><tr><th scope="row">Yarn radius</th><td>0.95 mm (+45 % at the seam)</td></tr><tr><th scope="row">Amplitude</th><td>1.05 × radius</td></tr><tr><th scope="row">Seam falloff</th><td>exp(−(d/14)²)</td></tr><tr><th scope="row">Yarns</th><td>28 warp · 46 weft</td></tr></tbody></table>
+  <p class="mono" style="margin-top:14px">Where it goes · 3D knit uppers · Seat and door upholstery · Spacer mesh · Technical textiles</p>
+  <details class="steps"><summary class="mono">The definition, component by component ↓</summary><ol><li><span class="mono">Params › Geometry › Surface</span><p>Reference the bolster surface from Rhino (or Loft 3 arcs). Reparameterize it (right-click › Reparameterize) so u and v run 0→1.</p></li><li><span class="mono">Sets › Sequence › Series</span><p>Warp rows: start 0, step 4 (pitch s), count 28. Weft columns: start 0, step 4, count 46.</p></li><li><span class="mono">Sets › Sequence › Range</span><p>Sample positions along each yarn: domain 0→180 (warp) or 0→110 (weft), 360 steps (0.5 mm).</p></li><li><span class="mono">Sets › Tree › Graft</span><p>Graft the row list so every yarn lives in its own branch; keep the Series index i for the phase.</p></li><li><span class="mono">Vector › Point › Construct Point</span><p>Swatch points (x, y_i) for the warp, (x_j, y) for the weft.</p></li><li><span class="mono">Curve › Spline › Interpolate (seam)</span><p>Seam: points y = 55 + 16·sin(3πx/180) interpolated into one curve.</p></li><li><span class="mono">Curve › Analysis › Curve Closest Point</span><p>Distance d from every yarn point to the seam.</p></li><li><span class="mono">Maths › Script › Expression</span><p>g = exp(−(d/14)²) · r = 0.95·(1 + 0.45·g) · A = 1.05·r</p></li><li><span class="mono">Maths › Script › Expression</span><p>Warp height z = A·cos(π·x/4 + i·π). Weft: z = −A·cos(π·y/4 + j·π). The +iπ shift is what makes over/under alternate.</p></li><li><span class="mono">Maths › Operators › Division</span><p>u = x/180, v = y/110 (swatch → surface parameters).</p></li><li><span class="mono">Surface › Analysis › Evaluate Surface</span><p>Point P and normal N at (u, v) on the bolster.</p></li><li><span class="mono">Vector › Vector › Amplitude + Transform › Move</span><p>Move P along N by z + 1.2 mm (the yarn floats just above the backing).</p></li><li><span class="mono">Curve › Spline › Interpolate</span><p>One curve per branch = one yarn.</p></li><li><span class="mono">Surface › Freeform › Pipe Variable</span><p>Pipe each yarn with radius r sampled along it (parameters t = 0…1). Weft radius × 0.85.</p></li><li><span class="mono">Display › Colour › Gradient + Custom Preview</span><p>Warp: Tigre orange #FF5A1F → yellow #FFB000 driven by g. Weft: graphite #2E2E32.</p></li><li><span class="mono">Surface › Util › Offset Surface</span><p>Backing 0.6 mm under the yarns in ink #121214 (spacer base).</p></li></ol></details>
+  </div>
+ </article>
+</div></section>
+<section class="sec lgrid" id="campo-perforado"><div class="wrap">
+ <div class="sec-h"><h2>01 · <em>CAMPO PERFORADO</em></h2><span class="mono">PERFORATION FIELD · Graded perforation for a seat panel</span></div>
+ <article class="obj" style="border-top:0;padding-top:0">
+  <div class="om"><button class="shot " type="button" aria-label="Enlarge: Campo Perforado: hero render"><img class="lt" src="img/perf_hero_light.webp" alt="Campo Perforado: hero render" loading="lazy"><img class="dk" src="img/perf_hero_dark.webp" alt="Campo Perforado: hero render" loading="lazy"></button><div class="pair"><button class="shot " type="button" aria-label="Enlarge: Campo Perforado: Low three-quarter view"><img class="lt" src="img/perf_low_light.webp" alt="Campo Perforado: Low three-quarter view" loading="lazy"><img class="dk" src="img/perf_low_dark.webp" alt="Campo Perforado: Low three-quarter view" loading="lazy"></button><button class="shot " type="button" aria-label="Enlarge: Campo Perforado: Top view"><img class="lt" src="img/perf_top_light.webp" alt="Campo Perforado: Top view" loading="lazy"><img class="dk" src="img/perf_top_dark.webp" alt="Campo Perforado: Top view" loading="lazy"></button></div>
+   <figure class="flat"><button class="shot " type="button" aria-label="Enlarge: Campo Perforado: flat production pattern"><img class="lt" src="img/perf_flat_light.webp" alt="Campo Perforado: flat production pattern" loading="lazy"><img class="dk" src="img/perf_flat_dark.webp" alt="Campo Perforado: flat production pattern" loading="lazy"></button><figcaption class="mono">Flat pattern · the file that goes to print, laser or knit</figcaption></figure></div>
+  <div class="ot"><p class="num">Recipe 01 · 14 steps · Grasshopper, no plugins</p><h3>CAMPO PERFORADO</h3><p>A hex grid of holes whose size comes from an image, multiplied by a curve attractor that closes the holes near the stitch lines and the panel edge. The flat pattern goes straight to the laser; the same holes are morphed onto the domed cushion for the render.</p>
+  <pre class="logic"><b>INPUT</b> panel outline · 2 stitch curves · grey image
+<b>FIELD</b> image brightness × stitch attractor
+<b>REMAP</b> value 0→1 → radius 0.35→1.75 mm
+<b>OUTPUT</b> 657 cut circles · laser SVG · domed panel</pre>
+  <table class="cmf"><tbody><tr><th scope="row">Panel</th><td>200 × 130 mm</td></tr><tr><th scope="row">Grid</th><td>hex · pitch 5.2 mm</td></tr><tr><th scope="row">Hole Ø</th><td>0.7 → 3.5 mm</td></tr><tr><th scope="row">Stitch clearance</th><td>1 − exp(−(d/7)²)</td></tr><tr><th scope="row">Cut-off</th><td>holes with value &lt; 0.08 dropped</td></tr><tr><th scope="row">Holes</th><td>657</td></tr></tbody></table>
+  <p class="mono" style="margin-top:14px">Where it goes · Perforated seat leather · Door and headliner inserts · Perforated toe boxes · Speaker grilles</p>
+  <details class="steps"><summary class="mono">The definition, component by component ↓</summary><ol><li><span class="mono">Curve › Primitive › Rectangle</span><p>Panel outline 200 × 130 mm on the XY plane.</p></li><li><span class="mono">Vector › Grid › Hexagonal</span><p>Hex grid over the outline, cell size so centres sit 5.2 mm apart. Keep the centre points P.</p></li><li><span class="mono">Params › Input › Image Sampler</span><p>Load the grey image (logo, gradient or photo). Set its domain to the panel bounds; output = brightness 0→1.</p></li><li><span class="mono">Curve › Spline › Interpolate</span><p>Two stitch lines: y = 41.6 ± 6·sin(2πx/200) and y = 88.4 ∓ 6·sin(2πx/200).</p></li><li><span class="mono">Curve › Analysis › Curve Closest Point</span><p>Distance to each stitch curve and to the outline; take the smallest (Sets › List › Sort List, first item, or Minimum).</p></li><li><span class="mono">Maths › Script › Expression</span><p>att = 1 − exp(−(d/7)²)  → holes close within ~7 mm of a stitch or the edge.</p></li><li><span class="mono">Maths › Operators › Multiplication</span><p>value = img × att</p></li><li><span class="mono">Sets › List › Dispatch + Larger Than</span><p>Keep only value &gt; 0.08 (no pin-pricks).</p></li><li><span class="mono">Maths › Domain › Remap Numbers</span><p>value 0→1 → radius 0.35→1.75 mm (snap to your punch sizes if you have a die set).</p></li><li><span class="mono">Curve › Primitive › Circle</span><p>One circle per kept point = the cut file. Bake and export as SVG/DXF for the laser.</p></li><li><span class="mono">Surface › Freeform › Boundary Surfaces</span><p>Outline + circles → one flat panel with holes.</p></li><li><span class="mono">Transform › Morph › Map to Surface</span><p>Map the flat panel onto the domed cushion surface (source = flat rectangle, target = cushion).</p></li><li><span class="mono">Surface › Util › Offset Surface (Solid)</span><p>Leather thickness 1.4 mm; dark foam/backing 1.8 mm below so the holes read.</p></li><li><span class="mono">Curve › Division › Dash Pattern + Pipe</span><p>Stitches: dash 2.5 / gap 1.7 mm along both stitch curves, piped at 0.45 mm in yellow #FFB000.</p></li></ol></details>
+  </div>
+ </article>
+</div></section>
+<section class="sec" id="lineas-de-campo"><div class="wrap">
+ <div class="sec-h"><h2>03 · <em>LÍNEAS DE CAMPO</em></h2><span class="mono">FIELD LINES · Field-line graphic on a door trim</span></div>
+ <article class="obj" style="border-top:0;padding-top:0">
+  <div class="om"><button class="shot " type="button" aria-label="Enlarge: Líneas De Campo: hero render"><img class="lt" src="img/field_hero_light.webp" alt="Líneas De Campo: hero render" loading="lazy"><img class="dk" src="img/field_hero_dark.webp" alt="Líneas De Campo: hero render" loading="lazy"></button><div class="pair"><button class="shot " type="button" aria-label="Enlarge: Líneas De Campo: Low three-quarter view"><img class="lt" src="img/field_low_light.webp" alt="Líneas De Campo: Low three-quarter view" loading="lazy"><img class="dk" src="img/field_low_dark.webp" alt="Líneas De Campo: Low three-quarter view" loading="lazy"></button><button class="shot " type="button" aria-label="Enlarge: Líneas De Campo: Top view"><img class="lt" src="img/field_top_light.webp" alt="Líneas De Campo: Top view" loading="lazy"><img class="dk" src="img/field_top_dark.webp" alt="Líneas De Campo: Top view" loading="lazy"></button></div>
+   <figure class="flat"><button class="shot " type="button" aria-label="Enlarge: Líneas De Campo: flat production pattern"><img class="lt" src="img/field_flat_light.webp" alt="Líneas De Campo: flat production pattern" loading="lazy"><img class="dk" src="img/field_flat_dark.webp" alt="Líneas De Campo: flat production pattern" loading="lazy"></button><figcaption class="mono">Flat pattern · the file that goes to print, laser or knit</figcaption></figure></div>
+  <div class="ot"><p class="num">Recipe 03 · 10 steps · Grasshopper, no plugins</p><h3>LÍNEAS DE CAMPO</h3><p>Positive and negative poles make a field; lines are traced from rings around each source until they fall into a sink. The poles&#x27; strengths can come from an image or be set by hand. The lines become a print, an embroidery path or raised cords on a curved trim.</p>
+  <pre class="logic"><b>INPUT</b> 7 poles with charge · flat panel · trim surface
+<b>FIELD</b> Point Charge × 7 → Merge Fields
+<b>TRACE</b> 28 seeds per source → Field Line, stop at sinks
+<b>OUTPUT</b> 84 lines · print SVG · raised cords</pre>
+  <table class="cmf"><tbody><tr><th scope="row">Panel</th><td>250 × 120 mm</td></tr><tr><th scope="row">Sources (+)</th><td>3 · charge 0.9 – 1.3</td></tr><tr><th scope="row">Sinks (−)</th><td>4 · charge −0.4 – −1.2</td></tr><tr><th scope="row">Seeds</th><td>28 per source on r 2.2 mm</td></tr><tr><th scope="row">Step</th><td>0.7 mm · ≤ 900 steps</td></tr><tr><th scope="row">Lines</th><td>84</td></tr></tbody></table>
+  <p class="mono" style="margin-top:14px">Where it goes · Textile prints · Embroidery / TFP paths · Dash and door trims · Liveries and brand graphics</p>
+  <details class="steps"><summary class="mono">The definition, component by component ↓</summary><ol><li><span class="mono">Params › Geometry › Point</span><p>Reference 7 Rhino points: 3 sources, 4 sinks (or use Construct Point + sliders to move them live).</p></li><li><span class="mono">Params › Primitive › Number</span><p>Charges: sources 1.0, 1.3, 0.9 · sinks −1.0, −1.2, −0.8, −0.4. Option: drive them with Image Sampler brightness at each pole.</p></li><li><span class="mono">Vector › Field › Point Charge</span><p>One charge per pole (Point, Charge, Decay 2).</p></li><li><span class="mono">Vector › Field › Merge Fields</span><p>Merge all point charges into one field.</p></li><li><span class="mono">Curve › Primitive › Circle + Divide Curve</span><p>Ring r = 2.2 mm around each source, divided into 28 seed points.</p></li><li><span class="mono">Vector › Field › Field Line</span><p>Field + seeds; Steps 900, Accuracy 0.7 (RK4). Lines stop when they reach a sink or leave the panel (trim with the outline).</p></li><li><span class="mono">Curve › Spline › Tween Curve (optional)</span><p>Tween between neighbouring lines for an even hatch where the print needs more density.</p></li><li><span class="mono">Display › Preview › Custom Preview</span><p>Flat graphic: orange #FF5A1F → yellow #FFB000 along each line (Curve parameter → Gradient). Bake → Illustrator for print.</p></li><li><span class="mono">Transform › Morph › Map to Surface</span><p>Map lines from the flat 250 × 120 rectangle onto the door-trim surface.</p></li><li><span class="mono">Surface › Freeform › Pipe</span><p>Raised cords r 0.5 mm, 0.55 mm above the trim; spheres r 2.4 at poles (orange +, sky blue #59C0E6 −).</p></li></ol></details>
+  </div>
+ </article>
+</div></section>
+<section class="sec" id="next"><div class="wrap">
+ <div class="sec-h"><h2>NEXT IN THE <em>LAB</em></h2><span class="mono">Five more recipes queued</span></div>
+ <div class="rel">
+  <div style="border:1px solid var(--line);border-radius:16px;padding:20px"><span class="mono">04</span><h3 style="font-size:26px;margin:8px 0 6px">Relaxed Voronoi relief</h3><p style="margin:0;font-size:15px">Cells sized by a halftone, relaxed by a solver, embossed for outsoles and grilles.</p></div>
+  <div style="border:1px solid var(--line);border-radius:16px;padding:20px"><span class="mono">05</span><h3 style="font-size:26px;margin:8px 0 6px">Ripple + growth</h3><p style="margin:0;font-size:15px">Interfering waves and loop growth as mould-grain textures.</p></div>
+  <div style="border:1px solid var(--line);border-radius:16px;padding:20px"><span class="mono">06 – 08</span><h3 style="font-size:26px;margin:8px 0 6px">Structure, lattice, data</h3><p style="margin:0;font-size:15px">Stress lines as cages, graded lattices for 3D print, telemetry woven into fabric.</p></div>
+ </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>TEXTURE LAB</h3><p class="mono" style="margin-top:10px">My own Grasshopper and Python recipes, rendered in Rhino 9, December 2026.</p></div><a class="btn hot" href="//tigrestudio.co/">Back to the portfolio</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbImg" alt=""><p class="mono" id="lbCt"></p><p id="lbCap"></p><div class="row"><button id="lbP" type="button">← Prev</button><button id="lbN" type="button">Next →</button><button class="x" id="lbX" type="button">Close</button></div></div>
+<script>
+// lightbox shows the image for the current theme
+document.querySelectorAll('.shot').forEach(function(s){s.addEventListener('click',function(){var dk=document.documentElement.dataset.theme!=='light';var im=s.querySelector(dk?'.dk':'.lt');s.dataset.full=im.getAttribute('src')},true)});
+</script>
+<script src="case.js"></script>
+<script src="/tl/layer.js?v=25" defer></script>
+</body>
+</html>
