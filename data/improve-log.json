@@ -1214,5 +1214,18 @@
    "tg-3/index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-15",
+  "project": "found-forms",
+  "change": "EIGHT LIVE RULES: every object had a half-empty text column beside its images. Each one now holds a live bench that runs its rule in the page (canvas, no libraries): coral growth you stop by eye, one net with raw / quad / Catmull-Clark finishes, a hanging net that flips into a standing shell, magnet-snap clusters, ripple plate, ripple vase, recursive rods and Sierpinski passes. Labelled as simplified JavaScript rewrites, not the Grasshopper files. Benches draw only near the screen, respect reduced motion, and work in INK and PAPER and at 390 px. Copy fixes: Recursive Rods said each pass shortens to 70 %, the Rhino viewport measures 80 % on every step, so the page now says 80 %; the 'Render passes 18' stat (the page shows 17) became 'Live rules 8'. Fixed the Kinetic Hexagon Facade link target and the orphan stat cell on phones. Home case and full-portfolio cards mention the live rules.",
+  "files": [
+   "found-forms/index.html",
+   "found-forms/live.js",
+   "found-forms/live.css",
+   "index.html",
+   "full/index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
