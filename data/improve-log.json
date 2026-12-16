@@ -1227,5 +1227,16 @@
    "full/index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "cabina-01",
+  "change": "Cabina 01 V3 (v3_C), chosen by Henry. New 142-part model with far fewer seams, pillars, mirror, armrests and real cup wells; new Blender Cycles renders in three colourways. Page gains a configurator (3 colourways x 3 views), colour logic, a ten-line CMF spec sheet (concept targets, nothing sampled yet), close-ups, new drawings, package section and clays. Kept from the 13:58 version: material schedule with samples, map hotspots, pipeline icons.",
+  "files": [
+   "cabina-01/",
+   "index.html",
+   "hire/index.html",
+   "data/improve-log.json"
+  ]
  }
 ]
