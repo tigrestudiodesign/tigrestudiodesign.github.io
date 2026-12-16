@@ -1238,5 +1238,15 @@
    "hire/index.html",
    "data/improve-log.json"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "twisted-lamp",
+  "change": "New \"Light it up\" section: four Blender Cycles renders from the lamp data (evening, lit ribs, daylight, five presets), a short note on how the images are made.",
+  "files": [
+   "twisted-lamp/index.html",
+   "twisted-lamp/img/",
+   "index.html"
+  ]
  }
 ]
