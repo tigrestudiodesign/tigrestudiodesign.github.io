@@ -332,6 +332,63 @@ body.is-404 .home,body.is-404 .case{display:none}
 </style>
 <link rel="stylesheet" href="system/techpack.css">
 <meta name="tl-film" content="img/reel/tigre-reel.mp4|img/reel/tigre-reel.jpg|The reel · six projects in 28 seconds|section.hero">
+<style id="mw-css">
+.mw{padding:clamp(72px,10vw,160px) 0;position:relative}
+.mw-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.mw-h h2{font-size:clamp(40px,6.4vw,104px);line-height:.92;text-transform:uppercase;margin:.2em 0 0;max-width:13ch;text-wrap:balance}
+.mw-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.mw-ctl button{font:500 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;padding:12px 14px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.mw-ctl button i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mw-ctl button i:last-of-type{margin-right:6px}
+.mw-ctl button:hover{transform:translateY(-2px);border-color:var(--ink)}
+.mw-ctl button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.mw-lede{max-width:62ch;color:var(--muted);margin:24px 0 32px;text-wrap:pretty}
+.mw-fin{display:block;margin-top:10px;color:var(--hot-ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mw-g{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px)}
+@media (max-width:900px){.mw-g{grid-template-columns:repeat(2,1fr)}}
+.mw-t{position:relative;display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.mw-img{display:block;aspect-ratio:1;overflow:hidden;position:relative}
+.mw-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease),opacity .35s ease}
+.mw-img img.sw{opacity:0}
+.mw-t:hover,.mw-t:focus-visible{transform:translateY(-3px);border-color:var(--hot);box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+.mw-t:hover .mw-img img{transform:scale(1.08) rotate(.6deg)}
+.mw-n{position:absolute;top:10px;left:10px;font-size:11px;padding:4px 6px;background:var(--hot);color:#0B0B0C}
+.mw-t b{display:block;font:400 clamp(20px,1.9vw,28px)/1 var(--disp);text-transform:uppercase;padding:14px 14px 4px}
+.mw-u{display:block;font-size:11px;letter-spacing:.04em;color:var(--muted);padding:0 14px 14px;text-transform:uppercase;line-height:1.4}
+.mw-cta{margin-top:clamp(28px,4vw,48px);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.mw-sub{color:var(--ink);text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.mw-t,.mw-img img,.mw-ctl button{transition:none}.mw-t:hover .mw-img img{transform:none}}
+</style>
+<style id="ux-css">
+/* WORK FILTER */
+.wf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.wf button{font:500 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),background .3s,border-color .3s}
+.wf button:hover{transform:translateY(-2px);border-color:var(--ink)}
+.wf button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+.wf button sup{font-size:9px;margin-left:4px;opacity:.7}
+.idx li.wf-off{display:none}
+/* HOVER PREVIEW */
+.wpv{position:fixed;left:0;top:0;width:min(30vw,420px);aspect-ratio:4/3;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .25s ease,transform .45s var(--ease);overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.wpv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.wpv img{width:100%;height:100%;object-fit:cover;display:block}
+@media (hover:none),(max-width:820px){.wpv{display:none}}
+/* NAV: active + CMF accent */
+.nav a[href="texture-lab/"]{position:relative}
+.nav a[href="texture-lab/"]::after{content:"";position:absolute;right:-8px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--hot)}
+.nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--hot)}
+/* SCROLL PROGRESS */
+.sp{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--hot);z-index:100;pointer-events:none}
+/* POLISH */
+html{scrollbar-color:var(--hot) transparent;scrollbar-width:thin}
+input,textarea{caret-color:var(--hot)}
+a{text-underline-offset:.2em}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;padding:12px 16px;background:var(--hot);color:#0B0B0C;font:600 13px/1 var(--mono,monospace);text-transform:uppercase;transition:top .2s}
+.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){.wpv,.wf button{transition:none}.sp{display:none}}
+</style>
 </head>
 <body data-cursor>
 <a class="skip" href="#content">Skip to content</a>
@@ -341,13 +398,13 @@ body.is-404 .home,body.is-404 .case{display:none}
 <header class="bar" id="bar">
   <a class="brand" href="#/" aria-label="Tigre Studio, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="lab/"><span class="roll"><span>Pattern + Tooling</span><span aria-hidden="true">Pattern + Tooling</span></span></a>
     <a href="#/work" data-nav="work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+    <a href="#/materials" data-nav="materials"><span class="roll"><span>Materials</span><span aria-hidden="true">Materials</span></span></a>
+    <a href="texture-lab/"><span class="roll"><span>CMF Lab</span><span aria-hidden="true">CMF Lab</span></span></a>
+    <a href="lab/"><span class="roll"><span>Pattern + Tooling</span><span aria-hidden="true">Pattern + Tooling</span></span></a>
     <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a href="hire/#cm"><span class="roll"><span>Hire me</span><span aria-hidden="true">Hire me</span></span></a>
     <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
-    <a href="hire/"><span class="roll"><span>Hiring for</span><span aria-hidden="true">Hiring for</span></span></a>
-    <a href="services/"><span class="roll"><span>Services</span><span aria-hidden="true">Services</span></span></a>
-    <a href="full/"><span class="roll"><span>Full portfolio</span><span aria-hidden="true">Full portfolio</span></span></a>
   </nav>
   <button class="knurl" id="theme" type="button" aria-label="Switch to light mode"></button>
 </header>
@@ -405,6 +462,21 @@ body.is-404 .home,body.is-404 .case{display:none}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.defn .gh{display:none}.defn .dh{max-width:none;right:16px}.defn .panel{right:16px;min-width:0}}
 </style>
+  <section class="mw" id="materials" aria-labelledby="h-mw">
+    <div class="wrap">
+      <div class="mw-h">
+        <div><span class="mono hot" data-r>Material wall · computed CMF</span><h2 id="h-mw" data-split>Eight materials. Three colourways. All code.</h2></div>
+        <div class="mw-ctl" role="group" aria-label="Colourway">
+          <button type="button" data-col="SIGNAL" aria-pressed="true"><i style="background:#FF5A1F"></i><i style="background:#FFB000"></i><i style="background:#2E2E32"></i>Signal</button>
+          <button type="button" data-col="GLACIER" aria-pressed="false"><i style="background:#E9EDF0"></i><i style="background:#8FD3EE"></i><i style="background:#56616B"></i>Glacier</button>
+          <button type="button" data-col="OXIDE" aria-pressed="false"><i style="background:#7B1E2C"></i><i style="background:#C58C4B"></i><i style="background:#3B3431"></i>Oxide</button>
+        </div>
+      </div>
+      <p class="mw-lede" data-r>Each swatch is a tileable PBR material (colour, normal, height, roughness) generated from a Grasshopper recipe, then rendered in Substance 3D Stager. <span class="mw-fin mono" id="mwFin">Satin TPU yarn on matte graphite · performance / motorsport</span></p>
+      <div class="mw-g"><a class="mw-t" href="texture-lab/#campo-perforado" data-k="01_campo_perforado" style="--d:0"><span class="mw-img"><img src="texture-lab/mat/01_campo_perforado_SIGNAL.webp" alt="Campo perforado: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">01</span><b>Campo perforado</b><span class="mw-u mono">Perforated nappa · seats, door panels, toe caps</span></a><a class="mw-t" href="texture-lab/#onda-tejida" data-k="02_onda_tejida" style="--d:1"><span class="mw-img"><img src="texture-lab/mat/02_onda_tejida_SIGNAL.webp" alt="Onda tejida: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">02</span><b>Onda tejida</b><span class="mw-u mono">Plain-weave knit · uppers, 3D upholstery</span></a><a class="mw-t" href="texture-lab/#lineas-de-campo" data-k="03_lineas_de_campo" style="--d:2"><span class="mw-img"><img src="texture-lab/mat/03_lineas_de_campo_SIGNAL.webp" alt="Líneas de campo: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">03</span><b>Líneas de campo</b><span class="mw-u mono">Raised print lines · liveries, trims, uppers</span></a><a class="mw-t" href="texture-lab/#voronoi-relieve" data-k="04_voronoi_relieve" style="--d:3"><span class="mw-img"><img src="texture-lab/mat/04_voronoi_relieve_SIGNAL.webp" alt="Voronoi relieve: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">04</span><b>Voronoi relieve</b><span class="mw-u mono">Relaxed cells · outsoles, TPU overlays, grilles</span></a><a class="mw-t" href="texture-lab/#ripple-anemona" data-k="05_ripple_anemona" style="--d:4"><span class="mw-img"><img src="texture-lab/mat/05_ripple_anemona_SIGNAL.webp" alt="Ripple · anémona: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">05</span><b>Ripple · anémona</b><span class="mw-u mono">Mould grain · interior plastics, emboss</span></a><a class="mw-t" href="texture-lab/#estructura-grafico" data-k="06_estructura_grafico" style="--d:5"><span class="mw-img"><img src="texture-lab/mat/06_estructura_grafico_SIGNAL.webp" alt="Estructura: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">06</span><b>Estructura</b><span class="mw-u mono">Stress paths as ribs · heel cages, seat backs</span></a><a class="mw-t" href="texture-lab/#lattice-gradiente" data-k="07_lattice_gradiente" style="--d:6"><span class="mw-img"><img src="texture-lab/mat/07_lattice_gradiente_SIGNAL.webp" alt="Lattice gradiente: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">07</span><b>Lattice gradiente</b><span class="mw-u mono">Graded lattice · printed midsoles, spacers</span></a><a class="mw-t" href="texture-lab/#datos-textil" data-k="08_datos_textil" style="--d:7"><span class="mw-img"><img src="texture-lab/mat/08_datos_textil_SIGNAL.webp" alt="Datos → textil: computed material swatch, SIGNAL colourway" loading="lazy" width="640" height="640"></span><span class="mw-n mono">08</span><b>Datos → textil</b><span class="mw-u mono">Lap telemetry woven in · brand-story textiles</span></a></div>
+      <p class="mw-cta"><a class="cta" href="lattice-textiles/"><span>See the materials on product · Lattice Textiles</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a> <a class="mono mw-sub" href="texture-lab/">The 8 Grasshopper recipes →</a></p>
+    </div>
+  </section>
 <section class="defn" id="definition" aria-labelledby="h-defn">
   <canvas id="defnCv" aria-hidden="true"></canvas>
   <div class="dh"><span class="k">Live graph · drag anything</span><h2 id="h-defn"><span class="w">THE</span> <span class="w">PORTFOLIO</span> <span class="w">IS</span> <span class="w">A</span> <em class="w">DEFINITION</em></h2><p>Every project is a component, every tool is a parameter, and the wires are what actually flowed between them. Hover to trace a tool, click a component to bake it. Double-click the canvas to search, like Grasshopper. ⌥ / Ctrl + scroll zooms, shift-drag pans.</p></div>
@@ -492,13 +564,13 @@ body.is-404 .home,body.is-404 .case{display:none}
     <div class="wrap grid">
       <h2 id="h-about" class="big" data-split>Sixteen years on the factory side. Now writing the definitions.</h2>
       <div class="txt">
-        <p data-r>I spent sixteen years in footwear innovation writing the tech manuals and tech packs that factories build from. Tigre Studio is what happens when that rulebook becomes code.</p>
+        <p data-r>I spent sixteen years in footwear innovation bringing new materials and decoration processes, from bonding and lamination to printing on knit, out of the lab and onto the factory floor. Tigre Studio is where I design colour, material and finish with code, and render them as real materials.</p>
         <p data-r>Today I model in Rhino 9, script in Grasshopper and C#, and render the results myself. I hold an MA in Graphic Design (SHIFTA by ELISAVA) and I'm in a master's in parametric design at ControlMad.</p>
-        <div class="tm-stats" data-r><div><b data-odo="16">16</b><span class="mono muted">years on the factory side</span></div><div><b data-odo="14" id="tm-count">14</b><span class="mono muted">projects on this site</span></div><div><b data-odo="3">3</b><span class="mono muted">lanes: footwear, CMF, computational</span></div></div>
+        <div class="tm-stats" data-r><div><b data-odo="16">16</b><span class="mono muted">years on the factory side</span></div><div><b data-odo="14" id="tm-count">14</b><span class="mono muted">projects on this site</span></div><div><b data-odo="3">3</b><span class="mono muted">lanes: CMF, digital materials, computational</span></div></div>
         <ul class="spec mono" data-r>
           <li><span>Base</span><span>Portland, OR · remote</span></li>
-          <li><span>Tools</span><span>Rhino 9 · Grasshopper · C# · Blender</span></li>
-          <li><span>Lanes</span><span>Graphics · Products · Footwear · CMF · Computational design</span></li>
+          <li><span>Tools</span><span>Rhino 9 · Grasshopper · Substance 3D · Blender · C#</span></li>
+          <li><span>Lanes</span><span>CMF · Digital materials · Footwear · Products · Computational design</span></li>
           <li><span>Lived</span><span>Colombia · Norway · US · Taiwan</span></li>
           <li><span>Languages</span><span>English · Español · basic French</span></li>
         </ul>
@@ -516,7 +588,7 @@ body.is-404 .home,body.is-404 .case{display:none}
         <li><span class="k">02 · Senior year</span><b>Sogndal, Norway</b><p>My last year of high school, far from home, in a new language and a new culture.</p></li>
         <li><span class="k">03 · College</span><b>Colombia → Florida</b><p>Started college in Colombia; my family had to leave for our safety. AS in Graphic Design in Fort Lauderdale.</p></li>
         <li><span class="k">04 · A dream</span><b>Oregon</b><p>Moved to Oregon because it felt like my place. Multimedia at PCC, then a job at Nike.</p></li>
-        <li><span class="k">05 · 16.5 years</span><b>Nike footwear</b><p>Tech manuals and tech packs for innovation programs, built for factories in three countries.</p></li>
+        <li><span class="k">05 · 16.5 years</span><b>Nike footwear</b><p>Innovation programs: new materials, decoration processes and product specs, taken to factories in three countries.</p></li>
         <li><span class="k">06 · Abroad</span><b>Taiwan · Korea</b><p>Nearly three years living in Taichung; daily work with Taiwanese and Korean partners.</p></li>
         <li><span class="k">07 · Masters</span><b>SHIFTA · ControlMad</b><p>MA in Graphic Design (GPA 3.8, May 2026). Now a Master in Parametric Design.</p></li>
         <li class="now"><span class="k">08 · Since Aug 2026</span><b>Tigre Studio</b><p>I left Nike in August and opened the studio the next week. Ready for the next team.</p></li>
@@ -592,6 +664,20 @@ if(hasGSAP&&W.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------- content ---------------- */
 const P=[
+ {slug:'lattice-textiles',nw:1,t:'Lattice Textiles',d:'CMF · Digital materials · Rendering',y:'2026',img:'lattice-textiles/img/r04.webp',link:'lattice-textiles/',alt:'Relaxed Voronoi relief samples in orange, frost white and oxblood colourways, rendered in Substance 3D Stager',
+  sub:'A computed CMF library: eight materials, three colourways for three markets, PBR sets and Stager renders.',
+  role:'CMF strategy, colourways, PBR materials, rendering',tools:'Grasshopper · Python · Substance 3D Stager · Rhino 9',
+  brief:'Show colour, material and finish the way a CMF team reviews it: the same samples, three palettes, real finishes, ready to spec.',
+  idea:'Every colour in a recipe maps to a role (primary, accent, base, deep), so one palette swap recolours all eight materials. Finishes are real PBR: nappa grain, yarn twist, satin TPU, rubber, PA12, anodised metal.',
+  out:'24 tileable PBR material sets, eight Stager scenes and a CMF board per material: palette, finish, process and use.',
+  pair:[['lattice-textiles/img/r02.webp','Onda tejida in SIGNAL, GLACIER and OXIDE'],['lattice-textiles/img/r07.webp','Lattice gradiente: graded struts in three colourways']]},
+ {slug:'texture-lab',nw:1,t:'Texture Lab',d:'CMF · Digital materials · Computational',y:'2026',img:'texture-lab/img/weave_hero_dark.webp',link:'texture-lab/',alt:'A woven knit surface wrapped over a heel, orange and yellow yarns on graphite, generated in Grasshopper',
+  sub:'Eight Grasshopper recipes that turn archive exercises into real CMF: perforation, knit, print, mould grain, lattices and data-driven textiles.',
+  role:'Computational CMF, PBR materials, rendering',tools:'Rhino 9 · Grasshopper · Python · Substance 3D Stager',
+  brief:'Colour, material and finish usually start as a mood board. These start as rules, so every colourway and density change is one slider away.',
+  idea:'Each recipe chains one source, one pattern, one mapping, one simulation and one material. The output is a 3D sample, a flat file for the laser or printer, and a tileable PBR material in three colourways.',
+  out:'8 native Grasshopper definitions, 8 Rhino files, 24 PBR material sets (SIGNAL, GLACIER, OXIDE) and Stager renders.',
+  pair:[['texture-lab/img/perf_hero_dark.webp','Campo perforado: hole size driven by an image and the stitch lines'],['texture-lab/img/lattice_hero_dark.webp','Lattice gradiente: struts thicken where the load is']]},
  {slug:'talus',t:'TALUS HP-03',d:'Footwear concept · Trail running · Computational',y:'2026',nw:true,img:'talus/hp03/img/rock.webp',link:'talus/hp03/',alt:'TALUS HP-03 on wet basalt: red vent-knit bootie with black TPU cage, on an ivory printed midsole whose heel haunch sweeps into a thin toe blade under an open gyroid lattice',
   sub:'A women\'s wet-rock trail runner for Brooks Advanced R&D, built from the last up, then given a printed lattice midsole tuned by an optimiser.',
   role:'Concept, last, running geometry, upper, lattice midsole, optimisation, tech pack',tools:'Python · Blender · three.js',
@@ -718,7 +804,7 @@ const P=[
   idea:'A 32 × 32 grid, 992 holes and one fixed chevron; the field around it is seeded by the unit number.',
   out:'A full design system, signage and decals for the floor, and two narrated films. Unofficial concept.',
   pair:[['robot-perforation/img/rp__cut_hero.webp','The robot, from the Rhino model'],['robot-perforation/img/rp__cu_head.webp','Head close-up']]},
- {slug:'tuned-air',t:'Tuned Air',d:'Footwear · Technical documentation',y:'2026',img:'img/ta__key1.webp',alt:'A running shoe with a glowing Air unit',link:'full/#p11',
+ {slug:'tuned-air',t:'Tuned Air',d:'Footwear · Innovation to production',y:'2026',img:'img/ta__key1.webp',alt:'A running shoe with a glowing Air unit',link:'full/#p11',
   sub:'Technical manuals and tech packs for two of the first Tuned Air programs.',
   role:'Manuals and tech packs, end to end',tools:'CAD and documentation pipeline',
   brief:'A new digital way of making Air needed the documents factories build from.',
@@ -946,7 +1032,7 @@ function route(){
  D.querySelectorAll('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));
  if(m){const i=P.findIndex(p=>p.slug===m[1]);if(i<0){nf();return 'nf'}
   renderCase(P[i],i);D.body.classList.add('is-case');D.title=`${P[i].t} · TIGRE · Henry Ortega`;field.S.tmode=[0,1,2][i%3];field.S.iso=[6,22,30][i%3];return 'case'}
- if(['/','/work','/about','/contact'].includes(h)){cur=-1;setStage(0);D.title='Henry Ortega · Tigre Studio · Graphics, Products & Footwear';const sec=h.slice(1);if(sec)D.querySelector(`[data-nav="${sec}"]`)?.setAttribute('aria-current','page');return sec||'top'}
+ if(['/','/work','/about','/contact','/materials'].includes(h)){cur=-1;setStage(0);D.title='Henry Ortega · Tigre Studio · Computational CMF & Digital Materials';const sec=h.slice(1);if(sec)D.querySelector(`[data-nav="${sec}"]`)?.setAttribute('aria-current','page');return sec||'top'}
  nf();return 'nf'}
 function nf(){D.body.classList.add('is-404');D.title='404 · TIGRE';caseEl.innerHTML='';D.getElementById('nf-h').innerHTML='<h1 id="h-nf" style="font-size:clamp(72px,15vw,240px)">This stripe<br>ends here.</h1>'}
 const wipe=[...D.querySelectorAll('#wipe i')];
@@ -1160,5 +1246,36 @@ if(RM){size();for(let i=0;i<400;i++)physics()}
 })();
 </script>
 <script src="contact/contact.js?v=2" defer></script>
+<script id="mw-js">
+(()=>{const s=document.getElementById('materials');if(!s)return;
+const FIN={SIGNAL:'Satin TPU yarn on matte graphite · performance / motorsport',GLACIER:'Matte recycled PET, soft-touch · EV interior / clean tech',OXIDE:'Semi-gloss nappa, brushed bronze accent · premium / heritage'};
+const bs=[...s.querySelectorAll('.mw-ctl button')],fin=document.getElementById('mwFin');
+function set(cw){bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.col===cw));fin.textContent=FIN[cw];
+ s.querySelectorAll('.mw-t').forEach((t,i)=>{const im=t.querySelector('img');const src=`texture-lab/mat/${t.dataset.k}_${cw}.webp`;if(im.getAttribute('src')===src)return;
+  setTimeout(()=>{im.classList.add('sw');setTimeout(()=>{im.src=src;im.alt=im.alt.replace(/\w+ colourway/,cw+' colourway');im.onload=()=>im.classList.remove('sw')},180)},i*45)})}
+bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.col)));
+['GLACIER','OXIDE'].forEach(cw=>s.querySelectorAll('.mw-t').forEach(t=>{const i=new Image();i.src=`texture-lab/mat/${t.dataset.k}_${cw}.webp`}));
+})();
+</script>
+<script id="ux-js">
+(()=>{const D=document;
+// skip link
+if(!D.querySelector('.skip')){const a=D.createElement('a');a.className='skip';a.href='#content';a.textContent='Skip to content';D.body.prepend(a)}
+// scroll progress
+const sp=D.createElement('i');sp.className='sp';sp.setAttribute('aria-hidden','true');D.body.appendChild(sp);
+const upd=()=>{const h=D.documentElement.scrollHeight-innerHeight;sp.style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener('scroll',upd,{passive:true});upd();
+// work filter
+const CATS=[['all','All'],['cmf','CMF + materials',/cmf|material|textile|soft goods|knit/i],['fw','Footwear',/footwear|pattern|trail/i],['rb','Robotics',/robot/i],['cd','Computational',/computational|structure|tool|fabrication|grasshopper/i],['pd','Product + brand',/product|brand|hardware|electronics|lighting|game|ai imagery|visual/i]];
+function build(){const idx=D.getElementById('idx');if(!idx||!idx.children.length||D.querySelector('.wf'))return!!D.querySelector('.wf');
+ const rows=[...idx.children];const bar=D.createElement('div');bar.className='wf';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter projects');
+ CATS.forEach(([k,l,re])=>{const n=k==='all'?rows.length:rows.filter(r=>re.test(r.querySelector('.d')?.textContent||'')).length;if(!n)return;
+  const b=D.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.innerHTML=`${l}<sup>${n}</sup>`;
+  b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows.forEach(r=>r.classList.toggle('wf-off',k!=='all'&&!re.test(r.querySelector('.d')?.textContent||'')));
+   if(window.ScrollTrigger)ScrollTrigger.refresh();};bar.appendChild(b)});
+ idx.parentNode.insertBefore(bar,idx);
+ return true}
+if(!build()){const t=setInterval(()=>{if(build())clearInterval(t)},300);setTimeout(()=>clearInterval(t),15000)}
+})();
+</script>
 </body>
 </html>
