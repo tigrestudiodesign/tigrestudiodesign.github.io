@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-ts-toggle data-ts-code="CD-10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIGRE CABINA 01 · Computed CMF in an EV interior · Tigre Studio</title>
+<meta name="description" content="TIGRE CABINA 01 by Henry Mauricio Ortega: an original concept EV cockpit, sketched, modelled and dressed in eight computed Texture Lab materials, in three colourways rendered in Substance 3D Stager.">
+<meta property="og:title" content="TIGRE CABINA 01 · Computed CMF in an EV interior">
+<meta property="og:description" content="Sketch → model → CMF map → render. Eight computed materials applied to a concept EV cockpit.">
+<meta property="og:image" content="https://tigrestudio.co/cabina-01/img/r_signal.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css?v=5">
+<script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script>
+<style>
+:root{--pap:#ECE6DA}
+.hero h1{font-size:clamp(60px,11vw,190px);line-height:.86;margin:.2em 0 .1em}
+.hero h1 span{color:var(--hot)}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.hstats div{background:var(--ink);padding:18px}.hstats b{display:block;font:900 clamp(32px,4vw,56px)/1 var(--disp)}
+html[data-theme=light] .hstats div{background:var(--paper)}
+@media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);cursor:zoom-in;overflow:hidden}
+.shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.shot:hover img{transform:scale(1.03)}
+.hero-img{margin-top:36px}
+.cstep{padding:clamp(64px,9vw,140px) 0;border-top:1px solid var(--line)}
+.cstep-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.cstep-h h2{font:900 clamp(40px,7vw,112px)/.9 var(--disp);margin:0}
+.cstep-h .num{color:var(--hot);font-size:14px}
+.cstep p.lede{max-width:64ch}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.g2 figure,.dt{margin:0}.g2 figcaption,.dt figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:8px}
+.cmft{width:100%;border-collapse:collapse;margin-top:30px;font-size:15px}
+.cmft td,.cmft th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmft th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.cmft a{color:var(--hot);white-space:nowrap}
+@media(max-width:800px){.cmft td:nth-child(4),.cmft th:nth-child(4){display:none}}
+.cws{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:900px){.cws{grid-template-columns:1fr}}
+.cwc{margin:0;border:1px solid var(--line);transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s}
+.cwc:hover{transform:translateY(-3px);border-color:var(--hot)}
+.cwc figcaption{padding:14px;display:grid;gap:6px}.cwc b{font:900 20px/1.1 var(--disp);text-transform:uppercase}
+.cwn{color:var(--hot);font-size:12px;letter-spacing:.1em}.mut{opacity:.6}
+.chips{display:inline-flex;gap:4px}.chips i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(127,127,127,.4)}
+.dets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:800px){.dets{grid-template-columns:1fr}}.dt figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:8px}
+.mono{font-family:var(--mono);font-weight:400}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:3vw}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%}
+@media (prefers-reduced-motion:reduce){.shot img,.cwc{transition:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<nav class="nav" aria-label="Cabina 01 sections"><div class="wrap">
+ <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ CABINA 01</span></a>
+ <ul><li><a href="#sketch">Sketch</a></li><li><a href="#model">Model</a></li><li><a href="#cmf">CMF map</a></li><li><a href="#render">Renders</a></li><li><a href="../lattice-textiles/">Materials</a></li><li><a href="//tigrestudio.co/#/materials">Portfolio ↗</a></li></ul>
+</div></nav>
+<div class="stripe"></div>
+<main id="main">
+<header class="hero grid"><div class="wrap">
+ <div class="hero-top"><span class="mono">Concept EV cockpit · computed CMF · 2026</span><span class="mono">Sketch → Python model → PBR → Substance 3D Stager</span></div>
+ <h1>CABINA<span>.</span>01</h1>
+ <p class="tag">WHERE THE MATERIALS LIVE.</p>
+ <p class="lede">A material only makes sense on a part. CABINA 01 is an original concept cockpit (seat, yoke, floating console, instrument beam and door) designed to show where each of my eight Texture Lab materials would go in a real EV interior, and why. I drew it, built it as a named, real-scale model, mapped every part to a recipe and rendered it in three colourways.</p>
+ <div class="hstats"><div><b>66</b><span class="mono">named parts · mm scale</span></div><div><b>8</b><span class="mono">computed materials</span></div><div><b>13</b><span class="mono">part families dressed</span></div><div><b>3</b><span class="mono">colourways · 3 markets</span></div></div>
+ <button class="shot hero-img" type="button" data-full="img/r_signal.webp" aria-label="Enlarge: TIGRE CABINA 01, concept EV interior in the SIGNAL colourway"><img src="img/r_signal.webp" alt="TIGRE CABINA 01, concept EV interior in the SIGNAL colourway" loading="lazy"></button>
+</div></header>
+
+<section class="cstep" id="sketch" aria-labelledby="h1s"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">01</span><h2 id="h1s">SKETCH</h2></div>
+ <p class="lede">Low, wide and lit like a piece of hardware: a hypersquare yoke, three ringed gauges on a floating ice-white beam, a wide pill screen, a floating console and a deep door with a lit line running into the dash. Line views of the package from four points: 3/4 rear, 3/4 front, side and the driver's eye point.</p>
+ <div class="g2">
+  <figure><button class="shot " type="button" data-full="img/sketch_34.webp" aria-label="Enlarge: Line sketch, 3/4 rear view of the driver zone"><img src="img/sketch_34.webp" alt="Line sketch, 3/4 rear view of the driver zone" loading="lazy"></button><figcaption>3/4 rear · driver zone</figcaption></figure>
+  <figure><button class="shot " type="button" data-full="img/sketch_front.webp" aria-label="Enlarge: Line sketch, 3/4 front view of the seating"><img src="img/sketch_front.webp" alt="Line sketch, 3/4 front view of the seating" loading="lazy"></button><figcaption>3/4 front · seating</figcaption></figure>
+  <figure><button class="shot " type="button" data-full="img/sketch_side.webp" aria-label="Enlarge: Line sketch, side package view"><img src="img/sketch_side.webp" alt="Line sketch, side package view" loading="lazy"></button><figcaption>Side · package</figcaption></figure>
+  <figure><button class="shot " type="button" data-full="img/sketch_drv.webp" aria-label="Enlarge: Line sketch from the driver&#x27;s eye point"><img src="img/sketch_drv.webp" alt="Line sketch from the driver&#x27;s eye point" loading="lazy"></button><figcaption>Driver eye point</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="cstep" id="model" aria-labelledby="h2s"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">02</span><h2 id="h2s">MODEL</h2></div>
+ <p class="lede">Built in code at real scale (millimetres), 66 named parts, every one with UVs where 1 unit is 100 mm, so a 3 mm perforation is 3 mm on the seat. Delivered as .3dm with layers (open in Rhino), OBJ and glTF. The dash sweeps back and down into the doors; the yoke, beam and console are separate parts so each can take its own finish.</p>
+ <button class="shot " type="button" data-full="img/clay_front.webp" aria-label="Enlarge: Clay render of the CABINA 01 model, 3/4 front view"><img src="img/clay_front.webp" alt="Clay render of the CABINA 01 model, 3/4 front view" loading="lazy"></button>
+</div></section>
+
+<section class="cstep" id="cmf" aria-labelledby="h3s"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">03</span><h2 id="h3s">CMF MAP</h2></div>
+ <p class="lede">Each recipe goes where its logic does a job: perforation where you sit, knit where you lean, relief where sound or grip passes, grain on the hard plastics. The map is driven by part names, so a new colourway re-dresses the whole cabin at once.</p>
+ <button class="shot " type="button" data-full="img/cmf_map.webp" aria-label="Enlarge: CMF map: the eight Texture Lab materials colour-coded on the cockpit parts"><img src="img/cmf_map.webp" alt="CMF map: the eight Texture Lab materials colour-coded on the cockpit parts" loading="lazy"></button>
+ <table class="cmft"><thead><tr><th>#</th><th>Material</th><th>Part</th><th>Why there</th><th>Recipe</th></tr></thead><tbody><tr><td class="mono">01</td><td><b>Perforated nappa</b></td><td>Seat cushion + back inserts</td><td>Hole size follows the seat's pressure zones and closes near the seams.</td><td class="mono"><a href="../texture-lab/#campo-perforado">recipe →</a></td></tr><tr><td class="mono">02</td><td><b>Woven knit</b></td><td>Seat bolsters</td><td>3D knit with a sine interlace; the wave stays consistent around the bolster radius.</td><td class="mono"><a href="../texture-lab/#onda-tejida">recipe →</a></td></tr><tr><td class="mono">03</td><td><b>Field-line print</b></td><td>Door insert</td><td>Constant-width streamlines printed or raised in TPU: a graphic that follows the door's handle and speaker.</td><td class="mono"><a href="../texture-lab/#lineas-de-campo">recipe →</a></td></tr><tr><td class="mono">04</td><td><b>Voronoi relief</b></td><td>Speaker + console grilles, floor mat</td><td>Relaxed cells, finer where sound passes, coarser on the mat for grip.</td><td class="mono"><a href="../texture-lab/#voronoi-relieve">recipe →</a></td></tr><tr><td class="mono">05</td><td><b>Ripple mould grain</b></td><td>Lower dash, console body</td><td>Used tonal, as a real mould grain: the pattern lives in the relief, not in the colour.</td><td class="mono"><a href="../texture-lab/#ripple-anemona">recipe →</a></td></tr><tr><td class="mono">06</td><td><b>Structure graphic</b></td><td>Seat-back shell</td><td>Rib layout from load paths, printed as the rear-seat graphic.</td><td class="mono"><a href="../texture-lab/#estructura-grafico">recipe →</a></td></tr><tr><td class="mono">07</td><td><b>Graded lattice</b></td><td>Headrests</td><td>A printed lattice foam, denser where the head rests.</td><td class="mono"><a href="../texture-lab/#lattice-gradiente">recipe →</a></td></tr><tr><td class="mono">08</td><td><b>Data textile</b></td><td>Seat centre stripe</td><td>A lap of telemetry woven into the stripe: speed sets colour, braking lifts ribs.</td><td class="mono"><a href="../texture-lab/#datos-textil">recipe →</a></td></tr></tbody></table>
+</div></section>
+
+<section class="cstep" id="render" aria-labelledby="h4s"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">04</span><h2 id="h4s">RENDERS</h2></div>
+ <p class="lede">The same cabin in three colourways, each with its own trim metal and light colour, ray traced in Substance 3D Stager. The screen and gauges carry an original UI whose map is drawn with the field-line recipe.</p>
+ <div class="cws"><figure class="cwc"><button class="shot " type="button" data-full="img/r_signal.webp" aria-label="Enlarge: TIGRE CABINA 01 interior in the SIGNAL colourway, rendered in Substance 3D Stager"><img src="img/r_signal.webp" alt="TIGRE CABINA 01 interior in the SIGNAL colourway, rendered in Substance 3D Stager" loading="lazy"></button>
+<figcaption><span class="cwn mono">SIGNAL</span><span class="chips"><i style="background:#FF5A1F" title="#FF5A1F"></i><i style="background:#FFB000" title="#FFB000"></i><i style="background:#2E2E32" title="#2E2E32"></i><i style="background:#121214" title="#121214"></i></span><b>Tigre orange · signal yellow · graphite</b><span class="mono mut">Performance / motorsport</span></figcaption></figure><figure class="cwc"><button class="shot " type="button" data-full="img/r_glacier.webp" aria-label="Enlarge: TIGRE CABINA 01 interior in the GLACIER colourway, rendered in Substance 3D Stager"><img src="img/r_glacier.webp" alt="TIGRE CABINA 01 interior in the GLACIER colourway, rendered in Substance 3D Stager" loading="lazy"></button>
+<figcaption><span class="cwn mono">GLACIER</span><span class="chips"><i style="background:#E9EDF0" title="#E9EDF0"></i><i style="background:#8FD3EE" title="#8FD3EE"></i><i style="background:#56616B" title="#56616B"></i><i style="background:#1B2127" title="#1B2127"></i></span><b>Frost white · ice blue · titanium</b><span class="mono mut">EV interior / clean tech</span></figcaption></figure><figure class="cwc"><button class="shot " type="button" data-full="img/r_oxide.webp" aria-label="Enlarge: TIGRE CABINA 01 interior in the OXIDE colourway, rendered in Substance 3D Stager"><img src="img/r_oxide.webp" alt="TIGRE CABINA 01 interior in the OXIDE colourway, rendered in Substance 3D Stager" loading="lazy"></button>
+<figcaption><span class="cwn mono">OXIDE</span><span class="chips"><i style="background:#7B1E2C" title="#7B1E2C"></i><i style="background:#C58C4B" title="#C58C4B"></i><i style="background:#3B3431" title="#3B3431"></i><i style="background:#15100E" title="#15100E"></i></span><b>Oxblood · bronze · umber</b><span class="mono mut">Premium / heritage</span></figcaption></figure></div>
+ <div class="dets"><figure class="dt"><button class="shot " type="button" data-full="img/d_seat.webp" aria-label="Enlarge: Detail, SIGNAL colourway: Seat · perforated insert, knit bolster, data stripe, field-line door"><img src="img/d_seat.webp" alt="Detail, SIGNAL colourway: Seat · perforated insert, knit bolster, data stripe, field-line door" loading="lazy"></button><figcaption class="mono">Seat · perforated insert, knit bolster, data stripe, field-line door</figcaption></figure></div>
+</div></section>
+
+<section class="sec" aria-labelledby="hpipe"><div class="wrap">
+ <h2 id="hpipe" class="sec-h">THE PIPELINE</h2>
+ <div class="chain"><div><span class="mono">01</span><b>Sketch</b><span class="mono">Package and character lines</span></div><div><span class="mono">02</span><b>Model</b><span class="mono">66 named parts, mm, .3dm / OBJ / glTF</span></div><div><span class="mono">03</span><b>Map</b><span class="mono">Part names → Texture Lab recipes</span></div><div><span class="mono">04</span><b>Material</b><span class="mono">Tileable PBR sets at true scale</span></div><div><span class="mono">05</span><b>Render</b><span class="mono">Substance 3D Stager, ray traced</span></div></div>
+ <p class="mono" style="margin-top:28px"><a href="../lattice-textiles/" style="color:var(--hot)">See the eight materials as samples →</a> &nbsp; <a href="../texture-lab/" style="color:var(--hot)">The Grasshopper recipes →</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>CABINA 01</h3><p class="mono" style="margin-top:10px">Original concept design. Model, materials and renders by me, December 2026.</p></div><a class="btn hot" href="//tigrestudio.co/hire/#cm">Hire me for CMF</a></div></footer>
+<div class="lb" id="lb2" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lb2i" alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb2'),im=document.getElementById('lb2i');
+document.querySelectorAll('.shot').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.full;im.alt=(b.querySelector('img')||{}).alt||'';lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});})();
+</script>
+<script src="/tl/layer.js?v=25" defer></script>
+</body>
+</html>
