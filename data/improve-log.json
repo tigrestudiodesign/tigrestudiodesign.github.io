@@ -1248,5 +1248,16 @@
    "twisted-lamp/img/",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "textile-park",
+  "change": "New \"The park, in the sun\" section: two Blender Cycles renders of the Rhino geometry as a real playground, a short note on how the images are made, new home image.",
+  "files": [
+   "textile-park/index.html",
+   "textile-park/img/",
+   "img/sel__textile-park.webp",
+   "index.html"
+  ]
  }
 ]
