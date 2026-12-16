@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-ts-toggle data-ts-code="FW-12">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRBIS TR-01 · From digital pattern to textured mold · Tigre Studio</title>
+<meta name="description" content="IRBIS TR-01 by Henry Mauricio Ortega: a trainer engineered end to end in Rhino and Python — last flattening, Frank Jones pattern, computed textures, flat emboss plates and a 3-part heat-and-chill upper mold.">
+<meta property="og:title" content="IRBIS TR-01 · From digital pattern to textured mold">
+<meta property="og:description" content="Last → mean forme → pattern → textures → emboss plates → 3D mold → shoe.">
+<meta property="og:image" content="https://tigrestudio.co/irbis/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css?v=5">
+<script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script>
+<style>:root{--pap:#ECE6DA}
+.hero h1{font-size:clamp(60px,11vw,190px);line-height:.86;margin:.2em 0 .1em}
+.hero h1 span{color:var(--hot)}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.hstats div{background:var(--ink);padding:18px}.hstats b{display:block;font:900 clamp(32px,4vw,56px)/1 var(--disp)}
+html[data-theme=light] .hstats div{background:var(--paper)}
+@media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);cursor:zoom-in;overflow:hidden}
+.shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.shot:hover img{transform:scale(1.03)}
+.hero-img{margin-top:36px}
+.cstep{padding:clamp(64px,9vw,140px) 0;border-top:1px solid var(--line)}
+.cstep-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.cstep-h h2{font:900 clamp(40px,7vw,112px)/.9 var(--disp);margin:0}
+.cstep-h .num{color:var(--hot);font-size:14px}
+.cstep p.lede{max-width:64ch}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.g2 figure,.dt{margin:0}.g2 figcaption,.dt figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:8px}
+.cmft{width:100%;border-collapse:collapse;margin-top:30px;font-size:15px}
+.cmft td,.cmft th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmft th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.cmft a{color:var(--hot);white-space:nowrap}
+@media(max-width:800px){.cmft td:nth-child(4),.cmft th:nth-child(4){display:none}}
+.cws{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:900px){.cws{grid-template-columns:1fr}}
+.cwc{margin:0;border:1px solid var(--line);transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s}
+.cwc:hover{transform:translateY(-3px);border-color:var(--hot)}
+.cwc figcaption{padding:14px;display:grid;gap:6px}.cwc b{font:900 20px/1.1 var(--disp);text-transform:uppercase}
+.cwn{color:var(--hot);font-size:12px;letter-spacing:.1em}.mut{opacity:.6}
+.chips{display:inline-flex;gap:4px}.chips i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(127,127,127,.4)}
+.dets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:800px){.dets{grid-template-columns:1fr}}.dt figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:8px}
+.mono{font-family:var(--mono);font-weight:400}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:3vw}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%}
+@media (prefers-reduced-motion:reduce){.shot img,.cwc{transition:none}}
+
+.hotlink{color:var(--hot)}
+.cstep figure{margin:0}.cstep figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:8px}
+.cstep>.wrap>.shot{margin-top:22px}
+</style>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<nav class="nav" aria-label="IRBIS sections"><div class="wrap">
+ <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ IRBIS TR-01</span></a>
+ <ul><li><a href="#last">Last</a></li><li><a href="#pattern">Pattern</a></li><li><a href="#texture">Texture</a></li><li><a href="#plates">Plates</a></li><li><a href="#mold">Mold</a></li><li><a href="#shoe">Shoe</a></li><li><a href="//tigrestudio.co/#/footwear">Portfolio ↗</a></li></ul>
+</div></nav>
+<div class="stripe"></div>
+<main id="main">
+<header class="hero grid"><div class="wrap">
+ <div class="hero-top"><span class="mono">Trainer · pattern + tooling engineering · 2026</span><span class="mono">Last → pattern → texture → plates → mold → shoe</span></div>
+ <h1>IRBIS<span>.</span>TR-01</h1>
+ <p class="tag">FROM DIGITAL PATTERN TO TEXTURED MOLD.</p>
+ <p class="lede">One shoe, engineered the whole way through. I flattened the PANTERA last into its inside and outside formes, drew a Frank Jones trainer standard on the mean forme, cut seven parts with real allowances, put them back on the last, and gave each one a texture recipe from my computational design archive. Then I designed the tooling that makes those textures: flat emboss plates for the cut parts and a heat-and-chill mold for the lasted upper. The snow leopard (<i>Panthera uncia</i>, the irbis) is family to the tiger and the panther, and its rosettes are the hero texture.</p>
+ <div class="hstats"><div><b>7</b><span class="mono">pattern parts · 1:1</span></div><div><b>7</b><span class="mono">texture recipes</span></div><div><b>7</b><span class="mono">flat emboss plates</span></div><div><b>3</b><span class="mono">part upper mold</span></div></div>
+ <button class="shot hero-img" type="button" data-full="img/hero.webp" aria-label="Enlarge: IRBIS TR-01 trainer, lateral 3/4 view, rendered in Substance 3D Stager"><img src="img/hero.webp" alt="IRBIS TR-01 trainer, lateral 3/4 view, rendered in Substance 3D Stager" loading="lazy"></button>
+</div></header>
+<section class="cstep" id="last" aria-labelledby="hlast"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">01</span><h2 id="hlast">LAST + FORMES</h2></div>
+ <p class="lede">The last is PANTERA, my 287.5 mm left last. I split it along the centre line, cut away the bottom and the cone top, and flattened each half with a least-squares conformal map (LSCM). Stretch stays within −7% / +4%. The two flat halves are matched at the heel, the cone and stations along the length, then averaged into the mean forme: the digital version of taping the last and peeling the shell, the way Frank Jones teaches it.</p><div class="g2"><figure><button class="shot " type="button" data-full="img/f_flatten.webp" aria-label="Enlarge: Inside and outside formes from the flattened last and their mean forme"><img src="img/f_flatten.webp" alt="Inside and outside formes from the flattened last and their mean forme" loading="lazy"></button><figcaption>Inside, outside and mean forme</figcaption></figure><figure><button class="shot " type="button" data-full="img/pieces_top.webp" aria-label="Enlarge: The seven parts mapped back onto the last, seen from above"><img src="img/pieces_top.webp" alt="The seven parts mapped back onto the last, seen from above" loading="lazy"></button><figcaption>Parts back on the last · top</figcaption></figure></div></div></section>
+<section class="cstep" id="pattern" aria-labelledby="hpattern"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">02</span><h2 id="hpattern">PATTERN</h2></div>
+ <p class="lede">On the mean forme I drew a classic trainer standard: back height 68 mm, ankle dip, lace edge 6 mm off the centre, throat point 128 mm from the toe, toe cap, vamp line, heel counter, eyestay and collar. Polygonizing the lines gives the net parts; allowances follow the rules (15 mm lasting, 8 mm under-lap, 4 mm fold). The vamp and toe cap are mirrored on their fitted fold line to cut as one piece.</p><div class="g2"><figure><button class="shot " type="button" data-full="img/f_standard.webp" aria-label="Enlarge: Trainer standard lines drawn on the mean forme"><img src="img/f_standard.webp" alt="Trainer standard lines drawn on the mean forme" loading="lazy"></button><figcaption>Standard on the mean forme</figcaption></figure><figure><button class="shot " type="button" data-full="img/f_net.webp" aria-label="Enlarge: Seven net parts of the trainer"><img src="img/f_net.webp" alt="Seven net parts of the trainer" loading="lazy"></button><figcaption>Net parts</figcaption></figure></div><button class="shot " type="button" data-full="img/f_sheet.webp" aria-label="Enlarge: Parts at size 1:1, A0 sheet with cut lines, stitch lines and specs"><img src="img/f_sheet.webp" alt="Parts at size 1:1, A0 sheet with cut lines, stitch lines and specs" loading="lazy"></button><p class="mono" style="margin-top:14px"><a class="hotlink" href="files/IRBIS_TR-01_Pattern_1to1_A0.pdf">Download the 1:1 pattern (PDF, A0) →</a></p></div></section>
+<section class="cstep" id="texture" aria-labelledby="htexture"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">03</span><h2 id="htexture">TEXTURE</h2></div>
+ <p class="lede">Each part gets the recipe whose logic fits it, from the exercises in my archive: waves on the toe cap, irbis rosettes on the vamp, rosettes graded by an attractor on the quarter (smaller near the heel), a woven tape on the eyestay, a ripple on the counter, fine Voronoi on the collar and a halftone on the tongue. Textures stop 1.2 mm inside every stitch line. On the 3D upper they are mapped without distortion, so what you see is what a 3D mold would press.</p><button class="shot " type="button" data-full="img/f_textures.webp" aria-label="Enlarge: Seven texture swatches with their source recipes"><img src="img/f_textures.webp" alt="Seven texture swatches with their source recipes" loading="lazy"></button><div class="g2"><figure><button class="shot " type="button" data-full="img/upper_on_last.webp" aria-label="Enlarge: Textured upper on the PANTERA last"><img src="img/upper_on_last.webp" alt="Textured upper on the PANTERA last" loading="lazy"></button><figcaption>Textured upper on the last</figcaption></figure><figure><button class="shot " type="button" data-full="img/shoe_detail.webp" aria-label="Enlarge: Close-up of the toe cap waves, vamp rosettes and woven eyestay"><img src="img/shoe_detail.webp" alt="Close-up of the toe cap waves, vamp rosettes and woven eyestay" loading="lazy"></button><figcaption>Detail · Substance 3D Stager</figcaption></figure></div><table class="cmft"><thead><tr><th>Code</th><th>Part</th><th>Material</th><th>Texture</th><th>Depth</th><th>Cut</th></tr></thead><tbody><tr><td class="mono">IR-01-01</td><td><b>TOE CAP</b></td><td>PU microfibre 1.2 mm</td><td>WAVE</td><td class="mono">0.45 mm</td><td class="mono">1</td></tr><tr><td class="mono">IR-01-02</td><td><b>VAMP</b></td><td>PU nubuck 1.2 mm</td><td>IRBIS ROSETTE</td><td class="mono">0.55 mm</td><td class="mono">1</td></tr><tr><td class="mono">IR-01-03</td><td><b>QUARTER</b></td><td>PU microfibre 1.2 mm</td><td>IRBIS ROSETTE · graded</td><td class="mono">0.55 mm</td><td class="mono">2 · pair</td></tr><tr><td class="mono">IR-01-04</td><td><b>EYESTAY</b></td><td>TPU laminate 0.8 mm</td><td>WEAVE</td><td class="mono">0.35 mm</td><td class="mono">2 · pair</td></tr><tr><td class="mono">IR-01-05</td><td><b>HEEL COUNTER</b></td><td>TPU 0.8 mm</td><td>RIPPLE</td><td class="mono">0.50 mm</td><td class="mono">2 · pair</td></tr><tr><td class="mono">IR-01-06</td><td><b>COLLAR</b></td><td>PU leather 1.0 mm</td><td>VORONOI FINE</td><td class="mono">0.35 mm</td><td class="mono">2 · pair</td></tr><tr><td class="mono">IR-01-07</td><td><b>TONGUE</b></td><td>PU leather 1.0 mm</td><td>HALFTONE</td><td class="mono">0.35 mm</td><td class="mono">1</td></tr></tbody></table></div></section>
+<section class="cstep" id="plates" aria-labelledby="hplates"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">04</span><h2 id="hplates">FLAT EMBOSS PLATES</h2></div>
+ <p class="lede">For flat embossing (before stitching), each cut part gets an aluminium plate: 10 mm base, the texture raised 0.35–0.55 mm only inside the net, a 0.25 mm marking rib on the stitch line, a scribed cut line, two registration pins in the allowance and four mounting bolts. The text on the plate carries the part code and its recipe.</p><button class="shot " type="button" data-full="img/plates.webp" aria-label="Enlarge: The seven flat emboss plates, aluminium, texture raised inside the net"><img src="img/plates.webp" alt="The seven flat emboss plates, aluminium, texture raised inside the net" loading="lazy"></button><div class="g2"><figure><button class="shot " type="button" data-full="img/plate_vamp.webp" aria-label="Enlarge: Vamp plate close-up: irbis rosettes, marking rib, registration pins"><img src="img/plate_vamp.webp" alt="Vamp plate close-up: irbis rosettes, marking rib, registration pins" loading="lazy"></button><figcaption>Vamp plate · IR-01-02</figcaption></figure><figure><button class="shot " type="button" data-full="img/plates_sheet.webp" aria-label="Enlarge: Relief maps of the seven emboss plates"><img src="img/plates_sheet.webp" alt="Relief maps of the seven emboss plates" loading="lazy"></button><figcaption>Relief maps · all seven</figcaption></figure></div></div></section>
+<section class="cstep" id="mold" aria-labelledby="hmold"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">05</span><h2 id="hmold">3D MOLD</h2></div>
+ <p class="lede">For texture pressed on the lasted upper (heat, then chill), the forefoot needs a mold around the last. My first version was two side halves pulling sideways. I checked it against the textured surface: 34% of the forefoot texture sat in undercut, mostly on top of the toe box, where the surface faces up and a side pull can’t reach. Version 2 adds a top core that pulls up, with the two side slides meeting it on a shelf placed where the draft drops below 35°. Undercut falls to 13%. The core carries cartridge-heater and chill-water bores; guide pins align the three parts on the steel mold last.</p><button class="shot " type="button" data-full="img/mold.webp" aria-label="Enlarge: Three-part forefoot mold laid open: lateral slide, top core, steel last with the molded upper, medial slide"><img src="img/mold.webp" alt="Three-part forefoot mold laid open: lateral slide, top core, steel last with the molded upper, medial slide" loading="lazy"></button><div class="g2"><figure><button class="shot " type="button" data-full="img/undercut.webp" aria-label="Enlarge: Undercut check of the two-part mold: green reachable, red undercut"><img src="img/undercut.webp" alt="Undercut check of the two-part mold: green reachable, red undercut" loading="lazy"></button><figcaption>V1 check · red = undercut ({v1}%)</figcaption></figure><figure><button class="shot " type="button" data-full="img/mold_v1.webp" aria-label="Enlarge: First version: two-part side-pull mold"><img src="img/mold_v1.webp" alt="First version: two-part side-pull mold" loading="lazy"></button><figcaption>V1 · two side halves</figcaption></figure></div><div class="g2"><figure><button class="shot " type="button" data-full="img/mold_core.webp" aria-label="Enlarge: Top core cavity: the toe-cap waves, vamp rosettes and eyestay weave cut in negative"><img src="img/mold_core.webp" alt="Top core cavity: the toe-cap waves, vamp rosettes and eyestay weave cut in negative" loading="lazy"></button><figcaption>Top core cavity · textures in negative</figcaption></figure><figure><button class="shot " type="button" data-full="img/mold_exploded.webp" aria-label="Enlarge: Mold v2 exploded around the steel last"><img src="img/mold_exploded.webp" alt="Mold v2 exploded around the steel last" loading="lazy"></button><figcaption>V2 · top core + two slides, exploded</figcaption></figure></div></div></section>
+<section class="cstep" id="shoe" aria-labelledby="hshoe"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">06</span><h2 id="hshoe">THE SHOE</h2></div>
+ <p class="lede">The parts lasted onto PANTERA, with a cupsole, eyelets, laces and a padded collar. Colour stays quiet (chalk, graphite and one hot eyestay), so the relief tells the story.</p><div class="g2"><figure><button class="shot " type="button" data-full="img/hero.webp" aria-label="Enlarge: IRBIS TR-01 lateral view"><img src="img/hero.webp" alt="IRBIS TR-01 lateral view" loading="lazy"></button><figcaption>Lateral 3/4</figcaption></figure><figure><button class="shot " type="button" data-full="img/shoe_medial.webp" aria-label="Enlarge: IRBIS TR-01 medial view"><img src="img/shoe_medial.webp" alt="IRBIS TR-01 medial view" loading="lazy"></button><figcaption>Medial 3/4</figcaption></figure></div></div></section>
+<section class="sec" aria-labelledby="hpipe"><div class="wrap">
+ <h2 id="hpipe" class="sec-h">THE PIPELINE</h2>
+ <div class="chain"><div><span class="mono">01</span><b>Flatten</b><span class="mono">LSCM halves → mean forme</span></div><div><span class="mono">02</span><b>Pattern</b><span class="mono">Standard → net → allowances</span></div><div><span class="mono">03</span><b>Map</b><span class="mono">Parts back on the last</span></div><div><span class="mono">04</span><b>Texture</b><span class="mono">Archive recipes per part</span></div><div><span class="mono">05</span><b>Tooling</b><span class="mono">Plates + 3-part mold, undercut check</span></div><div><span class="mono">06</span><b>Render</b><span class="mono">Substance 3D Stager</span></div></div>
+ <p class="mono" style="margin-top:28px">Built in Python on Rhino geometry (rhino3dm, libigl, Manifold), delivered as organised .3dm files, glTF and 1:1 PDF. &nbsp; <a class="hotlink" href="../texture-lab/">The texture recipes →</a> &nbsp; <a class="hotlink" href="../pantera/">The PANTERA last →</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>IRBIS TR-01</h3><p class="mono" style="margin-top:10px">Original design and engineering by me, December 2026. Pattern method after Frank Jones.</p></div><a class="btn hot" href="//tigrestudio.co/hire/">Hire me</a></div></footer>
+<div class="lb" id="lb2" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lb2i" alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb2'),im=document.getElementById('lb2i');
+document.querySelectorAll('.shot').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.full;im.alt=(b.querySelector('img')||{}).alt||'';lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});})();
+</script>
+<script src="/tl/layer.js?v=25" defer></script>
+</body></html>
