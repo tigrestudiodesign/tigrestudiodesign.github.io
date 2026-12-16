@@ -44,7 +44,8 @@
 
   function go() {
     /* ---------- 2 · masked headings ---------- */
-    d.querySelectorAll('h2.tl-rv:not(.tl-in)').forEach(function (h) { if (parseFloat(getComputedStyle(h).fontSize) >= 28) { h.classList.add('td-mask'); h.addEventListener('transitionend', function f(e) { if (/mask-position/.test(e.propertyName) && h.classList.contains('tl-in')) { h.classList.add('td-done'); h.removeEventListener('transitionend', f); } }); } });
+    // off (2026-12-16): Henry saw the heading curtain as flicker; headings keep layer.js's plain fade
+    if (0) d.querySelectorAll('h2.tl-rv:not(.tl-in)').forEach(function (h) { if (parseFloat(getComputedStyle(h).fontSize) >= 28) { h.classList.add('td-mask'); h.addEventListener('transitionend', function f(e) { if (/mask-position/.test(e.propertyName) && h.classList.contains('tl-in')) { h.classList.add('td-done'); h.removeEventListener('transitionend', f); } }); } });
 
     /* ---------- 3 · scroll-driven cover images ---------- */
     if (!RM && W.CSS && CSS.supports('animation-timeline:view()')) {
