@@ -1291,5 +1291,16 @@
    "img/sel__lattice-textiles.webp",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "maccrystal",
+  "change": "New printed-look section: two Blender Cycles renders of the baked lattice meshes (Kelvin and dual foam pair, macro), a note on how the images are made, new home image.",
+  "files": [
+   "maccrystal/index.html",
+   "maccrystal/img/",
+   "img/sel__maccrystal.webp",
+   "index.html"
+  ]
  }
 ]
