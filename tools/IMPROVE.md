@@ -28,6 +28,7 @@ Live: https://tigrestudio.co/ · Mirror: claude.ai artifact `847d3d62-0b4d-4884-
 - After adding or changing a page's images, run `python3 tools/image_map.py` first (about 25 min) so the new page gets its own bundle.
 - New images: webp, at most 2560 px on the long side for photos/renders, under 1.5 MB. Keep masters (PNG renders, originals) in Google Drive, never in this repo.
 - Before every push: `python3 tools/size_report.py /home/claude/out/art2` must say "All within budget."
+  Site budget: 700 MB (Henry, Dec 17 2026; it was our own 500 MB). GitHub Pages itself stops at 1 GB for the published site, 100 MiB for one file.
 
 ## CMF priority (Nov 2026)
 - Every CMF page uses the same spec language: house `table.tbl`, `cmfChip(hex)` for colour (hex + CIELAB D65 computed live by `hexLab`), gloss in GU at 60° labelled as design targets, and a "becomes / typical zone" column.
