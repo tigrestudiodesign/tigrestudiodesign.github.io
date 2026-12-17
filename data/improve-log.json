@@ -1313,5 +1313,15 @@
    "img/kp__night.webp",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "sy-5000",
+  "change": "Colourway picker repaired: since Dec 10 the clay/final wipe script also grabbed the picker's buttons (both use data-cw) and replaced them with empty wipe panels. The script now mounts only on blocks that carry both images, so PAPER, INK, TIGRE and SAGE switch the render and the colour spec again. New tools/gate.py compares every change with the live site before it ships.",
+  "files": [
+   "system/clay-wipe.js",
+   "tools/gate.py",
+   "tools/IMPROVE.md"
+  ]
  }
 ]

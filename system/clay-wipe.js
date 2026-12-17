@@ -1,6 +1,7 @@
 /* TIGRE · CLAY / FINAL wipe.
    Drop <div data-cw="eyebrow" data-a="img/clay.webp" data-b="img/final.webp" data-specs="K:V|K:V"></div>
    into any page that loads this file. Both images must come from the same camera (same size).
+   Needs data-a and data-b: pages also use data-cw on colourway buttons, which must stay untouched.
    Mounts itself, also into views a hash router renders later. Used by / (#/work/arepa-ai) and /full/#arepa-ai. */
 (function(){
 if(window.TigreCW)return;
@@ -50,7 +51,7 @@ function mount(host){if(!host||host.dataset.cwOn)return;host.dataset.cwOn='1';
  if(!RM&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
   var t0=performance.now(),D=2600;(function f(t){if(touched)return;var k=Math.min(1,(t-t0)/D),v=50+34*Math.sin(k*Math.PI*2)*(1-k*.25)*(k<1?1:0);set(v);r.value=Math.round(v);if(k<1)requestAnimationFrame(f);else{set(50);r.value=50}})(t0)},{threshold:.5});io.observe(fig)}
 }
-function scan(){var l=document.querySelectorAll('[data-cw]:not([data-cw-on])');for(var i=0;i<l.length;i++)mount(l[i])}
+function scan(){var l=document.querySelectorAll('div[data-cw][data-a][data-b]:not([data-cw-on])');for(var i=0;i<l.length;i++)mount(l[i])}
 window.TigreCW={scan:scan};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true});

@@ -39,3 +39,10 @@ Henry runs `tools/local-ai/tigre_local_review.py` on his Mac mini (Ollama, qwen3
 
 ## LIVE ADDRESS (Henry, Dec 12 2026)
 The site is served at https://tigrestudio.co (Cloudflare DNS -> GitHub Pages). The file `CNAME` at the repo root holds `tigrestudio.co`: never delete, rename or empty it, or the live address breaks. Every push to `main` deploys to tigrestudio.co automatically; tigrestudio.co redirects there.
+
+## Release gate (Dec 16 2026)
+Before any push that changes a page:
+1. Restore point: `git fetch --depth=50 origin main && git push origin origin/main:refs/heads/backup/before-latest` (fast-forward only, never force). Dated copies live on `backup/YYYY-MM-DD` branches. Tags cannot be pushed from the cloud workspace; branches can.
+2. `python3 tools/gate.py "<route>" ["<route>" ...] --out DIR` must print `GATE: PASS`. It opens the live version and the new one side by side at 1440 and 390 and fails on a missing restore point, deleted files, lost text or images, new JS errors, failed requests, broken images or sideways scroll. It also saves before/after screenshots for the visual check.
+3. When a shared file changes (`system/`, `mood/`, shared CSS or JS), pass every page that uses it: one attribute name used by two scripts broke the SY-5000 picker for six days with no error anywhere.
+4. To undo a release: `git revert` the commit and push. Never reset or force-push main, never squash its history.
