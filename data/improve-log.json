@@ -1280,5 +1280,16 @@
    "img/sel__pantera.webp",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "lattice-textiles",
+  "change": "New UP CLOSE section: a sample table with six materials in three colourways and three macro renders in Blender Cycles from the recipe meshes, a note on how the images are made, new home images.",
+  "files": [
+   "lattice-textiles/index.html",
+   "lattice-textiles/img/",
+   "img/sel__lattice-textiles.webp",
+   "index.html"
+  ]
  }
 ]
