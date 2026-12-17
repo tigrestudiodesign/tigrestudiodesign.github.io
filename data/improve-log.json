@@ -1302,5 +1302,16 @@
    "img/sel__maccrystal.webp",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "parametric-keypad",
+  "change": "Keypad re-rendered from the Rhino solids in Blender Cycles: new hero and Night finish, a note on how the images are made.",
+  "files": [
+   "full/index.html",
+   "img/kp__real.webp",
+   "img/kp__night.webp",
+   "index.html"
+  ]
  }
 ]
