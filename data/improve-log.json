@@ -1259,5 +1259,15 @@
    "img/sel__textile-park.webp",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "irbis",
+  "change": "Shoe and mold re-rendered in Blender Cycles from the project meshes with real materials. Rosettes now carry a second dye, seams are edge-bound, three colourways (SNOW, NIGHT, EMBER) with reasoning, new close-ups, aluminium mold shots, a note on how the images are made. Renderer credit updated from Stager.",
+  "files": [
+   "irbis/index.html",
+   "irbis/img/",
+   "index.html"
+  ]
  }
 ]
