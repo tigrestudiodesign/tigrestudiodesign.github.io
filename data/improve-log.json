@@ -1269,5 +1269,16 @@
    "irbis/img/",
    "index.html"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "project": "pantera",
+  "change": "New THE BOOT, BUILT section: the V2 pattern put back on the last as a finished boot, four Blender Cycles renders in two colourways, a note on how it is made, new home image.",
+  "files": [
+   "pantera/index.html",
+   "pantera/img/",
+   "img/sel__pantera.webp",
+   "index.html"
+  ]
  }
 ]
