@@ -1323,5 +1323,17 @@
    "tools/gate.py",
    "tools/IMPROVE.md"
   ]
+ },
+ {
+  "date": "2026-12-17",
+  "project": "parametric-keypad / sy-5000 / hestia / knit-nodes / arepa-ai / world-logos-3d",
+  "change": "Product first on six case studies: a shared header (pfHead) puts the render beside the title on desktop and under it on phones. SY-5000 opens with a new Blender render of the HW-01 box in the Tigre colourway; HESTIA opens with the full figure and its reveal image moved into The Launch Set. The role line on every case study now reads Industrial & CMF designer, consumer products.",
+  "files": [
+   "full/index.html",
+   "img/sy__hero_tigre.webp",
+   "img/kp__real_phone.webp",
+   "tools/sy5000_hw_render.py",
+   "tools/image_map.json"
+  ]
  }
 ]

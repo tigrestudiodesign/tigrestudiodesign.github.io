@@ -4,6 +4,8 @@ four 10 kOhm pots under knurled knobs, MODE button, piezo and LED. Every part is
 pin list as the wiring sheet; the Uno is drawn at its real 68.6 x 53.4 mm footprint.
 usage: python3 tools/sy5000_hw_render.py <hero|exploded|top|macro> <out.png> [res_x] [res_y] [spp]
 env WAY=paper|ink|tigre|sage picks the colourway (body colours change; the knob/C-key function code never does).
+env LENS / FSTOP / VIEW / EXPO (optional) adjust the hero camera and colour transform. The page opener is
+    WAY=tigre LENS=64 FSTOP=14 VIEW=Standard EXPO=-1.1 ... hero img 2000 1500  (4:3, so phones show the whole box)
 """
 import sys, math, os
 import bpy, bmesh
@@ -212,10 +214,11 @@ area('rim', (0.25, 0.35, 0.2), (0, 0, 0.02), 0.2, 3.5, '#FFD8B0')
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 6; sc.render.resolution_x = RX; sc.render.resolution_y = RY
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -0.55
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXPO', -0.55))
+if os.environ.get('VIEW'): sc.view_settings.look = 'None'; sc.view_settings.view_transform = os.environ['VIEW']
 
 if SHOT == 'hero':
-    cam((0.19, -0.29, 0.2), (0.004, -0.004, 0.012), 70, fstop=6.3)
+    cam((0.19, -0.29, 0.2), (0.004, -0.004, 0.012), float(os.environ.get('LENS', 70)), fstop=float(os.environ.get('FSTOP', 6.3)))
 if SHOT == 'exploded':
     cam((0.25, -0.33, 0.44), (0.004, 0.004, 0.05), 56)
 if SHOT == 'macro':

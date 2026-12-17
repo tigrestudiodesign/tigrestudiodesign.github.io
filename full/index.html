@@ -492,6 +492,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .facts dd{margin:4px 0 0;font-weight:700;font-size:18px;line-height:1.15}
 @media (max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .heroimg{display:block;width:100%;max-width:100%}
+/* ---------- product-first case header (pfHead) ---------- */
+.pf{display:grid;gap:0 clamp(24px,3vw,48px);grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"t m" "b m" "f f";grid-template-rows:auto 1fr auto;padding-block:8px 40px}
+.pf.pf-tall{grid-template-columns:minmax(0,8fr) minmax(0,6fr);grid-template-areas:"t m" "b m" "f m";grid-template-rows:auto 1fr auto}
+.pf-t{grid-area:t;container-type:inline-size}.pf-b{grid-area:b;align-self:end}.pf-m{grid-area:m}.pf>.facts{grid-area:f;margin-top:28px}
+.wrap.case.pf h1{font-size:clamp(40px,calc(100cqi/(var(--pf-w)*.74)),104px);margin:0 0 24px}
+.pf .meta{font-size:22px;padding-bottom:14px}.pf .note{font-size:18px;line-height:1.32;max-width:52ch;margin-top:16px}
+.pf-m{margin:0;align-self:start;min-width:0}.pf-m>div{overflow:hidden;border-top-right-radius:64px;background:#151517;aspect-ratio:var(--pf-ar,3/2)}
+.pf-tall .pf-m>div{aspect-ratio:auto;height:clamp(540px,calc(100svh - 150px),800px)}
+.pf-m img{width:100%;height:100%;object-fit:cover}.pf-m img.pf-p{display:none}
+.pf-m figcaption{color:#A9A59C;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}
+.pf-m figcaption::before{content:"";display:inline-block;width:8px;height:8px;background:#FF5A1F;margin:0 8px 0 0}
+.pf-tall .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+@media(max-width:999px){.pf,.pf.pf-tall{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "b" "f";grid-template-rows:none}
+ .pf-b{margin-top:18px}.pf-m{margin-inline:-16px}.pf-m>div,.pf-tall .pf-m>div{border-radius:0;height:auto;aspect-ratio:var(--pf-ar,3/2)}.pf-tall .pf-m{margin-inline:0}.pf-tall .pf-m>div{aspect-ratio:4/5;height:68svh;max-width:100%}
+ .pf-m figcaption{padding:10px 16px 0}.wrap.case.pf h1{font-size:clamp(34px,calc(100cqi/(var(--pf-w)*.74)),72px);margin-bottom:16px}}
+@media(max-width:640px){.pf-m>div{aspect-ratio:var(--pf-pa,13/10)}.pf-tall .pf-m{margin-inline:-16px}.pf-tall .pf-m>div{aspect-ratio:9/10;height:auto}.pf-tall .pf-m img{object-position:50% 68%}.pf{padding-top:4px}.pf .num{margin-bottom:10px}.pf .meta{font-size:20px}.pf-m img.pf-d{display:none}.pf-m img.pf-p{display:block;object-fit:contain}
+ .band:has(+main .pf) .rh{grid-template-columns:1fr auto auto;gap:8px;font-size:10px;letter-spacing:.01em}.band:has(+main .pf) .rh a,.band:has(+main .pf) .rh span{white-space:nowrap}}
 .hero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start;padding-bottom:56px}
 .hero-split .media img{height:auto}
 @media (max-width:900px){.hero-split{grid-template-columns:1fr}}
@@ -1729,7 +1746,7 @@ a:focus-visible{outline-color:var(--or)}
 .nt-ways3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.nt-ways3 figure{margin:0}.nt-ways3 img{display:block;width:100%;height:auto}
 @media (max-width:900px){.nt-mac{grid-template-columns:1fr}.nt-mac figure,.nt-mac figure:nth-child(4),.nt-mac figure:nth-child(5){grid-column:auto}.nt-ways3{grid-template-columns:1fr}}
 /* v56: HESTIA launch set */
-.hs-launch{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:20px;margin-top:24px}.hs-launch figure{margin:0}.hs-launch .hs-l1{grid-row:span 2}.hs-launch img{display:block;width:100%;height:auto;object-fit:cover}.hs-launch figcaption{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:8px}
+.hs-launch{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:20px;margin-top:24px}.hs-launch figure{margin:0}.hs-launch .hs-l1{grid-row:span 2}.hs-lw{display:grid;gap:20px;align-content:start}.hs-launch img{display:block;width:100%;height:auto;object-fit:cover}.hs-launch figcaption{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:8px}
 @media (max-width:900px){.hs-launch{grid-template-columns:1fr}.hs-launch .hs-l1{grid-row:auto}}
 /* v57: HESTIA x Knit Nodes */
 .hk-flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;counter-reset:none}
@@ -2326,7 +2343,15 @@ const sheet=r=>`<div class="sheet"><p class="sheet-k">Rhino · ${r.caps.length} 
 const lines=()=>`<svg class="lines" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#0036f9" stroke-width="1" points="0,110 220,96 420,128 640,70 860,100 1080,60 1300,92 1440,80"/><polyline fill="none" stroke="#e50000" stroke-width="1" points="420,128 520,104 640,70"/><polyline fill="none" stroke="#333333" stroke-width="1" points="0,70 180,120 360,60 560,118 760,84 980,130 1200,74 1440,112"/></svg>`;
 
 const foot=()=>`<div class="band dark rel stripey foot-b"><img class="stripes" src="../img/stripe-band.webp" alt="" aria-hidden="true"><div class="wrap foot"><b><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Tigre Studio</b>${socials('mini')}<span>Henry Mauricio Ortega Vera · Portland, OR · Portfolio 2027 · v52</span><a href="#top">Back to top</a></div></div><span class="spectrum"></span>`;
-const head=(sec,num)=>`<div class="band dark"><div class="wrap rh"><a href="#${sec}" style="text-decoration:none">← Back to portfolio</a><span class="hide-s" style="display:inline-flex;align-items:center"><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Tigre Studio · Henry Ortega</span><span class="hide-s">Footwear Designer &amp; Developer · Built, not generated.</span><span class="num">${num}</span></div></div>`;
+const head=(sec,num)=>`<div class="band dark"><div class="wrap rh"><a href="#${sec}" style="text-decoration:none">← Back to portfolio</a><span class="hide-s" style="display:inline-flex;align-items:center"><svg class="tmark" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>Tigre Studio · Henry Ortega</span><span class="hide-s">Industrial &amp; CMF designer, consumer products · Built, not generated.</span><span class="num">${num}</span></div></div>`;
+
+/* product-first case header: the render sits beside the title on desktop and under it on phones.
+   o: {k kind line, h title, m one-line description, n note, f facts, img [src,w,h], alt, tag chip, tall portrait render, ar desktop ratio, ph [src,w,h,alt] phone render, x extra html} */
+const pfHead=o=>`<section class="band dark"><div class="wrap case pf${o.tall?' pf-tall':''}" style="--pf-w:${Math.max(...o.h.split(/\s+/).map(w=>w.length))}${o.ar?';--pf-ar:'+o.ar:''}${o.pa?';--pf-pa:'+o.pa:''}">
+  <div class="pf-t"><p class="num">${o.k}</p><h1>${o.h}</h1></div>
+  <figure class="pf-m"><div>${im(o.img,o.alt,'heroimg'+(o.ph?' pf-d':''))}${o.ph?im(o.ph,o.ph[3],'heroimg pf-p'):''}</div><figcaption>${o.tag}</figcaption></figure>
+  <div class="pf-b"><p class="meta">${o.m}</p><p class="note">${o.n}</p>${o.x||''}</div>
+  <dl class="facts">${o.f.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>`;
 
 /* ---------- v19: recruiter-first home, BASECAMP ---------- */
 const NAV=[['selected','Work'],['system','The System'],['nike','Nike'],['documentation','Documentation'],['product','Archive'],['resume','Résumé'],['contact','Contact']];
@@ -2430,10 +2455,10 @@ function syPage(){
   ['Drum machine','Eight synthesized voices in five kits: CR-78, 808, LinnDrum, 909 and breakbeat.']];
  const fig=(f,c)=>`<figure class="sy-ph">${im([f,1206,2622],c)}<figcaption>${esc(c)}</figcaption></figure>`;
  return head('product','New')+`<main>
- <section class="band dark"><div class="wrap case"><p class="num">New · Product / Interaction / Audio</p><h1>TIGRE SY-5000</h1><p class="meta">5,000 sounds from the 70s, 80s and 90s · one interface · your iPhone</p>
-  <p class="note">A digital synthesizer that lives in the browser and installs on an iPhone like an app. Every sound is synthesized live, the way the original machines made them, behind one interface that borrows Grasshopper's components and sliders and the hardware feel of a pocket synth.</p>
-  <dl class="facts"><div><dt>Sounds</dt><dd>5,000 patches · 50 archetypes × 100</dd></div><div><dt>Engines</dt><dd>6 · analog, FM, acid, ensemble, organ, drums</dd></div><div><dt>Loops</dt><dd>9 era loops · 16-step sequencer</dd></div><div><dt>Built with</dt><dd>Web Audio API · JavaScript · no samples</dd></div></dl>
-  <div class="ctas" style="margin-top:28px"><a class="btn inv" href="//tigrestudio.co/synth/" target="_blank" rel="noopener">Play it now →</a></div></div></section>
+ ${pfHead({k:`New · Product / Interaction / Audio`,h:`TIGRE SY-5000`,m:`5,000 sounds from the 70s, 80s and 90s · one interface · your iPhone`,
+  n:`A digital synthesizer that lives in the browser and installs on an iPhone like an app. Every sound is synthesized live, the way the original machines made them, behind one interface that borrows Grasshopper's components and sliders and the hardware feel of a pocket synth.`,
+  f:[[`Sounds`,`5,000 patches · 50 archetypes × 100`],[`Engines`,`6 · analog, FM, acid, ensemble, organ, drums`],[`Loops`,`9 era loops · 16-step sequencer`],[`Built with`,`Web Audio API · JavaScript · no samples`]],
+  img:['../img/sy__hero_tigre.webp',2000,1500],alt:'SY-5000 HW-01 concept enclosure in the Tigre colourway: hot orange shell on an ink tray, eight keys and four knurled knobs in blue, green, white and orange',tag:'HW-01 concept · 3D render, not built yet',x:`<div class="ctas" style="margin-top:28px"><a class="btn inv" href="//tigrestudio.co/synth/" target="_blank" rel="noopener">Play it now →</a></div>`})}
  <section class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="sy-trio">${fig('../img/sy__a.webp','FM e-piano, 80s: the screen draws the patch as Grasshopper components wired in signal order.')}${fig('../img/sy__b.webp','Reese bass, 90s: four colour-coded encoders, Grasshopper number sliders below.')}${fig('../img/sy__c.webp','909 kit with the 90s House loop running: steps, pads and the drum keyboard.')}</div></div></div>
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Brief, Approach, Result</h2><p class="sh-sub">One instrument / three decades / a phone in your hand</p>
   <div class="pra"><div><small>Brief</small><h3>THREE DECADES IN ONE INTERFACE</h3><p>The best sounds of the 70s, 80s and 90s, 5,000 variations, played from a single interface on an iPhone 17.</p></div>
@@ -3159,13 +3184,15 @@ function hsPage(){
  const I=HS.img;
  const fig=(r,c,cls='')=>`<figure class="${cls}">${im(r,c)}<figcaption>${esc(c)}</figcaption></figure>`;
  return head('product','New')+`<main>
- <section class="band dark"><div class="wrap case"><p class="num">New · Concept Study / CMF · Soft Goods · Robotics</p><h1>HESTIA</h1><p class="meta">Home Ergonomic &amp; Soft Textile Integration Architecture · An industrial biped, dressed for the living room</p>
-  <p class="note">Warehouse humanoids are built for logistics: hard shells, exposed actuators, matte black. HESTIA asks what the same class of bipedal robot needs to wear to live with a family, without blocking its airflow, its joints or its sensors.</p>
-  <dl class="facts"><div><dt>Role</dt><dd>Concept, CMF, soft-goods engineering, 3D, rendering</dd></div><div><dt>Tools</dt><dd>Blender Cycles · Python · NumPy · Matplotlib</dd></div><div><dt>Direction</dt><dd>Warm Minimalist</dd></div><div><dt>Platform</dt><dd>Home humanoid, ~1.75 m (original design)</dd></div></dl></div></section>
+ ${pfHead({k:`New · Concept Study / CMF · Soft Goods · Robotics`,h:`HESTIA`,m:`Home Ergonomic &amp; Soft Textile Integration Architecture · An industrial biped, dressed for the living room`,
+  n:`Warehouse humanoids are built for logistics: hard shells, exposed actuators, matte black. HESTIA asks what the same class of bipedal robot needs to wear to live with a family, without blocking its airflow, its joints or its sensors.`,
+  f:[[`Role`,`Concept, CMF, soft-goods engineering, 3D, rendering`],[`Tools`,`Blender Cycles · Python · NumPy · Matplotlib`],[`Direction`,`Warm Minimalist`],[`Platform`,`Home humanoid, ~1.75 m (original design)`]],
+  tall:1,img:['../img/hs__hero.webp',1200,1500],alt:'HESTIA standing on its dock, full figure: oatmeal knit skin, slate-moss rib joints, terracotta grip zones, black glass visor',tag:'Full figure, ~1.75 m · Concept · 3D render'})}
 <div class="hk-ban"><div class="wrap"><a href="#hestia-knit-nodes"><b>THIS STUDY FEEDS HESTIA × KNIT NODES</b><span>Its joint demands meet the Knit Nodes behaviour model, and the engine picks a knit for every zone.</span><i>→</i></a></div></div>
- <div class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="media tr-l">${im(['../img/hs2__reveal.webp?v=4',1920,1080],'HESTIA on a black glass charging dock in a dark launch studio, warm and cool rim light, oatmeal knit skin, slate-moss rib joints, terracotta grip zones, black glass visor','heroimg')}</div></div></div>
- <section class="band dark section" style="padding-top:0"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Launch Set</h2><p class="sh-sub">Visor / Grip / Three colourways / Vizcom render pass over the Blender set</p>
-  <div class="hs-launch"><figure class="hs-l1">${im(['../img/hs2__hero2.webp?v=4',1600,1000],'HESTIA three-quarter view on the dock')}<figcaption>Three-quarter: humanoid legs with a full thigh, defined knee and calf, every joint in slate-moss rib.</figcaption></figure>
+ 
+ <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Launch Set</h2><p class="sh-sub">Visor / Grip / Three colourways / Vizcom render pass over the Blender set</p>
+  <div class="hs-launch"><div class="hs-l1 hs-lw"><figure>${im(['../img/hs2__hero2.webp?v=4',1600,1000],'HESTIA three-quarter view on the dock')}<figcaption>Three-quarter: humanoid legs with a full thigh, defined knee and calf, every joint in slate-moss rib.</figcaption></figure>
+  <figure>${im(['../img/hs2__reveal.webp?v=4',1920,1080],'HESTIA on a black glass charging dock in a dark launch studio, warm and cool rim light, oatmeal knit skin, slate-moss rib joints, terracotta grip zones, black glass visor')}<figcaption>The reveal: HESTIA on its black glass charging dock.</figcaption></figure></div>
   <figure>${im(['../img/hs2__face.webp?v=4',1400,1000],'Close-up of the black glass visor and warm light-strip eyes')}<figcaption>The face: a black glass visor over the sensors, two warm light strips for eyes. Cameras see out; people see someone looking back.</figcaption></figure>
   <figure>${im(['../img/hs2__grip.webp?v=4',1200,1000],'Forearm grip zone close-up')}<figcaption>Forearm: terracotta silicone-dot knit where you hold or guide, heathered oatmeal jersey, champagne anodised hand.</figcaption></figure></div>
   <figure class="el-fig hs-trio" style="margin-top:24px"><div class="hs-trio-img">${im(['../img/hs2__trio.webp?v=4',1920,1000],'KESTIA, HESTIA and MESTIA colourways on three docks: white, yellow and black knit covers')}<span style="left:27.3%">01 · KESTIA<small>White</small></span><span style="left:50%">02 · HESTIA<small>Yellow</small></span><span style="left:72.6%">03 · MESTIA<small>Black</small></span></div><figcaption>KESTIA (white), HESTIA (yellow) and MESTIA (black), colourway names by my daughter: same patterns and the same shell, three covers for three kinds of home. Terracotta and champagne stay constant so every HESTIA is read the same way: hold here, lift here.</figcaption></figure>
@@ -3532,11 +3559,12 @@ function mountKN(){
 function knPage(){
  const fig=(r,cls='')=>`<figure class="${cls}">${im(r,r[3])}<figcaption>${esc(r[3])}</figcaption></figure>`;
  return head('product','New')+`<main>
- <section class="band dark"><div class="wrap case"><p class="num">New · Personal Study / CMF &amp; Computational Textiles</p><h1>Computational Couture: Knit Nodes</h1><p class="meta">Ten knit structures, one robotic joint · Rhino 9 + Python</p>
-  <p class="note">Knit is a structure, not just a surface: the same yarn behaves very differently depending on how its loops interlock. I wanted to see that difference on a real part instead of a flat swatch, so every knit is fitted to the same cuff and has to stretch over the same bulging X-joint.</p>
-  <dl class="facts"><div><dt>Role</dt><dd>Solo: modelling, scripting, behaviour model, rendering</dd></div><div><dt>Tools</dt><dd>Rhino 9 · Python 3 / RhinoCommon · Blender Cycles</dd></div><div><dt>Output</dt><dd>10 knits · 692 rounds · behaviour chart</dd></div><div><dt>Focus</dt><dd>Material behaviour, textile CMF</dd></div></dl></div></section>
+ ${pfHead({k:`New · Personal Study / CMF &amp; Computational Textiles`,h:`Computational Couture: Knit Nodes`,m:`Ten knit structures, one robotic joint · Rhino 9 + Python`,
+  n:`Knit is a structure, not just a surface: the same yarn behaves very differently depending on how its loops interlock. I wanted to see that difference on a real part instead of a flat swatch, so every knit is fitted to the same cuff and has to stretch over the same bulging X-joint.`,
+  f:[[`Role`,`Solo: modelling, scripting, behaviour model, rendering`],[`Tools`,`Rhino 9 · Python 3 / RhinoCommon · Blender Cycles`],[`Output`,`10 knits · 692 rounds · behaviour chart`],[`Focus`,`Material behaviour, textile CMF`]],
+  ar:'16/9',pa:'1',img:KN.hero,alt:KN.hero[3],ph:['../img/kn__n_strain_rib1.webp',800,1000,'Rib 1×1 knit sleeve on the robotic X-joint, coloured by how much of its stretch each round uses'],tag:'Colour = stretch used · Blue low, red high'})}
 <div class="hk-ban"><div class="wrap"><a href="#hestia-knit-nodes"><b>THIS STUDY FEEDS HESTIA × KNIT NODES</b><span>Its stretch and capacity numbers dress HESTIA, the home humanoid, zone by zone.</span><i>→</i></a></div></div>
- <div class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="media tr-l">${im(KN.hero,KN.hero[3],'heroimg')}</div></div></div>
+ 
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Structure Is A Material Choice</h2><p class="sh-sub">What's new / In numbers</p>
   <div class="cb-feature" style="padding-top:24px"><p class="intro" style="margin:0">A ten-stitch library (jersey, garter, two ribs, seed, cable, lace, tuck, slip-stitch and chevron) generated from one loop equation and knitted in the round onto an X-joint. A behaviour model colours every round by how much of its stretch it is using, and stiffer knits pull the sleeve slimmer.</p>
@@ -3627,10 +3655,11 @@ function wlPage(){
  const box=g=>`<div class="wl-box ${g.c}${g.eng?' eng':''}"><p class="wl-k">${esc(g.k)}</p><h3>${esc(g.t)}</h3><ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
  const G=WL.groups;
  return head('product','New')+`<main>
- <section class="band dark"><div class="wrap case"><p class="num">New · Computational Design / Rhino 9 + Grasshopper</p><h1>World Logos 3D</h1><p class="meta">198 country logos as solid 3D blocks · a Rhino library, a C# Grasshopper engine and one button per country</p>
-  <p class="note">A 3D logo for every country, from Algeria to Tuvalu, built as a reusable Rhino library. A Grasshopper definition turns that library into a tool: press a country’s button and its logo is baked into the model, or press Bake All and the whole world lays itself out on a grid.</p>
-  <dl class="facts"><div><dt>Role</dt><dd>Logo system, Rhino library, Grasshopper tool design</dd></div><div><dt>Tools</dt><dd>Rhino 9 · Grasshopper · C# · GrasshopperPlayer</dd></div><div><dt>Output</dt><dd>198 logos · 4,529 solid parts · 1 definition</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div></section>
- <div class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="media tr-l">${im(WL.hero,WL.hero[3],'heroimg')}</div></div></div>
+ ${pfHead({k:`New · Computational Design / Rhino 9 + Grasshopper`,h:`World Logos 3D`,m:`198 country logos as solid 3D blocks · a Rhino library, a C# Grasshopper engine and one button per country`,
+  n:`A 3D logo for every country, from Algeria to Tuvalu, built as a reusable Rhino library. A Grasshopper definition turns that library into a tool: press a country’s button and its logo is baked into the model, or press Bake All and the whole world lays itself out on a grid.`,
+  f:[[`Role`,`Logo system, Rhino library, Grasshopper tool design`],[`Tools`,`Rhino 9 · Grasshopper · C# · GrasshopperPlayer`],[`Output`,`198 logos · 4,529 solid parts · 1 definition`],[`Year`,`2026`]],
+  img:WL.hero,alt:WL.hero[3],tag:'Solid geometry, baked and lit in Rhino'})}
+ 
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Brief</h2><p class="sh-sub">Every country / Real geometry / On demand</p>
   <div class="cb-feature" style="padding-top:24px"><p class="intro" style="margin:0">Make a 3D logo for every country, and make the set usable as a design asset rather than one heavy file. The 193 UN members are joined by Kosovo, Palestine, Vatican City, Taiwan and England, for 198 in all. Nothing is baked until you ask for it, and anything you bake is clean, named and undoable.</p>
@@ -3816,10 +3845,11 @@ function arPage(){
  const fig=(r,c,cls='')=>`<figure class="${cls}">${im([r[0],r[1],r[2]],c)}<figcaption>${esc(c)}</figcaption></figure>`;
  const pg=(k,c)=>fig(AR.pg(k),c,'ar-pg');
  return head('brand','New')+`<main>
- <section class="band dark"><div class="wrap case"><p class="num">New · Brand Strategy &amp; Identity / Self-initiated</p><h1>Arepa.AI</h1><p class="meta">Strategy, identity, packaging, retail and launch for a Colombian arepa counter on SE Division St, Portland · 2D system, 3D renders, campaign</p>
-  <p class="note">An arepa counter that borrows the name of the moment and keeps the recipe of the last three hundred years. The wink is in the name; everything else is serious: masa ground daily, arepas pressed by hand and griddled to order, Colombian coffee by the cup.</p>
-  <dl class="facts"><div><dt>Role</dt><dd>Strategy, naming, identity, mascot, packaging, 3D, campaign art direction</dd></div><div><dt>Deliverables</dt><dd>Launch campaign · 46-page brand book · 400+ files · Rhino models</dd></div><div><dt>Formats</dt><dd>.ai · .svg · .pdf · .ase · .3dm</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div></section>
- <div class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="media tr-l ar-hero3d">${im(ARI('still_hero',2560,1600),'Arepa.AI takeaway bag in unbleached kraft with one-ink Caribe Blue print and an Ají seal on the folded top, a 12 oz tinto cup with a Caribe lid and pintas band, and two griddled arepas on a dark stone counter','eager')}</div></div></div>
+ ${pfHead({k:`New · Brand Strategy &amp; Identity / Self-initiated`,h:`Arepa.AI`,m:`Strategy, identity, packaging, retail and launch for a Colombian arepa counter on SE Division St, Portland · 2D system, 3D renders, campaign`,
+  n:`An arepa counter that borrows the name of the moment and keeps the recipe of the last three hundred years. The wink is in the name; everything else is serious: masa ground daily, arepas pressed by hand and griddled to order, Colombian coffee by the cup.`,
+  f:[[`Role`,`Strategy, naming, identity, mascot, packaging, 3D, campaign art direction`],[`Deliverables`,`Launch campaign · 46-page brand book · 400+ files · Rhino models`],[`Formats`,`.ai · .svg · .pdf · .ase · .3dm`],[`Year`,`2026`]],
+  img:['../img/ar__still_hero.webp',2560,1600],alt:'Arepa.AI takeaway bag in unbleached kraft with one-ink Caribe Blue print and an Ají seal on the folded top, a 12 oz tinto cup with a Caribe lid and pintas band, and two griddled arepas on a dark stone counter',tag:'Bag, cup and arepas · Blender Cycles'})}
+ 
 
  <section class="band light section"><div class="wrap"><p class="eyebrow">01 · Brand strategy</p><h2 class="sh-title" style="font-size:32px">The Brand Strategy</h2><p class="sh-sub">Positioning / Audience / Pillars / Proof</p>
   <div class="cb-feature" style="padding-top:24px"><div><p class="intro" style="margin:0"><b>Positioning.</b> For Portland's lunch crowd and its Latin American community, Arepa.AI is the Colombian arepa counter that makes every arepa by hand, to order, in about six minutes, because the best food in a fast city still comes off a plancha you can watch.</p>
@@ -4167,10 +4197,11 @@ function keypadPage(){
  const I=KP.img;
  const fig=(r,c,cls='')=>`<figure class="${cls}">${im(r,c)}<figcaption>${esc(c)}</figcaption></figure>`;
  return head('product','New')+`<main>
- <section class="band dark"><div class="wrap case"><p class="num">New · Rhino Workflow / Parametric · November 2026</p><h1>${KP.title}</h1><p class="meta">${KP.meta}</p>
-  <p class="note">A four-key macropad whose case texture is generated, not modeled. Move a slider and the whole case re-tiles in Voronoi cells, while the key pockets, knob and USB-C port stay clean. The Blender CMF pass turns it into an AI launcher: four pad-printed keys, an orange power key, and cells that wrap every edge without a seam.</p>
-  <dl class="facts"><div><dt>Software</dt><dd>Rhino 9 · Grasshopper 2 · Tinkercad Circuits · Arduino</dd></div><div><dt>Model</dt><dd>13 solids on 6 layers, in mm</dd></div><div><dt>Texture</dt><dd>~100–120 Voronoi cells, cut as grooves</dd></div><div><dt>Update</dt><dd>About 15 s per slider change</dd></div></dl></div></section>
- <div class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="media tr-l" style="aspect-ratio:1920/1080;background:#bdbcb8">${im(I.real,'Keypad in the Signal colorway: warm white case wrapped in Voronoi grooves, four numbered keys, an orange power key and a black knurled knob')}</div></div></div>
+ ${pfHead({k:`New · Rhino Workflow / Parametric · November 2026`,h:`${KP.title}`,m:`${KP.meta}`,
+  n:`A four-key macropad whose case texture is generated, not modeled. Move a slider and the whole case re-tiles in Voronoi cells, while the key pockets, knob and USB-C port stay clean. The Blender CMF pass turns it into an AI launcher: four pad-printed keys, an orange power key, and cells that wrap every edge without a seam.`,
+  f:[[`Software`,`Rhino 9 · Grasshopper 2 · Tinkercad Circuits · Arduino`],[`Model`,`13 solids on 6 layers, in mm`],[`Texture`,`~100–120 Voronoi cells, cut as grooves`],[`Update`,`About 15 s per slider change`]],
+  ar:'16/10',ph:['../img/kp__real_phone.webp',1300,1000,'Keypad in the Signal colorway: warm white case wrapped in Voronoi grooves, four numbered keys, an orange power key and a black knurled knob'],img:I.real,alt:'Keypad in the Signal colorway: warm white case wrapped in Voronoi grooves, four numbered keys, an orange power key and a black knurled knob',tag:'Signal colorway · From the Rhino solids'})}
+ 
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Brief, Approach, Result</h2><p class="sh-sub">One solid, one definition, any pattern</p>
   <div class="pra">
