@@ -6,7 +6,7 @@ Usage: python3 tools/gate.py ROUTE [ROUTE ...] [--out DIR] [--allow-removed PATH
 Writes DIR/<route>-{before,after}-{1440,390}-{n}.jpg (first screen + 5 stops) and DIR/gate.json. Exit 1 = do not push.
 
 Checks: 1 restore point: a pushed branch backup/* whose commit is origin/main's tip or a recent ancestor (<= 24 h old)
-        2 nothing lost: no tracked file deleted, CNAME intact, page text and image count not down by more than 8 %
+        2 nothing lost: no tracked file deleted, CNAME intact, page text (folded sections included) and image count not down by more than 8 %
         3 page health at 1440 and 390: no new JS errors, no failed local requests, no broken images, no sideways scroll
         4 the product shows: share of the first screen covered by images/canvas (reported; the checker judges it)"""
 import sys, os, re, json, subprocess, time, socket, atexit, shutil, tempfile
@@ -59,7 +59,7 @@ MEASURE = r"""async()=>{document.querySelectorAll('img[loading=lazy]').forEach(i
   for(let y=0;y<40;y++)for(let x=0;x<40;x++){const px=(x+.5)*vw/40,py=(y+.5)*vh/40;if(px>r.left&&px<r.right&&py>r.top&&py<r.bottom)g[y*40+x]=1}});
  for(let y=0;y<document.documentElement.scrollHeight;y+=800){scrollTo(0,y);await new Promise(r=>setTimeout(r,50))}
  await new Promise(r=>setTimeout(r,1000));scrollTo(0,0);await new Promise(r=>setTimeout(r,200));
- return {text:document.body.innerText.replace(/\s+/g,' ').length,imgs:new Set([...document.images].filter(i=>!/^(undefined|null|)$/.test(i.getAttribute('src')||'')).map(i=>(i.currentSrc||i.src).replace(/^.*?:\d+/,''))).size,
+ return {text:(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script,style,template,noscript').forEach(e=>e.remove());return c.textContent.replace(/\s+/g,' ').length})(),imgs:new Set([...document.images].filter(i=>!/^(undefined|null|)$/.test(i.getAttribute('src')||'')).map(i=>(i.currentSrc||i.src).replace(/^.*?:\d+/,''))).size,
   broken:[...document.images].filter(i=>i.getAttribute('src')&&i.complete&&!i.naturalWidth&&getComputedStyle(i).display!=='none').map(i=>i.getAttribute('src').slice(0,120)),
   badsrc:[...document.querySelectorAll('img[src="undefined"],img[src="null"],img[src=""]')].length,
   wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,h:document.documentElement.scrollHeight,hero:Math.round(100*g.reduce((a,b)=>a+b,0)/1600)}}"""
