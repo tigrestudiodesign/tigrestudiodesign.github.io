@@ -180,3 +180,6 @@ html[data-theme=light] .tk p{color:#2B2B2E}
 html[data-theme=light] .tk-prev img{border:1px solid #D8D1C4}
 html[data-theme=light] .dl-thumbs button{background-color:#E6E0D5;border:1px solid #D8D1C4;color:#3E3E42}
 html[data-theme=light] .dl-thumbs button[aria-current]{color:#B8390B}
+html[data-theme=light] .hero-shot img{box-shadow:0 0 0 1px #D8D1C4,0 30px 60px -34px rgba(11,11,12,.35)}
+html[data-theme=light] .hero-shot figcaption{color:#595959}
+html[data-theme=light] .hero-shot figcaption span:first-child{color:#B8390B}
