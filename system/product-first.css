@@ -1,0 +1,25 @@
+/* PRODUCT FIRST hero (Dec 19 2026): the render sits beside the title on desktop
+   and right under the title on phones. Used by the case-study folders whose
+   <header class="hero"> carries the extra class "pf". DOM order is unchanged;
+   only the visual order moves. */
+.hero.pf>.wrap{display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"top" "h1" "tag" "img" "lede" "stats" "chain";column-gap:clamp(28px,3.4vw,56px)}
+.hero.pf .hero-top{grid-area:top}
+.hero.pf h1{grid-area:h1}
+.hero.pf .tag{grid-area:tag}
+.hero.pf .lede{grid-area:lede}
+.hero.pf .hstats,.hero.pf .spec{grid-area:stats}
+.hero.pf .chain{grid-area:chain}
+.hero.pf .hero-img{grid-area:img;margin:18px 0 8px;position:relative}
+.hero.pf .hero-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero.pf .pf-cap{position:absolute;left:12px;bottom:10px;z-index:2;pointer-events:none;
+  font:400 10px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 8px;border-radius:6px;background:rgba(11,11,12,.72);color:#F2EEE6}
+@media(min-width:1000px){
+  .hero.pf>.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    grid-template-areas:"top top" "h1 img" "tag img" "lede img" "stats stats" "chain chain";
+    grid-template-rows:auto auto auto 1fr auto auto}
+  .hero.pf h1{font-size:clamp(56px,6.2vw,108px);margin-top:0}
+  .hero.pf .hero-img{margin:0;align-self:start}
+  .hero.pf .lede{margin-bottom:0}
+}
