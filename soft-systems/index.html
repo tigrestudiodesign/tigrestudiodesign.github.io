@@ -79,31 +79,31 @@ section[id]{scroll-margin-top:60px}
 ::selection{background:var(--hot);color:#0b0b0c}
 </style>
 <!--TP:css--><style>
-.tp{margin-top:clamp(48px,6vw,90px);border-top:1px dashed var(--line);padding-top:clamp(28px,4vw,48px)}
-.tp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 22px;margin-bottom:18px}
-.tp-h h3{font:900 clamp(26px,3.4vw,46px)/.95 var(--disp)}.tp-h p{max-width:62ch;margin:0;opacity:.85}
-.tp-board{margin:0 0 14px}.tp-board .shot{background:#faf9f5}
-.tp-pair{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.tp-pair .shot{background:#fff}
-@media(max-width:800px){.tp-pair{grid-template-columns:1fr}}
-.tp-cap{display:flex;justify-content:space-between;gap:10px;margin:8px 2px 0}
-.tp-t{width:100%!important;max-width:none;table-layout:fixed;border-collapse:collapse;margin-top:26px;font-size:15px}
-.tp-t th:nth-child(1){width:24%}.tp-t th:nth-child(2){width:31%}.tp-t th:nth-child(3){width:27%}.tp-t th:nth-child(4){width:18%}
-.tp-t td{display:table-cell!important}
-.tp-t th{text-align:left;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7;padding:10px 8px;border-bottom:1px solid var(--line)}
-.tp-t td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6d2ca}
-.tp-t td:first-child{white-space:nowrap}.tp-t .tpc{display:inline-block;min-width:34px;padding:3px 7px;border-radius:6px;color:#fff;font:700 12px/1.2 var(--mono);margin-right:8px;background:var(--c)}
-.tp-t td.mono{font-size:12px;text-transform:none;letter-spacing:.02em}
-.tp-t td.kv{font:900 15px/1.2 var(--disp)}
-@media(max-width:760px){.tp-t{table-layout:auto}.tp-t th:nth-child(3),.tp-t td:nth-child(3){display:none!important}}
-.tp-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
-.tp-dl a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,transform .2s}
-.tp-dl a:hover{border-color:var(--hot);transform:translateY(-2px)}.tp-dl a.hot{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
-.tp-key{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
-.tp-key li{border-top:6px solid var(--c);padding-top:10px;font:900 13px/1.15 var(--disp);text-transform:uppercase}
-.tp-key li span{display:block;font:400 11px/1.4 var(--mono);text-transform:none;opacity:.75;margin-top:4px}
-@media(max-width:1000px){.tp-key{grid-template-columns:repeat(4,1fr)}}
-</style><!--/TP:css--></head>
+    .tp{margin-top:clamp(48px,6vw,90px);border-top:1px dashed var(--line);padding-top:clamp(28px,4vw,48px)}
+    .tp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 22px;margin-bottom:18px}
+    .tp-h h3{font:900 clamp(26px,3.4vw,46px)/.95 var(--disp)}.tp-h p{max-width:62ch;margin:0;opacity:.85}
+    .tp-board{margin:0 0 14px}.tp-board .shot{background:#faf9f5}
+    .tp-pair{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.tp-pair .shot{background:#fff}
+    @media(max-width:800px){.tp-pair{grid-template-columns:1fr}}
+    .tp-cap{display:flex;justify-content:space-between;gap:10px;margin:8px 2px 0}
+    .tp-t{width:100%!important;max-width:none;table-layout:fixed;border-collapse:collapse;margin-top:26px;font-size:15px}
+    .tp-t th:nth-child(1){width:24%}.tp-t th:nth-child(2){width:31%}.tp-t th:nth-child(3){width:27%}.tp-t th:nth-child(4){width:18%}
+    .tp-t td{display:table-cell!important}
+    .tp-t th{text-align:left;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7;padding:10px 8px;border-bottom:1px solid var(--line)}
+    .tp-t td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6d2ca}
+    .tp-t td:first-child{white-space:nowrap}.tp-t .tpc{display:inline-block;min-width:34px;padding:3px 7px;border-radius:6px;color:#fff;font:700 12px/1.2 var(--mono);margin-right:8px;background:var(--c)}
+    .tp-t td.mono{font-size:12px;text-transform:none;letter-spacing:.02em}
+    .tp-t td.kv{font:900 15px/1.2 var(--disp)}
+    @media(max-width:760px){.tp-t{table-layout:auto}.tp-t th:nth-child(3),.tp-t td:nth-child(3){display:none!important}}
+    .tp-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+    .tp-dl a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,transform .2s}
+    .tp-dl a:hover{border-color:var(--hot);transform:translateY(-2px)}.tp-dl a.hot{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+    .tp-key{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+    .tp-key li{border-top:6px solid var(--c);padding-top:10px;font:900 13px/1.15 var(--disp);text-transform:uppercase}
+    .tp-key li span{display:block;font:400 11px/1.4 var(--mono);text-transform:none;opacity:.75;margin-top:4px}
+    @media(max-width:1000px){.tp-key{grid-template-columns:repeat(4,1fr)}}
+    </style><!--/TP:css--></head>
 <body>
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="Soft Systems sections"><div class="wrap">
@@ -137,7 +137,7 @@ html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6
 <section class="cstep" id="reads" aria-labelledby="h-reads"><div class="wrap">
  <div class="cstep-h"><span class="num mono">02</span><h2 id="h-reads">HOW A FILE READS</h2></div>
  <p class="lede">All fifteen definitions are wired the same way, left to right, one colour per job, so learning one teaches all of them. Three family tools to design, nine single-material files to print, three step-by-step files to explain.</p>
- <ul class="cols"><li style="--c:rgb(11, 11, 12)"><b>00 · KEY</b><span>What the file is, how to use it, the colour key.</span></li><li style="--c:rgb(88, 191, 230)"><b>01 · SOURCE</b><span>Variant slider, SHOW ALL 3, CUSTOM, image path.</span></li><li style="--c:rgb(252, 160, 0)"><b>02 · PATTERN</b><span>The rule: pitch, seeds, map, cell size.</span></li><li style="--c:rgb(233, 33, 0)"><b>03 · SHAPE</b><span>Geometry from the rule, coloured A / B.</span></li><li style="--c:rgb(45, 123, 239)"><b>04 · PRINT CHECK</b><span>Every rule tested against a 0.4 mm nozzle.</span></li><li style="--c:rgb(129, 23, 108)"><b>05 · MATERIAL + CARD</b><span>Colours and the property card.</span></li><li style="--c:rgb(255, 90, 31)"><b>06 · BAKE + EXPORT</b><span>Layers in Rhino, STL (and G-code) to the print queue.</span></li></ul><!--TP:key-->
+ <ul class="cols"><li style="--c:rgb(11, 11, 12)"><b>00 · HEADER</b><span>Title, READ ME, colour key, named views per column.</span></li><li style="--c:rgb(0, 180, 230)"><b>01 · SOURCE</b><span>Variant slider, SHOW ALL 3, CUSTOM, image path.</span></li><li style="--c:rgb(255, 60, 170)"><b>02 · PATTERN</b><span>The rule: pitch, seeds, map, cell size.</span></li><li style="--c:rgb(230, 40, 60)"><b>03 · SHAPE</b><span>Geometry from the rule, A (part) + B (context).</span></li><li style="--c:rgb(50, 90, 230)"><b>04 · PRINT CHECK</b><span>Every rule tested against a 0.4 mm nozzle.</span></li><li style="--c:rgb(150, 90, 255)"><b>05 · MATERIAL + CARD</b><span>Coloured previews and the property card.</span></li><li style="--c:rgb(60, 190, 60)"><b>06 · BAKE + EXPORT</b><span>Layers in Rhino, STL (and G-code) to the print queue.</span></li></ul><!--TP:key-->
  <p class="lede" style="margin-top:34px">The three <em>_STEPS</em> files are techpacks: one coloured column per step, the same colour on the canvas, on the Rhino layer and on the printed board. Every step shows its solver, what goes in and what comes out.</p>
  <ul class="tp-key"><li style="--c:rgb(0, 190, 160)">00 inputs<span>shared sliders</span></li><li style="--c:rgb(0, 180, 230)">01 step<span>first</span></li><li style="--c:rgb(255, 60, 170)">02 step<span>second</span></li><li style="--c:rgb(230, 40, 60)">03 step<span>third</span></li><li style="--c:rgb(50, 90, 230)">04 step<span>fourth</span></li><li style="--c:rgb(150, 90, 255)">05 step<span>fifth</span></li><li style="--c:rgb(255, 89, 31)">06 step<span>sixth</span></li><li style="--c:rgb(60, 190, 60)">07 bake<span>layers + materials</span></li></ul>
 <!--/TP:key-->
@@ -165,19 +165,23 @@ html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6
   </div>
  </div>
 <!--TP:mesh-->
- <div class="tp">
-  <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS01 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
-   <p>SS01_MESH_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS01_MESH_STEPS.3dm, where they sit on one board. Small parts (one ring, one cell) also get an enlarged copy on the board.</p></div>
-  <div class="tp-board"><button class="shot" type="button" data-full="img/ss01_board.webp"><img src="img/ss01_board.webp" alt="SS01 MESH step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
-   <div class="tp-cap"><span class="mono">Rhino · SS01_MESH_STEPS.3dm · named view 01 · TECHPACK BOARD</span><span class="mono">mm</span></div></div>
-  <div class="tp-pair">
-   <div><button class="shot" type="button" data-full="img/ss01_gh.webp"><img src="img/ss01_gh.webp" alt="SS01 MESH Grasshopper canvas: header and key, teal inputs, six coloured step columns, green bake band" width="3050" height="1017" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
-   <div><button class="shot" type="button" data-full="img/ss01_gh_detail.webp"><img src="img/ss01_gh_detail.webp" alt="SS01 MESH Grasshopper close-up: shared sliders feeding the first two steps" width="2412" height="684" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · inputs, steps 01-02</span></div></div>
-  </div>
-  <table class="tp-t"><thead><tr><th>Step</th><th>Solved by</th><th>In → out</th><th>Key value</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0, 180, 230);background:rgb(0, 180, 230)">01</span><b>GRID</b></td><td class="mono">Python 3 · grid of ring centres, pitch = 2L + gap</td><td class="mono">variant, nx, ny -&gt; ring centres + grid lines</td><td class="kv">5 x 5 · pitch 12 mm</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 60, 170);background:rgb(255, 60, 170)">02</span><b>ONE RING</b></td><td class="mono">Python 3 · ring() -&gt; 4 bars + 4 humps</td><td class="mono">variant -&gt; one ring with 4 humps</td><td class="kv">hump 4.4 mm · 0.60 clear</td></tr><tr><td><span class="tpc" style="--c:rgb(230, 40, 60);background:rgb(230, 40, 60)">03</span><b>ONE CELL</b></td><td class="mono">Python 3 · 2 x ring() + staple(), under / over</td><td class="mono">one ring -&gt; 2 rings + 1 staple</td><td class="kv">0.60 mm clearance</td></tr><tr><td><span class="tpc" style="--c:rgb(50, 90, 230);background:rgb(50, 90, 230)">04</span><b>RING FIELD</b></td><td class="mono">Python 3 · ring() on every grid point</td><td class="mono">grid + ring -&gt; the ring field</td><td class="kv">25 rings</td></tr><tr><td><span class="tpc" style="--c:rgb(150, 90, 255);background:rgb(150, 90, 255)">05</span><b>+ STAPLES</b></td><td class="mono">Python 3 · build() -&gt; rings + staples</td><td class="mono">ring field -&gt; rings + staples</td><td class="kv">25 rings + 40 staples</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 89, 31);background:rgb(255, 89, 31)">06</span><b>PRINT CHECK</b></td><td class="mono">Python 3 · build() + min_clearance() + stats</td><td class="mono">everything -&gt; final fabric + card</td><td class="kv">4.5 g · ~18 min</td></tr></tbody></table>
-  <div class="tp-dl"><a class="hot" href="files/steps/SS01_MESH_STEPS.zip" download>Download .gh + .3dm · 264 KB</a><a href="files/steps/SS01_MESH_STEPS.gh" download>.gh only · 31 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
- </div>
-<!--/TP:mesh--></div></section>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS01 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS01_MESH_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS01_MESH_STEPS.3dm, where they sit on one board. Small parts (one ring, one cell) also get an enlarged copy on the board.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/ss01_board.webp"><img src="img/ss01_board.webp" alt="SS01 MESH step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS01_MESH_STEPS.3dm · named view 01 · TECHPACK BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/ss01_gh.webp"><img src="img/ss01_gh.webp" alt="SS01 MESH Grasshopper canvas: header and key, teal inputs, six coloured step columns, green bake band" width="3050" height="1017" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/ss01_gh_detail.webp"><img src="img/ss01_gh_detail.webp" alt="SS01 MESH Grasshopper close-up: shared sliders feeding the first two steps" width="2412" height="684" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · inputs, steps 01-02</span></div></div>
+      </div>
+      <table class="tp-t"><thead><tr><th>Step</th><th>Solved by</th><th>In → out</th><th>Key value</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0, 180, 230);background:rgb(0, 180, 230)">01</span><b>GRID</b></td><td class="mono">Python 3 · grid of ring centres, pitch = 2L + gap</td><td class="mono">variant, nx, ny -&gt; ring centres (GA) + grid lines (GB)</td><td class="kv">5 x 5 · pitch 12 mm</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 60, 170);background:rgb(255, 60, 170)">02</span><b>ONE RING</b></td><td class="mono">Python 3 · ring() -&gt; 4 bars + 4 humps -&gt; m_boxes()</td><td class="mono">variant -&gt; one ring with 4 humps (GA)</td><td class="kv">hump 4.4 mm · 0.60 clear</td></tr><tr><td><span class="tpc" style="--c:rgb(230, 40, 60);background:rgb(230, 40, 60)">03</span><b>ONE CELL</b></td><td class="mono">Python 3 · 2 x ring() + staple() (under / over)</td><td class="mono">one ring -&gt; 2 rings (GA) + 1 staple (GB)</td><td class="kv">0.60 mm clearance</td></tr><tr><td><span class="tpc" style="--c:rgb(50, 90, 230);background:rgb(50, 90, 230)">04</span><b>RING FIELD</b></td><td class="mono">Python 3 · ring() on every grid point (+ plates if PLATED)</td><td class="mono">grid + ring -&gt; the ring field (GA)</td><td class="kv">25 rings</td></tr><tr><td><span class="tpc" style="--c:rgb(150, 90, 255);background:rgb(150, 90, 255)">05</span><b>+ STAPLES</b></td><td class="mono">Python 3 · build() -&gt; rings + staples</td><td class="mono">ring field -&gt; rings (GA) + staples (GB)</td><td class="kv">25 rings + 40 staples</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 89, 31);background:rgb(255, 89, 31)">06</span><b>PRINT CHECK</b></td><td class="mono">Python 3 · build() + min_clearance() + stats</td><td class="mono">everything -&gt; final fabric + property card (OK / FIX)</td><td class="kv">4.5 g · ~18 min</td></tr></tbody></table>
+      <div class="tp-pair" style="margin-top:26px;grid-template-columns:1.4fr 1fr">
+       <div><button class="shot" type="button" data-full="img/ss01_tool_gh.webp"><img src="img/ss01_tool_gh.webp" alt="SS01 MESH family tool in Grasshopper: header and six numbered coloured columns, source to bake and export" loading="lazy"></button><div class="tp-cap"><span class="mono">Family tool · SS01_MESH.gh · same layout in the 3 print files</span></div></div>
+       <div><button class="shot" type="button" data-full="img/ss01_library.webp"><img src="img/ss01_library.webp" alt="SS01 MESH library board in Rhino: the three materials side by side with property cards" loading="lazy"></button><div class="tp-cap"><span class="mono">Rhino · SS01_MESH_LIBRARY.3dm</span></div></div>
+      </div>
+      <div class="tp-dl"><a class="hot" href="files/steps/SS01_MESH_STEPS.zip" download>Download .gh + .3dm · 254 KB</a><a href="files/steps/SS01_MESH_STEPS.gh" download>.gh only · 33 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
+     </div>
+    <!--/TP:mesh--></div></section>
 <section class="cstep fam" id="skin" aria-labelledby="h-skin"><div class="wrap">
  <div class="cstep-h"><span class="num mono">SS02 · PRINTED ON TULLE</span><h2 id="h-skin">SKIN</h2></div>
  <p class="lede"><em>The fabric stays a fabric. The print adds grip.</em> A relief printed straight onto stretched tulle. The printer pauses after the first layers, the tulle goes on, and the islands lock it in. A field decides where the islands close up (grip) and where they open (bend).</p>
@@ -194,19 +198,23 @@ html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6
   </div>
  </div>
 <!--TP:skin-->
- <div class="tp">
-  <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS02 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
-   <p>SS02_SKIN_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS02_SKIN_STEPS.3dm, where they sit on one board. The grip field bakes as 5 bands, graphite (bend) to orange (grip), one sublayer each.</p></div>
-  <div class="tp-board"><button class="shot" type="button" data-full="img/ss02_board.webp"><img src="img/ss02_board.webp" alt="SS02 SKIN step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
-   <div class="tp-cap"><span class="mono">Rhino · SS02_SKIN_STEPS.3dm · named view 01 · TECHPACK BOARD</span><span class="mono">mm</span></div></div>
-  <div class="tp-pair">
-   <div><button class="shot" type="button" data-full="img/ss02_gh.webp"><img src="img/ss02_gh.webp" alt="SS02 SKIN Grasshopper canvas: header and key, teal inputs, six coloured step columns, green bake band" width="3050" height="1017" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
-   <div><button class="shot" type="button" data-full="img/ss02_gh_detail.webp"><img src="img/ss02_gh_detail.webp" alt="SS02 SKIN Grasshopper close-up: shared sliders feeding the first two steps" width="2412" height="684" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · inputs, steps 01-02</span></div></div>
-  </div>
-  <table class="tp-t"><thead><tr><th>Step</th><th>Solved by</th><th>In → out</th><th>Key value</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0, 180, 230);background:rgb(0, 180, 230)">01</span><b>SEEDS</b></td><td class="mono">Python 3 · random.Random(seed) -&gt; n points</td><td class="mono">cells, seed, W, H -&gt; random dots</td><td class="kv">70 points · seed 3</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 60, 170);background:rgb(255, 60, 170)">02</span><b>RELAX</b></td><td class="mono">Python 3 · Lloyd: voronoi_cells() -&gt; centroid()</td><td class="mono">relax passes -&gt; even dots + travel lines</td><td class="kv">12 passes</td></tr><tr><td><span class="tpc" style="--c:rgb(230, 40, 60);background:rgb(230, 40, 60)">03</span><b>CELLS</b></td><td class="mono">Python 3 · voronoi_cells(): cut by bisectors</td><td class="mono">relaxed points -&gt; Voronoi cells</td><td class="kv">70 cells</td></tr><tr><td><span class="tpc" style="--c:rgb(50, 90, 230);background:rgb(50, 90, 230)">04</span><b>GRIP FIELD</b></td><td class="mono">Python 3 · grip(x,y): band angle + width</td><td class="mono">band angle / width -&gt; grip field</td><td class="kv">31° · 16 mm band</td></tr><tr><td><span class="tpc" style="--c:rgb(150, 90, 255);background:rgb(150, 90, 255)">05</span><b>GAPS</b></td><td class="mono">Python 3 · voronoi(q): shrink by gap(grip) + Chaikin</td><td class="mono">cells + field -&gt; shrunk islands</td><td class="kv">gap 1.0 → 3.0 mm</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 89, 31);background:rgb(255, 89, 31)">06</span><b>RELIEF + TULLE</b></td><td class="mono">Python 3 · m_prism() islands + pause plane + stats</td><td class="mono">islands -&gt; relief + tulle pause + card</td><td class="kv">3.9 g · ~13 min</td></tr></tbody></table>
-  <div class="tp-dl"><a class="hot" href="files/steps/SS02_SKIN_STEPS.zip" download>Download .gh + .3dm · 393 KB</a><a href="files/steps/SS02_SKIN_STEPS.gh" download>.gh only · 82 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
- </div>
-<!--/TP:skin--></div></section>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS02 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS02_SKIN_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS02_SKIN_STEPS.3dm, where they sit on one board. The grip field bakes as 5 bands, graphite (bend) to orange (grip), one sublayer each.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/ss02_board.webp"><img src="img/ss02_board.webp" alt="SS02 SKIN step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS02_SKIN_STEPS.3dm · named view 01 · TECHPACK BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/ss02_gh.webp"><img src="img/ss02_gh.webp" alt="SS02 SKIN Grasshopper canvas: header and key, teal inputs, six coloured step columns, green bake band" width="3050" height="1017" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/ss02_gh_detail.webp"><img src="img/ss02_gh_detail.webp" alt="SS02 SKIN Grasshopper close-up: shared sliders feeding the first two steps" width="2412" height="684" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · inputs, steps 01-02</span></div></div>
+      </div>
+      <table class="tp-t"><thead><tr><th>Step</th><th>Solved by</th><th>In → out</th><th>Key value</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0, 180, 230);background:rgb(0, 180, 230)">01</span><b>SEEDS</b></td><td class="mono">Python 3 · random.Random(seed) -&gt; n points</td><td class="mono">cells, seed, W, H -&gt; random dots (GA) + swatch outline (GB)</td><td class="kv">70 points · seed 3</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 60, 170);background:rgb(255, 60, 170)">02</span><b>RELAX</b></td><td class="mono">Python 3 · Lloyd: voronoi_cells() -&gt; centroid(), x passes</td><td class="mono">relax passes -&gt; even dots (GA) + travel lines (GB)</td><td class="kv">12 passes</td></tr><tr><td><span class="tpc" style="--c:rgb(230, 40, 60);background:rgb(230, 40, 60)">03</span><b>CELLS</b></td><td class="mono">Python 3 · voronoi_cells(): cut the swatch by bisectors</td><td class="mono">relaxed points -&gt; centres (GA) + Voronoi cells (GB)</td><td class="kv">70 Voronoi cells</td></tr><tr><td><span class="tpc" style="--c:rgb(50, 90, 230);background:rgb(50, 90, 230)">04</span><b>GRIP FIELD</b></td><td class="mono">Python 3 · grip(x,y): band angle + width -&gt; field_mesh()</td><td class="mono">band angle / width -&gt; grip field mesh (GA) + band axis (GB)</td><td class="kv">31° · 16 mm band</td></tr><tr><td><span class="tpc" style="--c:rgb(150, 90, 255);background:rgb(150, 90, 255)">05</span><b>GAPS</b></td><td class="mono">Python 3 · voronoi(q): shrink each cell by gap(grip) + Chaikin</td><td class="mono">cells + grip field -&gt; shrunk islands (GB curves)</td><td class="kv">gap 1.0 → 3.0 mm</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 89, 31);background:rgb(255, 89, 31)">06</span><b>RELIEF + TULLE</b></td><td class="mono">Python 3 · m_prism() islands + tulle pause plane + stats</td><td class="mono">islands -&gt; relief (GA) + tulle pause plane (GB) + card</td><td class="kv">3.9 g · ~13 min</td></tr></tbody></table>
+      <div class="tp-pair" style="margin-top:26px;grid-template-columns:1.4fr 1fr">
+       <div><button class="shot" type="button" data-full="img/ss02_tool_gh.webp"><img src="img/ss02_tool_gh.webp" alt="SS02 SKIN family tool in Grasshopper: header and six numbered coloured columns, source to bake and export" loading="lazy"></button><div class="tp-cap"><span class="mono">Family tool · SS02_SKIN.gh · same layout in the 3 print files</span></div></div>
+       <div><button class="shot" type="button" data-full="img/ss02_library.webp"><img src="img/ss02_library.webp" alt="SS02 SKIN library board in Rhino: the three materials side by side with property cards" loading="lazy"></button><div class="tp-cap"><span class="mono">Rhino · SS02_SKIN_LIBRARY.3dm</span></div></div>
+      </div>
+      <div class="tp-dl"><a class="hot" href="files/steps/SS02_SKIN_STEPS.zip" download>Download .gh + .3dm · 369 KB</a><a href="files/steps/SS02_SKIN_STEPS.gh" download>.gh only · 84 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
+     </div>
+    <!--/TP:skin--></div></section>
 <section class="cstep fam" id="core" aria-labelledby="h-core"><div class="wrap">
  <div class="cstep-h"><span class="num mono">SS03 · CUSHIONING</span><h2 id="h-core">CORE</h2></div>
  <p class="lede"><em>Data in, cushion out.</em> A pressure map drives the cushion: thick and firm where an elbow presses, thin and soft where nothing does. Three structures read the same map: a lattice, a honeycomb and a one-line woodpile.</p>
@@ -223,19 +231,23 @@ html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6
   </div>
  </div>
 <!--TP:core-->
- <div class="tp">
-  <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS03 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
-   <p>SS03_CORE_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03_CORE_STEPS.3dm, where they sit on one board. Map, graded struts and final swatch bake as 5 firmness bands, graphite (soft) to orange (firm).</p></div>
-  <div class="tp-board"><button class="shot" type="button" data-full="img/ss03_board.webp"><img src="img/ss03_board.webp" alt="SS03 CORE step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
-   <div class="tp-cap"><span class="mono">Rhino · SS03_CORE_STEPS.3dm · named view 01 · TECHPACK BOARD</span><span class="mono">mm</span></div></div>
-  <div class="tp-pair">
-   <div><button class="shot" type="button" data-full="img/ss03_gh.webp"><img src="img/ss03_gh.webp" alt="SS03 CORE Grasshopper canvas: header and key, teal inputs, six coloured step columns, green bake band" width="3050" height="1017" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
-   <div><button class="shot" type="button" data-full="img/ss03_gh_detail.webp"><img src="img/ss03_gh_detail.webp" alt="SS03 CORE Grasshopper close-up: shared sliders feeding the first two steps" width="2412" height="684" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · inputs, steps 01-02</span></div></div>
-  </div>
-  <table class="tp-t"><thead><tr><th>Step</th><th>Solved by</th><th>In → out</th><th>Key value</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0, 180, 230);background:rgb(0, 180, 230)">01</span><b>PRESSURE MAP</b></td><td class="mono">Python 3 · pressure(x,y) -&gt; field_mesh()</td><td class="mono">W, H, map mode -&gt; pressure plane</td><td class="kv">peak 1.00 under the elbow</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 60, 170);background:rgb(255, 60, 170)">02</span><b>UNIT CELL</b></td><td class="mono">Python 3 · 8 x m_cyl() struts + cell box</td><td class="mono">a, az -&gt; one BCC cell</td><td class="kv">39.8° from vertical</td></tr><tr><td><span class="tpc" style="--c:rgb(230, 40, 60);background:rgb(230, 40, 60)">03</span><b>CELL GRID</b></td><td class="mono">Python 3 · lattice() at r_min</td><td class="mono">W, H, a, az -&gt; uniform cell grid</td><td class="kv">2304 struts · r 0.40</td></tr><tr><td><span class="tpc" style="--c:rgb(50, 90, 230);background:rgb(50, 90, 230)">04</span><b>GRADED BY THE MAP</b></td><td class="mono">Python 3 · lattice(): r = r_min + (r_max - r_min)·p</td><td class="mono">map + grid -&gt; graded struts</td><td class="kv">r 0.41 → 1.32 mm</td></tr><tr><td><span class="tpc" style="--c:rgb(150, 90, 255);background:rgb(150, 90, 255)">05</span><b>NODES + SKIN</b></td><td class="mono">Python 3 · m_ball() nodes + m_box() skin</td><td class="mono">graded grid -&gt; struts + balls + skin</td><td class="kv">0.8 mm skin · 4 layers</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 89, 31);background:rgb(255, 89, 31)">06</span><b>PRINT CHECK</b></td><td class="mono">Python 3 · build() -&gt; stats + print check</td><td class="mono">everything -&gt; final swatch + card</td><td class="kv">25.2 g TPU · ~113 min</td></tr></tbody></table>
-  <div class="tp-dl"><a class="hot" href="files/steps/SS03_CORE_STEPS.zip" download>Download .gh + .3dm · 4.3 MB</a><a href="files/steps/SS03_CORE_STEPS.gh" download>.gh only · 37 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
- </div>
-<!--/TP:core--></div></section>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS03 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03_CORE_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03_CORE_STEPS.3dm, where they sit on one board. Map, graded struts and final swatch bake as 5 firmness bands, graphite (soft) to orange (firm).</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/ss03_board.webp"><img src="img/ss03_board.webp" alt="SS03 CORE step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03_CORE_STEPS.3dm · named view 01 · TECHPACK BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/ss03_gh.webp"><img src="img/ss03_gh.webp" alt="SS03 CORE Grasshopper canvas: header and key, teal inputs, six coloured step columns, green bake band" width="3050" height="1017" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/ss03_gh_detail.webp"><img src="img/ss03_gh_detail.webp" alt="SS03 CORE Grasshopper close-up: shared sliders feeding the first two steps" width="2412" height="684" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · inputs, steps 01-02</span></div></div>
+      </div>
+      <table class="tp-t"><thead><tr><th>Step</th><th>Solved by</th><th>In → out</th><th>Key value</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0, 180, 230);background:rgb(0, 180, 230)">01</span><b>PRESSURE MAP</b></td><td class="mono">Python 3 · pressure(x,y) -&gt; field_mesh()</td><td class="mono">W, H, map mode -&gt; coloured pressure plane (0 soft .. 1 firm)</td><td class="kv">peak 0.99 under the elbow</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 60, 170);background:rgb(255, 60, 170)">02</span><b>UNIT CELL</b></td><td class="mono">Python 3 · 8 x m_cyl() struts + cell box</td><td class="mono">a, az -&gt; one BCC cell (GA) + cell box edges (GB)</td><td class="kv">39.8° from vertical</td></tr><tr><td><span class="tpc" style="--c:rgb(230, 40, 60);background:rgb(230, 40, 60)">03</span><b>CELL GRID</b></td><td class="mono">Python 3 · lattice() at r_min (uniform)</td><td class="mono">W, H, a, az -&gt; cell grid, every strut the same</td><td class="kv">2304 struts · r 0.40</td></tr><tr><td><span class="tpc" style="--c:rgb(50, 90, 230);background:rgb(50, 90, 230)">04</span><b>GRADED BY THE MAP</b></td><td class="mono">Python 3 · lattice(): r = r_min + (r_max-r_min)·p</td><td class="mono">map + grid -&gt; struts thick under load, thin elsewhere</td><td class="kv">r 0.41 → 1.32 mm</td></tr><tr><td><span class="tpc" style="--c:rgb(150, 90, 255);background:rgb(150, 90, 255)">05</span><b>NODES + SKIN</b></td><td class="mono">Python 3 · m_ball() nodes + m_box() skin</td><td class="mono">graded grid -&gt; struts + joint balls (GA) + 0.8 mm skin (GB)</td><td class="kv">0.8 mm skin · 4 layers</td></tr><tr><td><span class="tpc" style="--c:rgb(255, 89, 31);background:rgb(255, 89, 31)">06</span><b>PRINT CHECK</b></td><td class="mono">Python 3 · build() -&gt; stats + check</td><td class="mono">everything -&gt; final swatch + property card (PASS / FIX)</td><td class="kv">25.2 g TPU · ~113 min</td></tr></tbody></table>
+      <div class="tp-pair" style="margin-top:26px;grid-template-columns:1.4fr 1fr">
+       <div><button class="shot" type="button" data-full="img/ss03_tool_gh.webp"><img src="img/ss03_tool_gh.webp" alt="SS03 CORE family tool in Grasshopper: header and six numbered coloured columns, source to bake and export" loading="lazy"></button><div class="tp-cap"><span class="mono">Family tool · SS03_CORE.gh · same layout in the 3 print files</span></div></div>
+       <div><button class="shot" type="button" data-full="img/ss03_library.webp"><img src="img/ss03_library.webp" alt="SS03 CORE library board in Rhino: the three materials side by side with property cards" loading="lazy"></button><div class="tp-cap"><span class="mono">Rhino · SS03_CORE_LIBRARY.3dm</span></div></div>
+      </div>
+      <div class="tp-dl"><a class="hot" href="files/steps/SS03_CORE_STEPS.zip" download>Download .gh + .3dm · 4.3 MB</a><a href="files/steps/SS03_CORE_STEPS.gh" download>.gh only · 39 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
+     </div>
+    <!--/TP:core--></div></section>
 <section class="cstep" id="print" aria-labelledby="h-print"><div class="wrap">
  <div class="cstep-h"><span class="num mono">06</span><h2 id="h-print">THE PRINT QUEUE</h2></div>
  <p class="lede">Nine files, each with a print sheet: settings, the checks from the definition, mass and time. The skins pause at 0.4 mm so the tulle can go on; the one-line core prints straight from G-code, no slicer.</p>
@@ -247,8 +259,8 @@ html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6
  <div class="dl">
   <a href="files/SOFT_SYSTEMS_STEP_BY_STEP.pdf" target="_blank" rel="noopener"><span class="mono">PDF · 30 pages</span><h3>STEP BY STEP</h3><p>How the nine materials are built in Grasshopper, checked, baked and sent to the printer.</p></a>
   <a href="files/PRINT_SHEETS.pdf" target="_blank" rel="noopener"><span class="mono">PDF · 9 pages</span><h3>PRINT SHEETS</h3><p>One sheet per material: printer settings, checks, files.</p></a><!--TP:files-->
-  <a href="files/steps/SS01_MESH_STEPS.zip" download><span class="mono">ZIP · .gh + .3dm · 264 KB</span><h3>SS01 MESH · STEPS</h3><p>The organized step file and its baked board: six coloured steps, solver, in and out, bake to layers.</p></a>
-  <a href="files/steps/SS02_SKIN_STEPS.zip" download><span class="mono">ZIP · .gh + .3dm · 393 KB</span><h3>SS02 SKIN · STEPS</h3><p>The organized step file and its baked board: six coloured steps, solver, in and out, bake to layers.</p></a>
+  <a href="files/steps/SS01_MESH_STEPS.zip" download><span class="mono">ZIP · .gh + .3dm · 254 KB</span><h3>SS01 MESH · STEPS</h3><p>The organized step file and its baked board: six coloured steps, solver, in and out, bake to layers.</p></a>
+  <a href="files/steps/SS02_SKIN_STEPS.zip" download><span class="mono">ZIP · .gh + .3dm · 369 KB</span><h3>SS02 SKIN · STEPS</h3><p>The organized step file and its baked board: six coloured steps, solver, in and out, bake to layers.</p></a>
   <a href="files/steps/SS03_CORE_STEPS.zip" download><span class="mono">ZIP · .gh + .3dm · 4.3 MB</span><h3>SS03 CORE · STEPS</h3><p>The organized step file and its baked board: six coloured steps, solver, in and out, bake to layers.</p></a><!--/TP:files-->
  </div>
 </div></section>
