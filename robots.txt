@@ -4,6 +4,5 @@ Disallow: /controlmad/
 Disallow: /pattern-book/
 Disallow: /adidas-bottom-unit-review/
 Disallow: /claude/
-Disallow: /soft-systems/
 
 Sitemap: https://tigrestudio.co/sitemap.xml

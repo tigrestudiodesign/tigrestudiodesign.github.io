@@ -806,6 +806,13 @@ const P=[
   idea:'Measure how far every element is from an attractor, run that distance through a curve and let it set a size: drill holes in a panel, open a roof and thicken the columns under it.',
   out:'Halftone panels specified for CNC drilling, an attractor pavilion, and a live field you steer with the cursor.',
   pair:[['attractor-systems/img/halftone.webp','Drilled light: the halftone panel'],['attractor-systems/img/roof_aerial.webp','The pavilion: openings set by distance']]},
+ {slug:'soft-systems',nw:1,t:'Soft Systems',d:'Computational CMF · 3D printing',y:'2026',img:'img/sel__soft-systems.webp',alt:'SS01-B MESH STANDARD: orange square rings linked by graphite staples, printed in one piece',link:'soft-systems/',
+  sub:'Nine printable materials from one Grasshopper logic, then one of them taken through every unit of the master onto an EV armrest.',
+  role:'Grasshopper definitions, print checks, property cards, step-by-step books, Stager renders',tools:'Rhino 9 · Grasshopper · Kangaroo2 · Anemone · Crystallon · Python · Substance 3D Stager',
+  brief:'Printed material skins for footwear, robotics and car interiors, built from a rule instead of a mood board.',
+  idea:'Three families (a mesh that drapes, a skin that grips, a core that cushions), each a definition that designs the material, checks it against a 0.4 mm nozzle and writes its print file. EVO then runs the cushion through Rhino, Grasshopper, Kangaroo, Crystallon, Python, rendering and printing.',
+  out:'9 materials with STL and property cards, two PDF books, and SOFT SYSTEMS EVO: a print-ready TPU armrest with a step-by-step board for every station.',
+  pair:[['soft-systems/img/ss03-a_core_lattice.webp','SS03-A CORE LATTICE, graded by a pressure map'],['soft-systems/evo/img/e3_signal_hero.webp','EVO: the lattice on an EV armrest, SIGNAL colourway']]},
  {slug:'cad-to-ai',nw:1,t:'CAD to AI',d:'Visual exploration · AI imagery',y:'2026',img:'img/sel__cad-to-ai.webp',alt:'The twisted lamp as a plain Rhino render beside the same lamp placed in a dark living room by Midjourney',link:'cad-to-ai/',
   sub:'Eight of my Rhino renders run through Midjourney V9: the CAD stays the source, the AI is the stage set.',
   role:'Renders, prompts, curation and the honest what-held / what-drifted notes',tools:'Rhino 9 · Grasshopper · Blender · KeyShot · Midjourney V9',
@@ -997,7 +1004,7 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','node-lab','pantera','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
+const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
 {const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['cabina-01','irbis','lattice-textiles'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
