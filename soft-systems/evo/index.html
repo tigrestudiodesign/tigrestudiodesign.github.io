@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-ts-toggle data-ts-code="CD-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SOFT SYSTEMS EVO · One material through every unit of the master · Tigre Studio</title>
+<meta name="description" content="SOFT SYSTEMS EVO by Henry Mauricio Ortega: one printable cushion (SS03-A CORE LATTICE on an EV armrest) taken through Rhino, Grasshopper, Kangaroo, Crystallon, Python, rendering and 3D printing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../case.css?v=1">
+<script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../../ts/ts-kit.css?v=3"><script src="../../ts/ts-kit.js?v=4" defer></script>
+<style>
+:root{--pap:#ECE6DA}
+.hero h1{font-size:clamp(56px,11vw,190px);line-height:.86;margin:.2em 0 .1em}
+.hero h1 span{color:var(--hot)}.hero h1 .br{font-style:normal}@media(max-width:700px){.hero h1{font-size:16vw}.hero h1 .br{display:block}}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.hstats div{background:var(--ink);padding:18px}.hstats b{display:block;font:900 clamp(32px,4vw,56px)/1 var(--disp)}
+html[data-theme=light] .hstats div{background:var(--paper)}
+@media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);cursor:zoom-in;overflow:hidden;border-radius:14px}
+.shot.dark{background:#3a3a3d}
+.shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.shot:hover img{transform:scale(1.02)}
+.hero-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:36px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr 1fr}.hero-grid .shot:first-child{grid-column:1/-1}}
+.cstep{padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
+.cstep-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.cstep-h h2{font:900 clamp(38px,6.5vw,104px)/.9 var(--disp);margin:0}
+.cstep-h .num{color:var(--c,var(--hot))}
+.cstep p.lede{max-width:66ch}.lede em{font-style:normal;color:var(--hot)}
+.mono{font-family:var(--mono);font-weight:400}
+.route{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.route li{border-top:6px solid var(--c);padding-top:12px}.route a{text-decoration:none;display:block}
+.route b{display:block;font:900 15px/1.1 var(--disp);text-transform:uppercase}.route span{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:6px}
+.route i{display:inline-block;margin-top:8px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;padding:5px 7px;border-radius:5px;background:rgba(127,127,127,.18)}
+.route i.ok{background:rgba(47,191,113,.2);color:#2fbf71}.route i.wait{background:rgba(255,74,28,.15);color:var(--hot)}
+html[data-theme=light] .route i.ok{color:#0e8a4b}
+@media(max-width:1100px){.route{grid-template-columns:repeat(3,1fr)}}
+.st{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:26px}
+@media(max-width:900px){.st{grid-template-columns:1fr}}
+.st h3{font:900 clamp(26px,2.6vw,38px)/.95 var(--disp);margin:0 0 8px}
+.kv{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.kv td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+html[data-theme=light] .kv td{border-color:#d6d2ca}
+.kv td:first-child{font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;width:40%;padding-right:12px;padding-top:11px}
+.board{margin-top:22px}
+.board.half{max-width:760px}
+.board .cap{margin-top:8px;font-size:12px;opacity:.75}
+.note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--hot);background:rgba(255,74,28,.08);font-size:15px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.cmp td,.cmp th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2ca}
+.cmp th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+@media(max-width:800px){.cmp td:nth-child(5),.cmp th:nth-child(5){display:none}}
+.tree{font:400 13px/1.75 var(--mono);white-space:pre;overflow-x:auto;margin:26px 0 0;padding:22px;border:1px solid var(--line);border-radius:14px}
+html[data-theme=light] .tree{border-color:#d6d2ca}
+section[id]{scroll-margin-top:60px}
+::selection{background:var(--hot);color:#0b0b0c}
+</style>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<nav class="nav" aria-label="Soft Systems EVO sections"><div class="wrap">
+ <a data-ts-brand href="../" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ SOFT SYSTEMS EVO</span></a>
+ <ul><li><a href="#route">Route</a></li><li><a href="#e1">Model</a></li><li><a href="#e4">Simulate</a></li><li><a href="#e6">Cells</a></li><li><a href="#e8">Render</a></li><li><a href="#e9">Print</a></li><li><a href="#compare">Compare</a></li></ul>
+</div></nav>
+<div class="stripe"></div>
+<main id="main">
+<header class="hero grid"><div class="wrap">
+ <div class="hero-top"><span class="mono">Computational CMF · EV interior · 2026</span><span class="mono">Rhino → Grasshopper → simulate → cells → code → render → print</span></div>
+ <h1>SOFT<span>.</span><i class="br"></i>EVO</h1>
+ <p class="tag">ONE MATERIAL. EVERY UNIT OF THE MASTER.</p>
+ <p class="lede">The SS03-A CORE LATTICE from <a href="../">SOFT SYSTEMS</a>, taken off the swatch and onto a real part: a 240 × 80 mm EV door armrest under a 50 N elbow. Each unit of the master becomes one station, and every station hands its result to the next, from the first NURBS surface to a print-ready STL.</p>
+ <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>4,496</b><span class="mono">printable TPU struts</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
+ <div class="hero-grid">
+  <button class="shot dark" type="button" data-full="img/e3_signal_detail.webp"><img src="img/e3_signal_detail.webp" alt="SS03-A EVO armrest lattice rendered in Substance 3D Stager, SIGNAL colourway: graphite struts with Tigre orange where the elbow presses" width="1323" height="1320"></button>
+  <button class="shot dark" type="button" data-full="img/e3_oxide_hero.webp"><img src="img/e3_oxide_hero.webp" alt="SS03-A EVO armrest, OXIDE colourway: crimson and amber pressure zone on graphite" width="1323" height="1320"></button>
+  <button class="shot dark" type="button" data-full="img/e3_glacier_hero.webp"><img src="img/e3_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway: icy blue pressure zone on cool grey" width="1323" height="1320"></button>
+ </div>
+</div></header>
+
+<section class="cstep" id="route" aria-labelledby="h-route"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">00</span><h2 id="h-route">THE ROUTE</h2></div>
+ <p class="lede">Nine stations, one per unit. Every Grasshopper file is laid out the same way (six coloured columns, left to right, a READ ME, the solvers named) and every Rhino file carries a step-by-step board, so any station can be read on its own.</p>
+ <ul class="route">
+  <li style="--c:#00B4E6"><a href="#e1"><b>E1 · CARRIER</b><span>Rhino · the armrest surface</span><i class="ok">Done</i></a></li>
+  <li style="--c:#FF3CAA"><a href="#e2"><b>E2 · ATTRACT</b><span>Grasshopper · elbow field</span><i class="ok">Done</i></a></li>
+  <li style="--c:#E6283C"><a href="#e3"><b>E3 · CONFORM</b><span>Data trees · lattice to the top</span><i class="ok">Done</i></a></li>
+  <li style="--c:#325AE6"><a href="#e4"><b>E4 · PRESS</b><span>Kangaroo + Anemone</span><i class="ok">Done</i></a></li>
+  <li style="--c:#965AFF"><a href="#e5"><b>E5 · LOAD</b><span>Karamba3D · structure</span><i class="wait">Last</i></a></li>
+  <li style="--c:#E6283C"><a href="#e6"><b>E6 · CELLS</b><span>Crystallon · voxels + unit cell</span><i class="ok">Done</i></a></li>
+  <li style="--c:#00B4E6"><a href="#e7"><b>E7 · CODE</b><span>Python · no plugin</span><i class="ok">Done</i></a></li>
+  <li style="--c:#FF3CAA"><a href="#e8"><b>E8 · RENDER</b><span>Substance 3D Stager</span><i class="ok">Stager done</i></a></li>
+  <li style="--c:#FF591F"><a href="#e9"><b>E9 · PRINT</b><span>TPU · print check · STL</span><i class="ok">Done</i></a></li>
+ </ul>
+</div></section>
+
+<section class="cstep" id="e1" aria-labelledby="h-e1" style="--c:#00B4E6"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E1 · RHINO</span><h2 id="h-e1">CARRIER</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e1_top.webp"><img src="img/e1_top.webp" alt="E1 CARRIER: the armrest top as a NURBS surface over a rounded footprint" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>A SURFACE IS ITS CONTROL NET</h3>
+   <p>The part everything sits on: a 240 × 80 mm armrest with a crowned top and a rise at the elbow end, built from a 9 × 5 net of control points (degree 3), a rounded footprint and a closed pad.</p>
+   <table class="kv"><tr><td>size</td><td>240 × 80 mm footprint, corner radius 28 mm</td></tr><tr><td>top</td><td>18 mm base + 8 mm crown + 4 mm elbow rise</td></tr><tr><td>control net</td><td>9 × 5 points, degree 3</td></tr><tr><td>passes on</td><td>top surface, footprint, closed pad volume</td></tr></table>
+  </div>
+ </div>
+ <div class="board half"><button class="shot" type="button" data-full="img/e1_control_net.webp"><img src="img/e1_control_net.webp" alt="E1 CARRIER: the 9 x 5 control net that shapes the armrest top" width="1600" height="1066" loading="lazy"></button></div>
+</div></section>
+
+<section class="cstep" id="e2" aria-labelledby="h-e2" style="--c:#FF3CAA"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E2 · GRASSHOPPER</span><h2 id="h-e2">ATTRACT</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e2_lattice.webp"><img src="img/e2_lattice.webp" alt="E2 ATTRACT: the SS03-A lattice over the armrest footprint, sized by the attractor field" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>WHERE THE ARM PRESSES</h3>
+   <p>One elbow point and a row of forearm points that fade toward the hand make a 0–1 field. The field sizes every strut: thick and firm under the elbow, thin and soft where nothing presses.</p>
+   <table class="kv"><tr><td>attractors</td><td>1 elbow (R 38 mm) + 6 forearm points fading 60 %</td></tr><tr><td>field</td><td>0 = no load · 1 = peak</td></tr><tr><td>strut radius</td><td>0.40 – 1.33 mm from the field</td></tr></table>
+  </div>
+ </div>
+ <div class="board half"><button class="shot" type="button" data-full="img/e2_field.webp"><img src="img/e2_field.webp" alt="E2 ATTRACT: the attractor rings in plan" width="1600" height="1066" loading="lazy"></button></div>
+</div></section>
+
+<section class="cstep" id="e3" aria-labelledby="h-e3" style="--c:#E6283C"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E3 · DATA TREES + TWEEN</span><h2 id="h-e3">CONFORM</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e3_lattice.webp"><img src="img/e3_lattice.webp" alt="E3 CONFORM: the lattice fills the space under the curved armrest top" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>THE LATTICE FOLLOWS THE TOP</h3>
+   <p>Every node height is remapped so the flat E2 block fills the space under the curved top. A tween slider runs from flat (0) to fully conformal (1), so the step can be read in motion.</p>
+   <table class="kv"><tr><td>struts</td><td>11,222 (graph used by E4 and E5)</td></tr><tr><td>method</td><td>remap node z between base and top · tween 0 → 1</td></tr><tr><td>passes on</td><td>conformal lattice + the same field</td></tr></table>
+  </div>
+ </div>
+ <div class="board"><button class="shot" type="button" data-full="img/e3_board.webp"><img src="img/e3_board.webp" alt="E3 CONFORM step-by-step board from the Rhino file" width="2400" height="524" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E3_CONFORM.3dm</p></div>
+</div></section>
+
+<section class="cstep" id="e4" aria-labelledby="h-e4" style="--c:#325AE6"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E4 · KANGAROO + ANEMONE</span><h2 id="h-e4">PRESS</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e4_final_3d.webp"><img src="img/e4_final_3d.webp" alt="E4 PRESS: the lattice after a 50 N elbow press in Kangaroo" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>A 50 N ELBOW, PRESSED IN</h3>
+   <p>The lattice becomes a TPU truss in Kangaroo: struts as springs, joints that resist bending, a floor, a fixed base and a 50 N elbow. An Anemone loop presses in steps to draw the load–sink curve.</p>
+   <table class="kv"><tr><td>max sink</td><td>28.2 mm (98 % of nodes below 16.5 mm)</td></tr><tr><td>under the elbow</td><td>12.2 mm mean · 0.16 mm at the edges</td></tr><tr><td>bottomed out</td><td>45 of 278 loaded nodes</td></tr><tr><td>stiffness</td><td>about 1.8 N/mm</td></tr></table>
+   <p class="note">Honest read: the solver ran its full 5,000 iterations without settling, so these numbers are a trend, not a result. They say the same thing clearly: this lattice is too soft for an elbow. That is why E5 exists.</p>
+  </div>
+ </div>
+ <div class="board"><button class="shot" type="button" data-full="img/e4_board.webp"><img src="img/e4_board.webp" alt="E4 PRESS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E4_PRESS.3dm</p></div>
+</div></section>
+
+<section class="cstep" id="e5" aria-labelledby="h-e5" style="--c:#965AFF"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E5 · KARAMBA3D</span><h2 id="h-e5">LOAD</h2></div>
+ <p class="lede"><em>Running last.</em> Karamba treats every strut as a real TPU beam with rigid joints, analyses the 50 N elbow, sizes the struts to a target sink and switches off the ones that do no work. A first full analysis of all 11,222 beams ran in 0.4 s. Inside a Grasshopper solve the solver froze Rhino, so the station now runs Karamba from a script and Grasshopper only draws the results.</p>
+</div></section>
+
+<section class="cstep" id="e6" aria-labelledby="h-e6" style="--c:#E6283C"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E6 · CRYSTALLON</span><h2 id="h-e6">CELLS</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e6_final_3d.webp"><img src="img/e6_final_3d.webp" alt="E6 CELLS: the Crystallon cell lattice on the armrest" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>VOXELS + A LIBRARY CELL</h3>
+   <p>The same lattice, made the Crystallon way: conformal voxels between the flat base and the curved top, each filled with a library unit cell, trimmed to the rounded footprint and thickened by the same attractors.</p>
+   <table class="kv"><tr><td>voxels</td><td>30 × 10 × 2 = 600 (about 8 × 8 mm in plan)</td></tr><tr><td>struts</td><td>4,748 inside the footprint</td></tr><tr><td>strut r</td><td>0.40 – 1.33 mm</td></tr><tr><td>mass</td><td>25.2 g TPU</td></tr><tr><td>solve</td><td>under 3 s · 0 errors</td></tr></table>
+  </div>
+ </div>
+ <div class="board"><button class="shot" type="button" data-full="img/e6_board.webp"><img src="img/e6_board.webp" alt="E6 CELLS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E6_CELLS.3dm</p></div>
+</div></section>
+
+<section class="cstep" id="e7" aria-labelledby="h-e7" style="--c:#00B4E6"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E7 · PYTHON FOR RHINO</span><h2 id="h-e7">CODE</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e7_final_3d.webp"><img src="img/e7_final_3d.webp" alt="E7 CODE: the same lattice written as plain Python, no plugin" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>NO PLUGIN, EVERY RULE VISIBLE</h3>
+   <p>Every Crystallon step written out as plain Python and RhinoCommon: voxels by hand, corners joined to the cell centre, repeats dropped, struts outside the footprint removed, radius from the nearest attractor. It runs on the Mac too.</p>
+   <table class="kv"><tr><td>struts</td><td>4,800 before the trim · 4,496 after</td></tr><tr><td>strut r</td><td>0.40 – 1.25 mm</td></tr><tr><td>mass</td><td>82.8 g TPU</td></tr></table>
+   <p class="note">Not a copy: E7 drops edge struts where Crystallon cuts them, and its straight-line radius rule falls off more slowly than Crystallon's, so the struts come out thicker. Same cells, about three times the mass.</p>
+  </div>
+ </div>
+ <div class="board"><button class="shot" type="button" data-full="img/e7_board.webp"><img src="img/e7_board.webp" alt="E7 CODE step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E7_CODE.3dm</p></div>
+</div></section>
+
+<section class="cstep" id="e8" aria-labelledby="h-e8" style="--c:#FF3CAA"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E8 · SUBSTANCE 3D STAGER</span><h2 id="h-e8">RENDER</h2></div>
+ <p class="lede">Three colourways for the same part. The pressure zone glows where the elbow rests; the rest stays graphite so the structure reads. Rendered in Stager from the E3 lattice. AI passes in ComfyUI come next, and they only go on this page if they beat these renders.</p>
+ <div class="hero-grid" style="grid-template-columns:repeat(3,1fr)">
+  <button class="shot dark" type="button" data-full="img/e3_signal_hero.webp"><img src="img/e3_signal_hero.webp" alt="E8 RENDER: SIGNAL colourway, Tigre orange on graphite" width="1323" height="1320" loading="lazy"></button>
+  <button class="shot dark" type="button" data-full="img/e3_oxide_hero.webp"><img src="img/e3_oxide_hero.webp" alt="E8 RENDER: OXIDE colourway, crimson and amber on graphite" width="1323" height="1320" loading="lazy"></button>
+  <button class="shot dark" type="button" data-full="img/e3_glacier_hero.webp"><img src="img/e3_glacier_hero.webp" alt="E8 RENDER: GLACIER colourway, icy blue on cool grey" width="1323" height="1320" loading="lazy"></button>
+ </div>
+</div></section>
+
+<section class="cstep" id="e9" aria-labelledby="h-e9" style="--c:#FF591F"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">E9 · 3D PRINTING</span><h2 id="h-e9">PRINT</h2></div>
+ <div class="st">
+  <button class="shot" type="button" data-full="img/e9_final_3d.webp"><img src="img/e9_final_3d.webp" alt="E9 PRINT: the printable armrest: capped tubes, node balls and a bottom plate" width="1600" height="1066" loading="lazy"></button>
+  <div><h3>FROM SCREEN TO PART</h3>
+   <p>The E7 lattice made printable in TPU: every strut a closed tube no thinner than 0.9 mm, a ball at every joint, a 0.8 mm plate for the bed. A check runs before the slicer: overhangs, thin struts, bed size.</p>
+   <table class="kv"><tr><td>printed struts</td><td>4,496 · d ≥ 0.9 mm</td></tr><tr><td>node balls</td><td>1,503 (×1.2 strut radius)</td></tr><tr><td>check</td><td>0 flat struts · 0 too thin · fits a 256 mm bed</td></tr><tr><td>size</td><td>240 × 80 × 29 mm</td></tr><tr><td>print</td><td>TPU 95A · 0.4 mm nozzle · 0.2 mm layers · 220–230 °C</td></tr><tr><td>mass · time</td><td>up to 115 g · about 6.6 h (upper bounds)</td></tr><tr><td>file</td><td class="mono">SS03-A_EVO_E9_ARMREST.stl</td></tr></table>
+  </div>
+ </div>
+ <div class="board"><button class="shot" type="button" data-full="img/e9_board.webp"><img src="img/e9_board.webp" alt="E9 PRINT step-by-step board from the Rhino file" width="2400" height="643" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E9_PRINT.3dm</p></div>
+</div></section>
+
+<section class="cstep" id="compare" aria-labelledby="h-cmp"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">10</span><h2 id="h-cmp">SAME PART, FOUR METHODS</h2></div>
+ <p class="lede">The armrest, the attractors and the radius range stay the same across the route. Only the method changes, so the numbers can be compared.</p>
+ <table class="cmp"><thead><tr><th>Station</th><th>Method</th><th>Struts</th><th>Mass</th><th>What it showed</th></tr></thead><tbody>
+  <tr><td><b>E3</b> CONFORM</td><td>Grasshopper, own lattice code</td><td>11,222</td><td>–</td><td>the lattice can follow a curved product surface</td></tr>
+  <tr><td><b>E4</b> PRESS</td><td>Kangaroo + Anemone</td><td>11,222</td><td>–</td><td>too soft for a 50 N elbow (trend, not converged)</td></tr>
+  <tr><td><b>E6</b> CELLS</td><td>Crystallon voxels + unit cell</td><td>4,748</td><td>25.2 g</td><td>cell types swap in one slider</td></tr>
+  <tr><td><b>E7</b> CODE</td><td>Plain Python, no plugin</td><td>4,496</td><td>82.8 g</td><td>every rule visible; the radius rule drives mass</td></tr>
+  <tr><td><b>E9</b> PRINT</td><td>E7 + print rules</td><td>4,496</td><td>≤ 115 g</td><td>print-ready STL, every check passes</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="cstep" id="files" aria-labelledby="h-files"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">11</span><h2 id="h-files">THE FILES</h2></div>
+ <p class="lede">Every station saves the same set: the organized Grasshopper file, the Rhino file with its step-by-step board, an OBJ for Stager and three captures. The scripts that build and organize them live in _TOOLS.</p>
+ <pre class="tree">07 EVO/
+├─ E1 CARRIER/   SS03-A_EVO_E1_CARRIER.gh · .3dm · RENDER/…_PAD.obj
+├─ E2 ATTRACT/   SS03-A_EVO_E2_ATTRACT.gh · .3dm · RENDER/…_LATTICE.obj
+├─ E3 CONFORM/   SS03-A_EVO_E3_CONFORM.gh · .3dm · RENDER/…_LATTICE.obj
+├─ E4 PRESS/     SS03-A_EVO_E4_PRESS.gh · .3dm · RENDER/…_PRESSED.obj
+├─ E5 LOAD/      SS03-A_EVO_E5_LOAD.gh · solve_E5_karamba.py (runs last)
+├─ E6 CELLS/     SS03-A_EVO_E6_CELLS.gh · .3dm · RENDER/…_CELLS.obj
+├─ E7 CODE/      SS03-A_EVO_E7_CODE.gh · .3dm · RENDER/…_CODE.obj
+├─ E8 RENDER/    Stager scenes · SIGNAL / OXIDE / GLACIER renders
+├─ E9 PRINT/     SS03-A_EVO_E9_PRINT.gh · .3dm · PRINT/…_ARMREST.stl
+└─ _TOOLS/       build_EVO_E*.py · organize_E*.py · board_E*.py · finish_E*.py</pre>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>SOFT SYSTEMS EVO</h3><p class="mono" style="margin-top:10px">Personal project · Master in Parametric Design · Rhino 9 + Grasshopper · December 2026</p></div><a class="btn hot" href="../">Back to SOFT SYSTEMS</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbImg" alt=""><p class="mono" id="lbCt"></p><p id="lbCap"></p><div class="row"><button id="lbP" type="button">← Prev</button><button id="lbN" type="button">Next →</button><button class="x" id="lbX" type="button">Close</button></div></div>
+<script>
+(function(){
+ var q=function(s){return document.querySelector(s)},lb=q('#lb'),li=q('#lbImg'),lc=q('#lbCap'),lt=q('#lbCt'),shots=[].slice.call(document.querySelectorAll('.shot')),i=0,last=null;
+ function show(){var s=shots[i],m=s.querySelector('img');li.src=s.dataset.full||m.src;li.alt=m.alt;lc.textContent=m.alt;lt.textContent=(i+1)+' / '+shots.length}
+ shots.forEach(function(s,k){s.setAttribute('aria-label','Enlarge: '+s.querySelector('img').alt);s.addEventListener('click',function(){i=k;last=document.activeElement;show();lb.classList.add('open');q('#lbX').focus()})});
+ function close(){lb.classList.remove('open');if(last)last.focus()}
+ q('#lbX').onclick=close;q('#lbP').onclick=function(){i=(i-1+shots.length)%shots.length;show()};q('#lbN').onclick=function(){i=(i+1)%shots.length;show()};
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')q('#lbP').click();if(e.key==='ArrowRight')q('#lbN').click()});
+})();
+</script>
+</body>
+</html>
