@@ -4,57 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOFT SYSTEMS EVO · One material through every unit of the master · Tigre Studio</title>
-<meta name="description" content="SOFT SYSTEMS EVO by Henry Mauricio Ortega: one printable cushion (SS03-A CORE LATTICE on an EV armrest) taken through Rhino, Grasshopper, Kangaroo, Crystallon, Python, rendering and 3D printing.">
+<meta name="description" content="SOFT SYSTEMS EVO by Henry Mauricio Ortega: one printable cushion (SS03-A CORE LATTICE on an EV armrest) taken through Rhino, Grasshopper, Kangaroo, Karamba3D, Crystallon, Python, rendering and 3D printing, every step documented.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../case.css?v=1">
 <script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../../ts/ts-kit.css?v=3"><script src="../../ts/ts-kit.js?v=4" defer></script>
 <style>
+
 :root{--pap:#ECE6DA}
-.hero h1{font-size:clamp(56px,11vw,190px);line-height:.86;margin:.2em 0 .1em}
-.hero h1 span{color:var(--hot)}.hero h1 .br{font-style:normal}@media(max-width:700px){.hero h1{font-size:16vw}.hero h1 .br{display:block}}
+.hero h1{font-size:clamp(60px,12vw,200px);line-height:.86;margin:.2em 0 .1em}
+.hero h1 span{color:var(--hot)}.hero h1 .br{font-style:normal}@media(max-width:700px){.hero h1{font-size:17.5vw}.hero h1 .br{display:block}}
 .hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
 .hstats div{background:var(--ink);padding:18px}.hstats b{display:block;font:900 clamp(32px,4vw,56px)/1 var(--disp)}
 html[data-theme=light] .hstats div{background:var(--paper)}
 @media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
-.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);aspect-ratio:auto;cursor:zoom-in;overflow:hidden;border-radius:14px}
-.shot.dark{background:#3a3a3d}
-.shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.shot:hover img{transform:scale(1.02)}
-.hero-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:36px}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr 1fr}.hero-grid .shot:first-child{grid-column:1/-1}}
-.cstep{padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);cursor:zoom-in;overflow:hidden;border-radius:14px}
+html[data-theme=light] .shot{background:#e4ddd0}
+.shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .25s}
+.shot:hover img{transform:scale(1.03)}
+.hero-img{margin-top:36px;background:var(--pap);border-radius:18px}
+.cstep{padding:clamp(64px,9vw,140px) 0;border-top:1px solid var(--line)}
 .cstep-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-.cstep-h h2{font:900 clamp(38px,6.5vw,104px)/.9 var(--disp);margin:0}
-.cstep-h .num{color:var(--c,var(--hot))}
+.cstep-h h2{font:900 clamp(40px,7vw,112px)/.9 var(--disp);margin:0}
+.cstep-h .num{color:var(--hot)}
 .cstep p.lede{max-width:66ch}.lede em{font-style:normal;color:var(--hot)}
 .mono{font-family:var(--mono);font-weight:400}
-.route{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
-.route li{border-top:6px solid var(--c);padding-top:12px}.route a{text-decoration:none;display:block}
-.route b{display:block;font:900 15px/1.1 var(--disp);text-transform:uppercase}.route span{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:6px}
-.route i{display:inline-block;margin-top:8px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;padding:5px 7px;border-radius:5px;background:rgba(127,127,127,.18)}
-.route i.ok{background:rgba(47,191,113,.2);color:#2fbf71}.route i.wait{background:rgba(255,74,28,.15);color:var(--hot)}
-html[data-theme=light] .route i.ok{color:#0e8a4b}
-@media(max-width:1100px){.route{grid-template-columns:repeat(3,1fr)}}
-.st{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:26px}
-@media(max-width:900px){.st{grid-template-columns:1fr}}
-.st h3{font:900 clamp(26px,2.6vw,38px)/.95 var(--disp);margin:0 0 8px}
+/* how it reads */
+.cols{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cols li{border-top:6px solid var(--c);padding-top:12px}.cols b{display:block;font:900 15px/1.15 var(--disp);text-transform:uppercase}.cols span{display:block;font-size:14px;font-weight:700;opacity:.8;margin-top:6px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,1fr)}}
+/* library */
+.lib-tabs,.lib-v,.lib-view{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4a4a50;background:none;color:inherit;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,background .2s,transform .2s}
+.pill:hover{border-color:var(--hot);transform:translateY(-2px)}.pill[aria-pressed=true]{border-color:var(--hot);background:rgba(255,74,28,.15)}
+html[data-theme=light] .pill{border-color:#8f8b82}html[data-theme=light] .pill[aria-pressed=true]{border-color:var(--hot)}
+.lib{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:26px;align-items:start}
+@media(max-width:900px){.lib{grid-template-columns:1fr}}
+.lib-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.lib h3{font:900 clamp(30px,3.4vw,48px)/.95 var(--disp)}
 .kv{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
 .kv td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 html[data-theme=light] .kv td{border-color:#d6d2ca}
-.kv td:first-child{font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;width:40%;padding-right:12px;padding-top:11px}
-.board{margin-top:22px}
-.board.half{max-width:760px}
-.board .cap{margin-top:8px;font-size:12px;opacity:.75}
-.note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--hot);background:rgba(255,74,28,.14);font-size:15px;color:inherit;opacity:1}
-.board .shot{background:#f4f2ee}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.views{margin-top:12px;grid-template-columns:1fr!important}.vcap{margin-top:8px;font-size:12px;opacity:.75}
-.hero-grid .shot img{aspect-ratio:16/10;object-fit:cover}
-.cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
-.cmp td,.cmp th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
-html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2ca}
-.cmp th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-@media(max-width:800px){.cmp td:nth-child(5),.cmp th:nth-child(5){display:none}}
+.kv td:first-child{font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;width:42%;padding-right:12px;padding-top:11px}
+.chk{list-style:none;padding:0;margin:10px 0 0;font-size:14px}.chk li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+html[data-theme=light] .chk li{border-color:#d6d2ca}
+.chk b{font:700 11px/1.8 var(--mono);letter-spacing:.08em;min-width:44px}.chk .OK{color:#2fbf71}.chk .NOTE{color:var(--hot)}
+html[data-theme=light] .chk .OK{color:#0e8a4b}
+.lib-sub{margin-top:26px}
+/* stepper */
+.stepper{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:30px;align-items:start}
+@media(max-width:900px){.stepper{grid-template-columns:1fr}}
+.sp-fig{position:relative}.sp-badge{position:absolute;left:14px;top:14px;background:var(--hot);color:#fff;padding:7px 10px;border-radius:7px;font-size:11px;letter-spacing:.1em}
+.sp-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sp-bar button{height:44px;border:0;border-radius:8px;cursor:pointer;background:rgba(127,127,127,.18);color:inherit;font:700 12px/1 var(--mono);letter-spacing:.06em;position:relative;overflow:hidden;transition:transform .2s}
+.sp-bar button::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c);opacity:.35}
+.sp-bar button.done::before{opacity:1}.sp-bar button[aria-selected=true]{background:var(--c);color:#0b0b0c}.sp-bar button:hover{transform:translateY(-2px)}
+.sp-k{margin:22px 0 0;color:var(--hot)!important}.sp-t{font:900 clamp(34px,4vw,60px)/.92 var(--disp);margin:8px 0 0}
+.sp-why{font-size:clamp(17px,1.4vw,20px);margin:14px 0 0}
+.sp-note,.sp-gh{border-top:1.5px solid currentColor;margin-top:20px;padding-top:10px}.sp-note p,.sp-gh p{margin:4px 0}
+.sp-n{font-size:15px}.sp-g{font-size:11.5px!important;letter-spacing:.04em!important;text-transform:none!important;line-height:1.6}
+.sp-nav{display:flex;align-items:center;gap:12px;margin-top:24px}.sp-nav input{flex:1;accent-color:var(--hot)}
+/* print queue + files */
+.pq{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.pq td,.pq th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+html[data-theme=light] .pq td,html[data-theme=light] .pq th{border-color:#d6d2ca}
+.pq th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}.pq td.mono{font-size:12px}
+@media(max-width:800px){.pq td:nth-child(6),.pq th:nth-child(6),.pq td:nth-child(2),.pq th:nth-child(2){display:none}}
 .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:30px}
 .dl a{display:block;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
 .dl a:hover{border-color:var(--hot);transform:translateY(-3px)}.dl h3{font-size:26px;margin:8px 0 6px}.dl p{margin:0;opacity:.8;font-size:15px}
@@ -63,6 +77,66 @@ html[data-theme=light] .dl a{border-color:#d6d2ca}
 html[data-theme=light] .tree{border-color:#d6d2ca}
 section[id]{scroll-margin-top:60px}
 ::selection{background:var(--hot);color:#0b0b0c}
+
+
+    .tp{margin-top:clamp(48px,6vw,90px);border-top:1px dashed var(--line);padding-top:clamp(28px,4vw,48px)}
+    .tp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 22px;margin-bottom:18px}
+    .tp-h h3{font:900 clamp(26px,3.4vw,46px)/.95 var(--disp)}.tp-h p{max-width:62ch;margin:0;opacity:.85}
+    .tp-board{margin:0 0 14px}.tp-board .shot{background:#faf9f5}
+    .tp-pair{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.tp-pair .shot{background:#fff}
+    @media(max-width:800px){.tp-pair{grid-template-columns:1fr}}
+    .tp-cap{display:flex;justify-content:space-between;gap:10px;margin:8px 2px 0}
+    .tp-t{width:100%!important;max-width:none;table-layout:fixed;border-collapse:collapse;margin-top:26px;font-size:15px}
+    .tp-t th:nth-child(1){width:24%}.tp-t th:nth-child(2){width:31%}.tp-t th:nth-child(3){width:27%}.tp-t th:nth-child(4){width:18%}
+    .tp-t td{display:table-cell!important}
+    .tp-t th{text-align:left;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7;padding:10px 8px;border-bottom:1px solid var(--line)}
+    .tp-t td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    html[data-theme=light] .tp-t td,html[data-theme=light] .tp-t th{border-color:#d6d2ca}
+    .tp-t td:first-child{white-space:nowrap}.tp-t .tpc{display:inline-block;min-width:34px;padding:3px 7px;border-radius:6px;color:#fff;font:700 12px/1.2 var(--mono);margin-right:8px;background:var(--c)}
+    .tp-t td.mono{font-size:12px;text-transform:none;letter-spacing:.02em}
+    .tp-t td.kv{font:900 15px/1.2 var(--disp)}
+    @media(max-width:760px){.tp-t{table-layout:auto}.tp-t th:nth-child(3),.tp-t td:nth-child(3){display:none!important}}
+    .tp-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+    .tp-dl a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,transform .2s}
+    .tp-dl a:hover{border-color:var(--hot);transform:translateY(-2px)}.tp-dl a.hot{background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+    .tp-key{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+    .tp-key li{border-top:6px solid var(--c);padding-top:10px;font:900 13px/1.15 var(--disp);text-transform:uppercase}
+    .tp-key li span{display:block;font:400 11px/1.4 var(--mono);text-transform:none;opacity:.75;margin-top:4px}
+    @media(max-width:1000px){.tp-key{grid-template-columns:repeat(4,1fr)}}
+    .ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,40px);margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,3vw,40px);border-top:1px dashed var(--line)}
+.ap-hero .shot{background:var(--pap)}.ap-txt h3{font:900 clamp(30px,4vw,56px)/.92 var(--disp);margin-top:8px}.ap-mat{margin:10px 0 12px}
+.ap-board{grid-column:1/-1}.ap-board .shot{background:#faf9f5}
+.ap-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.ap-th{border-radius:8px!important;background:var(--pap)}
+.ap-keys{list-style:none;padding:0;margin:14px 0 0}.ap-keys li{display:flex;justify-content:space-between;gap:12px;padding:8px 0 8px 12px;border-bottom:1px solid var(--line);border-left:5px solid var(--c)}
+.ap-keys li b{font:900 15px/1.2 var(--disp);text-align:right}.ap-card{margin-top:12px;text-transform:none;letter-spacing:.02em;line-height:1.6}
+html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
+@media(max-width:800px){.ap{grid-template-columns:1fr}.ap-strip{grid-template-columns:repeat(3,1fr)}}
+
+.hero h1{font-size:clamp(56px,11vw,190px)}
+.hero-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:36px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr 1fr}.hero-grid .shot:first-child{grid-column:1/-1}}
+.shot.dark{background:#3a3a3d}.hero-grid .shot img{aspect-ratio:16/10;object-fit:cover}
+.route{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.route li{border-top:6px solid var(--c);padding-top:12px}.route a{text-decoration:none;display:block}
+.route b{display:block;font:900 15px/1.1 var(--disp);text-transform:uppercase}.route span{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:6px}
+.route i{display:inline-block;margin-top:8px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;padding:5px 7px;border-radius:5px;background:rgba(47,191,113,.2);color:#2fbf71}
+html[data-theme=light] .route i{color:#0e8a4b}
+@media(max-width:1100px){.route{grid-template-columns:repeat(3,1fr)}}
+.cstep-h .num{color:var(--c,var(--hot))}
+.st3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(36px,5vw,64px);align-items:start}
+@media(max-width:900px){.st3{grid-template-columns:1fr}}
+.views{display:grid;gap:12px;margin-top:12px}
+.cap{margin-top:8px;font-size:12px;opacity:.75}
+.note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--hot);background:rgba(255,74,28,.14);font-size:15px}
+.sp-fig .shot{background:#f4f2ee}.sp-fig .sp-badge{top:auto;bottom:14px;left:auto;right:14px;color:#fff!important}html[data-theme=light] .sp-fig .shot,html[data-theme=light] .tp-board .shot{outline:1px solid #d6d2ca}
+.tp3 th:nth-child(1){width:22%!important}.tp3 th:nth-child(2){width:38%!important}.tp3 th:nth-child(3){width:40%!important}
+.r-big{margin-top:26px}.r-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.r-three figure{margin:0}.r-three figcaption{margin-top:8px;font-size:12px;opacity:.8}
+@media(max-width:800px){.r-three{grid-template-columns:1fr}}
+.cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.cmp td,.cmp th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2ca}
+.cmp th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+@media(max-width:800px){.cmp td:nth-child(5),.cmp th:nth-child(5){display:none}}
 </style>
 </head>
 <body>
@@ -74,199 +148,288 @@ section[id]{scroll-margin-top:60px}
 <div class="stripe"></div>
 <main id="main">
 <header class="hero grid"><div class="wrap">
- <div class="hero-top"><span class="mono">Computational CMF · EV interior · 2026</span><span class="mono">Rhino → Grasshopper → simulate → cells → code → render → print</span></div>
+ <div class="hero-top"><span class="mono">Computational CMF · EV interior · 2026</span><span class="mono">Rhino → Grasshopper → simulate → structure → cells → code → render → print</span></div>
  <h1>SOFT<span>.</span><i class="br"></i>EVO</h1>
  <p class="tag">ONE MATERIAL. EVERY UNIT OF THE MASTER.</p>
- <p class="lede">The SS03-A CORE LATTICE from <a href="../">SOFT SYSTEMS</a>, taken off the swatch and onto a real part: a 240 × 80 mm EV door armrest under a 50 N elbow. Each unit of the master becomes one station, and every station hands its result to the next, from the first NURBS surface to a print-ready STL.</p>
- <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>4,496</b><span class="mono">printable TPU struts</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
+ <p class="lede">The SS03-A CORE LATTICE from <a href="../">SOFT SYSTEMS</a>, taken off the swatch and onto a real part: a 240 × 80 mm EV door armrest under a 50 N elbow. Each unit of the master becomes one station, and every station hands its result to the next, from the first NURBS surface to a print-ready STL. Every station is documented the same way: six steps, the board, the Grasshopper file.</p>
+ <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>42</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
  <div class="hero-grid">
-  <button class="shot dark" type="button" data-full="img/e8_signal_hero.webp"><img src="img/e8_signal_hero.webp" alt="SS03-A EVO armrest lattice rendered in Substance 3D Stager, SIGNAL colourway: graphite struts with Tigre orange where the elbow presses" width="1600" height="1000"></button>
-  <button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="SS03-A EVO armrest, OXIDE colourway: crimson and amber pressure zone on graphite" width="1600" height="1000"></button>
-  <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway: icy blue pressure zone on cool grey" width="1600" height="1000"></button>
+  <button class="shot dark" type="button" data-full="img/e8_signal_hero.webp"><img src="img/e8_signal_hero.webp" alt="SS03-A EVO armrest lattice rendered in Substance 3D Stager, SIGNAL colourway" width="1600" height="998"></button>
+  <button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="SS03-A EVO armrest, OXIDE colourway" width="1600" height="998"></button>
+  <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway" width="1600" height="1000"></button>
  </div>
 </div></header>
-
 <section class="cstep" id="route" aria-labelledby="h-route"><div class="wrap">
  <div class="cstep-h"><span class="num mono">00</span><h2 id="h-route">THE ROUTE</h2></div>
- <p class="lede">Nine stations, one per unit. Every Grasshopper file is laid out the same way (six coloured columns, left to right, a READ ME, the solvers named) and every Rhino file carries a step-by-step board, so any station can be read on its own.</p>
- <ul class="route">
-  <li style="--c:#00B4E6"><a href="#e1"><b>E1 · CARRIER</b><span>Rhino · the armrest surface</span><i class="ok">Done</i></a></li>
-  <li style="--c:#FF3CAA"><a href="#e2"><b>E2 · ATTRACT</b><span>Grasshopper · elbow field</span><i class="ok">Done</i></a></li>
-  <li style="--c:#E6283C"><a href="#e3"><b>E3 · CONFORM</b><span>Data trees · lattice to the top</span><i class="ok">Done</i></a></li>
-  <li style="--c:#325AE6"><a href="#e4"><b>E4 · PRESS</b><span>Kangaroo + Anemone</span><i class="ok">Done</i></a></li>
-  <li style="--c:#965AFF"><a href="#e5"><b>E5 · LOAD</b><span>Karamba3D · structure</span><i class="ok">Done</i></a></li>
-  <li style="--c:#E6283C"><a href="#e6"><b>E6 · CELLS</b><span>Crystallon · voxels + unit cell</span><i class="ok">Done</i></a></li>
-  <li style="--c:#00B4E6"><a href="#e7"><b>E7 · CODE</b><span>Python · no plugin</span><i class="ok">Done</i></a></li>
-  <li style="--c:#FF3CAA"><a href="#e8"><b>E8 · RENDER</b><span>Stager · AI pass next</span><i class="ok">Stager done</i></a></li>
-  <li style="--c:#FF591F"><a href="#e9"><b>E9 · PRINT</b><span>TPU · print check · STL</span><i class="ok">Done</i></a></li>
- </ul>
+ <p class="lede">Nine stations, one per unit. Every Grasshopper file is laid out the same way (six coloured columns, left to right, a READ ME, the solvers named) and every Rhino file carries a step-by-step board. Pick a station, then click through its steps.</p>
+ <ul class="route"><li style="--c:#00B4E6"><a href="#e1"><b>E1 · CARRIER</b><span>Rhino · the armrest surface</span><i class="ok">Done</i></a></li><li style="--c:#FF3CAA"><a href="#e2"><b>E2 · ATTRACT</b><span>Grasshopper · elbow field</span><i class="ok">Done</i></a></li><li style="--c:#E6283C"><a href="#e3"><b>E3 · CONFORM</b><span>Data trees · lattice to the top</span><i class="ok">Done</i></a></li><li style="--c:#325AE6"><a href="#e4"><b>E4 · PRESS</b><span>Kangaroo + Anemone</span><i class="ok">Done</i></a></li><li style="--c:#965AFF"><a href="#e5"><b>E5 · LOAD</b><span>Karamba3D · structure</span><i class="ok">Done</i></a></li><li style="--c:#E6283C"><a href="#e6"><b>E6 · CELLS</b><span>Crystallon · voxels + cell</span><i class="ok">Done</i></a></li><li style="--c:#00B4E6"><a href="#e7"><b>E7 · CODE</b><span>Python · no plugin</span><i class="ok">Done</i></a></li><li style="--c:#FF3CAA"><a href="#e8"><b>E8 · RENDER</b><span>Stager · AI pass next</span><i class="ok">Stager done</i></a></li><li style="--c:#FF591F"><a href="#e9"><b>E9 · PRINT</b><span>TPU · print check · STL</span><i class="ok">Done</i></a></li></ul>
 </div></section>
-
-<section class="cstep" id="e1" aria-labelledby="h-e1" style="--c:#00B4E6"><div class="wrap">
+<section class="cstep fam" id="e1" aria-labelledby="h-e1" style="--c:#00B4E6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E1 · RHINO</span><h2 id="h-e1">CARRIER</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e1_hero.webp"><img src="img/e1_hero.webp" alt="E1 CARRIER: the armrest top as a NURBS surface over a rounded footprint" width="1600" height="900" loading="lazy"></button>
-  <div><h3>A SURFACE IS ITS CONTROL NET</h3>
-   <p>The part everything sits on: a 240 × 80 mm armrest with a crowned top and a rise at the elbow end, built from a 9 × 5 net of control points (degree 3), a rounded footprint and a closed pad.</p>
-   <table class="kv"><tr><td>size</td><td>240 × 80 mm footprint, corner radius 28 mm</td></tr><tr><td>top</td><td>18 mm base + 8 mm crown + 4 mm elbow rise</td></tr><tr><td>control net</td><td>9 × 5 points, degree 3</td></tr><tr><td>passes on</td><td>top surface, footprint, closed pad volume</td></tr></table>
+ <p class="lede"><em>A surface is its control net.</em> The part everything sits on: a 240 × 80 mm EV door armrest with a crowned top and a rise at the elbow end, built from a 9 × 5 net of control points (degree 3), a rounded footprint and a closed pad.</p>
+ <div class="stepper" data-st="E1" data-n="5">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="CARRIER steps" style="grid-template-columns:repeat(5,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="5" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e1_top.webp"><img src="img/e1_top.webp" alt="E1 CARRIER: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e1_side.webp"><img src="img/e1_side.webp" alt="E1 CARRIER: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e1_hero.webp"><img src="img/e1_hero.webp" alt="E1 CARRIER: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>size</td><td>240 × 80 mm footprint, corner radius 28 mm</td></tr><tr><td>top</td><td>18 mm base + 8 mm crown + 4 mm elbow rise</td></tr><tr><td>control net</td><td>9 × 5 points, degree 3</td></tr><tr><td>passes on</td><td>top surface, footprint, closed pad volume</td></tr></table></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e1_top.webp"><img src="img/e1_top.webp" alt="E1 CARRIER: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e1_side.webp"><img src="img/e1_side.webp" alt="E1 CARRIER: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+ <div class="tp-dl" style="margin-top:26px"><a class="hot" href="files/gh/SS03-A_EVO_E1_CARRIER.gh" download>Download .gh · 10 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3</span></div>
 </div></section>
-
-<section class="cstep" id="e2" aria-labelledby="h-e2" style="--c:#FF3CAA"><div class="wrap">
+<section class="cstep fam" id="e2" aria-labelledby="h-e2" style="--c:#FF3CAA"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E2 · GRASSHOPPER</span><h2 id="h-e2">ATTRACT</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e2_hero.webp"><img src="img/e2_hero.webp" alt="E2 ATTRACT: the SS03-A lattice over the armrest footprint, sized by the attractor field" width="1600" height="900" loading="lazy"></button>
-  <div><h3>WHERE THE ARM PRESSES</h3>
-   <p>One elbow point and a row of forearm points that fade toward the hand make a 0–1 field. The field sizes every strut: thick and firm under the elbow, thin and soft where nothing presses.</p>
-   <table class="kv"><tr><td>attractors</td><td>1 elbow (R 38 mm) + 6 forearm points fading 60 %</td></tr><tr><td>field</td><td>0 = no load · 1 = peak</td></tr><tr><td>strut radius</td><td>0.40 – 1.33 mm from the field</td></tr></table>
+ <p class="lede"><em>Where the arm presses.</em> One elbow point and six forearm points that fade toward the hand make a 0–1 field. The field sizes every strut: thick and firm under the elbow, thin and soft where nothing presses.</p>
+ <div class="stepper" data-st="E2" data-n="4">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="ATTRACT steps" style="grid-template-columns:repeat(4,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="4" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e2_top.webp"><img src="img/e2_top.webp" alt="E2 ATTRACT: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e2_side.webp"><img src="img/e2_side.webp" alt="E2 ATTRACT: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e2_hero.webp"><img src="img/e2_hero.webp" alt="E2 ATTRACT: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>attractors</td><td>1 elbow (R 38 mm) + 6 forearm points fading 60 %</td></tr><tr><td>field</td><td>0 = no load · 1 = peak</td></tr><tr><td>strut radius</td><td>0.40 – 1.33 mm from the field</td></tr></table></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e2_top.webp"><img src="img/e2_top.webp" alt="E2 ATTRACT: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e2_side.webp"><img src="img/e2_side.webp" alt="E2 ATTRACT: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+ <div class="tp-dl" style="margin-top:26px"><a class="hot" href="files/gh/SS03-A_EVO_E2_ATTRACT.gh" download>Download .gh · 31 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3</span></div>
 </div></section>
-
-<section class="cstep" id="e3" aria-labelledby="h-e3" style="--c:#E6283C"><div class="wrap">
+<section class="cstep fam" id="e3" aria-labelledby="h-e3" style="--c:#E6283C"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E3 · DATA TREES + TWEEN</span><h2 id="h-e3">CONFORM</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e3_hero.webp"><img src="img/e3_hero.webp" alt="E3 CONFORM: the lattice fills the space under the curved armrest top" width="1600" height="900" loading="lazy"></button>
-  <div><h3>THE LATTICE FOLLOWS THE TOP</h3>
-   <p>Every node height is remapped so the flat E2 block fills the space under the curved top. A tween slider runs from flat (0) to fully conformal (1), so the step can be read in motion.</p>
-   <table class="kv"><tr><td>struts</td><td>11,222 (graph used by E4 and E5)</td></tr><tr><td>method</td><td>remap node z between base and top · tween 0 → 1</td></tr><tr><td>passes on</td><td>conformal lattice + the same field</td></tr></table>
+ <p class="lede"><em>The lattice follows the top.</em> Every node height is remapped so the flat E2 block fills the space under the curved top. A tween slider runs from flat (0) to fully conformal (1), so the step can be read in motion.</p>
+ <div class="stepper" data-st="E3" data-n="6">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="CONFORM steps" style="grid-template-columns:repeat(6,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e3_top.webp"><img src="img/e3_top.webp" alt="E3 CONFORM: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e3_side.webp"><img src="img/e3_side.webp" alt="E3 CONFORM: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
- <div class="board"><button class="shot" type="button" data-full="img/e3_board.webp"><img src="img/e3_board.webp" alt="E3 CONFORM step-by-step board from the Rhino file" width="2400" height="524" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E3_CONFORM.3dm</p></div>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e3_hero.webp"><img src="img/e3_hero.webp" alt="E3 CONFORM: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>struts</td><td>11,222 (the graph E4 and E5 use)</td></tr><tr><td>method</td><td>remap node z between base and top · tween 0 → 1</td></tr><tr><td>passes on</td><td>conformal lattice + the same field</td></tr></table></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e3_top.webp"><img src="img/e3_top.webp" alt="E3 CONFORM: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e3_side.webp"><img src="img/e3_side.webp" alt="E3 CONFORM: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">E3 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03-A_EVO_E3_CONFORM.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03-A_EVO_E3_CONFORM.3dm, where they sit on one board. Column 06 is the real bake at the origin.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/e3_board.webp"><img src="img/e3_board.webp" alt="E3 CONFORM step-by-step board baked in Rhino: six coloured columns with solver, in and out, key value and result" width="4000" height="964" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03-A_EVO_E3_CONFORM.3dm · named view 00 BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/e3_gh.webp"><img src="img/e3_gh.webp" alt="E3 CONFORM Grasshopper canvas: header, key, READ ME and six coloured step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/e3_gh_detail.webp"><img src="img/e3_gh_detail.webp" alt="E3 CONFORM Grasshopper close-up: header, sliders and the first step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · header, inputs, first steps</span></div></div>
+      </div>
+      <table class="tp-t tp3"><thead><tr><th>Step</th><th>Solved by</th><th>What happened</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0,180,230);background:rgb(0,180,230)">01</span><b>SOURCE</b></td><td class="mono">Python 3 · 01.1 E1 CARRIER (same code as E1): NURBS top from 9 x 5 control points, rounded footprint</td><td>E1&#x27;s armrest is rebuilt from the same code so E3 starts from the real carrier: a curved NURBS top over a rounded 240 x 80 footprint (grey = control net).</td></tr><tr><td><span class="tpc" style="--c:rgb(255,60,170);background:rgb(255,60,170)">02</span><b>PATTERN</b></td><td class="mono">Python 3 · 02.1 ATTRACTOR FIELD: elbow + 6 forearm points, g = max w * exp(-(d/R)^2), optional picture blend</td><td>Seven attractors make a pressure map: the elbow pulls hardest, the forearm row fades toward the hand. Bands show where struts will get thick (orange) or stay thin (graphite).</td></tr><tr><td><span class="tpc" style="--c:rgb(230,40,60);background:rgb(230,40,60)">03</span><b>SHAPE</b></td><td class="mono">Python 3 · 03.1 LATTICE FROM THE FIELD: SS03-A lattice, strut r from the field, nodes remapped in Z under the top</td><td>The E2 lattice is cut to the footprint and every node height is remapped so the flat block fills the space under the curved top: z&#x27; = skin + (z - skin)(top - skin - cap)/height.</td></tr><tr><td><span class="tpc" style="--c:rgb(50,90,230);background:rgb(50,90,230)">04</span><b>ROWS</b></td><td class="mono">native · Tree Statistics + Tree Branch on the solver&#x27;s ROWS output (one branch per row of cells)</td><td>Each strut is filed under the path {row} of its cell along L. Blue/sky alternate rows; the black row is the branch picked by &#x27;row to highlight&#x27; in the GH.</td></tr><tr><td><span class="tpc" style="--c:rgb(150,90,255);background:rgb(150,90,255)">05</span><b>CARD</b></td><td class="mono">03.1 LATTICE FROM THE FIELD -&gt; CARD output -&gt; panel (live)</td><td>The solver measures what it built. Max strut angle &lt;= 45 deg means it prints without supports; mass is TPU 95A at 1.21 g/cm3.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,89,31);background:rgb(255,89,31)">06</span><b>BAKE + OBJ</b></td><td class="mono">Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E3_LATTICE.obj</td><td>BAKE writes the real layers (this column, at the origin) and the lattice OBJ. Re-baking replaces them; the step columns to the left are this board only.</td></tr></tbody></table>
+      <div class="tp-dl"><a class="hot" href="files/gh/SS03-A_EVO_E3_CONFORM.gh" download>Download .gh · 40 KB</a><a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download>All 8 definitions · zip</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
+     </div>
 </div></section>
-
-<section class="cstep" id="e4" aria-labelledby="h-e4" style="--c:#325AE6"><div class="wrap">
+<section class="cstep fam" id="e4" aria-labelledby="h-e4" style="--c:#325AE6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E4 · KANGAROO + ANEMONE</span><h2 id="h-e4">PRESS</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e4_hero.webp"><img src="img/e4_hero.webp" alt="E4 PRESS: the lattice after a 50 N elbow press in Kangaroo" width="1600" height="900" loading="lazy"></button>
-  <div><h3>A 50 N ELBOW, PRESSED IN</h3>
-   <p>The lattice becomes a TPU truss in Kangaroo: struts as springs, joints that resist bending, a floor, a fixed base and a 50 N elbow. An Anemone loop presses in steps to draw the load–sink curve.</p>
-   <table class="kv"><tr><td>max sink</td><td>28.2 mm (98 % of nodes below 16.5 mm)</td></tr><tr><td>under the elbow</td><td>12.2 mm mean · 0.16 mm at the edges</td></tr><tr><td>bottomed out</td><td>45 of 278 loaded nodes</td></tr><tr><td>stiffness</td><td>about 1.8 N/mm</td></tr></table>
-   <p class="note">Honest read: the solver ran its full 5,000 iterations without settling, so these numbers are a trend, not a result. They say the same thing clearly: this lattice is too soft for an elbow. That is why E5 exists.</p>
+ <p class="lede"><em>A 50 N elbow, pressed in.</em> The lattice becomes a TPU truss in Kangaroo: struts as springs, joints that resist bending, a floor, a fixed base and a 50 N elbow. An Anemone loop presses in steps to draw the load–sink curve.</p>
+ <div class="stepper" data-st="E4" data-n="6">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="PRESS steps" style="grid-template-columns:repeat(6,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e4_top.webp"><img src="img/e4_top.webp" alt="E4 PRESS: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e4_side.webp"><img src="img/e4_side.webp" alt="E4 PRESS: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
- <div class="board"><button class="shot" type="button" data-full="img/e4_board.webp"><img src="img/e4_board.webp" alt="E4 PRESS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E4_PRESS.3dm</p></div>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e4_hero.webp"><img src="img/e4_hero.webp" alt="E4 PRESS: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>max sink</td><td>28.2 mm (98 % of nodes below 16.5 mm)</td></tr><tr><td>under the elbow</td><td>12.2 mm mean · 0.16 mm at the edges</td></tr><tr><td>bottomed out</td><td>45 of 278 loaded nodes</td></tr><tr><td>stiffness</td><td>about 1.8 N/mm</td></tr></table><p class="note">Honest read: the solver ran its full 5,000 iterations without settling, so these numbers are a trend, not a result. The trend is clear: this lattice is too soft for an elbow. That is why E5 exists.</p></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e4_top.webp"><img src="img/e4_top.webp" alt="E4 PRESS: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e4_side.webp"><img src="img/e4_side.webp" alt="E4 PRESS: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">E4 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03-A_EVO_E4_PRESS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03-A_EVO_E4_PRESS.3dm, where they sit on one board. Column 06 is the real bake at the origin.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/e4_board.webp"><img src="img/e4_board.webp" alt="E4 PRESS step-by-step board baked in Rhino: six coloured columns with solver, in and out, key value and result" width="4000" height="964" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03-A_EVO_E4_PRESS.3dm · named view 00 BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/e4_gh.webp"><img src="img/e4_gh.webp" alt="E4 PRESS Grasshopper canvas: header, key, READ ME and six coloured step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/e4_gh_detail.webp"><img src="img/e4_gh_detail.webp" alt="E4 PRESS Grasshopper close-up: header, sliders and the first step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · header, inputs, first steps</span></div></div>
+      </div>
+      <table class="tp-t tp3"><thead><tr><th>Step</th><th>Solved by</th><th>What happened</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0,180,230);background:rgb(0,180,230)">01</span><b>SOURCE</b></td><td class="mono">Python 3 · 01.1 E3 LATTICE: the E3 CONFORM code (carrier + field + conformal lattice) -&gt; nodes + strut pairs</td><td>The E3 lattice (same code, same values) is read as a graph: every strut becomes a pair of node indices. This is what a physics solver needs.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,60,170);background:rgb(255,60,170)">02</span><b>LOAD</b></td><td class="mono">Python 3 · 02.1 ELBOW LOAD: Gaussian contact patch, base anchors, strut k = E A / L, joint goals 3 E I / L^3</td><td>A 50 N elbow is a soft Gaussian patch on the top nodes (bands = share of the pressure). Graphite dots: base nodes held by anchors.</td></tr><tr><td><span class="tpc" style="--c:rgb(230,40,60);background:rgb(230,40,60)">03</span><b>PRESS</b></td><td class="mono">Kangaroo2 · 03.7 KANGAROO PRESS (ZombieSolver) on stability + Length + Angle + Anchor + Floor + Load goals; 03.8 reads the sink</td><td>Kangaroo2 finds where every node settles. Bands = sink seen from above (graphite = 0, orange = max). Red lines = the pressed struts.</td></tr><tr><td><span class="tpc" style="--c:rgb(50,90,230);background:rgb(50,90,230)">04</span><b>STEPS</b></td><td class="mono">Anemone Fast Loop · 04.1-04.6 with a second ZombieSolver (04.4); 04.7 LOAD CURVE draws the graph</td><td>Anemone repeats the press from 0 to F. The curve is the pad&#x27;s feel: steeper = firmer. Secant stiffness = force / max sink.</td></tr><tr><td><span class="tpc" style="--c:rgb(150,90,255);background:rgb(150,90,255)">05</span><b>CARD</b></td><td class="mono">Python 3 · 05.1 PRESS CARD -&gt; panel (live)</td><td>One card for the whole station. If the solver hit its limit or the stability springs carry &gt; 10 %, the numbers are not trusted.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,89,31);background:rgb(255,89,31)">06</span><b>BAKE + OBJ</b></td><td class="mono">Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E4_PRESSED.obj</td><td>BAKE writes the real layers (this column, at the origin): pressed lattice with sink colours, arrows, anchors, the carrier top. OBJ goes to Stager.</td></tr></tbody></table>
+      <div class="tp-dl"><a class="hot" href="files/gh/SS03-A_EVO_E4_PRESS.gh" download>Download .gh · 63 KB</a><a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download>All 8 definitions · zip</a><span class="mono">Rhino 9 + Grasshopper · Kangaroo2 + Anemone</span></div>
+     </div>
 </div></section>
-
-<section class="cstep" id="e5" aria-labelledby="h-e5" style="--c:#965AFF"><div class="wrap">
+<section class="cstep fam" id="e5" aria-labelledby="h-e5" style="--c:#965AFF"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E5 · KARAMBA3D</span><h2 id="h-e5">LOAD</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e5_hero.webp"><img src="img/e5_hero.webp" alt="E5 LOAD: the sized and trimmed lattice with the elbow load arrows and the fixed base" width="1600" height="900" loading="lazy"></button>
-  <div><h3>REAL BEAMS, REAL NUMBERS</h3>
-   <p>Every strut becomes a TPU beam with its own round section and rigid joints, the base is fixed and a 50 N elbow presses on 278 top nodes. Karamba solves it, then the struts are scaled until the sink meets a 4 mm target and the laziest fifth is switched off.</p>
-   <table class="kv"><tr><td>model</td><td>11,222 beams · 1,604 fixed base nodes · 50 N elbow</td></tr><tr><td>as designed</td><td>7.95 mm max sink · 2.7 mm under the elbow · 147 g</td></tr><tr><td>sizing</td><td>struts ×1.25 in 2 passes: 7.95 → 4.41 → 4.05 mm</td></tr><tr><td>trim</td><td>2,244 struts off · 8,978 kept</td></tr><tr><td>optimised</td><td>4.05 mm max sink · 1.4 mm under the elbow · 213 g · r 0.50–1.70 mm</td></tr><tr><td>solve</td><td>under 1 s per analysis · 0 errors</td></tr></table>
-   <p class="note">What it says: E4 was right, the lattice is too soft. Meeting 4 mm costs about 45 % more TPU. And the trim cleared the hand end, because only the elbow load was applied: a real part needs a second load case (hand, edge lean) before trimming.</p>
+ <p class="lede"><em>Real beams, real numbers.</em> Every strut becomes a TPU beam with its own round section and rigid joints, the base is fixed and a 50 N elbow presses on 278 top nodes. Karamba solves it, scales the struts until the sink meets 4 mm and switches off the laziest fifth.</p>
+ <div class="stepper" data-st="E5" data-n="6">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="LOAD steps" style="grid-template-columns:repeat(6,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e5_top.webp"><img src="img/e5_top.webp" alt="E5 LOAD: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e5_side.webp"><img src="img/e5_side.webp" alt="E5 LOAD: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
- <div class="board"><button class="shot" type="button" data-full="img/e5_board.webp"><img src="img/e5_board.webp" alt="E5 LOAD step-by-step board from the Rhino file" width="2400" height="643" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E5_LOAD.3dm · Karamba runs from a script, Grasshopper reads the results</p></div>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e5_hero.webp"><img src="img/e5_hero.webp" alt="E5 LOAD: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>model</td><td>11,222 beams · 1,604 fixed base nodes · 50 N elbow</td></tr><tr><td>as designed</td><td>7.95 mm max sink · 2.7 mm under the elbow · 147 g</td></tr><tr><td>sizing</td><td>struts ×1.25 in 2 passes: 7.95 → 4.41 → 4.05 mm</td></tr><tr><td>trim</td><td>2,244 struts off · 8,978 kept</td></tr><tr><td>optimised</td><td>4.05 mm · 1.4 mm under the elbow · 213 g · r 0.50–1.70 mm</td></tr><tr><td>solve</td><td>under 1 s per analysis · 0 errors</td></tr></table><p class="note">What it says: E4 was right, the lattice is too soft. Meeting 4 mm costs about 45 % more TPU. The trim cleared the hand end because only the elbow load was applied: a real part needs a second load case (hand, edge lean) before trimming.</p></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e5_top.webp"><img src="img/e5_top.webp" alt="E5 LOAD: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e5_side.webp"><img src="img/e5_side.webp" alt="E5 LOAD: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">E5 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03-A_EVO_E5_LOAD.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03-A_EVO_E5_LOAD.3dm, where they sit on one board. Column 06 is the real bake at the origin.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/e5_board.webp"><img src="img/e5_board.webp" alt="E5 LOAD step-by-step board baked in Rhino: six coloured columns with solver, in and out, key value and result" width="4000" height="964" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03-A_EVO_E5_LOAD.3dm · named view 00 BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/e5_gh.webp"><img src="img/e5_gh.webp" alt="E5 LOAD Grasshopper canvas: header, key, READ ME and six coloured step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/e5_gh_detail.webp"><img src="img/e5_gh_detail.webp" alt="E5 LOAD Grasshopper close-up: header, sliders and the first step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · header, inputs, first steps</span></div></div>
+      </div>
+      <table class="tp-t tp3"><thead><tr><th>Step</th><th>Solved by</th><th>What happened</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0,180,230);background:rgb(0,180,230)">01</span><b>SOURCE</b></td><td class="mono">Python 3 · 01.1 E3 LATTICE: the E3 CONFORM code (carrier + field + conformal lattice) -&gt; nodes + strut pairs</td><td>The E3 lattice (same code, same values) is read as a graph: every strut becomes a pair of node indices, ready for Karamba.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,60,170);background:rgb(255,60,170)">02</span><b>MODEL</b></td><td class="mono">Karamba3D API · solve_E5_karamba.py: LineToBeam (rigid joints), TPU material, solid round sections, fixed supports, point loads</td><td>Every strut is a TPU beam with its own round section, joints are rigid like a printed node. Bands = share of the 50 N elbow; graphite circles = fixed base.</td></tr><tr><td><span class="tpc" style="--c:rgb(230,40,60);background:rgb(230,40,60)">03</span><b>ANALYZE</b></td><td class="mono">Karamba3D · 03.1 AnalyzeThI -&gt; 03.2 Nodal Displacements; 03.3 turns z-translation into sink (mm)</td><td>Karamba solves the frame in one linear step. Bands = sink seen from above (graphite = 0, orange = max). Red lines = the struts as analysed.</td></tr><tr><td><span class="tpc" style="--c:rgb(50,90,230);background:rgb(50,90,230)">04</span><b>OPTIMIZE</b></td><td class="mono">Karamba3D · 04.1 sizing loop (AnalyzeThI re-analysis) scales the struts to the target sink, 04.3 trims the laziest struts, analysed again</td><td>Every strut is scaled (field grading kept) until the max sink meets the target; the laziest struts are switched off. Layers = new radius, graphite thin -&gt; orange thick.</td></tr><tr><td><span class="tpc" style="--c:rgb(150,90,255);background:rgb(150,90,255)">05</span><b>CARD</b></td><td class="mono">Python 3 · 05.1 LOAD CARD -&gt; panel (live)</td><td>One card for the whole station: before / after sink, sizes, mass. Linear analysis - fine for a few mm of sink.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,89,31);background:rgb(255,89,31)">06</span><b>BAKE + OBJ</b></td><td class="mono">Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E5_OPTIMISED.obj</td><td>BAKE writes the real layers (this column, at the origin): optimised lattice coloured by radius, arrows, supports, the carrier top. OBJ goes to Stager.</td></tr></tbody></table>
+      <div class="tp-dl"><a class="hot" href="files/gh/SS03-A_EVO_E5_LOAD.gh" download>Download .gh · 39 KB</a><a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download>All 8 definitions · zip</a><span class="mono">Rhino 9 + Grasshopper · Karamba3D · run solve_E5_karamba.py</span></div>
+     </div>
 </div></section>
-
-<section class="cstep" id="e6" aria-labelledby="h-e6" style="--c:#E6283C"><div class="wrap">
+<section class="cstep fam" id="e6" aria-labelledby="h-e6" style="--c:#E6283C"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E6 · CRYSTALLON</span><h2 id="h-e6">CELLS</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e6_hero.webp"><img src="img/e6_hero.webp" alt="E6 CELLS: the Crystallon cell lattice on the armrest" width="1600" height="900" loading="lazy"></button>
-  <div><h3>VOXELS + A LIBRARY CELL</h3>
-   <p>The same lattice, made the Crystallon way: conformal voxels between the flat base and the curved top, each filled with a library unit cell, trimmed to the rounded footprint and thickened by the same attractors.</p>
-   <table class="kv"><tr><td>voxels</td><td>30 × 10 × 2 = 600 (about 8 × 8 mm in plan)</td></tr><tr><td>struts</td><td>4,748 inside the footprint</td></tr><tr><td>strut r</td><td>0.40 – 1.33 mm</td></tr><tr><td>mass</td><td>25.2 g TPU</td></tr><tr><td>solve</td><td>under 3 s · 0 errors</td></tr></table>
-   <p class="note">Read the colours: graphite is the thinnest strut. At these settings Crystallon's attractor falloff is so short that almost every strut stays at the minimum radius and only the struts right at the attractors thicken. That is why E6 is so light, and why E7 (a straight-line rule) is three times heavier.</p>
+ <p class="lede"><em>Voxels + a library cell.</em> The same lattice, made the Crystallon way: conformal voxels between the flat base and the curved top, each filled with a library unit cell, trimmed to the rounded footprint and thickened by the same attractors.</p>
+ <div class="stepper" data-st="E6" data-n="6">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="CELLS steps" style="grid-template-columns:repeat(6,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e6_top.webp"><img src="img/e6_top.webp" alt="E6 CELLS: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e6_side.webp"><img src="img/e6_side.webp" alt="E6 CELLS: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
- <div class="board"><button class="shot" type="button" data-full="img/e6_board.webp"><img src="img/e6_board.webp" alt="E6 CELLS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E6_CELLS.3dm</p></div>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e6_hero.webp"><img src="img/e6_hero.webp" alt="E6 CELLS: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>voxels</td><td>30 × 10 × 2 = 600 (about 8 × 8 mm in plan)</td></tr><tr><td>struts</td><td>4,748 inside the footprint</td></tr><tr><td>strut r</td><td>0.40 – 1.33 mm</td></tr><tr><td>mass</td><td>25.2 g TPU</td></tr><tr><td>solve</td><td>under 3 s · 0 errors</td></tr></table><p class="note">Read the colours: graphite is the thinnest strut. At these settings Crystallon&#x27;s attractor falloff is so short that almost every strut stays at the minimum radius; only the struts right at the attractors thicken. That is why E6 is so light.</p></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e6_top.webp"><img src="img/e6_top.webp" alt="E6 CELLS: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e6_side.webp"><img src="img/e6_side.webp" alt="E6 CELLS: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">E6 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03-A_EVO_E6_CELLS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03-A_EVO_E6_CELLS.3dm, where they sit on one board. Column 06 is the real bake at the origin.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/e6_board.webp"><img src="img/e6_board.webp" alt="E6 CELLS step-by-step board baked in Rhino: six coloured columns with solver, in and out, key value and result" width="4000" height="964" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03-A_EVO_E6_CELLS.3dm · named view 00 BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/e6_gh.webp"><img src="img/e6_gh.webp" alt="E6 CELLS Grasshopper canvas: header, key, READ ME and six coloured step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/e6_gh_detail.webp"><img src="img/e6_gh_detail.webp" alt="E6 CELLS Grasshopper close-up: header, sliders and the first step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · header, inputs, first steps</span></div></div>
+      </div>
+      <table class="tp-t tp3"><thead><tr><th>Step</th><th>Solved by</th><th>What happened</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0,180,230);background:rgb(0,180,230)">01</span><b>SOURCE</b></td><td class="mono">Python 3 · 01.1 CARRIER + ATTRACTORS: the E1 carrier code + the E3 attractor points, lifted to the top</td><td>Same armrest, same elbow + forearm attractors as E2/E3. Only the lattice method changes.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,60,170);background:rgb(255,60,170)">02</span><b>VOXELS</b></td><td class="mono">Crystallon · 02.2 Morph Between Surfaces: conformal voxels between the base and the curved top (02.1 makes the 0-1 parameters)</td><td>Crystallon splits the space between the flat base and the curved top into conformal cells: every cell follows the top.</td></tr><tr><td><span class="tpc" style="--c:rgb(230,40,60);background:rgb(230,40,60)">03</span><b>CELLS</b></td><td class="mono">Crystallon · 03.1 Cell Type -&gt; 03.2 Cell Lattice Fill -&gt; 03.3 Remove Duplicate Curves -&gt; 03.4 Trim Lattice (footprint prism)</td><td>Each voxel gets the library unit cell; duplicates are removed and the corners outside the rounded footprint are trimmed.</td></tr><tr><td><span class="tpc" style="--c:rgb(50,90,230);background:rgb(50,90,230)">04</span><b>THICKEN</b></td><td class="mono">Crystallon · 04.1 Lattice Thickness Attractor (radius per strut from the attractors) -&gt; Python 3 · 04.2 tubes</td><td>Crystallon gives every strut a radius from its distance to the attractors: thick under the elbow, thin at the hand. Layers = radius bands.</td></tr><tr><td><span class="tpc" style="--c:rgb(150,90,255);background:rgb(150,90,255)">05</span><b>CARD</b></td><td class="mono">Python 3 · 05.1 CELLS CARD -&gt; panel (live)</td><td>One card for the whole station: voxel count, cell type, struts, radius range, mass.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,89,31);background:rgb(255,89,31)">06</span><b>BAKE + OBJ</b></td><td class="mono">Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E6_CELLS.obj</td><td>BAKE writes the real layers (this column, at the origin): the cell lattice coloured by radius, the attractors, the carrier top. OBJ goes to Stager.</td></tr></tbody></table>
+      <div class="tp-dl"><a class="hot" href="files/gh/SS03-A_EVO_E6_CELLS.gh" download>Download .gh · 139 KB</a><a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download>All 8 definitions · zip</a><span class="mono">Rhino 9 + Grasshopper · Crystallon V2</span></div>
+     </div>
 </div></section>
-
-<section class="cstep" id="e7" aria-labelledby="h-e7" style="--c:#00B4E6"><div class="wrap">
+<section class="cstep fam" id="e7" aria-labelledby="h-e7" style="--c:#00B4E6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E7 · PYTHON FOR RHINO</span><h2 id="h-e7">CODE</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e7_hero.webp"><img src="img/e7_hero.webp" alt="E7 CODE: the same lattice written as plain Python, no plugin" width="1600" height="900" loading="lazy"></button>
-  <div><h3>NO PLUGIN, EVERY RULE VISIBLE</h3>
-   <p>Every Crystallon step written out as plain Python and RhinoCommon: voxels by hand, corners joined to the cell centre, repeats dropped, struts outside the footprint removed, radius from the nearest attractor. It runs on the Mac too.</p>
-   <table class="kv"><tr><td>struts</td><td>4,800 before the trim · 4,496 after</td></tr><tr><td>strut r</td><td>0.40 – 1.25 mm</td></tr><tr><td>mass</td><td>82.8 g TPU</td></tr></table>
-   <p class="note">Not a copy: E7 drops edge struts where Crystallon cuts them, and its straight-line radius rule falls off more slowly than Crystallon's, so the struts come out thicker. Same cells, about three times the mass.</p>
+ <p class="lede"><em>No plugin, every rule visible.</em> Every Crystallon step written as plain Python and RhinoCommon: voxels by hand, corners joined to the cell centre, repeats dropped, struts outside the footprint removed, radius from the nearest attractor. It runs on the Mac too.</p>
+ <div class="stepper" data-st="E7" data-n="6">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="CODE steps" style="grid-template-columns:repeat(6,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e7_top.webp"><img src="img/e7_top.webp" alt="E7 CODE: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e7_side.webp"><img src="img/e7_side.webp" alt="E7 CODE: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
- <div class="board"><button class="shot" type="button" data-full="img/e7_board.webp"><img src="img/e7_board.webp" alt="E7 CODE step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E7_CODE.3dm</p></div>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e7_hero.webp"><img src="img/e7_hero.webp" alt="E7 CODE: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>struts</td><td>4,800 before the trim · 4,496 after</td></tr><tr><td>strut r</td><td>0.40 – 1.25 mm</td></tr><tr><td>mass</td><td>82.8 g TPU</td></tr></table><p class="note">Not a copy of E6: E7 drops edge struts where Crystallon cuts them, and its straight-line radius rule falls off more slowly than Crystallon&#x27;s, so the struts come out thicker. Same cells, about three times the mass.</p></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e7_top.webp"><img src="img/e7_top.webp" alt="E7 CODE: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e7_side.webp"><img src="img/e7_side.webp" alt="E7 CODE: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">E7 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03-A_EVO_E7_CODE.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03-A_EVO_E7_CODE.3dm, where they sit on one board. Column 06 is the real bake at the origin.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/e7_board.webp"><img src="img/e7_board.webp" alt="E7 CODE step-by-step board baked in Rhino: six coloured columns with solver, in and out, key value and result" width="4000" height="964" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03-A_EVO_E7_CODE.3dm · named view 00 BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/e7_gh.webp"><img src="img/e7_gh.webp" alt="E7 CODE Grasshopper canvas: header, key, READ ME and six coloured step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/e7_gh_detail.webp"><img src="img/e7_gh_detail.webp" alt="E7 CODE Grasshopper close-up: header, sliders and the first step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · header, inputs, first steps</span></div></div>
+      </div>
+      <table class="tp-t tp3"><thead><tr><th>Step</th><th>Solved by</th><th>What happened</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0,180,230);background:rgb(0,180,230)">01</span><b>SOURCE</b></td><td class="mono">Python 3 · 01.1 CARRIER + ATTRACTORS: the E1 carrier code + the E3 attractor points, lifted to the top</td><td>Same armrest, same attractors as E6. No plugin from here on: every step below is plain Python.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,60,170);background:rgb(255,60,170)">02</span><b>VOXELS</b></td><td class="mono">Python 3 · 02.2 CONFORMAL VOXELS: corner (i, j, k) = base point + k/nz of the way up to the curved top</td><td>The voxels are computed by hand: each corner sits on the base, k/nz of the way up to the curved top (Crystallon&#x27;s Morph Between Surfaces).</td></tr><tr><td><span class="tpc" style="--c:rgb(230,40,60);background:rgb(230,40,60)">03</span><b>CELLS</b></td><td class="mono">Python 3 · 03.1 BCC CELLS + TRIM: corners to centre, rounded-point keys drop repeats, both ends inside the footprint</td><td>Every voxel corner is joined to the voxel centre (BCC). Repeats are skipped; struts with an end outside the rounded footprint are dropped.</td></tr><tr><td><span class="tpc" style="--c:rgb(50,90,230);background:rgb(50,90,230)">04</span><b>THICKEN</b></td><td class="mono">Python 3 · 04.1 ATTRACTOR THICKNESS: r = rmax - (rmax - rmin) * min(d / influence, 1) -&gt; 04.2 tubes</td><td>Radius from the nearest attractor, written out as one linear formula. Crystallon&#x27;s attractor falls off faster, so E7 struts come out thicker. Layers = radius bands.</td></tr><tr><td><span class="tpc" style="--c:rgb(150,90,255);background:rgb(150,90,255)">05</span><b>CARD</b></td><td class="mono">Python 3 · 05.1 CELLS CARD -&gt; panel (live)</td><td>Compare with E6: the same 4,800 BCC struts before the trim, but E7 drops edge struts instead of cutting them, and its linear radius rule gives about 3x the mass.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,89,31);background:rgb(255,89,31)">06</span><b>BAKE + OBJ</b></td><td class="mono">Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E7_CODE.obj</td><td>BAKE writes the real layers (this column, at the origin): the code lattice coloured by radius, the attractors, the carrier top. OBJ goes to Stager.</td></tr></tbody></table>
+      <div class="tp-dl"><a class="hot" href="files/gh/SS03-A_EVO_E7_CODE.gh" download>Download .gh · 33 KB</a><a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download>All 8 definitions · zip</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
+     </div>
 </div></section>
-
-<section class="cstep" id="e8" aria-labelledby="h-e8" style="--c:#FF3CAA"><div class="wrap">
+<section class="cstep fam" id="e8" aria-labelledby="h-e8" style="--c:#FF3CAA"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E8 · SUBSTANCE 3D STAGER</span><h2 id="h-e8">RENDER</h2></div>
- <p class="lede">Three colourways for the same part. The pressure zone glows where the elbow rests; the rest stays graphite so the structure reads. Rendered in Stager from the E3 lattice. AI passes in ComfyUI come next, and they only go on this page if they beat these renders.</p>
- <div class="hero-grid" style="grid-template-columns:repeat(3,1fr)">
-  <button class="shot dark" type="button" data-full="img/e8_signal_detail.webp"><img src="img/e8_signal_detail.webp" alt="E8 RENDER: SIGNAL colourway close-up, Tigre orange on graphite" width="1600" height="1000" loading="lazy"></button>
-  <button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="E8 RENDER: OXIDE colourway, crimson and amber on graphite" width="1600" height="1000" loading="lazy"></button>
-  <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="E8 RENDER: GLACIER colourway, icy blue on cool grey" width="1600" height="1000" loading="lazy"></button>
+ <p class="lede"><em>Three colourways for the same part.</em> The pressure zone glows where the elbow rests; the rest stays graphite so the structure reads. Rendered in Stager from the E3 lattice. The AI pass in ComfyUI follows the class on December 21–22, and it only goes on this page if it beats these renders.</p>
+ <div class="r-big"><button class="shot dark" type="button" data-full="img/e8_signal_detail.webp"><img src="img/e8_signal_detail.webp" alt="E8 RENDER: SIGNAL colourway close-up, Tigre orange on graphite" width="1600" height="1179" loading="lazy"></button></div>
+ <div class="r-three">
+  <figure><button class="shot dark" type="button" data-full="img/e8_signal_hero.webp"><img src="img/e8_signal_hero.webp" alt="E8 RENDER: SIGNAL colourway, Tigre orange on graphite" width="1600" height="998" loading="lazy"></button><figcaption class="mono">SIGNAL · orange on graphite</figcaption></figure>
+  <figure><button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="E8 RENDER: OXIDE colourway, crimson and amber on graphite" width="1600" height="998" loading="lazy"></button><figcaption class="mono">OXIDE · crimson + amber</figcaption></figure>
+  <figure><button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="E8 RENDER: GLACIER colourway, icy blue on cool grey" width="1600" height="1000" loading="lazy"></button><figcaption class="mono">GLACIER · ice on cool grey</figcaption></figure>
  </div>
 </div></section>
-
-<section class="cstep" id="e9" aria-labelledby="h-e9" style="--c:#FF591F"><div class="wrap">
+<section class="cstep fam" id="e9" aria-labelledby="h-e9" style="--c:#FF591F"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E9 · 3D PRINTING</span><h2 id="h-e9">PRINT</h2></div>
- <div class="st">
-  <button class="shot" type="button" data-full="img/e9_hero.webp"><img src="img/e9_hero.webp" alt="E9 PRINT: the printable armrest: capped tubes, node balls and a bottom plate" width="1600" height="900" loading="lazy"></button>
-  <div><h3>FROM SCREEN TO PART</h3>
-   <p>The E7 lattice made printable in TPU: every strut a closed tube no thinner than 0.9 mm, a ball at every joint, a 0.8 mm plate for the bed. A check runs before the slicer: overhangs, thin struts, bed size.</p>
-   <table class="kv"><tr><td>printed struts</td><td>4,496 · d ≥ 0.9 mm</td></tr><tr><td>node balls</td><td>1,503 (×1.2 strut radius)</td></tr><tr><td>check</td><td>0 flat struts · 0 too thin · fits a 256 mm bed</td></tr><tr><td>size</td><td>240 × 80 × 29 mm</td></tr><tr><td>print</td><td>TPU 95A · 0.4 mm nozzle · 0.2 mm layers · 220–230 °C</td></tr><tr><td>mass · time</td><td>up to 115 g · about 6.6 h (upper bounds)</td></tr><tr><td>file</td><td class="mono">SS03-A_EVO_E9_ARMREST.stl</td></tr></table>
+ <p class="lede"><em>From screen to part.</em> The E7 lattice made printable in TPU: every strut a closed tube no thinner than 0.9 mm, a ball at every joint, a 0.8 mm plate for the bed. A check runs before the slicer: overhangs, thin struts, bed size.</p>
+ <div class="stepper" data-st="E9" data-n="6">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="1260" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="PRINT steps" style="grid-template-columns:repeat(6,1fr)"></div>
+   <p class="mono sp-k"></p><h3 class="sp-t"></h3><p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">Solved by</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper / Rhino</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
   </div>
  </div>
- <div class="duo views"><button class="shot" type="button" data-full="img/e9_top.webp"><img src="img/e9_top.webp" alt="E9 PRINT: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e9_side.webp"><img src="img/e9_side.webp" alt="E9 PRINT: side view" width="2000" height="333" loading="lazy"></button></div>
- <p class="cap mono vcap">Top · side · same camera set on every station</p>
- <div class="board"><button class="shot" type="button" data-full="img/e9_board.webp"><img src="img/e9_board.webp" alt="E9 PRINT step-by-step board from the Rhino file" width="2400" height="643" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E9_PRINT.3dm</p></div>
+ <div class="st3"><div><button class="shot" type="button" data-full="img/e9_hero.webp"><img src="img/e9_hero.webp" alt="E9 PRINT: three-quarter view" width="1600" height="900" loading="lazy"></button><p class="cap mono">3/4 view · same camera on every station</p></div>
+  <div><p class="mono" style="color:var(--hot)">KEY NUMBERS</p><table class="kv"><tr><td>printed struts</td><td>4,496 · d ≥ 0.9 mm</td></tr><tr><td>node balls</td><td>1,503 (×1.2 strut radius)</td></tr><tr><td>check</td><td>0 flat struts · 0 too thin · fits a 256 mm bed</td></tr><tr><td>size</td><td>240 × 80 × 29 mm</td></tr><tr><td>print</td><td>TPU 95A · 0.4 mm nozzle · 0.2 mm layers · 220–230 °C</td></tr><tr><td>mass · time</td><td>up to 115 g · about 6.6 h (upper bounds)</td></tr></table></div></div>
+ <div class="views"><button class="shot" type="button" data-full="img/e9_top.webp"><img src="img/e9_top.webp" alt="E9 PRINT: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e9_side.webp"><img src="img/e9_side.webp" alt="E9 PRINT: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono">Top · side</p>
+     <div class="tp">
+      <div class="tp-h"><span class="num mono" style="color:var(--hot)">E9 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
+       <p>SS03-A_EVO_E9_PRINT.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03-A_EVO_E9_PRINT.3dm, where they sit on one board. Column 06 is the real bake at the origin.</p></div>
+      <div class="tp-board"><button class="shot" type="button" data-full="img/e9_board.webp"><img src="img/e9_board.webp" alt="E9 PRINT step-by-step board baked in Rhino: six coloured columns with solver, in and out, key value and result" width="4000" height="964" loading="lazy"></button>
+       <div class="tp-cap"><span class="mono">Rhino · SS03-A_EVO_E9_PRINT.3dm · named view 00 BOARD</span><span class="mono">mm</span></div></div>
+      <div class="tp-pair">
+       <div><button class="shot" type="button" data-full="img/e9_gh.webp"><img src="img/e9_gh.webp" alt="E9 PRINT Grasshopper canvas: header, key, READ ME and six coloured step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Grasshopper · whole canvas</span></div></div>
+       <div><button class="shot" type="button" data-full="img/e9_gh_detail.webp"><img src="img/e9_gh_detail.webp" alt="E9 PRINT Grasshopper close-up: header, sliders and the first step columns" loading="lazy"></button><div class="tp-cap"><span class="mono">Close-up · header, inputs, first steps</span></div></div>
+      </div>
+      <table class="tp-t tp3"><thead><tr><th>Step</th><th>Solved by</th><th>What happened</th></tr></thead><tbody><tr><td><span class="tpc" style="--c:rgb(0,180,230);background:rgb(0,180,230)">01</span><b>SOURCE</b></td><td class="mono">Python 3 · 01.1 CARRIER + ATTRACTORS: the E1 carrier code + the E3 attractor points, lifted to the top</td><td>Same armrest and attractors as every station. E9 only makes the E7 lattice printable.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,60,170);background:rgb(255,60,170)">02</span><b>LATTICE</b></td><td class="mono">Python 3 · 02.1 E7 LATTICE: the E7 code (voxels -&gt; BCC -&gt; trim -&gt; attractor radius), no plugin</td><td>The E7 code runs unchanged: conformal voxels, BCC cells, footprint trim, radius from the attractors. Layers = radius bands.</td></tr><tr><td><span class="tpc" style="--c:rgb(230,40,60);background:rgb(230,40,60)">03</span><b>SOLID</b></td><td class="mono">Python 3 · 03.1 PRINTABLE SOLID: capped 8-sided tubes (d &gt;= printable min), node balls, bottom plate</td><td>Every strut becomes a closed 8-sided tube, never thinner than the printable minimum; every joint gets a ball; a thin plate holds it on the bed.</td></tr><tr><td><span class="tpc" style="--c:rgb(50,90,230);background:rgb(50,90,230)">04</span><b>CHECK</b></td><td class="mono">Python 3 · 04.1 PRINT CHECK: strut angle vs overhang limit, strut d vs 2 nozzles, size vs bed</td><td>Graphite = prints as is. Red = flatter than the overhang limit: use tree supports or tilt the part. Plum = was too thin, raised in 03.</td></tr><tr><td><span class="tpc" style="--c:rgb(150,90,255);background:rgb(150,90,255)">05</span><b>CARD</b></td><td class="mono">Python 3 · 05.1 PRINT CARD: TPU settings, mass, filament, time -&gt; panel (live)</td><td>One card for the print: TPU settings, size check, mass and filament (upper bound, overlaps counted), rough print time.</td></tr><tr><td><span class="tpc" style="--c:rgb(255,89,31);background:rgb(255,89,31)">06</span><b>BAKE + STL</b></td><td class="mono">Python 3 · 06.1 BAKE + STL: final layers + PRINT/SS03-A_EVO_E9_ARMREST.stl (binary, mm)</td><td>BAKE writes the real layers (this column, at the origin) and the binary STL for the slicer (overlapping closed shells: the slicer unions them).</td></tr></tbody></table>
+      <div class="tp-dl"><a class="hot" href="files/gh/SS03-A_EVO_E9_PRINT.gh" download>Download .gh · 36 KB</a><a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download>All 8 definitions · zip</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
+     </div>
 </div></section>
-
 <section class="cstep" id="compare" aria-labelledby="h-cmp"><div class="wrap">
- <div class="cstep-h"><span class="num mono">10</span><h2 id="h-cmp">SAME PART, FOUR METHODS</h2></div>
+ <div class="cstep-h"><span class="num mono">10</span><h2 id="h-cmp">SAME PART, FIVE METHODS</h2></div>
  <p class="lede">The armrest, the attractors and the radius range stay the same across the route. Only the method changes, so the numbers can be compared.</p>
- <table class="cmp"><thead><tr><th>Station</th><th>Method</th><th>Struts</th><th>Mass</th><th>What it showed</th></tr></thead><tbody>
-  <tr><td><b>E3</b> CONFORM</td><td>Grasshopper, own lattice code</td><td>11,222</td><td>–</td><td>the lattice can follow a curved product surface</td></tr>
-  <tr><td><b>E4</b> PRESS</td><td>Kangaroo + Anemone</td><td>11,222</td><td>–</td><td>too soft for a 50 N elbow (trend, not converged)</td></tr>
-  <tr><td><b>E5</b> LOAD</td><td>Karamba3D beams, sized + trimmed</td><td>8,978</td><td>213 g</td><td>7.95 mm sink as designed; 4 mm costs about 45 % more TPU</td></tr>
-  <tr><td><b>E6</b> CELLS</td><td>Crystallon voxels + unit cell</td><td>4,748</td><td>25.2 g</td><td>cell types swap in one slider</td></tr>
-  <tr><td><b>E7</b> CODE</td><td>Plain Python, no plugin</td><td>4,496</td><td>82.8 g</td><td>every rule visible; the radius rule drives mass</td></tr>
-  <tr><td><b>E9</b> PRINT</td><td>E7 + print rules</td><td>4,496</td><td>≤ 115 g</td><td>print-ready STL, every check passes</td></tr>
- </tbody></table>
+ <table class="cmp"><thead><tr><th>Station</th><th>Method</th><th>Struts</th><th>Mass</th><th>What it showed</th></tr></thead><tbody><tr><td><b>E3</b> CONFORM</td><td>Grasshopper, own lattice code</td><td>11,222</td><td>–</td><td>the lattice can follow a curved product surface</td></tr><tr><td><b>E4</b> PRESS</td><td>Kangaroo + Anemone</td><td>11,222</td><td>–</td><td>too soft for a 50 N elbow (trend, not converged)</td></tr><tr><td><b>E5</b> LOAD</td><td>Karamba3D beams, sized + trimmed</td><td>8,978</td><td>213 g</td><td>7.95 mm sink as designed; 4 mm costs about 45 % more TPU</td></tr><tr><td><b>E6</b> CELLS</td><td>Crystallon voxels + unit cell</td><td>4,748</td><td>25.2 g</td><td>cell types swap in one slider</td></tr><tr><td><b>E7</b> CODE</td><td>Plain Python, no plugin</td><td>4,496</td><td>82.8 g</td><td>every rule visible; the radius rule drives mass</td></tr><tr><td><b>E9</b> PRINT</td><td>E7 + print rules</td><td>4,496</td><td>≤ 115 g</td><td>print-ready STL, every check passes</td></tr></tbody></table>
 </div></section>
-
 <section class="cstep" id="files" aria-labelledby="h-files"><div class="wrap">
  <div class="cstep-h"><span class="num mono">11</span><h2 id="h-files">THE FILES</h2></div>
- <p class="lede">The book, the eight organized definitions and the print file. Every station also keeps a .3dm with its step-by-step board and an OBJ for Stager in the project archive.</p>
  <div class="dl">
   <a href="files/SOFT_SYSTEMS_EVO_BOOK.pdf" target="_blank" rel="noopener"><span class="mono">PDF · 12 pages</span><h3>EVO BOOK</h3><p>The route, one page per station with its board and numbers, and the method comparison.</p></a>
-  <a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download><span class="mono">ZIP · 8 × .gh · 401 KB</span><h3>DEFINITIONS</h3><p>E1-E7 and E9, organized: six coloured columns, READ ME, named views. Plus solve_E5_karamba.py.</p></a>
+  <a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download><span class="mono">ZIP · 8 × .gh</span><h3>DEFINITIONS</h3><p>E1–E7 and E9, organized: six coloured columns, READ ME, named views. Plus solve_E5_karamba.py.</p></a>
   <a href="files/SS03-A_EVO_E9_ARMREST_STL.zip" download><span class="mono">ZIP · STL · 2.7 MB</span><h3>ARMREST STL</h3><p>The print-ready TPU armrest in mm. Overlapping closed shells: the slicer joins them.</p></a>
  </div>
- <pre class="tree">07 EVO/
-├─ E1 CARRIER/   SS03-A_EVO_E1_CARRIER.gh · .3dm · RENDER/…_PAD.obj
-├─ E2 ATTRACT/   SS03-A_EVO_E2_ATTRACT.gh · .3dm · RENDER/…_LATTICE.obj
-├─ E3 CONFORM/   SS03-A_EVO_E3_CONFORM.gh · .3dm · RENDER/…_LATTICE.obj
-├─ E4 PRESS/     SS03-A_EVO_E4_PRESS.gh · .3dm · RENDER/…_PRESSED.obj
-├─ E5 LOAD/      SS03-A_EVO_E5_LOAD.gh · .3dm · RESULTS.json · RENDER/…_OPTIMISED.obj
-├─ E6 CELLS/     SS03-A_EVO_E6_CELLS.gh · .3dm · RENDER/…_CELLS.obj
-├─ E7 CODE/      SS03-A_EVO_E7_CODE.gh · .3dm · RENDER/…_CODE.obj
-├─ E8 RENDER/    Stager scenes · SIGNAL / OXIDE / GLACIER renders
-├─ E9 PRINT/     SS03-A_EVO_E9_PRINT.gh · .3dm · PRINT/…_ARMREST.stl
-└─ _TOOLS/       build_EVO_E*.py · organize_E*.py · board_E*.py · finish_E*.py · fix_captures.py</pre>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>SOFT SYSTEMS EVO</h3><p class="mono" style="margin-top:10px">Personal project · Master in Parametric Design · Rhino 9 + Grasshopper · December 2026</p></div><a class="btn hot" href="../">Back to SOFT SYSTEMS</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbImg" alt=""><p class="mono" id="lbCt"></p><p id="lbCap"></p><div class="row"><button id="lbP" type="button">← Prev</button><button id="lbN" type="button">Next →</button><button class="x" id="lbX" type="button">Close</button></div></div>
 <script>
+var STEPS={"E1": [{"n": 1, "name": "CONTROL NET", "why": "The top starts as 45 points. Move one and the surface follows: that is the whole Rhino lesson in one part.", "note": "Python 3 · SS03-A_EVO_E1_CARRIER.gh", "col": "rgb(0,180,230)", "img": "img/e1_s1.webp", "gh": "SS03-A_EVO_E1_CARRIER.gh", "layer": "Rhino · SS03-A_EVO_E1_CARRIER.3dm"}, {"n": 2, "name": "TOP SURFACE", "why": "Degree 3 through the net: a crown across the width, a rise where the elbow lands.", "note": "Python 3 · SS03-A_EVO_E1_CARRIER.gh", "col": "rgb(255,60,170)", "img": "img/e1_s2.webp", "gh": "SS03-A_EVO_E1_CARRIER.gh", "layer": "Rhino · SS03-A_EVO_E1_CARRIER.3dm"}, {"n": 3, "name": "PAD", "why": "Rings from the rounded footprint inwards, lifted to the top, closed with walls and a base: a watertight pad.", "note": "Python 3 · SS03-A_EVO_E1_CARRIER.gh", "col": "rgb(230,40,60)", "img": "img/e1_s3.webp", "gh": "SS03-A_EVO_E1_CARRIER.gh", "layer": "Rhino · SS03-A_EVO_E1_CARRIER.3dm"}, {"n": 4, "name": "SUBD", "why": "The same pad as SubD from a coarse box cage, the form version of the part.", "note": "Python 3 · SS03-A_EVO_E1_CARRIER.gh", "col": "rgb(50,90,230)", "img": "img/e1_s4.webp", "gh": "SS03-A_EVO_E1_CARRIER.gh", "layer": "Rhino · SS03-A_EVO_E1_CARRIER.3dm"}, {"n": 5, "name": "VOLUME", "why": "The space between base and top: everything the next stations fill.", "note": "Python 3 · SS03-A_EVO_E1_CARRIER.gh", "col": "rgb(150,90,255)", "img": "img/e1_s5.webp", "gh": "SS03-A_EVO_E1_CARRIER.gh", "layer": "Rhino · SS03-A_EVO_E1_CARRIER.3dm"}], "E2": [{"n": 1, "name": "FIELD", "why": "Seven attractors, each a circle of influence. Their maximum is the field.", "note": "Python 3 · SS03-A_EVO_E2_ATTRACT.gh", "col": "rgb(0,180,230)", "img": "img/e2_s1.webp", "gh": "SS03-A_EVO_E2_ATTRACT.gh", "layer": "Rhino · SS03-A_EVO_E2_ATTRACT.3dm"}, {"n": 2, "name": "FIELD IN 3D", "why": "The same field as a height: where the arm rests, it rises.", "note": "Python 3 · SS03-A_EVO_E2_ATTRACT.gh", "col": "rgb(255,60,170)", "img": "img/e2_s2.webp", "gh": "SS03-A_EVO_E2_ATTRACT.gh", "layer": "Rhino · SS03-A_EVO_E2_ATTRACT.3dm"}, {"n": 3, "name": "LATTICE, TOP VIEW", "why": "The SS03-A lattice over the footprint, every strut sized by the field.", "note": "Python 3 · SS03-A_EVO_E2_ATTRACT.gh", "col": "rgb(230,40,60)", "img": "img/e2_s3.webp", "gh": "SS03-A_EVO_E2_ATTRACT.gh", "layer": "Rhino · SS03-A_EVO_E2_ATTRACT.3dm"}, {"n": 4, "name": "LATTICE", "why": "Thick and firm under the elbow, thin and soft toward the hand.", "note": "Python 3 · SS03-A_EVO_E2_ATTRACT.gh", "col": "rgb(50,90,230)", "img": "img/e2_s4.webp", "gh": "SS03-A_EVO_E2_ATTRACT.gh", "layer": "Rhino · SS03-A_EVO_E2_ATTRACT.3dm"}], "E3": [{"n": 1, "name": "SOURCE", "why": "E1's armrest is rebuilt from the same code so E3 starts from the real carrier: a curved NURBS top over a rounded 240 x 80 footprint (grey = control net).", "note": "Python 3 · 01.1 E1 CARRIER (same code as E1): NURBS top from 9 x 5 control points, rounded footprint", "col": "rgb(0,180,230)", "img": "img/e3_s1.webp", "gh": "SS03-A_EVO_E3_CONFORM.gh · group 01 · SOURCE", "layer": "SOFT SYSTEMS EVO::E3 CONFORM::STEPS::01 · SOURCE"}, {"n": 2, "name": "PATTERN", "why": "Seven attractors make a pressure map: the elbow pulls hardest, the forearm row fades toward the hand. Bands show where struts will get thick (orange) or stay thin (graphite).", "note": "Python 3 · 02.1 ATTRACTOR FIELD: elbow + 6 forearm points, g = max w * exp(-(d/R)^2), optional picture blend", "col": "rgb(255,60,170)", "img": "img/e3_s2.webp", "gh": "SS03-A_EVO_E3_CONFORM.gh · group 02 · PATTERN", "layer": "SOFT SYSTEMS EVO::E3 CONFORM::STEPS::02 · PATTERN"}, {"n": 3, "name": "SHAPE", "why": "The E2 lattice is cut to the footprint and every node height is remapped so the flat block fills the space under the curved top: z' = skin + (z - skin)(top - skin - cap)/height.", "note": "Python 3 · 03.1 LATTICE FROM THE FIELD: SS03-A lattice, strut r from the field, nodes remapped in Z under the top", "col": "rgb(230,40,60)", "img": "img/e3_s3.webp", "gh": "SS03-A_EVO_E3_CONFORM.gh · group 03 · SHAPE", "layer": "SOFT SYSTEMS EVO::E3 CONFORM::STEPS::03 · SHAPE"}, {"n": 4, "name": "ROWS", "why": "Each strut is filed under the path {row} of its cell along L. Blue/sky alternate rows; the black row is the branch picked by 'row to highlight' in the GH.", "note": "native · Tree Statistics + Tree Branch on the solver's ROWS output (one branch per row of cells)", "col": "rgb(50,90,230)", "img": "img/e3_s4.webp", "gh": "SS03-A_EVO_E3_CONFORM.gh · group 04 · ROWS", "layer": "SOFT SYSTEMS EVO::E3 CONFORM::STEPS::04 · ROWS"}, {"n": 5, "name": "CARD", "why": "The solver measures what it built. Max strut angle <= 45 deg means it prints without supports; mass is TPU 95A at 1.21 g/cm3.", "note": "03.1 LATTICE FROM THE FIELD -> CARD output -> panel (live)", "col": "rgb(150,90,255)", "img": "img/e3_s5.webp", "gh": "SS03-A_EVO_E3_CONFORM.gh · group 05 · CARD", "layer": "SOFT SYSTEMS EVO::E3 CONFORM::STEPS::05 · CARD"}, {"n": 6, "name": "BAKE + OBJ", "why": "BAKE writes the real layers (this column, at the origin) and the lattice OBJ. Re-baking replaces them; the step columns to the left are this board only.", "note": "Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E3_LATTICE.obj", "col": "rgb(255,89,31)", "img": "img/e3_s6.webp", "gh": "SS03-A_EVO_E3_CONFORM.gh · group 06 · BAKE + OBJ", "layer": "SOFT SYSTEMS EVO::E3 CONFORM::STEPS::06 · BAKE + OBJ"}], "E4": [{"n": 1, "name": "SOURCE", "why": "The E3 lattice (same code, same values) is read as a graph: every strut becomes a pair of node indices. This is what a physics solver needs.", "note": "Python 3 · 01.1 E3 LATTICE: the E3 CONFORM code (carrier + field + conformal lattice) -> nodes + strut pairs", "col": "rgb(0,180,230)", "img": "img/e4_s1.webp", "gh": "SS03-A_EVO_E4_PRESS.gh · group 01 · SOURCE", "layer": "SOFT SYSTEMS EVO::E4 PRESS::STEPS::01 · SOURCE"}, {"n": 2, "name": "LOAD", "why": "A 50 N elbow is a soft Gaussian patch on the top nodes (bands = share of the pressure). Graphite dots: base nodes held by anchors.", "note": "Python 3 · 02.1 ELBOW LOAD: Gaussian contact patch, base anchors, strut k = E A / L, joint goals 3 E I / L^3", "col": "rgb(255,60,170)", "img": "img/e4_s2.webp", "gh": "SS03-A_EVO_E4_PRESS.gh · group 02 · LOAD", "layer": "SOFT SYSTEMS EVO::E4 PRESS::STEPS::02 · LOAD"}, {"n": 3, "name": "PRESS", "why": "Kangaroo2 finds where every node settles. Bands = sink seen from above (graphite = 0, orange = max). Red lines = the pressed struts.", "note": "Kangaroo2 · 03.7 KANGAROO PRESS (ZombieSolver) on stability + Length + Angle + Anchor + Floor + Load goals; 03.8 reads the sink", "col": "rgb(230,40,60)", "img": "img/e4_s3.webp", "gh": "SS03-A_EVO_E4_PRESS.gh · group 03 · PRESS", "layer": "SOFT SYSTEMS EVO::E4 PRESS::STEPS::03 · PRESS"}, {"n": 4, "name": "STEPS", "why": "Anemone repeats the press from 0 to F. The curve is the pad's feel: steeper = firmer. Secant stiffness = force / max sink.", "note": "Anemone Fast Loop · 04.1-04.6 with a second ZombieSolver (04.4); 04.7 LOAD CURVE draws the graph", "col": "rgb(50,90,230)", "img": "img/e4_s4.webp", "gh": "SS03-A_EVO_E4_PRESS.gh · group 04 · STEPS", "layer": "SOFT SYSTEMS EVO::E4 PRESS::STEPS::04 · STEPS"}, {"n": 5, "name": "CARD", "why": "One card for the whole station. If the solver hit its limit or the stability springs carry > 10 %, the numbers are not trusted.", "note": "Python 3 · 05.1 PRESS CARD -> panel (live)", "col": "rgb(150,90,255)", "img": "img/e4_s5.webp", "gh": "SS03-A_EVO_E4_PRESS.gh · group 05 · CARD", "layer": "SOFT SYSTEMS EVO::E4 PRESS::STEPS::05 · CARD"}, {"n": 6, "name": "BAKE + OBJ", "why": "BAKE writes the real layers (this column, at the origin): pressed lattice with sink colours, arrows, anchors, the carrier top. OBJ goes to Stager.", "note": "Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E4_PRESSED.obj", "col": "rgb(255,89,31)", "img": "img/e4_s6.webp", "gh": "SS03-A_EVO_E4_PRESS.gh · group 06 · BAKE + OBJ", "layer": "SOFT SYSTEMS EVO::E4 PRESS::STEPS::06 · BAKE + OBJ"}], "E5": [{"n": 1, "name": "SOURCE", "why": "The E3 lattice (same code, same values) is read as a graph: every strut becomes a pair of node indices, ready for Karamba.", "note": "Python 3 · 01.1 E3 LATTICE: the E3 CONFORM code (carrier + field + conformal lattice) -> nodes + strut pairs", "col": "rgb(0,180,230)", "img": "img/e5_s1.webp", "gh": "SS03-A_EVO_E5_LOAD.gh · group 01 · SOURCE", "layer": "SOFT SYSTEMS EVO::E5 LOAD::STEPS::01 · SOURCE"}, {"n": 2, "name": "MODEL", "why": "Every strut is a TPU beam with its own round section, joints are rigid like a printed node. Bands = share of the 50 N elbow; graphite circles = fixed base.", "note": "Karamba3D API · solve_E5_karamba.py: LineToBeam (rigid joints), TPU material, solid round sections, fixed supports, point loads", "col": "rgb(255,60,170)", "img": "img/e5_s2.webp", "gh": "SS03-A_EVO_E5_LOAD.gh · group 02 · MODEL", "layer": "SOFT SYSTEMS EVO::E5 LOAD::STEPS::02 · MODEL"}, {"n": 3, "name": "ANALYZE", "why": "Karamba solves the frame in one linear step. Bands = sink seen from above (graphite = 0, orange = max). Red lines = the struts as analysed.", "note": "Karamba3D · 03.1 AnalyzeThI -> 03.2 Nodal Displacements; 03.3 turns z-translation into sink (mm)", "col": "rgb(230,40,60)", "img": "img/e5_s3.webp", "gh": "SS03-A_EVO_E5_LOAD.gh · group 03 · ANALYZE", "layer": "SOFT SYSTEMS EVO::E5 LOAD::STEPS::03 · ANALYZE"}, {"n": 4, "name": "OPTIMIZE", "why": "Every strut is scaled (field grading kept) until the max sink meets the target; the laziest struts are switched off. Layers = new radius, graphite thin -> orange thick.", "note": "Karamba3D · 04.1 sizing loop (AnalyzeThI re-analysis) scales the struts to the target sink, 04.3 trims the laziest struts, analysed again", "col": "rgb(50,90,230)", "img": "img/e5_s4.webp", "gh": "SS03-A_EVO_E5_LOAD.gh · group 04 · OPTIMIZE", "layer": "SOFT SYSTEMS EVO::E5 LOAD::STEPS::04 · OPTIMIZE"}, {"n": 5, "name": "CARD", "why": "One card for the whole station: before / after sink, sizes, mass. Linear analysis - fine for a few mm of sink.", "note": "Python 3 · 05.1 LOAD CARD -> panel (live)", "col": "rgb(150,90,255)", "img": "img/e5_s5.webp", "gh": "SS03-A_EVO_E5_LOAD.gh · group 05 · CARD", "layer": "SOFT SYSTEMS EVO::E5 LOAD::STEPS::05 · CARD"}, {"n": 6, "name": "BAKE + OBJ", "why": "BAKE writes the real layers (this column, at the origin): optimised lattice coloured by radius, arrows, supports, the carrier top. OBJ goes to Stager.", "note": "Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E5_OPTIMISED.obj", "col": "rgb(255,89,31)", "img": "img/e5_s6.webp", "gh": "SS03-A_EVO_E5_LOAD.gh · group 06 · BAKE + OBJ", "layer": "SOFT SYSTEMS EVO::E5 LOAD::STEPS::06 · BAKE + OBJ"}], "E6": [{"n": 1, "name": "SOURCE", "why": "Same armrest, same elbow + forearm attractors as E2/E3. Only the lattice method changes.", "note": "Python 3 · 01.1 CARRIER + ATTRACTORS: the E1 carrier code + the E3 attractor points, lifted to the top", "col": "rgb(0,180,230)", "img": "img/e6_s1.webp", "gh": "SS03-A_EVO_E6_CELLS.gh · group 01 · SOURCE", "layer": "SOFT SYSTEMS EVO::E6 CELLS::STEPS::01 · SOURCE"}, {"n": 2, "name": "VOXELS", "why": "Crystallon splits the space between the flat base and the curved top into conformal cells: every cell follows the top.", "note": "Crystallon · 02.2 Morph Between Surfaces: conformal voxels between the base and the curved top (02.1 makes the 0-1 parameters)", "col": "rgb(255,60,170)", "img": "img/e6_s2.webp", "gh": "SS03-A_EVO_E6_CELLS.gh · group 02 · VOXELS", "layer": "SOFT SYSTEMS EVO::E6 CELLS::STEPS::02 · VOXELS"}, {"n": 3, "name": "CELLS", "why": "Each voxel gets the library unit cell; duplicates are removed and the corners outside the rounded footprint are trimmed.", "note": "Crystallon · 03.1 Cell Type -> 03.2 Cell Lattice Fill -> 03.3 Remove Duplicate Curves -> 03.4 Trim Lattice (footprint prism)", "col": "rgb(230,40,60)", "img": "img/e6_s3.webp", "gh": "SS03-A_EVO_E6_CELLS.gh · group 03 · CELLS", "layer": "SOFT SYSTEMS EVO::E6 CELLS::STEPS::03 · CELLS"}, {"n": 4, "name": "THICKEN", "why": "Crystallon gives every strut a radius from its distance to the attractors: thick under the elbow, thin at the hand. Layers = radius bands.", "note": "Crystallon · 04.1 Lattice Thickness Attractor (radius per strut from the attractors) -> Python 3 · 04.2 tubes", "col": "rgb(50,90,230)", "img": "img/e6_s4.webp", "gh": "SS03-A_EVO_E6_CELLS.gh · group 04 · THICKEN", "layer": "SOFT SYSTEMS EVO::E6 CELLS::STEPS::04 · THICKEN"}, {"n": 5, "name": "CARD", "why": "One card for the whole station: voxel count, cell type, struts, radius range, mass.", "note": "Python 3 · 05.1 CELLS CARD -> panel (live)", "col": "rgb(150,90,255)", "img": "img/e6_s5.webp", "gh": "SS03-A_EVO_E6_CELLS.gh · group 05 · CARD", "layer": "SOFT SYSTEMS EVO::E6 CELLS::STEPS::05 · CARD"}, {"n": 6, "name": "BAKE + OBJ", "why": "BAKE writes the real layers (this column, at the origin): the cell lattice coloured by radius, the attractors, the carrier top. OBJ goes to Stager.", "note": "Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E6_CELLS.obj", "col": "rgb(255,89,31)", "img": "img/e6_s6.webp", "gh": "SS03-A_EVO_E6_CELLS.gh · group 06 · BAKE + OBJ", "layer": "SOFT SYSTEMS EVO::E6 CELLS::STEPS::06 · BAKE + OBJ"}], "E7": [{"n": 1, "name": "SOURCE", "why": "Same armrest, same attractors as E6. No plugin from here on: every step below is plain Python.", "note": "Python 3 · 01.1 CARRIER + ATTRACTORS: the E1 carrier code + the E3 attractor points, lifted to the top", "col": "rgb(0,180,230)", "img": "img/e7_s1.webp", "gh": "SS03-A_EVO_E7_CODE.gh · group 01 · SOURCE", "layer": "SOFT SYSTEMS EVO::E7 CODE::STEPS::01 · SOURCE"}, {"n": 2, "name": "VOXELS", "why": "The voxels are computed by hand: each corner sits on the base, k/nz of the way up to the curved top (Crystallon's Morph Between Surfaces).", "note": "Python 3 · 02.2 CONFORMAL VOXELS: corner (i, j, k) = base point + k/nz of the way up to the curved top", "col": "rgb(255,60,170)", "img": "img/e7_s2.webp", "gh": "SS03-A_EVO_E7_CODE.gh · group 02 · VOXELS", "layer": "SOFT SYSTEMS EVO::E7 CODE::STEPS::02 · VOXELS"}, {"n": 3, "name": "CELLS", "why": "Every voxel corner is joined to the voxel centre (BCC). Repeats are skipped; struts with an end outside the rounded footprint are dropped.", "note": "Python 3 · 03.1 BCC CELLS + TRIM: corners to centre, rounded-point keys drop repeats, both ends inside the footprint", "col": "rgb(230,40,60)", "img": "img/e7_s3.webp", "gh": "SS03-A_EVO_E7_CODE.gh · group 03 · CELLS", "layer": "SOFT SYSTEMS EVO::E7 CODE::STEPS::03 · CELLS"}, {"n": 4, "name": "THICKEN", "why": "Radius from the nearest attractor, written out as one linear formula. Crystallon's attractor falls off faster, so E7 struts come out thicker. Layers = radius bands.", "note": "Python 3 · 04.1 ATTRACTOR THICKNESS: r = rmax - (rmax - rmin) * min(d / influence, 1) -> 04.2 tubes", "col": "rgb(50,90,230)", "img": "img/e7_s4.webp", "gh": "SS03-A_EVO_E7_CODE.gh · group 04 · THICKEN", "layer": "SOFT SYSTEMS EVO::E7 CODE::STEPS::04 · THICKEN"}, {"n": 5, "name": "CARD", "why": "Compare with E6: the same 4,800 BCC struts before the trim, but E7 drops edge struts instead of cutting them, and its linear radius rule gives about 3x the mass.", "note": "Python 3 · 05.1 CELLS CARD -> panel (live)", "col": "rgb(150,90,255)", "img": "img/e7_s5.webp", "gh": "SS03-A_EVO_E7_CODE.gh · group 05 · CARD", "layer": "SOFT SYSTEMS EVO::E7 CODE::STEPS::05 · CARD"}, {"n": 6, "name": "BAKE + OBJ", "why": "BAKE writes the real layers (this column, at the origin): the code lattice coloured by radius, the attractors, the carrier top. OBJ goes to Stager.", "note": "Python 3 · 06.1 BAKE + OBJ: writes these final layers + RENDER/SS03-A_EVO_E7_CODE.obj", "col": "rgb(255,89,31)", "img": "img/e7_s6.webp", "gh": "SS03-A_EVO_E7_CODE.gh · group 06 · BAKE + OBJ", "layer": "SOFT SYSTEMS EVO::E7 CODE::STEPS::06 · BAKE + OBJ"}], "E9": [{"n": 1, "name": "SOURCE", "why": "Same armrest and attractors as every station. E9 only makes the E7 lattice printable.", "note": "Python 3 · 01.1 CARRIER + ATTRACTORS: the E1 carrier code + the E3 attractor points, lifted to the top", "col": "rgb(0,180,230)", "img": "img/e9_s1.webp", "gh": "SS03-A_EVO_E9_PRINT.gh · group 01 · SOURCE", "layer": "SOFT SYSTEMS EVO::E9 PRINT::STEPS::01 · SOURCE"}, {"n": 2, "name": "LATTICE", "why": "The E7 code runs unchanged: conformal voxels, BCC cells, footprint trim, radius from the attractors. Layers = radius bands.", "note": "Python 3 · 02.1 E7 LATTICE: the E7 code (voxels -> BCC -> trim -> attractor radius), no plugin", "col": "rgb(255,60,170)", "img": "img/e9_s2.webp", "gh": "SS03-A_EVO_E9_PRINT.gh · group 02 · LATTICE", "layer": "SOFT SYSTEMS EVO::E9 PRINT::STEPS::02 · LATTICE"}, {"n": 3, "name": "SOLID", "why": "Every strut becomes a closed 8-sided tube, never thinner than the printable minimum; every joint gets a ball; a thin plate holds it on the bed.", "note": "Python 3 · 03.1 PRINTABLE SOLID: capped 8-sided tubes (d >= printable min), node balls, bottom plate", "col": "rgb(230,40,60)", "img": "img/e9_s3.webp", "gh": "SS03-A_EVO_E9_PRINT.gh · group 03 · SOLID", "layer": "SOFT SYSTEMS EVO::E9 PRINT::STEPS::03 · SOLID"}, {"n": 4, "name": "CHECK", "why": "Graphite = prints as is. Red = flatter than the overhang limit: use tree supports or tilt the part. Plum = was too thin, raised in 03.", "note": "Python 3 · 04.1 PRINT CHECK: strut angle vs overhang limit, strut d vs 2 nozzles, size vs bed", "col": "rgb(50,90,230)", "img": "img/e9_s4.webp", "gh": "SS03-A_EVO_E9_PRINT.gh · group 04 · CHECK", "layer": "SOFT SYSTEMS EVO::E9 PRINT::STEPS::04 · CHECK"}, {"n": 5, "name": "CARD", "why": "One card for the print: TPU settings, size check, mass and filament (upper bound, overlaps counted), rough print time.", "note": "Python 3 · 05.1 PRINT CARD: TPU settings, mass, filament, time -> panel (live)", "col": "rgb(150,90,255)", "img": "img/e9_s5.webp", "gh": "SS03-A_EVO_E9_PRINT.gh · group 05 · CARD", "layer": "SOFT SYSTEMS EVO::E9 PRINT::STEPS::05 · CARD"}, {"n": 6, "name": "BAKE + STL", "why": "BAKE writes the real layers (this column, at the origin) and the binary STL for the slicer (overlapping closed shells: the slicer unions them).", "note": "Python 3 · 06.1 BAKE + STL: final layers + PRINT/SS03-A_EVO_E9_ARMREST.stl (binary, mm)", "col": "rgb(255,89,31)", "img": "img/e9_s6.webp", "gh": "SS03-A_EVO_E9_PRINT.gh · group 06 · BAKE + STL", "layer": "SOFT SYSTEMS EVO::E9 PRINT::STEPS::06 · BAKE + STL"}]},NAMES={"E1": "CARRIER", "E2": "ATTRACT", "E3": "CONFORM", "E4": "PRESS", "E5": "LOAD", "E6": "CELLS", "E7": "CODE", "E9": "PRINT"};
 (function(){
- var q=function(s){return document.querySelector(s)},lb=q('#lb'),li=q('#lbImg'),lc=q('#lbCap'),lt=q('#lbCt'),shots=[].slice.call(document.querySelectorAll('.shot')),i=0,last=null;
- function show(){var s=shots[i],m=s.querySelector('img');li.src=s.dataset.full||m.src;li.alt=m.alt;lc.textContent=m.alt;lt.textContent=(i+1)+' / '+shots.length}
- shots.forEach(function(s,k){s.setAttribute('aria-label','Enlarge: '+s.querySelector('img').alt);s.addEventListener('click',function(){i=k;last=document.activeElement;show();lb.classList.add('open');q('#lbX').focus()})});
+ var q=function(s,r){return (r||document).querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ function swap(img,src,alt){var n=new Image();img.style.opacity=.3;n.onload=function(){img.src=src;img.alt=alt;img.style.opacity=1};n.onerror=function(){img.style.opacity=1};n.src=src}
+ document.querySelectorAll('.stepper').forEach(function(el){var K=el.dataset.st,A=STEPS[K],N=A.length,k=0,bar=q('.sp-bar',el),rg=q('input',el),sh=q('.sp-shot',el);
+  bar.innerHTML=A.map(function(s){return '<button type="button" role="tab" style="--c:'+s.col+'" aria-label="Step '+s.n+': '+esc(s.name)+'">0'+s.n+'</button>'}).join('');
+  var bs=bar.querySelectorAll('button');
+  function go(i){k=(i+N)%N;var s=A[k];
+   bs.forEach(function(b,j){b.setAttribute('aria-selected',j===k);b.classList.toggle('done',j<=k);b.tabIndex=j===k?0:-1});
+   var alt=K+' '+NAMES[K]+' · step '+s.n+' · '+s.name;swap(q('img',sh),s.img,alt);sh.dataset.full=s.img;sh.setAttribute('aria-label','Enlarge: '+alt);
+   q('.sp-badge',el).textContent='STEP 0'+s.n+' / 0'+N;q('.sp-k',el).textContent=K+' · '+NAMES[K]+' · step 0'+s.n;
+   q('.sp-t',el).textContent=s.name;q('.sp-why',el).textContent=s.why;q('.sp-n',el).textContent=s.note;
+   q('.sp-g',el).innerHTML='<span style="display:inline-block;width:10px;height:10px;background:'+s.col+';margin-right:8px"></span>'+esc(s.gh)+'<br>'+esc(s.layer);
+   rg.value=k+1}
+  bs.forEach(function(b,j){b.onclick=function(){go(j)};b.onkeydown=function(e){if(e.key==='ArrowRight'){go(k+1);bs[k].focus()}if(e.key==='ArrowLeft'){go(k-1);bs[k].focus()}}});
+  q('.sp-prev',el).onclick=function(){go(k-1)};q('.sp-next',el).onclick=function(){go(k+1)};rg.oninput=function(){go(rg.value-1)};
+  go(0);
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();A.forEach(function(s){(new Image()).src=s.img})}},{rootMargin:'500px'}).observe(el)});
+ var lb=q('#lb'),li=q('#lbImg'),lc=q('#lbCap'),lt=q('#lbCt'),shots=[].slice.call(document.querySelectorAll('.shot')),i=0,last=null;
+ function show(){var s=shots[i],m=q('img',s);li.src=s.dataset.full||m.src;li.alt=m.alt;lc.textContent=m.alt;lt.textContent=(i+1)+' / '+shots.length}
+ shots.forEach(function(s,k){s.addEventListener('click',function(){i=k;last=document.activeElement;show();lb.classList.add('open');q('#lbX').focus()})});
  function close(){lb.classList.remove('open');if(last)last.focus()}
  q('#lbX').onclick=close;q('#lbP').onclick=function(){i=(i-1+shots.length)%shots.length;show()};q('#lbN').onclick=function(){i=(i+1)%shots.length;show()};
  lb.addEventListener('click',function(e){if(e.target===lb)close()});
