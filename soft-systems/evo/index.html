@@ -16,7 +16,7 @@
 .hstats div{background:var(--ink);padding:18px}.hstats b{display:block;font:900 clamp(32px,4vw,56px)/1 var(--disp)}
 html[data-theme=light] .hstats div{background:var(--paper)}
 @media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
-.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);cursor:zoom-in;overflow:hidden;border-radius:14px}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);aspect-ratio:auto;cursor:zoom-in;overflow:hidden;border-radius:14px}
 .shot.dark{background:#3a3a3d}
 .shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .shot:hover img{transform:scale(1.02)}
@@ -45,8 +45,11 @@ html[data-theme=light] .kv td{border-color:#d6d2ca}
 .board{margin-top:22px}
 .board.half{max-width:760px}
 .board .cap{margin-top:8px;font-size:12px;opacity:.75}
-.note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--hot);background:rgba(255,74,28,.08);font-size:15px}
+.note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--hot);background:rgba(255,74,28,.14);font-size:15px;color:inherit;opacity:1}
+.board .shot{background:#f4f2ee}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.views{margin-top:12px;grid-template-columns:1fr!important}.vcap{margin-top:8px;font-size:12px;opacity:.75}
+.hero-grid .shot img{aspect-ratio:16/10;object-fit:cover}
 .cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
 .cmp td,.cmp th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
 html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2ca}
@@ -77,9 +80,9 @@ section[id]{scroll-margin-top:60px}
  <p class="lede">The SS03-A CORE LATTICE from <a href="../">SOFT SYSTEMS</a>, taken off the swatch and onto a real part: a 240 × 80 mm EV door armrest under a 50 N elbow. Each unit of the master becomes one station, and every station hands its result to the next, from the first NURBS surface to a print-ready STL.</p>
  <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>4,496</b><span class="mono">printable TPU struts</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
  <div class="hero-grid">
-  <button class="shot dark" type="button" data-full="img/e3_signal_detail.webp"><img src="img/e3_signal_detail.webp" alt="SS03-A EVO armrest lattice rendered in Substance 3D Stager, SIGNAL colourway: graphite struts with Tigre orange where the elbow presses" width="1323" height="1320"></button>
-  <button class="shot dark" type="button" data-full="img/e3_oxide_hero.webp"><img src="img/e3_oxide_hero.webp" alt="SS03-A EVO armrest, OXIDE colourway: crimson and amber pressure zone on graphite" width="1323" height="1320"></button>
-  <button class="shot dark" type="button" data-full="img/e3_glacier_hero.webp"><img src="img/e3_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway: icy blue pressure zone on cool grey" width="1323" height="1320"></button>
+  <button class="shot dark" type="button" data-full="img/e8_signal_hero.webp"><img src="img/e8_signal_hero.webp" alt="SS03-A EVO armrest lattice rendered in Substance 3D Stager, SIGNAL colourway: graphite struts with Tigre orange where the elbow presses" width="1600" height="1000"></button>
+  <button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="SS03-A EVO armrest, OXIDE colourway: crimson and amber pressure zone on graphite" width="1600" height="1000"></button>
+  <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway: icy blue pressure zone on cool grey" width="1600" height="1000"></button>
  </div>
 </div></header>
 
@@ -102,88 +105,100 @@ section[id]{scroll-margin-top:60px}
 <section class="cstep" id="e1" aria-labelledby="h-e1" style="--c:#00B4E6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E1 · RHINO</span><h2 id="h-e1">CARRIER</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e1_top.webp"><img src="img/e1_top.webp" alt="E1 CARRIER: the armrest top as a NURBS surface over a rounded footprint" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e1_hero.webp"><img src="img/e1_hero.webp" alt="E1 CARRIER: the armrest top as a NURBS surface over a rounded footprint" width="1600" height="900" loading="lazy"></button>
   <div><h3>A SURFACE IS ITS CONTROL NET</h3>
    <p>The part everything sits on: a 240 × 80 mm armrest with a crowned top and a rise at the elbow end, built from a 9 × 5 net of control points (degree 3), a rounded footprint and a closed pad.</p>
    <table class="kv"><tr><td>size</td><td>240 × 80 mm footprint, corner radius 28 mm</td></tr><tr><td>top</td><td>18 mm base + 8 mm crown + 4 mm elbow rise</td></tr><tr><td>control net</td><td>9 × 5 points, degree 3</td></tr><tr><td>passes on</td><td>top surface, footprint, closed pad volume</td></tr></table>
   </div>
  </div>
- <div class="board half"><button class="shot" type="button" data-full="img/e1_control_net.webp"><img src="img/e1_control_net.webp" alt="E1 CARRIER: the 9 x 5 control net that shapes the armrest top" width="1600" height="1066" loading="lazy"></button></div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e1_top.webp"><img src="img/e1_top.webp" alt="E1 CARRIER: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e1_side.webp"><img src="img/e1_side.webp" alt="E1 CARRIER: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
 </div></section>
 
 <section class="cstep" id="e2" aria-labelledby="h-e2" style="--c:#FF3CAA"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E2 · GRASSHOPPER</span><h2 id="h-e2">ATTRACT</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e2_lattice.webp"><img src="img/e2_lattice.webp" alt="E2 ATTRACT: the SS03-A lattice over the armrest footprint, sized by the attractor field" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e2_hero.webp"><img src="img/e2_hero.webp" alt="E2 ATTRACT: the SS03-A lattice over the armrest footprint, sized by the attractor field" width="1600" height="900" loading="lazy"></button>
   <div><h3>WHERE THE ARM PRESSES</h3>
    <p>One elbow point and a row of forearm points that fade toward the hand make a 0–1 field. The field sizes every strut: thick and firm under the elbow, thin and soft where nothing presses.</p>
    <table class="kv"><tr><td>attractors</td><td>1 elbow (R 38 mm) + 6 forearm points fading 60 %</td></tr><tr><td>field</td><td>0 = no load · 1 = peak</td></tr><tr><td>strut radius</td><td>0.40 – 1.33 mm from the field</td></tr></table>
   </div>
  </div>
- <div class="board half"><button class="shot" type="button" data-full="img/e2_field.webp"><img src="img/e2_field.webp" alt="E2 ATTRACT: the attractor rings in plan" width="1600" height="1066" loading="lazy"></button></div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e2_top.webp"><img src="img/e2_top.webp" alt="E2 ATTRACT: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e2_side.webp"><img src="img/e2_side.webp" alt="E2 ATTRACT: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
 </div></section>
 
 <section class="cstep" id="e3" aria-labelledby="h-e3" style="--c:#E6283C"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E3 · DATA TREES + TWEEN</span><h2 id="h-e3">CONFORM</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e3_lattice.webp"><img src="img/e3_lattice.webp" alt="E3 CONFORM: the lattice fills the space under the curved armrest top" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e3_hero.webp"><img src="img/e3_hero.webp" alt="E3 CONFORM: the lattice fills the space under the curved armrest top" width="1600" height="900" loading="lazy"></button>
   <div><h3>THE LATTICE FOLLOWS THE TOP</h3>
    <p>Every node height is remapped so the flat E2 block fills the space under the curved top. A tween slider runs from flat (0) to fully conformal (1), so the step can be read in motion.</p>
    <table class="kv"><tr><td>struts</td><td>11,222 (graph used by E4 and E5)</td></tr><tr><td>method</td><td>remap node z between base and top · tween 0 → 1</td></tr><tr><td>passes on</td><td>conformal lattice + the same field</td></tr></table>
   </div>
  </div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e3_top.webp"><img src="img/e3_top.webp" alt="E3 CONFORM: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e3_side.webp"><img src="img/e3_side.webp" alt="E3 CONFORM: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
  <div class="board"><button class="shot" type="button" data-full="img/e3_board.webp"><img src="img/e3_board.webp" alt="E3 CONFORM step-by-step board from the Rhino file" width="2400" height="524" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E3_CONFORM.3dm</p></div>
 </div></section>
 
 <section class="cstep" id="e4" aria-labelledby="h-e4" style="--c:#325AE6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E4 · KANGAROO + ANEMONE</span><h2 id="h-e4">PRESS</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e4_final_3d.webp"><img src="img/e4_final_3d.webp" alt="E4 PRESS: the lattice after a 50 N elbow press in Kangaroo" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e4_hero.webp"><img src="img/e4_hero.webp" alt="E4 PRESS: the lattice after a 50 N elbow press in Kangaroo" width="1600" height="900" loading="lazy"></button>
   <div><h3>A 50 N ELBOW, PRESSED IN</h3>
    <p>The lattice becomes a TPU truss in Kangaroo: struts as springs, joints that resist bending, a floor, a fixed base and a 50 N elbow. An Anemone loop presses in steps to draw the load–sink curve.</p>
    <table class="kv"><tr><td>max sink</td><td>28.2 mm (98 % of nodes below 16.5 mm)</td></tr><tr><td>under the elbow</td><td>12.2 mm mean · 0.16 mm at the edges</td></tr><tr><td>bottomed out</td><td>45 of 278 loaded nodes</td></tr><tr><td>stiffness</td><td>about 1.8 N/mm</td></tr></table>
    <p class="note">Honest read: the solver ran its full 5,000 iterations without settling, so these numbers are a trend, not a result. They say the same thing clearly: this lattice is too soft for an elbow. That is why E5 exists.</p>
   </div>
  </div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e4_top.webp"><img src="img/e4_top.webp" alt="E4 PRESS: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e4_side.webp"><img src="img/e4_side.webp" alt="E4 PRESS: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
  <div class="board"><button class="shot" type="button" data-full="img/e4_board.webp"><img src="img/e4_board.webp" alt="E4 PRESS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E4_PRESS.3dm</p></div>
 </div></section>
 
 <section class="cstep" id="e5" aria-labelledby="h-e5" style="--c:#965AFF"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E5 · KARAMBA3D</span><h2 id="h-e5">LOAD</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e5_final_3d.webp"><img src="img/e5_final_3d.webp" alt="E5 LOAD: the sized and trimmed lattice with the elbow load arrows and the fixed base" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e5_hero.webp"><img src="img/e5_hero.webp" alt="E5 LOAD: the sized and trimmed lattice with the elbow load arrows and the fixed base" width="1600" height="900" loading="lazy"></button>
   <div><h3>REAL BEAMS, REAL NUMBERS</h3>
    <p>Every strut becomes a TPU beam with its own round section and rigid joints, the base is fixed and a 50 N elbow presses on 278 top nodes. Karamba solves it, then the struts are scaled until the sink meets a 4 mm target and the laziest fifth is switched off.</p>
    <table class="kv"><tr><td>model</td><td>11,222 beams · 1,604 fixed base nodes · 50 N elbow</td></tr><tr><td>as designed</td><td>7.95 mm max sink · 2.7 mm under the elbow · 147 g</td></tr><tr><td>sizing</td><td>struts ×1.25 in 2 passes: 7.95 → 4.41 → 4.05 mm</td></tr><tr><td>trim</td><td>2,244 struts off · 8,978 kept</td></tr><tr><td>optimised</td><td>4.05 mm max sink · 1.4 mm under the elbow · 213 g · r 0.50–1.70 mm</td></tr><tr><td>solve</td><td>under 1 s per analysis · 0 errors</td></tr></table>
    <p class="note">What it says: E4 was right, the lattice is too soft. Meeting 4 mm costs about 45 % more TPU. And the trim cleared the hand end, because only the elbow load was applied: a real part needs a second load case (hand, edge lean) before trimming.</p>
   </div>
  </div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e5_top.webp"><img src="img/e5_top.webp" alt="E5 LOAD: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e5_side.webp"><img src="img/e5_side.webp" alt="E5 LOAD: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
  <div class="board"><button class="shot" type="button" data-full="img/e5_board.webp"><img src="img/e5_board.webp" alt="E5 LOAD step-by-step board from the Rhino file" width="2400" height="643" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E5_LOAD.3dm · Karamba runs from a script, Grasshopper reads the results</p></div>
 </div></section>
 
 <section class="cstep" id="e6" aria-labelledby="h-e6" style="--c:#E6283C"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E6 · CRYSTALLON</span><h2 id="h-e6">CELLS</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e6_final_3d.webp"><img src="img/e6_final_3d.webp" alt="E6 CELLS: the Crystallon cell lattice on the armrest" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e6_hero.webp"><img src="img/e6_hero.webp" alt="E6 CELLS: the Crystallon cell lattice on the armrest" width="1600" height="900" loading="lazy"></button>
   <div><h3>VOXELS + A LIBRARY CELL</h3>
    <p>The same lattice, made the Crystallon way: conformal voxels between the flat base and the curved top, each filled with a library unit cell, trimmed to the rounded footprint and thickened by the same attractors.</p>
    <table class="kv"><tr><td>voxels</td><td>30 × 10 × 2 = 600 (about 8 × 8 mm in plan)</td></tr><tr><td>struts</td><td>4,748 inside the footprint</td></tr><tr><td>strut r</td><td>0.40 – 1.33 mm</td></tr><tr><td>mass</td><td>25.2 g TPU</td></tr><tr><td>solve</td><td>under 3 s · 0 errors</td></tr></table>
    <p class="note">Read the colours: graphite is the thinnest strut. At these settings Crystallon's attractor falloff is so short that almost every strut stays at the minimum radius and only the struts right at the attractors thicken. That is why E6 is so light, and why E7 (a straight-line rule) is three times heavier.</p>
   </div>
  </div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e6_top.webp"><img src="img/e6_top.webp" alt="E6 CELLS: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e6_side.webp"><img src="img/e6_side.webp" alt="E6 CELLS: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
  <div class="board"><button class="shot" type="button" data-full="img/e6_board.webp"><img src="img/e6_board.webp" alt="E6 CELLS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E6_CELLS.3dm</p></div>
 </div></section>
 
 <section class="cstep" id="e7" aria-labelledby="h-e7" style="--c:#00B4E6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E7 · PYTHON FOR RHINO</span><h2 id="h-e7">CODE</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e7_final_3d.webp"><img src="img/e7_final_3d.webp" alt="E7 CODE: the same lattice written as plain Python, no plugin" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e7_hero.webp"><img src="img/e7_hero.webp" alt="E7 CODE: the same lattice written as plain Python, no plugin" width="1600" height="900" loading="lazy"></button>
   <div><h3>NO PLUGIN, EVERY RULE VISIBLE</h3>
    <p>Every Crystallon step written out as plain Python and RhinoCommon: voxels by hand, corners joined to the cell centre, repeats dropped, struts outside the footprint removed, radius from the nearest attractor. It runs on the Mac too.</p>
    <table class="kv"><tr><td>struts</td><td>4,800 before the trim · 4,496 after</td></tr><tr><td>strut r</td><td>0.40 – 1.25 mm</td></tr><tr><td>mass</td><td>82.8 g TPU</td></tr></table>
    <p class="note">Not a copy: E7 drops edge struts where Crystallon cuts them, and its straight-line radius rule falls off more slowly than Crystallon's, so the struts come out thicker. Same cells, about three times the mass.</p>
   </div>
  </div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e7_top.webp"><img src="img/e7_top.webp" alt="E7 CODE: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e7_side.webp"><img src="img/e7_side.webp" alt="E7 CODE: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
  <div class="board"><button class="shot" type="button" data-full="img/e7_board.webp"><img src="img/e7_board.webp" alt="E7 CODE step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E7_CODE.3dm</p></div>
 </div></section>
 
@@ -191,21 +206,23 @@ section[id]{scroll-margin-top:60px}
  <div class="cstep-h"><span class="num mono">E8 · SUBSTANCE 3D STAGER</span><h2 id="h-e8">RENDER</h2></div>
  <p class="lede">Three colourways for the same part. The pressure zone glows where the elbow rests; the rest stays graphite so the structure reads. Rendered in Stager from the E3 lattice. AI passes in ComfyUI come next, and they only go on this page if they beat these renders.</p>
  <div class="hero-grid" style="grid-template-columns:repeat(3,1fr)">
-  <button class="shot dark" type="button" data-full="img/e3_signal_hero.webp"><img src="img/e3_signal_hero.webp" alt="E8 RENDER: SIGNAL colourway, Tigre orange on graphite" width="1323" height="1320" loading="lazy"></button>
-  <button class="shot dark" type="button" data-full="img/e3_oxide_hero.webp"><img src="img/e3_oxide_hero.webp" alt="E8 RENDER: OXIDE colourway, crimson and amber on graphite" width="1323" height="1320" loading="lazy"></button>
-  <button class="shot dark" type="button" data-full="img/e3_glacier_hero.webp"><img src="img/e3_glacier_hero.webp" alt="E8 RENDER: GLACIER colourway, icy blue on cool grey" width="1323" height="1320" loading="lazy"></button>
+  <button class="shot dark" type="button" data-full="img/e8_signal_detail.webp"><img src="img/e8_signal_detail.webp" alt="E8 RENDER: SIGNAL colourway close-up, Tigre orange on graphite" width="1600" height="1000" loading="lazy"></button>
+  <button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="E8 RENDER: OXIDE colourway, crimson and amber on graphite" width="1600" height="1000" loading="lazy"></button>
+  <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="E8 RENDER: GLACIER colourway, icy blue on cool grey" width="1600" height="1000" loading="lazy"></button>
  </div>
 </div></section>
 
 <section class="cstep" id="e9" aria-labelledby="h-e9" style="--c:#FF591F"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E9 · 3D PRINTING</span><h2 id="h-e9">PRINT</h2></div>
  <div class="st">
-  <button class="shot" type="button" data-full="img/e9_final_3d.webp"><img src="img/e9_final_3d.webp" alt="E9 PRINT: the printable armrest: capped tubes, node balls and a bottom plate" width="1600" height="1066" loading="lazy"></button>
+  <button class="shot" type="button" data-full="img/e9_hero.webp"><img src="img/e9_hero.webp" alt="E9 PRINT: the printable armrest: capped tubes, node balls and a bottom plate" width="1600" height="900" loading="lazy"></button>
   <div><h3>FROM SCREEN TO PART</h3>
    <p>The E7 lattice made printable in TPU: every strut a closed tube no thinner than 0.9 mm, a ball at every joint, a 0.8 mm plate for the bed. A check runs before the slicer: overhangs, thin struts, bed size.</p>
    <table class="kv"><tr><td>printed struts</td><td>4,496 · d ≥ 0.9 mm</td></tr><tr><td>node balls</td><td>1,503 (×1.2 strut radius)</td></tr><tr><td>check</td><td>0 flat struts · 0 too thin · fits a 256 mm bed</td></tr><tr><td>size</td><td>240 × 80 × 29 mm</td></tr><tr><td>print</td><td>TPU 95A · 0.4 mm nozzle · 0.2 mm layers · 220–230 °C</td></tr><tr><td>mass · time</td><td>up to 115 g · about 6.6 h (upper bounds)</td></tr><tr><td>file</td><td class="mono">SS03-A_EVO_E9_ARMREST.stl</td></tr></table>
   </div>
  </div>
+ <div class="duo views"><button class="shot" type="button" data-full="img/e9_top.webp"><img src="img/e9_top.webp" alt="E9 PRINT: top view" width="2000" height="667" loading="lazy"></button><button class="shot" type="button" data-full="img/e9_side.webp"><img src="img/e9_side.webp" alt="E9 PRINT: side view" width="2000" height="333" loading="lazy"></button></div>
+ <p class="cap mono vcap">Top · side · same camera set on every station</p>
  <div class="board"><button class="shot" type="button" data-full="img/e9_board.webp"><img src="img/e9_board.webp" alt="E9 PRINT step-by-step board from the Rhino file" width="2400" height="643" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E9_PRINT.3dm</p></div>
 </div></section>
 
