@@ -52,6 +52,10 @@ html[data-theme=light] .kv td{border-color:#d6d2ca}
 html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2ca}
 .cmp th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 @media(max-width:800px){.cmp td:nth-child(5),.cmp th:nth-child(5){display:none}}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:30px}
+.dl a{display:block;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.dl a:hover{border-color:var(--hot);transform:translateY(-3px)}.dl h3{font-size:26px;margin:8px 0 6px}.dl p{margin:0;opacity:.8;font-size:15px}
+html[data-theme=light] .dl a{border-color:#d6d2ca}
 .tree{font:400 13px/1.75 var(--mono);white-space:pre;overflow-x:auto;margin:26px 0 0;padding:22px;border:1px solid var(--line);border-radius:14px}
 html[data-theme=light] .tree{border-color:#d6d2ca}
 section[id]{scroll-margin-top:60px}
@@ -62,7 +66,7 @@ section[id]{scroll-margin-top:60px}
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="Soft Systems EVO sections"><div class="wrap">
  <a data-ts-brand href="../" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ SOFT SYSTEMS EVO</span></a>
- <ul><li><a href="#route">Route</a></li><li><a href="#e1">Model</a></li><li><a href="#e4">Simulate</a></li><li><a href="#e5">Load</a></li><li><a href="#e6">Cells</a></li><li><a href="#e8">Render</a></li><li><a href="#e9">Print</a></li><li><a href="#compare">Compare</a></li></ul>
+ <ul><li><a href="#route">Route</a></li><li><a href="#e1">Model</a></li><li><a href="#e4">Simulate</a></li><li><a href="#e5">Load</a></li><li><a href="#e6">Cells</a></li><li><a href="#e8">Render</a></li><li><a href="#e9">Print</a></li><li><a href="#compare">Compare</a></li><li><a href="#files">Files</a></li></ul>
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
@@ -164,6 +168,7 @@ section[id]{scroll-margin-top:60px}
   <div><h3>VOXELS + A LIBRARY CELL</h3>
    <p>The same lattice, made the Crystallon way: conformal voxels between the flat base and the curved top, each filled with a library unit cell, trimmed to the rounded footprint and thickened by the same attractors.</p>
    <table class="kv"><tr><td>voxels</td><td>30 × 10 × 2 = 600 (about 8 × 8 mm in plan)</td></tr><tr><td>struts</td><td>4,748 inside the footprint</td></tr><tr><td>strut r</td><td>0.40 – 1.33 mm</td></tr><tr><td>mass</td><td>25.2 g TPU</td></tr><tr><td>solve</td><td>under 3 s · 0 errors</td></tr></table>
+   <p class="note">Read the colours: graphite is the thinnest strut. At these settings Crystallon's attractor falloff is so short that almost every strut stays at the minimum radius and only the struts right at the attractors thicken. That is why E6 is so light, and why E7 (a straight-line rule) is three times heavier.</p>
   </div>
  </div>
  <div class="board"><button class="shot" type="button" data-full="img/e6_board.webp"><img src="img/e6_board.webp" alt="E6 CELLS step-by-step board from the Rhino file" width="2400" height="642" loading="lazy"></button><p class="cap mono">Step-by-step board · SS03-A_EVO_E6_CELLS.3dm</p></div>
@@ -219,7 +224,12 @@ section[id]{scroll-margin-top:60px}
 
 <section class="cstep" id="files" aria-labelledby="h-files"><div class="wrap">
  <div class="cstep-h"><span class="num mono">11</span><h2 id="h-files">THE FILES</h2></div>
- <p class="lede">Every station saves the same set: the organized Grasshopper file, the Rhino file with its step-by-step board, an OBJ for Stager and three captures. The scripts that build and organize them live in _TOOLS.</p>
+ <p class="lede">The book, the eight organized definitions and the print file. Every station also keeps a .3dm with its step-by-step board and an OBJ for Stager in the project archive.</p>
+ <div class="dl">
+  <a href="files/SOFT_SYSTEMS_EVO_BOOK.pdf" target="_blank" rel="noopener"><span class="mono">PDF · 12 pages</span><h3>EVO BOOK</h3><p>The route, one page per station with its board and numbers, and the method comparison.</p></a>
+  <a href="files/SOFT_SYSTEMS_EVO_DEFINITIONS.zip" download><span class="mono">ZIP · 8 × .gh · 401 KB</span><h3>DEFINITIONS</h3><p>E1-E7 and E9, organized: six coloured columns, READ ME, named views. Plus solve_E5_karamba.py.</p></a>
+  <a href="files/SS03-A_EVO_E9_ARMREST_STL.zip" download><span class="mono">ZIP · STL · 2.7 MB</span><h3>ARMREST STL</h3><p>The print-ready TPU armrest in mm. Overlapping closed shells: the slicer joins them.</p></a>
+ </div>
  <pre class="tree">07 EVO/
 ├─ E1 CARRIER/   SS03-A_EVO_E1_CARRIER.gh · .3dm · RENDER/…_PAD.obj
 ├─ E2 ATTRACT/   SS03-A_EVO_E2_ATTRACT.gh · .3dm · RENDER/…_LATTICE.obj
@@ -230,7 +240,7 @@ section[id]{scroll-margin-top:60px}
 ├─ E7 CODE/      SS03-A_EVO_E7_CODE.gh · .3dm · RENDER/…_CODE.obj
 ├─ E8 RENDER/    Stager scenes · SIGNAL / OXIDE / GLACIER renders
 ├─ E9 PRINT/     SS03-A_EVO_E9_PRINT.gh · .3dm · PRINT/…_ARMREST.stl
-└─ _TOOLS/       build_EVO_E*.py · organize_E*.py · board_E*.py · finish_E*.py</pre>
+└─ _TOOLS/       build_EVO_E*.py · organize_E*.py · board_E*.py · finish_E*.py · fix_captures.py</pre>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>SOFT SYSTEMS EVO</h3><p class="mono" style="margin-top:10px">Personal project · Master in Parametric Design · Rhino 9 + Grasshopper · December 2026</p></div><a class="btn hot" href="../">Back to SOFT SYSTEMS</a></div></footer>
