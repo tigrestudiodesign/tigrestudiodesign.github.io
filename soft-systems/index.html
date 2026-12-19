@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-ts-toggle data-ts-code="CD-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SOFT SYSTEMS · Nine printable materials from one Grasshopper logic · Tigre Studio</title>
+<meta name="description" content="SOFT SYSTEMS by Henry Mauricio Ortega: nine 3D-printable materials in three families (mesh, skin, core), built in Grasshopper, checked against the printer and sent to the print queue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css?v=1">
+<script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script>
+<style>
+:root{--pap:#ECE6DA}
+.hero h1{font-size:clamp(60px,12vw,200px);line-height:.86;margin:.2em 0 .1em}
+.hero h1 span{color:var(--hot)}.hero h1 .br{font-style:normal}@media(max-width:700px){.hero h1{font-size:17.5vw}.hero h1 .br{display:block}}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.hstats div{background:var(--ink);padding:18px}.hstats b{display:block;font:900 clamp(32px,4vw,56px)/1 var(--disp)}
+html[data-theme=light] .hstats div{background:var(--paper)}
+@media(max-width:700px){.hstats{grid-template-columns:1fr 1fr}}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--pap);cursor:zoom-in;overflow:hidden;border-radius:14px}
+html[data-theme=light] .shot{background:#e4ddd0}
+.shot img{width:100%;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .25s}
+.shot:hover img{transform:scale(1.03)}
+.hero-img{margin-top:36px;background:var(--pap);border-radius:18px}
+.cstep{padding:clamp(64px,9vw,140px) 0;border-top:1px solid var(--line)}
+.cstep-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.cstep-h h2{font:900 clamp(40px,7vw,112px)/.9 var(--disp);margin:0}
+.cstep-h .num{color:var(--hot)}
+.cstep p.lede{max-width:66ch}.lede em{font-style:normal;color:var(--hot)}
+.mono{font-family:var(--mono);font-weight:400}
+/* how it reads */
+.cols{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cols li{border-top:6px solid var(--c);padding-top:12px}.cols b{display:block;font:900 15px/1.15 var(--disp);text-transform:uppercase}.cols span{display:block;font-size:14px;font-weight:700;opacity:.8;margin-top:6px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,1fr)}}
+/* library */
+.lib-tabs,.lib-v,.lib-view{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4a4a50;background:none;color:inherit;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,background .2s,transform .2s}
+.pill:hover{border-color:var(--hot);transform:translateY(-2px)}.pill[aria-pressed=true]{border-color:var(--hot);background:rgba(255,74,28,.15)}
+html[data-theme=light] .pill{border-color:#8f8b82}html[data-theme=light] .pill[aria-pressed=true]{border-color:var(--hot)}
+.lib{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:26px;align-items:start}
+@media(max-width:900px){.lib{grid-template-columns:1fr}}
+.lib-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.lib h3{font:900 clamp(30px,3.4vw,48px)/.95 var(--disp)}
+.kv{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.kv td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+html[data-theme=light] .kv td{border-color:#d6d2ca}
+.kv td:first-child{font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;width:42%;padding-right:12px;padding-top:11px}
+.chk{list-style:none;padding:0;margin:10px 0 0;font-size:14px}.chk li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+html[data-theme=light] .chk li{border-color:#d6d2ca}
+.chk b{font:700 11px/1.8 var(--mono);letter-spacing:.08em;min-width:44px}.chk .OK{color:#2fbf71}.chk .NOTE{color:var(--hot)}
+html[data-theme=light] .chk .OK{color:#0e8a4b}
+.lib-sub{margin-top:26px}
+/* stepper */
+.stepper{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:30px;align-items:start}
+@media(max-width:900px){.stepper{grid-template-columns:1fr}}
+.sp-fig{position:relative}.sp-badge{position:absolute;left:14px;top:14px;background:var(--hot);color:#fff;padding:7px 10px;border-radius:7px;font-size:11px;letter-spacing:.1em}
+.sp-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sp-bar button{height:44px;border:0;border-radius:8px;cursor:pointer;background:rgba(127,127,127,.18);color:inherit;font:700 12px/1 var(--mono);letter-spacing:.06em;position:relative;overflow:hidden;transition:transform .2s}
+.sp-bar button::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c);opacity:.35}
+.sp-bar button.done::before{opacity:1}.sp-bar button[aria-selected=true]{background:var(--c);color:#0b0b0c}.sp-bar button:hover{transform:translateY(-2px)}
+.sp-k{margin:22px 0 0;color:var(--hot)!important}.sp-t{font:900 clamp(34px,4vw,60px)/.92 var(--disp);margin:8px 0 0}
+.sp-why{font-size:clamp(17px,1.4vw,20px);margin:14px 0 0}
+.sp-note,.sp-gh{border-top:1.5px solid currentColor;margin-top:20px;padding-top:10px}.sp-note p,.sp-gh p{margin:4px 0}
+.sp-n{font-size:15px}.sp-g{font-size:11.5px!important;letter-spacing:.04em!important;text-transform:none!important;line-height:1.6}
+.sp-nav{display:flex;align-items:center;gap:12px;margin-top:24px}.sp-nav input{flex:1;accent-color:var(--hot)}
+/* print queue + files */
+.pq{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.pq td,.pq th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+html[data-theme=light] .pq td,html[data-theme=light] .pq th{border-color:#d6d2ca}
+.pq th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}.pq td.mono{font-size:12px}
+@media(max-width:800px){.pq td:nth-child(6),.pq th:nth-child(6),.pq td:nth-child(2),.pq th:nth-child(2){display:none}}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:30px}
+.dl a{display:block;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.dl a:hover{border-color:var(--hot);transform:translateY(-3px)}.dl h3{font-size:26px;margin:8px 0 6px}.dl p{margin:0;opacity:.8;font-size:15px}
+html[data-theme=light] .dl a{border-color:#d6d2ca}
+.tree{font:400 13px/1.75 var(--mono);white-space:pre;overflow-x:auto;margin:26px 0 0;padding:22px;border:1px solid var(--line);border-radius:14px}
+html[data-theme=light] .tree{border-color:#d6d2ca}
+section[id]{scroll-margin-top:60px}
+::selection{background:var(--hot);color:#0b0b0c}
+</style>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<nav class="nav" aria-label="Soft Systems sections"><div class="wrap">
+ <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ SOFT SYSTEMS</span></a>
+ <ul><li><a href="#library">Library</a></li><li><a href="#reads">The file</a></li><li><a href="#mesh">Mesh</a></li><li><a href="#skin">Skin</a></li><li><a href="#core">Core</a></li><li><a href="#print">Print</a></li><li><a href="#files">Files</a></li></ul>
+</div></nav>
+<div class="stripe"></div>
+<main id="main">
+<header class="hero grid"><div class="wrap">
+ <div class="hero-top"><span class="mono">Computational CMF · 3D printing · 2026</span><span class="mono">Rule → Grasshopper → print check → print queue</span></div>
+ <h1>SOFT<span>.</span><i class="br"></i>SYSTEMS</h1>
+ <p class="tag">ONE MATERIAL SYSTEM. NINE PRINTABLE MATERIALS. THREE FAMILIES.</p>
+ <p class="lede">Printed material skins for footwear, robotics and car interiors, built from a rule instead of a mood board. Each material is a Grasshopper definition that designs it, checks it against a 0.4 mm nozzle, writes its property card and sends the file to the printer.</p>
+ <div class="hstats"><div><b>9</b><span class="mono">printable materials</span></div><div><b>15</b><span class="mono">Grasshopper definitions</span></div><div><b>18</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors · every check passes</span></div></div>
+ <div class="hero-img"><button class="shot" type="button" data-full="img/ss01-b_mesh_standard.webp"><img src="img/ss01-b_mesh_standard.webp" alt="SS01-B MESH STANDARD: orange square rings linked by graphite staples, printed in one piece" width="1400" height="933"></button></div>
+</div></header>
+
+<section class="cstep" id="library" aria-labelledby="h-lib"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">01</span><h2 id="h-lib">THE LIBRARY · 3 × 3</h2></div>
+ <p class="lede">Three families that solve three jobs a soft product needs: a fabric that moves, a skin that grips, a core that cushions. Each family has three materials. Pick one to see its property card and the checks it passed.</p>
+ <div class="lib-bar"><div class="lib-tabs" role="group" aria-label="Family"></div><div class="lib-v" role="group" aria-label="Material"></div></div>
+ <div class="lib">
+  <div><button class="shot lib-shot" type="button"><img alt="" width="1400" height="933"></button>
+   <div class="lib-view" style="margin-top:12px" role="group" aria-label="View"><button class="pill" type="button" data-view="iso" aria-pressed="true">3/4 view</button><button class="pill" type="button" data-view="top" aria-pressed="false">Top view</button></div></div>
+  <div><p class="mono lib-k" style="color:var(--hot)"></p><h3 class="lib-n"></h3><p class="lib-m mono" style="margin-top:8px"></p>
+   <table class="kv lib-card"></table>
+   <div class="lib-sub"><p class="mono">Print check · from the definition</p><ul class="chk lib-chk"></ul></div></div>
+ </div>
+</div></section>
+
+<section class="cstep" id="reads" aria-labelledby="h-reads"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">02</span><h2 id="h-reads">HOW A FILE READS</h2></div>
+ <p class="lede">All fifteen definitions are wired the same way, left to right, one colour per job, so learning one teaches all of them. Three family tools to design, nine single-material files to print, three step-by-step files to explain.</p>
+ <ul class="cols"><li style="--c:rgb(11, 11, 12)"><b>00 · KEY</b><span>What the file is, how to use it, the colour key.</span></li><li style="--c:rgb(88, 191, 230)"><b>01 · SOURCE</b><span>Variant slider, SHOW ALL 3, CUSTOM, image path.</span></li><li style="--c:rgb(252, 160, 0)"><b>02 · PATTERN</b><span>The rule: pitch, seeds, map, cell size.</span></li><li style="--c:rgb(233, 33, 0)"><b>03 · SHAPE</b><span>Geometry from the rule, coloured A / B.</span></li><li style="--c:rgb(45, 123, 239)"><b>04 · PRINT CHECK</b><span>Every rule tested against a 0.4 mm nozzle.</span></li><li style="--c:rgb(129, 23, 108)"><b>05 · MATERIAL + CARD</b><span>Colours and the property card.</span></li><li style="--c:rgb(255, 90, 31)"><b>06 · BAKE + EXPORT</b><span>Layers in Rhino, STL (and G-code) to the print queue.</span></li></ul>
+ <pre class="tree">01 MATERIALS/
+├─ 01 MESH/  SS01_MESH.gh · SS01_MESH_STEPS.gh · LIBRARY.3dm · STEPS.3dm
+│            SS01-A FINE/ · SS01-B STANDARD/ · SS01-C PLATED/   one .gh per material
+├─ 02 SKIN/  VORONOI · FIELD LINES · IMAGE
+└─ 03 CORE/  LATTICE · HONEYCOMB · ONE LINE
+05 FABRICATION/PRINT QUEUE/   9 STL · 1 G-code · print sheets</pre>
+</div></section>
+
+<section class="cstep fam" id="mesh" aria-labelledby="h-mesh"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">SS01 · ARTICULATED</span><h2 id="h-mesh">MESH</h2></div>
+ <p class="lede"><em>Prints flat. Comes off the bed moving.</em> Square rings linked by staples, printed in one go already interlocked. Every part is separate, with 0.5 mm of air around it, so the swatch drapes like chain mail straight off the bed.</p>
+ <div class="stepper" data-fam="mesh">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="933" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="MESH steps"></div>
+   <p class="mono sp-k"></p>
+   <h3 class="sp-t"></h3>
+   <p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">From the definition · note panel</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
+  </div>
+ </div>
+</div></section>
+<section class="cstep fam" id="skin" aria-labelledby="h-skin"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">SS02 · PRINTED ON TULLE</span><h2 id="h-skin">SKIN</h2></div>
+ <p class="lede"><em>The fabric stays a fabric. The print adds grip.</em> A relief printed straight onto stretched tulle. The printer pauses after the first layers, the tulle goes on, and the islands lock it in. A field decides where the islands close up (grip) and where they open (bend).</p>
+ <div class="stepper" data-fam="skin">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="933" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="SKIN steps"></div>
+   <p class="mono sp-k"></p>
+   <h3 class="sp-t"></h3>
+   <p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">From the definition · note panel</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
+  </div>
+ </div>
+</div></section>
+<section class="cstep fam" id="core" aria-labelledby="h-core"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">SS03 · CUSHIONING</span><h2 id="h-core">CORE</h2></div>
+ <p class="lede"><em>Data in, cushion out.</em> A pressure map drives the cushion: thick and firm where an elbow presses, thin and soft where nothing does. Three structures read the same map: a lattice, a honeycomb and a one-line woodpile.</p>
+ <div class="stepper" data-fam="core">
+  <div class="sp-fig"><button class="shot sp-shot" type="button" aria-label="Enlarge this step"><img alt="" width="1400" height="933" loading="lazy"></button><span class="sp-badge mono"></span></div>
+  <div class="sp-panel">
+   <div class="sp-bar" role="tablist" aria-label="CORE steps"></div>
+   <p class="mono sp-k"></p>
+   <h3 class="sp-t"></h3>
+   <p class="sp-why"></p>
+   <div class="sp-note"><p class="mono">From the definition · note panel</p><p class="sp-n"></p></div>
+   <div class="sp-gh"><p class="mono">In Grasshopper</p><p class="sp-g mono"></p></div>
+   <div class="sp-nav"><button type="button" class="btn sp-prev">← Prev</button><input type="range" min="1" max="6" value="1" aria-label="Step"><button type="button" class="btn hot sp-next">Next →</button></div>
+  </div>
+ </div>
+</div></section>
+<section class="cstep" id="print" aria-labelledby="h-print"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">06</span><h2 id="h-print">THE PRINT QUEUE</h2></div>
+ <p class="lede">Nine files, each with a print sheet: settings, the checks from the definition, mass and time. The skins pause at 0.4 mm so the tulle can go on; the one-line core prints straight from G-code, no slicer.</p>
+ <table class="pq"><thead><tr><th>Material</th><th>Print with</th><th>Mass</th><th>Time (est.)</th><th>Checks</th><th>File</th></tr></thead><tbody><tr><td><b>SS01-A</b> MESH FINE</td><td>PLA</td><td>2.82 g</td><td>12 min</td><td>7 / 7 OK</td><td class="mono">SS01-A_MESH_FINE.stl</td></tr><tr><td><b>SS01-B</b> MESH STANDARD</td><td>PLA</td><td>4.49 g</td><td>18 min</td><td>7 / 7 OK</td><td class="mono">SS01-B_MESH_STANDARD.stl</td></tr><tr><td><b>SS01-C</b> MESH PLATED</td><td>PLA</td><td>8.8 g</td><td>30 min</td><td>8 / 8 OK</td><td class="mono">SS01-C_MESH_PLATED.stl</td></tr><tr><td><b>SS02-A</b> SKIN VORONOI</td><td>PLA OR TPU ON TULLE</td><td>3.9 g</td><td>13 min</td><td>5 / 5 OK</td><td class="mono">SS02-A_SKIN_VORONOI.stl</td></tr><tr><td><b>SS02-B</b> SKIN FIELD LINES</td><td>PLA OR TPU ON TULLE</td><td>3.08 g</td><td>11 min</td><td>5 / 5 OK</td><td class="mono">SS02-B_SKIN_FIELD_LINES.stl</td></tr><tr><td><b>SS02-C</b> SKIN IMAGE</td><td>PLA OR TPU ON TULLE</td><td>0.96 g</td><td>4 min</td><td>5 / 5 OK</td><td class="mono">SS02-C_SKIN_IMAGE.stl</td></tr><tr><td><b>SS03-A</b> CORE LATTICE</td><td>TPU 95A</td><td>25.2 g</td><td>113 min</td><td>3 / 3 OK</td><td class="mono">SS03-A_CORE_LATTICE.stl</td></tr><tr><td><b>SS03-B</b> CORE HONEYCOMB</td><td>TPU 95A</td><td>21.6 g</td><td>97 min</td><td>3 / 3 OK</td><td class="mono">SS03-B_CORE_HONEYCOMB.stl</td></tr><tr><td><b>SS03-C</b> CORE ONE LINE</td><td>TPU 95A</td><td>11.7 g</td><td>53 min</td><td>4 / 4 OK</td><td class="mono">SS03-C_CORE_ONE_LINE.gcode</td></tr></tbody></table>
+</div></section>
+
+<section class="cstep" id="files" aria-labelledby="h-files"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">07</span><h2 id="h-files">THE BOOKS</h2></div>
+ <div class="dl">
+  <a href="files/SOFT_SYSTEMS_STEP_BY_STEP.pdf" target="_blank" rel="noopener"><span class="mono">PDF · 30 pages</span><h3>STEP BY STEP</h3><p>How the nine materials are built in Grasshopper, checked, baked and sent to the printer.</p></a>
+  <a href="files/PRINT_SHEETS.pdf" target="_blank" rel="noopener"><span class="mono">PDF · 9 pages</span><h3>PRINT SHEETS</h3><p>One sheet per material: printer settings, checks, files.</p></a>
+ </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>SOFT SYSTEMS</h3><p class="mono" style="margin-top:10px">Personal project · Master in Parametric Design · Rhino 9 + Grasshopper · December 2026</p></div><a class="btn hot" href="//tigrestudio.co/">Back to the portfolio</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbImg" alt=""><p class="mono" id="lbCt"></p><p id="lbCap"></p><div class="row"><button id="lbP" type="button">← Prev</button><button id="lbN" type="button">Next →</button><button class="x" id="lbX" type="button">Close</button></div></div>
+<script>
+var LIB={"mesh": {"code": "SS01", "name": "MESH", "tag": "ARTICULATED", "mat": "PLA", "lead": "Prints flat. Comes off the bed moving.", "about": "Square rings linked by staples, printed in one go already interlocked. Every part is separate, with 0.5 mm of air around it, so the swatch drapes like chain mail straight off the bed.", "v": [{"code": "SS01-A", "name": "FINE", "full": "SS01-A MESH FINE", "iso": "img/ss01-a_mesh_fine.webp", "top": "img/ss01-a_mesh_fine_top.webp", "card": [["mass (g)", "2.82"], ["areal density (g/m2)", "898"], ["open area (%)", "51.2"], ["print time (min)", "12"], ["size", "56 × 56 × 3 mm"], ["stiffness", "drapes in both directions links, no bending stiffness"], ["parts", "96"], ["max bridge (mm)", "5"], ["hump bridge (mm)", "3.2"], ["plate bridge (mm)", "0"]], "checks": [["OK", "clearance >= nozzle + 0.1: 0.50 mm"], ["OK", "min clearance between parts (3x3 patch): 0.50 mm"], ["OK", "bar width >= 3 lines: 1.20 mm"], ["OK", "staple bridge <= 10 mm: 5.0 mm"], ["OK", "hump bridge <= 8 mm: 3.2 mm"], ["OK", "staple thickness >= 2 layers: 0.60 mm"], ["OK", "fits bed (10 mm margin): 56 of 256 mm"]], "settings": [["Material", "PLA, 1.75 mm"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "210 °C nozzle · 60 °C bed"], ["Supports", "NONE. Humps and staples are short bridges"], ["Speed", "40 mm/s, first layer 20 mm/s"], ["Brim", "No (parts must stay separate)"], ["After", "Flex the swatch gently both ways to free every link"]], "file": "SS01-A_MESH_FINE.stl"}, {"code": "SS01-B", "name": "STANDARD", "full": "SS01-B MESH STANDARD", "iso": "img/ss01-b_mesh_standard.webp", "top": "img/ss01-b_mesh_standard_top.webp", "card": [["mass (g)", "4.49"], ["areal density (g/m2)", "1336"], ["open area (%)", "50.5"], ["print time (min)", "18"], ["size", "58 × 58 × 4 mm"], ["stiffness", "drapes in both directions links, no bending stiffness"], ["parts", "65"], ["max bridge (mm)", "6.4"], ["hump bridge (mm)", "4.4"], ["plate bridge (mm)", "0"]], "checks": [["OK", "clearance >= nozzle + 0.1: 0.60 mm"], ["OK", "min clearance between parts (3x3 patch): 0.57 mm"], ["OK", "bar width >= 3 lines: 1.60 mm"], ["OK", "staple bridge <= 10 mm: 6.4 mm"], ["OK", "hump bridge <= 8 mm: 4.4 mm"], ["OK", "staple thickness >= 2 layers: 0.80 mm"], ["OK", "fits bed (10 mm margin): 58 of 256 mm"]], "settings": [["Material", "PLA, 1.75 mm"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "210 °C nozzle · 60 °C bed"], ["Supports", "NONE. Humps and staples are short bridges"], ["Speed", "40 mm/s, first layer 20 mm/s"], ["Brim", "No (parts must stay separate)"], ["After", "Flex the swatch gently both ways to free every link"]], "file": "SS01-B_MESH_STANDARD.stl"}, {"code": "SS01-C", "name": "PLATED", "full": "SS01-C MESH PLATED", "iso": "img/ss01-c_mesh_plated.webp", "top": "img/ss01-c_mesh_plated_top.webp", "card": [["mass (g)", "8.8"], ["areal density (g/m2)", "2615"], ["open area (%)", "0.8"], ["print time (min)", "30"], ["size", "58 × 58 × 5.4 mm"], ["stiffness", "drapes until neighbouring plates touch: stiffer, armour-like"], ["parts", "65"], ["max bridge (mm)", "6.4"], ["hump bridge (mm)", "4.4"], ["plate bridge (mm)", "8.4"]], "checks": [["OK", "clearance >= nozzle + 0.1: 0.60 mm"], ["OK", "min clearance between parts (3x3 patch): 0.57 mm"], ["OK", "bar width >= 3 lines: 1.60 mm"], ["OK", "staple bridge <= 10 mm: 6.4 mm"], ["OK", "hump bridge <= 8 mm: 4.4 mm"], ["OK", "plate bridge <= 10 mm: 8.4 mm"], ["OK", "staple thickness >= 2 layers: 0.80 mm"], ["OK", "fits bed (10 mm margin): 58 of 256 mm"]], "settings": [["Material", "PLA, 1.75 mm"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "210 °C nozzle · 60 °C bed"], ["Supports", "NONE. Humps and staples are short bridges"], ["Speed", "40 mm/s, first layer 20 mm/s"], ["Brim", "No (parts must stay separate)"], ["After", "Flex the swatch gently both ways to free every link"]], "file": "SS01-C_MESH_PLATED.stl"}]}, "skin": {"code": "SS02", "name": "SKIN", "tag": "PRINTED ON TULLE", "mat": "PLA OR TPU ON TULLE", "lead": "The fabric stays a fabric. The print adds grip.", "about": "A relief printed straight onto stretched tulle. The printer pauses after the first layers, the tulle goes on, and the islands lock it in. A field decides where the islands close up (grip) and where they open (bend).", "v": [{"code": "SS02-A", "name": "VORONOI", "full": "SS02-A SKIN VORONOI", "iso": "img/ss02-a_skin_voronoi.webp", "top": "img/ss02-a_skin_voronoi_top.webp", "card": [["mass (g)", "3.9"], ["areal density (g/m2)", "1109"], ["open area (%)", "46.7"], ["print time (min)", "13"], ["size", "60 × 60 × 2.4 mm"], ["stiffness", "bends like the tulle where open; 53% covered"], ["islands", "70"], ["relief (mm)", "0.61 – 2.4"], ["pause at (mm)", "0.4"]], "checks": [["OK", "gap between islands >= 2 lines: 1.00 mm"], ["OK", "narrowest island >= 2 lines: 3.49 mm"], ["OK", "lowest relief >= pause + 1 layer: 0.61 mm"], ["OK", "relief <= 4 mm (tulle stays flexible): 2.40 mm"], ["OK", "fits bed (10 mm margin): 60 of 256 mm"], ["NOTE", "PAUSE at Z = 0.40 mm (layer 2): stretch the tulle, resume."]], "settings": [["Material", "PLA (stiff grip) or TPU (soft grip) + polyester tulle"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "PLA 210 °C · bed 60 °C (TPU 225 °C · bed 50 °C)"], ["PAUSE", "at Z 0.40 mm (end of layer 2): M600 or slicer pause"], ["At the pause", "Stretch the tulle flat over the bed, clip or tape the edges, resume"], ["Note", "The STL is the relief only; the tulle is in the .3dm as a guide"], ["After", "Trim the tulle 5 mm outside the print"]], "file": "SS02-A_SKIN_VORONOI.stl"}, {"code": "SS02-B", "name": "FIELD LINES", "full": "SS02-B SKIN FIELD LINES", "iso": "img/ss02-b_skin_field_lines.webp", "top": "img/ss02-b_skin_field_lines_top.webp", "card": [["mass (g)", "3.08"], ["areal density (g/m2)", "881"], ["open area (%)", "64.3"], ["print time (min)", "11"], ["size", "60 × 60 × 2.4 mm"], ["stiffness", "bends like the tulle where open; 36% covered"], ["islands", "40"], ["relief (mm)", "0.66 – 2.4"], ["pause at (mm)", "0.4"]], "checks": [["OK", "gap between islands >= 2 lines: 0.80 mm"], ["OK", "narrowest island >= 2 lines: 1.33 mm"], ["OK", "lowest relief >= pause + 1 layer: 0.66 mm"], ["OK", "relief <= 4 mm (tulle stays flexible): 2.40 mm"], ["OK", "fits bed (10 mm margin): 60 of 256 mm"], ["NOTE", "PAUSE at Z = 0.40 mm (layer 2): stretch the tulle, resume."]], "settings": [["Material", "PLA (stiff grip) or TPU (soft grip) + polyester tulle"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "PLA 210 °C · bed 60 °C (TPU 225 °C · bed 50 °C)"], ["PAUSE", "at Z 0.40 mm (end of layer 2): M600 or slicer pause"], ["At the pause", "Stretch the tulle flat over the bed, clip or tape the edges, resume"], ["Note", "The STL is the relief only; the tulle is in the .3dm as a guide"], ["After", "Trim the tulle 5 mm outside the print"]], "file": "SS02-B_SKIN_FIELD_LINES.stl"}, {"code": "SS02-C", "name": "IMAGE", "full": "SS02-C SKIN IMAGE", "iso": "img/ss02-c_skin_image.webp", "top": "img/ss02-c_skin_image_top.webp", "card": [["mass (g)", "0.96"], ["areal density (g/m2)", "292"], ["open area (%)", "81.4"], ["print time (min)", "4"], ["size", "60 × 60 × 1.81 mm"], ["stiffness", "bends like the tulle where open; 19% covered"], ["islands", "711"], ["relief (mm)", "0.6 – 1.81"], ["pause at (mm)", "0.4"]], "checks": [["OK", "gap between islands >= 2 lines: 0.80 mm"], ["OK", "narrowest island >= 2 lines: 0.88 mm"], ["OK", "lowest relief >= pause + 1 layer: 0.60 mm"], ["OK", "relief <= 4 mm (tulle stays flexible): 1.81 mm"], ["OK", "fits bed (10 mm margin): 60 of 256 mm"], ["NOTE", "PAUSE at Z = 0.40 mm (layer 2): stretch the tulle, resume."]], "settings": [["Material", "PLA (stiff grip) or TPU (soft grip) + polyester tulle"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "PLA 210 °C · bed 60 °C (TPU 225 °C · bed 50 °C)"], ["PAUSE", "at Z 0.40 mm (end of layer 2): M600 or slicer pause"], ["At the pause", "Stretch the tulle flat over the bed, clip or tape the edges, resume"], ["Note", "The STL is the relief only; the tulle is in the .3dm as a guide"], ["After", "Trim the tulle 5 mm outside the print"]], "file": "SS02-C_SKIN_IMAGE.stl"}]}, "core": {"code": "SS03", "name": "CORE", "tag": "CUSHIONING", "mat": "TPU 95A", "lead": "Data in, cushion out.", "about": "A pressure map drives the cushion: thick and firm where an elbow presses, thin and soft where nothing does. Three structures read the same map: a lattice, a honeycomb and a one-line woodpile.", "v": [{"code": "SS03-A", "name": "LATTICE", "full": "SS03-A CORE LATTICE", "iso": "img/ss03-a_core_lattice.webp", "top": "img/ss03-a_core_lattice_top.webp", "card": [["mass (g)", "25.2"], ["areal density (g/m2)", "7010"], ["relative density (%)", "29.4"], ["print time (min)", "113"], ["size", "60 × 60 × 17.8 mm"], ["stiffness", "E*/E_TPU ~ 0.0863 Gibson-Ashby, bending"], ["struts", "2304"], ["strut angle (deg)", "39.8"], ["strut r (mm)", "0.41 – 1.32"], ["thick vs thin", "3.2"]], "checks": [["OK", "strut angle <= 45 deg from vertical: 39.8 deg"], ["OK", "thinnest strut >= 2 lines: 0.82 mm"], ["OK", "fits bed (10 mm margin): 60 of 350 mm"]], "settings": [["Material", "TPU 95A, 1.75 mm, dried"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "225 °C nozzle · 50 °C bed"], ["Speed", "20–25 mm/s, retraction off or 0.5 mm"], ["Supports", "NONE. Struts ≤ 45°, walls vertical"], ["After", "Glue or sew the 0.8 mm skin to the textile"]], "file": "SS03-A_CORE_LATTICE.stl"}, {"code": "SS03-B", "name": "HONEYCOMB", "full": "SS03-B CORE HONEYCOMB", "iso": "img/ss03-b_core_honeycomb.webp", "top": "img/ss03-b_core_honeycomb_top.webp", "card": [["mass (g)", "21.6"], ["areal density (g/m2)", "5996"], ["relative density (%)", "41.6"], ["print time (min)", "97"], ["size", "60 × 60 × 10.8 mm"], ["stiffness", "E*/E_TPU ~ 0.4155 Gibson-Ashby, walls in compression"], ["walls", "289"], ["wall (mm)", "0.8 – 1.98"]], "checks": [["OK", "thinnest wall >= 2 lines: 0.80 mm"], ["OK", "walls vertical: no overhangs: 0 deg"], ["OK", "fits bed (10 mm margin): 60 of 350 mm"]], "settings": [["Material", "TPU 95A, 1.75 mm, dried"], ["Nozzle / layer", "0.4 mm / 0.2 mm"], ["Temps", "225 °C nozzle · 50 °C bed"], ["Speed", "20–25 mm/s, retraction off or 0.5 mm"], ["Supports", "NONE. Struts ≤ 45°, walls vertical"], ["After", "Glue or sew the 0.8 mm skin to the textile"]], "file": "SS03-B_CORE_HONEYCOMB.stl"}, {"code": "SS03-C", "name": "ONE LINE", "full": "SS03-C CORE ONE LINE", "iso": "img/ss03-c_core_one_line.webp", "top": "img/ss03-c_core_one_line_top.webp", "card": [["mass (g)", "11.7"], ["areal density (g/m2)", "3259"], ["relative density (%)", "19.1"], ["print time (min)", "53"], ["size", "60 × 60 × 10.7 mm"], ["stiffness", "E*/E_TPU ~ 0.0366 Gibson-Ashby, bending"], ["path length m", "38.77"], ["layers", "33"], ["points", "1188"]], "checks": [["OK", "layer height <= 0.75 x nozzle: 0.30 mm"], ["OK", "line width 1-2 x nozzle: 0.60 mm"], ["OK", "woodpile bridge <= 10 mm: 4.0 mm"], ["NOTE", "G-code: 1188 points, 38.8 m of line (TPU, 1.75 mm)"], ["OK", "fits bed (10 mm margin): 60 of 350 mm"]], "settings": [["Material", "TPU 95A, 1.75 mm, dried"], ["Nozzle / layer", "0.4 mm / 0.3 mm · line 0.6 mm"], ["Temps", "225 °C nozzle · 50 °C bed"], ["Speed", "20–25 mm/s, retraction off or 0.5 mm"], ["ONE LINE", "Print the G-code file directly (no slicer); base skin first"], ["After", "Glue or sew the 0.8 mm skin to the textile"]], "file": "SS03-C_CORE_ONE_LINE.gcode"}]}},STEPS={"mesh": [{"n": 1, "name": "GRID", "why": "Start with points, not parts. The grid is the only decision: change the pitch and everything else follows.", "note": "5 x 5 ring centres. Pitch = 2L + gap = 12.0 mm. · Every ring sits on one point of this grid.", "col": "rgb(88,191,230)", "group": "SOURCE", "img": "img/ss01_s01_grid.webp", "layer": "SOFT SYSTEMS STEPS::01 MESH::S01 GRID"}, {"n": 2, "name": "ONE RING", "why": "One ring is four bars. Lifting the middle of each side makes a bridge the next part can pass under.", "note": "A square ring of 4 bars (w 1.6, t 1.2 mm). · The middle of every side lifts into a HUMP: a short bridge · (4.4 mm opening, 0.60 mm clearance underneath).", "col": "rgb(252,160,0)", "group": "PATTERN", "img": "img/ss01_s02_one_ring.webp", "layer": "SOFT SYSTEMS STEPS::01 MESH::S02 ONE RING"}, {"n": 3, "name": "ONE CELL", "why": "This is the trick of the whole family: a staple trapped by two rings, printed in place, never touching them.", "note": "2 rings + 1 staple. The staple runs UNDER the humps of both · rings and arches back OVER them: trapped by two rings, · but never touching them (0.60 mm everywhere).", "col": "rgb(233,33,0)", "group": "SHAPE", "img": "img/ss01_s03_one_cell.webp", "layer": "SOFT SYSTEMS STEPS::01 MESH::S03 ONE CELL"}, {"n": 4, "name": "RING FIELD", "why": "Copy the ring to every point. On their own they are just loose squares.", "note": "One ring on every grid point: 25 rings.", "col": "rgb(45,123,239)", "group": "MAP", "img": "img/ss01_s04_ring_field.webp", "layer": "SOFT SYSTEMS STEPS::01 MESH::S04 RING FIELD"}, {"n": 5, "name": "+ STAPLES", "why": "Add the staples and the squares become cloth. Nothing is glued; it all moves.", "note": "A staple between every pair of neighbours: 40 staples. · All 65 parts print flat, in one go, already linked.", "col": "rgb(129,23,108)", "group": "MATERIAL", "img": "img/ss01_s05_plus_staples.webp", "layer": "SOFT SYSTEMS STEPS::01 MESH::S05 + STAPLES"}, {"n": 6, "name": "PRINT CHECK + CARD", "why": "Before it goes to the printer, every gap and bridge is measured against the nozzle.", "note": "min clearance 0.57 mm (>= nozzle + 0.1) OK · longest bridge 6.4 mm (<= 10) OK · 4.5 g · 1336.0 g/m2 · 50.5% open · ~18.0 min", "col": "rgb(255,90,31)", "group": "BAKE", "img": "img/ss01_s06_print_check.webp", "layer": "SOFT SYSTEMS STEPS::01 MESH::S06 PRINT CHECK + CARD"}], "skin": [{"n": 1, "name": "SEEDS", "why": "The pattern starts as random points. Random is honest, but uneven.", "note": "70 random points on the 60 x 60 mm swatch (seed 3). · Random points clump: some cells would be huge, some tiny.", "col": "rgb(88,191,230)", "group": "SOURCE", "img": "img/ss02_s01_seeds.webp", "layer": "SOFT SYSTEMS STEPS::02 SKIN::S01 SEEDS"}, {"n": 2, "name": "RELAX (LLOYD)", "why": "Relaxing moves every point to the middle of its cell, a few times. Now the spacing feels designed.", "note": "12 passes: every point moves to the centre of its cell. · The lines show how far each one travelled.", "col": "rgb(252,160,0)", "group": "PATTERN", "img": "img/ss02_s02_relax.webp", "layer": "SOFT SYSTEMS STEPS::02 SKIN::S02 RELAX (LLOYD)"}, {"n": 3, "name": "VORONOI CELLS", "why": "Each point claims the area closest to it. These are the islands-to-be.", "note": "Each cell = the area closer to its point than to any other. · Built by cutting the swatch with the bisector of every neighbour.", "col": "rgb(233,33,0)", "group": "SHAPE", "img": "img/ss02_s03_cells.webp", "layer": "SOFT SYSTEMS STEPS::02 SKIN::S03 VORONOI CELLS"}, {"n": 4, "name": "GRIP FIELD", "why": "The field is the design intent: where the fabric should grip and where it should bend.", "note": "A band at 31 deg, 16 mm wide: orange = grip (1), graphite = bend (0). · On a quarter panel this is the lacing / heel zone.", "col": "rgb(45,123,239)", "group": "MAP", "img": "img/ss02_s04_grip_field.webp", "layer": "SOFT SYSTEMS STEPS::02 SKIN::S04 GRIP FIELD"}, {"n": 5, "name": "GAPS FROM THE FIELD", "why": "The field becomes a gap: tight in the band, open outside. Rounded corners print cleaner.", "note": "Each cell shrinks: gap 1.0 mm in the band, 3.0 mm outside. · Corners are softened (Chaikin) so the print head never stops sharp.", "col": "rgb(129,23,108)", "group": "MATERIAL", "img": "img/ss02_s05_gaps.webp", "layer": "SOFT SYSTEMS STEPS::02 SKIN::S05 GAPS FROM THE FIELD"}, {"n": 6, "name": "RELIEF + TULLE + CARD", "why": "Heights follow the same field. The printer pauses, the tulle goes on, the islands lock it in.", "note": "heights 0.6 to 2.4 mm from the field · PAUSE at 0.4 mm for the tulle · 3.9 g · 1109.0 g/m2 · 46.7% open · ~13.0 min", "col": "rgb(255,90,31)", "group": "BAKE", "img": "img/ss02_s06_relief_plus_tulle.webp", "layer": "SOFT SYSTEMS STEPS::02 SKIN::S06 RELIEF + TULLE + CARD"}], "core": [{"n": 1, "name": "PRESSURE MAP", "why": "The input is data, not a drawing: where the body presses and how hard.", "note": "Elbow + forearm on an armrest (0 = no load, 1 = peak). · Later: a real pressure-mat reading or any image.", "col": "rgb(88,191,230)", "group": "SOURCE", "img": "img/ss03_s01_pressure_map.webp", "layer": "SOFT SYSTEMS STEPS::03 CORE::S01 PRESSURE MAP"}, {"n": 2, "name": "UNIT CELL (BCC)", "why": "One cell, taller than wide, so no strut leans past 45°. That is what lets TPU print it without supports.", "note": "8 struts from the centre to the corners. Cell 5.0 wide x 8.5 tall: · struts lean 39.8 deg from vertical (<= 45) -> no supports.", "col": "rgb(252,160,0)", "group": "PATTERN", "img": "img/ss03_s02_unit_cell.webp", "layer": "SOFT SYSTEMS STEPS::03 CORE::S02 UNIT CELL (BCC)"}, {"n": 3, "name": "CELL GRID", "why": "Repeat the cell. With every strut the same, the cushion feels the same everywhere.", "note": "Cells repeated over the swatch, 2 high: 2304 struts, all at the · thinnest radius (0.40 mm). Same everywhere = same feel everywhere.", "col": "rgb(233,33,0)", "group": "SHAPE", "img": "img/ss03_s03_cell_grid.webp", "layer": "SOFT SYSTEMS STEPS::03 CORE::S03 CELL GRID"}, {"n": 4, "name": "GRADED BY THE MAP", "why": "Now each strut reads the map. The structure is the same; the feel changes with the load.", "note": "Each strut reads the map at its midpoint: r 0.41 to 1.32 mm. · Firm (orange) under the elbow, soft (graphite) where there is no load.", "col": "rgb(45,123,239)", "group": "MAP", "img": "img/ss03_s04_graded_by_the_map.webp", "layer": "SOFT SYSTEMS STEPS::03 CORE::S04 GRADED BY THE MAP"}, {"n": 5, "name": "NODES + BASE SKIN", "why": "Joints get nodes, the bottom gets a skin you can glue or sew to fabric.", "note": "Balls at the joints, a 0.8 mm skin to glue or sew. · Bottom struts are trimmed so nothing pokes below the bed.", "col": "rgb(129,23,108)", "group": "MATERIAL", "img": "img/ss03_s05_nodes_plus_skin.webp", "layer": "SOFT SYSTEMS STEPS::03 CORE::S05 NODES + BASE SKIN"}, {"n": 6, "name": "PRINT CHECK + CARD", "why": "Angle and thickness are checked for TPU before anything is sent to the printer.", "note": "strut angle 39.8 deg (<= 45) OK · thinnest strut 0.82 mm (>= 0.8) OK · 25.2 g TPU · 29.4% relative density · stiffness 0.086 x solid · ~113.0 min", "col": "rgb(255,90,31)", "group": "BAKE", "img": "img/ss03_s06_print_check.webp", "layer": "SOFT SYSTEMS STEPS::03 CORE::S06 PRINT CHECK + CARD"}]};
+(function(){
+ var q=function(s,r){return (r||document).querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ function swap(img,src,alt){var n=new Image();img.style.opacity=.3;n.onload=function(){img.src=src;img.alt=alt;img.style.opacity=1};n.onerror=function(){img.style.opacity=1};n.src=src}
+ /* library */
+ var fam='mesh',vi=1,view='iso',T=q('.lib-tabs'),V=q('.lib-v'),S=q('.lib-shot');
+ T.innerHTML=Object.keys(LIB).map(function(k){return '<button class="pill" type="button" data-f="'+k+'">'+LIB[k].code+' · '+LIB[k].name+'</button>'}).join('');
+ function lib(){var L=LIB[fam],v=L.v[vi];
+  T.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===fam)});
+  V.innerHTML=L.v.map(function(x,i){return '<button class="pill" type="button" data-v="'+i+'" aria-pressed="'+(i===vi)+'">'+x.code.slice(-1)+' · '+esc(x.name)+'</button>'}).join('');
+  V.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){vi=+b.dataset.v;lib()}});
+  document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===view)});
+  var src=v[view],alt=v.full+(view==='top'?', top view':', three-quarter view');swap(q('img',S),src,alt);S.dataset.full=src;S.setAttribute('aria-label','Enlarge: '+alt);
+  q('.lib-k').textContent=v.code+' · '+L.tag;q('.lib-n').textContent=L.name+' '+v.name;q('.lib-m').textContent='Print with '+L.mat+' · '+v.file;
+  q('.lib-card').innerHTML=v.card.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('');
+  q('.lib-chk').innerHTML=v.checks.map(function(r){return '<li><b class="'+r[0]+'">'+(r[0]==='NOTE'?'NOTE':r[0])+'</b><span>'+esc(r[1])+'</span></li>'}).join('')}
+ T.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){fam=b.dataset.f;vi=0;lib()}});
+ document.querySelectorAll('[data-view]').forEach(function(b){b.onclick=function(){view=b.dataset.view;lib()}});
+ lib();
+ /* steppers */
+ document.querySelectorAll('.stepper').forEach(function(el){var A=STEPS[el.dataset.fam],L=LIB[el.dataset.fam],k=0,bar=q('.sp-bar',el),rg=q('input',el),sh=q('.sp-shot',el);
+  bar.innerHTML=A.map(function(s,i){return '<button type="button" role="tab" style="--c:'+s.col+'" aria-label="Step '+s.n+': '+esc(s.name)+'">0'+s.n+'</button>'}).join('');
+  var bs=bar.querySelectorAll('button');
+  function go(i){k=(i+6)%6;var s=A[k];
+   bs.forEach(function(b,j){b.setAttribute('aria-selected',j===k);b.classList.toggle('done',j<=k);b.tabIndex=j===k?0:-1});
+   var alt=L.code+' '+L.name+' · step '+s.n+' · '+s.name;swap(q('img',sh),s.img,alt);sh.dataset.full=s.img;sh.setAttribute('aria-label','Enlarge: '+alt);
+   q('.sp-badge',el).textContent='STEP 0'+s.n+' / 06';q('.sp-k',el).textContent=L.code+' · '+L.name+' · group '+s.group;
+   q('.sp-t',el).textContent=s.name;q('.sp-why',el).textContent=s.why;q('.sp-n',el).textContent=s.note;
+   q('.sp-g',el).innerHTML='<span style="display:inline-block;width:10px;height:10px;background:'+s.col+';margin-right:8px"></span>'+esc(L.code+'_'+L.name+'_STEPS.gh')+' · group STEP 0'+s.n+'<br>Rhino layer '+esc(s.layer);
+   rg.value=k+1}
+  bs.forEach(function(b,j){b.onclick=function(){go(j)};b.onkeydown=function(e){if(e.key==='ArrowRight'){go(k+1);bs[k].focus()}if(e.key==='ArrowLeft'){go(k-1);bs[k].focus()}}});
+  q('.sp-prev',el).onclick=function(){go(k-1)};q('.sp-next',el).onclick=function(){go(k+1)};rg.oninput=function(){go(rg.value-1)};
+  go(0);
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();A.forEach(function(s){(new Image()).src=s.img})}},{rootMargin:'500px'}).observe(el)});
+ /* lightbox (reads the current image of any .shot) */
+ var lb=q('#lb'),li=q('#lbImg'),lc=q('#lbCap'),lt=q('#lbCt'),shots=[].slice.call(document.querySelectorAll('.shot')),i=0,last=null;
+ function show(){var s=shots[i],m=q('img',s);li.src=s.dataset.full||m.src;li.alt=m.alt;lc.textContent=m.alt;lt.textContent=(i+1)+' / '+shots.length}
+ shots.forEach(function(s,k){s.addEventListener('click',function(){i=k;last=document.activeElement;show();lb.classList.add('open');q('#lbX').focus()})});
+ function close(){lb.classList.remove('open');if(last)last.focus()}
+ q('#lbX').onclick=close;q('#lbP').onclick=function(){i=(i-1+shots.length)%shots.length;show()};q('#lbN').onclick=function(){i=(i+1)%shots.length;show()};
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')q('#lbP').click();if(e.key==='ArrowRight')q('#lbN').click()});
+})();
+</script>
+</body>
+</html>
