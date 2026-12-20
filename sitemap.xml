@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tigrestudio.co/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
-  <url><loc>https://tigrestudio.co/ai-cad/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://tigrestudio.co/attractor-systems/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://tigrestudio.co/brick/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://tigrestudio.co/brick/vol-01/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -45,4 +44,10 @@
   <url><loc>https://tigrestudio.co/soft-systems/evo/</loc></url>
   <url><loc>https://tigrestudio.co/lattice-textiles/</loc></url>
   <url><loc>https://tigrestudio.co/irbis/</loc></url>
+  <url><loc>https://tigrestudio.co/claude/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tigrestudio.co/next/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tigrestudio.co/ohm/pitch/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tigrestudio.co/play/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tigrestudio.co/robot-perforation/deck/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tigrestudio.co/tg-01/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
