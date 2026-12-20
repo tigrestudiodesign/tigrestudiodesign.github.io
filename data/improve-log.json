@@ -1401,5 +1401,15 @@
       "sitemap.xml",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "project": "brosrob",
+    "change": "New 07 / Make section: an exploded view on one pull axis, rendered in Blender Cycles from the Chapter 02 Rhino model, pulls nine numbered soft panels off the hard core; a table gives each panel its material, process at a 500-unit pilot (estimate), proposed attachment and the Warm Home / Utility swap, plus what to test first.",
+    "files": [
+      "brosrob/index.html",
+      "brosrob/img/make_exploded.webp",
+      "data/improve-log.json"
+    ]
   }
 ]
