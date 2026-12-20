@@ -186,7 +186,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
 .fig img,.cwimg img{height:auto}
 .cmfl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .cmfl li{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center}
-.cmfl i{grid-row:span 2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%}
+.cmfl i{grid-row:span 2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 2px var(--bg,transparent),0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}
+@media(max-width:600px){.tbl.stack thead{display:none}.tbl.stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.tbl.stack td{border:0;padding:3px 0 3px 8.5em;position:relative}.tbl.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;font:700 10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
 .cmfl b{font:400 24px/1 var(--disp);text-transform:uppercase}
 .cwimg{position:relative;margin:0}.cwimg img{width:100%;display:block;transition:opacity .35s}
 .steps2{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:2px}
@@ -246,13 +247,13 @@ details.origin summary{cursor:pointer;list-style:none;font:700 12px/1.4 var(--mo
 <section id="make" class="band"><div class="wrap">
  <div class="sh"><p class="num">03 · Make</p><div><h2>FOUR PARTS, NO GLUE</h2>
  <p class="lead">A frame, two coils, cord. Each coil is sewn flat on a full-size template, then lashed to the tubes: the cord whips around the side rails and cross tubes from every point of the outer turn. Volumes are planning estimates.</p></div></div>
- <div class="scroll"><table class="tbl">
+ <div class="scroll"><table class="tbl stack">
   <thead><tr><th>#</th><th>Part</th><th>Material</th><th>Process · 50 units</th><th>Process · 1,000 units (estimate)</th><th>Finish</th><th>Joint</th></tr></thead>
   <tbody>
-   <tr><td>1</td><td><b>Side loops ×2</b></td><td>Steel tube Ø22 × 1.5, 3189 mm each</td><td>Mandrel bending (6 bends, R66), one butt weld</td><td>CNC bender, robot weld</td><td>Powder coat, 30 GU (target)</td><td>Welded to cross tubes</td></tr>
-   <tr><td>2</td><td><b>Cross tubes ×6</b></td><td>Steel tube Ø22 × 1.5, 718 mm</td><td>Saw cut, fish-mouth notch</td><td>Laser tube cut</td><td>Powder coat</td><td>Welded</td></tr>
-   <tr><td>3</td><td><b>Seat + back coils</b></td><td>3-strand 16 mm × 11.1 m · 5-strand 27 mm × 5.2 m, ~74 m cord (estimate)</td><td>Hand braided, sewn on a 1:1 template</td><td>Machine braided, sewn on a jig</td><td>Cord colour</td><td>Braid sewn to braid, 258 tacks across the open turns</td></tr>
-   <tr><td>4</td><td><b>Lashing</b></td><td>Ø3 braided cord</td><td>Hand whipped to the frame</td><td>Hand whipped</td><td>Cord colour</td><td>Knotted, replaceable</td></tr>
+   <tr><td data-l="#">1</td><td data-l="Part"><b>Side loops ×2</b></td><td data-l="Material">Steel tube Ø22 × 1.5, 3189 mm each</td><td data-l="50 units">Mandrel bending (6 bends, R66), one butt weld</td><td data-l="1,000 units">CNC bender, robot weld</td><td data-l="Finish">Powder coat, 30 GU (target)</td><td data-l="Joint">Welded to cross tubes</td></tr>
+   <tr><td data-l="#">2</td><td data-l="Part"><b>Cross tubes ×6</b></td><td data-l="Material">Steel tube Ø22 × 1.5, 718 mm</td><td data-l="50 units">Saw cut, fish-mouth notch</td><td data-l="1,000 units">Laser tube cut</td><td data-l="Finish">Powder coat</td><td data-l="Joint">Welded</td></tr>
+   <tr><td data-l="#">3</td><td data-l="Part"><b>Seat + back coils</b></td><td data-l="Material">3-strand 16 mm × 11.1 m · 5-strand 27 mm × 5.2 m, ~74 m cord (estimate)</td><td data-l="50 units">Hand braided, sewn on a 1:1 template</td><td data-l="1,000 units">Machine braided, sewn on a jig</td><td data-l="Finish">Cord colour</td><td data-l="Joint">Braid sewn to braid, 258 tacks across the open turns</td></tr>
+   <tr><td data-l="#">4</td><td data-l="Part"><b>Lashing</b></td><td data-l="Material">Ø3 braided cord</td><td data-l="50 units">Hand whipped to the frame</td><td data-l="1,000 units">Hand whipped</td><td data-l="Finish">Cord colour</td><td data-l="Joint">Knotted, replaceable</td></tr>
   </tbody></table></div>
  <div class="split" style="margin-top:22px">
   <figure class="fig"><img src="img/v2_hero_clay.webp" width="2000" height="1400" alt="Clay render of VUELTA 02 in a single grey material, showing the coils as pure relief" loading="lazy"><figcaption>CLAY · FORM BEFORE COLOUR</figcaption></figure>
