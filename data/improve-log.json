@@ -1368,5 +1368,14 @@
       "twisted-lamp/index.html",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "project": "wired",
+    "change": "CMF spec for WIRED: the bill of materials in 08 / Making it real now also gives each part a process at a 50-set pilot (estimated), a colour chip with hex and CIELAB, a finish target in GU at 60 degrees and the reason, under one colour-logic line: colour = data type, shared by cord, tip ring and socket. Tiles stay bare maple, the box stays black. Estimates and targets labelled; WIRED is still a paper kit. On phones the table stacks into cards.",
+    "files": [
+      "wired/index.html",
+      "data/improve-log.json"
+    ]
   }
 ]

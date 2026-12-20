@@ -210,6 +210,27 @@ section.band{padding:clamp(80px,9vw,140px) 0;border-top:1px solid var(--line)}
 .tbl{overflow-x:auto;margin-top:34px}table{width:100%;border-collapse:collapse;font-size:15px}
 th{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
 td{padding:10px 6px;border-bottom:1px solid var(--line)}
+/* cmf */
+.cmfx{margin-top:34px}.cmfx .tbl{margin-top:14px}
+.cmfx-logic{font-size:16px;max-width:78ch;margin-top:10px;color:var(--muted)}.cmfx-logic b{color:var(--ink)}
+.cmfx-logic .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 3px;vertical-align:baseline}
+.cmft{font-size:13.5px;line-height:1.45}.cmft td{vertical-align:top;padding:12px 10px 12px 0}.cmft th{padding:8px 10px 8px 0}
+.cmft td:nth-child(1){font:700 12px/1.5 var(--mono);white-space:nowrap}.cmft td:nth-child(2){font-weight:600;min-width:130px}
+.cmft td.wy{color:var(--muted);min-width:180px}.cmft td:nth-child(5){min-width:232px}.cmft td:nth-child(4){min-width:190px}.cmft td:nth-child(6){min-width:120px}.cmft td small{display:block;font-size:11.5px;margin-top:6px;line-height:1.35}
+.cc{display:inline-grid;grid-template-columns:22px auto;gap:2px 7px;align-items:start;margin:0 8px 6px 0}
+.cc i{grid-row:span 2;width:22px;height:22px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.cc b{font:700 10.5px/1 var(--mono);letter-spacing:.05em}.cc span{font:500 9.5px/1.35 var(--mono);color:var(--muted);white-space:nowrap}
+.ccs{display:grid;grid-template-columns:repeat(2,auto);justify-content:start}
+.cmfx-note{margin-top:14px;font-size:10.5px;letter-spacing:.06em;text-transform:none}
+@media(max-width:900px){.cmft thead{display:none}.cmft,.cmft tbody,.cmft tr,.cmft caption{display:block}
+ .cmft tr{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .cmft td:nth-child(3){grid-column:1/-1}.cmft td:nth-child(5){grid-column:1/3}.cmft td:nth-child(6){grid-column:3}
+ .cmft td:nth-child(5):has(.ccs){grid-column:1/-1}.cmft td:nth-child(5):has(.ccs)+td{grid-column:1/-1}
+ .cmft td{display:block;padding:0;border:0;min-width:0!important}
+ .cmft td::before{content:attr(data-l);display:block;font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .cmft td:nth-child(1)::before{content:none}.cmft td:nth-child(1){grid-column:1;color:var(--hot-ink)}
+ .cmft td:nth-child(2){grid-column:2/-1}.cmft td:nth-child(2)::before{content:none}
+ .cmft td:nth-child(4),.cmft td.wy{grid-column:1/-1}.cmfx .tbl{overflow:visible}}
 .chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px}
 @media(max-width:760px){.chk{grid-template-columns:1fr}}
 .chk div{border-left:3px solid var(--hot);padding:4px 0 4px 16px}.chk h3{font-size:24px}.chk p{font-size:15px;color:var(--muted);margin-top:4px}
@@ -431,15 +452,20 @@ CIRCLE + UNIT Z → EXTRUDE</pre>
   <div><b class="hot">STAGE 04</b><h3>50-unit pilot</h3><p>A CNC maple run for schools and workshops. Real playtests, real photos.</p></div>
   <div><b class="hot">STAGE 05</b><h3>Launch</h3><p>Crowdfund the first run, with the app in the App Store alongside it.</p></div>
  </div>
- <div class="tbl rv"><table><caption class="mono muted" style="text-align:left;padding-bottom:10px">Bill of materials · base set</caption><thead><tr><th>Qty</th><th>Part</th><th>Material</th></tr></thead><tbody>
-  <tr><td>60</td><td>Component tiles, S / M / L</td><td>14 mm hard maple, oiled</td></tr>
-  <tr><td>~180</td><td>Shaped sockets with 6 mm magnets</td><td>PA12 nylon, enclosed NdFeB</td></tr>
-  <tr><td>24</td><td>Wire cords in four lengths</td><td>Silicone, steel tips</td></tr>
-  <tr><td>6</td><td>Slider dials with range rings</td><td>Knurled aluminium</td></tr>
-  <tr><td>1</td><td>Canvas mat 600 × 400 mm</td><td>Printed felt</td></tr>
-  <tr><td>84</td><td>Build and debug cards</td><td>350 gsm linen stock</td></tr>
-  <tr><td>1</td><td>Box, tray and 24-page rulebook</td><td>Greyboard, moulded pulp</td></tr>
+ <div class="cmfx rv" id="cmf">
+  <p class="mono hot">Bill of materials + CMF · base set · design targets</p>
+  <p class="cmfx-logic"><b>Colour logic:</b> colour = data type. Each cord, its tips' ring and the socket it fits share one colour (<span class="dot" style="background:#FCA000"></span>Number, <span class="dot" style="background:#2D7BEF"></span>Point, <span class="dot" style="background:#E0457B"></span>Curve, <span class="dot" style="background:#58BFE6"></span>Surface). Tiles stay bare maple and the box stays black, so the only colour on the table is the data.</p>
+  <div class="tbl"><table class="cmft"><caption class="mono muted" style="text-align:left;padding-bottom:10px">Bill of materials · base set · process at a 50-set pilot (Stage 04), estimated</caption><thead><tr><th>Qty</th><th>Part</th><th>Material</th><th>Process · 50 sets (est.)</th><th>Colour</th><th>Finish target</th><th>Why</th></tr></thead><tbody>
+  <tr><td data-l="Qty">60</td><td data-l="Part">Component tiles, S / M / L</td><td data-l="Material">14 mm hard maple, oiled</td><td data-l="Process · 50 sets (est.)">CNC-routed from board, names laser-etched, tab band UV-printed, hand-oiled.</td><td data-l="Colour"><span class="cc" data-hex="#E3C9A0"></span></td><td data-l="Finish target">Hard-wax oil, 10&ndash;20&nbsp;GU; edges broken R0.5.</td><td class="wy" data-l="Why">Warm, quiet and heavy in the hand. Left natural so the cords carry the colour.</td></tr>
+  <tr><td data-l="Qty">~180</td><td data-l="Part">Shaped sockets with 6 mm magnets</td><td data-l="Material">PA12 nylon, enclosed NdFeB</td><td data-l="Process · 50 sets (est.)">SLS-printed and dyed; magnet pressed in and sealed under a cap. Injection-moulded once volume pays for the tool.</td><td data-l="Colour"><span class="cc" data-hex="#2D7BEF"></span><small class="muted">Dyed to its data type (four colours)</small></td><td data-l="Finish target">Bead-blasted, &le;&nbsp;5&nbsp;GU.</td><td class="wy" data-l="Why">Shape stops a wrong plug; colour tells you before you try. The magnet can never come loose.</td></tr>
+  <tr><td data-l="Qty">24</td><td data-l="Part">Wire cords in four lengths</td><td data-l="Material">Silicone, steel tips</td><td data-l="Process · 50 sets (est.)">Bought-in silicone cord cut to four lengths; turned steel tips bonded on, colour ring on each tip.</td><td data-l="Colour"><span class="ccs"><span class="cc" data-hex="#FCA000"></span><span class="cc" data-hex="#2D7BEF"></span><span class="cc" data-hex="#E0457B"></span><span class="cc" data-hex="#58BFE6"></span></span></td><td data-l="Finish target">Soft-touch satin, 10&ndash;20&nbsp;GU; tips brushed.</td><td class="wy" data-l="Why">The same four colours as the jacks (section 04) and the playable level at the top, so a colour means one thing everywhere.</td></tr>
+  <tr><td data-l="Qty">6</td><td data-l="Part">Slider dials with range rings</td><td data-l="Material">Knurled aluminium</td><td data-l="Process · 50 sets (est.)">CNC-turned 6061, knurled on the lathe, clear anodised.</td><td data-l="Colour"><span class="cc" data-hex="#C9CCCE"></span></td><td data-l="Finish target">Bead-blast + clear anodise, 15&ndash;25&nbsp;GU.</td><td class="wy" data-l="Why">The only cold metal part is the one you turn. The knurl tells your fingers what it does.</td></tr>
+  <tr><td data-l="Qty">1</td><td data-l="Part">Canvas mat 600 × 400 mm</td><td data-l="Material">Printed felt</td><td data-l="Process · 50 sets (est.)">Dye-sublimation print of the 24 mm grid on felt, die-cut.</td><td data-l="Colour"><span class="cc" data-hex="#2A2A2C"></span></td><td data-l="Finish target">Dead matte, &lt;&nbsp;3&nbsp;GU.</td><td class="wy" data-l="Why">A dark ground so the maple and the four colours pop; the felt feet grip the grid.</td></tr>
+  <tr><td data-l="Qty">84</td><td data-l="Part">Build and debug cards</td><td data-l="Material">350 gsm linen stock</td><td data-l="Process · 50 sets (est.)">Digital print, die-cut, rounded corners. Offset print at larger runs.</td><td data-l="Colour"><span class="cc" data-hex="#F2EEE6"></span></td><td data-l="Finish target">Linen texture, about 5&nbsp;GU.</td><td class="wy" data-l="Why">Linen hides fingerprints and shuffling wear; paper white keeps the target shapes crisp.</td></tr>
+  <tr><td data-l="Qty">1</td><td data-l="Part">Box, tray and 24-page rulebook</td><td data-l="Material">Greyboard, moulded pulp</td><td data-l="Process · 50 sets (est.)">Wrapped greyboard telescoping box with spot UV. The pulp tray tool is the biggest fixed cost, so a cut greyboard insert stands in for the pilot.</td><td data-l="Colour"><span class="ccs"><span class="cc" data-hex="#0B0B0C"></span><span class="cc" data-hex="#FF3D00"></span></span><small class="muted">Black wrap · orange spot UV</small></td><td data-l="Finish target">Wrap 3&ndash;5&nbsp;GU; spot UV 80+&nbsp;GU.</td><td class="wy" data-l="Why">Gloss only where it says WIRED, so the name catches the light on a shelf.</td></tr>
  </tbody></table></div>
+  <p class="mono muted cmfx-note">Processes are estimates for a 50-set pilot. Colours (hex + CIELAB D65) and gloss (GU at 60&deg;) are design targets. Nothing has been sampled: WIRED exists today as a paper kit (Stage 01).</p>
+ </div>
  <div class="chk rv">
   <div><h3>Magnet safety</h3><p>Small, strong magnets fall under strict toy-safety rules, so every magnet is fully enclosed and the box is rated 14+.</p></div>
   <div><h3>One code, two worlds</h3><p>Each card's .gh file means the table never becomes a dead end. Every build can continue on screen.</p></div>
@@ -458,6 +484,11 @@ const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.them
 const sync=()=>R.classList.toggle('is-dark',eff()==='dark');sync();
 D.getElementById('theme').addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';sync();try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});D.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const hexLab=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+ const X=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,Y=c[0]*.2126+c[1]*.7152+c[2]*.0722,Z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883;
+ const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return[116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))].map(v=>v.toFixed(1))};
+D.querySelectorAll('.cc[data-hex]').forEach(e=>{const h=e.dataset.hex,l=hexLab(h);e.innerHTML='<i style="background:'+h+'"></i><b>'+h.toUpperCase()+'</b><span>L '+l[0]+'<br>a '+l[1]+' · b '+l[2]+'</span>'});
+
 
 /* ---------- box: drag to rotate ---------- */
 const st=D.getElementById('stage3'),cube=D.getElementById('cube');let ry=-32,rx=-16,dr=null;
