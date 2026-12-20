@@ -715,6 +715,13 @@ const P=[
   idea:'A quilted upper you can read from across the street, and a heel dial that warms the shoe on cold walks. Three colourways: Punch, Obsidian and Manga.',
   out:'Presented as the main project in an interview with the lululemon team. Concept only; not affiliated with lululemon.',
   pair:[['ohm__feat.webp','Punch colourway, outside view']]},
+ {slug:'jv-pattern-study',t:'JV PATTERN STUDY',d:'Footwear · Pattern engineering + grading',y:'2026',img:'img/sel__jv-pattern-study.webp',alt:'Double standard of a basketball boot on a 10 mm grid tech pack sheet, medial above and lateral below the crease fold',link:'jv-pattern-study/',
+  sub:'Three uppers in US men\'s 9, from the last to graded cut parts, documented like a factory tech pack.',
+  role:'Pattern engineering · Grading · Documentation',tools:'Rhino 9 · Jevero 2027 · Python with Claude',
+  brief:'Take Frank Jones\'s trainer and basketball methods, plus a soccer boot adapted from his trainer, and run them all the way to a production-style package.',
+  idea:'One pipeline for all three: mean forme, double standard, parts with 8 mm underlays, every corner rounded, then a proportional grade with held margins.',
+  out:'44 cut parts with zero sharp corners, 13-sheet A0 tech packs, a men\'s 3.5–18 and women\'s 5–12 run, a Jevero grade within ±1.25 %, and print-and-cut mock-up kits.',
+  pair:[['jv-pattern-study/img/tp_JV-BB01-09.webp','Right upper components at 1:1'],['jv-pattern-study/img/pair_grading.webp','Area and length across the size run']]},
  {slug:'pantera',t:'PANTERA',d:'Footwear · Pattern engineering',y:'2026',img:'img/sel__pantera.webp?v=2',alt:'PANTERA high-top basketball boot in white leather and black nubuck with an orange side flash',link:'pantera/',
   sub:'A basketball boot patterned on a real last, step by step, the way a factory pattern room would.',
   role:'Pattern engineering',tools:'Rhino · Python with Claude · Blender Cycles',
@@ -1004,7 +1011,7 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
+const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','jv-pattern-study','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
 {const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['cabina-01','irbis','lattice-textiles'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
