@@ -1387,5 +1387,19 @@
       "index.html",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "project": "vuelta",
+    "change": "New case study: VUELTA Lounge Chair, a no-foam lounge chair whose seat and back are a braid sewn in a spiral on wool felt and laced to a bent steel frame. Page with coil logic, exploded view and part table, exact flat patterns, three colourways with colour chips, and what is still untested; added to the homepage work list, the full portfolio and the sitemap.",
+    "files": [
+      "vuelta/index.html",
+      "vuelta/img/",
+      "img/sel__vuelta.webp",
+      "index.html",
+      "full/index.html",
+      "sitemap.xml",
+      "data/improve-log.json"
+    ]
   }
 ]
