@@ -1359,5 +1359,14 @@
       "attractor-systems/index.html",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "project": "twisted-lamp",
+    "change": "CMF spec for the Twisted Lamp: one table in 03 / Base with every part (shade, base, LED puck, cord, switch, fixings): material and process, colour chip with hex and CIELAB, finish target in GU at 60 degrees, and the reason. Print settings from the 10-page user guide; colour, gloss and light values labelled as design targets. The lit photo now sits beside the table, so the desktop page is no longer; on phones the table stacks into cards and the three bug stories became a swipe row.",
+    "files": [
+      "twisted-lamp/index.html",
+      "data/improve-log.json"
+    ]
   }
 ]

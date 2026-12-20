@@ -112,7 +112,37 @@ section.band{padding:clamp(90px,10vw,150px) 0;border-top:1px solid var(--line)}
 .tri figcaption span{font:500 12px/1.4 var(--mono);letter-spacing:.06em}
 .tri .tall{grid-row:span 2}
 @media(max-width:900px){.tri{grid-template-columns:1fr}.tri .tall{grid-row:auto}}
+/* cmf spec */
+.cmf{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px;margin-top:22px;align-items:stretch}
+.cmf-fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.cmf-fig img{width:100%;flex:1;min-height:0;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.cmf-h{font-size:clamp(30px,2.8vw,44px);margin-top:10px}
+.cmf table.tbl{width:100%;border-collapse:collapse;font:13.5px/1.45 var(--body);font-variant-numeric:tabular-nums;border-top:2px solid currentColor;margin-top:18px}
+.cmf .tbl thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;vertical-align:bottom;padding:10px 14px 8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent);color:var(--muted)}
+.cmf .tbl td,.cmf .tbl tbody th{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.cmf .tbl tbody th{font:700 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.cmf .tbl tbody th small{display:block;font-weight:500;font-size:10px;letter-spacing:.06em;color:var(--muted);margin-top:3px;text-transform:none}
+.cmf .tbl tbody tr:last-child>*{border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent)}
+.cmf .tbl tbody tr:hover>*{background:color-mix(in srgb,currentColor 4%,transparent)}
+.cmf .tbl .why{color:var(--muted)}
+.cmf .tbl td small{display:block;font-size:11.5px;margin-top:6px;line-height:1.35}
+.cmf .na{opacity:.35}
+.cc{display:inline-grid;grid-template-columns:26px auto;gap:3px 8px;align-items:start}
+.cc i{grid-row:span 2;width:26px;height:26px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.cc b{font:700 11px/1 var(--mono);letter-spacing:.06em}
+.cc span{font:500 10px/1.35 var(--mono);color:var(--muted);white-space:nowrap}
+.cmf .tbl td:nth-of-type(2){min-width:128px}
+.cmf-note{margin-top:14px;font-size:10.5px;letter-spacing:.06em;text-transform:none;max-width:90ch}
+@media(max-width:1100px){.cmf{grid-template-columns:1fr}.cmf-fig img{height:auto;flex:none}}
+@media(max-width:760px){.cmf .tbl thead{display:none}.cmf .tbl,.cmf .tbl tbody,.cmf .tbl tr{display:block}
+ .cmf .tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:14px 0;border-bottom:1px solid var(--line)} .cmf .tbl tr.nocf td:nth-of-type(2),.cmf .tbl tr.nocf td:nth-of-type(3){display:none}
+ .cmf .tbl tbody th small{display:inline;margin-left:10px}
+ .cmf .tbl tr>*{display:block;padding:0;border:0!important}
+ .cmf .tbl tbody th{grid-column:1/-1;color:var(--hot-ink)}
+ .cmf .tbl td::before{content:attr(data-l);display:block;font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .cmf .tbl td:nth-of-type(1),.cmf .tbl td.why{grid-column:1/-1}}
 /* lessons */
+.lessons-hint{display:none;margin-top:12px}
 .lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .lesson{border:1px solid var(--line);padding:26px 24px 28px;position:relative;background:var(--card);transition:transform .5s var(--ease),border-color .3s}
 .lesson:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--hot)}
@@ -122,7 +152,7 @@ section.band{padding:clamp(90px,10vw,150px) 0;border-top:1px solid var(--line)}
 .lesson .fix{margin-top:14px;font-size:15px;border-top:1px dashed var(--line);padding-top:12px}
 .lesson .fix b{color:var(--hot-ink);font:700 11px/1 var(--mono);letter-spacing:.12em;margin-right:8px}
 .lesson .stamp{position:absolute;top:18px;right:18px;font:700 10px/1 var(--mono);letter-spacing:.14em;padding:6px 8px;border:1.5px solid var(--hot-ink);color:var(--hot-ink);transform:rotate(6deg)}
-@media(max-width:900px){.lessons{grid-template-columns:1fr}}
+@media(max-width:900px){.lessons{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad);scroll-padding:0 var(--pad);overscroll-behavior-x:contain}.lesson{scroll-snap-align:start}.lesson:hover{transform:none}.lessons-hint{display:block}}
 /* delivered */
 .deliv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;align-items:start}
 .deliv figure{margin:0;border:1px solid var(--line);background:#fff}
@@ -211,7 +241,25 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
    <figure class="rv"><img src="img/base-top.webp" alt="Top of the base: a rounded-triangle groove around a round LED pocket with a centre cable hole" loading="lazy" width="1400" height="1000"><figcaption><b>The lock</b><span>Groove = shade footprint ± 0.3 mm · LED pocket &Oslash;50</span></figcaption></figure>
    <figure class="rv"><img src="img/base-under.webp" alt="Underside of the base with a cable slot running from the centre to the edge" loading="lazy" width="1400" height="1000"><figcaption><b>The exit</b><span>Centre hole + underside slot for the cable</span></figcaption></figure>
   </div>
-  <figure class="rv" style="margin:22px 0 0"><img src="img/lit.webp" alt="The finished lamp switched on: warm light through the ribbed shade on its walnut base, in front of a deep red wall" loading="lazy" width="1920" height="1200" style="width:100%;height:auto;display:block"><figcaption class="mono muted" style="margin-top:10px">Assembled and lit</figcaption></figure>
+  <div class="cmf" id="cmf">
+   <figure class="rv cmf-fig"><img src="img/lit.webp" alt="The finished lamp switched on: warm light through the ribbed shade on its walnut base, in front of a deep red wall" loading="lazy" width="1920" height="1200"><figcaption class="mono muted">Assembled and lit</figcaption></figure>
+   <div class="cmf-spec rv">
+    <p class="mono hot">CMF spec · design targets</p>
+    <h3 class="cmf-h">What each part is made of</h3>
+    <table class="tbl" aria-label="Colour, material and finish for every part of the lamp">
+     <thead><tr><th scope="col">Part</th><th scope="col">Material · process</th><th scope="col">Colour</th><th scope="col">Finish target</th><th scope="col">Why</th></tr></thead>
+     <tbody>
+      <tr><th scope="row" data-l="Part">01 Shade<small>107 × 108 × 200 mm</small></th><td data-l="Material · process">White or natural translucent PLA. FDM, normal print (not vase mode): 0.2&nbsp;mm layers, 0.4&nbsp;mm nozzle, 4 perimeters = the 1.6&nbsp;mm wall. Open end on the bed, brim, no supports.</td><td data-l="Colour"><span class="cc" data-hex="#F4F1E9"></span></td><td data-l="Finish target">Matte, &le;&nbsp;10&nbsp;GU at 60&deg;. Layer lines run across the ribs, never sanded.</td><td class="why" data-l="Why">Translucent, so the thin valleys glow and the solid fins stay dark: the ribs draw themselves when it is on.</td></tr>
+      <tr><th scope="row" data-l="Part">02 Base<small>&Oslash;124 × 28 mm</small></th><td data-l="Material · process">Walnut, turned on a lathe from the same profile, groove clearance 0.5&nbsp;mm+. Or wood-fill PLA, normal print, 3 perimeters, 20&nbsp;% infill, slot side down, clearance 0.3&nbsp;mm.</td><td data-l="Colour"><span class="cc" data-hex="#8B5A3C"></span><small class="muted">Printed base matches the walnut: &Delta;E&nbsp;&le;&nbsp;3 target</small></td><td data-l="Finish target">Hard-wax oil, 10&ndash;15&nbsp;GU. Printed: 5&ndash;10&nbsp;GU, top face sanded.</td><td class="why" data-l="Why">Heavy and dark under a light shade: low centre of gravity, and the warm wood reads as the lamp's foot, not a plinth.</td></tr>
+      <tr><th scope="row" data-l="Part">03 LED puck<small>&Oslash;49 mm, &le; 8 mm thick</small></th><td data-l="Material · process">Bought in. Drops into the &Oslash;50 × 8&nbsp;mm pocket in the base (puck + 1&nbsp;mm), no tools.</td><td data-l="Colour"><span class="cc" data-hex="#FFB35C"></span><small class="muted">Light: 2700&nbsp;K, CRI&nbsp;&ge;&nbsp;90 target</small></td><td data-l="Finish target">Opal diffuser face, so no hot spot shows through the 1.6&nbsp;mm valleys.</td><td class="why" data-l="Why">Warm white like the renders. The +1&nbsp;mm pocket lets it lift out to be replaced.</td></tr>
+      <tr><th scope="row" data-l="Part">04 Cord<small>&le; &Oslash;6 mm</small></th><td data-l="Material · process">Bought-in cord set. Runs through the &Oslash;6&nbsp;mm centre hole and out along the underside slot.</td><td data-l="Colour"><span class="cc" data-hex="#0B0B0C"></span></td><td data-l="Finish target">Textile braid, about 5&nbsp;GU.</td><td class="why" data-l="Why">Exits sideways so the base sits flat. Ink black reads as one clean line on the table.</td></tr>
+      <tr><th scope="row" data-l="Part">05 Switch<small>on the cord</small></th><td data-l="Material · process">Bought-in inline rocker switch, injection-moulded housing, fitted to the cord set by the supplier. Target position: about 30&nbsp;cm from the base.</td><td data-l="Colour"><span class="cc" data-hex="#0B0B0C"></span><small class="muted">Same black as the cord</small></td><td data-l="Finish target">Fine matte texture, 5&ndash;10&nbsp;GU, so fingerprints do not show.</td><td class="why" data-l="Why">Off the lamp, so the shade and base stay one clean shape; found by touch in the dark.</td></tr>
+      <tr><th scope="row" data-l="Part">06 Fixings<small>none</small></th><td data-l="Material · process">No screws, no glue. The shade drops into a groove cut to its own footprint plus the clearance above.</td><td data-l="Colour"><span class="na">No part</span></td><td data-l="Finish target">Groove walls left as turned or as printed: the shade is the only thing that touches them.</td><td class="why" data-l="Why">The shade lifts off for cleaning, and each part is one material, so it can be recycled on its own.</td></tr>
+     </tbody>
+    </table>
+    <p class="mono muted cmf-note">Print settings come from the 10-page user guide shown in 05 / Shipped. Colours (hex + CIELAB D65), gloss (GU at 60&deg;) and light values are design targets; none has been measured on a sample yet.</p>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -223,6 +271,7 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
    <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">02</div><h3>It was a vase</h3><p class="oops">Capped top and bottom, the shade was a beautiful closed solid. Also not a lamp.</p><p class="fix"><b>FIX</b>Two skins, ribbed outside and smooth inside, joined by two flat rings. Open at both ends, 1.6 mm wall, prints as a normal part.</p></article>
    <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">03</div><h3>The hollow puck</h3><p class="oops">The first base looked oddly unfinished. Grasshopper's Cylinder is an open tube with no ends.</p><p class="fix"><b>FIX</b>A lathe profile for the base, and every cutter capped before the boolean. Now it carves clean.</p></article>
   </div>
+  <p class="mono muted lessons-hint" aria-hidden="true">Swipe for all three &rarr;</p>
  </div>
 </section>
 
@@ -259,6 +308,10 @@ const onS=()=>{const h=D.documentElement.scrollHeight-innerHeight;pg.style.trans
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
   e.target.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.15});
 D.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const hexLab=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+ const X=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,Y=c[0]*.2126+c[1]*.7152+c[2]*.0722,Z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883;
+ const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return[116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))].map(v=>v.toFixed(1))};
+D.querySelectorAll('.cc[data-hex]').forEach(e=>{const h=e.dataset.hex,l=hexLab(h);e.innerHTML='<i style="background:'+h+'"></i><b>'+h.toUpperCase()+'</b><span>L '+l[0]+'<br>a '+l[1]+' · b '+l[2]+'</span>'});
 })();
 </script>
 <script type="module">
