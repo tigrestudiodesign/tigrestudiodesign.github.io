@@ -248,6 +248,10 @@ body.is-404 .home,body.is-404 .case{display:none}
 .case-meta div{display:grid;gap:4px}
 .case-img{margin:36px 0 0;overflow:hidden;background:var(--card)}
 .case-img{display:flex;justify-content:center}.case-img img{width:auto;max-width:100%;max-height:82vh;object-fit:contain}
+/* product first (Dec 20 2026): on wide screens the render sits beside the intro and the case strip, so the whole product shows on the first screen */
+@media(min-width:1100px){.case-hero{padding-top:120px}.case-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:var(--gut,24px);align-items:start;margin-top:18px}
+.case-lead>p{grid-column:1;grid-row:1;margin-top:0!important}.case-lead .case-tb{grid-column:1;grid-row:2;align-self:start;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}.case-lead .case-tb>div[style]{grid-column:1/-1!important}.case-lead .case-tb>div{border-bottom:1px solid var(--ink)}.case-lead .case-tb>div:nth-last-child(-n+2){border-bottom:0}
+.case-lead .case-img{grid-column:2;grid-row:1/span 2;margin:0;align-self:start}.case-lead .case-img img{max-height:max(340px,calc(100vh - 400px))}}
 .case-body{padding:clamp(64px,8vw,120px) 0}
 .case-body .grid>div{grid-column:span 4;border-top:2px solid var(--ink);padding-top:14px}
 .case-body h2{font-size:32px;margin:10px 0 12px}
@@ -1062,9 +1066,10 @@ function renderCase(p,i){const nx=P[(i+1)%P.length];
  caseEl.innerHTML=`<header class="case-hero"><div class="wrap">
   <p class="mono hot" data-r data-scramble>Project ${String(i+1).padStart(2,'0')} of ${String(P.length).padStart(2,'0')} · ${p.d}</p>
   <h1 id="h-case" data-split>${p.t}</h1>
+  <div class="case-lead">
   <p style="font-size:clamp(20px,1.8vw,26px);max-width:40ch;margin-top:18px" data-r>${p.sub}</p>
   <div class="tp-tb case-tb" data-r><div class="sn"><small>Case</small><b>${String(i+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}</b></div><div><small>Discipline</small><b>${p.d.split(' · ')[0]}</b></div><div style="grid-column:span 2"><small>Role</small><b title="${p.role}">${p.role}</b></div><div><small>Tools</small><b title="${p.tools}">${p.tools}</b></div><div><small>Year · studio</small><b>${p.y} · Tigre</b></div></div>
-  <figure class="case-img" data-wipe="9"><img src="${p.img}" alt="${p.alt}"></figure></div></header>
+  <figure class="case-img" data-wipe="9"><img src="${p.img}" alt="${p.alt}"></figure></div></div></header>
   <section class="case-body scrimbox"><div class="wrap"><div class="grid">
    <div data-r class="cn"><span class="mono hot"><i data-tp-icon="ruler"></i> 01 · Problem</span><h2>The brief</h2><p>${p.brief}</p></div>
    <div data-r class="cn"><span class="mono hot"><i data-tp-icon="gear"></i> 02 · Field</span><h2>The idea</h2><p>${p.idea}</p></div>

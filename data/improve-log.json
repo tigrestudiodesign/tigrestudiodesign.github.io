@@ -1377,5 +1377,15 @@
       "wired/index.html",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "project": "talus",
+    "change": "Product first: the whole TALUS shoe now sits on the first screen. On the TALUS page the LAB-03 render moved up beside the intro on desktop and right under the title on phones; on the homepage case pages, wide screens put the render beside the intro and the case strip instead of below them, so the full product shows without scrolling.",
+    "files": [
+      "talus/index.html",
+      "index.html",
+      "data/improve-log.json"
+    ]
   }
 ]
