@@ -125,6 +125,7 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
 html[data-theme=light] .route i{color:#0e8a4b}
 @media(max-width:1100px){.route{grid-template-columns:repeat(3,1fr)}}
 .cstep-h .num{color:var(--c,var(--hot))}
+.film{display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:14px;background:#141416}
 .st3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(36px,5vw,64px);align-items:start}
 @media(max-width:900px){.st3{grid-template-columns:1fr}}
 .views{display:grid;gap:12px;margin-top:12px}
@@ -145,7 +146,7 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="Soft Systems EVO sections"><div class="wrap">
  <a data-ts-brand href="../" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ SOFT SYSTEMS EVO</span></a>
- <ul><li><a href="#route">Route</a></li><li><a href="#e1">Model</a></li><li><a href="#e4">Simulate</a></li><li><a href="#e5">Load</a></li><li><a href="#e6">Cells</a></li><li><a href="#e8">Render</a></li><li><a href="#e9">Print</a></li><li><a href="#compare">Compare</a></li><li><a href="#files">Files</a></li></ul>
+ <ul><li><a href="#film">Film</a></li><li><a href="#route">Route</a></li><li><a href="#e1">Model</a></li><li><a href="#e4">Simulate</a></li><li><a href="#e5">Load</a></li><li><a href="#e6">Cells</a></li><li><a href="#e8">Render</a></li><li><a href="#e9">Print</a></li><li><a href="#compare">Compare</a></li><li><a href="#files">Files</a></li></ul>
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
@@ -161,6 +162,11 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
   <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway" width="1600" height="1000"></button>
  </div>
 </div></header>
+<section class="cstep" id="film" aria-labelledby="h-film"><div class="wrap">
+ <div class="cstep-h"><span class="num mono">00 · 2:30 · NARRATED</span><h2 id="h-film">THE FILM</h2></div>
+ <p class="lede">The whole project in two and a half minutes: the library, the six steps of a file, the nine EVO stations, the three load cases, and the print.</p>
+ <video class="film" controls preload="none" playsinline poster="media/soft_systems_film_poster.jpg" src="media/soft_systems_film.mp4"></video>
+</div></section>
 <section class="cstep" id="route" aria-labelledby="h-route"><div class="wrap">
  <div class="cstep-h"><span class="num mono">00</span><h2 id="h-route">THE ROUTE</h2></div>
  <p class="lede">Nine stations, one per unit. Every Grasshopper file is laid out the same way (six coloured columns, left to right, a READ ME, the solvers named) and every Rhino file carries a step-by-step board. Pick a station, then click through its steps.</p>
