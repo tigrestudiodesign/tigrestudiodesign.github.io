@@ -715,6 +715,13 @@ const P=[
   idea:'A quilted upper you can read from across the street, and a heel dial that warms the shoe on cold walks. Three colourways: Punch, Obsidian and Manga.',
   out:'Presented as the main project in an interview with the lululemon team. Concept only; not affiliated with lululemon.',
   pair:[['ohm__feat.webp','Punch colourway, outside view']]},
+ {slug:'jk-harrington',t:'JV-JK02 HARRINGTON',d:'Apparel · Pattern engineering + 3D',y:'2026',img:'img/sel__jk-harrington.webp',alt:'Harrington jacket in sage green with a gold zip and flap pocket, sewn from its pattern pieces in a cloth simulation',link:'jk-harrington/',
+  sub:'My first apparel pattern: a men\'s jacket drafted from published methods, checked seam by seam, sewn in 3D.',
+  role:'Pattern engineering · Grading · 3D simulation',tools:'Python with Claude · Rhino 9 · Jevero · Blender',
+  brief:'Take footwear pattern thinking into apparel: a Baracuta G9-type Harrington, UK 40, with every line traceable to a cited method.',
+  idea:'Men\'s sloper, sleeve block and raglan method used step by step, the G9 details added, and the real pieces sewn around a mannequin in a cloth sim.',
+  out:'17 pieces, 17/17 seam and spec checks in UK 40, six sizes re-drafted, a 14-sheet tech pack and Jevero file.',
+  pair:[['jk-harrington/img/r_back_c.webp','Back: umbrella yoke and raglan seams'],['jk-harrington/img/tp-04.webp','Raglan development, front']]},
  {slug:'jv-pattern-study',t:'JV PATTERN STUDY',d:'Footwear · Pattern engineering + grading',y:'2026',img:'img/sel__jv-pattern-study.webp',alt:'Double standard of a basketball boot on a 10 mm grid tech pack sheet, medial above and lateral below the crease fold',link:'jv-pattern-study/',
   sub:'Three uppers in US men\'s 9, from the last to graded cut parts, documented like a factory tech pack.',
   role:'Pattern engineering · Grading · Documentation',tools:'Rhino 9 · Jevero 2027 · Python with Claude',
@@ -1011,7 +1018,7 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','jv-pattern-study','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
+const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','jv-pattern-study','jk-harrington','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
 {const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['cabina-01','irbis','lattice-textiles'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');

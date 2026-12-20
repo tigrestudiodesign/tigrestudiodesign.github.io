@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-ts-toggle data-ts-code="AP-01"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JV-JK02 · A men's jacket, from body to 3D · Tigre Studio</title><meta property="og:title" content="JV-JK02 · A men's jacket, from body to 3D · Tigre Studio"><meta property="og:image" content="https://tigrestudio.co/jk-harrington/img/r_front_c.webp"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E"><script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=6" defer></script>
+<meta name="description" content="Pattern engineering case study: a Harrington (Baracuta G9 type) men's jacket drafted from published methods, checked seam by seam, graded, sewn in a cloth simulation and rendered. Tigre Studio.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0a0a0c,#f2f2f4);--dim:light-dark(#5d5d66,#9a9aa6);--line:light-dark(#d9d9df,#2a2a31);--grid:light-dark(#eeeef2,#16161b);--card:light-dark(#fafafb,#121216);--acc:#ff591f;--ok:#00a05a;--no:#e6283c;--paper:light-dark(#fff,#18181c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Inter Display",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:0}
+h1{font-size:clamp(46px,8vw,118px);font-weight:800}h1 em,h2 em{font-style:normal;color:var(--acc)}
+h2{font-size:clamp(30px,4.4vw,58px);font-weight:800;margin:10px 0 18px}h3{font-size:19px;font-weight:700;margin:0 0 6px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.dim{color:var(--dim)}.k{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
+nav a{color:inherit;text-decoration:none}nav a.mono:hover{color:var(--acc)}
+nav b{font:800 15px/1 "Inter Tight",Inter;letter-spacing:.02em;margin-right:auto;display:flex;gap:8px;align-items:center}
+nav b i{width:14px;height:17px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 25%,65% 25%,65% 100%,35% 100%,35% 25%,0 25%)}
+#tog{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:99px;padding:8px 12px;cursor:pointer}
+section{padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--line)}
+.hero{padding-top:60px}.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.stats div{background:var(--card);padding:16px}.stats b{display:block;font:800 clamp(26px,3vw,40px)/1 "Inter Tight",Inter}
+.render{margin:0;border:1px solid var(--line);background:#f6a98c;position:relative}.render img{width:100%;display:block}
+.render figcaption{position:absolute;left:12px;bottom:10px;color:#2b1208}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;border-top:4px solid var(--acc)}
+.card p{margin:8px 0 0}
+figure{margin:0}figcaption{margin-top:8px;color:var(--dim)}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}.shot img{width:100%;display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:26px}
+.step{display:grid;grid-template-columns:84px 1fr 1.25fr;gap:26px;align-items:start;padding:30px 0;border-top:1px solid var(--line)}
+.step .n{font:800 54px/1 "Inter Tight",Inter;color:var(--acc)}
+.bad{border-top-color:var(--no)}.good{border-top-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.seq figure{background:var(--card);border:1px solid var(--line);padding:8px}.seq img{width:100%;display:block}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul.clean{padding-left:18px;margin:8px 0}ul.clean li{margin:4px 0}
+a{color:var(--acc)}
+.files a{display:inline-block;margin:6px 10px 0 0;border:1px solid var(--acc);padding:10px 14px;text-decoration:none;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:transparent}dialog img{max-width:96vw;max-height:94vh;display:block}dialog::backdrop{background:rgba(0,0,0,.8)}
+svg text{font-family:"JetBrains Mono",monospace}
+@media(max-width:860px){.hgrid,.two,.who,.three{grid-template-columns:1fr}.four,.seq{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="wrap"><a href="../" data-ts-brand style="color:inherit;text-decoration:none;font:800 15px/1 'Inter Tight',Inter;display:inline-flex;align-items:center;gap:8px;margin-right:auto">TIGRE STUDIO</a><a class="mono" href="#why">WHY</a><a class="mono" href="#ref">REFERENCE</a><a class="mono" href="#wrong">WHAT WENT WRONG</a><a class="mono" href="#method">METHOD</a><a class="mono" href="#steps">STEPS</a><a class="mono" href="#bug">THE BUG</a><a class="mono" href="#pieces">PIECES</a><a class="mono" href="#checks">CHECKS</a><a class="mono" href="#threed">3D</a><a class="mono" href="#files">FILES</a></div></nav>
+
+<header class="hero"><div class="wrap hgrid">
+<div><p class="mono k">TIGRE APPAREL · JV-JK02 · PATTERN ENGINEERING CASE STUDY · DEC 2026</p>
+<h1>A MEN'S JACKET, <em>FROM BODY TO 3D</em></h1>
+<p class="lede">My first apparel pattern. A Harrington in the spirit of the Baracuta G9, size UK 40, drafted from published pattern-cutting methods. Every seam was checked against its partner, the jacket was graded into six sizes, and the real pieces were sewn together in a cloth simulation. Built with Claude in Python, Rhino 9 and Jevero, and rendered in Blender.</p>
+<div class="stats"><div><b>17</b><span class="mono dim">PATTERN PIECES</span></div><div><b>17/17</b><span class="mono dim">CHECKS PASS · UK 40</span></div><div><b>114 CM</b><span class="mono dim">FINISHED CHEST</span></div><div><b>6</b><span class="mono dim">SIZES · UK 36–46</span></div></div></div>
+<figure class="render"><img src="img/r_front_c.webp" alt="The Harrington, sewn from the pattern pieces in a cloth simulation and rendered: raglan sleeves, rib collar, gold zip, flap pocket" width="1148" height="896"><figcaption class="mono">SIMULATED FROM THE PATTERN · BLENDER CYCLES</figcaption></figure>
+</div></header>
+
+<section id="why"><div class="wrap two">
+<div><p class="mono k">01</p><h2>WHY A <em>JACKET</em></h2></div>
+<div><p class="lede">I spent 16 years in footwear documentation. Shoes taught me that a pattern is a promise: every seam has a partner, and every number has to come from somewhere. I wanted to see if that thinking carries into apparel, where the body moves more and the cloth forgives less.</p>
+<p>So this page is not only the jacket. It shows how I think through a new product: find the real reference, choose a method you can cite, write down every choice, check everything, then put it in 3D to see whether the flat pieces turn into something you would wear. It also shows the mistakes, because those taught me the most.</p></div>
+</div></section>
+
+<section id="ref"><div class="wrap">
+<p class="mono k">02 · REFERENCE</p><h2>START WITH <em>THE REAL THING</em></h2>
+<p class="lede">The Harrington is a jacket people know by its details, so the details became the brief. I worked from the Baracuta G9's published features and from retailer measurements for a size 40.</p>
+<div class="three" style="margin-top:26px">
+<div class="card"><h3>CONSTRUCTION</h3><ul class="clean"><li>Raglan sleeves</li><li>Five-point "umbrella" back yoke, so rain runs off</li><li>Two-button rib "dog-ear" collar</li><li>Zip front</li></ul></div>
+<div class="card"><h3>DETAILS</h3><ul class="clean"><li>Diagonal flap pockets with a button</li><li>Rib cuffs and waistband</li><li>Tartan body lining, plain sleeve lining</li><li>Inside pocket</li></ul></div>
+<div class="card"><h3>TARGET · UK 40</h3><table><tr><td>Finished chest</td><td class="mono">114 CM</td></tr><tr><td>Length, CB neck to hem</td><td class="mono">66 CM</td></tr><tr><td>Sleeve, CB neck to cuff</td><td class="mono">88 CM</td></tr><tr><td>Body chest (Baracuta chart)</td><td class="mono">97–101 CM</td></tr></table></div>
+</div></div></section>
+
+<section id="wrong"><div class="wrap">
+<p class="mono k">03 · WHAT WENT WRONG FIRST</p><h2>TWO JACKETS <em>THAT DIDN'T WORK</em></h2>
+<div class="two">
+<figure><button class="shot" data-z><img loading="lazy" src="img/ma1_a1-01.webp" alt="Attempt 1: a bomber drafted from home-made formulas" width="1873" height="1325"></button><figcaption class="mono">ATTEMPT 1 · BOMBER FROM HOME-MADE FORMULAS</figcaption></figure>
+<figure><button class="shot" data-z><img loading="lazy" src="img/ma1_a2-01.webp" alt="Attempt 2: an MA-1 rebuilt to market measurements, still invented shapes" width="1873" height="1325"></button><figcaption class="mono">ATTEMPT 2 · MA-1 TO MARKET SIZES, SHAPES STILL INVENTED</figcaption></figure>
+</div>
+<div class="three" style="margin-top:24px">
+<div class="card bad"><h3>THE SIZE WAS WRONG</h3><p>Attempt 1 used guessed ease. Against a real MA-1 it was 10 cm too small in the chest and 9 cm short in the sleeve.</p></div>
+<div class="card bad"><h3>THE SHAPE WAS WRONG</h3><p>Attempt 2 hit the market sizes, but the curves were still made up. In the flats the sleeves went thick, thin at the elbow, then thick again. That is not how an arm works.</p></div>
+<div class="card good"><h3>THE LESSON</h3><p>Good-looking numbers can sit on invented geometry. So I gave one rule: <b>stop guessing</b>. Every line has to come from a published drafting method, and any choice the method leaves open gets written on the sheet.</p></div>
+</div></div></section>
+
+<section id="method"><div class="wrap">
+<p class="mono k">04 · METHOD</p><h2>THREE PUBLISHED METHODS, <em>CITED</em></h2>
+<div class="three">
+<div class="card"><p class="mono k">BODICE</p><h3>MEN'S TORSO SLOPER</h3><p>From the "Drafting for the Male Figure" reader for a Carnegie Mellon course, used step by step with its point letters kept: neck, shoulder, cross-front and cross-back, chest and armhole.</p></div>
+<div class="card"><p class="mono k">SLEEVE</p><h3>BASIC SLEEVE BLOCK</h3><p>FashionCapital's construction: over-arm length, bicep and wrist, guide points 1, 2 and 3. Each half of the sleeve cap is trued to its own armhole.</p></div>
+<div class="card"><p class="mono k">RAGLAN</p><h3>RAGLAN FROM BLOCKS</h3><p>The Creative Curator's method: sleeve notch on bodice notch, pivot until the sleeve meets the shoulder with about 1 cm to spare, raglan line from 3 cm along the neckline to the notch.</p></div>
+</div>
+<p class="lede" style="margin-top:24px">The changes for a jacket are written on the sloper sheet, not hidden: extra chest ease to reach the G9's 114 cm, armhole lowered 25 mm, no waist darts, the back shoulder dart turned into ease, and a straight side seam.</p>
+</div></section>
+
+<section id="steps"><div class="wrap">
+<p class="mono k">05 · STEP BY STEP</p><h2>FROM THE BODY <em>TO CUT PARTS</em></h2>
+<div class="step"><div class="n">01</div><div><h3>DRAFT THE BODY</h3><p>Front and back slopers from UK 40 body measurements. The method's own step 20 moves the shoulder point to make the armhole the right length.</p></div><figure><button class="shot" data-z><img loading="lazy" src="img/tp-02.webp" alt="Sheet J1, bodice sloper" width="1873" height="1325"></button></figure></div>
+<div class="step"><div class="n">02</div><div><h3>DRAFT THE SLEEVE</h3><p>Over-arm length comes from the 88 cm G9 sleeve, minus the back neck, the shoulder and the rib cuff. The cap height is solved so the cap is exactly as long as the armhole: a raglan carries no cap ease. The sleeve is widest at the bicep and tapers straight to the cuff.</p></div><figure><button class="shot" data-z><img loading="lazy" src="img/tp-03.webp" alt="Sheet J2, sleeve block" width="1873" height="1325"></button></figure></div>
+<div class="step"><div class="n">03</div><div><h3>TURN IT RAGLAN</h3><p>Each sleeve half is placed notch on notch and pivoted to the shoulder. The bodice keeps everything below the raglan line; the sleeve takes the shoulder above it. That gives the four pieces of a two-piece raglan.</p></div><figure><button class="shot" data-z><img loading="lazy" src="img/tp-04.webp" alt="Sheet J3, raglan development front" width="1873" height="1325"></button></figure></div>
+<div class="step"><div class="n">04</div><div><h3>ADD THE G9</h3><p>Umbrella yoke cut from the back above a five-point line, rib collar with a dog-ear tab, diagonal flap pockets, rib cuffs and waistband shorter than their seams so they pull in, tartan and sleeve linings.</p></div><figure><button class="shot" data-z><img loading="lazy" src="img/tp-08.webp" alt="Sheet J7, yoke, rib and facing" width="1873" height="1325"></button></figure></div>
+</div></section>
+
+<section id="bug"><div class="wrap two">
+<div><p class="mono k">06 · THE BUG</p><h2>WHY THE SHOULDER <em>WAS POINTY</em></h2>
+<p class="lede">Even with real methods, the first raglan had a spike at the shoulder and the front flats looked wrong. I asked why. The answer was one misread measurement.</p>
+<p>The reader measures <b>front length</b> from the centre-front neck point (the dip between the collarbones) down to the waist. I had put the shoulder neck point at that height instead, so the whole front shoulder sat about 9 cm too low. To meet the shoulder, the sleeve had to stick up above it, and the front armhole came out 4 cm short.</p>
+<p>After rereading the source, the front neck moved to the right place, and we added the truing rules a patternmaker uses by eye: square at the side seam, square at the shoulder, square at the crown. After the fix the armhole is within 6 mm of the method's number, the spike is gone, and UK 40 passes every check.</p></div>
+<div class="card" style="padding:16px"><svg viewBox="0 0 520 420" role="img" aria-label="Before and after: where the front neck sat">
+<g fill="none" stroke-width="2.5">
+<path d="M40 380 V140 Q40 120 70 118 L120 96 L210 120 Q200 200 230 250 V380 Z" stroke="#e6283c" stroke-dasharray="6 5"/>
+<path d="M290 380 V120 Q330 118 345 80 L380 66 L465 92 Q455 190 480 250 V380 Z" stroke="#00a05a"/></g>
+<line x1="20" y1="380" x2="500" y2="380" stroke="currentColor" stroke-opacity=".3"/>
+<g font-size="12" fill="currentColor"><text x="40" y="410">BEFORE</text><text x="290" y="410">AFTER</text>
+<text x="48" y="170">CF NECK + HNP TOO LOW</text><text x="298" y="150">CF NECK AT FRONT LENGTH</text><text x="372" y="56">HNP ABOVE IT</text></g>
+<path d="M210 120 l12 -40" stroke="#e6283c" stroke-width="3"/><text x="214" y="72" font-size="12" fill="#e6283c">SPIKE</text>
+</svg><p class="mono dim" style="margin:8px 0 0">SCHEMATIC · FRONT BODICE BEFORE AND AFTER THE FIX</p></div>
+</div></section>
+
+<section id="pieces"><div class="wrap">
+<p class="mono k">07 · THE TECH PACK</p><h2>14 SHEETS, <em>ONE SYSTEM</em></h2>
+<p class="lede">The same Tigre Studio sheet system as my footwear tech packs: A0 sheets on a 10 mm grid with rulers, a scale check, a title block and notes. Pieces have 10 mm seam allowance, notches, grain lines and fold lines.</p>
+<div class="gal"><figure><button class='shot' data-z><img loading='lazy' src='img/tp-01.webp' alt='Sheet J0: COVER · FLATS · SIZES' width='1873' height='1325'></button><figcaption class='mono'>J0 · COVER · FLATS · SIZES</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-02.webp' alt='Sheet J1: BODICE SLOPER' width='1873' height='1325'></button><figcaption class='mono'>J1 · BODICE SLOPER</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-03.webp' alt='Sheet J2: SLEEVE BLOCK' width='1873' height='1325'></button><figcaption class='mono'>J2 · SLEEVE BLOCK</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-04.webp' alt='Sheet J3: RAGLAN DEVELOPMENT · FRONT' width='1873' height='1325'></button><figcaption class='mono'>J3 · RAGLAN DEVELOPMENT · FRONT</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-05.webp' alt='Sheet J4: RAGLAN DEVELOPMENT · BACK' width='1873' height='1325'></button><figcaption class='mono'>J4 · RAGLAN DEVELOPMENT · BACK</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-06.webp' alt='Sheet J5: SHELL · BACK + FRONT' width='1873' height='1325'></button><figcaption class='mono'>J5 · SHELL · BACK + FRONT</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-07.webp' alt='Sheet J6: SHELL · RAGLAN SLEEVES' width='1873' height='1325'></button><figcaption class='mono'>J6 · SHELL · RAGLAN SLEEVES</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-08.webp' alt='Sheet J7: YOKE, RIB, FACING' width='1873' height='1325'></button><figcaption class='mono'>J7 · YOKE, RIB, FACING</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-09.webp' alt='Sheet J8: POCKETS' width='1873' height='1325'></button><figcaption class='mono'>J8 · POCKETS</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-10.webp' alt='Sheet J9: LINING · BODY' width='1873' height='1325'></button><figcaption class='mono'>J9 · LINING · BODY</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-11.webp' alt='Sheet J10: LINING · SLEEVES' width='1873' height='1325'></button><figcaption class='mono'>J10 · LINING · SLEEVES</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-12.webp' alt='Sheet J11: GRADE NEST' width='1873' height='1325'></button><figcaption class='mono'>J11 · GRADE NEST</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-13.webp' alt='Sheet J12: CUT LIST · BOM · SEWING ORDER' width='1873' height='1325'></button><figcaption class='mono'>J12 · CUT LIST · BOM · SEWING ORDER</figcaption></figure><figure><button class='shot' data-z><img loading='lazy' src='img/tp-14.webp' alt='Sheet J13: CHECKS + SOURCES' width='1873' height='1325'></button><figcaption class='mono'>J13 · CHECKS + SOURCES</figcaption></figure></div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+<p class="mono k">08 · CHECKS</p><h2>EVERY SEAM <em>HAS A PARTNER</em></h2>
+<p class="lede">Before anything goes to 3D, every pair of seams is walked against each other, the method steps are verified, the angles where seams meet are measured, and the finished size is compared to the G9.</p>
+<div class="tbl"><table><tr><th>GROUP</th><th>CHECK</th><th>A</th><th>B</th><th>A − B</th><th>TARGET</th><th></th></tr><tr><td class='mono dim'>SEAMS</td><td>Raglan seam front · bodice vs sleeve</td><td class='mono'>346.7</td><td class='mono'>346.7</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SEAMS</td><td>Raglan seam back · bodice vs sleeve</td><td class='mono'>339.6</td><td class='mono'>339.6</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SEAMS</td><td>Overarm seam · back eases into front (1/2-1 in)</td><td class='mono'>714.1</td><td class='mono'>689.9</td><td class='mono'>+24.2</td><td class='mono dim'>+19.0 ±7 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SEAMS</td><td>Sleeve underarm · back vs front</td><td class='mono'>396.1</td><td class='mono'>396.1</td><td class='mono'>-0.0</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SEAMS</td><td>Side seam · back vs front</td><td class='mono'>355.2</td><td class='mono'>355.2</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>DEVELOPMENT</td><td>Shoulder gap · back vs front (method step 8)</td><td class='mono'>10.0</td><td class='mono'>10.1</td><td class='mono'>-0.1</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>DEVELOPMENT</td><td>Front cap vs front armhole (ease removed)</td><td class='mono'>272.8</td><td class='mono'>272.8</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>DEVELOPMENT</td><td>Back cap vs back armhole (ease removed)</td><td class='mono'>279.4</td><td class='mono'>279.4</td><td class='mono'>-0.0</td><td class='mono dim'>+0.0 ±1 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>DEVELOPMENT</td><td>Front armhole vs sloper target (step 20)</td><td class='mono'>272.8</td><td class='mono'>266.7</td><td class='mono'>+6.1</td><td class='mono dim'>+0.0 ±13 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>DEVELOPMENT</td><td>Back armhole vs sloper target (step 30)</td><td class='mono'>279.4</td><td class='mono'>279.4</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±13 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>ANGLES</td><td>Front neck / centre front</td><td class='mono'>88.8</td><td class='mono'>90.0</td><td class='mono'>-1.2</td><td class='mono dim'>+0.0 ±8 deg</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>ANGLES</td><td>Back neck / centre back</td><td class='mono'>90.3</td><td class='mono'>90.0</td><td class='mono'>+0.3</td><td class='mono dim'>+0.0 ±8 deg</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>ANGLES</td><td>Front underarm / side seam</td><td class='mono'>90.9</td><td class='mono'>90.0</td><td class='mono'>+0.9</td><td class='mono dim'>+0.0 ±12 deg</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>ANGLES</td><td>Back underarm / side seam</td><td class='mono'>96.2</td><td class='mono'>90.0</td><td class='mono'>+6.2</td><td class='mono dim'>+0.0 ±12 deg</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SPEC G9 40</td><td>Chest (finished)</td><td class='mono'>1140.0</td><td class='mono'>1140.0</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±10 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SPEC G9 40</td><td>Length (CB neck to hem)</td><td class='mono'>660.0</td><td class='mono'>660.0</td><td class='mono'>+0.0</td><td class='mono dim'>+0.0 ±10 mm</td><td class='mono ok'>PASS</td></tr><tr><td class='mono dim'>SPEC G9 40</td><td>Sleeve (CB neck over the shoulder to cuff)</td><td class='mono'>875.2</td><td class='mono'>880.0</td><td class='mono'>-4.8</td><td class='mono dim'>+0.0 ±15 mm</td><td class='mono ok'>PASS</td></tr></table></div>
+<h3 style="margin-top:34px">GRADE · ALL SIZES RE-DRAFTED</h3>
+<p>Every size goes through the same sloper, sleeve block and raglan steps again; nothing is scaled. Sizes 38 and 40 pass everything. The flags in 36 and 42–46 point to my size table, which still needs a proper grade review.</p>
+<div class="tbl"><table><tr><th>SIZE</th><th>PASS</th><th>OPEN FLAGS</th></tr><tr><td class='mono'>UK 36</td><td class='mono no'>15 / 17</td><td>Overarm seam · back eases into front (1/2-1 in), Back underarm / side seam</td></tr><tr><td class='mono'>UK 38</td><td class='mono ok'>17 / 17</td><td>all pass</td></tr><tr><td class='mono'>UK 40</td><td class='mono ok'>17 / 17</td><td>all pass</td></tr><tr><td class='mono'>UK 42</td><td class='mono no'>14 / 17</td><td>Overarm seam · back eases into front (1/2-1 in), Shoulder gap · back vs front (method step 8), Front armhole vs sloper target (step 20)</td></tr><tr><td class='mono'>UK 44</td><td class='mono no'>14 / 17</td><td>Overarm seam · back eases into front (1/2-1 in), Shoulder gap · back vs front (method step 8), Front armhole vs sloper target (step 20)</td></tr><tr><td class='mono'>UK 46</td><td class='mono no'>14 / 17</td><td>Overarm seam · back eases into front (1/2-1 in), Shoulder gap · back vs front (method step 8), Front armhole vs sloper target (step 20)</td></tr></table></div>
+</div></section>
+
+<section id="threed"><div class="wrap">
+<p class="mono k">09 · 3D</p><h2>SEWN FROM <em>THE PATTERN</em></h2>
+<p class="lede">No modelling by eye. The 17 cut pieces were meshed, placed around a UK 40 mannequin, and joined in Blender's cloth simulation with sewing springs. Every seam is matched point for point by arc length, the same way the checks pair them. Then gravity turns on and the jacket settles.</p>
+<div class="seq">
+<figure><img loading="lazy" src="img/sew_001.webp" alt="Flat pattern pieces around the mannequin"><figcaption class="mono">FRAME 1 · FLAT PIECES</figcaption></figure>
+<figure><img loading="lazy" src="img/sew_020.webp" alt="Seams pulling together"><figcaption class="mono">FRAME 20 · SEAMS CLOSE</figcaption></figure>
+<figure><img loading="lazy" src="img/sew_045.webp" alt="Gravity on"><figcaption class="mono">FRAME 45 · GRAVITY ON</figcaption></figure>
+<figure><img loading="lazy" src="img/sew_150.webp" alt="Settled jacket"><figcaption class="mono">FRAME 150 · SETTLED</figcaption></figure>
+</div>
+<div class="two" style="margin-top:22px">
+<figure class="render"><img loading="lazy" src="img/r_front.webp" alt="Front three-quarter render" width="1400" height="1400"><figcaption class="mono">FRONT · ZIP, FLAP POCKET, RIB</figcaption></figure>
+<figure class="render"><img loading="lazy" src="img/r_back.webp" alt="Back three-quarter render showing the umbrella yoke and raglan seams" width="1400" height="1400"><figcaption class="mono">BACK · UMBRELLA YOKE, RAGLAN SEAMS</figcaption></figure>
+</div>
+<p class="dim">The collar, cuffs and waistband are built on the settled jacket's own edges. Flaps and yoke are mapped onto the cloth from their pattern position. Seams close to within 7 mm in the simulation. This is a first drape for proportion and seam lines, not a fit approval: that still needs a calico toile on a real body.</p>
+</div></section>
+
+<section id="who"><div class="wrap">
+<p class="mono k">10 · HUMAN + AI</p><h2>HOW WE <em>BUILT IT TOGETHER</em></h2>
+<div class="who">
+<div class="card"><h3>WHAT I BROUGHT</h3><ul class="clean"><li>The direction: a men's jacket, then the G9 as the reference</li><li>The eye: "the sleeves aren't shaped like an arm", "the shoulders look pointy"</li><li>The rule that fixed it: stop guessing, cite the method</li><li>The footwear habit of treating every seam as a promise</li></ul></div>
+<div class="card"><h3>WHAT CLAUDE DID</h3><ul class="clean"><li>Found the G9 details, sizes and drafting methods, and cited them</li><li>Wrote the drafting code, step by step, using the methods' own point letters</li><li>Built the checks, and found the misread measurement once the shoulder was flagged</li><li>Meshed, sewed and simulated the pieces, then rendered them</li></ul></div>
+</div>
+<p class="lede" style="margin-top:22px">The AI was fast at the arithmetic and at going back to the source. It was wrong whenever it filled a gap with its own idea of a curve. The fixes came from asking why something looked wrong, and from not accepting "close enough".</p>
+</div></section>
+
+<section id="files"><div class="wrap">
+<p class="mono k">11 · FILES + SOURCES</p><h2>WHAT <em>SHIPS</em></h2>
+<div class="files"><a href="TIGRE_APPAREL_JV-JK02_A1_TECHPACK.pdf">TECH PACK · PDF · 14 A0 SHEETS</a></div>
+<ul class="clean" style="margin-top:18px"><li>Rhino 9 tech pack, every sheet at 1:1 with named views</li><li>Jevero file, UK 40, all 17 pieces imported</li><li>AAMA DXF per size, UK 36–46: cut, sew, notch, grain and internal layers</li><li>Cloth-simulation and render files (Blender)</li></ul>
+<h3 style="margin-top:26px">SOURCES</h3>
+<ul class="clean dim"><li>"Drafting for the Male Figure", course reader, Carnegie Mellon 99-361: men's torso sloper and measuring notes</li><li>FashionCapital, "How to construct a basic sleeve block"</li><li>The Creative Curator, "How to draft a raglan sleeve pattern"</li><li>Baracuta G9 product pages and retailer measurements (size 40); Baracuta body size chart</li></ul>
+</div></section>
+<dialog id="dz"><img alt=""></dialog>
+<script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
+var _t=document.getElementById('tog');if(_t)_t.onclick=function(){var cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var n=cur==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}};
+var d=document.getElementById('dz'),im=d.querySelector('img');document.querySelectorAll('[data-z]').forEach(function(b){b.onclick=function(){im.src=b.querySelector('img').src;im.alt=b.querySelector('img').alt;d.showModal()}});d.onclick=function(){d.close()};})();
+</script></body></html>
