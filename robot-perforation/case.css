@@ -108,3 +108,6 @@ h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-hei
 .lb button.x{background:var(--hot);border-color:var(--hot)}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* audit fix: section links scroll inside the bar on phones instead of widening the page */
+.nav .wrap>a{flex:none}.nav ul{min-width:0}

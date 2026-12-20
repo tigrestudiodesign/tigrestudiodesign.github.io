@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Textile Space Ball Park · TIGRE · Henry Ortega</title>
 <meta name="description" content="Ten textile play structures on one steel frame. Build the textile, bounce it, compare, analyse and evolve: a Karamba3D, Kangaroo2 and Galapagos study by Tigre Studio.">
@@ -234,6 +234,10 @@ footer a{text-decoration:underline;text-underline-offset:.2em}
 .bridge .bc b{margin-right:6px}
 .bridge:hover .bc,.bridge:focus-visible .bc{background:var(--hot);color:#fff;border-color:var(--hot)}
 @media(max-width:620px){.bridge{flex-direction:column;align-items:flex-start}}
+
+/* audit fix: a soft fade behind the headline so the orbiting balls never fight the title */
+#park::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 82%,transparent) 26%,color-mix(in srgb,var(--ground) 30%,transparent) 44%,transparent 58%)}
+@media(max-width:760px){#park::after{background:linear-gradient(0deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 80%,transparent) 45%,transparent 75%)}}
 </style>
 <style id="tl-mobile">@media(max-width:560px){h1{text-shadow:0 0 2px var(--ground,#F2EEE6),0 0 14px var(--ground,#F2EEE6),0 0 28px var(--ground,#F2EEE6)}}</style>
 <meta name="tl-mood" content="../img/mood/loop/textilepark.mp4|Play, held in tension.|Mood · membrane park||../img/mood/textilepark.webp">
