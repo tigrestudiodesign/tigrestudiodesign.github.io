@@ -39,6 +39,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;b
 th{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
 .tbl{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+.dgrid figure{margin:0;background:var(--card);border:1px solid var(--line);padding:8px}.dgrid img{width:100%;display:block}.dgrid .shot{border:0;padding:0;background:none;cursor:zoom-in;width:100%}
 .seq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.seq figure{background:var(--card);border:1px solid var(--line);padding:8px}.seq img{width:100%;display:block}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 ul.clean{padding-left:18px;margin:8px 0}ul.clean li{margin:4px 0}
@@ -136,18 +137,34 @@ svg text{font-family:"JetBrains Mono",monospace}
 
 <section id="threed"><div class="wrap">
 <p class="mono k">09 · 3D</p><h2>SEWN FROM <em>THE PATTERN</em></h2>
-<p class="lede">No modelling by eye. The 17 cut pieces were meshed, placed around a UK 40 mannequin, and joined in Blender's cloth simulation with sewing springs. Every seam is matched point for point by arc length, the same way the checks pair them. Then gravity turns on and the jacket settles.</p>
+<p class="lede">No modelling by eye. The cut pieces were meshed, placed around a UK 40 mannequin, and joined in Blender's cloth simulation with sewing springs. Every seam is matched point for point by arc length, the same way the checks pair them. Then gravity turns on and the jacket settles.</p>
 <div class="seq">
 <figure><img loading="lazy" src="img/sew_001.webp" alt="Flat pattern pieces around the mannequin"><figcaption class="mono">FRAME 1 · FLAT PIECES</figcaption></figure>
 <figure><img loading="lazy" src="img/sew_020.webp" alt="Seams pulling together"><figcaption class="mono">FRAME 20 · SEAMS CLOSE</figcaption></figure>
 <figure><img loading="lazy" src="img/sew_045.webp" alt="Gravity on"><figcaption class="mono">FRAME 45 · GRAVITY ON</figcaption></figure>
-<figure><img loading="lazy" src="img/sew_150.webp" alt="Settled jacket"><figcaption class="mono">FRAME 150 · SETTLED</figcaption></figure>
+<figure><img loading="lazy" src="img/sew_150.webp" alt="Settled jacket"><figcaption class="mono">FRAME 150 · SETTLED (RAW SIM)</figcaption></figure>
 </div>
 <div class="two" style="margin-top:22px">
-<figure class="render"><img loading="lazy" src="img/r_front.webp" alt="Front three-quarter render" width="1400" height="1400"><figcaption class="mono">FRONT · ZIP, FLAP POCKET, RIB</figcaption></figure>
-<figure class="render"><img loading="lazy" src="img/r_back.webp" alt="Back three-quarter render showing the umbrella yoke and raglan seams" width="1400" height="1400"><figcaption class="mono">BACK · UMBRELLA YOKE, RAGLAN SEAMS</figcaption></figure>
+<figure class="render"><img loading="lazy" src="img/r_front.webp" alt="Front render: two-way brass zip, stand collar with two buttons, diagonal flap pockets, rib waistband and cuffs" width="1400" height="1400"><figcaption class="mono">FRONT · RACING GREEN, BRASS ZIP</figcaption></figure>
+<figure class="render"><img loading="lazy" src="img/r_back.webp" alt="Back render: umbrella yoke and raglan seams" width="1400" height="1400"><figcaption class="mono">BACK · UMBRELLA YOKE, RAGLAN SEAMS</figcaption></figure>
 </div>
-<p class="dim">The collar, cuffs and waistband are built on the settled jacket's own edges. Flaps and yoke are mapped onto the cloth from their pattern position. Seams close to within 7 mm in the simulation. This is a first drape for proportion and seam lines, not a fit approval: that still needs a calico toile on a real body.</p>
+<h3 style="margin-top:34px">THE DETAIL PASS</h3>
+<p>The first renders were a jacket-shaped blob: the zip was a gold rod, the collar floated above the neckline, the rib looked like rubber. So every trim was rebuilt from the tech pack and sewn to a real edge of the cloth, one high-resolution surface for everything.</p>
+<div class="three dgrid">
+<figure><button class="shot" data-z><img loading="lazy" src="img/d_collar.webp" alt="Close-up: stand collar sewn to the neckline, dog-ear lap with two buttons, top slider with a Tigre T pull" width="1200" height="1200"></button><figcaption class="mono">COLLAR · 55 MM STAND, SHELL OUT / RIB IN, 2 × 24L BUTTONS</figcaption></figure>
+<figure><button class="shot" data-z><img loading="lazy" src="img/d_pocket.webp" alt="Close-up: flap pocket, piece 09, 5 mm topstitch and centred button" width="1200" height="1200"></button><figcaption class="mono">POCKET · FLAP 09, 165 × 60, 5 MM TOPSTITCH</figcaption></figure>
+<figure><button class="shot" data-z><img loading="lazy" src="img/d_zip.webp" alt="Close-up: two-way metal zip running through the rib waistband" width="1200" height="1200"></button><figcaption class="mono">ZIP · TWO-WAY #5 METAL, THROUGH THE RIB</figcaption></figure>
+<figure><button class="shot" data-z><img loading="lazy" src="img/d_cuff.webp" alt="Close-up: sleeve gathered into a 1x1 rib cuff" width="1200" height="1200"></button><figcaption class="mono">CUFF · SLEEVE GATHERED INTO 57 MM RIB</figcaption></figure>
+<figure><button class="shot" data-z><img loading="lazy" src="img/d_backhi.webp" alt="Close-up: back with raglan, neck and scalloped yoke topstitching" width="1200" height="1200"></button><figcaption class="mono">BACK · STITCHING LIFTED ONTO THE YOKE</figcaption></figure>
+<div class="card"><h3>WHAT WENT WRONG IN 3D</h3><ul class="clean">
+<li><b>Lopsided drape.</b> The sim settled each half differently, so the zip ran crooked. Both halves come from one pattern, so they were averaged into a true mirror.</li>
+<li><b>Floating collar.</b> It was built from a smoothed neck line, not the cloth's own edge. Now it starts on the edge, with a 5 mm topstitch below.</li>
+<li><b>Rubber rib.</b> The knit ribs were sampled at 3.4 points per wale, which beat into fat fins. At exactly 4 points per wale the moiré is gone.</li>
+<li><b>Hidden back stitching.</b> Raglan and neck rows ran under the yoke. Stitches are now drawn in pattern space and lifted onto the yoke where it covers the back.</li>
+<li><b>Crooked pocket.</b> The pocket line sat at 42° and ran into the side seam, so in 3D it wrapped round the body. Fixed in the pattern itself: 30°, 25 mm toward CF (piece 02, rev A2).</li>
+</ul></div>
+</div>
+<p class="dim">Thread is tonal Tex 40 at 7 stitches per inch, buttons 24L horn-look, zip antique brass with a Tigre T pull, lining Fraser-style tartan. This is a first drape for proportion, seam lines and details, not a fit approval: the mannequin's arms are out to the sides, so side views still read stiff, and fit still needs a calico toile on a real body.</p>
 </div></section>
 
 <section id="who"><div class="wrap">
