@@ -1411,5 +1411,14 @@
       "brosrob/img/make_exploded.webp",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "project": "vuelta",
+    "change": "VUELTA 02 checked at desktop and phone, light and dark; the VUELTA 01 felt-versus-02 comparison moves out of the Idea section into the VUELTA 01 fold-out, so the main page shows only the braid-only chair.",
+    "files": [
+      "vuelta/index.html",
+      "data/improve-log.json"
+    ]
   }
 ]
