@@ -1,7 +1,8 @@
 """Space check for the GitHub site and the claude.ai artifact. Run before every push.
 usage: python3 tools/size_report.py [ARTIFACT_OUTDIR]
 Exit code 1 when a budget is broken. Budgets:
-  GitHub: published site < 700 MB (Henry, Dec 17 2026; was 500. GitHub Pages limit is 1 GB), no single file > 25 MB,
+  GitHub: published site < 1 GB (Henry, Dec 20 2026: "Site limits are 1GB"; was 700, then 500), no single file > 50 MB
+          (GitHub's own push warning; hard limit 100 MiB),
           no image > 1.5 MB, no image over 7 megapixels except CSS sprites and full-size linked files.
   Artifact: index.html < 4 MB (hard cap 16 MiB), < 400 files (cap 512), each file < 15 MB (cap 20 MiB)."""
 import json, os, subprocess, sys, glob
@@ -15,8 +16,8 @@ def _mp(f):
     except Exception: return 0
 files = [f for f in subprocess.check_output(['git', 'ls-files'], text=True).split('\n') if f and os.path.exists(f)]
 site = sum(os.path.getsize(f) for f in files)
-print('GitHub site files: %d, %.1f MB (budget 700 MB)' % (len(files), site / 1e6))
-if site > 700e6: bad.append('site over 700 MB')
+print('GitHub site files: %d, %.1f MB (budget 1 GB)' % (len(files), site / 1e6))
+if site > 1000e6: bad.append('site over 1 GB')
 try:
     pk = subprocess.check_output(['git', 'count-objects', '-v'], text=True)
     sp = int([l for l in pk.split('\n') if l.startswith('size-pack')][0].split()[1]) * 1024
@@ -24,7 +25,7 @@ try:
 except Exception: pass
 for f in files:
     sz = os.path.getsize(f)
-    if sz > 25e6: bad.append('file > 25 MB: ' + f)
+    if sz > 50e6: bad.append('file > 50 MB: ' + f)
     if f.startswith('img/') and f.endswith(('.webp', '.jpg', '.png')) and 'sprite' not in f and f not in CSSIMG and _mp(f) > 7.2e6: bad.append("image over 7 megapixels: " + f)
     if f.startswith('img/') and f.endswith(('.webp', '.jpg', '.png')) and sz > 1.5e6 and 'sprite' not in f: bad.append('image > 1.5 MB: %s (%.1f MB)' % (f, sz / 1e6))
 try:
