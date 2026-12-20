@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-ts-toggle data-ts-code="AP-02"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PINTA 01 · A Colombian look, from pattern to 3D · Tigre Studio</title><meta property="og:title" content="PINTA 01 · A Colombian look, from pattern to 3D · Tigre Studio"><meta property="og:image" content="https://tigrestudio.co/pinta-01/img/look_front.webp"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E"><link rel="stylesheet" href="../ts/ts-fonts.css"><script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=6" defer></script>
+<meta name="description" content="PINTA 01: a full Colombian-inspired look (varsity, trousers, tee, trainer) drafted from cited pattern methods, sewn in a cloth simulation and rendered. Method studied from Stephy Fung. Tigre Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0a0a0c,#f2f2f4);--dim:light-dark(#5d5d66,#9a9aa6);--line:light-dark(#d9d9df,#2a2a31);--grid:light-dark(#eeeef2,#16161b);--card:light-dark(#fafafb,#121216);--acc:#ff591f;--ok:#00a05a;--no:#e6283c;--paper:light-dark(#fff,#18181c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%;height:auto;display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Inter Display",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,5.4vw,74px);font-weight:800}h1 em,h2 em{font-style:normal;color:var(--acc)}
+h2{font-size:clamp(30px,4.4vw,58px);font-weight:800;margin:10px 0 18px}h3{font-size:19px;font-weight:700;margin:0 0 6px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.dim{color:var(--dim)}.k{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
+nav a{color:inherit;text-decoration:none;flex:none}nav button{flex:none}nav a.mono:hover{color:var(--acc)}
+nav b{font:800 15px/1 "Inter Tight",Inter;letter-spacing:.02em;margin-right:auto;display:flex;gap:8px;align-items:center}
+nav b i{width:14px;height:17px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 25%,65% 25%,65% 100%,35% 100%,35% 25%,0 25%)}
+#tog{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:99px;padding:8px 12px;cursor:pointer}
+section{padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--line)}
+.hero{padding-top:60px}.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.stats div{background:var(--card);padding:16px}.stats b{display:block;font:800 clamp(26px,3vw,40px)/1 "Inter Tight",Inter}
+.render{margin:0;border:1px solid var(--line);background:#f6a98c;position:relative}.render img{width:100%;height:auto;display:block}
+.render figcaption{position:absolute;left:12px;bottom:10px;color:#2b1208}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;border-top:4px solid var(--acc)}
+.card p{margin:8px 0 0}
+figure{margin:0}figcaption{margin-top:8px;color:var(--dim)}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}.shot img{width:100%;height:auto;display:block;aspect-ratio:1873/1325;object-fit:contain}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:26px}
+.step{display:grid;grid-template-columns:84px 1fr 1.25fr;gap:26px;align-items:start;padding:30px 0;border-top:1px solid var(--line)}
+.step .n{font:800 54px/1 "Inter Tight",Inter;color:var(--acc)}
+.bad{border-top-color:var(--no)}.good{border-top-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.tbl table{min-width:760px}.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+.dgrid{align-items:start}.cols2{columns:2;column-gap:34px}.cols2 li{break-inside:avoid}@media(max-width:860px){.cols2{columns:1}}
+.dgrid figure{margin:0;background:var(--card);border:1px solid var(--line);padding:8px}.dgrid img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}.dgrid .shot{border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.seq figure{background:var(--card);border:1px solid var(--line);padding:8px}.seq img{width:100%;height:auto;display:block}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul.clean{padding-left:18px;margin:8px 0}ul.clean li{margin:4px 0}
+a{color:var(--acc)}
+.files a{display:inline-block;margin:6px 10px 0 0;border:1px solid var(--acc);padding:10px 14px;text-decoration:none;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:transparent}dialog img{max-width:96vw;max-height:94vh;display:block}dialog::backdrop{background:rgba(0,0,0,.8)}
+svg text{font-family:"JetBrains Mono",monospace}
+@media(max-width:860px){.hgrid,.two,.who,.three{grid-template-columns:1fr}.four,.seq{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}}
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.look figure{background:#7a2408;border:1px solid var(--line)}
+.wip{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:6px 12px}
+.tbl{overflow-x:auto}.tbl table{min-width:640px}.ok{color:var(--ok)}.chip{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+@media(max-width:860px){.look{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="wrap"><a href="../" data-ts-brand style="color:inherit;text-decoration:none;font:800 15px/1 'Inter Tight',Inter;display:inline-flex;align-items:center;gap:8px;margin-right:auto">TIGRE STUDIO</a><a class="mono" href="#idea">IDEA</a><a class="mono" href="#roots">ROOTS</a><a class="mono" href="#method">METHOD</a><a class="mono" href="#flats">FLATS</a><a class="mono" href="#pattern">PATTERN</a><a class="mono" href="#threed">3D</a><a class="mono" href="#fixes">FIXES</a><a class="mono" href="#next">NEXT</a></div></nav>
+<header class="hero"><div class="wrap hgrid">
+<div><p class="mono k">TIGRE APPAREL · PINTA 01 · LOOK 01 · DEC 2026 <span class="wip mono">WORK IN PROGRESS</span></p>
+<h1>LA PINTA: <em>A COLOMBIAN LOOK</em>, FROM PATTERN TO 3D</h1>
+<p class="lede">In Colombia, "pinta" means an outfit. For the Zenú, "pintas" are the woven designs on the sombrero vueltiao. This project uses both meanings: a full look (varsity, trousers, tee and trainer) where every piece is drafted from a cited method, sewn in a cloth simulation, and dressed in the colour and craft of Colombia.</p>
+<div class="stats"><div><b>4</b><span class="mono dim">PIECES IN THE LOOK</span></div><div><b>2 / 4</b><span class="mono dim">PATTERNED + SIMULATED</span></div><div><b>12/12</b><span class="mono dim">SEAM + SPEC CHECKS PASS</span></div><div><b>1.80 M</b><span class="mono dim">UK 40 AVATAR, BUILT FOR IT</span></div></div></div>
+<figure class="look" style="grid-template-columns:1fr;background:none"><img src="img/look_front.webp" alt="The look: black wool varsity with natural leather sleeves, chenille T on the chest and chiva-striped rib, over wide caña-coloured trousers" width="600" height="900" style="max-height:78vh;width:auto;margin:0 auto;background:#7a2408"></figure>
+</div></header>
+
+<section id="idea"><div class="wrap two">
+<div><p class="mono k">01 · THE IDEA</p><h2>MY HERITAGE, <em>LIKE SHE DOES HERS</em></h2></div>
+<div><p class="lede">Stephy Fung is a London digital fashion artist who taught herself 3D garments in 2020. Her outfits honour her Chinese heritage: hanfu sleeves, red and gold, modern streetwear cuts. I'm from Bogotá. So the question was simple: what does that approach look like with Colombia?</p>
+<p>My first jacket on this site looked like a technical shell, the kind every brand already makes. This one had to be stylish, modern and unmistakably Colombian, without copying anyone's sacred design.</p></div>
+</div></section>
+
+<section id="roots"><div class="wrap">
+<p class="mono k">02 · ROOTS, CREDITED</p><h2>WHERE THE <em>LANGUAGE</em> COMES FROM</h2>
+<div class="three">
+<div class="card"><h3>MOLA · GUNA (DULE)</h3><p>Reverse appliqué: two to seven layers of cotton sewn together, then cut away to reveal the colours beneath. Made by Guna women of Panamá and the Colombian Urabá. I use the <b>technique</b> for the tiger on the jacket back, with my own drawing.</p></div>
+<div class="card"><h3>VUELTIAO · ZENÚ</h3><p>Caña flecha braided into black and natural triangles. The pintas identify families, and the hat is a national symbol by law (2004). I use the <b>braid idea</b> on the tee rib and the trainer quarter, never a real family pinta.</p></div>
+<div class="card"><h3>KANAAS · WAYUU</h3><p>The woven geometry of La Guajira. Each figure has a name and a meaning, taught by the spider Wale'kerü. The trouser side tape uses stepped diamonds in that <b>spirit</b>, drawn new.</p></div>
+<div class="card"><h3>CHIVAS</h3><p>The hand-painted rural buses: yellow, blue and red, arabesques and a name on the front. They give the palette, the rib stripes and the lettering on the back.</p></div>
+<div class="card"><h3>EL RESTREPO, BOGOTÁ</h3><p>The neighbourhood that is the heart of Colombian leather, footwear and leather goods. The varsity sleeves and the trainer upper are specified in its leather.</p></div>
+<div class="card"><h3>NEXT STEP: PEOPLE</h3><p>Inspiration is the start, not the end. The right way to make this real is with artisans: Zenú weavers in Tuchín, Wayuu cooperatives in La Guajira, mola makers in Urabá.</p></div>
+</div></div></section>
+
+<section id="method"><div class="wrap">
+<p class="mono k">03 · METHOD</p><h2>STEPHY FUNG'S PIPELINE, <em>WITH MY TOOLS</em></h2>
+<p class="lede">I studied her Domestika course, "Digital Streetwear Design in CLO 3D and Cinema 4D", lesson by lesson. I don't have CLO, so the same order runs on what I have.</p>
+<div class="tbl"><table><thead><tr><th class="mono">STEP</th><th class="mono">HER TOOL</th><th class="mono">MINE</th><th class="mono">STATUS</th></tr></thead><tbody>
+<tr><td>Research + mood board</td><td>Pinterest, PureRef</td><td>Sourced research, credited</td><td class="ok mono">DONE</td></tr>
+<tr><td>Sketch + flats</td><td>Procreate</td><td>Technical flats, drawn from the real pattern</td><td class="ok mono">DONE</td></tr>
+<tr><td>Avatar</td><td>Daz 3D + Mixamo</td><td>A 1.80 m UK 40 avatar built for this project</td><td class="ok mono">DONE</td></tr>
+<tr><td>Pattern</td><td>CLO 3D</td><td>Cited drafting methods in Python, Rhino + Jevero</td><td class="mono">2 OF 4</td></tr>
+<tr><td>Sew + drape</td><td>CLO 3D</td><td>Blender cloth with sewing springs</td><td class="mono">2 OF 4</td></tr>
+<tr><td>UVs + textures</td><td>Substance Painter</td><td>Substance Painter</td><td class="mono">NEXT</td></tr>
+<tr><td>Scene + light</td><td>Cinema 4D + Redshift</td><td>Substance 3D Stager</td><td class="mono">NEXT</td></tr>
+<tr><td>Walk cycle + loop</td><td>Mixamo, After Effects</td><td>Mixamo, After Effects</td><td class="mono">LATER</td></tr>
+</tbody></table></div>
+<p>Three of her habits shape this page: every angle of a pattern gets smoothed, the sleeve cap and armhole must measure the same, and the garment is always the hero of the light.</p>
+</div></section>
+
+<section id="flats"><div class="wrap">
+<p class="mono k">04 · FLATS</p><h2>THE WHOLE <em>PINTA</em></h2>
+<figure><button class=shot data-z style=aspect-ratio:auto><img loading="lazy" src="img/flats.webp" alt="Technical flats of the four pieces with palette and credits" width="2100" height="1350"></button><figcaption class="mono">LOOK 01 · VR-01 VARSITY · TS-01 TEE · PT-01 TROUSER · FW-01 TRAINER</figcaption></figure>
+<div class="two" style="margin-top:18px">
+<figure><button class=shot data-z style=aspect-ratio:auto><img loading="lazy" src="img/tiger.webp" alt="The back artwork: a tiger head built from concentric channels of colour in the mola technique, with TIGRE in chiva lettering" width="853" height="906"></button><figcaption class="mono">BACK ART · ORIGINAL TIGER, MOLA TECHNIQUE · CHIVA LETTERING</figcaption></figure>
+<figure><button class=shot data-z style=aspect-ratio:auto><img loading="lazy" src="img/tape.webp" alt="Trouser side tape: stepped diamonds in red, natural, blue and yellow on black" width="1200" height="600"></button><figcaption class="mono">SIDE TAPE · 30 MM · KANAAS-STYLE, DRAWN NEW</figcaption></figure>
+</div></div></section>
+
+<section id="pattern"><div class="wrap">
+<p class="mono k">05 · PATTERN</p><h2>CITED METHODS, <em>CHECKED SEAMS</em></h2>
+<p class="lede">The varsity body comes from the CMU men's slopers and the sleeve from the FashionCapital sleeve block. The trousers follow FashionCapital's trouser block step by step, point letters kept. Then each design change is written down and checked.</p>
+<figure><button class=shot data-z style=aspect-ratio:auto><img loading="lazy" src="img/patterns.webp" alt="Pattern pieces: varsity front, back on fold, leather sleeve; trouser front and back with darts" width="2400" height="1500"></button><figcaption class="mono">VR-01 + PT-01 · UK 40</figcaption></figure>
+<div class="tbl" style="margin-top:18px"><table><thead><tr><th class="mono">CHECK</th><th class="mono">RESULT</th><th class="mono">TARGET</th></tr></thead><tbody>
+<tr><td>Varsity side seam, front vs back</td><td>402.5 mm</td><td>402.5 mm</td></tr>
+<tr><td>Shoulder (back eases 1/2")</td><td>152.4 mm</td><td>152.4 mm</td></tr>
+<tr><td>Front cap vs armhole + ease</td><td>289.5 mm</td><td>289.6 mm</td></tr>
+<tr><td>Back cap vs armhole + ease</td><td>287.8 mm</td><td>287.8 mm</td></tr>
+<tr><td>Sleeve underarm, front vs back</td><td>427.8 mm</td><td>427.8 mm</td></tr>
+<tr><td>Finished chest</td><td>118 cm</td><td>118 cm</td></tr>
+<tr><td>Trouser side seam, front vs back</td><td>106.1 cm</td><td>106.8 cm</td></tr>
+<tr><td>Inseam (back stretched 0–1 cm)</td><td>74.0 cm</td><td>74.2 cm</td></tr>
+<tr><td>Waist after pleat + darts</td><td>42.5 cm (half)</td><td>42.5 cm</td></tr>
+<tr><td>Seat width with ease</td><td>54.0 cm (half)</td><td>56 ±2 cm</td></tr>
+<tr><td>Hem circumference</td><td>59.1 cm</td><td>59 cm</td></tr>
+<tr><td>Crotch curve, front + back</td><td>82.2 cm</td><td>recorded</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="threed"><div class="wrap">
+<p class="mono k">06 · 3D</p><h2>SEWN ON <em>ONE BODY</em></h2>
+<p class="lede">The trousers are simulated first, then the jacket is sewn over them with the trousers as a collider, so the layers sit the way they would on a person.</p>
+<div class="look">
+<figure><img loading="lazy" src="img/look_front.webp" alt="Front: snaps, chenille T, slant leather welts, striped rib band and cuffs" width="600" height="900"><figcaption class="mono">FRONT</figcaption></figure>
+<figure><img loading="lazy" src="img/look_q34.webp" alt="Three-quarter: leather sleeve with chiva stripes, the trouser side tape" width="600" height="900"><figcaption class="mono">THREE-QUARTER</figcaption></figure>
+<figure><img loading="lazy" src="img/look_back.webp" alt="Back: the mola tiger and TIGRE lettering, trouser patch pockets with mola-channel stitching" width="600" height="900"><figcaption class="mono">BACK</figcaption></figure>
+</div>
+<p class="dim" style="margin-top:14px">Quick Blender light. The finished look gets its materials in Substance Painter and its scene in Substance 3D Stager.</p>
+</div></section>
+
+<section id="fixes"><div class="wrap">
+<p class="mono k">07 · WHAT WENT WRONG</p><h2>THREE DRAFTS, <em>REAL FIXES</em></h2>
+<div class="two"><figure><button class=shot data-z style=aspect-ratio:auto><img loading="lazy" src="img/draft1.webp" alt="Draft 1: the varsity alone on the new avatar" width="1800" height="1125"></button><figcaption class="mono">DRAFT 1 · THE JACKET ALONE</figcaption></figure><figure><button class=shot data-z style=aspect-ratio:auto><img loading="lazy" src="img/draft2.webp" alt="Draft 2: jacket over the first trousers, hem rippling and riding up" width="1500" height="850"></button><figcaption class="mono">DRAFT 2 · RIPPLED HEM, JACKET TOO SHORT</figcaption></figure></div>
+<div class="card" style="margin-top:18px"><ul class="clean cols2">
+<li><b>The old mannequin.</b> No shoulder blades, no armpit, no hips, so the back ballooned. I built a new avatar as one smooth body: chest, waist and hip slices joined to arms and legs.</li>
+<li><b>Bunched trousers.</b> The waist was pinned to size, so pleat and darts piled up at the hips and pushed the jacket out. Now they are closed the way they are sewn.</li>
+<li><b>A trapped jacket.</b> The jacket back started inside the trouser seat and crumpled. It now starts clear of the trousers.</li>
+<li><b>A jacket riding up.</b> A fitted sleeve cap (183 mm) lifted the sides 13 cm with the arms out. A varsity is roomier: 6.3 cm more at the bicep brings the cap to 148 mm, and the cap still matches the armhole.</li>
+<li><b>A high collar.</b> The avatar's neck base was too thick, so the neckline sat high. Slimming it dropped the neckline 2–3 cm.</li>
+<li><b>A rippled rib.</b> The band now follows one smoothed, level line and closes at the front.</li>
+</ul></div></div></section>
+
+<section id="next"><div class="wrap two">
+<div><p class="mono k">08 · NEXT</p><h2>WHAT'S <em>COMING</em></h2></div>
+<div><ul class="clean"><li>TS-01 tee with the zigzag braid rib</li><li>FW-01 trainer from my JV-TR01 pattern, with a caña-flecha braid quarter</li><li>Textures in Substance Painter, scene and light in Substance 3D Stager</li><li>A Mixamo walk cycle and a looped film, like Stephy's</li></ul>
+<p class="dim">Sources: Stephy Fung, "Digital Streetwear Design in CLO 3D and Cinema 4D" (Domestika); CMU men's sloper reader; FashionCapital sleeve and trouser blocks; Cleveland Museum of Art and Wikipedia on molas; Colombian Law 908 of 2004 on the sombrero vueltiao; Bogotá Secretaría de Desarrollo Económico on El Restrepo. All artwork on this page is original.</p></div>
+</div></section>
+<dialog id="dz"><img alt=""></dialog>
+<script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
+var _t=document.getElementById('tog');if(_t)_t.onclick=function(){var cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var n=cur==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}};
+var d=document.getElementById('dz'),im=d.querySelector('img');document.querySelectorAll('[data-z]').forEach(function(b){b.onclick=function(){im.src=b.querySelector('img').src;im.alt=b.querySelector('img').alt;d.showModal()}});d.onclick=function(){d.close()};})();
+</script></body></html>

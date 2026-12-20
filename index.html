@@ -719,6 +719,13 @@ const P=[
   idea:'A quilted upper you can read from across the street, and a heel dial that warms the shoe on cold walks. Three colourways: Punch, Obsidian and Manga.',
   out:'Presented as the main project in an interview with the lululemon team. Concept only; not affiliated with lululemon.',
   pair:[['ohm__feat.webp','Punch colourway, outside view']]},
+ {slug:'pinta-01',t:'PINTA 01',d:'Apparel · Pattern + 3D + culture',y:'2026',img:'img/sel__pinta-01.webp',alt:'Black wool varsity with natural leather sleeves and chiva-striped rib, over wide caña-coloured trousers, sewn in a cloth simulation',link:'pinta-01/',
+  sub:'A full Colombian look, drafted from cited methods and sewn in 3D. Work in progress.',
+  role:'Concept · Pattern engineering · 3D simulation · Artwork',tools:'Python with Claude · Rhino 9 · Jevero · Blender · Substance',
+  brief:'Take Stephy Fung\'s digital fashion approach, honouring her Chinese heritage, and do the same with Colombia: a varsity, trousers, tee and trainer.',
+  idea:'Molas, vueltiao braid, Wayuu geometry and chiva lettering as credited inspiration; every piece drafted from a published block and checked seam by seam.',
+  out:'Varsity and trousers patterned and simulated together, 12/12 checks, original mola-technique tiger art. Tee, trainer and the Substance pass are next.',
+  pair:[['pinta-01/img/look_back.webp','Back: the mola-technique tiger'],['pinta-01/img/flats.webp','Technical flats of the whole look']]},
  {slug:'jk-harrington',t:'JV-JK02 HARRINGTON',d:'Apparel · Pattern engineering + 3D',y:'2026',img:'img/sel__jk-harrington.webp',alt:'Harrington jacket in sage green with a gold zip and flap pocket, sewn from its pattern pieces in a cloth simulation',link:'jk-harrington/',
   sub:'My first apparel pattern: a men\'s jacket drafted from published methods, checked seam by seam, sewn in 3D.',
   role:'Pattern engineering · Grading · 3D simulation',tools:'Python with Claude · Rhino 9 · Jevero · Blender',
@@ -1029,7 +1036,7 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','jv-pattern-study','jk-harrington','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
+const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','jv-pattern-study','pinta-01','jk-harrington','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
 {const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['cabina-01','irbis','lattice-textiles'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
