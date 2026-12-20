@@ -2,35 +2,37 @@
 <html lang="en" data-ts-toggle data-ts-code="AP-01"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JV-JK02 · A men's jacket, from body to 3D · Tigre Studio</title><meta property="og:title" content="JV-JK02 · A men's jacket, from body to 3D · Tigre Studio"><meta property="og:image" content="https://tigrestudio.co/jk-harrington/img/r_front_c.webp"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E"><script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=6" defer></script>
 <meta name="description" content="Pattern engineering case study: a Harrington (Baracuta G9 type) men's jacket drafted from published methods, checked seam by seam, graded, sewn in a cloth simulation and rendered. Tigre Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0a0a0c,#f2f2f4);--dim:light-dark(#5d5d66,#9a9aa6);--line:light-dark(#d9d9df,#2a2a31);--grid:light-dark(#eeeef2,#16161b);--card:light-dark(#fafafb,#121216);--acc:#ff591f;--ok:#00a05a;--no:#e6283c;--paper:light-dark(#fff,#18181c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+img{max-width:100%;height:auto;display:block}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight","Inter Display",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:0}
-h1{font-size:clamp(46px,8vw,118px);font-weight:800}h1 em,h2 em{font-style:normal;color:var(--acc)}
+h1{font-size:clamp(40px,5.4vw,74px);font-weight:800}h1 em,h2 em{font-style:normal;color:var(--acc)}
 h2{font-size:clamp(30px,4.4vw,58px);font-weight:800;margin:10px 0 18px}h3{font-size:19px;font-weight:700;margin:0 0 6px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
 .dim{color:var(--dim)}.k{color:var(--acc)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
-nav a{color:inherit;text-decoration:none}nav a.mono:hover{color:var(--acc)}
+nav a{color:inherit;text-decoration:none;flex:none}nav button{flex:none}nav a.mono:hover{color:var(--acc)}
 nav b{font:800 15px/1 "Inter Tight",Inter;letter-spacing:.02em;margin-right:auto;display:flex;gap:8px;align-items:center}
 nav b i{width:14px;height:17px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 25%,65% 25%,65% 100%,35% 100%,35% 25%,0 25%)}
 #tog{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:99px;padding:8px 12px;cursor:pointer}
 section{padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--line)}
 .hero{padding-top:60px}.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
-.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
 .stats div{background:var(--card);padding:16px}.stats b{display:block;font:800 clamp(26px,3vw,40px)/1 "Inter Tight",Inter}
-.render{margin:0;border:1px solid var(--line);background:#f6a98c;position:relative}.render img{width:100%;display:block}
+.render{margin:0;border:1px solid var(--line);background:#f6a98c;position:relative}.render img{width:100%;height:auto;display:block}
 .render figcaption{position:absolute;left:12px;bottom:10px;color:#2b1208}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .card{background:var(--card);border:1px solid var(--line);padding:22px;border-top:4px solid var(--acc)}
 .card p{margin:8px 0 0}
 figure{margin:0}figcaption{margin-top:8px;color:var(--dim)}
-.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}.shot img{width:100%;display:block}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}.shot img{width:100%;height:auto;display:block;aspect-ratio:1873/1325;object-fit:contain}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:26px}
 .step{display:grid;grid-template-columns:84px 1fr 1.25fr;gap:26px;align-items:start;padding:30px 0;border-top:1px solid var(--line)}
 .step .n{font:800 54px/1 "Inter Tight",Inter;color:var(--acc)}
@@ -38,9 +40,10 @@ figure{margin:0}figcaption{margin-top:8px;color:var(--dim)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
-.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
-.dgrid figure{margin:0;background:var(--card);border:1px solid var(--line);padding:8px}.dgrid img{width:100%;display:block}.dgrid .shot{border:0;padding:0;background:none;cursor:zoom-in;width:100%}
-.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.seq figure{background:var(--card);border:1px solid var(--line);padding:8px}.seq img{width:100%;display:block}
+.tbl table{min-width:760px}.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+.dgrid{align-items:start}.cols2{columns:2;column-gap:34px}.cols2 li{break-inside:avoid}@media(max-width:860px){.cols2{columns:1}}
+.dgrid figure{margin:0;background:var(--card);border:1px solid var(--line);padding:8px}.dgrid img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}.dgrid .shot{border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.seq figure{background:var(--card);border:1px solid var(--line);padding:8px}.seq img{width:100%;height:auto;display:block}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 ul.clean{padding-left:18px;margin:8px 0}ul.clean li{margin:4px 0}
 a{color:var(--acc)}
@@ -56,7 +59,7 @@ svg text{font-family:"JetBrains Mono",monospace}
 <h1>A MEN'S JACKET, <em>FROM BODY TO 3D</em></h1>
 <p class="lede">My first apparel pattern. A Harrington in the spirit of the Baracuta G9, size UK 40, drafted from published pattern-cutting methods. Every seam was checked against its partner, the jacket was graded into six sizes, and the real pieces were sewn together in a cloth simulation. Built with Claude in Python, Rhino 9 and Jevero, and rendered in Blender.</p>
 <div class="stats"><div><b>17</b><span class="mono dim">PATTERN PIECES</span></div><div><b>17/17</b><span class="mono dim">CHECKS PASS · UK 40</span></div><div><b>114 CM</b><span class="mono dim">FINISHED CHEST</span></div><div><b>6</b><span class="mono dim">SIZES · UK 36–46</span></div></div></div>
-<figure class="render"><img src="img/r_front_c.webp" alt="The Harrington, sewn from the pattern pieces in a cloth simulation and rendered: raglan sleeves, rib collar, gold zip, flap pocket" width="1148" height="896"><figcaption class="mono">SIMULATED FROM THE PATTERN · BLENDER CYCLES</figcaption></figure>
+<figure class="render"><img src="img/r_front_c.webp" alt="The Harrington, sewn from the pattern pieces in a cloth simulation and rendered: raglan sleeves, stand collar with two buttons, brass zip, flap pockets" width="1148" height="896"><figcaption class="mono">SIMULATED FROM THE PATTERN · BLENDER CYCLES</figcaption></figure>
 </div></header>
 
 <section id="why"><div class="wrap two">
@@ -156,14 +159,15 @@ svg text{font-family:"JetBrains Mono",monospace}
 <figure><button class="shot" data-z><img loading="lazy" src="img/d_zip.webp" alt="Close-up: two-way metal zip running through the rib waistband" width="1200" height="1200"></button><figcaption class="mono">ZIP · TWO-WAY #5 METAL, THROUGH THE RIB</figcaption></figure>
 <figure><button class="shot" data-z><img loading="lazy" src="img/d_cuff.webp" alt="Close-up: sleeve gathered into a 1x1 rib cuff" width="1200" height="1200"></button><figcaption class="mono">CUFF · SLEEVE GATHERED INTO 57 MM RIB</figcaption></figure>
 <figure><button class="shot" data-z><img loading="lazy" src="img/d_backhi.webp" alt="Close-up: back with raglan, neck and scalloped yoke topstitching" width="1200" height="1200"></button><figcaption class="mono">BACK · STITCHING LIFTED ONTO THE YOKE</figcaption></figure>
-<div class="card"><h3>WHAT WENT WRONG IN 3D</h3><ul class="clean">
+
+</div>
+<div class="card" style="margin-top:18px"><h3>WHAT WENT WRONG IN 3D</h3><ul class="clean cols2">
 <li><b>Lopsided drape.</b> The sim settled each half differently, so the zip ran crooked. Both halves come from one pattern, so they were averaged into a true mirror.</li>
 <li><b>Floating collar.</b> It was built from a smoothed neck line, not the cloth's own edge. Now it starts on the edge, with a 5 mm topstitch below.</li>
 <li><b>Rubber rib.</b> The knit ribs were sampled at 3.4 points per wale, which beat into fat fins. At exactly 4 points per wale the moiré is gone.</li>
 <li><b>Hidden back stitching.</b> Raglan and neck rows ran under the yoke. Stitches are now drawn in pattern space and lifted onto the yoke where it covers the back.</li>
 <li><b>Crooked pocket.</b> The pocket line sat at 42° and ran into the side seam, so in 3D it wrapped round the body. Fixed in the pattern itself: 30°, 25 mm toward CF (piece 02, rev A2).</li>
 </ul></div>
-</div>
 <p class="dim">Thread is tonal Tex 40 at 7 stitches per inch, buttons 24L horn-look, zip antique brass with a Tigre T pull, lining Fraser-style tartan. This is a first drape for proportion, seam lines and details, not a fit approval: the mannequin's arms are out to the sides, so side views still read stiff, and fit still needs a calico toile on a real body.</p>
 </div></section>
 
