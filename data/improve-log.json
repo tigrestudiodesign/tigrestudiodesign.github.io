@@ -1420,5 +1420,14 @@
       "vuelta/index.html",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "project": "ohm-01",
+    "change": "OHM-01 gets a one-minute version: the shoe, who she is, the warmth dial, the material maps, how it would be made and a new NEXT STEPS block stay open; the other eleven sections move into a labelled THE FULL CASE grid of fold-outs, with the 3D heat view, six of the ten material cards and the hero pair render folded in place. Links to any section open its fold. Nothing removed.",
+    "files": [
+      "ohm/index.html",
+      "data/improve-log.json"
+    ]
   }
 ]
