@@ -925,7 +925,7 @@ const P=[
   pair:[['kp__gh.webp','The five sliders that drive the shell'],['kp__el-proto.webp','The electronics prototype: keys, knob, encoder and screen']],
   x:'<div data-vk="04 · Live · Grow the shell"></div>'}
 ];
-W.__TP=P;
+W.__TP=P;W.__ARCV=['world-logos-3d','cad-to-ai','maccrystal'];/* parked on archive/ (Henry, Dec 21 2026); off the work list and the live graph, routes still work */
 
 /* ---------------- theme ---------------- */
 const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
@@ -1045,7 +1045,7 @@ const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems',
 {const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['cabina-01','irbis','lattice-textiles'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
-const ARCV=['world-logos-3d','cad-to-ai','maccrystal'];/* parked on archive/ (Henry, Dec 21 2026); their routes still work */
+const ARCV=W.__ARCV;
 idx.innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>!ARCV.includes(p.slug)).map(([p,i],n)=>`<li><a class="row" href="#/work/${p.slug}" data-i="${i}"><span class="n">${String(n+1).padStart(2,'0')}</span><span class="th"><img src="${p.img}" alt="" loading="lazy" width="200" height="200"></span><h3>${p.t}${p.nw?'<span class="new">NEW</span>':''}</h3><span class="d">${p.d}</span><span class="y mono muted">${p.y}</span></a></li>`).join('');
 const fr=D.getElementById('fresh');
 const FW=p=>/footwear/i.test(p.d)?0:1;const LABC=`<a class="fcard" href="lab/" data-r><span class="im"><img src="pantera/img/tt22.webp" alt="PANTERA pattern pieces wrapped on the last" loading="lazy" width="400" height="300" style="object-fit:contain;background:#fff"></span><span class="new">NEW</span><span class="tx"><h3>Pattern + Tooling Lab</h3><span class="d">Footwear · Pattern · Tooling · Interactive</span><span class="go">Open the lab →</span></span></a>`;/* lab card */
@@ -1176,7 +1176,7 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
 <script>(function(){var m=document.querySelectorAll('.mood');if(!('IntersectionObserver'in window))return m.forEach(function(e){e.classList.add('in')});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});m.forEach(function(e){o.observe(e)})})();</script>
 
 <script>
-(()=>{const cv=document.getElementById('defnCv');if(!cv)return;const P=window.__TP||[];const ctx=cv.getContext('2d');const R=document.documentElement;const sec=document.querySelector('.defn');
+(()=>{const cv=document.getElementById('defnCv');if(!cv)return;const AV=window.__ARCV||[];const P=(window.__TP||[]).filter(p=>!AV.includes(p.slug));const ctx=cv.getContext('2d');const R=document.documentElement;const sec=document.querySelector('.defn');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
 const PAL=['#FF3D00','#2D7BEF','#FCA000','#81176C','#E92100','#58BFE6','#0138F8','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8','#FF8A00','#7BD34A','#F5D000'];

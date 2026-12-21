@@ -1441,5 +1441,6 @@
       "sitemap.xml",
       "data/improve-log.json"
     ]
-  }
+  },
+  {"date": "2026-12-21", "project": "home", "change": "Live graph 'THE PORTFOLIO IS A DEFINITION': the three studies parked on archive/ (World Logos 3D, CAD to AI, MacCrystal) leave the graph too, so it draws 31 components and the counter says 31; their pages and the archive page are unchanged.", "files": ["index.html"]}
 ]
