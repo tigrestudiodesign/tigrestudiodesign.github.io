@@ -127,6 +127,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 .xv-k b{grid-row:span 2;font:700 12px/1.3 var(--mono);color:var(--hot-ink)}.xv-k span{font:400 19px/1 var(--disp);text-transform:uppercase}.xv-k small{font-size:12.5px;line-height:1.35;color:var(--muted)}
 @media(max-width:1000px){.xv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.xpin{width:22px;height:22px;font-size:9px}.xdot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}.xv-k{grid-template-columns:1fr}}
+.mk{margin-top:clamp(48px,5vw,72px)}
+.mk-h{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:6px}.mk-h>p{padding-top:10px}
+.mk-h h3{font-size:clamp(34px,4vw,60px)}.mk-h p.l{font-size:15.5px;color:var(--muted);max-width:62ch;margin-top:10px}
+.mk table.tbl td,.mk table.tbl th{font-size:13px}.mk table.tbl td small{text-transform:none}
+.mk table.tbl tbody th b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--hot);color:var(--hot-ink);font:700 10.5px/1 var(--mono);margin-right:8px;vertical-align:middle}
+.mk tr[data-k]{cursor:pointer}.mk tr[data-k]:hover th,.mk tr.on th{color:var(--hot-ink)}
+.mk .est{color:var(--hot-ink);font:700 9.5px/1 var(--mono);letter-spacing:.1em}
+.mk-t{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-top:22px;border:1px dashed var(--hot);padding:16px 18px}
+.mk-t ol{margin:0;padding-left:18px;font-size:14.5px}.mk-t li{margin:0 0 6px}.mk-t p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.fo{margin-top:18px;border-top:1px solid var(--line)}.fo>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:14px 0;font:700 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink)}
+.fo>summary::-webkit-details-marker{display:none}.fo>summary::after{content:"+ OPEN";color:var(--muted)}.fo[open]>summary::after{content:"\2212 CLOSE"}
+@media(max-width:900px){.mk-h,.mk-t{grid-template-columns:1fr;gap:8px}}
+@media(max-width:700px){.mk table.tbl thead{display:none}.mk table.tbl,.mk table.tbl tbody,.mk table.tbl tr,.mk table.tbl th,.mk table.tbl td{display:block;width:100%}
+ .mk table.tbl tr{border-bottom:1px solid var(--line);padding:9px 0}.mk table.tbl th,.mk table.tbl td{border:0;padding:3px 0}
+ .mk .cmfwide{overflow:visible}.mk .cmfwide table{min-width:0}.mk table.tbl th,.mk table.tbl td{white-space:normal}.mk table.tbl th{padding-bottom:4px}.mk table.tbl td{font-size:13.5px;line-height:1.4}.mk table.tbl td::before{content:attr(data-l) " ";font:700 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
+ .xv-k{grid-template-columns:1fr 1fr}.xv-k small{display:none}.xv-k button{padding:10px}.tp-tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-tb>div{padding:7px 9px}.tp-tb b{font-size:11.5px;white-space:normal;overflow-wrap:anywhere}.tp-spec{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-spec>div{padding:9px 8px}.tp-spec b{font-size:19px}.mk-t>p.mono br{display:none}.mk-t>p.mono span::before{content:" · "}.xv-k span{font-size:16px}.mk-t ol{font-size:14px}}
 </style>
 <meta name="tl-film" content="img/film.mp4|img/film.jpg|Clay to product to finish">
 <meta name="tl-mood" content="../img/mood/loop/tg3.mp4|Grip without crushing.|Mood · soft gripper||../img/mood/tg3.webp">
@@ -170,12 +186,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 <div class="tp-spec" style="--n:4;margin:0 0 28px"><div><small>Rigid bodies</small><b>26</b></div><div><small>Mass</small><b>35 kg</b></div><div><small>Height</small><b>1.25 m</b></div><div><small>Wrist</small><b>Ø 38 mm</b></div></div>
 
  <div class="sh"><p class="num">01 / Problem</p><div><h2 class="rv">A ROBOT WITH NO HANDS</h2><p class="lead rv">The SimReady model is built for simulation: <b>26 rigid bodies, 35 kg, 1.25 m</b>, and every arm ends at a plain wrist flange. Before a gripper could go on, the arm had to be posed: in its zero pose the wrist sits right on top of the thigh.</p></div></div>
- <div class="cols rv">
+ <div class="cols rv" style="grid-template-columns:minmax(0,1fr);max-width:72ch">
   <div><b class="k">The interface</b><h3>A REAL COUPLING</h3><p>The wrist ends in a plain Ø 38 mm cylinder. A split adapter clamps onto it, four M3 screws pull it down, and a knurled ring locks the amber quick-change plate to its flange. Two amber marks line up when it is closed, and the cable feeds in beside it. The gripper sits dead on the wrist axis.</p></div>
+ </div>
+ <details class="fo"><summary>The pose, the borrowed marks and the whole robot · 2 notes + FIG 1.1</summary><div class="cols">
   <div><b class="k">The pose</b><h3>ELBOW AT 38°</h3><p>Arms hang straight down into the hips in the default pose. The forearm, wrist roll and gripper rotate together about the elbow disc, so the fingers clear the legs and land where work happens: in front of the body.</p></div>
   <div><b class="k">The rule</b><h3>NO BORROWED MARKS</h3><p>The maker's logo is cut into the chest plate. It is covered with a blank plate shrink-fitted to the curve; the original mesh is left untouched. The gripper carries no brand at all, only a status light.</p></div>
- </div>
- <figure class="fig rv" style="margin-top:44px"><img src="img/full_graphite.webp" width="1920" height="1200" alt="The full Asimov 1 humanoid standing in a dark studio in front of an amber disc, elbows bent forward, a TG-3 gripper on each wrist" loading="lazy"><figcaption><b>FIG 1.1</b>Asimov 1 with a TG-3 on each wrist · Graphite / Amber</figcaption></figure>
+ </div><figure class="fig" style="margin-top:24px"><img src="img/full_graphite.webp" width="1920" height="1200" alt="The full Asimov 1 humanoid standing in a dark studio in front of an amber disc, elbows bent forward, a TG-3 gripper on each wrist" loading="lazy"><figcaption><b>FIG 1.1</b>Asimov 1 with a TG-3 on each wrist · Graphite / Amber</figcaption></figure></details>
 <figure class="fig rv" style="margin-top:28px"><img src="img/wrist.webp" width="1920" height="1200" alt="Macro of the TG-3 wrist coupling: graphite clamp adapter with cap screws on the robot wrist, a knurled steel lock ring with amber index marks, the amber quick-change plate below it and the cable loop feeding the gripper" loading="lazy"><figcaption><b>FIG 1.2</b>The coupling: clamp adapter, lock ring, quick-change plate</figcaption></figure>
 </div></section>
 
@@ -189,6 +206,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
   <div>
    <label class="jr big"><span>FINGER ANGLE</span><input type="range" id="th" min="-10" max="24" step=".5" value="8"><output id="thv">8°</output></label>
    <div class="kpi"><div><b id="gd">17.0</b><span>mm grip diameter</span></div><div><b id="tr">4.5</b><span>mm pad travel</span></div><div><b>0–37</b><span>mm part range</span></div></div>
+   <details class="fo"><summary>Part sizes and why · 01–05</summary>
    <div class="tp-bom-w"><table class="tp-bom"><thead><tr><th>#</th><th>Part</th><th>Spec</th><th>Why</th></tr></thead><tbody>
     <tr><td>01</td><td><b><i data-tp-icon="flange"></i> Quick-change plate</b></td><td>Ø 47 mm · 4 × M3 on Ø 34</td><td><span>Matches the Ø 38 mm wrist flange measured off the USD</span></td></tr>
     <tr><td>02</td><td><b><i data-tp-icon="cube"></i> Split body</b></td><td>56 × 48 × 46 mm</td><td><span>Upper shell holds the motor, lower carries three clevises; side covers on four screws</span></td></tr>
@@ -196,6 +214,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
     <tr><td>04</td><td><b><i data-tp-icon="hand"></i> Pad block</b></td><td>Silicone · 6 ribs · 2 screws</td><td><span>Two pins keep it parallel; pads are a wear part</span></td></tr>
     <tr><td>05</td><td><b><i data-tp-icon="link"></i> 2 + 1 layout</b></td><td>Fingers offset ±16.5 mm</td><td><span>Pinch a panel, wrap a tube, cup a box corner</span></td></tr>
    </tbody></table></div>
+   </details>
   </div>
  </div>
  <figure class="fig rv" style="margin-top:28px"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 on a dark knurled plinth against amber: graphite split body with side covers and screws, amber clevises, three parallel four-bar fingers closed on a 16.5 mm aluminium spool" loading="lazy"><figcaption><b>FIG 2.2</b>Closed at 8° on a 16.5 mm spool: the pads touch the part, the blocks stay vertical</figcaption></figure>
@@ -207,6 +226,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
     <svg class="xv-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="ax" x1="4" y1="46.71" x2="96" y2="54.11"/><line data-k="01" x1="27.98" y1="48.64" x2="20" y2="86"/><line data-k="02" x1="46.37" y1="50.42" x2="40" y2="90"/><line data-k="03" x1="70.62" y1="41.76" x2="64" y2="10"/><line data-k="04" x1="88.53" y1="42.33" x2="88" y2="10"/><line data-k="05" x1="89.6" y1="56.72" x2="90" y2="90"/></svg><span class="xpin" data-k="01" style="left:20%;top:86%">01</span><i class="xdot" data-k="01" style="left:27.98%;top:48.64%"></i><span class="xpin" data-k="02" style="left:40%;top:90%">02</span><i class="xdot" data-k="02" style="left:46.37%;top:50.42%"></i><span class="xpin" data-k="03" style="left:64%;top:10%">03</span><i class="xdot" data-k="03" style="left:70.62%;top:41.76%"></i><span class="xpin" data-k="04" style="left:88%;top:10%">04</span><i class="xdot" data-k="04" style="left:88.53%;top:42.33%"></i><span class="xpin" data-k="05" style="left:90%;top:90%">05</span><i class="xdot" data-k="05" style="left:89.6%;top:56.72%"></i></div>
    <figcaption><b>FIG 2.3</b>The same Blender file as every other view, pulled apart along the assembly axis (dash-dot line). Nothing is drawn on: each part is the real piece from the gripper script.</figcaption></figure>
   <ol class="xv-k"><li><button type="button" data-k="01"><b>01</b><span>Quick-change plate</span><small>Ø 47 mm · held by the knurled lock ring</small></button></li><li><button type="button" data-k="02"><b>02</b><span>Split body</span><small>Upper shell, seal, lower shell, two side covers</small></button></li><li><button type="button" data-k="03"><b>03</b><span>Clevis + pins</span><small>Three amber clevises, Ø 3.8 mm steel pins</small></button></li><li><button type="button" data-k="04"><b>04</b><span>Pad block</span><small>Links, block, then the silicone pad</small></button></li><li><button type="button" data-k="05"><b>05</b><span>2 + 1 layout</span><small>Two fingers one side, one opposite</small></button></li></ol>
+ </div>
+
+ <div class="mk rv">
+  <div class="mk-h"><p class="mono"><b class="hot">FIG 2.4</b> · MAKE</p><div><h3>HOW EACH PART IS MADE</h3><p class="l">One row per number on the exploded view. Print and machine the first 1,000; mould at 20,000 once the design holds.</p></div></div>
+  <div class="cmfwide"><table class="tbl"><thead><tr><th>Part · model size</th><th>Material</th><th>1,000 units <span class="est">EST.</span></th><th>20,000 units <span class="est">EST.</span></th><th>Finish</th><th>Joins to</th></tr></thead><tbody>
+<tr data-k="01"><th><b>01</b>Quick-change plate + collar<small>Ø 47 × 6 mm plate, Ø 37 mm collar (model sizes)</small></th><td data-l="Material">6061-T6 aluminium plate; PA12-GF collar</td><td data-l="1,000 units · est.">Plate CNC-turned from bar; collar printed (MJF)</td><td data-l="20,000 units · est.">Plate on a bar-fed turn-mill cell in one operation; collar injection-moulded</td><td data-l="Finish">Plate hard anodised, amber, bead-blast B50, satin 30 GU</td><td data-l="Joins to">4 × M3 on Ø 34 mm to the wrist adapter; the knurled lock ring indexes it with two amber marks</td></tr>
+<tr data-k="02"><th><b>02</b>Split body<small>Upper shell, 1.6 mm seal, lower shell, two side covers · 56 × 48 × 46 mm</small></th><td data-l="Material">PA12-GF shells and covers; silicone seal</td><td data-l="1,000 units · est.">Shells and covers printed (MJF), smoothed, painted + clear; seal water-jet cut from sheet</td><td data-l="20,000 units · est.">Glass-filled nylon (PA6-GF30) injection-moulded: one tool per shell, one family tool for the covers, 1° draft; seal compression-moulded</td><td data-l="Finish">Satin paint 35 GU + clear; heat-sink ribs moulded in</td><td data-l="Joins to">Seal clamped between the shells; each side cover on 4 × M3</td></tr>
+<tr data-k="03"><th><b>03</b>Clevis + pins<small>Three clevises with 3 mm cheeks; 12 pins Ø 3.8 × 20 mm</small></th><td data-l="Material">6061 aluminium clevis; 303 stainless pins</td><td data-l="1,000 units · est.">Clevis CNC-milled; pins bought-in ground dowels, cut to length</td><td data-l="20,000 units · est.">Clevis sawn from an extruded profile and cross-drilled; pins bought-in</td><td data-l="Finish">Clevis hard anodised, amber, B50; pins ground</td><td data-l="Joins to">Clevis fixed under the lower shell (fixing not modelled yet); pins 9 mm apart, press fit in the clevis, slip fit in the links (intended, fits not set)</td></tr>
+<tr data-k="04"><th><b>04</b>Pad block + pad<small>Block 16 × 15 × 34 mm; pad 15 × 3 × 25 mm, 6 ribs</small></th><td data-l="Material">PA12-GF block; silicone 40 Shore A pad</td><td data-l="1,000 units · est.">Block printed (MJF); pad cast in a printed mould</td><td data-l="20,000 units · est.">Block injection-moulded in the link family tool; pad liquid-silicone (LSR) moulded</td><td data-l="Finish">Block satin paint; pad matte 5 GU, moulded ribs</td><td data-l="Joins to">Pad on 2 screws (a wear part); block rides on two pins, so it stays upright</td></tr>
+<tr data-k="05"><th><b>05</b>Finger links · 2 + 1<small>Per finger: two side plates (2.4 mm) and one slotted centre bar, 32 mm pin centres</small></th><td data-l="Material">PA12-GF</td><td data-l="1,000 units · est.">Printed (MJF), pin bores reamed</td><td data-l="20,000 units · est.">Injection-moulded; stamped stainless plates if the cycle test shows bore wear</td><td data-l="Finish">Satin paint 35 GU, bores masked</td><td data-l="Joins to">Upper pins in the clevis, lower pins in the pad block, 9 mm apart: a parallelogram</td></tr>
+<tr><th><b>F</b>Fasteners<small>M3 cap screws: 4 on the plate, 8 on the covers, 6 on the pads</small></th><td data-l="Material">A2 stainless, bought-in</td><td data-l="1,000 units · est.">Heat-set brass inserts in printed parts</td><td data-l="20,000 units · est.">Moulded bosses with thread-forming screws</td><td data-l="Finish">Plain</td><td data-l="Joins to">Inserts or bosses in the part they fix</td></tr>
+</tbody></table><p class="mono muted" style="margin-top:10px">Processes, volumes, fits and finishes are estimates and design targets for a concept. Sizes are read from the model.</p></div>
+  <div class="mk-t"><p class="mono"><b class="hot">TEST FIRST</b><br><span>Planned, not run</span></p><div><ol><li>Print one finger in PA12-GF with steel pins and cycle it 10,000 times through its full 34° stroke: bore wear, play at the pad, does the pad stay upright.</li><li>Clamp the coupling on a Ø 38 mm bar and pull: does the lock ring hold before the clamp slips.</li><li>Close the pads on the 16.5 mm aluminium spool, dry and oily: does it hold without crushing.</li></ol><p>Untested: nothing on this page has been built, printed or loaded yet. These three tests come before any tooling.</p></div></div>
  </div>
 </div></section>
 
@@ -222,11 +254,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 </div>
 
  <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part has real dimensions and mounts on the measured flange. Shape and the four-bar are checked in clay first; the colour render is the same file, same pose, same angle.</p></div></div>
- <div class="pair rv">
+ <details class="fo"><summary>Clay, colour and viewport · 3 figures</summary>
+ <div class="pair">
   <figure class="fig"><img src="img/tg_clay.webp" width="1920" height="1200" alt="TG-3 gripper in plain grey clay on a plinth" loading="lazy"><figcaption><b>01</b>Clay: proportion, link lengths, pad position</figcaption></figure>
   <figure class="fig"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 gripper in graphite and amber on a plinth" loading="lazy"><figcaption><b>02</b>Colour: graphite body, amber interface, black silicone</figcaption></figure>
  </div>
- <figure class="fig rv" style="margin-top:22px;background:#F4F4F2"><img src="img/tg_vp_pair.webp" width="2400" height="1200" alt="Left: the TG-3 gripper in a light shaded viewport with outlines, inside a dotted frame with control points. Right: the same file rendered in graphite and amber" loading="lazy"><figcaption><b>00</b>Viewport and render: one file</figcaption></figure>
+ <figure class="fig" style="margin-top:22px;background:#F4F4F2"><img src="img/tg_vp_pair.webp" width="2400" height="1200" alt="Left: the TG-3 gripper in a light shaded viewport with outlines, inside a dotted frame with control points. Right: the same file rendered in graphite and amber" loading="lazy"><figcaption><b>00</b>Viewport and render: one file</figcaption></figure>
+ </details>
 </div></section>
 
 <section id="cmf" class="band"><div class="wrap">
@@ -386,7 +420,8 @@ const r=document.getElementById('th');r.addEventListener('input',()=>draw(+r.val
 (()=>{const x=document.querySelector('.xv');if(!x)return;const st=x.querySelector('.xv-s');
 x.querySelectorAll('.xv-t button').forEach(b=>b.onclick=()=>{x.classList.toggle('clay',b.dataset.m==='clay');x.querySelectorAll('.xv-t button').forEach(o=>o.setAttribute('aria-pressed',o===b))});
 const hl=k=>{st.classList.toggle('hl',!!k);x.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k))};
-x.querySelectorAll('.xv-k button').forEach(b=>{b.onmouseenter=b.onfocus=()=>hl(b.dataset.k);b.onmouseleave=b.onblur=()=>hl(null);b.onclick=()=>hl(b.dataset.k)})})();
+x.querySelectorAll('.xv-k button').forEach(b=>{b.onmouseenter=b.onfocus=()=>hl(b.dataset.k);b.onmouseleave=b.onblur=()=>hl(null);b.onclick=()=>hl(b.dataset.k)});
+let pin=null,pt=0;document.querySelectorAll('.mk tr[data-k]').forEach(r=>{const h=k=>{hl(k);document.querySelectorAll('.mk tr[data-k]').forEach(t=>t.classList.toggle('on',t.dataset.k===k))};r.onmouseenter=()=>{if(Date.now()-pt<1500)return;pin=null;h(r.dataset.k)};r.onmouseleave=()=>{if(!pin)h(null)};r.onclick=()=>{pin=r.dataset.k;pt=Date.now();h(pin);st.scrollIntoView({behavior:'smooth',block:'center'})}})})();
 </script>
 <script src="../system/techpack.js"></script>
 <script src="/tl/layer.js?v=26" defer></script>
