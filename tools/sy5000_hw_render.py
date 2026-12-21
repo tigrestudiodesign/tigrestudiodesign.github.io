@@ -2,6 +2,9 @@
 A concept enclosure built around the Tinkercad circuit on the SY-5000 page: Arduino Uno R3, eight keys,
 four 10 kOhm pots under knurled knobs, MODE button, piezo and LED. Every part is placed from the same
 pin list as the wiring sheet; the Uno is drawn at its real 68.6 x 53.4 mm footprint.
+STUDIO=1 (Dec 21 2026): seamless grey cove, key softbox, weak fill, product-only strip rim, top card, a knob softbox
+    on the hero camera's mirror line, gloss clear-coated knobs with a 1.2 mm domed top, flat pad-printed legends.
+    Run with VIEW=Standard EXPO=-1.4 so #FF5A1F stays #FF5A1F. Same camera and light for every colourway.
 usage: python3 tools/sy5000_hw_render.py <hero|exploded|top|macro> <out.png> [res_x] [res_y] [spp]
 env WAY=paper|ink|tigre|sage picks the colourway (body colours change; the knob/C-key function code never does).
 env LENS / FSTOP / VIEW / EXPO (optional) adjust the hero camera and colour transform. The page opener is
@@ -17,6 +20,7 @@ RY = int(sys.argv[4]) if len(sys.argv) > 4 else 1200
 SPP = int(sys.argv[5]) if len(sys.argv) > 5 else 96
 MM = 0.001
 WAY = os.environ.get('WAY', 'paper')
+STUDIO = os.environ.get('STUDIO') == '1'   # Dec 21 2026 studio set: cove, softboxes, gloss knobs, flat pad-printed legends
 # colourways: shell, tray, split line, keys, key-C, legends, sweep, sweep grid
 WAYS = {
     'paper': dict(shell='#F2EEE6', tray='#0B0B0C', split='#FF5A1F', keys='#E4DED2', keyC='#FF5A1F', ink='#0B0B0C', sweep='#9C9488', grid='#867E71'),
@@ -50,12 +54,22 @@ def grained(name, col, rough=0.62, scale=2600, strength=0.08):
     return m
 
 M = dict(
-    paper=grained('paper shell', WC['shell']), ink=grained('ink tray', WC['tray'], 0.55), orange=mat('orange', WC['split'], 0.42), legend=mat('legend', WC['ink'], 0.5),
+    paper=grained('paper shell', WC['shell']), ink=grained('ink tray', WC['tray'], 0.55), orange=mat('orange', WC['split'], 0.42), legend=mat('legend', WC['ink'], 0.85 if STUDIO else 0.5),
     keys=grained('key caps', WC['keys'], 0.5, strength=0.05), keyO=mat('key C', WC['keyC'], 0.45), accent=mat('accent', '#FF5A1F', 0.42), modeink=grained('mode cap', '#0B0B0C', 0.5),
     blue=mat('knob blue', '#2F5BFF', 0.38), green=mat('knob green', '#1FA35C', 0.38), white=mat('knob white', '#F4F1EA', 0.4), orangeK=mat('knob orange', '#FF5A1F', 0.38),
     alu=mat('aluminium', '#C9CCD1', 0.28, 1.0), dark=mat('grille dark', '#151517', 0.7), led=mat('LED', '#FF5A1F', 0.2, emit=6.0),
     pcb=mat('Uno PCB', '#0E6E8A', 0.45, coat=0.3), hdr=mat('header', '#111113', 0.5), gold=mat('pins', '#D9B45A', 0.25, 1.0),
     tact=mat('tact', '#2A2A2D', 0.5), perf=mat('perfboard', '#C9A46A', 0.6), steel=mat('steel', '#9EA2A8', 0.3, 1.0), cable=mat('wire', '#FF5A1F', 0.5))
+if STUDIO:
+    # gloss ABS knobs: low roughness plus a clear coat, so the knob-top softbox reads as a shape
+    for k, h in (('blue', '#2F5BFF'), ('green', '#1FA35C'), ('white', '#F4F1EA'), ('orangeK', '#FF5A1F')):
+        M[k] = mat('knob ' + k, h, 0.12, coat=0.7)
+        M[k].node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.04
+    M['pointerD'] = mat('pointer dark', '#0B0B0C', 0.35); M['pointerL'] = mat('pointer light', '#F4F1EA', 0.35)
+    # low-sheen grain on shell, tray and keys: a white specular sheen is what pulled the Tigre orange off its hex
+    for k in ('paper', 'keys', 'keyO', 'orange'):
+        bs = M[k].node_tree.nodes['Principled BSDF']; bs.inputs['Specular IOR Level'].default_value = float(os.environ.get('SPEC', 0.18))
+        bs.inputs['Roughness'].default_value = max(bs.inputs['Roughness'].default_value, 0.68)
 
 def put(ob, m):
     ob.data.materials.append(m); return ob
@@ -90,6 +104,18 @@ def knurled(name, cx, cy, cz, r, h, m, ridges=60, depth=0.45):
     bmesh.ops.inset_region(bm, faces=[top], thickness=0.7 * MM, depth=0)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); put(ob, m)
+    if STUDIO:
+        # shallow domed top, 1.2 mm crown: the curve is what draws the softbox as a shape on every knob
+        zt = cz + h * 0.78; R2 = r - 0.7; c = 1.6
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=R2 * MM, segments=96, ring_count=48, location=(cx * MM, cy * MM, (zt - 0.4) * MM))
+        cap = bpy.context.object; cap.scale.z = c / R2; cap.name = name + ' cap'; bpy.ops.object.transform_apply(scale=True)
+        bpy.ops.object.shade_smooth(); put(cap, m)
+        # paint-filled engraved pointer, wrapped flush onto the dome
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=4, y_subdivisions=40, size=1, location=(cx * MM, (cy + r * 0.45) * MM, (zt + 2.0) * MM))
+        pt = bpy.context.object; pt.name = name + ' pointer'; pt.scale = (0.9 * MM, r * 0.72 * MM, 1); bpy.ops.object.transform_apply(scale=True)
+        sw = pt.modifiers.new('wrap', 'SHRINKWRAP'); sw.target = cap; sw.wrap_method = 'PROJECT'; sw.use_negative_direction = True; sw.use_project_z = True; sw.offset = 0.03 * MM
+        bpy.ops.object.shade_smooth(); put(pt, M['pointerL'] if m in (M['blue'], M['green']) else M['pointerD'])
+        return ob
     # domed cap
     bpy.ops.mesh.primitive_uv_sphere_add(radius=(r - 0.9) * MM, segments=64, ring_count=32, location=(cx * MM, cy * MM, (cz + h * 0.78 - (r - 0.9) * 0.82) * MM))
     cap = bpy.context.object; cap.scale.z = 0.32; cap.name = name + ' cap'
@@ -101,6 +127,10 @@ def knurled(name, cx, cy, cz, r, h, m, ridges=60, depth=0.45):
 def label(txt, x, y, z, size, m, rot=0.0, align='LEFT'):
     bpy.ops.object.text_add(location=(x * MM, y * MM, z * MM)); t = bpy.context.object
     t.data.body = txt; t.data.size = size * MM; t.data.extrude = 0.08 * MM; t.data.align_x = align
+    if STUDIO:   # pad-printed: flat ink, no extrude, a touch larger, sitting 0.03 mm on the shell
+        t.data.extrude = 0; t.data.size = size * 1.3 * MM; t.location.z = (z + 0.08) * MM; t.data.fill_mode = 'BOTH'
+        f = '/usr/share/fonts/opentype/inter/Inter-' + ('ExtraBold' if size >= 5 else 'Bold') + '.otf'
+        if os.path.exists(f): t.data.font = bpy.data.fonts.load(f, check_existing=True)
     t.rotation_euler = (0, 0, rot); put(t, m); return t
 
 # ------------------------------------------------------------------ geometry (mm). Body 168 x 96, tray 10 mm + shell 16 mm
@@ -143,7 +173,7 @@ def shell_parts():
         label(t, -26 + i * 30, 6.8, Z_TOP, 2.4, M['legend'], align='CENTER')
     for i, t in enumerate(('C', 'D', 'E', 'F', 'G', 'A', 'B', 'C')):
         label(t, -45.5 + i * 16.4, -40.2, Z_TOP, 2.4, M['legend'], align='CENTER')
-    label('MODE', -67, -32.6, Z_TOP, 2.2, M['legend'], align='CENTER')
+    label('MODE', -67, -32.6, Z_TOP, 2.8 if STUDIO else 2.2, M['legend'], align='CENTER')
     # orange top stripe (Tigre accent)
     rbox('accent', -40, 41.0, Z_TOP - 0.1, 60, 1.4, 0.3, 0.6, M['accent'] if WAY != 'tigre' else M['legend'], seg=2)
 
@@ -206,11 +236,61 @@ def cam(loc, look, lens, fstop=None):
     ob.location = loc; d = Vector(look) - Vector(loc); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); sc.camera = ob
     if fstop: c.dof.use_dof = True; c.dof.focus_distance = d.length; c.dof.aperture_fstop = fstop
 
-sweep()
-area('key', (-0.32, -0.36, 0.42), (0, 0, 0.01), 0.45, 9, '#FFF3E4')
-area('fill', (0.42, -0.2, 0.18), (0, 0, 0.01), 0.5, 2.5, '#E6EEFF')
-area('top', (0.02, 0.06, 0.6), (0, 0, 0), 0.6, 5, '#FFFFFF', sy=0.3)
-area('rim', (0.25, 0.35, 0.2), (0, 0, 0.02), 0.2, 3.5, '#FFD8B0')
+def cove(col):
+    """seamless studio cove: floor, 0.22 m radius bend, back wall; one neutral grey for every colourway"""
+    prof = [(-1.2, 0.0)] + [(0.16 + 0.22 * math.sin(a), 0.22 - 0.22 * math.cos(a)) for a in [i * math.pi / 2 / 24 for i in range(25)]] + [(0.38, 1.2)]
+    bm = bmesh.new(); A = []; B = []
+    for (y, z) in prof:
+        A.append(bm.verts.new((-1.5, y, z - 1.8 * MM))); B.append(bm.verts.new((1.5, y, z - 1.8 * MM)))
+    for i in range(len(prof) - 1): bm.faces.new((A[i], B[i], B[i + 1], A[i + 1]))
+    me = bpy.data.meshes.new('cove'); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new('cove', me); bpy.context.collection.objects.link(ob)
+    for f in me.polygons: f.use_smooth = True
+    ob.data.materials.append(mat('cove', col, 0.9))
+    w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = lin(col); bg.inputs['Strength'].default_value = 0.05; sc.world = w
+
+PRODUCT = [o for o in bpy.data.objects if o.type in ('MESH', 'FONT')]
+def linked(ob, who='product'):
+    """light only the product (rims must not paint the cove) or only the knob tops (the knob softbox must not wash the shell)"""
+    col = bpy.data.collections.get(who) or bpy.data.collections.new(who)
+    if not col.objects:
+        for o in PRODUCT:
+            cap = o.name.startswith('knob ') and (' cap' in o.name or 'pointer' in o.name)
+            if who == 'product' or (who == 'knobs' and o.name.startswith('knob ') and 'collar' not in o.name) or (who == 'nocaps' and not cap): col.objects.link(o)
+        if who == 'nocaps':
+            for o in bpy.data.objects:
+                if o.name in ('cove', 'grey card'): col.objects.link(o)
+    ob.light_linking.receiver_collection = col
+
+def softbox(name, loc, look, sx, sy, power, col='#FFFFFF', product_only=False, knobs_only=False, skip_caps=False):
+    l = bpy.data.lights.new(name, 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = power; l.color = lin(col)[:3]
+    ob = bpy.data.objects.new(name, l); bpy.context.collection.objects.link(ob); ob.location = loc
+    ob.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); ob.visible_camera = False
+    if product_only: linked(ob)
+    if knobs_only: linked(ob, 'knobs')
+    if skip_caps: linked(ob, 'nocaps')   # the gloss knob tops see only the knob softbox, so its shape reads even on the white knob
+    return ob
+
+if STUDIO:
+    cove('#8C8984')
+    # neutral grey bounce card, front right, so the orange shell is not the only thing the white knob sees
+    bpy.ops.mesh.primitive_plane_add(size=0.40, location=(0.26, -0.10, 0.10)); gc = bpy.context.object; gc.name = 'grey card'
+    gc.rotation_euler = (Vector((0, 0, 0.03)) - Vector(gc.location)).to_track_quat('Z', 'Y').to_euler(); gc.data.materials.append(mat('grey card', '#BDBDBD', 0.9))
+    gc.visible_camera = False; gc.visible_shadow = False
+    softbox('key', tuple(float(v) for v in os.environ.get('KEYP', '-0.34,-0.12,0.24').split(',')), (0, 0, 0.01), 0.40, 0.26, float(os.environ.get('KEYW', 15)), '#FFFFFF', skip_caps=True)
+    softbox('fill', (0.40, -0.30, 0.10), (0, 0, 0.01), 0.50, 0.50, 0.7, '#FFFFFF')
+    softbox('rim', (0.10, 0.30, 0.07), (0, 0, 0.01), 0.50, 0.04, 3.0, '#FFFFFF', product_only=True)
+    softbox('top card', (0.0, 0.0, 0.55), (0, 0, 0), 0.50, 0.30, float(os.environ.get('TOPW', 1.5)), '#FFFFFF', skip_caps=True)
+    # knob softbox: placed on the mirror of the hero camera about the knob tops, so its shape lands on every knob
+    # dim cap fill: lifts the gloss knob domes so the white knob reads white, not chrome
+    softbox('cap fill', (0.05, -0.05, 0.45), (0.02, 0.02, 0.037), 0.40, 0.40, float(os.environ.get('CAPW', 1.2)), '#FFFFFF', knobs_only=True)
+    softbox('knob box', (-0.16, 0.30, 0.25), (0.02, 0.02, 0.037), 0.22, 0.09, float(os.environ.get('KNOBW', 6)), '#FFFFFF', knobs_only=True)
+else:
+    sweep()
+    area('key', (-0.32, -0.36, 0.42), (0, 0, 0.01), 0.45, 9, '#FFF3E4')
+    area('fill', (0.42, -0.2, 0.18), (0, 0, 0.01), 0.5, 2.5, '#E6EEFF')
+    area('top', (0.02, 0.06, 0.6), (0, 0, 0), 0.6, 5, '#FFFFFF', sy=0.3)
+    area('rim', (0.25, 0.35, 0.2), (0, 0, 0.02), 0.2, 3.5, '#FFD8B0')
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 6; sc.render.resolution_x = RX; sc.render.resolution_y = RY
@@ -221,8 +301,11 @@ if SHOT == 'hero':
     cam((0.19, -0.29, 0.2), (0.004, -0.004, 0.012), float(os.environ.get('LENS', 70)), fstop=float(os.environ.get('FSTOP', 6.3)))
 if SHOT == 'exploded':
     cam((0.25, -0.33, 0.44), (0.004, 0.004, 0.05), 56)
-if SHOT == 'macro':
+if SHOT == 'macro' and not STUDIO:
     cam((0.075, -0.115, 0.105), (0.012, 0.012, 0.03), 90, fstop=7.1)
+if SHOT == 'macro' and STUDIO:
+    # knob, key and split line in one frame: the tempo knob, the top C key and the front-right corner of the split
+    cam(tuple(float(v) for v in os.environ.get('MCAM', '0.16,-0.15,0.085').split(',')), tuple(float(v) for v in os.environ.get('MLOOK', '0.05,-0.012,0.016').split(',')), float(os.environ.get('MLENS', 85)), fstop=float(os.environ.get('MF', 9)))
 if SHOT == 'top':
     cam((0.0, -0.035, 0.52), (0.0, -0.003, 0.0), 60)
 
