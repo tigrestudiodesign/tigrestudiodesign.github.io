@@ -9,6 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://tigrestudio.co/soft-systems/"><meta property="og:title" content="SOFT SYSTEMS · Nine printable materials from one Grasshopper logic"><meta property="og:description" content="Nine printable materials in three families (MESH, SKIN, CORE), each a Grasshopper definition with its own print check, property card and step-by-step file."><meta property="og:image" content="https://tigrestudio.co/img/sel__soft-systems.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="case.css?v=2">
+<link rel="stylesheet" href="../system/product-first.css">
 <script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script>
 <style>
 :root{--pap:#ECE6DA}
@@ -78,6 +79,25 @@ html[data-theme=light] .dl a{border-color:#d6d2ca}
 html[data-theme=light] .tree{border-color:#d6d2ca}
 section[id]{scroll-margin-top:60px}
 ::selection{background:var(--hot);color:#0b0b0c}
+
+/* TECHPACK fold-outs (Dec 21 2026): the step-file listings open on demand */
+.tpf{margin-top:clamp(40px,5vw,72px);border:1px solid var(--line);border-radius:14px}
+.tpf>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 22px;min-height:64px;box-sizing:border-box}
+.tpf>summary::-webkit-details-marker{display:none}
+.tpf-k{grid-column:1;color:var(--hot);font-size:11px;letter-spacing:.12em}
+.tpf-t{grid-column:1;font:900 clamp(22px,2.6vw,34px)/1 var(--disp)}
+.tpf-m{grid-column:1;font-size:11px;letter-spacing:.06em;opacity:.7;text-transform:uppercase}
+.tpf>summary i{grid-column:2;grid-row:1/4;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font:400 20px/1 var(--mono);font-style:normal;color:var(--hot);transition:transform .2s}
+.tpf[open]>summary i{transform:rotate(45deg);border-color:var(--hot)}
+.tpf>summary:hover .tpf-t,.tpf>summary:focus-visible .tpf-t{color:var(--hot)}
+.tpf>summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:14px}
+.tpf>.tp{margin:0;padding:0 22px 22px;border-top:0}
+.tpf .tp-h>.num,.tpf .tp-h>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tpf .tp-h{position:relative}
+@media(max-width:700px){.tpf>summary{padding:16px}.tpf>.tp{padding:0 14px 16px}.tpf .tp-t{display:block!important;overflow-x:auto;font-size:13px}}
+.hero.pf .hero-img{margin-top:18px}
+.hero.pf .hero-img img{aspect-ratio:3/2}
+@media(min-width:1000px){.hero.pf h1{font-size:clamp(56px,7vw,116px)}.hero.pf h1 .br{display:block}.hero.pf .hero-img{margin-top:0}}
 </style>
 <!--TP:css--><style>
     .tp{margin-top:clamp(48px,6vw,90px);border-top:1px dashed var(--line);padding-top:clamp(28px,4vw,48px)}
@@ -121,13 +141,13 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
-<header class="hero grid"><div class="wrap">
+<header class="hero grid pf"><div class="wrap">
  <div class="hero-top"><span class="mono">Computational CMF · 3D printing · 2026</span><span class="mono">Rule → Grasshopper → print check → print queue</span></div>
  <h1>SOFT<span>.</span><i class="br"></i>SYSTEMS</h1>
  <p class="tag">ONE MATERIAL SYSTEM. NINE PRINTABLE MATERIALS. THREE FAMILIES.</p>
  <p class="lede">Printed material skins for footwear, robotics and car interiors, built from a rule instead of a mood board. Each material is a Grasshopper definition that designs it, checks it against a 0.4 mm nozzle, writes its property card and sends the file to the printer.</p>
  <div class="hstats"><div><b>9</b><span class="mono">printable materials</span></div><div><b>15</b><span class="mono">Grasshopper definitions</span></div><div><b>18</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors · every check passes</span></div></div>
- <div class="hero-img"><button class="shot" type="button" data-full="img/ss01-b_mesh_standard.webp"><img src="img/ss01-b_mesh_standard.webp" alt="SS01-B MESH STANDARD: orange square rings linked by graphite staples, printed in one piece" width="1400" height="933"></button></div>
+ <div class="hero-img"><button class="shot" type="button" data-full="img/ss01-b_mesh_standard.webp" aria-label="Enlarge: SS01-B MESH STANDARD, printed in one piece"><img src="img/ss01-b_mesh_standard.webp" alt="SS01-B MESH STANDARD: orange square rings linked by graphite staples, printed in one piece" width="1400" height="933" fetchpriority="high"></button><span class="pf-cap">SS01-B MESH STANDARD · 3/4 VIEW</span></div>
 </div></header>
 
 <section class="cstep" id="library" aria-labelledby="h-lib"><div class="wrap">
@@ -174,7 +194,8 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
   </div>
  </div>
 <!--TP:mesh-->
-     <div class="tp">
+     <details class="tpf"><summary><span class="mono tpf-k">SS01 · TECHPACK</span><span class="tpf-t">THE STEP FILE, ORGANIZED</span><span class="mono tpf-m">Rhino board · Grasshopper canvas · 6-step table · .gh + .3dm download 254 KB</span><i aria-hidden="true">+</i></summary>
+<div class="tp">
       <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS01 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
        <p>SS01_MESH_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS01_MESH_STEPS.3dm, where they sit on one board. Small parts (one ring, one cell) also get an enlarged copy on the board.</p></div>
       <div class="tp-board"><button class="shot" type="button" data-full="img/ss01_board.webp"><img src="img/ss01_board.webp" alt="SS01 MESH step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
@@ -190,6 +211,7 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
       </div>
       <div class="tp-dl"><a class="hot" href="files/steps/SS01_MESH_STEPS.zip" download>Download .gh + .3dm · 254 KB</a><a href="files/steps/SS01_MESH_STEPS.gh" download>.gh only · 33 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
      </div>
+    </details>
     <!--/TP:mesh--></div></section>
 <section class="cstep fam" id="skin" aria-labelledby="h-skin"><div class="wrap">
  <div class="cstep-h"><span class="num mono">SS02 · PRINTED ON TULLE</span><h2 id="h-skin">SKIN</h2></div>
@@ -207,7 +229,8 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
   </div>
  </div>
 <!--TP:skin-->
-     <div class="tp">
+     <details class="tpf"><summary><span class="mono tpf-k">SS02 · TECHPACK</span><span class="tpf-t">THE STEP FILE, ORGANIZED</span><span class="mono tpf-m">Rhino board · Grasshopper canvas · 6-step table · .gh + .3dm download 369 KB</span><i aria-hidden="true">+</i></summary>
+<div class="tp">
       <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS02 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
        <p>SS02_SKIN_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS02_SKIN_STEPS.3dm, where they sit on one board. The grip field bakes as 5 bands, graphite (bend) to orange (grip), one sublayer each.</p></div>
       <div class="tp-board"><button class="shot" type="button" data-full="img/ss02_board.webp"><img src="img/ss02_board.webp" alt="SS02 SKIN step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
@@ -223,6 +246,7 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
       </div>
       <div class="tp-dl"><a class="hot" href="files/steps/SS02_SKIN_STEPS.zip" download>Download .gh + .3dm · 369 KB</a><a href="files/steps/SS02_SKIN_STEPS.gh" download>.gh only · 84 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
      </div>
+    </details>
     <!--/TP:skin--></div></section>
 <section class="cstep fam" id="core" aria-labelledby="h-core"><div class="wrap">
  <div class="cstep-h"><span class="num mono">SS03 · CUSHIONING</span><h2 id="h-core">CORE</h2></div>
@@ -240,7 +264,8 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
   </div>
  </div>
 <!--TP:core-->
-     <div class="tp">
+     <details class="tpf"><summary><span class="mono tpf-k">SS03 · TECHPACK</span><span class="tpf-t">THE STEP FILE, ORGANIZED</span><span class="mono tpf-m">Rhino board · Grasshopper canvas · 6-step table · .gh + .3dm download 4.3 MB</span><i aria-hidden="true">+</i></summary>
+<div class="tp">
       <div class="tp-h"><span class="num mono" style="color:var(--hot)">SS03 · TECHPACK</span><h3>THE STEP FILE, ORGANIZED</h3>
        <p>SS03_CORE_STEPS.gh lays the six steps out as coloured columns (inputs, solver, note, preview), then bakes each step to its own layer in SS03_CORE_STEPS.3dm, where they sit on one board. Map, graded struts and final swatch bake as 5 firmness bands, graphite (soft) to orange (firm).</p></div>
       <div class="tp-board"><button class="shot" type="button" data-full="img/ss03_board.webp"><img src="img/ss03_board.webp" alt="SS03 CORE step-by-step board baked in Rhino: six coloured columns, each with its solver, in and out, key value and result" width="2546" height="1295" loading="lazy"></button>
@@ -256,6 +281,7 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
       </div>
       <div class="tp-dl"><a class="hot" href="files/steps/SS03_CORE_STEPS.zip" download>Download .gh + .3dm · 4.3 MB</a><a href="files/steps/SS03_CORE_STEPS.gh" download>.gh only · 39 KB</a><span class="mono">Rhino 9 + Grasshopper · Python 3 · no plugins</span></div>
      </div>
+    </details>
     <!--/TP:core--></div></section>
 <!--TP:apps-->
 <section class="cstep" id="apps" aria-labelledby="h-apps"><div class="wrap">

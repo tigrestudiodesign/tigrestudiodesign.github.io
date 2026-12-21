@@ -1442,5 +1442,6 @@
       "data/improve-log.json"
     ]
   },
-  {"date": "2026-12-21", "project": "home", "change": "Live graph 'THE PORTFOLIO IS A DEFINITION': the three studies parked on archive/ (World Logos 3D, CAD to AI, MacCrystal) leave the graph too, so it draws 31 components and the counter says 31; their pages and the archive page are unchanged.", "files": ["index.html"]}
+  {"date": "2026-12-21", "project": "home", "change": "Live graph 'THE PORTFOLIO IS A DEFINITION': the three studies parked on archive/ (World Logos 3D, CAD to AI, MacCrystal) leave the graph too, so it draws 31 components and the counter says 31; their pages and the archive page are unchanged.", "files": ["index.html"]},
+  {"date": "2026-12-21", "project": "soft-systems", "change": "SOFT SYSTEMS: the SS01-B mesh render now sits beside the title on desktop and under it on phones (shared product-first hero); the three SS01-SS03 TECHPACK step-file blocks (Rhino board, Grasshopper canvas, step table, downloads) fold into labelled fold-outs, nothing removed.", "files": ["soft-systems/index.html"]}
 ]
