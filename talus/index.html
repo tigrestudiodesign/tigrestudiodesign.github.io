@@ -136,6 +136,11 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .btn.pri{background:#FF5A1F;border-color:#FF5A1F;color:#0B0B0C}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .fine{font:400 12px var(--font-mono);color:#8d8a84;margin-top:28px}
+.cards.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.rescard{border:2px solid var(--ink)}.rescard em{font-style:normal;font-size:10.5px;letter-spacing:.06em;color:var(--accent-text);margin-top:auto}
+.vkey{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 0}.vkey span{color:var(--ink-muted)}.vkey a{border:1px solid var(--ink);padding:5px 8px;color:inherit;text-decoration:none}.vkey a b{color:var(--accent-text)}.vkey a:hover{background:var(--ink);color:var(--paper,#F2EEE6)}
+#approach.apfold{padding-top:28px;padding-bottom:28px}
+.hbrief{padding:64px 0 72px;scroll-margin-top:70px}
+@media(max-width:900px){.cards.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 .rescard{grid-column:span 2}}
 [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}[data-r].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none}}
 @media(max-width:900px){.stage-hero .tag2{display:none}.wrap{padding:0 18px}.hero .sub,.sh,.two,.cw{grid-template-columns:1fr}.specs,.targets{grid-template-columns:repeat(3,minmax(0,1fr))}.specs div:nth-child(4),.targets div:nth-child(4){border-left:0}.cards,.rail,.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.refs,.iters,.plan{grid-template-columns:1fr}.gal figure,.gal figure.w{grid-column:span 6}.nav nav{display:none}}
@@ -207,7 +212,7 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
 <body>
 <header class="nav"><div class="wrap">
  <a class="brand" href="../"><svg width="20" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#0B0B0C"/><path d="M4 4h20v6h-7v14h-6V10H4z" fill="#FF5A1F"/></svg>Henry Ortega</a>
- <nav aria-label="Sections"><a href="hp03/" style="color:#C2410C">HP-03 final →</a><a href="techpack/">Tech pack</a><a href="#builds">LAB-03</a><a href="#films">Films</a><a href="#brief">Brief</a><a href="#approach">Approach</a><a href="#ride">Running geometry</a><a href="#last">Last</a><a href="#upper">Upper</a><a href="#cmf">CMF</a><a href="#traction">Traction</a><a href="#tested">Tested</a><a href="#spin">360°</a><a href="#model3d">Build-up</a><a href="#rhino">Rhino</a><a href="#dev">Development</a><a href="#iter">Iterations</a></nav>
+ <nav aria-label="Sections"><a href="hp03/" style="color:#C2410C">HP-03 final →</a><a href="techpack/">Tech pack</a><a href="#brief">Brief</a><a href="#approach">Approach</a><a href="#builds">LAB-03</a><a href="#films">Films</a><a href="#ride">Running geometry</a><a href="#last">Last</a><a href="#upper">Upper</a><a href="#cmf">CMF</a><a href="#traction">Traction</a><a href="#tested">Tested</a><a href="#spin">360°</a><a href="#model3d">Build-up</a><a href="#rhino">Rhino</a><a href="#dev">Development</a><a href="#iter">Iterations</a></nav>
  <button class="tog" id="tog" type="button">Paper / Ink</button>
 </div></header>
 <main>
@@ -218,8 +223,9 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
   <h1>TALUS<em>.</em></h1>
   <div class="sub">
    <div class="subtx">
-   <p class="lede"><b>HP-01 · a women's trail runner for wet rock.</b> Talus is the broken rock under a cliff: wet, loose, technical. I designed TALUS the way I'd develop it inside a brand: start from a women's last, set the running geometry, cut the upper into pieces a factory can actually cut, then plan the tooling. Then I pushed it: LAB-03 keeps the same last and bite line, and swaps the foam for a 3D-printed lattice tuned by an optimiser.</p>
+   <p class="lede"><b>A women's trail runner for wet rock.</b> Talus is the broken rock under a cliff: wet, loose, technical. I designed TALUS the way I'd develop it inside a brand: start from a women's last, set the running geometry, cut the upper into pieces a factory can actually cut, then plan the tooling. Then I pushed it: LAB-03 keeps the same last and bite line, and swaps the foam for a 3D-printed lattice tuned by an optimiser.</p>
    <p class="muted" style="font-size:15px">Built in code from one parametric model (Python + Blender), checked like a tech pack. The speed language is studied from Brooks' current trail and road shoes: a curved-plate trail racer, a segmented outsole and a sculpted rocker.</p>
+   <p class="vkey mono"><span>Versions</span><a href="#builds"><b>HP-01 v9</b> foam, ready to tool</a><a href="#builds"><b>HP-01 LAB-03</b> printed lattice · shown here</a><a href="hp03/"><b>HP-03</b> final concept</a></p>
    </div>
    <figure class="stage-hero hshoe"><img src="img/lab_rock.webp" alt="TALUS HP-01 LAB-03 on wet basalt in Pacific Northwest mist: ember diamond-knit upper, black TPU cable fans, heel clip and toe cap, on an ivory 3D-printed gyroid lattice midsole" width="2400" height="1500" fetchpriority="high"><span class="mono tag">FIG 01 · LAB-03 · GYROID LATTICE + FLOW KNIT · BLENDER CYCLES</span><span class="mono tag2">WET BASALT · W8 · 253 MM</span></figure>
   </div>
@@ -234,11 +240,48 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
    <div><b id="nLugs">69</b><span>Y-lugs, 3 segments</span></div>
   </div>
   <p class="disc">Unofficial portfolio concept. Not affiliated with or endorsed by Brooks Running. Product names are referenced only to describe design language.</p>
+ <div id="brief" class="hbrief">
+ <div class="sh"><div><span class="mono">01 · Brief</span><h2>Wet rock,<br>the long way round</h2></div>
+  <p>A brief I wrote for Brooks' Advanced R&amp;D space: a women's trail runner for long, wet miles in the Pacific Northwest (basalt, roots, moss and mud) that grips like a trail shoe, rides like a road shoe and looks fast standing still.</p></div>
+ <div class="cards c5">
+  <div class="card" data-r><span class="mono">Who · athlete</span><h3>The all-year runner</h3><p>40–60 km a week, half on trail, straight through the wet season. Road comfort is her baseline; she reaches for a trail shoe only when it's wet and technical.</p></div>
+  <div class="card" data-r><span class="mono">Insight</span><h3>Grip fails where she loads</h3><p>On wet rock, slips start at the edges and at toe-off, the places a runner loads hardest. Most outsoles spread the same lug everywhere.</p></div>
+  <div class="card" data-r><span class="mono">Problem</span><h3>Grip or ride, pick one</h3><p>Trail shoes that grip feel heavy and flat; road-feel trail shoes slide on basalt. Women's trail shoes are still often graded from a men's last.</p></div>
+  <div class="card" data-r><span class="mono">Decision</span><h3>Built on her last</h3><p>A women's-last runner with a rocker for momentum, traction placed by a stride-pressure field, and a bottom unit designed to be tooled without drama.</p></div>
+  <div class="card rescard" data-r><span class="mono">Result · as modelled</span><h3>Same last, printed ride</h3><p>LAB-03: a 165 g gyroid lattice with 99 % of the midsole in the comfort band after 60 optimiser generations. HP-03: 34/26 mm stack, 319 g (target ≤255 g).</p><em class="mono">Modelled, not built or tested · test plan in 10</em></div>
+ </div>
+ <div class="targets" data-r>
+  <div><b>≤255 g</b><span>Weight · W8 (target)</span></div><div><b>≥0.55</b><span>Wet COF on slate (target)</span></div><div><b>36/30</b><span>Stack heel / fore</span></div><div><b>6 mm</b><span>Drop</span></div><div><b>21 mm</b><span>Toe spring</span></div><div><b>&lt;1 day</b><span>Data → new geometry</span></div>
+ </div>
+ <p class="disc" style="padding-bottom:0">Targets are proposals for a concept, to be validated in the test plan (section 08).</p>
+ </div>
  </div>
 </section>
 
+
+<section id="approach" class="apfold"><div class="wrap">
+ <details class="ridex"><summary class="mono">02 · How I approach it · design and development, together</summary>
+
+ <div class="sh"><div><span class="mono">02 · How I approach it</span><h2>Design and<br>development, together</h2></div>
+  <p>Sixteen years in Nike footwear taught me that a concept is only as good as its last, its pattern and its tooling. So I design in the order a factory builds, and I let each step constrain the next.</p></div>
+ <div class="rail">
+  <div><span class="n">01</span><b>Research</b><p>Read the brand: how its speed shoes look, ride and are built. Read the runner and the ground.</p></div>
+  <div><span class="n">02</span><b>Last</b><p>Women's W8 last first: stick length, ball width and girth, heel spring, toe spring.</p></div>
+  <div><span class="n">03</span><b>Running geometry</b><p>Stack, drop, heel bevel and rocker apex, set as numbers before any styling.</p></div>
+  <div><span class="n">04</span><b>Upper pattern</b><p>Pieces with rounded corners and stitch margins, offset from the bite line.</p></div>
+  <div><span class="n">05</span><b>CMF + traction</b><p>Materials chosen for the job; lugs placed by load, segmented for flex.</p></div>
+  <div><span class="n">06</span><b>Tooling + test</b><p>Parting line on the bite line, draft, foam scaling, a proto plan and a test plan.</p></div>
+ </div>
+ <div class="refs">
+  <div class="card"><span class="mono">Reference · trail speed</span><b>Curved plate, segmented rubber</b><p>Brooks' Catamount 4 pairs a curved SkyVault plate with a slim single-layer TPEE mesh upper and an outsole split into three rubber segments. TALUS takes the lean upper and the segmentation.</p></div>
+  <div class="card"><span class="mono">Reference · road rocker</span><b>Sculpted bevel + toe spring</b><p>The Glycerin Max's GlideRoll Rocker uses a sculpted heel bevel and toe spring for easy heel-to-toe transitions. TALUS sets its own: 12 mm bevel, apex at 60%, 21 mm toe spring.</p></div>
+  <div class="card"><span class="mono">Principle · factory reality</span><b>Every corner is round</b><p>A pattern piece with a sharp corner can't be cut, skived or stitched cleanly. Every TALUS piece is filleted, stitched 1.8 mm in from its edge, and follows the bite line.</p></div>
+ </div>
+ </details>
+</div></section>
+
 <section id="builds"><div class="wrap">
- <div class="sh"><div><span class="mono">00 · Two builds</span><h2>One last,<br>two midsoles</h2></div>
+ <div class="sh"><div><span class="mono">01b · Two builds</span><h2>One last,<br>two midsoles</h2></div>
   <p>Same women's W8 last, same bite line, same 69 Y-lugs. <b>v9</b> is the build a factory could tool today: compression-moulded foam and one TPU rand. <b>LAB-03</b> is the computational build: a printed gyroid whose walls follow her stride pressure, a knit grown from the last, and a cable cage that pulls the foot onto the platform where it loads.</p></div>
  <div class="gal">
   <figure class="w" data-r><img src="img/basalt_lateral.webp" alt="TALUS v9 lateral: grey engineered mesh, black TPU rand, sage foam midsole" loading="lazy"><figcaption>v9 · Foam + rand · ready to tool</figcaption></figure>
@@ -256,7 +299,7 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
 </div></section>
 
 <section id="films"><div class="wrap">
- <div class="sh"><div><span class="mono">00b · Films</span><h2>Watch the<br>data move</h2></div>
+ <div class="sh"><div><span class="mono">01c · Films</span><h2>Watch the<br>data move</h2></div>
   <p>Three loops made straight from the analysis model, no renders and no generated imagery. Left: her pressure rolling from heel strike to toe-off with the ground-force curve. Right: the optimiser's sixty generations, the lattice evening out until 99 % of the midsole sits in the comfort band.</p></div>
  <figure data-r style="margin:0 0 14px;background:#000;position:relative"><video src="film/glow.mp4" poster="film/glow.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="1000" style="width:100%;height:auto;display:block" aria-label="Film: TALUS plantar pressure glowing on black, rolling heel to toe with live peak and load-centre labels"></video></figure>
  <div class="gal">
@@ -265,38 +308,7 @@ nav[aria-label="Sections"] a[href$="hp03/"]{color:#8F2C08!important}
  </div>
 </div></section>
 
-<section id="brief"><div class="wrap">
- <div class="sh"><div><span class="mono">01 · Brief</span><h2>Wet rock,<br>the long way round</h2></div>
-  <p>A brief I wrote for Brooks' Advanced R&amp;D space: a women's trail runner for long, wet miles in the Pacific Northwest (basalt, roots, moss and mud) that grips like a trail shoe, rides like a road shoe and looks fast standing still.</p></div>
- <div class="cards">
-  <div class="card" data-r><span class="mono">Athlete</span><h3>The all-year runner</h3><p>40–60 km a week, half on trail, straight through the wet season. Road comfort is her baseline; she reaches for a trail shoe only when it's wet and technical.</p></div>
-  <div class="card" data-r><span class="mono">Insight</span><h3>Grip fails where she loads</h3><p>On wet rock, slips start at the edges and at toe-off, the places a runner loads hardest. Most outsoles spread the same lug everywhere.</p></div>
-  <div class="card" data-r><span class="mono">Problem</span><h3>Grip or ride, pick one</h3><p>Trail shoes that grip feel heavy and flat; road-feel trail shoes slide on basalt. Women's trail shoes are still often graded from a men's last.</p></div>
-  <div class="card" data-r><span class="mono">Opportunity</span><h3>Built on her last</h3><p>A women's-last runner with a rocker for momentum, traction placed by a stride-pressure field, and a bottom unit designed to be tooled without drama.</p></div>
- </div>
- <div class="targets" data-r>
-  <div><b>≤255 g</b><span>Weight · W8 (target)</span></div><div><b>≥0.55</b><span>Wet COF on slate (target)</span></div><div><b>36/30</b><span>Stack heel / fore</span></div><div><b>6 mm</b><span>Drop</span></div><div><b>21 mm</b><span>Toe spring</span></div><div><b>&lt;1 day</b><span>Data → new geometry</span></div>
- </div>
- <p class="disc" style="padding-bottom:0">Targets are proposals for a concept, to be validated in the test plan (section 08).</p>
-</div></section>
 
-<section id="approach"><div class="wrap">
- <div class="sh"><div><span class="mono">02 · How I approach it</span><h2>Design and<br>development, together</h2></div>
-  <p>Sixteen years in Nike footwear taught me that a concept is only as good as its last, its pattern and its tooling. So I design in the order a factory builds, and I let each step constrain the next.</p></div>
- <div class="rail" data-r>
-  <div><span class="n">01</span><b>Research</b><p>Read the brand: how its speed shoes look, ride and are built. Read the runner and the ground.</p></div>
-  <div><span class="n">02</span><b>Last</b><p>Women's W8 last first: stick length, ball width and girth, heel spring, toe spring.</p></div>
-  <div><span class="n">03</span><b>Running geometry</b><p>Stack, drop, heel bevel and rocker apex, set as numbers before any styling.</p></div>
-  <div><span class="n">04</span><b>Upper pattern</b><p>Pieces with rounded corners and stitch margins, offset from the bite line.</p></div>
-  <div><span class="n">05</span><b>CMF + traction</b><p>Materials chosen for the job; lugs placed by load, segmented for flex.</p></div>
-  <div><span class="n">06</span><b>Tooling + test</b><p>Parting line on the bite line, draft, foam scaling, a proto plan and a test plan.</p></div>
- </div>
- <div class="refs">
-  <div class="card" data-r><span class="mono">Reference · trail speed</span><b>Curved plate, segmented rubber</b><p>Brooks' Catamount 4 pairs a curved SkyVault plate with a slim single-layer TPEE mesh upper and an outsole split into three rubber segments. TALUS takes the lean upper and the segmentation.</p></div>
-  <div class="card" data-r><span class="mono">Reference · road rocker</span><b>Sculpted bevel + toe spring</b><p>The Glycerin Max's GlideRoll Rocker uses a sculpted heel bevel and toe spring for easy heel-to-toe transitions. TALUS sets its own: 12 mm bevel, apex at 60%, 21 mm toe spring.</p></div>
-  <div class="card" data-r><span class="mono">Principle · factory reality</span><b>Every corner is round</b><p>A pattern piece with a sharp corner can't be cut, skived or stitched cleanly. Every TALUS piece is filleted, stitched 1.8 mm in from its edge, and follows the bite line.</p></div>
- </div>
-</div></section>
 
 <section id="ride"><div class="wrap">
  <div class="sh"><div><span class="mono">03 · Running geometry</span><h2>Built to roll</h2></div>
