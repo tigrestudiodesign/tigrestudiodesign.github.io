@@ -1429,5 +1429,17 @@
       "ohm/index.html",
       "data/improve-log.json"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "project": "archive",
+    "change": "New STUDY ARCHIVE page (archive/, live Tigre Field header, light and dark) holds World Logos 3D, CAD to AI and MacCrystal, each linking to its unchanged page. They leave the homepage work list and the full portfolio's selected work; the homepage work section and footer link to the archive, and the full portfolio's archive list gains a link to it. Nothing removed.",
+    "files": [
+      "archive/index.html",
+      "index.html",
+      "full/index.html",
+      "sitemap.xml",
+      "data/improve-log.json"
+    ]
   }
 ]

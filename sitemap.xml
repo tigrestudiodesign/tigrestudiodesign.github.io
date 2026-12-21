@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tigrestudio.co/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tigrestudio.co/archive/</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
   <url><loc>https://tigrestudio.co/attractor-systems/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://tigrestudio.co/brick/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://tigrestudio.co/brick/vol-01/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
