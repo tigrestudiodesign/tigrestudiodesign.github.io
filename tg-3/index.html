@@ -143,6 +143,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
  .mk table.tbl tr{border-bottom:1px solid var(--line);padding:9px 0}.mk table.tbl th,.mk table.tbl td{border:0;padding:3px 0}
  .mk .cmfwide{overflow:visible}.mk .cmfwide table{min-width:0}.mk table.tbl th,.mk table.tbl td{white-space:normal}.mk table.tbl th{padding-bottom:4px}.mk table.tbl td{font-size:13.5px;line-height:1.4}.mk table.tbl td::before{content:attr(data-l) " ";font:700 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
  .xv-k{grid-template-columns:1fr 1fr}.xv-k small{display:none}.xv-k button{padding:10px}.tp-tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-tb>div{padding:7px 9px}.tp-tb b{font-size:11.5px;white-space:normal;overflow-wrap:anywhere}.tp-spec{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-spec>div{padding:9px 8px}.tp-spec b{font-size:19px}.mk-t>p.mono br{display:none}.mk-t>p.mono span::before{content:" · "}.xv-k span{font-size:16px}.mk-t ol{font-size:14px}}
+.cs60{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:0}
+.cs60>div{background:var(--card);padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.cs60 span.mono{font-weight:700;letter-spacing:.16em;color:var(--hot-ink)}
+.cs60 h3{font-size:clamp(20px,1.7vw,26px);line-height:1}
+.cs60 p{font-size:14.5px;line-height:1.45}
+.cs60 em{font:700 11px/1.4 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);margin-top:auto;padding-top:4px}
+.herofig.has60 figcaption{border-bottom:0}
+.hero{padding-top:clamp(40px,4.5vw,64px)}.hero .facts{margin-top:28px}.herofig.has60{margin-top:20px}
+@media(max-width:900px){.cs60{grid-template-columns:minmax(0,1fr)}.cs60>div{padding:13px 15px 14px;gap:5px}.cs60 p{font-size:14px}}
 </style>
 <meta name="tl-film" content="img/film.mp4|img/film.jpg|Clay to product to finish">
 <meta name="tl-mood" content="../img/mood/loop/tg3.mp4|Grip without crushing.|Mood · soft gripper||../img/mood/tg3.webp">
@@ -161,7 +170,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
  <h1 style="margin-top:14px">TG-3 · HANDS FOR A <em>HUMANOID</em></h1>
  <p class="cap">An open humanoid model ended at a bare wrist. So it got hands: a three-finger industrial gripper designed from the flange up, sized to the robot, and dressed in three finishes.</p>
  <dl class="facts mono"><div><dt>Role</dt><dd>Gripper design, wrist interface, CMF, renders</dd></div><div><dt>Base robot</dt><dd>Asimov 1 · NVIDIA SimReady</dd></div><div><dt>Tools</dt><dd>Blender · Python · OpenUSD</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
- <figure class="fig herofig"><img src="img/hero.webp" width="1920" height="1200" alt="Close-up of the Asimov 1 humanoid's left arm ending in the TG-3 gripper: amber quick-change plate, graphite body with a ribbed heat-sink and an amber status light, two fingers facing one, black ribbed silicone pads, against an amber wall" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · Blender Cycles</figcaption></figure>
+ <figure class="fig herofig has60"><img src="img/hero.webp" width="1920" height="1200" alt="Close-up of the Asimov 1 humanoid's left arm ending in the TG-3 gripper: amber quick-change plate, graphite body with a ribbed heat-sink and an amber status light, two fingers facing one, black ribbed silicone pads, against an amber wall" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · Blender Cycles</figcaption></figure>
+ <div class="cs60" role="list" aria-label="The case in 60 seconds">
+  <div role="listitem"><span class="mono">WHO</span><h3>THE PEOPLE WHO FIT IT</h3><p>Integrators and technicians who fit, swap and service hands on an open humanoid, in a lab, a showroom or on a warehouse night shift.</p></div>
+  <div role="listitem"><span class="mono">PROBLEM</span><h3>A WRIST, NO HAND</h3><p>The open SimReady humanoid (26 bodies, 35 kg, 1.25 m) ends at a plain &Oslash; 38 mm wrist, and in its zero pose that wrist rests on the thigh.</p></div>
+  <div role="listitem"><span class="mono">DECISION</span><h3>A REAL FOUR-BAR</h3><p>Each finger is a parallelogram four-bar, so the pads close flat; one angle drives all three. Covers carry the colour, the mechanism stays dark, the accent marks where it comes apart.</p></div>
+  <div role="listitem"><span class="mono">RESULT</span><h3>A DIGITAL STUDY, ONE MODEL</h3><p>One Python-built model drives every render, the live 25-joint viewer, three finishes and a make plan at 1,000 and 20,000 units.</p><em>Digital study &middot; nothing built or tested</em></div>
+ </div>
 </div></section>
 
 <section id="sim" class="band"><div class="wrap">
@@ -186,10 +201,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 <div class="tp-spec" style="--n:4;margin:0 0 28px"><div><small>Rigid bodies</small><b>26</b></div><div><small>Mass</small><b>35 kg</b></div><div><small>Height</small><b>1.25 m</b></div><div><small>Wrist</small><b>Ø 38 mm</b></div></div>
 
  <div class="sh"><p class="num">01 / Problem</p><div><h2 class="rv">A ROBOT WITH NO HANDS</h2><p class="lead rv">The SimReady model is built for simulation: <b>26 rigid bodies, 35 kg, 1.25 m</b>, and every arm ends at a plain wrist flange. Before a gripper could go on, the arm had to be posed: in its zero pose the wrist sits right on top of the thigh.</p></div></div>
- <div class="cols rv" style="grid-template-columns:minmax(0,1fr);max-width:72ch">
+ <details class="fo"><summary>The coupling, the pose, the borrowed marks and the whole robot · 3 notes + FIG 1.1</summary><div class="cols">
   <div><b class="k">The interface</b><h3>A REAL COUPLING</h3><p>The wrist ends in a plain Ø 38 mm cylinder. A split adapter clamps onto it, four M3 screws pull it down, and a knurled ring locks the amber quick-change plate to its flange. Two amber marks line up when it is closed, and the cable feeds in beside it. The gripper sits dead on the wrist axis.</p></div>
- </div>
- <details class="fo"><summary>The pose, the borrowed marks and the whole robot · 2 notes + FIG 1.1</summary><div class="cols">
   <div><b class="k">The pose</b><h3>ELBOW AT 38°</h3><p>Arms hang straight down into the hips in the default pose. The forearm, wrist roll and gripper rotate together about the elbow disc, so the fingers clear the legs and land where work happens: in front of the body.</p></div>
   <div><b class="k">The rule</b><h3>NO BORROWED MARKS</h3><p>The maker's logo is cut into the chest plate. It is covered with a blank plate shrink-fitted to the curve; the original mesh is left untouched. The gripper carries no brand at all, only a status light.</p></div>
  </div><figure class="fig" style="margin-top:24px"><img src="img/full_graphite.webp" width="1920" height="1200" alt="The full Asimov 1 humanoid standing in a dark studio in front of an amber disc, elbows bent forward, a TG-3 gripper on each wrist" loading="lazy"><figcaption><b>FIG 1.1</b>Asimov 1 with a TG-3 on each wrist · Graphite / Amber</figcaption></figure></details>
@@ -244,7 +257,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 
 <section id="process" class="band"><div class="wrap">
 <div class="tp-tb"><div class="sn"><small>Sheet</small><b>04 / 05</b></div><div><small>View</small><b>Process</b></div><div><small>Method</small><b>Python in Blender</b></div><div><small>Check</small><b>Clay → colour</b></div><div><small>Out</small><b>GLB + joints.json</b></div><div><small>Rev</small><b>TG-3 · v3</b></div></div>
-<div class="tp-node" style="--n:6;margin-bottom:28px">
+
+ <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part has real dimensions and mounts on the measured flange. Shape and the four-bar are checked in clay first; the colour render is the same file, same pose, same angle.</p></div></div>
+ <details class="fo"><summary>Six steps, clay, colour and viewport · 3 figures</summary>
+<div class="tp-node" style="--n:6;margin:0 0 22px">
  <div><i data-tp-icon="data"></i><b>01 Read</b>Asimov 1 USD: 25 joints, wrist Ø 38 mm</div>
  <div><i data-tp-icon="joint"></i><b>02 Pose</b>Elbow 38°, so the fingers clear the legs</div>
  <div><i data-tp-icon="script"></i><b>03 Script</b>Every gripper part in Python, real mm</div>
@@ -252,9 +268,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
  <div><i data-tp-icon="swatch"></i><b>05 CMF</b>Three finishes, CIELAB spec</div>
  <div><i data-tp-icon="web"></i><b>06 Web</b>GLB + joints.json drive the live viewer</div>
 </div>
-
- <div class="sh"><p class="num">03 / Process</p><div><h2 class="rv">CLAY FIRST, THEN COLOUR</h2><p class="lead rv">The gripper is a Python script in Blender: every part has real dimensions and mounts on the measured flange. Shape and the four-bar are checked in clay first; the colour render is the same file, same pose, same angle.</p></div></div>
- <details class="fo"><summary>Clay, colour and viewport · 3 figures</summary>
  <div class="pair">
   <figure class="fig"><img src="img/tg_clay.webp" width="1920" height="1200" alt="TG-3 gripper in plain grey clay on a plinth" loading="lazy"><figcaption><b>01</b>Clay: proportion, link lengths, pad position</figcaption></figure>
   <figure class="fig"><img src="img/tg_product.webp" width="1920" height="1200" alt="TG-3 gripper in graphite and amber on a plinth" loading="lazy"><figcaption><b>02</b>Colour: graphite body, amber interface, black silicone</figcaption></figure>
