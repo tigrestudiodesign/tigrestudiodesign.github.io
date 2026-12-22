@@ -1,0 +1,2956 @@
+{
+ "last_node_id": 58,
+ "last_link_id": 92,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      9,
+      20,
+      31,
+      42,
+      53,
+      64,
+      75,
+      86
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "flux1-dev-kontext_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Flux Kontext"
+  },
+  {
+   "id": 2,
+   "type": "DualCLIPLoader",
+   "pos": [
+    0,
+    180
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      5,
+      16,
+      27,
+      38,
+      49,
+      60,
+      71,
+      82
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "DualCLIPLoader"
+   },
+   "widgets_values": [
+    "clip_l_from_fluxdev.safetensors",
+    "t5xxl_fp8_from_fluxdev.safetensors",
+    "flux",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    360
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      3,
+      14,
+      25,
+      36,
+      47,
+      58,
+      69,
+      80,
+      91
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "ae_from_fluxdev.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "IRBIS_kontext_source.png",
+    "image"
+   ],
+   "title": "IRBIS render"
+  },
+  {
+   "id": 5,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    360,
+    500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale"
+   }
+  },
+  {
+   "id": 6,
+   "type": "VAEEncode",
+   "pos": [
+    700,
+    500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      7,
+      12,
+      18,
+      23,
+      29,
+      34,
+      40,
+      45,
+      51,
+      56,
+      62,
+      67,
+      73,
+      78,
+      84,
+      89
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 10,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      4,
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the shoe colorway to a premium all-black leather upper with matte black sole and small gold metal eyelets. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "01_BLACK_GOLD"
+  },
+  {
+   "id": 11,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 12,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 9,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1500,
+    -200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   }
+  },
+  {
+   "id": 13,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 9
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 10
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    777,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 14,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 13
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 15,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 15
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/01_BLACK_GOLD"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the upper material to a bright red engineered knit with a clean white sole. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "02_RED_KNIT"
+  },
+  {
+   "id": 17,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 18,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 19,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 20
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 21
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 22
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    788,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 20,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 21,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    300
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 26
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/02_RED_KNIT"
+   ]
+  },
+  {
+   "id": 22,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the upper to light grey suede and make the sole translucent ice-blue rubber. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "03_ICE_SUEDE"
+  },
+  {
+   "id": 23,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 28
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 24,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 25,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 31
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 32
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 33
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    799,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 26,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 35
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 27,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 37
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/03_ICE_SUEDE"
+   ]
+  },
+  {
+   "id": 28,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    900
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 38
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the upper to olive green waxed canvas with a brown gum rubber sole. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "04_OLIVE_GUM"
+  },
+  {
+   "id": 29,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    900
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 39
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 30,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    900
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      43
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 31,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    900
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 42
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 43
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 44
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    810,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 32,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    900
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 46
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      48
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 33,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    900
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 48
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/04_OLIVE_GUM"
+   ]
+  },
+  {
+   "id": 34,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    1200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the upper to metallic silver chrome with neon yellow accents on the collar and laces. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "05_CHROME_VOLT"
+  },
+  {
+   "id": 35,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    1200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 50
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 51
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 36,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    1200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 52
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      54
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 37,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    1200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 53
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 54
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 55
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    821,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 38,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    1200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 57
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 58
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      59
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 39,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    1200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 59
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/05_CHROME_VOLT"
+   ]
+  },
+  {
+   "id": 40,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    1500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 60
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the materials to natural cork on the toe and heel and warm grey wool felt on the upper, with a cream sole. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "06_CORK_FELT"
+  },
+  {
+   "id": 41,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    1500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 61
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 62
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 42,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    1500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 63
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      65
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 43,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    1500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 64
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 65
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 66
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 67
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      68
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    832,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 44,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    1500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 68
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 69
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      70
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 45,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    1500
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 70
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/06_CORK_FELT"
+   ]
+  },
+  {
+   "id": 46,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    1800
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 71
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      72
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the colorway to yellow, blue and red inspired by the Colombian flag, with yellow upper, blue heel and red laces. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "07_COLOMBIA"
+  },
+  {
+   "id": 47,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    1800
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 72
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 73
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      74
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 48,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    1800
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 74
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      76
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 49,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    1800
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 75
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 76
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 77
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 78
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    843,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 50,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    1800
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 79
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 80
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      81
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 51,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    1800
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 81
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/07_COLOMBIA"
+   ]
+  },
+  {
+   "id": 52,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1050,
+    2100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 82
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      83
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change the upper to hot orange with subtle black tiger stripe embossing and a black sole. Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting."
+   ],
+   "title": "08_TIGRE_ORANGE"
+  },
+  {
+   "id": 53,
+   "type": "ReferenceLatent",
+   "pos": [
+    1500,
+    2100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 83
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 84
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      85
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 54,
+   "type": "FluxGuidance",
+   "pos": [
+    1800,
+    2100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 85
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      87
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 55,
+   "type": "KSampler",
+   "pos": [
+    2100,
+    2100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 86
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 87
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 88
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 89
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      90
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    854,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 56,
+   "type": "VAEDecode",
+   "pos": [
+    2450,
+    2100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 90
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 91
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      92
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 57,
+   "type": "SaveImage",
+   "pos": [
+    2700,
+    2100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 92
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "KONTEXT_IRBIS/08_TIGRE_ORANGE"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   6,
+   1,
+   "VAE"
+  ],
+  [
+   4,
+   10,
+   0,
+   9,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   5,
+   2,
+   0,
+   10,
+   0,
+   "CLIP"
+  ],
+  [
+   6,
+   10,
+   0,
+   11,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   6,
+   0,
+   11,
+   1,
+   "LATENT"
+  ],
+  [
+   8,
+   11,
+   0,
+   12,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   1,
+   0,
+   13,
+   0,
+   "MODEL"
+  ],
+  [
+   10,
+   12,
+   0,
+   13,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   9,
+   0,
+   13,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   6,
+   0,
+   13,
+   3,
+   "LATENT"
+  ],
+  [
+   13,
+   13,
+   0,
+   14,
+   0,
+   "LATENT"
+  ],
+  [
+   14,
+   3,
+   0,
+   14,
+   1,
+   "VAE"
+  ],
+  [
+   15,
+   14,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   2,
+   0,
+   16,
+   0,
+   "CLIP"
+  ],
+  [
+   17,
+   16,
+   0,
+   17,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   6,
+   0,
+   17,
+   1,
+   "LATENT"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   20,
+   1,
+   0,
+   19,
+   0,
+   "MODEL"
+  ],
+  [
+   21,
+   18,
+   0,
+   19,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   22,
+   9,
+   0,
+   19,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   23,
+   6,
+   0,
+   19,
+   3,
+   "LATENT"
+  ],
+  [
+   24,
+   19,
+   0,
+   20,
+   0,
+   "LATENT"
+  ],
+  [
+   25,
+   3,
+   0,
+   20,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   20,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ],
+  [
+   27,
+   2,
+   0,
+   22,
+   0,
+   "CLIP"
+  ],
+  [
+   28,
+   22,
+   0,
+   23,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   29,
+   6,
+   0,
+   23,
+   1,
+   "LATENT"
+  ],
+  [
+   30,
+   23,
+   0,
+   24,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   31,
+   1,
+   0,
+   25,
+   0,
+   "MODEL"
+  ],
+  [
+   32,
+   24,
+   0,
+   25,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   33,
+   9,
+   0,
+   25,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   34,
+   6,
+   0,
+   25,
+   3,
+   "LATENT"
+  ],
+  [
+   35,
+   25,
+   0,
+   26,
+   0,
+   "LATENT"
+  ],
+  [
+   36,
+   3,
+   0,
+   26,
+   1,
+   "VAE"
+  ],
+  [
+   37,
+   26,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   38,
+   2,
+   0,
+   28,
+   0,
+   "CLIP"
+  ],
+  [
+   39,
+   28,
+   0,
+   29,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   40,
+   6,
+   0,
+   29,
+   1,
+   "LATENT"
+  ],
+  [
+   41,
+   29,
+   0,
+   30,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   42,
+   1,
+   0,
+   31,
+   0,
+   "MODEL"
+  ],
+  [
+   43,
+   30,
+   0,
+   31,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   44,
+   9,
+   0,
+   31,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   45,
+   6,
+   0,
+   31,
+   3,
+   "LATENT"
+  ],
+  [
+   46,
+   31,
+   0,
+   32,
+   0,
+   "LATENT"
+  ],
+  [
+   47,
+   3,
+   0,
+   32,
+   1,
+   "VAE"
+  ],
+  [
+   48,
+   32,
+   0,
+   33,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   2,
+   0,
+   34,
+   0,
+   "CLIP"
+  ],
+  [
+   50,
+   34,
+   0,
+   35,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   51,
+   6,
+   0,
+   35,
+   1,
+   "LATENT"
+  ],
+  [
+   52,
+   35,
+   0,
+   36,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   1,
+   0,
+   37,
+   0,
+   "MODEL"
+  ],
+  [
+   54,
+   36,
+   0,
+   37,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   55,
+   9,
+   0,
+   37,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   56,
+   6,
+   0,
+   37,
+   3,
+   "LATENT"
+  ],
+  [
+   57,
+   37,
+   0,
+   38,
+   0,
+   "LATENT"
+  ],
+  [
+   58,
+   3,
+   0,
+   38,
+   1,
+   "VAE"
+  ],
+  [
+   59,
+   38,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   60,
+   2,
+   0,
+   40,
+   0,
+   "CLIP"
+  ],
+  [
+   61,
+   40,
+   0,
+   41,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   62,
+   6,
+   0,
+   41,
+   1,
+   "LATENT"
+  ],
+  [
+   63,
+   41,
+   0,
+   42,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   64,
+   1,
+   0,
+   43,
+   0,
+   "MODEL"
+  ],
+  [
+   65,
+   42,
+   0,
+   43,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   66,
+   9,
+   0,
+   43,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   67,
+   6,
+   0,
+   43,
+   3,
+   "LATENT"
+  ],
+  [
+   68,
+   43,
+   0,
+   44,
+   0,
+   "LATENT"
+  ],
+  [
+   69,
+   3,
+   0,
+   44,
+   1,
+   "VAE"
+  ],
+  [
+   70,
+   44,
+   0,
+   45,
+   0,
+   "IMAGE"
+  ],
+  [
+   71,
+   2,
+   0,
+   46,
+   0,
+   "CLIP"
+  ],
+  [
+   72,
+   46,
+   0,
+   47,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   73,
+   6,
+   0,
+   47,
+   1,
+   "LATENT"
+  ],
+  [
+   74,
+   47,
+   0,
+   48,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   75,
+   1,
+   0,
+   49,
+   0,
+   "MODEL"
+  ],
+  [
+   76,
+   48,
+   0,
+   49,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   77,
+   9,
+   0,
+   49,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   78,
+   6,
+   0,
+   49,
+   3,
+   "LATENT"
+  ],
+  [
+   79,
+   49,
+   0,
+   50,
+   0,
+   "LATENT"
+  ],
+  [
+   80,
+   3,
+   0,
+   50,
+   1,
+   "VAE"
+  ],
+  [
+   81,
+   50,
+   0,
+   51,
+   0,
+   "IMAGE"
+  ],
+  [
+   82,
+   2,
+   0,
+   52,
+   0,
+   "CLIP"
+  ],
+  [
+   83,
+   52,
+   0,
+   53,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   84,
+   6,
+   0,
+   53,
+   1,
+   "LATENT"
+  ],
+  [
+   85,
+   53,
+   0,
+   54,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   86,
+   1,
+   0,
+   55,
+   0,
+   "MODEL"
+  ],
+  [
+   87,
+   54,
+   0,
+   55,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   88,
+   9,
+   0,
+   55,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   89,
+   6,
+   0,
+   55,
+   3,
+   "LATENT"
+  ],
+  [
+   90,
+   55,
+   0,
+   56,
+   0,
+   "LATENT"
+  ],
+  [
+   91,
+   3,
+   0,
+   56,
+   1,
+   "VAE"
+  ],
+  [
+   92,
+   56,
+   0,
+   57,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

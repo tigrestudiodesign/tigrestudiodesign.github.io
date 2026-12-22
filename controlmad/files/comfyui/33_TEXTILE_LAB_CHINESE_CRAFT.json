@@ -1,0 +1,3537 @@
+{
+ "last_node_id": 110,
+ "last_link_id": 183,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      11,
+      20,
+      29,
+      38,
+      47,
+      56,
+      65,
+      74,
+      83,
+      92,
+      101,
+      110
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "flux1-dev-fp8.safetensors"
+   ],
+   "title": "Load Flux (class setup)"
+  },
+  {
+   "id": 2,
+   "type": "LoraLoader",
+   "pos": [
+    0,
+    200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6,
+      15,
+      24,
+      33,
+      42,
+      51,
+      60,
+      69,
+      78,
+      87,
+      96,
+      105
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3,
+      4,
+      13,
+      22,
+      31,
+      40,
+      49,
+      58,
+      67,
+      76,
+      85,
+      94,
+      103
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "widgets_values": [
+    "flux-arch-realism-lora_v2.safetensors",
+    0.0,
+    0.0
+   ],
+   "title": "Arch Realism LoRA"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    400
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8,
+      17,
+      26,
+      35,
+      44,
+      53,
+      62,
+      71,
+      80,
+      89,
+      98,
+      107
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Empty negative (Flux)"
+  },
+  {
+   "id": 4,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    0,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63,
+      72,
+      81,
+      90,
+      99,
+      108
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Hand embroidered silk satin stitch on deep indigo silk: two koi fish swimming among water ripples, long and short shading stitches in orange, gold and white silk floss, glossy thread sheen. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "01_SILK_SATIN_KOI"
+  },
+  {
+   "id": 11,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1200,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 14,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/01_SILK_SATIN_KOI"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Traditional Chinese auspicious cloud motifs worked in gold metallic thread couching on crimson silk, the gold cords held down by tiny red stitches, raised padded areas. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "02_GOLD_COUCHING_CLOUDS"
+  },
+  {
+   "id": 16,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 17,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 16
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1261,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 18,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 19
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 19,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 21
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/02_GOLD_COUCHING_CLOUDS"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Raised padded embroidery of large peony flowers in blush pink and ivory silk on black satin, layered petals with three-dimensional relief, green leaves in split stitch. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "03_PEONY_PADDED"
+  },
+  {
+   "id": 21,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 22,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 24
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 25
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 26
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1322,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 23,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 28
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 24,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 30
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/03_PEONY_PADDED"
+   ]
+  },
+  {
+   "id": 25,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Red-crowned cranes and pine branches in fine long-and-short stitch silk embroidery on pale celadon silk, feathers rendered in white and grey thread directions. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "04_CRANE_LONG_SHORT"
+  },
+  {
+   "id": 26,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 27,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 33
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 34
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 35
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1383,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 28,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 37
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 38
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 29,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 39
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/04_CRANE_LONG_SHORT"
+   ]
+  },
+  {
+   "id": 30,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Dense bead embroidery of dragon scales: tiny glass seed beads and bugle beads in emerald, jade and gold sewn in overlapping rows on dark green velvet. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "05_BEAD_DRAGON_SCALES"
+  },
+  {
+   "id": 31,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      43
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 32,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 42
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 43
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 44
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1444,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 33,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 46
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      48
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 34,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 48
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/05_BEAD_DRAGON_SCALES"
+   ]
+  },
+  {
+   "id": 35,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Reversible two-sided sequin fabric, some sequins flipped silver and some flipped vermilion red forming a wave pattern, round overlapping sequins on mesh. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "06_TWO_SIDED_SEQUINS"
+  },
+  {
+   "id": 36,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 37,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 51
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 52
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 53
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 54
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1505,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 38,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 55
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 39,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 57
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/06_TWO_SIDED_SEQUINS"
+   ]
+  },
+  {
+   "id": 40,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 58
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      59
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Mother-of-pearl inlay on black lacquer: iridescent shell pieces cut into lotus flowers and geometric lattice, rainbow nacre shimmer, polished lacquer surface. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "07_MOTHER_OF_PEARL"
+  },
+  {
+   "id": 41,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 42,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 60
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 61
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 62
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 63
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      64
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1566,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 43,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 64
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      66
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 44,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 66
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/07_MOTHER_OF_PEARL"
+   ]
+  },
+  {
+   "id": 45,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    2240
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 67
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      68
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Kesi silk tapestry weave with slit tapestry gaps, a phoenix in turquoise, coral and gold on a cream ground, crisp woven color boundaries, visible warp and weft. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "08_KESI_TAPESTRY"
+  },
+  {
+   "id": 46,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    2240
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 68
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      70
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 47,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    2240
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 69
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 70
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 71
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 72
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      73
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1627,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 48,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    2240
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 73
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 74
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      75
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 49,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    2240
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 75
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/08_KESI_TAPESTRY"
+   ]
+  },
+  {
+   "id": 50,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    2560
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 76
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      77
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Imperial Yunjin brocade with repeating dragon and pearl medallions, gold and peacock-feather threads woven into deep blue silk, rich metallic brocade texture. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "09_YUNJIN_BROCADE"
+  },
+  {
+   "id": 51,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    2560
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 77
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 52,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    2560
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 78
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 79
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 80
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 81
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      82
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1688,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 53,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    2560
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 82
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 83
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      84
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 54,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    2560
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 84
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/09_YUNJIN_BROCADE"
+   ]
+  },
+  {
+   "id": 55,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    2880
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 85
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      86
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Miao indigo batik cloth with geometric spirals, layered with silver thread cross-stitch and small hammered silver ornaments, hand-dyed indigo variation. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "10_MIAO_SILVER_BATIK"
+  },
+  {
+   "id": 56,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    2880
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 86
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      88
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 57,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    2880
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 87
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 88
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 89
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 90
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      91
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1749,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 58,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    2880
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 91
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 92
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      93
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 59,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    2880
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 93
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/10_MIAO_SILVER_BATIK"
+   ]
+  },
+  {
+   "id": 60,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    3200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 94
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      95
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Embroidery imitating blue and white porcelain patterns: cobalt blue silk floss scrolling vines and chrysanthemums on bright white linen, crisp satin stitch. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "11_BLUE_WHITE_PORCELAIN"
+  },
+  {
+   "id": 61,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    3200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 95
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      97
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 62,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    3200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 62,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 96
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 97
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 98
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 99
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      100
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1810,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 63,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    3200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 63,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 100
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 101
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      102
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 64,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    3200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 64,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 102
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/11_BLUE_WHITE_PORCELAIN"
+   ]
+  },
+  {
+   "id": 65,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    3520
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 65,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 103
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      104
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Contemporary embroidery of flowing tiger stripes in black, burnt orange and gold silk floss on cream twill, mixed satin stitch and French knots, modern textile design. Top-down macro photograph of a flat textile swatch filling the entire frame, edge to edge, no background, soft even studio lighting, raking light that reveals thread relief and stitch direction, ultra detailed fibers, material reference photo for a texture library."
+   ],
+   "title": "12_TIGER_STRIPE_STUDIO"
+  },
+  {
+   "id": 66,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    3520
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 66,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 104
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      106
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 67,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    3520
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 67,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 105
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 106
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 107
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 108
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      109
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1871,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 68,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    3520
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 68,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 109
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 110
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      111
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 69,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    3520
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 69,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 111
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "TEXTILE_LAB/12_TIGER_STRIPE_STUDIO"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   1,
+   1,
+   2,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   2,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   2,
+   1,
+   10,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   10,
+   0,
+   11,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   2,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   11,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   3,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   4,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   11,
+   1,
+   2,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   2,
+   1,
+   15,
+   0,
+   "CLIP"
+  ],
+  [
+   14,
+   15,
+   0,
+   16,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   15,
+   2,
+   0,
+   17,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   16,
+   0,
+   17,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   17,
+   3,
+   0,
+   17,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   4,
+   0,
+   17,
+   3,
+   "LATENT"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   0,
+   "LATENT"
+  ],
+  [
+   20,
+   1,
+   2,
+   18,
+   1,
+   "VAE"
+  ],
+  [
+   21,
+   18,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   2,
+   1,
+   20,
+   0,
+   "CLIP"
+  ],
+  [
+   23,
+   20,
+   0,
+   21,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   24,
+   2,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   25,
+   21,
+   0,
+   22,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   26,
+   3,
+   0,
+   22,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   27,
+   4,
+   0,
+   22,
+   3,
+   "LATENT"
+  ],
+  [
+   28,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   29,
+   1,
+   2,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   30,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   2,
+   1,
+   25,
+   0,
+   "CLIP"
+  ],
+  [
+   32,
+   25,
+   0,
+   26,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   33,
+   2,
+   0,
+   27,
+   0,
+   "MODEL"
+  ],
+  [
+   34,
+   26,
+   0,
+   27,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   35,
+   3,
+   0,
+   27,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   36,
+   4,
+   0,
+   27,
+   3,
+   "LATENT"
+  ],
+  [
+   37,
+   27,
+   0,
+   28,
+   0,
+   "LATENT"
+  ],
+  [
+   38,
+   1,
+   2,
+   28,
+   1,
+   "VAE"
+  ],
+  [
+   39,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   40,
+   2,
+   1,
+   30,
+   0,
+   "CLIP"
+  ],
+  [
+   41,
+   30,
+   0,
+   31,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   42,
+   2,
+   0,
+   32,
+   0,
+   "MODEL"
+  ],
+  [
+   43,
+   31,
+   0,
+   32,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   44,
+   3,
+   0,
+   32,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   45,
+   4,
+   0,
+   32,
+   3,
+   "LATENT"
+  ],
+  [
+   46,
+   32,
+   0,
+   33,
+   0,
+   "LATENT"
+  ],
+  [
+   47,
+   1,
+   2,
+   33,
+   1,
+   "VAE"
+  ],
+  [
+   48,
+   33,
+   0,
+   34,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   2,
+   1,
+   35,
+   0,
+   "CLIP"
+  ],
+  [
+   50,
+   35,
+   0,
+   36,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   51,
+   2,
+   0,
+   37,
+   0,
+   "MODEL"
+  ],
+  [
+   52,
+   36,
+   0,
+   37,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   3,
+   0,
+   37,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   54,
+   4,
+   0,
+   37,
+   3,
+   "LATENT"
+  ],
+  [
+   55,
+   37,
+   0,
+   38,
+   0,
+   "LATENT"
+  ],
+  [
+   56,
+   1,
+   2,
+   38,
+   1,
+   "VAE"
+  ],
+  [
+   57,
+   38,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   58,
+   2,
+   1,
+   40,
+   0,
+   "CLIP"
+  ],
+  [
+   59,
+   40,
+   0,
+   41,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   60,
+   2,
+   0,
+   42,
+   0,
+   "MODEL"
+  ],
+  [
+   61,
+   41,
+   0,
+   42,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   62,
+   3,
+   0,
+   42,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   63,
+   4,
+   0,
+   42,
+   3,
+   "LATENT"
+  ],
+  [
+   64,
+   42,
+   0,
+   43,
+   0,
+   "LATENT"
+  ],
+  [
+   65,
+   1,
+   2,
+   43,
+   1,
+   "VAE"
+  ],
+  [
+   66,
+   43,
+   0,
+   44,
+   0,
+   "IMAGE"
+  ],
+  [
+   67,
+   2,
+   1,
+   45,
+   0,
+   "CLIP"
+  ],
+  [
+   68,
+   45,
+   0,
+   46,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   69,
+   2,
+   0,
+   47,
+   0,
+   "MODEL"
+  ],
+  [
+   70,
+   46,
+   0,
+   47,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   71,
+   3,
+   0,
+   47,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   72,
+   4,
+   0,
+   47,
+   3,
+   "LATENT"
+  ],
+  [
+   73,
+   47,
+   0,
+   48,
+   0,
+   "LATENT"
+  ],
+  [
+   74,
+   1,
+   2,
+   48,
+   1,
+   "VAE"
+  ],
+  [
+   75,
+   48,
+   0,
+   49,
+   0,
+   "IMAGE"
+  ],
+  [
+   76,
+   2,
+   1,
+   50,
+   0,
+   "CLIP"
+  ],
+  [
+   77,
+   50,
+   0,
+   51,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   78,
+   2,
+   0,
+   52,
+   0,
+   "MODEL"
+  ],
+  [
+   79,
+   51,
+   0,
+   52,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   80,
+   3,
+   0,
+   52,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   81,
+   4,
+   0,
+   52,
+   3,
+   "LATENT"
+  ],
+  [
+   82,
+   52,
+   0,
+   53,
+   0,
+   "LATENT"
+  ],
+  [
+   83,
+   1,
+   2,
+   53,
+   1,
+   "VAE"
+  ],
+  [
+   84,
+   53,
+   0,
+   54,
+   0,
+   "IMAGE"
+  ],
+  [
+   85,
+   2,
+   1,
+   55,
+   0,
+   "CLIP"
+  ],
+  [
+   86,
+   55,
+   0,
+   56,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   87,
+   2,
+   0,
+   57,
+   0,
+   "MODEL"
+  ],
+  [
+   88,
+   56,
+   0,
+   57,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   89,
+   3,
+   0,
+   57,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   90,
+   4,
+   0,
+   57,
+   3,
+   "LATENT"
+  ],
+  [
+   91,
+   57,
+   0,
+   58,
+   0,
+   "LATENT"
+  ],
+  [
+   92,
+   1,
+   2,
+   58,
+   1,
+   "VAE"
+  ],
+  [
+   93,
+   58,
+   0,
+   59,
+   0,
+   "IMAGE"
+  ],
+  [
+   94,
+   2,
+   1,
+   60,
+   0,
+   "CLIP"
+  ],
+  [
+   95,
+   60,
+   0,
+   61,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   96,
+   2,
+   0,
+   62,
+   0,
+   "MODEL"
+  ],
+  [
+   97,
+   61,
+   0,
+   62,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   98,
+   3,
+   0,
+   62,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   99,
+   4,
+   0,
+   62,
+   3,
+   "LATENT"
+  ],
+  [
+   100,
+   62,
+   0,
+   63,
+   0,
+   "LATENT"
+  ],
+  [
+   101,
+   1,
+   2,
+   63,
+   1,
+   "VAE"
+  ],
+  [
+   102,
+   63,
+   0,
+   64,
+   0,
+   "IMAGE"
+  ],
+  [
+   103,
+   2,
+   1,
+   65,
+   0,
+   "CLIP"
+  ],
+  [
+   104,
+   65,
+   0,
+   66,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   105,
+   2,
+   0,
+   67,
+   0,
+   "MODEL"
+  ],
+  [
+   106,
+   66,
+   0,
+   67,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   107,
+   3,
+   0,
+   67,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   108,
+   4,
+   0,
+   67,
+   3,
+   "LATENT"
+  ],
+  [
+   109,
+   67,
+   0,
+   68,
+   0,
+   "LATENT"
+  ],
+  [
+   110,
+   1,
+   2,
+   68,
+   1,
+   "VAE"
+  ],
+  [
+   111,
+   68,
+   0,
+   69,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

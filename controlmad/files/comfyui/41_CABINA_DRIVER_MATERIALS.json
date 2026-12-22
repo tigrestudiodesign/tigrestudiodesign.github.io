@@ -1,0 +1,2622 @@
+{
+ "last_node_id": 105,
+ "last_link_id": 161,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      12,
+      34,
+      56,
+      78,
+      100,
+      122,
+      144
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "flux1-dev-kontext_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Flux Kontext"
+  },
+  {
+   "id": 2,
+   "type": "DualCLIPLoader",
+   "pos": [
+    0,
+    160
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      7,
+      30,
+      52,
+      74,
+      96,
+      118,
+      140
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "DualCLIPLoader"
+   },
+   "widgets_values": [
+    "clip_l_from_fluxdev.safetensors",
+    "t5xxl_fp8_from_fluxdev.safetensors",
+    "flux",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    320
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      3,
+      17,
+      39,
+      61,
+      83,
+      105,
+      127,
+      149
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "ae_from_fluxdev.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    480
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "CABINA_driver.png",
+    "image"
+   ],
+   "title": "CABINA drv"
+  },
+  {
+   "id": 5,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    330,
+    480
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale"
+   }
+  },
+  {
+   "id": 6,
+   "type": "VAEEncode",
+   "pos": [
+    600,
+    480
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9,
+      15,
+      32,
+      37,
+      54,
+      59,
+      76,
+      81,
+      98,
+      103,
+      120,
+      125,
+      142,
+      147
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 20,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: sun-bleached sand suede on the dashboard and door panels, saddle tan leather on the steering wheel and seats, brushed aluminum trim, warm amber ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "US_MESA drv"
+  },
+  {
+   "id": 21,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 22,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 19,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1250,
+    -180
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      14,
+      36,
+      58,
+      80,
+      102,
+      124,
+      146
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   }
+  },
+  {
+   "id": 23,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 13
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 14
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9411,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 24,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 25,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/01_US_MESA_drv_mat"
+   ]
+  },
+  {
+   "id": 32,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: heathered birch grey wool felt on the dashboard and doors, deep spruce green leather on the steering wheel and seats with red accent stitching, bleached maple wood trim, cool white ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "CA_BOREAL drv"
+  },
+  {
+   "id": 33,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 31
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 34,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 35,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 34
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 35
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 36
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 37
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9434,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 36,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 38
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 39
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 37,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 40
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/02_CA_BOREAL_drv_mat"
+   ]
+  },
+  {
+   "id": 44,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    1120
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 52
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: terracotta leather on the dashboard and seats, cobalt blue and white woven panels inspired by Talavera tile, thin multicolor sarape stripe stitching, hammered copper trim, warm sunset ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "MX_TALAVERA drv"
+  },
+  {
+   "id": 45,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    1120
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 53
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 54
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 46,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    1120
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 47,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    1120
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 56
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 57
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 58
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      60
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9457,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 48,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    1120
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 60
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 61
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      62
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 49,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    1120
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 62
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/03_MX_TALAVERA_drv_mat"
+   ]
+  },
+  {
+   "id": 56,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 74
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      75
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: glossy cinnabar red lacquer trim on the dashboard, black microsuede with a subtle cloud jacquard on the doors and seats, fine gold pinstriping, gold ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "CN_LACQUER drv"
+  },
+  {
+   "id": 57,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 75
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 76
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      77
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 58,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 77
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 59,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 78
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 79
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 80
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 81
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      82
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9480,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 60,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 82
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 83
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      84
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 61,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 84
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/04_CN_LACQUER_drv_mat"
+   ]
+  },
+  {
+   "id": 68,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    2240
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 68,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 96
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      97
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: ivory nappa leather on the seats and steering wheel, navy blue herringbone wool on the dashboard and doors, light oak trim, polished chrome details, soft white ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "WEU_RIVIERA drv"
+  },
+  {
+   "id": 69,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    2240
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 69,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 97
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 98
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      99
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 70,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    2240
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 70,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 99
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      101
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 71,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    2240
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 71,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 100
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 101
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 102
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 103
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      104
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9503,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 72,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    2240
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 72,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 104
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 105
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      106
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 73,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    2240
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 73,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 106
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/05_WEU_RIVIERA_drv_mat"
+   ]
+  },
+  {
+   "id": 80,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    2800
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 80,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 118
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      119
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: charcoal felt on the dashboard and doors, cream leather seats with red folk-embroidery inspired stitch patterns, honey amber translucent trim pieces, dark walnut wood, warm amber ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "EEU_AMBER drv"
+  },
+  {
+   "id": 81,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    2800
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 81,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 119
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 120
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      121
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 82,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    2800
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 82,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 121
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      123
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 83,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    2800
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 83,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 122
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 123
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 124
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 125
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      126
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9526,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 84,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    2800
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 84,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 126
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 127
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      128
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 85,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    2800
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 85,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 128
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/06_EEU_AMBER_drv_mat"
+   ]
+  },
+  {
+   "id": 93,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 93,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 140
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      141
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: emerald green leather on the seats and steering wheel, natural woven cane panels on the dashboard and doors, sunflower yellow accents, black and white wave-pattern stitching inspired by a famous seaside promenade, light freij\u00f3 wood trim, warm tropical ambient light. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars, the camera angle and the plain sky outside. No logos."
+   ],
+   "title": "BR_TROPICALIA drv"
+  },
+  {
+   "id": 94,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 94,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 141
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 142
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      143
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 95,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 95,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 143
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      145
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 96,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 96,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 144
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 145
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 146
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 147
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      148
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    10011,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 97,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 97,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 148
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 149
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      150
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 98,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 98,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 150
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/07_BR_TROPICALIA_drv_mat"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   6,
+   1,
+   "VAE"
+  ],
+  [
+   7,
+   2,
+   0,
+   20,
+   0,
+   "CLIP"
+  ],
+  [
+   8,
+   20,
+   0,
+   21,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   6,
+   0,
+   21,
+   1,
+   "LATENT"
+  ],
+  [
+   10,
+   21,
+   0,
+   22,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   20,
+   0,
+   19,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   1,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   22,
+   0,
+   23,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   19,
+   0,
+   23,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   15,
+   6,
+   0,
+   23,
+   3,
+   "LATENT"
+  ],
+  [
+   16,
+   23,
+   0,
+   24,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   3,
+   0,
+   24,
+   1,
+   "VAE"
+  ],
+  [
+   18,
+   24,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   30,
+   2,
+   0,
+   32,
+   0,
+   "CLIP"
+  ],
+  [
+   31,
+   32,
+   0,
+   33,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   32,
+   6,
+   0,
+   33,
+   1,
+   "LATENT"
+  ],
+  [
+   33,
+   33,
+   0,
+   34,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   34,
+   1,
+   0,
+   35,
+   0,
+   "MODEL"
+  ],
+  [
+   35,
+   34,
+   0,
+   35,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   36,
+   19,
+   0,
+   35,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   37,
+   6,
+   0,
+   35,
+   3,
+   "LATENT"
+  ],
+  [
+   38,
+   35,
+   0,
+   36,
+   0,
+   "LATENT"
+  ],
+  [
+   39,
+   3,
+   0,
+   36,
+   1,
+   "VAE"
+  ],
+  [
+   40,
+   36,
+   0,
+   37,
+   0,
+   "IMAGE"
+  ],
+  [
+   52,
+   2,
+   0,
+   44,
+   0,
+   "CLIP"
+  ],
+  [
+   53,
+   44,
+   0,
+   45,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   54,
+   6,
+   0,
+   45,
+   1,
+   "LATENT"
+  ],
+  [
+   55,
+   45,
+   0,
+   46,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   56,
+   1,
+   0,
+   47,
+   0,
+   "MODEL"
+  ],
+  [
+   57,
+   46,
+   0,
+   47,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   58,
+   19,
+   0,
+   47,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   59,
+   6,
+   0,
+   47,
+   3,
+   "LATENT"
+  ],
+  [
+   60,
+   47,
+   0,
+   48,
+   0,
+   "LATENT"
+  ],
+  [
+   61,
+   3,
+   0,
+   48,
+   1,
+   "VAE"
+  ],
+  [
+   62,
+   48,
+   0,
+   49,
+   0,
+   "IMAGE"
+  ],
+  [
+   74,
+   2,
+   0,
+   56,
+   0,
+   "CLIP"
+  ],
+  [
+   75,
+   56,
+   0,
+   57,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   76,
+   6,
+   0,
+   57,
+   1,
+   "LATENT"
+  ],
+  [
+   77,
+   57,
+   0,
+   58,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   78,
+   1,
+   0,
+   59,
+   0,
+   "MODEL"
+  ],
+  [
+   79,
+   58,
+   0,
+   59,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   80,
+   19,
+   0,
+   59,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   81,
+   6,
+   0,
+   59,
+   3,
+   "LATENT"
+  ],
+  [
+   82,
+   59,
+   0,
+   60,
+   0,
+   "LATENT"
+  ],
+  [
+   83,
+   3,
+   0,
+   60,
+   1,
+   "VAE"
+  ],
+  [
+   84,
+   60,
+   0,
+   61,
+   0,
+   "IMAGE"
+  ],
+  [
+   96,
+   2,
+   0,
+   68,
+   0,
+   "CLIP"
+  ],
+  [
+   97,
+   68,
+   0,
+   69,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   98,
+   6,
+   0,
+   69,
+   1,
+   "LATENT"
+  ],
+  [
+   99,
+   69,
+   0,
+   70,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   100,
+   1,
+   0,
+   71,
+   0,
+   "MODEL"
+  ],
+  [
+   101,
+   70,
+   0,
+   71,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   102,
+   19,
+   0,
+   71,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   103,
+   6,
+   0,
+   71,
+   3,
+   "LATENT"
+  ],
+  [
+   104,
+   71,
+   0,
+   72,
+   0,
+   "LATENT"
+  ],
+  [
+   105,
+   3,
+   0,
+   72,
+   1,
+   "VAE"
+  ],
+  [
+   106,
+   72,
+   0,
+   73,
+   0,
+   "IMAGE"
+  ],
+  [
+   118,
+   2,
+   0,
+   80,
+   0,
+   "CLIP"
+  ],
+  [
+   119,
+   80,
+   0,
+   81,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   120,
+   6,
+   0,
+   81,
+   1,
+   "LATENT"
+  ],
+  [
+   121,
+   81,
+   0,
+   82,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   122,
+   1,
+   0,
+   83,
+   0,
+   "MODEL"
+  ],
+  [
+   123,
+   82,
+   0,
+   83,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   124,
+   19,
+   0,
+   83,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   125,
+   6,
+   0,
+   83,
+   3,
+   "LATENT"
+  ],
+  [
+   126,
+   83,
+   0,
+   84,
+   0,
+   "LATENT"
+  ],
+  [
+   127,
+   3,
+   0,
+   84,
+   1,
+   "VAE"
+  ],
+  [
+   128,
+   84,
+   0,
+   85,
+   0,
+   "IMAGE"
+  ],
+  [
+   140,
+   2,
+   0,
+   93,
+   0,
+   "CLIP"
+  ],
+  [
+   141,
+   93,
+   0,
+   94,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   142,
+   6,
+   0,
+   94,
+   1,
+   "LATENT"
+  ],
+  [
+   143,
+   94,
+   0,
+   95,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   144,
+   1,
+   0,
+   96,
+   0,
+   "MODEL"
+  ],
+  [
+   145,
+   95,
+   0,
+   96,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   146,
+   19,
+   0,
+   96,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   147,
+   6,
+   0,
+   96,
+   3,
+   "LATENT"
+  ],
+  [
+   148,
+   96,
+   0,
+   97,
+   0,
+   "LATENT"
+  ],
+  [
+   149,
+   3,
+   0,
+   97,
+   1,
+   "VAE"
+  ],
+  [
+   150,
+   97,
+   0,
+   98,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

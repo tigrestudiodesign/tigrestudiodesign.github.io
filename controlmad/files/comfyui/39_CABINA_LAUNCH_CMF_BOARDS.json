@@ -1,0 +1,2147 @@
+{
+ "last_node_id": 110,
+ "last_link_id": 183,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      11,
+      20,
+      29,
+      38,
+      47,
+      56,
+      65
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "flux1-dev-fp8.safetensors"
+   ],
+   "title": "Load Flux (class setup)"
+  },
+  {
+   "id": 2,
+   "type": "LoraLoader",
+   "pos": [
+    0,
+    200
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6,
+      15,
+      24,
+      33,
+      42,
+      51,
+      60
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3,
+      4,
+      13,
+      22,
+      31,
+      40,
+      49,
+      58
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "widgets_values": [
+    "flux-arch-realism-lora_v2.safetensors",
+    0.0,
+    0.0
+   ],
+   "title": "Arch Realism LoRA"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    400
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8,
+      17,
+      26,
+      35,
+      44,
+      53,
+      62
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Empty negative (Flux)"
+  },
+  {
+   "id": 4,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    0,
+    600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1344,
+    768,
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Arizona high desert: physical material samples arranged neatly on a light grey board, including sun-bleached sand suede , saddle tan leather , brushed aluminum trim, warm amber, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "US_MESA"
+  },
+  {
+   "id": 11,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9900,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 14,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    0
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/01_US_MESA_cmf"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Canadian boreal forest: physical material samples arranged neatly on a light grey board, including heathered birch grey wool felt , deep spruce green leather  with red accent stitching, bleached maple wood trim, cool white, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "CA_BOREAL"
+  },
+  {
+   "id": 16,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 17,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 16
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9931,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 18,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 19
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 19,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    320
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 21
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/02_CA_BOREAL_cmf"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Mexican Talavera and sarape: physical material samples arranged neatly on a light grey board, including terracotta leather , cobalt blue and white woven panels inspired by Talavera tile, thin multicolor sarape stripe stitching, hammered copper trim, warm sunset, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "MX_TALAVERA"
+  },
+  {
+   "id": 21,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 22,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 24
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 25
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 26
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9962,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 23,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 28
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 24,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    640
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 30
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/03_MX_TALAVERA_cmf"
+   ]
+  },
+  {
+   "id": 25,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Chinese cinnabar lacquer: physical material samples arranged neatly on a light grey board, including glossy cinnabar red lacquer trim , black microsuede with a subtle cloud jacquard , fine gold pinstriping, gold, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "CN_LACQUER"
+  },
+  {
+   "id": 26,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 27,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 33
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 34
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 35
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9993,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 28,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 37
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 38
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 29,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    960
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 39
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/04_CN_LACQUER_cmf"
+   ]
+  },
+  {
+   "id": 30,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Western European riviera: physical material samples arranged neatly on a light grey board, including ivory nappa leather , navy blue herringbone wool , light oak trim, polished chrome details, soft white, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "WEU_RIVIERA"
+  },
+  {
+   "id": 31,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      43
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 32,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 42
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 43
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 44
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    10024,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 33,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 46
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      48
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 34,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    1280
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 48
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/05_WEU_RIVIERA_cmf"
+   ]
+  },
+  {
+   "id": 35,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Eastern European folk and amber: physical material samples arranged neatly on a light grey board, including charcoal felt , cream leather seats with red folk-embroidery inspired stitch patterns, honey amber translucent trim pieces, dark walnut wood, warm amber, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "EEU_AMBER"
+  },
+  {
+   "id": 36,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 37,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 51
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 52
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 53
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 54
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    10055,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 38,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 55
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 39,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    1600
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 57
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/06_EEU_AMBER_cmf"
+   ]
+  },
+  {
+   "id": 40,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 58
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      59
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Automotive CMF material flat lay for a car interior launch edition inspired by Brazilian tropical modernism: physical material samples arranged neatly on a light grey board, including emerald green leather, natural woven cane, sunflower yellow leather, black and white wave-pattern stitched leather, light freij\u00f3 wood veneer, small metal tags and thread spools, top-down studio photograph, soft shadows, realistic material textures, design studio CMF presentation."
+   ],
+   "title": "BR_TROPICALIA"
+  },
+  {
+   "id": 41,
+   "type": "FluxGuidance",
+   "pos": [
+    870,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    3.5
+   ]
+  },
+  {
+   "id": 42,
+   "type": "KSampler",
+   "pos": [
+    1140,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 60
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 61
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 62
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 63
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      64
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    10500,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 43,
+   "type": "VAEDecode",
+   "pos": [
+    1470,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 64
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      66
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 44,
+   "type": "SaveImage",
+   "pos": [
+    1710,
+    1920
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 66
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/07_BR_TROPICALIA_cmf"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   1,
+   1,
+   2,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   2,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   2,
+   1,
+   10,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   10,
+   0,
+   11,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   2,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   11,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   3,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   4,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   11,
+   1,
+   2,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   2,
+   1,
+   15,
+   0,
+   "CLIP"
+  ],
+  [
+   14,
+   15,
+   0,
+   16,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   15,
+   2,
+   0,
+   17,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   16,
+   0,
+   17,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   17,
+   3,
+   0,
+   17,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   4,
+   0,
+   17,
+   3,
+   "LATENT"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   0,
+   "LATENT"
+  ],
+  [
+   20,
+   1,
+   2,
+   18,
+   1,
+   "VAE"
+  ],
+  [
+   21,
+   18,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   2,
+   1,
+   20,
+   0,
+   "CLIP"
+  ],
+  [
+   23,
+   20,
+   0,
+   21,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   24,
+   2,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   25,
+   21,
+   0,
+   22,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   26,
+   3,
+   0,
+   22,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   27,
+   4,
+   0,
+   22,
+   3,
+   "LATENT"
+  ],
+  [
+   28,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   29,
+   1,
+   2,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   30,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   2,
+   1,
+   25,
+   0,
+   "CLIP"
+  ],
+  [
+   32,
+   25,
+   0,
+   26,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   33,
+   2,
+   0,
+   27,
+   0,
+   "MODEL"
+  ],
+  [
+   34,
+   26,
+   0,
+   27,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   35,
+   3,
+   0,
+   27,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   36,
+   4,
+   0,
+   27,
+   3,
+   "LATENT"
+  ],
+  [
+   37,
+   27,
+   0,
+   28,
+   0,
+   "LATENT"
+  ],
+  [
+   38,
+   1,
+   2,
+   28,
+   1,
+   "VAE"
+  ],
+  [
+   39,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   40,
+   2,
+   1,
+   30,
+   0,
+   "CLIP"
+  ],
+  [
+   41,
+   30,
+   0,
+   31,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   42,
+   2,
+   0,
+   32,
+   0,
+   "MODEL"
+  ],
+  [
+   43,
+   31,
+   0,
+   32,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   44,
+   3,
+   0,
+   32,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   45,
+   4,
+   0,
+   32,
+   3,
+   "LATENT"
+  ],
+  [
+   46,
+   32,
+   0,
+   33,
+   0,
+   "LATENT"
+  ],
+  [
+   47,
+   1,
+   2,
+   33,
+   1,
+   "VAE"
+  ],
+  [
+   48,
+   33,
+   0,
+   34,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   2,
+   1,
+   35,
+   0,
+   "CLIP"
+  ],
+  [
+   50,
+   35,
+   0,
+   36,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   51,
+   2,
+   0,
+   37,
+   0,
+   "MODEL"
+  ],
+  [
+   52,
+   36,
+   0,
+   37,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   3,
+   0,
+   37,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   54,
+   4,
+   0,
+   37,
+   3,
+   "LATENT"
+  ],
+  [
+   55,
+   37,
+   0,
+   38,
+   0,
+   "LATENT"
+  ],
+  [
+   56,
+   1,
+   2,
+   38,
+   1,
+   "VAE"
+  ],
+  [
+   57,
+   38,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   58,
+   2,
+   1,
+   40,
+   0,
+   "CLIP"
+  ],
+  [
+   59,
+   40,
+   0,
+   41,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   60,
+   2,
+   0,
+   42,
+   0,
+   "MODEL"
+  ],
+  [
+   61,
+   41,
+   0,
+   42,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   62,
+   3,
+   0,
+   42,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   63,
+   4,
+   0,
+   42,
+   3,
+   "LATENT"
+  ],
+  [
+   64,
+   42,
+   0,
+   43,
+   0,
+   "LATENT"
+  ],
+  [
+   65,
+   1,
+   2,
+   43,
+   1,
+   "VAE"
+  ],
+  [
+   66,
+   43,
+   0,
+   44,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

@@ -1,0 +1,1286 @@
+{
+ "last_node_id": 105,
+ "last_link_id": 151,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      34,
+      78,
+      144
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "flux1-dev-kontext_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Flux Kontext"
+  },
+  {
+   "id": 2,
+   "type": "DualCLIPLoader",
+   "pos": [
+    0,
+    160
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      30,
+      74,
+      140
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "DualCLIPLoader"
+   },
+   "widgets_values": [
+    "clip_l_from_fluxdev.safetensors",
+    "t5xxl_fp8_from_fluxdev.safetensors",
+    "flux",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    320
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      3,
+      39,
+      83,
+      149
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "ae_from_fluxdev.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    480
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "CABINA_driver.png",
+    "image"
+   ],
+   "title": "CABINA drv"
+  },
+  {
+   "id": 5,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    330,
+    480
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale"
+   }
+  },
+  {
+   "id": 6,
+   "type": "VAEEncode",
+   "pos": [
+    600,
+    480
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      32,
+      37,
+      76,
+      81,
+      142,
+      147
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 19,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1250,
+    -180
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 151
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      36,
+      80,
+      146
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   }
+  },
+  {
+   "id": 32,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      31,
+      151
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: heathered birch grey wool felt on the dashboard and doors, deep spruce green leather on the steering wheel and seats with red accent stitching, bleached maple wood trim, cool white ambient light, and replace the plain sky outside the windows with a snowy pine forest highway at blue hour. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars and the camera angle. No logos."
+   ],
+   "title": "CA_BOREAL drv"
+  },
+  {
+   "id": 33,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 31
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 34,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 35,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 34
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 35
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 36
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 37
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9441,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    0.95
+   ]
+  },
+  {
+   "id": 36,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 38
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 39
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 37,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    560
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 40
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/02_CA_BOREAL_drv_s95"
+   ]
+  },
+  {
+   "id": 56,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 74
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      75
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: glossy cinnabar red lacquer trim on the dashboard, black microsuede with a subtle cloud jacquard on the doors and seats, fine gold pinstriping, gold ambient light, and replace the plain sky outside the windows with a neon-lit megacity skyline at night. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars and the camera angle. No logos."
+   ],
+   "title": "CN_LACQUER drv"
+  },
+  {
+   "id": 57,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 75
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 76
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      77
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 58,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 77
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 59,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 78
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 79
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 80
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 81
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      82
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    9487,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    0.95
+   ]
+  },
+  {
+   "id": 60,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 82
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 83
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      84
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 61,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    1680
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 84
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/04_CN_LACQUER_drv_s95"
+   ]
+  },
+  {
+   "id": 93,
+   "type": "CLIPTextEncode",
+   "pos": [
+    900,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 93,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 140
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      141
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Recolor and re-material this car interior: emerald green leather on the seats and steering wheel, natural woven cane panels on the dashboard and doors, sunflower yellow accents, black and white wave-pattern stitching inspired by a famous seaside promenade, light freij\u00f3 wood trim, warm tropical ambient light, and replace the plain sky outside the windows with a coastal road with palm trees and green mountains at sunset. Keep the exact same design, the flat-bottom steering wheel with the T logo, the three round gauges, the floating screen showing 86, the dashboard shape, the doors, the pillars and the camera angle. No logos."
+   ],
+   "title": "BR_TROPICALIA drv"
+  },
+  {
+   "id": 94,
+   "type": "ReferenceLatent",
+   "pos": [
+    1250,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 94,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 141
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 142
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      143
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ReferenceLatent"
+   }
+  },
+  {
+   "id": 95,
+   "type": "FluxGuidance",
+   "pos": [
+    1500,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 95,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 143
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      145
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxGuidance"
+   },
+   "widgets_values": [
+    2.5
+   ]
+  },
+  {
+   "id": 96,
+   "type": "KSampler",
+   "pos": [
+    1750,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 96,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 144
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 145
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 146
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 147
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      148
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    10018,
+    "fixed",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    0.95
+   ]
+  },
+  {
+   "id": 97,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 97,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 148
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 149
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      150
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 98,
+   "type": "SaveImage",
+   "pos": [
+    2300,
+    3360
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 98,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 150
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "CABINA_LAUNCH/07_BR_TROPICALIA_drv_s95"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   6,
+   1,
+   "VAE"
+  ],
+  [
+   30,
+   2,
+   0,
+   32,
+   0,
+   "CLIP"
+  ],
+  [
+   31,
+   32,
+   0,
+   33,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   32,
+   6,
+   0,
+   33,
+   1,
+   "LATENT"
+  ],
+  [
+   33,
+   33,
+   0,
+   34,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   34,
+   1,
+   0,
+   35,
+   0,
+   "MODEL"
+  ],
+  [
+   35,
+   34,
+   0,
+   35,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   36,
+   19,
+   0,
+   35,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   37,
+   6,
+   0,
+   35,
+   3,
+   "LATENT"
+  ],
+  [
+   38,
+   35,
+   0,
+   36,
+   0,
+   "LATENT"
+  ],
+  [
+   39,
+   3,
+   0,
+   36,
+   1,
+   "VAE"
+  ],
+  [
+   40,
+   36,
+   0,
+   37,
+   0,
+   "IMAGE"
+  ],
+  [
+   74,
+   2,
+   0,
+   56,
+   0,
+   "CLIP"
+  ],
+  [
+   75,
+   56,
+   0,
+   57,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   76,
+   6,
+   0,
+   57,
+   1,
+   "LATENT"
+  ],
+  [
+   77,
+   57,
+   0,
+   58,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   78,
+   1,
+   0,
+   59,
+   0,
+   "MODEL"
+  ],
+  [
+   79,
+   58,
+   0,
+   59,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   80,
+   19,
+   0,
+   59,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   81,
+   6,
+   0,
+   59,
+   3,
+   "LATENT"
+  ],
+  [
+   82,
+   59,
+   0,
+   60,
+   0,
+   "LATENT"
+  ],
+  [
+   83,
+   3,
+   0,
+   60,
+   1,
+   "VAE"
+  ],
+  [
+   84,
+   60,
+   0,
+   61,
+   0,
+   "IMAGE"
+  ],
+  [
+   140,
+   2,
+   0,
+   93,
+   0,
+   "CLIP"
+  ],
+  [
+   141,
+   93,
+   0,
+   94,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   142,
+   6,
+   0,
+   94,
+   1,
+   "LATENT"
+  ],
+  [
+   143,
+   94,
+   0,
+   95,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   144,
+   1,
+   0,
+   96,
+   0,
+   "MODEL"
+  ],
+  [
+   145,
+   95,
+   0,
+   96,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   146,
+   19,
+   0,
+   96,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   147,
+   6,
+   0,
+   96,
+   3,
+   "LATENT"
+  ],
+  [
+   148,
+   96,
+   0,
+   97,
+   0,
+   "LATENT"
+  ],
+  [
+   149,
+   3,
+   0,
+   97,
+   1,
+   "VAE"
+  ],
+  [
+   150,
+   97,
+   0,
+   98,
+   0,
+   "IMAGE"
+  ],
+  [
+   151,
+   32,
+   0,
+   19,
+   0,
+   "CONDITIONING"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}
