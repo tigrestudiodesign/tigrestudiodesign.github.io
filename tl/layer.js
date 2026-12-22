@@ -77,6 +77,7 @@
     ['/system/', 'TIGRE SYSTEM V3', 'The design system behind all of it', 'tl/thumbs/system.jpg', 'Design system'],
     ['/cad-to-ai/', 'CAD TO AI IMAGERY', '7 Rhino renders through Midjourney', 'tl/thumbs/cad-to-ai.jpg', 'AI exploration'],
     ['/class-to-ai/', 'CLASS FILES TO AI', '35 Cademy builds through Midjourney', 'tl/thumbs/class-to-ai.jpg', 'AI exploration'],
+    ['/irbis-kontext/', 'IRBIS × KONTEXT', 'One render, eight material stories', 'tl/thumbs/irbis-kontext.jpg', 'AI exploration · CMF'],
     ['/play/', 'BUILT FOR PLAY', 'I think through making', 'tl/thumbs/play.jpg', 'About']
   ];
   var idx = -1; P.forEach(function (p, i) { if (path === p[0] || path.slice(-p[0].length) === p[0]) idx = i; });

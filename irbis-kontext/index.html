@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IRBIS × KONTEXT · One render, eight material stories · Henry Ortega · Tigre Studio</title>
+<meta name="description" content="Henry Ortega takes one studio render of his IRBIS TR-01 trainer and restyles it into eight colour and material variants with Flux Kontext, running locally in ComfyUI on an 8 GB laptop GPU. Before/after slider, every prompt, and honest notes on what held.">
+<link rel="canonical" href="//tigrestudio.co/irbis-kontext/">
+<meta property="og:type" content="website"><meta property="og:title" content="IRBIS × KONTEXT · One render, eight material stories">
+<meta property="og:description" content="One IRBIS render, eight CMF variants from plain-language instructions. Flux Kontext in ComfyUI, 5 of 8 kept the silhouette.">
+<meta property="og:image" content="https://tigrestudio.co/irbis-kontext/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tigrestudio.co/irbis-kontext/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cpath d='M4 9c8-4 16 4 24 0M4 16c8-4 16 4 24 0M4 23c8-4 16 4 24 0' stroke='%23FF3D00' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--hot:#FF5A1F;--card:#FBF8F2;--grid:rgba(11,11,12,.05);--disp:Anton,Impact,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--grid:rgba(242,238,230,.045);color-scheme:dark}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--grid:rgba(242,238,230,.045);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;min-height:100vh;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.005em;margin:0;line-height:.92;text-wrap:balance}
+.code{font:700 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.code b{color:var(--hot);margin-right:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.04em}
+.brand svg{width:22px;height:26px;fill:var(--hot)}.brand small{font:700 11px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.nav{display:flex;gap:18px;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--muted);padding:12px 0}.nav a:hover{color:var(--hot)}
+.knurl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);cursor:pointer;background:repeating-conic-gradient(var(--ink) 0 4deg,transparent 4deg 10deg);opacity:.8;flex:none}
+@media (max-width:720px){.nav{display:none}}
+</style>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Tigre Studio, home"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg><span>TIGRE</span><small>/ IRBIS × KONTEXT</small></a>
+  <nav class="nav" aria-label="Sections"><a href="#compare">Compare</a><a href="#variants">Variants</a><a href="#process">Process</a><a href="#learned">Learned</a></nav>
+  <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#0B0B0C;color:#F2EEE6;padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.stripes{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;opacity:.28}
+.hero .k{font:700 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#A8A39A;margin:0 0 18px}
+.hero .k b{color:var(--hot)}
+.hero h1{font-size:clamp(52px,9.5vw,128px);margin:0 0 22px}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--hot)}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:48ch;margin:0;color:#E4DFD6}
+.lead b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #F2EEE6}
+.stats div{padding:14px 12px 0 0}
+.stats b{display:block;font:400 clamp(32px,3.4vw,50px)/1 var(--disp)}
+.stats b.h{color:var(--hot)}
+.stats span{font:700 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#A8A39A}
+.spectrum{display:block;height:6px;background:linear-gradient(90deg,#3A2BFF,#00B3FF,#00D68F,#FFC400,#FF5A1F,#FFC400,#00D68F,#00B3FF,#3A2BFF)}
+@media (max-width:900px){.hero .row{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:12px}}
+</style>
+<section class="hero">
+  <img class="stripes" data-field src="../img/stripe-hero.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <p class="k"><b>●</b> Lab · CMF exploration · Flux Kontext · Dec 2026</p>
+    <h1>IRBIS <em>×</em> KONTEXT</h1>
+    <div class="row">
+      <p class="lead">One studio render of my <b>IRBIS TR-01</b> trainer, restyled into <b>eight colour and material stories</b> with plain-language instructions like "make the upper metallic silver with neon yellow accents." No remodelling, no re-rendering: just text, running locally in ComfyUI.</p>
+      <div class="stats">
+        <div><b>8</b><span>CMF variants</span></div>
+        <div><b>~90s</b><span>Per variant</span></div>
+        <div><b class="h">5/8</b><span>Kept the silhouette</span></div>
+        <div><b>8 GB</b><span>Laptop GPU</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<span class="spectrum" aria-hidden="true"></span>
+
+<style>
+.sec{padding:clamp(44px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin:0 0 24px}
+.sh h2{font-size:clamp(30px,3.8vw,48px)}
+.stage{position:relative;aspect-ratio:1328/800;border:1px solid var(--line);background:#E9E6DF;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.stage .after{clip-path:inset(0 0 0 var(--x,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--hot);transform:translateX(-1px)}
+.handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--hot);color:#0B0B0C;display:grid;place-items:center;font:700 20px/1 var(--mono);box-shadow:0 8px 24px rgba(11,11,12,.3)}
+.tag{position:absolute;top:12px;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;background:#0B0B0C;color:#F2EEE6;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px;background:var(--hot);color:#0B0B0C}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 6px;scrollbar-width:thin}
+.chip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 6px 6px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.chip img{width:56px;height:34px;object-fit:cover}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:14px}
+.cap h3{font-size:clamp(28px,3.4vw,44px)}
+.vd{font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;border:1px solid currentColor;white-space:nowrap}
+.vd.k{color:var(--hot)}.vd.d{color:var(--muted)}
+.prompt{margin:12px 0 0;padding:14px 16px;background:var(--card);border-left:4px solid var(--hot);font:500 13px/1.6 var(--mono);color:var(--muted);max-width:92ch}
+.prompt b{color:var(--ink);font-weight:700;letter-spacing:.12em;margin-right:8px}
+@media (max-width:640px){.cap{grid-template-columns:minmax(0,1fr)}.vd{justify-self:start;white-space:normal}}
+</style>
+<main id="content">
+<section class="sec" id="compare"><div class="wrap">
+  <div class="sh"><h2>BEFORE / AFTER</h2><span class="code">Drag the line · pick a variant</span></div>
+  <div class="stage" id="stage" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img src="img/00_original.webp" width="1328" height="800" alt="Original IRBIS render: white embossed upper with orange and grey accents on a warm grey sweep">
+    <img class="after" id="after" src="img/05_chrome_volt.webp" width="1328" height="800" alt="">
+    <div class="handle"></div>
+    <span class="tag l">Original render</span><span class="tag r" id="tagR">Kontext</span>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Choose a variant"></div>
+  <div class="cap"><h3 id="vT"></h3><span id="vV" class="vd"></span></div>
+  <p class="prompt" id="vP"></p>
+</div></section>
+
+<style>
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;background:var(--card);border:1px solid var(--line);position:relative;cursor:pointer;transition:border-color .25s,transform .25s}
+.card:hover,.card:focus-visible{border-color:var(--hot);transform:translateY(-3px)}
+.card:before{content:"+";position:absolute;top:-11px;left:-6px;color:var(--hot);font:700 18px/1 var(--mono)}
+.card img{width:100%;height:auto;aspect-ratio:1328/800;object-fit:cover;border-bottom:1px solid var(--line);background:#E9E6DF}
+.card .tx{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:clamp(20px,1.8vw,26px)}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card .vd{align-self:flex-start;margin-top:auto}
+@media (max-width:1000px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="variants"><div class="wrap">
+  <div class="sh"><h2>THE EIGHT VARIANTS</h2><span class="code">Tap a card to compare it</span></div>
+  <ul class="list" id="grid"></ul>
+</div></section>
+
+<style>
+.dark{background:#0B0B0C;color:#F2EEE6;border-bottom:0}
+.dark .sh{border-color:#2A2A2C}.dark .code{color:#A8A39A}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #F2EEE6}
+.steps div{padding:18px 18px 20px 0;border-right:1px solid #2A2A2C}
+.steps div+div{padding-left:18px}.steps div:last-child{border-right:0}
+.steps b{font:400 30px/1 var(--disp);color:var(--hot)}
+.steps h3{font-size:26px;margin:10px 0 8px}
+.steps p{margin:0;font-size:15px;color:#C9C4BA}
+.spec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#2A2A2C;margin-top:32px;border:1px solid #2A2A2C}
+.spec div{background:#141416;padding:14px 16px}
+.spec strong{display:block;font:400 22px/1.05 var(--disp);text-transform:uppercase;margin-top:6px}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div{border-right:0;border-bottom:1px solid #2A2A2C;padding-left:0!important}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps,.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dark" id="process"><div class="wrap">
+  <div class="sh"><h2>FROM RHINO TO EIGHT COLOURWAYS</h2><span class="code">Pipeline</span></div>
+  <div class="steps">
+    <div><b>01</b><h3>MODEL</h3><p>IRBIS TR-01, my trainer on the PANTERA last, built on Rhino geometry with the embossed hex texture on the upper.</p></div>
+    <div><b>02</b><h3>RENDER</h3><p>One clean studio render on a warm grey sweep. It's the only image Kontext ever sees.</p></div>
+    <div><b>03</b><h3>INSTRUCT</h3><p>Each variant is one sentence about colour and material, plus a fixed "keep the exact same shoe" clause.</p></div>
+    <div><b>04</b><h3>EDIT LOCALLY</h3><p>Flux Kontext reads the render as a reference latent and repaints it in ComfyUI, about 90 seconds a variant.</p></div>
+  </div>
+  <div class="spec">
+    <div><span class="code">Model</span><strong>Flux.1 Kontext dev · fp8</strong></div>
+    <div><span class="code">Guidance</span><strong>2.5</strong></div>
+    <div><span class="code">Sampler</span><strong>Euler · 20 steps</strong></div>
+    <div><span class="code">Output</span><strong>1328 × 800</strong></div>
+    <div><span class="code">Hardware</span><strong>RTX 5060 laptop · 8 GB</strong></div>
+  </div>
+</div></section>
+
+<style>
+.ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ls div{border-top:2px solid var(--ink);padding-top:14px}
+.ls h3{font-size:clamp(24px,2.4vw,32px);margin:10px 0 8px}
+.ls p{margin:0;color:var(--muted)}
+.bars{margin-top:clamp(28px,4vw,44px);display:grid;gap:8px}
+.bars .r{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:12px;align-items:center;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.bars .t{height:14px;background:var(--line)}
+.bars .f{height:100%;background:var(--hot)}.bars .f.m{background:var(--muted)}
+.bars p{margin:6px 0 0;font:500 12px/1.5 var(--mono);color:var(--muted)}
+.next{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 18px;border:1px solid currentColor;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn:hover{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+@media (max-width:900px){.ls{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.bars .r{grid-template-columns:110px minmax(0,1fr) 48px}}
+</style>
+<section class="sec" id="learned"><div class="wrap">
+  <div class="sh"><h2>WHAT HELD, WHAT DRIFTED</h2><span class="code">Notes</span></div>
+  <div class="ls">
+    <div><span class="code"><b>●</b>Held</span><h3>COLOUR AND TEXTURE SWAPS</h3><p>When the new material suits a trainer (chrome, knit, felt and cork, bold colour blocking), Kontext keeps the silhouette, the embossing and the camera angle almost exactly.</p></div>
+    <div><span class="code"><b>●</b>Drifted</span><h3>MATERIALS CARRY A CATEGORY</h3><p>Ask for black leather with gold eyelets and you get a dress shoe; waxed canvas on a gum sole becomes a vulcanised sneaker. The material drags its whole product type along with it.</p></div>
+    <div><span class="code"><b>●</b>Next</span><h3>LOCK THE SHAPE</h3><p>Smaller steps and an explicit "same mid-top silhouette, same panels" clause, or Kontext paired with an edge ControlNet taken from the Rhino model.</p></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div class="next"><a class="btn" href="../irbis/">← The IRBIS TR-01 case</a><a class="btn" href="../class-to-ai/">Next study · Class files → AI</a></div>
+</div></section>
+</main>
+
+<style>
+.fine{max-width:1180px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 0;font:500 12px/1.6 var(--mono);color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:22px clamp(16px,4vw,48px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+</style>
+<p class="fine">A digital CMF study: images are AI edits of my own render, not photographs of built samples. Workflow learned in ControlMad's Master in Parametric Design, Unit 3 (ComfyUI), taught by Dr. Abdulrahman Ayman. FLUX.1 Kontext [dev] by Black Forest Labs, used under its non-commercial license.</p>
+<footer><span>TIGRE STUDIO · TIGRESTUDIO.CO</span><span>© 2026 HENRY MAURICIO ORTEGA</span></footer>
+
+<script src="../system/tigre-field.js"></script>
+<script>
+{
+const R=document.documentElement,tb=document.getElementById('theme');
+const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+tb.addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}});
+
+const V=[
+ {id:'01_black_gold',n:'Black & Gold',k:0,p:'Change the shoe colorway to a premium all-black leather upper with matte black sole and small gold metal eyelets.',note:'Became a dress shoe'},
+ {id:'02_red_knit',n:'Red Knit',k:1,p:'Change the upper material to a bright red engineered knit with a clean white sole.',note:'Shape kept, embossing softened'},
+ {id:'03_ice_suede',n:'Ice Suede',k:0,p:'Change the upper to light grey suede and make the sole translucent ice-blue rubber.',note:'Turned into a low-top'},
+ {id:'04_olive_gum',n:'Olive Gum',k:0,p:'Change the upper to olive green waxed canvas with a brown gum rubber sole.',note:'Became a vulcanised sneaker'},
+ {id:'05_chrome_volt',n:'Chrome Volt',k:1,p:'Change the upper to metallic silver chrome with neon yellow accents on the collar and laces.',note:'Closest to the original'},
+ {id:'06_cork_felt',n:'Cork & Felt',k:1,p:'Change the materials to natural cork on the toe and heel and warm grey wool felt on the upper, with a cream sole.',note:'Swapped material panel by panel'},
+ {id:'07_colombia',n:'Colombia',k:1,p:'Change the colorway to yellow, blue and red inspired by the Colombian flag, with yellow upper, blue heel and red laces.',note:'Embossing fully intact'},
+ {id:'08_tigre_orange',n:'Tigre Orange',k:1,p:'Change the upper to hot orange with subtle black tiger stripe embossing and a black sole.',note:'Studio signature colour'}
+];
+const KEEP=' Keep the exact same shoe shape, sole, embossed pattern, lacing, camera angle, background and studio lighting.';
+const $=s=>document.querySelector(s),stage=$('#stage'),after=$('#after');
+const vd=v=>`<span class="vd ${v.k?'k':'d'}">${v.k?'Shape kept':'Shape drifted'}</span>`;
+$('#chips').innerHTML=V.map((v,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false"><img src="img/${v.id}.webp" alt="" width="56" height="34">${v.n}</button>`).join('');
+$('#grid').innerHTML=V.map((v,i)=>`<li><button class="card" type="button" data-i="${i}"><img src="img/${v.id}.webp" width="1328" height="800" alt="${v.n} variant of the IRBIS trainer" loading="lazy"><span class="tx"><span class="code"><b>${String(i+1).padStart(2,'0')}</b>Kontext edit</span><h3>${v.n}</h3><p>${v.note}</p>${vd(v)}</span></button></li>`).join('');
+$('#bars').innerHTML=V.map(v=>`<div class="r"><span>${v.n}</span><div class="t"><div class="f ${v.k?'':'m'}" style="width:${v.k?100:35}%"></div></div><span>${v.k?'Kept':'Drift'}</span></div>`).join('')+'<p>Orange: silhouette, panels and embossing preserved. Grey: Kontext redesigned the shoe.</p>';
+let cur=4;
+function show(i,scroll){
+  cur=i;const v=V[i];
+  after.src=`img/${v.id}.webp`;after.alt=`${v.n} variant of the IRBIS trainer`;
+  $('#tagR').textContent='Kontext · '+v.n;
+  $('#vT').textContent=v.n;
+  const e=$('#vV');e.textContent=(v.k?'Shape kept · ':'Shape drifted · ')+v.note;e.className='vd '+(v.k?'k':'d');
+  $('#vP').innerHTML='<b>PROMPT</b>';$('#vP').append(v.p+KEEP);
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.i===i)));
+  if(scroll)stage.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.chip,.card');if(b)show(+b.dataset.i,b.classList.contains('card'))});
+function setX(p){p=Math.max(0,Math.min(100,p));stage.style.setProperty('--x',p+'%');stage.setAttribute('aria-valuenow',Math.round(p))}
+let drag=false;const pos=e=>{const r=stage.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+stage.addEventListener('pointerdown',e=>{drag=true;stage.setPointerCapture(e.pointerId);pos(e)});
+stage.addEventListener('pointermove',e=>{if(drag)pos(e)});
+stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
+stage.addEventListener('keydown',e=>{const n=+stage.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'){setX(n-5);e.preventDefault()}if(e.key==='ArrowRight'){setX(n+5);e.preventDefault()}});
+setX(50);show(cur);
+}
+</script>
+<script src="/tl/layer.js?v=26" defer></script>
+</body>
+</html>
