@@ -283,6 +283,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
  </div>
 </header>
 
+<style id="pst-css">.pst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(24px,3vw,36px);background:rgba(242,238,230,.18);border:1px solid rgba(242,238,230,.18)}.pst>div{background:rgba(11,11,12,.86);padding:16px 18px 18px;display:grid;gap:6px;align-content:start}.pst .k{font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.14em;color:#FF5A1F}.pst h3{margin:0;font:900 17px/1.1 var(--head,inherit);letter-spacing:.02em;text-transform:uppercase;color:#F2EEE6}.pst p{margin:0;font-size:14.5px;line-height:1.45;color:#D8D3C8}.pst .tg{margin-top:4px;font:700 10.5px/1.35 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#FF5A1F}@media(max-width:900px){.pst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pst{grid-template-columns:minmax(0,1fr)}.pst>div{padding:14px 16px}}</style>
 <section class="hero" id="top" data-tigre-field data-tf-mode="pattern" data-tf-iso="9">
  <img class="field" src="img/stripes.webp" alt="">
  <div class="wrap hero-in">
@@ -296,6 +297,12 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="#standard">Draft the standard →</a><a class="btn" href="#summary">In 30 seconds ↓</a></div>
    </div>
    <figure class="plate"><img id="heroimg" src="img/v2/hero.webp" alt="PANTERA pattern pieces painted onto the GARRA TS-27 last, outside view: dark mudguard and counter, red side flash and back facing, grey collars" width="1760" height="902"><figcaption class="tag">Outside view · the pattern on the <span class="vtag">GARRA TS-27 V2</span></figcaption></figure>
+  </div>
+  <div class="pst" role="list" aria-label="The case in 60 seconds">
+   <div role="listitem"><span class="k">WHO</span><h3>THE PATTERN ROOM</h3><p>Footwear developers who must hand a factory a basketball boot pattern it can cut, for a player who needs a high-top that survives sudden turns.</p></div>
+   <div role="listitem"><span class="k">PROBLEM</span><h3>FIT BY FEEL</h3><p>A pattern starts as tape on a last and lives in the engineer&rsquo;s hands. Whether the flat parts still fit the last is judged by eye.</p></div>
+   <div role="listitem"><span class="k">DECISION</span><h3>THE BOOK, IN CODE</h3><p>Run Frank Jones&rsquo;s 17-step basketball standard on a 3D last without dropping a rule, then wrap the flat pattern back onto the last.</p></div>
+   <div role="listitem"><span class="k">RESULT</span><h3>FIT, MEASURED</h3><p>11 parts at size, all 19 book measurements in tolerance, girth within 0.4&nbsp;% of the V2 last. Tech pack, Rhino 9 + DXF files, paper test kit.</p><span class="tg">Digital study &middot; nothing sewn or wear-tested yet</span></div>
   </div>
  </div>
  <span class="spectrum"></span>
@@ -389,11 +396,13 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
 <section class="band" id="summary">
  <div class="wrap">
   <div class="sh"><h2 data-r class="caps">IN 30 SECONDS</h2><p class="it">The brief / The work / The proof</p></div>
+  <details class="pfold"><summary>THE BRIEF, THE WORK, THE PROOF <small>The longer version · 3 notes</small></summary>
   <div class="tl">
    <div><h3 class="caps">THE BRIEF</h3><p>Take a pattern engineer's hand method, Frank Jones's basketball boot standard, and run it end to end in code on a 3D last, without losing a single rule of the craft.</p></div>
    <div><h3 class="caps">THE WORK</h3><p>Digital taping of the GARRA TS-27 last, a double standard in 17 steps, 11 parts cut at size with 2 mm radii, a reworked V2 last for a basketball forefoot, and the pattern wrapped back onto the last in 3D.</p></div>
    <div><h3 class="caps">THE PROOF</h3><p>All 19 of the book's measurements within tolerance. Pattern girth within 0.4 % of the last on V2. Every part delivered as a tech pack, Rhino 9 and DXF files, and a printable paper test kit.</p></div>
   </div>
+  </details>
   <div class="cta"><p>Hiring for design technology, pattern engineering or technical documentation? This is how I work.</p>
    <a href="https://www.linkedin.com/in/henryortega/" target="_blank" rel="noopener">LinkedIn →</a><a class="o" href="../full/#product">← Portfolio</a><a class="o" href="#files">The files ↓</a></div>
  </div>
@@ -402,6 +411,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
 <section class="band alt" id="idea">
  <div class="wrap">
   <div class="sh"><h2 data-r class="caps">THE IDEA</h2><p class="it">Hand method / Computational tools / Same rules</p></div>
+  <details class="pfold"><summary>THE TEST, THE RULES, THE PAYOFF <small>Tape to code · 4 notes</small></summary>
   <div class="cols">
    <div class="copy">
     <h3>THE TEST</h3>
@@ -415,6 +425,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
     <p class="it" style="font-size:19px;color:var(--muted)">GARRA TS-27 last, UK 8 / US 9 sample size · Rhino 9 files + Python · a study, not a production pattern.</p>
    </div>
   </div>
+  </details>
  </div>
 </section>
 
