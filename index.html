@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><link rel="stylesheet" href="ts/ts-fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Henry Ortega · Tigre Studio · Computational CMF & Digital Materials</title>
+<title>Henry Ortega · Tigre Studio · Footwear & Soft-Goods Development Engineer</title>
 <script>(function(){var h=location.hash.slice(1);if(!h||h.charAt(0)==="/"||h==="content"||h==="definition")return;var lens=["fw","cm","dg","ux","work","range","career","how"];location.replace((lens.indexOf(h)>-1?"hire/#":"full/#")+h)})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Henry Ortega, Tigre Studio: computational CMF and digital materials for automotive, consumer products and footwear. Woven, perforated, grained and printed surfaces generated in Rhino 9 and Grasshopper, with colourways, finishes and the files factories build from.">
+<meta name="description" content="Henry Ortega, Tigre Studio: footwear and soft-goods development engineer. 16 years at Nike from concept to factory tooling, nearly three with tier-1 factories in Taichung, and complete shoes built from the last to the mold in Rhino and Grasshopper.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tigre Studio · Computational CMF &amp; digital materials">
 <meta property="og:description" content="Colour, material and finish, designed with code: textiles, perforations, grains and lattices for cars, products and footwear. Henry Ortega, Tigre Studio.">
@@ -413,11 +413,11 @@ p{text-wrap:pretty}
   <a class="brand" href="#/" aria-label="Tigre Studio, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9c8-5 18 5 26 0M3 16c8-5 18 5 26 0M3 23c8-5 18 5 26 0" stroke="#FF3D00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>TIGRE</span></a>
   <nav class="nav" aria-label="Main">
     <a href="#/work" data-nav="work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
-    <a href="#/materials" data-nav="materials"><span class="roll"><span>Materials</span><span aria-hidden="true">Materials</span></span></a>
-    <a href="texture-lab/"><span class="roll"><span>CMF Lab</span><span aria-hidden="true">CMF Lab</span></span></a>
+    <a href="nike/"><span class="roll"><span>Nike work</span><span aria-hidden="true">Nike work</span></span></a>
+    <a href="soft-goods/"><span class="roll"><span>Soft goods</span><span aria-hidden="true">Soft goods</span></span></a>
     <a href="lab/"><span class="roll"><span>Pattern + Tooling</span><span aria-hidden="true">Pattern + Tooling</span></span></a>
     <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
-    <a href="hire/#cm"><span class="roll"><span>Hire me</span><span aria-hidden="true">Hire me</span></span></a>
+    <a href="hire/"><span class="roll"><span>Hire me</span><span aria-hidden="true">Hire me</span></span></a>
     <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
   </nav>
   <button class="knurl" id="theme" type="button" aria-label="Switch to light mode"></button>
@@ -432,8 +432,8 @@ p{text-wrap:pretty}
     <div class="wrap">
       <h1 id="h-home" aria-label="TIGRE"><span aria-hidden="true" class="chars">TIGRE</span></h1>
       <div class="grid">
-        <p class="cap" data-intro><b>Henry Ortega</b> designs colour, material and finish with code: woven, perforated, grained and printed surfaces for cars, consumer products and footwear, generated in Grasshopper and rendered as real materials. Sixteen years bringing new materials to the factory floor. Now he designs them.</p>
-        <div class="hcta" data-intro><a class="hb pri" href="#/work">See the work <span>→</span></a><a class="hb" href="texture-lab/">Texture Lab · computed CMF <span>→</span></a><span class="mono hav"><i></i>Open to CMF, digital materials + design roles · any industry · Portland / remote</span></div>
+        <p class="cap" data-intro><b>Henry Ortega</b> is a footwear and soft-goods development engineer. Sixteen and a half years at Nike taking shoes from concept to factory tooling, nearly three of them with tier-1 factories in Taichung. Now he builds complete shoes himself, from the last to the cut parts to the mold, in Rhino and Grasshopper.</p>
+        <div class="hcta" data-intro><a class="hb pri" href="hire/">Hiring? Start here <span>→</span></a><a class="hb" href="nike/">Nike case studies <span>→</span></a><span class="mono hav"><i></i>Open to footwear development, tooling + soft-goods engineering roles · Portland / open to relocation</span></div>
         <div class="read mono" data-intro aria-hidden="true">
           <div class="readout"><span>Field</span><b id="ro-mode">Coat</b></div>
           <div class="readout"><span>Attractor</span><b id="ro-att">0.50 , 0.50</b></div>
@@ -1041,15 +1041,15 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['talus','cabina-01','irbis','tg-3','lattice-textiles','soft-systems','node-lab','pantera','jv-pattern-study','pinta-01','jk-harrington','texture-lab','ohm-01','brosrob','city-shells','tg-01'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['cabina-01','irbis','lattice-textiles'].includes(p.slug)?1:0})}
+const TOP=['irbis','pantera','jv-pattern-study','talus','tg-01','tg-3','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;
 idx.innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>!ARCV.includes(p.slug)).map(([p,i],n)=>`<li><a class="row" href="#/work/${p.slug}" data-i="${i}"><span class="n">${String(n+1).padStart(2,'0')}</span><span class="th"><img src="${p.img}" alt="" loading="lazy" width="200" height="200"></span><h3>${p.t}${p.nw?'<span class="new">NEW</span>':''}</h3><span class="d">${p.d}</span><span class="y mono muted">${p.y}</span></a></li>`).join('');
 const fr=D.getElementById('fresh');
 const FW=p=>/footwear/i.test(p.d)?0:1;const LABC=`<a class="fcard" href="lab/" data-r><span class="im"><img src="pantera/img/tt22.webp" alt="PANTERA pattern pieces wrapped on the last" loading="lazy" width="400" height="300" style="object-fit:contain;background:#fff"></span><span class="new">NEW</span><span class="tx"><h3>Pattern + Tooling Lab</h3><span class="d">Footwear · Pattern · Tooling · Interactive</span><span class="go">Open the lab →</span></span></a>`;/* lab card */
-const HERO=['talus','cabina-01','tg-3','irbis','lattice-textiles','node-lab'];/* hero projects, in order */
+const HERO=['irbis','pantera','jv-pattern-study','talus','tg-01','tg-3'];/* hero projects, in order */
 const hcard=p=>`<a class="fcard" href="#/work/${p.slug}" data-r><span class="im"><img src="${p.img}" alt="${p.alt||''}" loading="lazy" width="400" height="300"></span>${p.nw?'<span class="new">NEW</span>':''}<span class="tx"><h3>${p.t}</h3><span class="d">${p.d}</span><span class="go">Open case →</span></span></a>`;
 const HP=HERO.map(k=>P.find(p=>p.slug===k)).filter(Boolean);fr.innerHTML=HP.map(hcard).join('');
 const pv=D.getElementById('preview'),pvi=D.getElementById('pv-img');

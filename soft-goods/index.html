@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soft goods for robotics + wearables · Henry Ortega</title>
+<meta name="description" content="Henry Ortega: footwear development skills applied to robot skins, grippers and wearables. TG-01 skin built like a shoe, Soft Systems printable materials, BrosRob soft shell, TG-3 gripper, and Nike Hyperboot electronics integration.">
+<link rel="canonical" href="//tigrestudio.co/soft-goods/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tigrestudio.co/soft-goods/">
+<meta property="og:title" content="Soft goods for robotics + wearables · Henry Ortega"><meta property="og:description" content="Henry Ortega: footwear development skills applied to robot skins, grippers and wearables. TG-01 skin built like a shoe, Soft Systems printable materials, BrosRob soft shell, TG-3 gripper, and Nike Hyperboot electronics integration.">
+<meta property="og:image" content="https://tigrestudio.co/hire/img/og-dev.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/dev-pages.css">
+<style>
+.page-hero{padding:64px 0 56px;border:0}
+.page-hero .crumb{font:700 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.page-hero .crumb a{color:var(--accent-text);text-decoration:none}
+.page-hero h1{font:900 clamp(48px,7.4vw,104px)/.88 var(--font-head);text-transform:uppercase;letter-spacing:-.015em;margin:16px 0 0}
+.page-hero .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:62ch;margin:20px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{font:700 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-control);padding:10px 12px}
+.toc a:hover{background:var(--ink);color:var(--ground)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start;margin-top:40px}
+.case .vis{position:sticky;top:88px;display:grid;gap:14px}
+.case .vis .im{background:#0B0B0C;aspect-ratio:4/3;overflow:hidden}
+.case .vis img,.case .vis svg{width:100%;height:100%;object-fit:cover;display:block}
+.case .vis .cap{font:700 10px/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.case .vis .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case .vis .pair .im{aspect-ratio:1/1}
+.blk{border-top:2px solid var(--ink);padding:18px 0 22px}
+.blk+.blk{border-top:1px solid var(--grid-line)}
+.blk h3{font:700 11px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}
+.blk p{margin:0;font-size:16px;line-height:1.55}
+.blk ul{margin:0;padding-left:18px;font-size:16px;line-height:1.55}
+.blk li{margin:4px 0}
+.blk.res p{font:900 22px/1.15 var(--font-head);text-transform:uppercase}
+.blk.you{background:var(--surface-raised);border:1px solid var(--grid-line);padding:18px 20px;margin-top:8px}
+.blk.you h3{color:var(--ink)}
+.src{font:11px/1.6 var(--font-mono);color:var(--ink-muted);margin-top:14px;word-break:break-word}
+.src a{color:var(--ink-muted)}
+.ctitle{font:900 clamp(32px,4.4vw,60px)/.92 var(--font-head);text-transform:uppercase;margin:10px 0 0}
+.prog-list{width:100%;border-collapse:collapse;margin-top:36px;font-size:15px}
+.prog-list th{font:700 10px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:0 12px 12px;border-bottom:2px solid var(--ink)}
+.prog-list td{padding:14px 12px;border-bottom:1px solid var(--grid-line);vertical-align:top}
+.prog-list td:first-child{width:84px}
+.prog-list td:first-child img{width:72px;height:72px;object-fit:cover;display:block}
+.prog-list td:nth-child(2){font:900 16px/1.15 var(--font-head);text-transform:uppercase;width:20%}
+.prog-list td:nth-child(2) span{display:block;font:700 10px/1.5 var(--font-mono);letter-spacing:.08em;color:var(--ink-muted);margin-top:4px}
+.prog-list td:last-child{font:11px var(--font-mono);white-space:nowrap}
+.prog-list a{color:var(--accent-text)}
+@media(max-width:1000px){.case{grid-template-columns:1fr}.case .vis{position:static}}
+@media(max-width:640px){.prog-list thead{display:none}.prog-list tr{display:grid;grid-template-columns:72px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--grid-line)}.prog-list td{border:0;padding:0;width:auto!important}.prog-list td:first-child{grid-row:span 3}.prog-list td:last-child{white-space:normal}}
+
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="../hire/"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega<span>· TIGRE STUDIO</span></a>
+  <nav aria-label="Sections"><ul><li><a href="#transfer">What carries over</a></li><li><a href="#tg01">TG-01</a></li><li><a href="#softsystems">Soft Systems</a></li><li><a href="#brosrob">BrosRob</a></li><li><a href="#tg3">TG-3</a></li><li><a href="../hire/">Overview</a></li></ul></nav>
+  <div class="act">
+   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode"><span>Paper</span> / <span>Ink</span></button>
+   <a class="cta" href="../hire/#contact">Contact</a>
+  </div>
+ </div>
+</header>
+<main id="top">
+
+<section class="page-hero grid-bg">
+ <div class="wrap">
+  <p class="crumb"><a href="../hire/">Henry Ortega</a> / Soft goods · robotics + wearables</p>
+  <h1>Soft goods<br>for robots</h1>
+  <p class="lede">A shoe is a soft product engineered to flex millions of times, built on a 3D form and handed to a factory as a tech pack. Robot skins, grippers and wearables need exactly that. Here is the footwear work that carries over, and four studio projects that apply it.</p>
+  <div class="toc"><a href="#transfer">What carries over</a><a href="#tg01">TG-01 skin</a><a href="#softsystems">Soft Systems</a><a href="#brosrob">BrosRob</a><a href="#tg3">TG-3 gripper</a></div>
+  <p class="press" style="margin-top:22px">Honest scope: I haven't worked at a robotics company. Nike Hyperboot and Hyperslide were electronics inside soft goods; the studio projects below are my own, modelled in Rhino and Grasshopper.</p>
+ </div>
+</section>
+
+<section id="transfer">
+ <div class="wrap">
+  <p class="eb">01 · What carries over</p>
+  <h2 class="h2">Footwear skills,<br>robot problems</h2>
+  <table class="xfer">
+   <thead><tr><th>What I've done</th><th>In footwear</th><th>For robots + wearables</th></tr></thead>
+   <tbody>
+    <tr><td>Pattern on a 3D form</td><td>Flattening a last into cut parts with allowances, then grading across sizes.</td><td><span class="arrow">→</span> Skins and covers patterned on robot links, sized for range of motion.</td></tr>
+    <tr><td>Bonding + no-sew</td><td>Heat-press lamination, no-sew / fuse and bonding scaled with factories at Nike Air.</td><td><span class="arrow">→</span> Seam-free covers, padding and laminated panels that survive flex.</td></tr>
+    <tr><td>Electronics in soft goods</td><td>Hyperboot and Hyperslide: battery, heat, air and Bluetooth routed inside a shoe and a strap.</td><td><span class="arrow">→</span> Harness routing, battery housings and service openings in soft enclosures.</td></tr>
+    <tr><td>Tooling + tolerances</td><td>Tooling tolerances, multi-part tooling blueprints and manufacturing-readiness gates.</td><td><span class="arrow">→</span> Molded grips, pads and overmolds with tolerances a vendor can hold.</td></tr>
+    <tr><td>Factory hand-off</td><td>Tech packs, spec systems and on-site factory training in Taiwan and Korea.</td><td><span class="arrow">→</span> Soft-goods specs and BOMs that a contract manufacturer can build from.</td></tr>
+   </tbody>
+  </table>
+  <div class="archive-note"><p>Proof from shipping products: electronics-integration specs for Nike × Hyperice Hyperboot and Hyperslide, and early-stage tooling and hardware on Project Amplify.</p><a class="btn" href="../nike/#hyper">Read the Nike case study →</a></div>
+ </div>
+</section>
+
+<section id="tg01" class="grid-bg">
+ <div class="wrap">
+  <p class="eb">02 · TG-01 Upper · home humanoid</p>
+  <h2 class="ctitle">A robot skin<br>built like a shoe</h2>
+  <div class="case">
+   <div class="vis"><div class="im"><img src="img/tg01_layers.webp" alt="TG-01 in four layers: skeleton, knit skin, overlays and counters, finish"></div><div class="pair"><div class="im"><img src="img/tg01_foot.webp" alt="TG-01 shoe-built foot with EVA sidewall and rubber lugs"></div><div class="im" style="background:#fff"><img src="img/tg01_sheet.webp" alt="A100 knee actuator exploded technical sheet" style="object-fit:contain"></div></div><p class="cap">Layers · shoe-built foot · A100 knee actuator sheet. Tigre Studio.</p></div>
+   <div>
+    <div class="blk"><h3>The brief</h3><p>Home robots are getting dressed. The skin has to stretch across 29 joints, take bumps from furniture, come off for washing and never carry load.</p></div>
+    <div class="blk"><h3>The footwear answer</h3><ul><li><b>Knit skin</b> with rib zones that stretch and recover across every joint.</li><li><b>Welded TPU overlays</b> for structure and abrasion lines without stitching.</li><li><b>Moulded counters</b> at shoulder, knee and hip, like a heel counter, where the robot gets hit.</li><li><b>Laced back closure</b> so the skin comes off for the wash and tension adjusts fit.</li><li><b>Pull tabs</b> as handling points to lift, dress and service.</li><li><b>Shoe-built feet</b>: EVA sidewall, rubber lugs, toe cap.</li></ul></div>
+    <div class="blk"><h3>Built for a supplier</h3><p>One Rhino file, 172 parts on construction layers (skeleton, knit, overlay, counters, closure, sole, visor), so a pattern maker or a supplier can pull one layer at a time. Exploded sheets for the A100 knee actuator and the B25 hot-swap battery, with a service procedure.</p></div>
+    <div class="blk res"><h3>Numbers</h3><p>7 layers · 172 parts · 1.60 m · 3 colourways</p></div>
+    <p><a class="btn pri" href="../tg-01/">Open TG-01 →</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="softsystems">
+ <div class="wrap">
+  <p class="eb">03 · Soft Systems · printable soft materials</p>
+  <h2 class="ctitle">One logic,<br>three soft parts</h2>
+  <div class="case">
+   <div class="vis"><div class="im" style="background:#fff"><img src="img/ss_shoulder.webp" alt="Printed mesh draped over a robot shoulder cap dome" style="object-fit:contain"></div><div class="pair"><div class="im" style="background:#fff"><img src="img/ss_quarter.webp" alt="Printed skin on tulle for a shoe quarter panel" style="object-fit:contain"></div><div class="im" style="background:#fff"><img src="img/ss_armrest.webp" alt="Graded lattice core fitted to an armrest tray from a pressure map" style="object-fit:contain"></div></div><p class="cap">Robot shoulder cap · shoe quarter · armrest core. Grasshopper.</p></div>
+   <div>
+    <div class="blk"><h3>The brief</h3><p>Nine 3D-printable materials in three families (mesh, skin, core) written as Grasshopper rules instead of mood boards, then pointed at real parts.</p></div>
+    <div class="blk"><h3>Three applications</h3><ul><li><b>Footwear quarter panel</b> · skin printed flat on stretched tulle, then lasted around the heel: grip where the laces pull and the heel locks, bend everywhere else. 15.3 g, about 43 min.</li><li><b>Robot shoulder cap</b> · mesh printed flat and draped over the dome.</li><li><b>Armrest insert</b> · lattice core graded from a pressure map and fitted to its tray.</li></ul></div>
+    <div class="blk"><h3>Why it matters for soft goods</h3><p>Padding, grip and ventilation zones placed by rule from load and motion, with a print check and a step-by-step file another engineer can rerun.</p></div>
+    <p><a class="btn pri" href="../soft-systems/">Open Soft Systems →</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="brosrob" class="grid-bg">
+ <div class="wrap">
+  <p class="eb">04 · BrosRob · soft-shell humanoid</p>
+  <h2 class="ctitle">Fifteen zones,<br>three wardrobes</h2>
+  <div class="case">
+   <div class="vis"><div class="im" style="background:#fff"><img src="img/br_tp.webp" alt="BrosRob tech pack sheet with orthographic views and material callouts" style="object-fit:contain"></div><div class="pair"><div class="im"><img src="img/br_hero.webp" alt="BrosRob V2 in the utility wardrobe"></div><div class="im"><img src="img/br_knit.webp" alt="Performance knit swatch"></div></div><p class="cap">Tech pack · utility wardrobe · knit swatch.</p></div>
+   <div>
+    <div class="blk"><h3>The brief</h3><p>A soft-shell home robot on a wheeled base, dressed three ways: performance knit, warm home upholstery and utility workwear.</p></div>
+    <div class="blk"><h3>How</h3><ul><li>One Rhino model with 15 material zones; every swap scripted.</li><li>A tech pack with orthographic views and a material callout for each zone.</li><li>How the skin comes off: from shell to wardrobe, step by step.</li></ul></div>
+    <div class="blk"><h3>Honest note</h3><p>Material renders are AI-assisted passes (Vizcom) on my Rhino model; the zones, specs and tech pack are mine.</p></div>
+    <p><a class="btn pri" href="../brosrob/">Open BrosRob →</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tg3">
+ <div class="wrap">
+  <p class="eb">05 · TG-3 · gripper</p>
+  <h2 class="ctitle">Hard parts,<br>soft covers</h2>
+  <div class="case">
+   <div class="vis"><div class="im"><img src="img/tg3_exp.webp" alt="TG-3 gripper exploded view, part by part"></div><div class="pair"><div class="im"><img src="img/tg3_wrist.webp" alt="TG-3 wrist coupling close-up"></div><div class="im"><img src="img/lat_board.webp" alt="Lattice textile material board"></div></div><p class="cap">Exploded build · wrist coupling · lattice textiles.</p></div>
+   <div>
+    <div class="blk"><h3>The brief</h3><p>An industrial three-finger gripper for an open humanoid model (Asimov 1, NVIDIA SimReady): wrist interface, a real four-bar mechanism and CMF in three colourways.</p></div>
+    <div class="blk"><h3>How</h3><ul><li>How each part is made, part by part, from the exploded build.</li><li>Colour on covers only; accent colour marks the interface; grip is always black.</li><li>Clay renders first, then colour, so the geometry is judged before the finish.</li></ul></div>
+    <p><a class="btn pri" href="../tg-3/">Open TG-3 →</a> <a class="btn" href="../lattice-textiles/">Lattice textiles →</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <p class="eb">Contact</p>
+  <p class="big">Let's build<br>something real</p>
+  <div class="row">
+   <a class="btn pri" href="mailto:ortegatohenry@gmail.com">ortegatohenry@gmail.com</a>
+   <a class="btn" href="https://www.linkedin.com/in/henryortega" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download>Résumé · footwear</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Resume-Soft-Goods.pdf" download>Résumé · soft goods</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Portfolio-Development.pdf" download>Portfolio (PDF)</a>
+   <a class="btn" href="../hire/">← Back to the overview</a>
+  </div>
+  <p class="fine">Henry Mauricio Ortega · Tigre Studio · Portland, OR · English / Español</p>
+ </div>
+</section>
+</main>
+<div class="stripe" aria-hidden="true" id="stripe"></div>
+<script>
+(function(){const R=document.documentElement;document.getElementById('tog').addEventListener('click',()=>{const n=R.dataset.theme==='dark'?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}});
+document.getElementById('stripe').innerHTML=['#58BFE6','#2D7BEF','#0138F8','#81176C','#E92100','#FCA000','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8'].map(c=>'<i style="background:'+c+'"></i>').join('');})();
+</script>
+</body>
+</html>

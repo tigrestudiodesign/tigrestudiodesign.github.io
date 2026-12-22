@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nike case studies · Henry Ortega · Footwear development engineer</title>
+<meta name="description" content="Henry Ortega at Nike, 2010-2026: Flyknit pad-printing (Milestone Award 2014), nearly three years with tier-1 factories in Taichung, and electronics integration inside soft goods on Hyperboot and Hyperslide.">
+<link rel="canonical" href="//tigrestudio.co/nike/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tigrestudio.co/nike/">
+<meta property="og:title" content="Nike case studies · Henry Ortega · Footwear development engineer"><meta property="og:description" content="Henry Ortega at Nike, 2010-2026: Flyknit pad-printing (Milestone Award 2014), nearly three years with tier-1 factories in Taichung, and electronics integration inside soft goods on Hyperboot and Hyperslide.">
+<meta property="og:image" content="https://tigrestudio.co/hire/img/og-dev.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/dev-pages.css">
+<style>
+.page-hero{padding:64px 0 56px;border:0}
+.page-hero .crumb{font:700 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.page-hero .crumb a{color:var(--accent-text);text-decoration:none}
+.page-hero h1{font:900 clamp(48px,7.4vw,104px)/.88 var(--font-head);text-transform:uppercase;letter-spacing:-.015em;margin:16px 0 0}
+.page-hero .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:62ch;margin:20px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{font:700 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-control);padding:10px 12px}
+.toc a:hover{background:var(--ink);color:var(--ground)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start;margin-top:40px}
+.case .vis{position:sticky;top:88px;display:grid;gap:14px}
+.case .vis .im{background:#0B0B0C;aspect-ratio:4/3;overflow:hidden}
+.case .vis img,.case .vis svg{width:100%;height:100%;object-fit:cover;display:block}
+.case .vis .cap{font:700 10px/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.case .vis .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case .vis .pair .im{aspect-ratio:1/1}
+.blk{border-top:2px solid var(--ink);padding:18px 0 22px}
+.blk+.blk{border-top:1px solid var(--grid-line)}
+.blk h3{font:700 11px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}
+.blk p{margin:0;font-size:16px;line-height:1.55}
+.blk ul{margin:0;padding-left:18px;font-size:16px;line-height:1.55}
+.blk li{margin:4px 0}
+.blk.res p{font:900 22px/1.15 var(--font-head);text-transform:uppercase}
+.blk.you{background:var(--surface-raised);border:1px solid var(--grid-line);padding:18px 20px;margin-top:8px}
+.blk.you h3{color:var(--ink)}
+.src{font:11px/1.6 var(--font-mono);color:var(--ink-muted);margin-top:14px;word-break:break-word}
+.src a{color:var(--ink-muted)}
+.ctitle{font:900 clamp(32px,4.4vw,60px)/.92 var(--font-head);text-transform:uppercase;margin:10px 0 0}
+.prog-list{width:100%;border-collapse:collapse;margin-top:36px;font-size:15px}
+.prog-list th{font:700 10px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:0 12px 12px;border-bottom:2px solid var(--ink)}
+.prog-list td{padding:14px 12px;border-bottom:1px solid var(--grid-line);vertical-align:top}
+.prog-list td:first-child{width:84px}
+.prog-list td:first-child img{width:72px;height:72px;object-fit:cover;display:block}
+.prog-list td:nth-child(2){font:900 16px/1.15 var(--font-head);text-transform:uppercase;width:20%}
+.prog-list td:nth-child(2) span{display:block;font:700 10px/1.5 var(--font-mono);letter-spacing:.08em;color:var(--ink-muted);margin-top:4px}
+.prog-list td:last-child{font:11px var(--font-mono);white-space:nowrap}
+.prog-list a{color:var(--accent-text)}
+@media(max-width:1000px){.case{grid-template-columns:1fr}.case .vis{position:static}}
+@media(max-width:640px){.prog-list thead{display:none}.prog-list tr{display:grid;grid-template-columns:72px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--grid-line)}.prog-list td{border:0;padding:0;width:auto!important}.prog-list td:first-child{grid-row:span 3}.prog-list td:last-child{white-space:normal}}
+
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="../hire/"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega<span>· TIGRE STUDIO</span></a>
+  <nav aria-label="Sections"><ul><li><a href="#flyknit">Flyknit</a></li><li><a href="#taichung">Taichung</a></li><li><a href="#hyper">Hyperboot</a></li><li><a href="#programs">All programs</a></li><li><a href="../hire/">Overview</a></li></ul></nav>
+  <div class="act">
+   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode"><span>Paper</span> / <span>Ink</span></button>
+   <a class="cta" href="../hire/#contact">Contact</a>
+  </div>
+ </div>
+</header>
+<main id="top">
+
+<section class="page-hero grid-bg">
+ <div class="wrap">
+  <p class="crumb"><a href="../hire/">Henry Ortega</a> / Nike case studies</p>
+  <h1>Nike,<br>2010 – 2026</h1>
+  <p class="lede">Sixteen and a half years in footwear innovation, always between design and the factory: engineer, technical lead in Taichung, innovation manager, lead innovation engineer. Three case studies in depth, then every program and my part in it.</p>
+  <div class="toc"><a href="#flyknit">01 · Pad-printing onto Flyknit</a><a href="#taichung">02 · On the floor in Taichung</a><a href="#hyper">03 · Electronics inside soft goods</a><a href="#programs">All programs</a></div>
+  <p class="press" style="margin-top:22px">Product images are Nike's own public press images. Results are Nike's published figures. Internal files, processes and suppliers are not shown.</p>
+ </div>
+</section>
+
+<section id="flyknit">
+ <div class="wrap">
+  <p class="eb">Case study 01 · Nike Air · 2010 – 2014</p>
+  <h2 class="ctitle">Pad-printing<br>onto Flyknit</h2>
+  <div class="case">
+   <div class="vis"><div class="im"><svg class="svgart" viewBox="0 0 400 300" role="img" aria-label="Diagram: pad-printing a graphic onto a knit upper. A silicone pad picks up ink from an etched plate and transfers it onto the curved knit surface.">
+     <rect width="400" height="300" fill="#0B0B0C"/>
+     <g stroke="#2A2B2E" stroke-width="1"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
+     <rect x="40" y="214" width="130" height="16" fill="#3A3B3F"/><rect x="62" y="210" width="86" height="6" fill="#FF5A1F"/>
+     <text x="40" y="250" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">01 · ETCHED PLATE + INK</text>
+     <path d="M190 70 q40 -30 80 0 v34 q-40 26 -80 0z" fill="#F2EEE6"/><rect x="216" y="34" width="28" height="36" fill="#8C8C8C"/>
+     <text x="96" y="64" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">02 · SILICONE PAD</text>
+     <path d="M120 150 C 170 120, 240 120, 300 160" stroke="#FF5A1F" stroke-width="2" fill="none" stroke-dasharray="5 5"/><path d="M296 152l8 9-12 2z" fill="#FF5A1F"/>
+     <path d="M230 230 C 270 190, 330 186, 370 210 L 370 262 C 330 244, 280 250, 230 270Z" fill="#26272B"/>
+     <g stroke="#3A3B3F" stroke-width="1.2"><path d="M236 240 C 272 208, 328 204, 366 224M236 252 C 274 222, 328 218, 366 238M238 264 C 276 236, 328 232, 366 252"/></g>
+     <path d="M262 236 C 288 214, 322 212, 346 224" stroke="#FF5A1F" stroke-width="6" fill="none"/>
+     <text x="230" y="290" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">03 · CURVED KNIT UPPER</text>
+     <text x="20" y="34" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">MILESTONE AWARD · 2014</text>
+    </svg></div><p class="cap">Diagram, redrawn for this page: plate → pad → curved knit. Not an internal document.</p></div>
+   <div>
+    <div class="blk"><h3>The problem</h3><p>Flyknit uppers are knitted in one piece: they stretch, they curve in three directions and their surface is never flat. On the Free 3.0 and 4.0, a printed graphic had to land on that surface cleanly, the same way on every pair, at production speed.</p></div>
+    <div class="blk"><h3>My part</h3><p>As a Footwear Innovation Engineer at Nike Air I developed the pad-printing approach and took it from the lab to the factories. The same years I developed and scaled other bonding and decoration methods: automated screen printing, heat-press lamination and no-sew / fuse, across Lunarfly, Nike iD and Zoom Hyperfuse.</p></div>
+    <div class="blk"><h3>How</h3><ul><li>Built the digital specs, vector tech packages and cross-sections that tied engineering intent to what the factory ran.</li><li>Worked the process with factory teams until it held up at production volume, not just on a sample.</li></ul></div>
+    <div class="blk res"><h3>Result</h3><p>Nike Milestone Award, 2014</p></div>
+    <div class="blk you"><h3>What it means for your team</h3><p>I know what it takes to move a decoration or bonding process from a good sample to a repeatable line: the spec, the tolerances, and the time on the floor with the factory.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="taichung" class="grid-bg">
+ <div class="wrap">
+  <p class="eb">Case study 02 · Nike Taiwan PMO · Nov 2014 – Jun 2017</p>
+  <h2 class="ctitle">On the floor<br>in Taichung</h2>
+  <div class="case">
+   <div class="vis"><div class="im"><svg class="svgart" viewBox="0 0 400 300" role="img" aria-label="Diagram: the link between Beaverton innovation teams and tier-1 factories in Taichung, carrying feasibility, material trials, tooling optimisation and visual engineering standards.">
+     <rect width="400" height="300" fill="#0B0B0C"/>
+     <g stroke="#2A2B2E" stroke-width="1"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
+     <circle cx="70" cy="120" r="9" fill="#F2EEE6"/><text x="38" y="150" fill="#F2EEE6" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">BEAVERTON</text><text x="38" y="164" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">INNOVATION TEAMS</text>
+     <circle cx="330" cy="120" r="9" fill="#FF5A1F"/><text x="282" y="150" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">TAICHUNG</text><text x="268" y="164" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">TIER-1 FACTORIES</text>
+     <path d="M80 120 C 160 60, 240 60, 320 120" stroke="#FF5A1F" stroke-width="2" fill="none"/>
+     <path d="M80 120 C 160 180, 240 180, 320 120" stroke="#8C8C8C" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
+     <text x="150" y="70" fill="#F2EEE6" font-family="monospace" font-size="9" letter-spacing="1">DESIGN INTENT →</text>
+     <text x="140" y="186" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">← FEASIBILITY + FIXES</text>
+     <g font-family="monospace" font-size="9" letter-spacing="1" fill="#F2EEE6">
+      <rect x="20" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="28" y="229">FLYKNIT</text>
+      <rect x="112" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="120" y="229">VAPORMAX</text>
+      <rect x="204" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="212" y="229">REACT</text>
+      <rect x="296" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="304" y="229">AIR</text>
+     </g>
+     <text x="20" y="270" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">FOUR PLATFORM BUILD-OUTS · NOV 2014 – JUN 2017</text>
+     <text x="20" y="34" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">EXPAT · ENGINEERING TECHNICAL LEAD</text>
+    </svg></div><p class="cap">Diagram, redrawn for this page. Not an internal document.</p></div>
+   <div>
+    <div class="blk"><h3>The problem</h3><p>Four new platforms (Flyknit, VaporMax, React and Air) were being built out with tier-1 factories at the same time. Innovation teams in Beaverton and factory teams in Taiwan needed one person on site who understood both the design intent and the factory's constraints.</p></div>
+    <div class="blk"><h3>My part</h3><p>Engineering Technical Lead, on expatriate assignment in Taichung for nearly three years: the technical liaison between Beaverton innovation teams and the tier-1 factories.</p></div>
+    <div class="blk"><h3>How</h3><ul><li>Ran on-site feasibility assessments, material trials and tooling optimisation.</li><li>Authored standardised visual engineering documentation for the factories.</li><li>Carried design intent to the factory and feasibility fixes back to the US teams.</li></ul></div>
+    <div class="blk res"><h3>Result</h3><p>Visual engineering standards adopted across Asian suppliers</p></div>
+    <div class="blk you"><h3>What it means for your team</h3><p>I've lived the factory side. I can sit with a tooling or development team in Asia, understand what's blocking a sample, and turn it into a fix both sides agree on.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="hyper">
+ <div class="wrap">
+  <p class="eb">Case study 03 · Nike × Hyperice · 2019 – 2025</p>
+  <h2 class="ctitle">Electronics inside<br>soft goods</h2>
+  <div class="case">
+   <div class="vis"><div class="im"><img src="../hire/img/nk_hyperboot.webp" alt="Nike × Hyperice Hyperboot (Nike press image)"></div><div class="pair"><div class="im"><img src="../hire/img/nk_hyperslide.webp" alt="Nike Air Zoom Hyperslide (Nike press image)"></div><div class="im"><img src="../hire/img/nk_amplify.webp" alt="Nike Project Amplify (Nike press image)"></div></div><p class="cap">Hyperboot · Air Zoom Hyperslide · Project Amplify. Nike press images.</p></div>
+   <div>
+    <div class="blk"><h3>The problem</h3><p>Powered footwear puts batteries, heaters, air bladders, controls and Bluetooth inside a product that bends, gets wet and gets stepped on. Every interface between the soft upper and the hard electronics is a place it can fail.</p></div>
+    <div class="blk"><h3>My part</h3><ul><li><b>Hyperboot</b> · electronics-integration documentation and technical specifications for the internal circuitry: routing power, insole-housed battery units and pneumatic-to-thermal hardware connections within the shoe's structure.</li><li><b>Air Zoom Hyperslide</b> · technical documentation and electronics-integration specs for the removable magnetic pod interface, its controls and the Bluetooth module, bridging the soft-goods strap with the hardware.</li><li><b>Project Amplify</b> · early-stage tooling and hardware development, with the footwear development team on upper solutions.</li></ul></div>
+    <div class="blk"><h3>How</h3><p>Four years leading cross-functional work across mechanical, electrical and software teams, run in Smartsheet and Airtable, with the documentation as the single source of truth for every interface.</p></div>
+    <div class="blk res"><h3>Result</h3><p>Hyperboot on sale May 2025 · Hyperslide announced Jul 2026 (Nike)</p></div>
+    <div class="blk you"><h3>What it means for your team</h3><p>Robot skins, grippers and wearables have the same problem: soft parts that must house, route and protect hardware. I've specified those interfaces on shipping products.</p></div>
+    <p class="src">Sources: <a href="https://about.nike.com/en/newsroom/releases/hyperboot-by-nike-hyperice-official-images" target="_blank" rel="noopener">Nike newsroom, Hyperboot, Apr 17 2025</a> · <a href="https://about.nike.com/en/newsroom/releases/nike-and-hyperice-debut-the-nike-air-zoom-hyperslide-an-innovative-recovery-slide-for-all-athletes" target="_blank" rel="noopener">Nike newsroom, Hyperslide, Jul 27 2026</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="programs" class="grid-bg">
+ <div class="wrap">
+  <p class="eb">Every program</p>
+  <h2 class="h2">My part,<br>program by program</h2>
+  <p class="sub">The full write-ups, with launch films and chapter-by-chapter manual walk-throughs, are in the archive.</p>
+  <table class="prog-list">
+   <thead><tr><th></th><th>Program</th><th>My part</th><th>More</th></tr></thead>
+   <tbody>
+    <tr><td><img src="../hire/img/nk_tuned.webp" alt=""></td><td>Tuned Air<span>Nike Innovation · Air</span></td><td>Technical manuals and tech packs for two of the first Tuned Air programs, a new digital method of making Nike Air.</td><td><a href="../full/#p11">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_amplify.webp" alt=""></td><td>Project Amplify<span>Powered footwear</span></td><td>Early-stage tooling and hardware development; upper solutions with the Amplify footwear development team.</td><td><a href="../full/#p06">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_hyperboot.webp" alt=""></td><td>Hyperboot<span>Nike × Hyperice</span></td><td>Electronics-integration documentation and technical specifications for the internal circuitry.</td><td><a href="../full/#p10">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_hyperslide.webp" alt=""></td><td>Air Zoom Hyperslide<span>Nike × Hyperice</span></td><td>Documentation and electronics-integration specs for the removable magnetic pod, controls and Bluetooth module.</td><td><a href="../full/#p09">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_alphafly.webp" alt=""></td><td>Alphafly 4<span>Nike Running</span></td><td>Upper design and technical documentation to move Atomknit into inline, with manufacturing teams in Korea.</td><td><a href="../full/#p01">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_am95000.webp" alt=""></td><td>Air Max 95000<span>Nike Sportswear</span></td><td>Tech packs and documentation to move upper and bottom 3D-printing methods into inline, with partners in Korea, Taiwan and Beaverton.</td><td><a href="../full/#p03">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_mind.webp" alt=""></td><td>Mind 001 + 002<span>Nike Sportswear</span></td><td>Tech packs and documentation for metal printing and a sensory bottom unit, with partners in Korea.</td><td><a href="../full/#p04">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_liquidmax.webp" alt=""></td><td>Air Liquid Max<span>Nike Sportswear</span></td><td>Upper design and technical documentation to move a new upper-shaping material and a performance knit yarn into inline, with partners in Korea.</td><td><a href="../full/#p02">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_picklejus.webp" alt=""></td><td>ACG trail runner<span>ACG</span></td><td>Upper yarn technology development, tech pack design and documentation with the traction innovation team.</td><td><a href="../full/#p05">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_pegasus.webp" alt=""></td><td>Pegasus Premium<span>Nike Running</span></td><td>Authored the tech manual for the sculpted Air Zoom unit and developed the tech packs.</td><td><a href="../full/#p07">Write-up →</a></td></tr>
+    <tr><td><img src="../hire/img/nk_motiva.webp" alt=""></td><td>Motiva<span>Nike</span></td><td>Authored the tech manual and developed the tech packs, documenting the new rocker geometry and cushioning.</td><td><a href="../full/#p08">Write-up →</a></td></tr>
+   </tbody>
+  </table>
+  <p class="press">Earlier: VaporMax and React production tech packs and NXT's documentation system (2017 – 2019); Flyknit, VaporMax, React and Air build-outs in Taichung (2014 – 2017); Lunarfly, Nike iD and Zoom Hyperfuse decoration methods (2010 – 2014). Product images © Nike, Inc.</p>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <p class="eb">Contact</p>
+  <p class="big">Let's build<br>something real</p>
+  <div class="row">
+   <a class="btn pri" href="mailto:ortegatohenry@gmail.com">ortegatohenry@gmail.com</a>
+   <a class="btn" href="https://www.linkedin.com/in/henryortega" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download>Résumé · footwear</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Resume-Soft-Goods.pdf" download>Résumé · soft goods</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Portfolio-Development.pdf" download>Portfolio (PDF)</a>
+   <a class="btn" href="../hire/">← Back to the overview</a>
+  </div>
+  <p class="fine">Henry Mauricio Ortega · Tigre Studio · Portland, OR · English / Español</p>
+ </div>
+</section>
+</main>
+<div class="stripe" aria-hidden="true" id="stripe"></div>
+<script>
+(function(){const R=document.documentElement;document.getElementById('tog').addEventListener('click',()=>{const n=R.dataset.theme==='dark'?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}});
+document.getElementById('stripe').innerHTML=['#58BFE6','#2D7BEF','#0138F8','#81176C','#E92100','#FCA000','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8'].map(c=>'<i style="background:'+c+'"></i>').join('');})();
+</script>
+</body>
+</html>
