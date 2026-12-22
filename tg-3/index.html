@@ -68,9 +68,18 @@ table.tbl th,table.tbl td{padding:10px 14px 10px 0;border-bottom:1px solid var(-
 table.tbl thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 table.tbl tbody th{font:700 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 table.tbl small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted);margin-top:3px}
-.cmfwide{margin-top:28px;overflow-x:auto}
+.cmfwide{margin-top:28px;overflow-x:auto}#cmf .cmfwide{margin-top:20px}
 @media(max-width:700px){.cmfwide table{min-width:680px}}
-.chipc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.chipc i{width:18px;height:18px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}.chipc b{font:700 11px var(--mono)}
+.chipc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.chipc i{width:18px;height:18px;box-shadow:0 0 0 1px var(--muted),inset 0 0 0 1px rgba(255,255,255,.14)}
+.clog{margin-top:18px;border-top:2px solid currentColor;padding-top:10px;font-size:14.5px;line-height:1.5}.clog b.k{font:700 11px var(--mono);letter-spacing:.14em;color:var(--hot-ink);margin-right:6px}
+.cw .fo{margin-top:14px}.cw .fo .parts{margin-top:8px}
+table.cmft th,table.cmft td{padding:9px 14px 9px 0}table.cmft td.why2{color:var(--muted);font-size:13px}table.cmft tbody th b.n{display:inline-block;min-width:22px;color:var(--hot-ink);font:700 11px var(--mono)}
+@media(min-width:701px){table.cmft col.c1{width:20%}table.cmft col.c2{width:13%}table.cmft col.c3{width:22%}table.cmft col.c4{width:15%}}
+.mkph{display:none}
+@media(max-width:700px){.cmfwide.cmfs{overflow:visible}.cmfwide.cmfs table{min-width:0}table.cmft thead{display:none}table.cmft,table.cmft tbody,table.cmft tr{display:block;width:100%}
+ table.cmft tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;border-bottom:1px solid var(--line);padding:7px 0}table.cmft th,table.cmft td{display:block;border:0;padding:1px 0;white-space:normal;font-size:13px;line-height:1.3}table.cmft tbody th small{display:inline;margin-left:6px}
+ table.cmft th,table.cmft td.m,table.cmft td.why2{grid-column:1/-1}table.cmft td.f{order:1}table.cmft td.m{order:2}table.cmft td.why2{order:3}table.cmft caption{display:block;width:100%;line-height:1.6}table.cmft td.f small{display:inline;margin-left:4px}table.cmft td::before{content:attr(data-l) " ";display:inline;margin-right:4px;font:700 9px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}table.cmft td small.lab{margin-top:1px}
+ .mk table.tbl td[data-l="Finish"]{display:none}.mkph{display:block}}.chipc b{font:700 11px var(--mono)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
 .pick{display:grid;gap:8px}
@@ -198,10 +207,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 
 <section id="problem" class="band"><div class="wrap">
 <div class="tp-tb"><div class="sn"><small>Sheet</small><b>02 / 05</b></div><div><small>View</small><b>Interface</b></div><div><small>Flange</small><b>Ø 38 mm</b></div><div><small>Height</small><b>0.61 m</b></div><div><small>Pose</small><b>Elbow 38°</b></div><div><small>Rev</small><b>TG-3 · v3</b></div></div>
-<div class="tp-spec" style="--n:4;margin:0 0 28px"><div><small>Rigid bodies</small><b>26</b></div><div><small>Mass</small><b>35 kg</b></div><div><small>Height</small><b>1.25 m</b></div><div><small>Wrist</small><b>Ø 38 mm</b></div></div>
 
  <div class="sh"><p class="num">01 / Problem</p><div><h2 class="rv">A ROBOT WITH NO HANDS</h2><p class="lead rv">The SimReady model is built for simulation: <b>26 rigid bodies, 35 kg, 1.25 m</b>, and every arm ends at a plain wrist flange. Before a gripper could go on, the arm had to be posed: in its zero pose the wrist sits right on top of the thigh.</p></div></div>
- <details class="fo"><summary>The coupling, the pose, the borrowed marks and the whole robot · 3 notes + FIG 1.1</summary><div class="cols">
+ <details class="fo"><summary>The coupling, the pose, the borrowed marks, the base robot spec and the whole robot · 3 notes + FIG 1.1</summary><div class="tp-spec" style="--n:4;margin:18px 0 24px"><div><small>Rigid bodies</small><b>26</b></div><div><small>Mass</small><b>35 kg</b></div><div><small>Height</small><b>1.25 m</b></div><div><small>Wrist</small><b>Ø 38 mm</b></div></div><div class="cols">
   <div><b class="k">The interface</b><h3>A REAL COUPLING</h3><p>The wrist ends in a plain Ø 38 mm cylinder. A split adapter clamps onto it, four M3 screws pull it down, and a knurled ring locks the amber quick-change plate to its flange. Two amber marks line up when it is closed, and the cable feeds in beside it. The gripper sits dead on the wrist axis.</p></div>
   <div><b class="k">The pose</b><h3>ELBOW AT 38°</h3><p>Arms hang straight down into the hips in the default pose. The forearm, wrist roll and gripper rotate together about the elbow disc, so the fingers clear the legs and land where work happens: in front of the body.</p></div>
   <div><b class="k">The rule</b><h3>NO BORROWED MARKS</h3><p>The maker's logo is cut into the chest plate. It is covered with a blank plate shrink-fitted to the curve; the original mesh is left untouched. The gripper carries no brand at all, only a status light.</p></div>
@@ -250,7 +258,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 <tr data-k="04"><th><b>04</b>Pad block + pad<small>Block 16 × 15 × 34 mm; pad 15 × 3 × 25 mm, 6 ribs</small></th><td data-l="Material">PA12-GF block; silicone 40 Shore A pad</td><td data-l="1,000 units · est.">Block printed (MJF); pad cast in a printed mould</td><td data-l="20,000 units · est.">Block injection-moulded in the link family tool; pad liquid-silicone (LSR) moulded</td><td data-l="Finish">Block satin paint; pad matte 5 GU, moulded ribs</td><td data-l="Joins to">Pad on 2 screws (a wear part); block rides on two pins, so it stays upright</td></tr>
 <tr data-k="05"><th><b>05</b>Finger links · 2 + 1<small>Per finger: two side plates (2.4 mm) and one slotted centre bar, 32 mm pin centres</small></th><td data-l="Material">PA12-GF</td><td data-l="1,000 units · est.">Printed (MJF), pin bores reamed</td><td data-l="20,000 units · est.">Injection-moulded; stamped stainless plates if the cycle test shows bore wear</td><td data-l="Finish">Satin paint 35 GU, bores masked</td><td data-l="Joins to">Upper pins in the clevis, lower pins in the pad block, 9 mm apart: a parallelogram</td></tr>
 <tr><th><b>F</b>Fasteners<small>M3 cap screws: 4 on the plate, 8 on the covers, 6 on the pads</small></th><td data-l="Material">A2 stainless, bought-in</td><td data-l="1,000 units · est.">Heat-set brass inserts in printed parts</td><td data-l="20,000 units · est.">Moulded bosses with thread-forming screws</td><td data-l="Finish">Plain</td><td data-l="Joins to">Inserts or bosses in the part they fix</td></tr>
-</tbody></table><p class="mono muted" style="margin-top:10px">Processes, volumes, fits and finishes are estimates and design targets for a concept. Sizes are read from the model.</p></div>
+</tbody></table><p class="mono muted" style="margin-top:10px">Processes, volumes, fits and finishes are estimates and design targets for a concept. Sizes are read from the model.</p><p class="mono mkph" style="margin-top:6px"><a class="hot" href="#cmf">Finish per part: see 04 CMF spec &rarr;</a></p></div>
   <div class="mk-t"><p class="mono"><b class="hot">TEST FIRST</b><br><span>Planned, not run</span></p><div><ol><li>Print one finger in PA12-GF with steel pins and cycle it 10,000 times through its full 34° stroke: bore wear, play at the pad, does the pad stay upright.</li><li>Clamp the coupling on a Ø 38 mm bar and pull: does the lock ring hold before the clamp slips.</li><li>Close the pads on the 16.5 mm aluminium spool, dry and oily: does it hold without crushing.</li></ol><p>Untested: nothing on this page has been built, printed or loaded yet. These three tests come before any tooling.</p></div></div>
  </div>
 </div></section>
@@ -284,16 +292,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
   <figure class="fig"><img id="cwImg" src="img/full_graphite.webp" width="1920" height="1200" alt="Asimov 1 with TG-3 grippers in the Graphite / Amber finish" loading="lazy"><span class="cwtag" id="cwTag">CW-01 · GRAPHITE / AMBER</span></figure>
   <div>
    <div class="pick" role="group" aria-label="Finish" id="pick"></div>
-   <p class="why" id="cwWhy"></p>
-   <ol class="parts" style="margin-top:22px">
+   <details class="fo"><summary>Why this finish and rules R1–R3</summary>
+   <p class="why" id="cwWhy" style="margin-top:8px"></p>
+   <ol class="parts">
     <li><b>R1</b><div><h3>Colour on covers only</h3><p>Covers are the swappable skin: one tool, any colour. The frame never changes.</p></div></li>
     <li><b>R2</b><div><h3>Accent = interface</h3><p>Wrist plate and clevises carry the accent, so a technician sees where things come apart.</p></div></li>
     <li><b>R3</b><div><h3>Grip is always black</h3><p>Silicone pads stay black in every finish: they wear, and black hides it.</p></div></li>
    </ol>
+   </details>
+   <p class="clog"><b class="k">COLOUR LOGIC</b>Covers carry the colour. The mechanism stays dark. The accent marks where parts come apart. Grip is always black.</p>
    
   </div>
  </div>
- <div class="cmfwide"><table class="tbl cmft"><thead><tr><th>Part · zone</th><th>Colour · CIELAB D65</th><th>Material · process</th><th>Gloss · texture</th></tr></thead><tbody id="cwT"></tbody></table><p class="mono muted" style="margin-top:10px">Gloss at 60°, texture and process are design targets for a concept, not measured samples.</p></div>
+ <div class="cmfwide cmfs"><table class="tbl cmft"><caption class="mono" style="caption-side:top;text-align:left;font:700 11px var(--mono);letter-spacing:.14em;padding-bottom:8px"><span class="hot">CMF SPEC</span> · PER PART · <span id="cwCap">CW-01 GRAPHITE / AMBER</span> · DESIGN TARGETS</caption><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col></colgroup><thead><tr><th>Part · zone</th><th>Colour · CIELAB D65</th><th>Material · process</th><th>Finish target · GU at 60°</th><th>Why</th></tr></thead><tbody id="cwT"></tbody></table><p class="mono muted" style="margin-top:10px">Colours, gloss at 60°, texture and process are design targets for a concept, not measured samples. Numbers 01–05 match the exploded view and the make table.</p></div>
  <div class="credit"><b>Credit.</b> Base robot: <b>Asimov 1</b> by Asimov Inc., from NVIDIA SimReady Central, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Changes by Tigre Studio: arm pose, chest mark covered, colours, and the TG-3 grippers. The gripper is a Tigre Studio concept; it is not an Asimov product.</div>
  <a class="back" href="../#/work">&larr; All work</a>
 </div></section>
@@ -312,12 +323,20 @@ const CW=[
 function lab(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v>.04045?((v+.055)/1.055)**2.4:v/12.92);
  const X=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,Y=c[0]*.2126+c[1]*.7152+c[2]*.0722,Z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883;
  const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return [116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))].map(v=>Math.round(v))}
-const rows=w=>[['Covers','Robot body panels','PC/ABS, painted','Satin · 25 GU','MT-11010 light grain',w.c[0]],['Frame + gripper','Structure, TG-3 body, links','PA12-GF, painted + clear','Satin · 35 GU','Smooth',w.c[1]],['Accent','Wrist plate, clevises, knuckles','6061 Al, hard anodised','Satin · 30 GU','Bead-blast B50',w.c[2]],['Pads + fins','Finger pads, heat-sink ribs','Silicone 40 Shore A / PA12','Matte · 5 GU','Moulded ribs',w.c[3]],['Pins + screws','Four-bar pins, cover screws','303 stainless','Satin metal','Ground']].map(([p,z,m,g,t,h])=>{const L=h?lab(h):null;return `<tr><th>${p}<small>${z}</small></th><td>${h?`<span class="chipc"><i style="background:${h}"></i><b>${h}</b></span><small class="lab">L ${L[0]} · a ${L[1]} · b ${L[2]}</small>`:'<span class="chipc"><i style="background:linear-gradient(135deg,#d9dce1,#8f949b)"></i><b>NATURAL</b></span>'}</td><td>${m}</td><td>${g}<small>${t}</small></td></tr>`}).join('');
+const rows=w=>[
+ ['R','Robot covers','Body panels · not part of TG-3',w.c[0],'PC/ABS, injection-moulded, painted','Satin · 25 GU','MT-11010 light grain','The swappable skin: one tool, any colour. The grain hides handling scuffs.'],
+ ['01','Quick-change plate + collar','Plate accent · collar frame',w.c[2],'6061-T6 plate, CNC-turned, hard anodised; PA12-GF collar','Satin · 30 GU','Bead-blast B50','Where the gripper comes off, so it takes the accent. Anodise does not flake like paint.'],
+ ['02','Split body + side covers','Two shells · two covers',w.c[1],'PA12-GF printed, then PA6-GF30 moulded; painted + clear','Satin · 35 GU','Smooth · ribs moulded in','Takes the robot frame colour, so it reads as part of the arm, not an add-on.'],
+ ['03','Clevis + pins','Clevis accent · pins bare',w.c[2],'6061 clevis, hard anodised; 303 stainless pins, ground','Satin · 30 GU','Bead-blast B50 · pins ground','Knuckles are interfaces, so they take the accent. Bare pins show wear at a glance.'],
+ ['04','Pad block + pad','Pad always black · block frame',w.c[3],'Silicone 40 Shore A pad, LSR; PA12-GF block, painted','Pad 5 GU · block 35 GU','Six moulded ribs','Pads wear and black hides it. A two-screw wear part never has to match.'],
+ ['05','Finger links · 2 + 1','Side plates · centre bar',w.c[1],'PA12-GF, printed, then moulded; pin bores reamed','Satin · 35 GU','Smooth · bores masked','The moving parts stay dark, so the eye goes to the knuckles and the part held.'],
+ ['F','Fasteners','18 × M3 cap screws',null,'A2 stainless, bought-in','Plain metal','As supplied','No finish step to buy; one M3 driver services the whole gripper.']
+].map(([n,p,z,h,m,g,t,y])=>{const L=h?lab(h):null;return `<tr><th><b class="n">${n}</b>${p}<small>${z}</small></th><td data-l="Colour">${h?`<span class="chipc"><i style="background:${h}"></i><b>${h}</b></span><small class="lab">L ${L[0]} · a ${L[1]} · b ${L[2]}</small>`:'<span class="chipc"><i style="background:linear-gradient(135deg,#d9dce1,#8f949b)"></i><b>NATURAL</b></span><small class="lab">Bare stainless</small>'}</td><td class="m" data-l="Material">${m}</td><td class="f" data-l="Finish">${g}<small>${t}</small></td><td class="why2" data-l="Why">${y}</td></tr>`}).join('');
 const pick=D.getElementById('pick');
 pick.innerHTML=CW.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${w.c.slice(0,3).map(h=>`<i style="background:${h}"></i>`).join('')}<span>CW-0${i+1} · ${w.n}</span></button>`).join('');
 const set=i=>{const w=CW[i];pick.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  const img=D.getElementById('cwImg');img.src='img/full_'+w.k+'.webp';img.alt='Asimov 1 with TG-3 grippers in the '+w.n+' finish';
- D.getElementById('cwTag').textContent='CW-0'+(i+1)+' · '+w.n.toUpperCase();D.getElementById('cwWhy').textContent=w.why;D.getElementById('cwT').innerHTML=rows(w)};
+ D.getElementById('cwTag').textContent='CW-0'+(i+1)+' · '+w.n.toUpperCase();D.getElementById('cwWhy').textContent=w.why;D.getElementById('cwCap').textContent='CW-0'+(i+1)+' '+w.n.toUpperCase();D.getElementById('cwT').innerHTML=rows(w)};
 pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(0);
 })();
 </script>
@@ -388,7 +407,7 @@ fin.innerHTML=Object.keys(CW).map((k,i)=>`<button type="button" data-k="${k}" ar
 fin.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCW(b.dataset.k);fin.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 const groups=[['Left arm',/^left_(shoulder|elbow|wrist)/],['Right arm',/^right_(shoulder|elbow|wrist)/],['Legs',/hip|knee|ankle/],['Torso + head',/waist|neck/]];
 const jd=D.getElementById('joints');
-jd.innerHTML=groups.map(([g,re],i)=>`<details class="jg" ${i===0?'open':''}><summary>${g} · ${Object.keys(piv).filter(n=>re.test(n)).length} joints</summary>`+Object.keys(piv).filter(n=>re.test(n)).map(n=>{const j=piv[n];return `<label class="jr"><span>${n.replace(/_/g,' ')}</span><input type="range" min="${j.lo}" max="${j.hi}" step="1" value="0" data-j="${n}"><output>0°</output></label>`}).join('')+'</details>').join('');
+jd.innerHTML=groups.map(([g,re],i)=>`<details class="jg" ${i===0&&innerWidth>700?'open':''}><summary>${g} · ${Object.keys(piv).filter(n=>re.test(n)).length} joints</summary>`+Object.keys(piv).filter(n=>re.test(n)).map(n=>{const j=piv[n];return `<label class="jr"><span>${n.replace(/_/g,' ')}</span><input type="range" min="${j.lo}" max="${j.hi}" step="1" value="0" data-j="${n}"><output>0°</output></label>`}).join('')+'</details>').join('');
 jd.addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;anim=null;demo=false;mark('');hud('custom');setJ(piv[i.dataset.j],+i.value);i.nextElementSibling.textContent=Math.round(piv[i.dataset.j].val)+'°'});
 function syncUI(){jd.querySelectorAll('input').forEach(i=>{const j=piv[i.dataset.j];i.value=j.val;i.nextElementSibling.textContent=Math.round(j.val)+'°'})}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
