@@ -97,6 +97,15 @@ section[id]{scroll-margin-top:60px}
 @media(max-width:700px){.tpf>summary{padding:16px}.tpf>.tp{padding:0 14px 16px}.tpf .tp-t{display:block!important;overflow-x:auto;font-size:13px}}
 .hero.pf .hero-img{margin-top:18px}
 .hero.pf .hero-img img{aspect-ratio:3/2}
+.cs60{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:0}
+.cs60>div{background:var(--ink);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cs60 span.mono{font-size:11px;letter-spacing:.16em;color:var(--hot)}
+.cs60 h3{font:900 clamp(17px,1.5vw,21px)/1.05 var(--disp);margin:0}
+.cs60 p{margin:0;font-size:14.5px;line-height:1.45;font-weight:500}
+.cs60 em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin-top:auto;padding-top:4px}
+html[data-theme=light] .cs60>div{background:var(--paper)}html[data-theme=light] .cs60 span.mono,html[data-theme=light] .cs60 em{color:#B8320C}
+@media(max-width:900px){.cs60{grid-template-columns:minmax(0,1fr)}.cs60>div{padding:14px 16px;gap:5px}.cs60 p{font-size:14px}}
+.tpf.wire{margin-top:30px}.tpf.wire .cols{margin-top:6px}
 @media(min-width:1000px){.hero.pf h1{font-size:clamp(56px,7vw,116px)}.hero.pf h1 .br{display:block}.hero.pf .hero-img{margin-top:0}}
 </style>
 <!--TP:css--><style>
@@ -147,6 +156,12 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
  <p class="tag">ONE MATERIAL SYSTEM. NINE PRINTABLE MATERIALS. THREE FAMILIES.</p>
  <p class="lede">Printed material skins for footwear, robotics and car interiors, built from a rule instead of a mood board. Each material is a Grasshopper definition that designs it, checks it against a 0.4 mm nozzle, writes its property card and sends the file to the printer.</p>
  <div class="hstats"><div><b>9</b><span class="mono">printable materials</span></div><div><b>15</b><span class="mono">Grasshopper definitions</span></div><div><b>18</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors · every check passes</span></div></div>
+ <div class="chain cs60" role="list" aria-label="The case in 60 seconds">
+  <div role="listitem"><span class="mono">WHO</span><h3>TEAMS THAT MAKE SOFT PRODUCTS</h3><p>Footwear, robotics and car-interior teams who need a fabric that moves, a skin that grips and a core that cushions, and need it to print.</p></div>
+  <div role="listitem"><span class="mono">PROBLEM</span><h3>A MOOD BOARD DOES NOT PRINT</h3><p>A texture picked by eye says nothing about a 0.4 mm nozzle, a 45&deg; overhang or a 256 mm bed. You find out at the printer.</p></div>
+  <div role="listitem"><span class="mono">DECISION</span><h3>WRITE THE MATERIAL AS A RULE</h3><p>Each material is one Grasshopper definition that draws it, checks it against the printer, writes its property card and exports the file. All fifteen are wired the same way.</p></div>
+  <div role="listitem"><span class="mono">RESULT</span><h3>NINE PRINT-READY FILES</h3><p>Nine STLs and one G-code with print sheets, every check passing in the file, and the same rules applied to a shoe quarter, a robot shoulder and a car armrest.</p><em class="mono">Digital files and renders &middot; mass and time are estimates</em></div>
+ </div>
  <div class="hero-img"><button class="shot" type="button" data-full="img/ss01-b_mesh_standard.webp" aria-label="Enlarge: SS01-B MESH STANDARD, printed in one piece"><img src="img/ss01-b_mesh_standard.webp" alt="SS01-B MESH STANDARD: orange square rings linked by graphite staples, printed in one piece" width="1400" height="933" fetchpriority="high"></button><span class="pf-cap">SS01-B MESH STANDARD · 3/4 VIEW</span></div>
 </div></header>
 
@@ -166,7 +181,9 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
 <section class="cstep" id="reads" aria-labelledby="h-reads"><div class="wrap">
  <div class="cstep-h"><span class="num mono">02</span><h2 id="h-reads">HOW A FILE READS</h2></div>
  <p class="lede">All fifteen definitions are wired the same way, left to right, one colour per job, so learning one teaches all of them. Three family tools to design, nine single-material files to print, three step-by-step files to explain.</p>
- <ul class="cols"><li style="--c:rgb(11, 11, 12)"><b>00 · HEADER</b><span>Title, READ ME, colour key, named views per column.</span></li><li style="--c:rgb(0, 180, 230)"><b>01 · SOURCE</b><span>Variant slider, SHOW ALL 3, CUSTOM, image path.</span></li><li style="--c:rgb(255, 60, 170)"><b>02 · PATTERN</b><span>The rule: pitch, seeds, map, cell size.</span></li><li style="--c:rgb(230, 40, 60)"><b>03 · SHAPE</b><span>Geometry from the rule, A (part) + B (context).</span></li><li style="--c:rgb(50, 90, 230)"><b>04 · PRINT CHECK</b><span>Every rule tested against a 0.4 mm nozzle.</span></li><li style="--c:rgb(150, 90, 255)"><b>05 · MATERIAL + CARD</b><span>Coloured previews and the property card.</span></li><li style="--c:rgb(60, 190, 60)"><b>06 · BAKE + EXPORT</b><span>Layers in Rhino, STL (and G-code) to the print queue.</span></li></ul><!--TP:key-->
+<details class="tpf wire"><summary><span class="mono tpf-k">02 · THE WIRING</span><span class="tpf-t">SEVEN COLUMNS, ONE COLOUR PER JOB</span><span class="mono tpf-m">Header → source → pattern → shape → print check → card → bake · 8-colour step key · folder tree</span><i aria-hidden="true">+</i></summary><div class="tp">
+ <ul class="cols"><li style="--c:rgb(11, 11, 12)"><b>00 · HEADER</b><span>Title, READ ME, colour key, named views per column.</span></li><li style="--c:rgb(0, 180, 230)"><b>01 · SOURCE</b><span>Variant slider, SHOW ALL 3, CUSTOM, image path.</span></li><li style="--c:rgb(255, 60, 170)"><b>02 · PATTERN</b><span>The rule: pitch, seeds, map, cell size.</span></li><li style="--c:rgb(230, 40, 60)"><b>03 · SHAPE</b><span>Geometry from the rule, A (part) + B (context).</span></li><li style="--c:rgb(50, 90, 230)"><b>04 · PRINT CHECK</b><span>Every rule tested against a 0.4 mm nozzle.</span></li><li style="--c:rgb(150, 90, 255)"><b>05 · MATERIAL + CARD</b><span>Coloured previews and the property card.</span></li><li style="--c:rgb(60, 190, 60)"><b>06 · BAKE + EXPORT</b><span>Layers in Rhino, STL (and G-code) to the print queue.</span></li></ul>
+<!--TP:key-->
  <p class="lede" style="margin-top:34px">The three <em>_STEPS</em> files are techpacks: one coloured column per step, the same colour on the canvas, on the Rhino layer and on the printed board. Every step shows its solver, what goes in and what comes out.</p>
  <ul class="tp-key"><li style="--c:rgb(0, 190, 160)">00 inputs<span>shared sliders</span></li><li style="--c:rgb(0, 180, 230)">01 step<span>first</span></li><li style="--c:rgb(255, 60, 170)">02 step<span>second</span></li><li style="--c:rgb(230, 40, 60)">03 step<span>third</span></li><li style="--c:rgb(50, 90, 230)">04 step<span>fourth</span></li><li style="--c:rgb(150, 90, 255)">05 step<span>fifth</span></li><li style="--c:rgb(255, 89, 31)">06 step<span>sixth</span></li><li style="--c:rgb(60, 190, 60)">07 bake<span>layers + materials</span></li></ul>
 <!--/TP:key-->
@@ -176,6 +193,7 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
 ├─ 02 SKIN/  VORONOI · FIELD LINES · IMAGE
 └─ 03 CORE/  LATTICE · HONEYCOMB · ONE LINE
 05 FABRICATION/PRINT QUEUE/   9 STL · 1 G-code · print sheets</pre>
+</div></details>
 </div></section>
 
 <section class="cstep fam" id="mesh" aria-labelledby="h-mesh"><div class="wrap">
