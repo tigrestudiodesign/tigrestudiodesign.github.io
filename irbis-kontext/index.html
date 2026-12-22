@@ -4,7 +4,7 @@
 <meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IRBIS × KONTEXT · One render, eight material stories · Henry Ortega · Tigre Studio</title>
-<meta name="description" content="Henry Ortega takes one studio render of his IRBIS TR-01 trainer and restyles it into eight colour and material variants with Flux Kontext, running locally in ComfyUI on an 8 GB laptop GPU. Before/after slider, every prompt, and honest notes on what held.">
+<meta name="description" content="Henry Ortega takes one studio render of his IRBIS TR-01 trainer and restyles it into eight colour and material variants with Flux Kontext, running locally in ComfyUI on an 8 GB laptop GPU. Before/after slider, every prompt, a Chinese-craft textile lab with PBR maps, and honest notes on what held.">
 <link rel="canonical" href="//tigrestudio.co/irbis-kontext/">
 <meta property="og:type" content="website"><meta property="og:title" content="IRBIS × KONTEXT · One render, eight material stories">
 <meta property="og:description" content="One IRBIS render, eight CMF variants from plain-language instructions. Flux Kontext in ComfyUI, 5 of 8 kept the silhouette.">
@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter
 </style>
 <header class="bar">
   <a class="brand" href="../" aria-label="Tigre Studio, home"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg><span>TIGRE</span><small>/ IRBIS × KONTEXT</small></a>
-  <nav class="nav" aria-label="Sections"><a href="#compare">Compare</a><a href="#variants">Variants</a><a href="#process">Process</a><a href="#learned">Learned</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#compare">Compare</a><a href="#variants">Variants</a><a href="#textiles">Textiles</a><a href="#process">Process</a><a href="#learned">Learned</a></nav>
   <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
 </header>
 
@@ -137,6 +137,56 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter
 <section class="sec" id="variants"><div class="wrap">
   <div class="sh"><h2>THE EIGHT VARIANTS</h2><span class="code">Tap a card to compare it</span></div>
   <ul class="list" id="grid"></ul>
+</div></section>
+
+<style>
+.tx-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);margin-bottom:clamp(28px,4vw,44px)}
+.tx-flow div{padding:14px 14px 0 0;border-right:1px solid var(--line)}
+.tx-flow div+div{padding-left:14px}.tx-flow div:last-child{border-right:0}
+.tx-flow b{font:400 26px/1 var(--disp);color:var(--hot)}
+.tx-flow h3{font-size:20px;margin:8px 0 6px}
+.tx-flow p{margin:0;font-size:14px;color:var(--muted)}
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.mat{background:var(--card);border:1px solid var(--line);position:relative}
+.mat:before{content:"+";position:absolute;top:-11px;left:-6px;color:var(--hot);font:700 18px/1 var(--mono)}
+.mat .v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.mat figure{margin:0;position:relative}
+.mat img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.mat figcaption{position:absolute;left:6px;bottom:6px;font:700 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 6px;background:#0B0B0C;color:#F2EEE6}
+.mat .tx{padding:12px 14px 14px}
+.mat h3{font-size:22px;margin:6px 0 4px}
+.mat p{margin:0;font-size:14px;color:var(--muted)}
+.shoes{display:grid;gap:clamp(14px,2vw,22px);margin-top:clamp(32px,4vw,52px)}
+.shoes .hd,.shoes .r{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,16px);align-items:center}
+.shoes .hd span{font:700 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.shoes .r{border-top:1px solid var(--line);padding-top:clamp(12px,1.6vw,18px)}
+.shoes .sw{display:flex;gap:12px;align-items:center}
+.shoes .sw img{width:72px;height:72px;object-fit:cover;border:1px solid var(--line);flex:none}
+.shoes h3{font-size:22px}
+.shoes .sw p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.shoes figure{margin:0;background:#E9E6DF;border:1px solid var(--line);position:relative}
+.shoes figure img{width:100%;height:auto;aspect-ratio:996/600;object-fit:cover}
+.shoes figure.best{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+.shoes figure.best:after{content:"BEST";position:absolute;right:8px;top:8px;font:700 9.5px/1 var(--mono);letter-spacing:.14em;background:var(--hot);color:#0B0B0C;padding:5px 7px}
+.shoes .cut{aspect-ratio:996/600;display:grid;place-items:center;text-align:center;padding:16px;font:700 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line)}
+@media (max-width:1000px){.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.tx-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tx-flow div{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important;padding-bottom:12px}}
+@media (max-width:640px){.mats{grid-template-columns:minmax(0,1fr)}.shoes .hd{display:none}.shoes .r{grid-template-columns:minmax(0,1fr)}.tx-flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="textiles"><div class="wrap">
+  <div class="sh"><h2>EVO 02–03 · CHINESE CRAFT TEXTILES</h2><span class="code">Textile lab · Flux + Kontext</span></div>
+  <p style="max-width:70ch;margin:0 0 clamp(24px,3vw,36px);font-size:clamp(16px,1.4vw,18px)">Next question: can the same local setup invent a <b>textile</b>, not just a colour? I studied Chinese craft techniques (gold couching, bead embroidery, mother-of-pearl inlay, Yunjin brocade, Miao batik) and ran a textile lab in Flux, inspired by the procedural embroidery studies of Substance material artist Cino Lai. Then I put the six strongest textiles on IRBIS.</p>
+  <div class="tx-flow">
+    <div><b>01</b><h3>SWATCH</h3><p>Flux text-to-image: 12 top-down textile swatches, 1024 px.</p></div>
+    <div><b>02</b><h3>SEAMLESS</h3><p>Offset by half, Flux repaints the seam so the swatch repeats.</p></div>
+    <div><b>03</b><h3>REALISM PASS</h3><p>Flux img2img at 0.45 with a macro-photo prompt and guidance 2.2.</p></div>
+    <div><b>04</b><h3>PBR MAPS</h3><p>Height, normal, roughness and AO from each tile, for Stager.</p></div>
+    <div><b>05</b><h3>ON THE SHOE</h3><p>Kontext on the IRBIS render: text only, then text plus the swatch as a 2nd reference.</p></div>
+  </div>
+  <ul class="mats" id="mats" style="list-style:none;margin:0;padding:0"></ul>
+  <div class="shoes" id="shoes">
+    <div class="hd"><span>Textile</span><span>EVO 02 · Kontext, text only</span><span>EVO 03 · Text + swatch as reference</span></div>
+  </div>
+  <p class="code" style="margin-top:20px;max-width:90ch;line-height:1.6">Honest read: the swatch reference made the textile far more faithful (Miao, gold clouds, brocade) but pulled most silhouettes toward a generic low court shoe. Text-only kept the IRBIS shape better but guessed the textile. Next: lock the shape with an edge ControlNet from the Rhino model while the swatch drives the surface.</p>
 </div></section>
 
 <style>
@@ -247,6 +297,16 @@ stage.addEventListener('pointerdown',e=>{drag=true;stage.setPointerCapture(e.poi
 stage.addEventListener('pointermove',e=>{if(drag)pos(e)});
 stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
 stage.addEventListener('keydown',e=>{const n=+stage.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'){setX(n-5);e.preventDefault()}if(e.key==='ArrowRight'){setX(n+5);e.preventDefault()}});
+const TX=[
+ {k:'gold',n:'Gold couching clouds',d:'Twisted gold cord tacked over padded cloud motifs on crimson silk.',e2:'Kept the IRBIS shape; textile guessed.',e3:'Closest cloud motif and padding.',best:3},
+ {k:'beads',n:'Jade bead scales',d:'Glass seed and bugle beads in emerald and gold on green velvet.',e2:'Beads read as scattered gems.',e3:'Velvet right, beads too sparse.',best:0},
+ {k:'pearl',n:'Mother-of-pearl lotus',d:'Abalone and pearl shell lotus inlay in black lacquer.',e2:'Became a lacquer shoe with one lotus.',e3:'IRBIS shape held, lotus scattered.',best:3},
+ {k:'brocade',n:'Yunjin brocade',d:'Gold and pearl medallions woven into deep blue silk.',e2:'Dragons, but a softer silhouette.',e3:'Medallions match the swatch.',best:3},
+ {k:'miao',n:'Miao indigo batik',d:'Indigo batik with silver studs and stitched spirals.',e2:'Spirals drawn as thin stitching.',e3:'Spiral relief and studs match closely.',best:3},
+ {k:'tiger',n:'Tiger stripe stitch',d:'Black, orange and gold stripes in wool and silk floss with French knots.',e2:'Drew literal tigers.',e3:null,best:2}
+];
+$('#mats').innerHTML=TX.map((t,i)=>`<li class="mat"><div class="v"><figure><img src="img/tx/sw_${t.k}.webp" width="640" height="640" alt="${t.n} swatch" loading="lazy"><figcaption>Swatch</figcaption></figure><figure><img src="img/tx/tile_${t.k}.webp" width="640" height="640" alt="${t.n} tiled 2 by 2" loading="lazy"><figcaption>Tiled</figcaption></figure><figure><img src="img/tx/lit_${t.k}.webp" width="640" height="640" alt="${t.n} lit with its normal map" loading="lazy"><figcaption>Lit</figcaption></figure></div><div class="tx"><span class="code"><b>${String(i+1).padStart(2,'0')}</b>Flux V2 material</span><h3>${t.n}</h3><p>${t.d}</p></div></li>`).join('');
+$('#shoes').insertAdjacentHTML('beforeend',TX.map(t=>`<div class="r"><div class="sw"><img src="img/tx/sw_${t.k}.webp" alt="" width="72" height="72" loading="lazy"><div><h3>${t.n}</h3><p>${t.best===3?'Best: with the swatch':t.best===2?'Only the text version kept':'Neither held'}</p></div></div><figure class="${t.best===2?'best':''}"><img src="img/tx/e2_${t.k}.webp" width="996" height="600" alt="IRBIS in ${t.n}, text-only edit" loading="lazy"><figcaption class="code" style="padding:8px 10px">${t.e2}</figcaption></figure>${t.e3?`<figure class="${t.best===3?'best':''}"><img src="img/tx/e3_${t.k}.webp" width="996" height="600" alt="IRBIS in ${t.n}, edit with the swatch as reference" loading="lazy"><figcaption class="code" style="padding:8px 10px">${t.e3}</figcaption></figure>`:'<div class="cut">Cut: drifted into a generic side-stripe trainer</div>'}</div>`).join(''));
 setX(50);show(cur);
 }
 </script>
