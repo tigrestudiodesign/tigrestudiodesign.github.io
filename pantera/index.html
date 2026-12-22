@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
  <div class="wrap hd">
   <a class="logo" href="../full/#product" aria-label="Henry Ortega · Tigre Studio portfolio"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#000"/><path d="M6 8h27a5 5 0 0 1 5 5v5H27v20h-10V18H6z" fill="#fff"/><rect x="6" y="40" width="32" height="2" fill="url(#sp)"/><defs><linearGradient id="sp"><stop offset="0" stop-color="#59c0e6"/><stop offset=".2" stop-color="#0036f9"/><stop offset=".37" stop-color="#e50000"/><stop offset=".5" stop-color="#ffb000"/><stop offset=".63" stop-color="#e50000"/><stop offset=".8" stop-color="#0036f9"/><stop offset="1" stop-color="#59c0e6"/></linearGradient></defs></svg><span class="lt">Henry Ortega · Tigre Studio</span></a>
   <nav class="scroll" aria-label="Sections">
-   <a href="#cmf">CMF</a><a href="#summary">Summary</a><a href="#idea">The idea</a><a href="#taping">Taping</a><a href="#standard">Standard</a><a href="#parts">Parts</a><a href="#last">On the last</a><a href="#v2">V2 last</a><a href="#checks">Checks</a><a href="#lessons">Lessons</a><a href="#files">Files</a>
+   <a href="#cmf">CMF</a><a href="#make">Make</a><a href="#summary">Summary</a><a href="#taping">Taping</a><a href="#standard">Standard</a><a href="#parts">Parts</a><a href="#last">On the last</a><a href="#v2">V2 last</a><a href="#checks">Checks</a><a href="#files">Files</a>
   </nav>
   <div class="vsw" role="group" aria-label="Last version"><button data-v="1" aria-pressed="false">V1</button><button data-v="2" aria-pressed="true">V2</button></div>
  </div>
@@ -393,7 +393,38 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
  const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return[116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))].map(v=>v.toFixed(1))};
  document.querySelectorAll('#cmf .pcc[data-hex]').forEach(e=>{const h=e.dataset.hex,l=hexLab(h);e.innerHTML='<i style="background:'+h+'"></i><b>'+h.toUpperCase()+'</b><span>L '+l[0]+'<br>a '+l[1]+' · b '+l[2]+'</span>'})})();</script>
 </section>
-<section class="band" id="summary">
+<section class="band" id="make" aria-labelledby="mk-h">
+<style>
+#make.band{padding:clamp(40px,4.5vw,72px) 0}#make .sh{margin-bottom:clamp(12px,1.6vw,22px)}
+#make ol.clst{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid currentColor;font:13px/1.4 var(--sans)}
+#make .clst li,#make .clst-hd{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,.85fr) minmax(0,.95fr) minmax(0,1.7fr) minmax(0,1.35fr) minmax(0,1.7fr);gap:0 16px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+#make .clst-hd{font:700 10px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0 7px;border-bottom-color:color-mix(in srgb,currentColor 40%,transparent)}
+.dark #make .clst-hd{color:var(--muted-d)}
+html[data-theme=dark] #make{--muted:#9A968F}html[data-theme=dark] #make .clst-n,html[data-theme=dark] #make .clst-note b,html[data-theme=dark] #make .clst-t::after,html[data-theme=dark] #make .clst-hd .tg::after{color:#FF5A1F}
+html[data-theme=dark] #make .clst li,html[data-theme=dark] #make .clst-hd{border-bottom-color:#2A2B2E}
+#make .clst-o b{font:900 13px/1.25 var(--head);letter-spacing:.02em;text-transform:uppercase}
+#make .clst-o small{display:block;font:500 12px/1.38 var(--sans);color:var(--muted);margin:3px 0 0 30px}
+#make .clst-n{display:inline-block;width:30px;color:#B8390B;font:700 12px/1 ui-monospace,Menlo,monospace}
+#make .clst-p{font:700 12px/1.4 ui-monospace,Menlo,monospace}
+#make .clst-t{color:var(--muted)}
+#make .clst-hd .tg::after,#make .clst-t::after{content:" ·T";color:#B8390B;font:700 10px/1 ui-monospace,Menlo,monospace}
+#make .clst-note{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted);max-width:96ch}#make .clst-note b{color:#B8390B}
+@media(max-width:760px){#make .clst-hd{display:none}
+ #make .clst li{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"o o p p" "j j t t" "a a c c";gap:5px 12px;padding:11px 0}
+ #make .clst-o{grid-area:o}#make .clst-o small{display:none}#make .clst-p{grid-area:p;text-align:right;font-size:11px;padding-top:1px!important}
+ #make .clst li>:nth-child(3){grid-area:j}#make .clst li>:nth-child(4){grid-area:a}#make .clst li>:nth-child(5){grid-area:t}#make .clst li>:nth-child(6){grid-area:c}
+ #make .clst-p::before{display:none!important}
+ #make .clst li>[data-l]::before{content:attr(data-l);display:block;font:700 9.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+ #make .clst-t::after{content:none}}
+</style>
+ <div class="wrap">
+  <div class="sh"><h2 data-r id="mk-h" class="caps">CLOSING + LASTING</h2><p class="it">Flat parts to a boot / Eight operations / One last</p></div>
+  <ol class="clst"><div class="clst-hd" aria-hidden="true"><span>Operation</span><span>Parts</span><span>Join</span><span>Allowance · from the pattern</span><span class="tg">Target</span><span>Check · from the pattern</span></div><li><div class="clst-o"><span class="clst-n">01</span><b>CLICK + SKIVE</b><small>Every edge that goes under another part is thinned.</small></div><div class="clst-p" data-l="Parts">01–11</div><div data-l="Join">Skive</div><div data-l="Allowance">8 mm lap edges to half thickness; counter at the V; foam edges</div><div class="clst-t" data-l="Target ·T">Lap edge 0.6–0.7 mm</div><div data-l="Check">Each part on the 1:1 A3 pattern; 2 mm corner radii</div></li><li><div class="clst-o"><span class="clst-n">02</span><b>FLASH OVER THE ZIG-ZAG</b><small>Vamp meets quarter on the zig-zag; the flash covers it, out and in.</small></div><div class="clst-p" data-l="Parts">01 · 03 · 06</div><div data-l="Join">Zig-zag seam, covered</div><div data-l="Allowance">Seam 15 mm in front of T–X; flash 8 mm under the facing</div><div class="clst-t" data-l="Target ·T">2 rows, 8–9 SPI, bonded nylon</div><div data-l="Check">Notches on 01, 03, 06 line up</div></li><li><div class="clst-o"><span class="clst-n">03</span><b>MUDGUARD + COUNTER</b><small>The nubuck frame: mudguard over the vamp, counter over the quarter.</small></div><div class="clst-p" data-l="Parts">02 · 04</div><div data-l="Join">Lap</div><div data-l="Allowance">8 mm cut-back under each</div><div class="clst-t" data-l="Target ·T">2 rows, 1.5 + 5 mm from the edge</div><div data-l="Check">Counter to mudguard ΔE ≤ 1.0</div></li><li><div class="clst-o"><span class="clst-n">04</span><b>EYELET FACINGS</b><small>One out, one in, over the flash underlay; eight eyelets set.</small></div><div class="clst-p" data-l="Parts">05</div><div data-l="Join">Lap + eyelets</div><div data-l="Allowance">Eyelets 9 mm from the lacing edge</div><div class="clst-t" data-l="Target ·T">Metal eyelets, sized to the lace</div><div data-l="Check">Lacing line 6 mm off the cone at V, 10 at I</div></li><li><div class="clst-o"><span class="clst-n">05</span><b>COLLAR</b><small>Lower and upper wrap the foam; back facing over the collar seam.</small></div><div class="clst-p" data-l="Parts">07 · 08 · 09 · 10</div><div data-l="Join">Underlay + wrap</div><div data-l="Allowance">8 mm underlays; foam 3 mm inside the opening</div><div class="clst-t" data-l="Target ·T">Open-cell foam, 8–10 mm</div><div data-l="Check">Centre notch on 08 meets the lining</div></li><li><div class="clst-o"><span class="clst-n">06</span><b>TOP LINE</b><small>Quarter top line bagged with the lining: stitched face to face, turned.</small></div><div class="clst-p" data-l="Parts">03 · lining</div><div data-l="Join">Bagged seam</div><div data-l="Allowance">5 mm seam allowance ·T, added with the lining</div><div class="clst-t" data-l="Target ·T">Turned edge, no raw edge</div><div data-l="Check">5 mm dip at F, 6 mm rise over the vertical</div></li><li><div class="clst-o"><span class="clst-n">07</span><b>TONGUE</b><small>The laminated tongue goes in under the vamp at the throat.</small></div><div class="clst-p" data-l="Parts">11</div><div data-l="Join">Throat seam</div><div data-l="Allowance">Front end 8 mm past the throat; 152 mm from V</div><div class="clst-t" data-l="Target ·T">2 rows through the laminate</div><div data-l="Check">Throat 15 mm deep at V¹</div></li><li><div class="clst-o"><span class="clst-n">08</span><b>LAST</b><small>Closed upper pulled over the GARRA TS-27 V2 last, cemented to a board.</small></div><div class="clst-p" data-l="Parts">01–11</div><div data-l="Join">Cement lasting</div><div data-l="Allowance">15 mm lasting allowance, inside and outside</div><div class="clst-t" data-l="Target ·T">PU cement; 2 mm insole board from the last bottom</div><div data-l="Check">Toe drops ~7 mm, an 8° pivot; watch for vamp pleats</div></li></ol>
+  <p class="clst-note"><b>·T</b> = design target for the first sample. Parts, allowances and checks come from the BB-01 V2 pattern data on this page. The sole is not part of this study (a cemented cupsole is assumed). Nothing has been stitched or lasted yet: the paper test comes first.</p>
+ </div>
+<script>(function(){const op=h=>{const d=h&&document.getElementById(h.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)op(a.getAttribute('href'))});addEventListener('hashchange',()=>op(location.hash));op(location.hash)})();</script>
+</section>
+<section class="band alt" id="summary">
  <div class="wrap">
   <div class="sh"><h2 data-r class="caps">IN 30 SECONDS</h2><p class="it">The brief / The work / The proof</p></div>
   <details class="pfold"><summary>THE BRIEF, THE WORK, THE PROOF <small>The longer version · 3 notes</small></summary>
@@ -403,15 +434,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
    <div><h3 class="caps">THE PROOF</h3><p>All 19 of the book's measurements within tolerance. Pattern girth within 0.4 % of the last on V2. Every part delivered as a tech pack, Rhino 9 and DXF files, and a printable paper test kit.</p></div>
   </div>
   </details>
-  <div class="cta"><p>Hiring for design technology, pattern engineering or technical documentation? This is how I work.</p>
-   <a href="https://www.linkedin.com/in/henryortega/" target="_blank" rel="noopener">LinkedIn →</a><a class="o" href="../full/#product">← Portfolio</a><a class="o" href="#files">The files ↓</a></div>
- </div>
-</section>
-
-<section class="band alt" id="idea">
- <div class="wrap">
-  <div class="sh"><h2 data-r class="caps">THE IDEA</h2><p class="it">Hand method / Computational tools / Same rules</p></div>
-  <details class="pfold"><summary>THE TEST, THE RULES, THE PAYOFF <small>Tape to code · 4 notes</small></summary>
+  <details class="pfold" id="idea"><summary>THE IDEA · THE TEST, THE RULES, THE PAYOFF <small>Hand method / Computational tools / Same rules · 4 notes</small></summary>
   <div class="cols">
    <div class="copy">
     <h3>THE TEST</h3>
@@ -426,8 +449,11 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
    </div>
   </div>
   </details>
+  <div class="cta"><p>Hiring for design technology, pattern engineering or technical documentation? This is how I work.</p>
+   <a href="https://www.linkedin.com/in/henryortega/" target="_blank" rel="noopener">LinkedIn →</a><a class="o" href="../full/#product">← Portfolio</a><a class="o" href="#files">The files ↓</a></div>
  </div>
 </section>
+
 
 <section class="band" id="taping">
  <div class="wrap">
@@ -514,12 +540,14 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
    </div>
    <ul class="chg" id="chg"></ul>
   </div>
+  <details class="pfold" style="margin-top:32px"><summary>V1 → V2 · SIDE, TOP AND BALL SECTIONS <small>Three overlays</small></summary>
   <div class="v2grid">
    <figure><div class="fig tr"><svg id="cmpSide" role="img" aria-label="Side profile, V1 against V2: the leg extended to 162 mm"></svg></div><figcaption class="label">Side · leg to 162 mm, collar line dashed</figcaption></figure>
    <figure><div class="fig"><svg id="cmpTop" role="img" aria-label="Top view, V1 against V2: wider at the ball"></svg></div><figcaption class="label">Top · wider at the joint, heel untouched</figcaption></figure>
    <figure><div class="fig bl"><svg id="cmpBall" role="img" aria-label="Section through the ball, V1 against V2"></svg></div><figcaption class="label">Ball section · on the joint line</figcaption></figure>
   </div>
-  <div class="legend"><span style="color:#9a9a9a"><i style="background:repeating-linear-gradient(90deg,#9a9a9a 0 5px,transparent 5px 8px)"></i>GARRA TS-27 V1</span><span style="color:var(--blue)"><i></i>GARRA TS-27 V2</span></div>
+  <div class="legend" style="margin-bottom:24px"><span style="color:#9a9a9a"><i style="background:repeating-linear-gradient(90deg,#9a9a9a 0 5px,transparent 5px 8px)"></i>GARRA TS-27 V1</span><span style="color:var(--blue)"><i></i>GARRA TS-27 V2</span></div>
+  </details>
   <details class="pfold" style="max-width:860px;margin-top:40px"><summary>LAST MEASUREMENTS · V1 → V2 <small>Girth at each station</small></summary>  <div class="scroll" style="margin:0 0 24px;max-width:860px"><table class="spec" id="stnt"><caption>Last measurements · V1 → V2<small>Girth round the full last, square to its length. Heel and instep held; the forefoot opened up.</small></caption>
    <thead><tr><th>Station</th><th class="r">% length</th><th class="r">V1</th><th class="r">V2</th><th class="r">Change</th><th class="r">%</th><th>Scale 0–6 mm</th></tr></thead><tbody id="stn"></tbody><tfoot><tr><td colspan="7" id="stf"></td></tr></tfoot></table></div></details>
  </div>
@@ -539,14 +567,9 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
     <div class="fst" id="fst"></div>
     <p class="it" style="color:var(--muted);margin-top:16px">Masking tape peeled off a real last does the same: it gives a little in some places and gathers in others. Here the give is measured, not felt.</p></div>
   </div>
- </div>
-</section>
 
-<section class="band alt" id="lessons">
- <div class="wrap">
-  <div class="sh"><h2 data-r class="caps">WHAT THE CLEAN-UP TAUGHT ME</h2><p class="it">Drawing rules / Cutting rules / Printing rules</p></div>
-  <p class="it" style="max-width:820px;margin:0 0 28px;font-size:19px">Once the pattern fitted, a line-by-line scan of every drawing found lines that floated, steps on the cut edge and seams in the wrong place. The geometry was right; the drawing was not. These rules fixed it, and none of them changed a single number in the fit.</p>
-  <details class="pfold"><summary>NINE DRAWING RULES <small>Lines · cuts · printing</small></summary>
+  <details class="pfold" id="lessons" style="margin-top:44px"><summary>WHAT THE CLEAN-UP TAUGHT ME · NINE DRAWING RULES <small>Drawing rules / Cutting rules / Printing rules</small></summary>
+  <p class="it" style="max-width:820px;margin:8px 0 24px;font-size:19px">Once the pattern fitted, a line-by-line scan of every drawing found lines that floated, steps on the cut edge and seams in the wrong place. The geometry was right; the drawing was not. These rules fixed it, and none of them changed a single number in the fit.</p>
   <ol class="lessons">
    <li><div><b>A line ends on what it meets</b><span>Every style line starts and stops on the edge it really meets: the eyelet facing runs from the mudguard edge to the T–X line. A line that floats in mid-air reads as a mistake, even when the cut is right.</span></div></li>
    <li><div><b>Hidden lines are dashed</b><span>What sits under another part is construction, not style: the vamp edge under the mudguard, the crease above V1 where the throat is open. Solid means you will see it on the shoe.</span></div></li>
@@ -561,6 +584,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
   </details>
  </div>
 </section>
+
 
 <section class="band" id="files">
  <div class="wrap">
