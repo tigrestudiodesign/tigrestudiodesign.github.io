@@ -193,6 +193,15 @@ const JB={
   ['2 × 4','127.6 × 63.6 × 28.8','81.6 g','orange',{en:'The operation',es:'La operación'}],
   ['6 × 4 '+'PLATE','192 × 128 × 11.2','133.5 g','#5E5A55',{en:'Base plate: same nubs, same rule',es:'Placa base: mismos tetones, misma regla'}]],
  famN:{en:'H includes the nub. Mass is the CAD volume × 1.12 g/cm³ for LSR (1.15 for the plate): an estimate, not a weighed part.',es:'H incluye el tetón. La masa es el volumen CAD × 1,12 g/cm³ para LSR (1,15 la placa): una estimación, no una pieza pesada.'},
+ cutH:{en:'THE CLUTCH · CUT THROUGH TWO BRICKS',es:'EL AGARRE · CORTE A TRAVÉS DE DOS PIEZAS'},
+ cutCap:{en:'FIG JB-02 · Half-section through two seated 2 × 2 bricks, cut on the centre line of the front nubs. Flat faces are the cut: pale on the upper brick, deep teal on the lower. Where nub and socket overlap by the 0.2 mm squeeze, the drawing gives the overlap to the nub. Modelled to the CAD part\u2019s numbers, Blender Cycles. Design concept, not moulded.',es:'FIG JB-02 · Media sección de dos piezas 2 × 2 encajadas, cortada por el eje de los tetones delanteros. Las caras planas son el corte: claro en la pieza de arriba, verde azulado oscuro en la de abajo. Donde tetón y cuenca se solapan por los 0,2 mm de presión, el dibujo le da el solape al tetón. Modelado con las medidas de la pieza CAD, Blender Cycles. Concepto de diseño, no moldeado.'},
+ cutLab:{nub:[28,640,'NUB 16.0→15.5','4.8 TALL · 3°'],ring:[28,440,'RING WALL 1.6','18.8 OUTSIDE'],wall:[28,900,'WALL 3.2 MM','0.1 × P, ROOF TOO'],fit:[1620,700,'FIT −0.4 MM','SOCKET 15.6'],body:[1620,500,'BODY 24 MM','0.75 × P · 1° DRAFT']},
+ cutPts:{nub:[0.3055,0.4927],fit:[0.6295,0.5345],wall:[0.1984,0.7165],ring:[0.2378,0.3678],body:[0.6837,0.3987]},
+ cut:[['nub',{en:'NUB',es:'TETÓN'},{en:'16.0 mm square at the root, 15.5 mm at the top: 4.8 mm tall, 3° draft, 1.6 mm round.',es:'16,0 mm de lado en la base, 15,5 mm arriba: 4,8 mm de alto, 3° de salida, radio 1,6 mm.'}],
+  ['fit',{en:'FIT',es:'AJUSTE'},{en:'Socket 15.6 mm inside, 0.4 mm under the nub root: 0.2 mm a side of squeeze over the lower 3.8 mm. The draft lets the top 1 mm run clear, so the nub finds the socket before it grips.',es:'Cuenca de 15,6 mm por dentro, 0,4 mm menos que la base del tetón: 0,2 mm de presión por lado en los 3,8 mm de abajo. La salida deja libre el último milímetro, así el tetón encuentra la cuenca antes de agarrar.'}],
+  ['wall',{en:'WALL',es:'PARED'},{en:'3.2 mm (0.1 × P) on every side and on the roof; open underneath, one even wall for the LSR to fill.',es:'3,2 mm (0,1 × P) en los lados y en el techo; abierta por debajo, una pared uniforme para que la LSR llene.'}],
+  ['ring',{en:'SOCKET RING',es:'ANILLO'},{en:'1.6 mm wall, 18.8 mm outside. Hangs 20.2 mm from the roof and stops 0.6 mm above the foot, so a brick always sits on its outer wall.',es:'Pared de 1,6 mm, 18,8 mm por fuera. Cuelga 20,2 mm del techo y termina 0,6 mm sobre el pie, así la pieza siempre apoya en su pared exterior.'}],
+  ['body',{en:'BODY',es:'CUERPO'},{en:'24 mm tall (0.75 × P), 1° draft a side, 4 mm top round, 1 mm foot round.',es:'24 mm de alto (0,75 × P), 1° de salida por lado, radio superior de 4 mm, radio inferior de 1 mm.'}]],
  cmfH:{en:'CMF + MAKE · DESIGN TARGETS, NOT SAMPLED',es:'CMF + FABRICACIÓN · OBJETIVOS DE DISEÑO, SIN MUESTRA'},
  cmfC:{en:['PART','MATERIAL','PROCESS','FINISH · TARGET','FIRST TEST · PLANNED'],es:['PARTE','MATERIAL','PROCESO','ACABADO · OBJETIVO','PRIMERA PRUEBA · PLANEADA']},
  cmf:[[{en:'BRICK BODY · 6 SIZES',es:'CUERPO · 6 TAMAÑOS'},'#FF8A00',{en:'Translucent liquid silicone (LSR), Shore 50A, tinted',es:'Silicona líquida (LSR) translúcida, Shore 50A, teñida'},{en:'LSR injection moulding, straight pull: nubs up, sockets cored from below, parting line at the foot edge, no side actions',es:'Moldeo por inyección de LSR, desmoldeo recto: tetones arriba, cuencas con machos desde abajo, línea de partición en el borde inferior, sin correderas'},{en:'Gloss skin from an SPI A-2 polished cavity; colour to the course hex at ΔE ≤ 2',es:'Piel brillante con cavidad pulida SPI A-2; color al hex del curso con ΔE ≤ 2'},{en:'Fill and flash check on the 2 × 4, the longest flow; no visible knit line on the top face',es:'Revisión de llenado y rebaba en la 2 × 4, el flujo más largo; sin línea de unión visible arriba'}],
@@ -201,6 +210,23 @@ const JB={
   [{en:'COLOUR SET',es:'SET DE COLOR'},'#22C7E8',{en:'Seven colour pastes, the course hexes',es:'Siete pastas de color, los hex del curso'},{en:'Paste dosed at the LSR mixer; one tool per size, colours run in sequence',es:'Pasta dosificada en el mezclador de LSR; un molde por tamaño, los colores en secuencia'},{en:'Translucent: light passes through the 3.2 mm wall, the nubs read darker',es:'Translúcido: la luz atraviesa la pared de 3,2 mm, los tetones se leen más oscuros'},{en:'Colour-blind simulation of the seven: size must tell the risk pairs apart (yellow/lime, cherry/orange)',es:'Simulación de daltonismo de los siete: el tamaño debe distinguir los pares de riesgo (amarillo/lima, cereza/naranja)'}]],
  honest:{en:'DESIGN CONCEPT: modelled and rendered, not moulded. No samples, no grip test and no tool quote yet. Every TARGET is a goal and every EST is an estimate.',es:'CONCEPTO DE DISEÑO: modelado y renderizado, no moldeado. Aún no hay muestras, ni prueba de sujeción, ni cotización de molde. Cada OBJETIVO es una meta y cada EST una estimación.'}
 };
+function cutSvg(){
+ const P=JB.cutPts,LB=JB.cutLab;
+ const lab=JB.cut.map(([k],i)=>{const [x,y,t1,t2]=LB[k],px=P[k][0]*2000,py=P[k][1]*1250,left=x<1000,ex=left?352:1606;
+  return `<g><polyline points="${ex},${y-9} ${left?ex+30:ex-30},${y-9} ${px.toFixed(0)},${py.toFixed(0)}" fill="none" stroke="#0B0B0C" stroke-width="2.5"/><circle cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" r="7" fill="#0B0B0C" stroke="#F2EEE6" stroke-width="3"/>
+  <circle cx="${x+17}" cy="${y-11}" r="17" fill="#FF5A1F" stroke="#0B0B0C" stroke-width="2.5"/><text x="${x+17}" y="${y-3}" text-anchor="middle" class="jb-sn">${i+1}</text>
+  <text x="${x+44}" y="${y}" class="jb-st">${esc(t1)}</text><text x="${x+44}" y="${y+32}" class="jb-ss">${esc(t2)}</text></g>`}).join('');
+ const t=Math.tan(15*Math.PI/180)*72;
+ const ins=`<g><rect x="1612" y="50" width="356" height="330" rx="10" fill="#F2EEE6" fill-opacity=".9" stroke="#0B0B0C" stroke-width="2"/>
+  <text x="1636" y="92" class="jb-st">NUB DRAFT</text><text x="1636" y="124" class="jb-ss">ANGLE DRAWN 5× STEEPER</text>
+  <line x1="1660" y1="300" x2="1930" y2="300" stroke="#0B0B0C" stroke-width="2"/>
+  <polygon points="1670,300 ${1670+t},228 ${1910-t},228 1910,300" fill="#22C7E8" stroke="#0B0B0C" stroke-width="2.5"/>
+  <line x1="1670" y1="300" x2="1670" y2="214" stroke="#0B0B0C" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="1650" y="248" text-anchor="end" class="jb-ss">3°</text>
+  <text x="1790" y="334" text-anchor="middle" class="jb-ss">16.0 ROOT</text><text x="1790" y="216" text-anchor="middle" class="jb-ss">15.5 TOP</text>
+  <text x="1922" y="270" class="jb-ss">4.8</text></g>`;
+ return `<svg class="jb-lbl" viewBox="0 0 2000 1250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${lab}${ins}</svg>`;
+}
 function prodSec(){
  const fc=L(JB.famC),cc=L(JB.cmfC);
  const rule=JB.rule.map(([a,b])=>`<li><b class="mono">${esc(a)}</b><span>${esc(L(b))}</span></li>`).join('');
@@ -212,8 +238,11 @@ function prodSec(){
  <div class="jb-copy"><p class="jb-lead">${esc(L(JB.lead))}</p><p class="mono jb-status">${esc(L(JB.status))}</p>
  <h3 class="jb-h3 mono">${esc(L(JB.ruleH))}</h3><ul class="jb-rule">${rule}</ul></div></div>
  <h3 class="mk-h jb-h">${esc(L(JB.famH))}</h3>
- <div class="jb-tw"><table class="jb-fam"><thead><tr>${fc.map(c=>`<th class="mono">${esc(c)}</th>`).join('')}</tr></thead><tbody>${fam}</tbody></table></div>
- <p class="mono mk-note">${esc(L(JB.famN))}</p>
+ <div class="jb-famrow"><div><div class="jb-tw"><table class="jb-fam"><thead><tr>${fc.map(c=>`<th class="mono">${esc(c)}</th>`).join('')}</tr></thead><tbody>${fam}</tbody></table></div>
+ <p class="mono mk-note">${esc(L(JB.famN))}</p></div>
+ <div><h3 class="jb-h3 mono jb-cuth">${esc(L(JB.cutH))}</h3>
+ <figure class="jb-fig jb-cutfig"><div class="jb-cutimg"><img src="${ROOT}img/jb-section.webp" width="2000" height="1250" alt="${esc(L(JB.cutCap))}" loading="lazy" decoding="async">${cutSvg()}${JB.cut.map(([k],i)=>`<span class="jb-pin mono" aria-hidden="true" style="left:${(JB.cutPts[k][0]*100).toFixed(2)}%;top:${(JB.cutPts[k][1]*100).toFixed(2)}%">${i+1}</span>`).join('')}</div><figcaption class="mono">${esc(L(JB.cutCap))}</figcaption></figure></div></div>
+ <ol class="jb-cutl">${JB.cut.map(([k,n,t],i)=>`<li><span class="jb-pin mono">${i+1}</span><div><b class="mono">${esc(L(n))}</b><span>${esc(L(t))}</span></div></li>`).join('')}</ol>
  <h3 class="mk-h jb-h">${esc(L(JB.cmfH))}</h3>
  <div class="jb-cmf"><div class="jb-row jb-hd mono muted">${cc.map(c=>`<span>${esc(c)}</span>`).join('')}</div>${cmf}</div>
  <p class="mono mk-gap">${esc(L(JB.honest))}</p>
