@@ -1745,6 +1745,19 @@ function labNet(cv,ctrl){let x,W,H,raf=0,run=true,vis=false;const N=15;let pts=[
 </script>
 <script src="os-data.js" defer></script>
 <script src="os-labs.js" defer></script>
+<script>
+/* claude.ai artifact copy: local downloads go through the downloads capability, anything else opens on the live site */
+(function(){var h=location.hostname;if(/(^|\.)tigrestudio\.co$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(h))return;
+ var LIVE='https://tigrestudio.co/controlmad/',dl=null;
+ try{window.claude&&window.claude.use&&window.claude.use('downloads').then(function(d){dl=d}).catch(function(){})}catch(e){}
+ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="files/"]');if(!a)return;
+  ev.preventDefault();var path=a.getAttribute('href'),name=path.split('/').pop();
+  var open=function(){window.open(LIVE+path,'_blank','noopener')};
+  if(!dl||!/\.(json|pdf|zip|stl|step|stp|3mf|png|jpg|webp|txt|md|csv)$/i.test(name)){open();return}
+  fetch(path).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return dl.save({filename:name,data:b})}).catch(function(e){if(!e||e.code!=='declined')open()});
+ },true);
+})();
+</script>
 <script src="/tl/layer.js?v=26" defer></script>
 </body>
 </html>
