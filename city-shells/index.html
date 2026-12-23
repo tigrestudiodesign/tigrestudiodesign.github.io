@@ -58,7 +58,7 @@ ul.dots{list-style:none}ul.dots li{position:relative;padding-left:22px;margin:8p
 .stat.hot .n{color:var(--hot)}
 .stat .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:8px}
 /* hero */
-.hero{padding:70px 0 90px}
+.hero{padding:70px 0 90px;background-color:var(--bg)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .chip{border:1px solid var(--line);padding:6px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--card)}
 .chip.h{border-color:var(--hot);color:var(--hot)}
@@ -241,6 +241,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:760px){.lgal-g{grid-template-columns:repeat(3,1fr)}}
 
 /* hero: the lamp beside the headline (desktop), under it (phone) */
+.cs60{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.cs60>div{background:var(--card);padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cs60 .sn{font:700 11px JB;letter-spacing:.16em;color:var(--hot)}
+.cs60 h3{font:900 clamp(18px,1.5vw,22px)/1.05 ID;text-transform:uppercase;margin:0}
+.cs60 p{font-size:14px;line-height:1.45;margin:0;color:var(--fg)}
+.cs60 em{font:700 11px/1.4 JB;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin-top:auto;padding-top:4px}
+@media(max-width:900px){.cs60{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cs60{grid-template-columns:minmax(0,1fr);margin-top:22px}.cs60>div{padding:12px 14px 13px;gap:4px}.cs60 p{font-size:13.5px}}
+:root[data-theme=light] .cs60 .sn,:root[data-theme=light] .cs60 em,:root[data-theme=light] .hmore summary::before{color:#B23A0C}
+.hgrid>.cs60{grid-area:lead;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px}.hgrid>.hmore{grid-area:meta}
+.hmore{margin-top:14px;border:1px solid var(--line);background:var(--card)}
+.hmore summary{cursor:pointer;list-style:none;padding:11px 14px;font:700 11px JB;letter-spacing:.14em;color:var(--fg)}
+.hmore summary::-webkit-details-marker{display:none}
+.hmore summary::before{content:"+";color:var(--hot);margin-right:10px}.hmore[open] summary::before{content:"−"}
+.hmore summary span{color:var(--mut);font-weight:400;letter-spacing:.08em}
+.hmore p.lead{margin:0;padding:0 14px;font-size:16px}.hmore .meta{margin:14px 0 0;padding:0 14px 14px}
+@media(max-width:960px){.hgrid>.cs60{grid-area:auto}.hgrid>.hmore{grid-area:auto}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"k fig" "h fig" "lead fig" "meta fig";column-gap:44px;align-items:start}
 .hgrid>.k{grid-area:k}.hgrid>h1{grid-area:h;font-size:clamp(54px,6.6vw,108px)}.hgrid>.lead{grid-area:lead}.hgrid>.meta{grid-area:meta}
 .hlamp{grid-area:fig;margin:0;position:relative;border:1px solid var(--line);background:#050506;max-width:600px;justify-self:end;width:100%}
@@ -250,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .hlamp figcaption a{color:var(--hot);text-decoration:none;font-weight:700;white-space:nowrap}
 .hlamp figcaption a:hover{text-decoration:underline}
 .hlamp:after{content:'';position:absolute;inset:10px;pointer-events:none;background:linear-gradient(var(--hot),var(--hot)) left top/18px 2px no-repeat,linear-gradient(var(--hot),var(--hot)) left top/2px 18px no-repeat,linear-gradient(var(--hot),var(--hot)) right top/18px 2px no-repeat,linear-gradient(var(--hot),var(--hot)) right top/2px 18px no-repeat}
-@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"k" "h" "fig" "lead" "meta"}.hlamp{justify-self:stretch;max-width:none;margin-top:22px}}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"k" "h" "fig" "lead" "meta"}.hgrid>.cs60{grid-area:lead;grid-template-columns:minmax(0,1fr)}.hgrid>.hmore{grid-area:meta}.hlamp{justify-self:stretch;max-width:none;margin-top:22px}}
 @media(max-width:560px){.hero{padding-top:40px}.hlamp figcaption{font-size:10px;letter-spacing:.08em}}
 
 /* b59 lamp CMF + make */
@@ -310,8 +327,16 @@ nav .wrap{flex-wrap:nowrap}
    <img src="img/hero_lamp_milan.webp" width="1800" height="1800" alt="Design concept: a lit pendant lamp seen from below. Its frosted shade is the analysed shell at 1 : 25, and Milan's canal ring and the radial corsi run underneath it as orange ribs, meeting an aluminium collar around the LED." fetchpriority="high" decoding="async">
    <figcaption><b>DESIGN CONCEPT</b> · CITY LAMP, MILAN · 400 × 400 MM SHADE, THE 10 M ROOF AT 1 : 25 · RIBS = MILAN'S STREETS · CYCLES RENDER OF THE MODEL · <a href="#lamps">SEE 05 APPLIED →</a></figcaption>
   </figure>
-  <p class="lead">A 10 × 10 m concrete shell on eight supports. First the curvature that makes it light, then ribs where the forces flow, then a game: what if the ribs were a city's streets? Twelve street networks from four continents, each one analysed as a real structure.</p>
-  <div class="meta"><span class="chip h">Rhino + Grasshopper</span><span class="chip">Karamba3D 3</span><span class="chip">Galapagos · 169 shells</span><span class="chip">Kangaroo2 · Human</span><span class="chip">Blender renders</span></div>
+  <div class="cs60" role="list" aria-label="The case in 60 seconds">
+   <div role="listitem"><span class="sn">WHO</span><h3>Made for a lighting brand selling one lamp per city</h3><p>A target customer, not a client: people who want their own city hanging over the table.</p></div>
+   <div role="listitem"><span class="sn">PROBLEM</span><h3>A city map is usually just printed on</h3><p>Can a city's streets do the structural work instead?</p></div>
+   <div role="listitem"><span class="sn">DECISION</span><h3>Let the analysis pick the shape</h3><p>Karamba3D + Galapagos found the lightest of 169 shells; 12 street networks were tested as its ribs; that shell is the shade at 1 : 25.</p></div>
+   <div role="listitem"><span class="sn">RESULT</span><h3>One model, from roof to lamp</h3><p>12 city lamps, one shade, collar and LED; only the street ribs change. The shell uses 3.3× less concrete than a flat plate.</p><em>Roof: analysed in software · Lamp: design concept, nothing built or tested</em></div>
+  </div>
+  <details class="hmore"><summary>THE ROOF STUDY IN ONE PARAGRAPH <span>· TOOLS USED</span></summary>
+   <p class="lead">A 10 × 10 m concrete shell on eight supports. First the curvature that makes it light, then ribs where the forces flow, then a game: what if the ribs were a city's streets? Twelve street networks from four continents, each one analysed as a real structure.</p>
+   <div class="meta"><span class="chip h">Rhino + Grasshopper</span><span class="chip">Karamba3D 3</span><span class="chip">Galapagos · 169 shells</span><span class="chip">Kangaroo2 · Human</span><span class="chip">Blender renders</span></div>
+  </details>
   </div>
   <ol class="steps" aria-label="The three moves">
    <li><a href="#form"><span class="sn">01 · CURVE</span><b>3.3×</b><span>less concrete than a flat plate, and the flat plate still fails</span></a></li>
