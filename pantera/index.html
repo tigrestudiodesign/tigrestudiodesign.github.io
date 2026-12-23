@@ -248,7 +248,7 @@ nav.scroll a{flex:none}
 @media(max-width:600px){.lt{display:none}.hd{gap:10px}.vsw button{min-width:40px}nav.scroll{gap:14px}.hero .field{opacity:.35;object-position:70% top}.sh h2{font-size:clamp(36px,11vw,56px)}.fgrid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:80px minmax(0,1fr) 60px}#flt .bar{grid-template-columns:72px minmax(0,1fr) 92px;gap:8px}.fst span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><style id="tigre-v3">
-:root{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid-d:#2A2B2E;--or-ink:#B8390B;--accent-text:#B8390B}
+:root{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid-d:#2A2B2E;--or-ink:#AD3409;--accent-text:#AD3409}
 html[data-theme=dark]{--black:#F2EEE6;--white:#161618;--alt:#1D1E21;--muted-l:#8C8C8C;--grid-l:#2A2B2E;--accent-text:#FF5A1F;--or-ink:#FF5A1F}
 html[data-theme=dark] .dark,html[data-theme=dark] header,html[data-theme=dark] .nav{--black:#0B0B0C;--white:#F2EEE6}
 html[data-theme=dark] .light,html[data-theme=dark] .alt{--black:#F2EEE6;--white:#161618;--alt:#1D1E21;--muted-l:#8C8C8C;--grid-l:#2A2B2E;--accent-text:#FF5A1F;--or-ink:#FF5A1F;--muted:#8C8C8C;--rule:#F2EEE6;--grid:#2A2B2E}
@@ -270,7 +270,11 @@ html[data-theme=dark] .hero{--black:#0B0B0C;--white:#F2EEE6}
 document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('header .hd');if(!h)return;var b=document.createElement('button');b.type='button';b.className='v3-tog';b.setAttribute('aria-label','Switch between Paper (light) and Ink (dark) mode');b.innerHTML='<span>Paper</span> / <span>Ink</span>';h.appendChild(b);b.onclick=function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}}});})();</script>
 <link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script><meta name="tl-film" content="img/film.mp4|img/film.jpg|V1 and V2 on the same last · one full turn each">
 <meta name="tl-mood" content="../img/mood/loop/pantera.mp4|The court at midnight.|Mood · hardwood + stripes||../img/mood/pantera.webp">
-<style id="tl-inkfig">html[data-theme=dark] .fig,html[data-theme=dark] .fig *{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid:#d9d9d9;--muted:#595959;--muted-l:#595959;--or-ink:#B8390B;--accent-text:#B8390B}html[data-theme=dark] .fig{background:#F2EEE6;color:#0B0B0C;color-scheme:light;border-color:#3a3b3e}</style>
+<style id="tl-inkfig">html[data-theme=dark] .fig,html[data-theme=dark] .fig *{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid:#d9d9d9;--muted:#595959;--muted-l:#595959;--or-ink:#AD3409;--accent-text:#AD3409}html[data-theme=dark] .fig{background:#F2EEE6;color:#0B0B0C;color-scheme:light;border-color:#3a3b3e}</style>
+<style>/* readable small text in both themes (system V3.1) */
+.legend span{color:light-dark(#0B0B0C,#F2EEE6)!important}html[data-theme=dark] .legend span{color:#F2EEE6!important}html:not([data-theme=dark]) .legend span{color:#0B0B0C!important}
+.legend span[style*="--blue"]>i{background:#2D7BEF}.legend span[style*="--red"]>i{background:#E50000}.legend span[style*="ffb000"]>i,.legend span[style*="--yellow"]>i{background:#FFB000}
+html[data-theme=dark] :is(.num span,button .m,#turn){color:#A3A3A9}html[data-theme=dark] #turn,html[data-theme=dark] li>.d{color:#7EA6FF!important}html[data-theme=dark] .fig button,html[data-theme=dark] .fig button *{--muted:#A3A3A9;--muted-l:#A3A3A9}html[data-theme=dark] .pl>.k,html[data-theme=dark] button :is(.label,.n,.m){color:#A3A3A9!important}</style>
 </head>
 <body>
 <header>
@@ -335,7 +339,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=document.querySele
 <section class="band alt" id="cmf" aria-labelledby="pcmf-h">
 <style>
 #cmf.band{padding:clamp(48px,5.5vw,88px) 0}#cmf .sh{margin-bottom:clamp(20px,2.5vw,36px)}
-#cmf .pcmf-k{font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text,#B8390B);margin:0 0 10px}
+#cmf .pcmf-k{font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text,#AD3409);margin:0 0 10px}
 #cmf .pcmf-logic{margin:22px 0 0;max-width:78ch;font-size:18px;line-height:1.5;border-left:3px solid #FF5A1F;padding:4px 0 4px 16px}
 #cmf .pcmf-logic b{font:900 13px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px}
 #cmf .pcmf-cw{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font:700 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -406,11 +410,11 @@ html[data-theme=dark] #make{--muted:#9A968F}html[data-theme=dark] #make .clst-n,
 html[data-theme=dark] #make .clst li,html[data-theme=dark] #make .clst-hd{border-bottom-color:#2A2B2E}
 #make .clst-o b{font:900 13px/1.25 var(--head);letter-spacing:.02em;text-transform:uppercase}
 #make .clst-o small{display:block;font:500 12px/1.38 var(--sans);color:var(--muted);margin:3px 0 0 30px}
-#make .clst-n{display:inline-block;width:30px;color:#B8390B;font:700 12px/1 ui-monospace,Menlo,monospace}
+#make .clst-n{display:inline-block;width:30px;color:#AD3409;font:700 12px/1 ui-monospace,Menlo,monospace}
 #make .clst-p{font:700 12px/1.4 ui-monospace,Menlo,monospace}
 #make .clst-t{color:var(--muted)}
-#make .clst-hd .tg::after,#make .clst-t::after{content:" ·T";color:#B8390B;font:700 10px/1 ui-monospace,Menlo,monospace}
-#make .clst-note{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted);max-width:96ch}#make .clst-note b{color:#B8390B}
+#make .clst-hd .tg::after,#make .clst-t::after{content:" ·T";color:#AD3409;font:700 10px/1 ui-monospace,Menlo,monospace}
+#make .clst-note{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted);max-width:96ch}#make .clst-note b{color:#AD3409}
 @media(max-width:760px){#make .clst-hd{display:none}
  #make .clst li{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"o o p p" "j j t t" "a a c c";gap:5px 12px;padding:11px 0}
  #make .clst-o{grid-area:o}#make .clst-o small{display:none}#make .clst-p{grid-area:p;text-align:right;font-size:11px;padding-top:1px!important}

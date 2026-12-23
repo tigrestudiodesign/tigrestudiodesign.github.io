@@ -4,7 +4,7 @@
 .tp-tb>div{padding:9px 12px;border-right:1px solid var(--tp-ink,var(--ink));min-width:0}.tp-tb>div:last-child{border-right:0}
 .tp-tb small{display:block;font-weight:600;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--tp-muted,var(--muted))}
 .tp-tb b{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tp-tb .sn{background:var(--tp-ink,var(--ink));color:var(--tp-ground,var(--ground))}.tp-tb .sn small{color:var(--hot,#FF5A1F)}
+.tp-tb .sn{background:var(--tp-ink,var(--ink));color:var(--tp-ground,var(--ground))}.tp-tb .sn small{color:inherit}
 .tp-bom{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 .tp-bom th,.tp-bom td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--tp-line,var(--line));vertical-align:top}
 .tp-bom thead th{font:600 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tp-muted,var(--muted));border-bottom:2px solid var(--tp-ink,var(--ink))}

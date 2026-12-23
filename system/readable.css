@@ -1,0 +1,26 @@
+/* TIGRE SYSTEM V3.1 · readable.css
+   Small text on every case page holds 4.5:1 or more, in Paper and in Ink.
+   Bright orange stays for fills, marks and headlines; small orange text on a light ground uses accent-text #AD3409.
+   Loaded last in the head of each case page. */
+:is(.cwn,.mut,.lbl,.en,.tpf-m,.pnote,.ircmf-note,.sscmf-note,dt,figcaption,small,span).mono{opacity:1!important}
+.cwc figcaption,.ircs .mono,small:has(>a){opacity:1!important}
+.btn.hot,.sp-badge,.chip:where(.hero-img *),.cmp .l.b,button[data-imp][aria-pressed=true]{color:#0B0B0C!important}
+.dlbtn i{opacity:1!important}
+html[data-theme=light] :is(.tsk-code,.tsk-tog){color:#AD3409;border-color:#AD3409}
+html[data-theme=light] :is(.ist,.c60g,.c60-g,.fit,.res) :is(.k,b:first-child:not(p b),.mono),
+html[data-theme=light] :is(.hotlink,.lib-k,.sp-k,.more a,.c60g p i,.wi-win b,[role=listitem]>.k,.her-grid .mono,.mk-k,.mk-tg,.mk-pass,.bp-tag,small>a,.stg figcaption b,.up figcaption .mono){color:#AD3409!important}
+html[data-theme=light] :is(.num.mono,.irc em,summary em,p>em){color:#AD3409}
+html[data-theme=light] :is(th,.spec .mono,.tl-cards span){color:#595959!important}
+html[data-theme=light] :is(.irc .mono,.cwn,.pnote,.ircmf-note,.sscmf-note,.tpf-m,.cstep-h .mono,.en,.lbl,.mut,.spec .mono,td small.mono,dt.mono){color:#595959}
+html:not([data-theme=light]) :is(.cwn,.en,.lbl,.mut,.tpf-m,.cstep-h .mono,td small.mono,dt.mono,.sscmf-note){color:#A3A3A9}
+html[data-theme=light] b.OK{color:#17683A}
+html[data-theme=light] :is(.chain .mono,.chain span,.s1k .mono,dt,[data-ts-brand] .mono,p.ircmf-note){color:#595959!important}
+html[data-theme=light] :is(.chain>div>:first-child.mono,.chain>div>:first-child span,.proof b,.tk .mono,.ohnx-h .mono,.ohnx-l b,.wi-find b,.wi-win b,.dl-why .mono,.s9,.num.mono){color:#AD3409!important}
+html[data-theme=light] .rel>div .mono{color:#A3A3A9!important}
+html[data-theme=light] :is(.OK,.st.done){color:#17683A!important}
+html[data-theme=light] pre.logic b,html[data-theme=light] .ot pre b{color:#FF7A45}
+html[data-theme=light] .pass{color:#F2EEE6!important}
+#dlBadge{color:#0B0B0C!important}
+html[data-theme=light] [role=radio] i{color:#595959!important}
+html[data-theme=light] :is(thead th,.cmft th,.pq th,.sscmf th){color:#4F4B45!important;opacity:1!important}
+html[data-theme=light] :is(.grlo .mono,a[href]:not([href^="#"]) .mono:not(.k)){color:#595959!important}

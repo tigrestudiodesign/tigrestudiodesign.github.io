@@ -4,7 +4,7 @@
 <meta name="description" content="PINTA 01: a full Colombian-inspired look (varsity, trousers, tee, trainer) drafted from cited pattern methods, sewn in a cloth simulation and rendered. Method studied from Stephy Fung. Tigre Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0a0a0c,#f2f2f4);--dim:light-dark(#5d5d66,#9a9aa6);--line:light-dark(#d9d9df,#2a2a31);--grid:light-dark(#eeeef2,#16161b);--card:light-dark(#fafafb,#121216);--acc:#ff591f;--ok:#00a05a;--no:#e6283c;--paper:light-dark(#fff,#18181c)}
+:root{color-scheme:light dark;--bg:light-dark(#F2EEE6,#0B0B0C);--ink:light-dark(#0B0B0C,#F2EEE6);--dim:light-dark(#595959,#9A958C);--line:light-dark(#D8D1C4,#2A2B2E);--grid:light-dark(#E6E0D5,#161618);--card:light-dark(#FBF9F5,#161618);--acc:#FF5A1F;--acct:light-dark(#AD3409,#FF5A1F);--ok:light-dark(#17683A,#4CC37A);--no:light-dark(#C01A1A,#FF6B5A);--paper:light-dark(#FBF9F5,#1D1E21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 img{max-width:100%;height:auto;display:block}
@@ -13,7 +13,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter Display",Inter,sans-serif;text-transfo
 h1{font-size:clamp(40px,5.4vw,74px);font-weight:800}h1 em,h2 em{font-style:normal;color:var(--acc)}
 h2{font-size:clamp(30px,4.4vw,58px);font-weight:800;margin:10px 0 18px}h3{font-size:19px;font-weight:700;margin:0 0 6px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
-.dim{color:var(--dim)}.k{color:var(--acc)}
+.dim{color:var(--dim)}.k{color:var(--acct)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
@@ -69,7 +69,7 @@ svg text{font-family:"JetBrains Mono",monospace}
 .fold{border:1px solid var(--line);background:var(--card)}.fold>summary{cursor:pointer;padding:13px 16px;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+";font:700 16px/1 "JetBrains Mono",monospace;color:var(--acc);width:14px}.fold[open]>summary::before{content:"\2212"}
 .fold .fbody{padding:0 16px 16px}.fold .fbody .lede{font-size:17px;margin-top:0}.fold .stats{margin-top:14px}
-.tgt{display:inline-block;border:1px solid var(--acc);color:var(--acc);font-size:10px;padding:2px 5px;margin-right:4px;vertical-align:1px}
+.tgt{display:inline-block;border:1px solid var(--acc);color:var(--acct);font-size:10px;padding:2px 5px;margin-right:4px;vertical-align:1px}
 .cmf-desk table{min-width:0;font-size:14px}.cmf-desk td.hx{white-space:normal;font-size:11px;line-height:1.7}.cmf-desk .chip{margin-right:3px}
 .cmf-ph{display:none}.cmf-ph .row{margin-top:-1px}.cmf-ph .fbody p{margin:8px 0;font-size:15px}
 .swrow{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:22px 0}.swrow div{border:1px solid var(--line);background:var(--card)}.swrow i{display:block;height:54px;border-bottom:1px solid var(--line)}.swrow span{display:block;padding:6px 8px;font-size:10.5px;line-height:1.5}
@@ -77,7 +77,8 @@ svg text{font-family:"JetBrains Mono",monospace}
 @media(max-width:900px){.cmf-desk{display:none}.cmf-ph{display:block}.swrow{grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}.swrow i{height:28px}.swrow span{padding:4px 6px;font-size:9.5px}.cmf-ph summary{font-size:15px;padding:10px 14px;row-gap:2px}}
 @media(max-width:860px){.hx2{grid-template-areas:"t" "p" "v" "i";grid-template-rows:auto;row-gap:16px}.hero.hero{padding:18px 0 40px}
 .htext h1{font-size:34px}.hsub{display:none}.hprod{grid-template-columns:1fr}.hmain img{height:auto;max-height:none;aspect-ratio:600/760}.hside{height:auto;grid-template-rows:none;grid-template-columns:1fr 1fr}.hside img{aspect-ratio:4/3;object-position:50% 25%}}
-</style></head><body>
+</style><style>.look figcaption{color:#F2EEE6!important}</style>
+</head><body>
 <nav><div class="wrap"><a href="../" data-ts-brand style="color:inherit;text-decoration:none;font:800 15px/1 'Inter Tight',Inter;display:inline-flex;align-items:center;gap:8px;margin-right:auto">TIGRE STUDIO</a><a class="mono" href="#idea">IDEA</a><a class="mono" href="#roots">ROOTS</a><a class="mono" href="#method">METHOD</a><a class="mono" href="#flats">FLATS</a><a class="mono" href="#cmf">CMF</a><a class="mono" href="#pattern">PATTERN</a><a class="mono" href="#threed">3D</a><a class="mono" href="#fixes">FIXES</a><a class="mono" href="#next">NEXT</a></div></nav>
 <header class="hero"><div class="wrap hgrid hx2">
 <div class="htext"><p class="mono k">TIGRE APPAREL · PINTA 01 · LOOK 01 · DEC 2026 <span class="wip mono">WORK IN PROGRESS</span></p>

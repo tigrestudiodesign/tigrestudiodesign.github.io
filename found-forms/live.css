@@ -22,7 +22,7 @@
 .lv-k input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:repeating-conic-gradient(#3a3a3a 0 10deg,#1b1b1b 10deg 20deg);box-shadow:0 0 0 3px var(--hot)}
 html[data-theme=light] .live{background:#ebe8e1;border-color:#d6d2ca;color:var(--ink)}
 html[data-theme=light] .lv-h,html[data-theme=light] .lv-c,html[data-theme=light] .ot .live .lv-r{border-color:#d6d2ca}
-html[data-theme=light] .lv-h b,html[data-theme=light] .lv-k output{color:#B8390B}
+html[data-theme=light] .lv-h b,html[data-theme=light] .lv-k output{color:#AD3409}
 html[data-theme=light] .lv-h i,html[data-theme=light] .ot .live .lv-r{color:#56565c}
 html[data-theme=light] .live canvas{background-image:radial-gradient(rgba(11,11,12,.16) 1px,transparent 1.2px)}
 html[data-theme=light] .live button{border-color:#8a8780}

@@ -4,7 +4,7 @@
 <meta name="description" content="Pattern engineering case study: a Harrington (Baracuta G9 type) men's jacket drafted from published methods, checked seam by seam, graded, sewn in a cloth simulation and rendered. Tigre Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0a0a0c,#f2f2f4);--dim:light-dark(#5d5d66,#9a9aa6);--line:light-dark(#d9d9df,#2a2a31);--grid:light-dark(#eeeef2,#16161b);--card:light-dark(#fafafb,#121216);--acc:#ff591f;--ok:#00a05a;--no:#e6283c;--paper:light-dark(#fff,#18181c)}
+:root{color-scheme:light dark;--bg:light-dark(#F2EEE6,#0B0B0C);--ink:light-dark(#0B0B0C,#F2EEE6);--dim:light-dark(#595959,#9A958C);--line:light-dark(#D8D1C4,#2A2B2E);--grid:light-dark(#E6E0D5,#161618);--card:light-dark(#FBF9F5,#161618);--acc:#FF5A1F;--acct:light-dark(#AD3409,#FF5A1F);--ok:light-dark(#17683A,#4CC37A);--no:light-dark(#C01A1A,#FF6B5A);--paper:light-dark(#FBF9F5,#1D1E21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 img{max-width:100%;height:auto;display:block}
@@ -13,7 +13,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter Display",Inter,sans-serif;text-transfo
 h1{font-size:clamp(40px,5.4vw,74px);font-weight:800}h1 em,h2 em{font-style:normal;color:var(--acc)}
 h2{font-size:clamp(30px,4.4vw,58px);font-weight:800;margin:10px 0 18px}h3{font-size:19px;font-weight:700;margin:0 0 6px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
-.dim{color:var(--dim)}.k{color:var(--acc)}
+.dim{color:var(--dim)}.k{color:var(--acct)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
@@ -60,11 +60,12 @@ details.fold .lede{font-size:17px;margin:4px 0 0}
 .sw div{background:var(--card);padding:0 0 12px}.sw i{display:block;height:74px;margin-bottom:10px;border-bottom:1px solid var(--line)}.sw b{display:block;font:700 14px/1.2 "Inter Tight",Inter;text-transform:uppercase;padding:0 12px}.sw span{display:block;padding:2px 12px 0}
 .tart{background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 18px),repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 6px,transparent 6px 18px),#2E4834}
 .cmf table{min-width:1000px}.cmf td{font-size:14.5px}.cmf td .sq{display:inline-block;width:12px;height:12px;border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
-.tgt{font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:2px 4px;margin-right:4px;white-space:nowrap}
+.tgt{font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--acct);border:1px solid var(--acct);padding:2px 4px;margin-right:4px;white-space:nowrap}
 .rule{border-left:4px solid var(--acc);background:var(--card);padding:16px 20px;margin-top:18px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 @media(max-width:860px){.hgrid,.two,.who,.three{grid-template-columns:1fr}.four,.seq{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}
 .hero{padding-top:0}.hero .hx{grid-template-columns:1fr;gap:22px;padding-right:28px}.hfig figcaption{position:static;background:none;padding:6px 14px 8px;font-size:10.5px}.hx .hfig{order:0;margin:0 -28px;border-left:0;border-right:0;border-top:0}.sw{grid-template-columns:repeat(2,1fr)}}
-</style></head><body>
+</style><style>.look figcaption{color:#F2EEE6!important}</style>
+</head><body>
 <nav><div class="wrap"><a href="../" data-ts-brand style="color:inherit;text-decoration:none;font:800 15px/1 'Inter Tight',Inter;display:inline-flex;align-items:center;gap:8px;margin-right:auto">TIGRE STUDIO</a><a class="mono" href="#why">WHY</a><a class="mono" href="#ref">REFERENCE</a><a class="mono" href="#wrong">WHAT WENT WRONG</a><a class="mono" href="#method">METHOD</a><a class="mono" href="#steps">STEPS</a><a class="mono" href="#bug">THE BUG</a><a class="mono" href="#pieces">PIECES</a><a class="mono" href="#checks">CHECKS</a><a class="mono" href="#threed">3D</a><a class="mono" href="#cmf">CMF</a><a class="mono" href="#files">FILES</a></div></nav>
 
 <header class="hero"><div class="wrap hgrid hx">

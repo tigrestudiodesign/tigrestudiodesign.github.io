@@ -190,13 +190,13 @@ html[data-theme=light] .rel a,html[data-theme=light] .rel h3{color:var(--ink)}
 /* light mode for the new blocks */
 html[data-theme=light] .case60{border-color:#d6d2ca}
 html[data-theme=light] .c60>div,html[data-theme=light] .mk-flow li,html[data-theme=light] .mk{background:#ebe8e1;border-color:#d6d2ca}
-html[data-theme=light] .c60>div{border-top-color:#B8390B}
-html[data-theme=light] .c60 .mono,html[data-theme=light] .c60-h,html[data-theme=light] .mk-flow b,html[data-theme=light] .mk-test summary,html[data-theme=light] .mk summary::after,html[data-theme=light] .mk dd a{color:#B8390B!important}
+html[data-theme=light] .c60>div{border-top-color:#AD3409}
+html[data-theme=light] .c60 .mono,html[data-theme=light] .c60-h,html[data-theme=light] .mk-flow b,html[data-theme=light] .mk-test summary,html[data-theme=light] .mk summary::after,html[data-theme=light] .mk dd a{color:#AD3409!important}
 html[data-theme=light] .c60 p:last-child,html[data-theme=light] .mk-intro,html[data-theme=light] .mk-test li{color:#3d3d42}
 html[data-theme=light] .c60 b,html[data-theme=light] .mk-test b{color:var(--ink)}
 html[data-theme=light] .mk dd{color:#1d1d20}
 html[data-theme=light] .mk[open] summary,html[data-theme=light] .mk dl div{border-color:#d6d2ca}
-html[data-theme=light] .mk-test{border-color:#B8390B}
+html[data-theme=light] .mk-test{border-color:#AD3409}
 /* phone height budget */
 @media(max-width:520px){
  .case60{padding:24px 0}

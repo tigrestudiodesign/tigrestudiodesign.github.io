@@ -129,10 +129,10 @@
    {
     "name": "focus",
     "value": {
-     "light": "#B8390B",
+     "light": "#AD3409",
      "dark": "#FF5A1F"
     },
-    "usage": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.0:1 / 6.3:1 on ground."
+    "usage": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.5:1 / 6.3:1 on ground."
    },
    {
     "name": "scrim",
@@ -175,10 +175,10 @@
    {
     "name": "accent-text",
     "value": {
-     "light": "#B8390B",
+     "light": "#AD3409",
      "dark": "#FF5A1F"
     },
-    "usage": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.0:1), true orange on ink (6.3:1)."
+    "usage": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.5:1), true orange on ink (6.3:1)."
    },
    {
     "name": "surface-raised",
@@ -207,7 +207,7 @@
    {
     "name": "success",
     "value": {
-     "light": "#1F7A44",
+     "light": "#17683A",
      "dark": "#4CC37A"
     },
     "usage": "Status: done, passed, in tolerance. Always with a check icon and a word."
@@ -215,7 +215,7 @@
    {
     "name": "warning",
     "value": {
-     "light": "#9A5B00",
+     "light": "#875000",
      "dark": "#FCA000"
     },
     "usage": "Status: check this, near a limit. Always with a triangle icon and a word."

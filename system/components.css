@@ -164,7 +164,7 @@
 .sp-chip i{font-style:normal;color:var(--ink-muted)}
 .sp-chip:hover{border-color:var(--ink)}
 .sp-chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.sp-chip[aria-pressed="true"] i{color:var(--accent)}
+.sp-chip[aria-pressed="true"] i{color:inherit;opacity:.8}
 .sp-chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 /* Tabs */
 .sp-tabs{display:flex;gap:var(--space-24);border-bottom:1px solid var(--grid-line)}

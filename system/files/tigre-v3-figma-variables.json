@@ -218,8 +218,8 @@
    },
    "focus": {
     "$type": "color",
-    "$value": "#B8390B",
-    "$description": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.0:1 / 6.3:1 on ground."
+    "$value": "#AD3409",
+    "$description": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.5:1 / 6.3:1 on ground."
    },
    "accent": {
     "$type": "color",
@@ -228,8 +228,8 @@
    },
    "accent-text": {
     "$type": "color",
-    "$value": "#B8390B",
-    "$description": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.0:1), true orange on ink (6.3:1)."
+    "$value": "#AD3409",
+    "$description": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.5:1), true orange on ink (6.3:1)."
    },
    "surface-raised": {
     "$type": "color",
@@ -248,12 +248,12 @@
    },
    "success": {
     "$type": "color",
-    "$value": "#1F7A44",
+    "$value": "#17683A",
     "$description": "Status: done, passed, in tolerance. Always with a check icon and a word."
    },
    "warning": {
     "$type": "color",
-    "$value": "#9A5B00",
+    "$value": "#875000",
     "$description": "Status: check this, near a limit. Always with a triangle icon and a word."
    },
    "danger": {
@@ -303,7 +303,7 @@
    "focus": {
     "$type": "color",
     "$value": "#FF5A1F",
-    "$description": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.0:1 / 6.3:1 on ground."
+    "$description": "2px focus ring, offset 2px, on every interactive element. Orange family so focus reads as the brand's one signal; 5.5:1 / 6.3:1 on ground."
    },
    "accent": {
     "$type": "color",
@@ -313,7 +313,7 @@
    "accent-text": {
     "$type": "color",
     "$value": "#FF5A1F",
-    "$description": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.0:1), true orange on ink (6.3:1)."
+    "$description": "Orange used AS text or icon: links, eyebrows, part codes. Burnt on paper (5.5:1), true orange on ink (6.3:1)."
    },
    "surface-raised": {
     "$type": "color",
