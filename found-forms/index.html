@@ -9,7 +9,7 @@
 <meta property="og:description" content="Eight objects whose shape was found by a solver, not drawn: Kangaroo form-finding, growth, fields and loops in Grasshopper, finished as CMF studies.">
 <meta property="og:image" content="https://tigrestudio.co/found-forms/img/growth.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="case.css?v=7"><link rel="stylesheet" href="live.css?v=1">
+<link rel="stylesheet" href="case.css?v=8"><link rel="stylesheet" href="live.css?v=1">
 <script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script><style id="tigre-v3">/* Tigre System v3: orange words on Paper use accent-text */
 html[data-theme=light] .hero h1 span{color:#B8390B}
 html[data-theme=light] .tag{color:#B8390B}
@@ -24,7 +24,7 @@ html[data-theme=light] .logic b{color:#B8390B}
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="FOUND FORMS sections"><div class="wrap">
  <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ FOUND FORMS</span></a>
- <ul><li><a href="#objects">Objects</a></li><li><a href="#method">Method</a></li><li><a href="#palette">Palette</a></li><li><a href="#related">Related</a></li><li><a href="//tigrestudio.co/">Portfolio ↗</a></li></ul>
+ <ul><li><a href="#objects">Objects</a></li><li><a href="#make">Make</a></li><li><a href="#method">Method</a></li><li><a href="#palette">Palette</a></li><li><a href="#related">Related</a></li><li><a href="//tigrestudio.co/">Portfolio ↗</a></li></ul>
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
@@ -36,6 +36,15 @@ html[data-theme=light] .logic b{color:#B8390B}
  <div class="spec"><div><span class="mono">Objects</span><b>8</b></div><div><span class="mono">Definitions</span><b>5</b></div><div><span class="mono">Live rules</span><b>8</b></div><div><span class="mono">Materials</span><b>12</b></div><div><span class="mono">Hand-drawn curves</span><b>0</b></div></div>
  <div class="hero-img"><button class="shot" type="button" aria-label="Enlarge: Two coral-like growth curves cut as flat pieces: orange cast acrylic and sky-blue anodised aluminium, on grey felt"><img src="img/growth.webp" alt="Two coral-like growth curves cut as flat pieces: orange cast acrylic and sky-blue anodised aluminium, on grey felt" width="1800" height="1005" loading="eager" fetchpriority="high"></button><span class="chip">01 · Coral pair</span><span class="hero-src mono">Vizcom pass over my own Rhino geometry · shape from Kangaroo growth</span></div>
 </div></header>
+<section class="sec case60" id="case" aria-label="The case in 60 seconds"><div class="wrap">
+ <p class="mono c60-h">THE CASE IN 60 SECONDS</p>
+ <div class="c60">
+  <div><p class="mono">WHO</p><p>Homeware-scale objects: a coaster pair, shells, plates, a vase, a bead tray, rods, a cut plate. A self-set study from my parametric master’s, not a client brief.</p></div>
+  <div><p class="mono">PROBLEM</p><p>Solver forms usually end as a screenshot. Can a shape I did not draw end with a material, a finish and a way to be made?</p></div>
+  <div><p class="mono">DECISION</p><p>Kangaroo, fields and Anemone loops find the form; I stop each solve by eye, lock the render to my Rhino viewport, then give every object a CMF spec and a route to make it.</p></div>
+  <div><p class="mono">RESULT</p><p>8 objects from 5 definitions, 8 rules you can run in the browser, 12 materials. Exists: Grasshopper files, Rhino geometry, and renders that are Vizcom passes over my Rhino geometry. <b>Untested:</b> nothing here has been made yet; tolerances are TARGETS.</p></div>
+ </div>
+</div></section>
 <section class="sec" id="objects"><div class="wrap">
  <div class="sec-h"><h2 data-r>EIGHT <em>OBJECTS</em></h2><span class="mono">Every rule runs live · change it</span></div>
 <article class="obj" id="coral">
@@ -93,6 +102,73 @@ html[data-theme=light] .logic b{color:#B8390B}
 <b>OUTPUT</b> a recursive cut pattern</pre><table class="cmf"><tbody><tr><th scope="row">Material</th><td>2 mm aluminium</td></tr><tr><th scope="row">Finish</th><td>Black anodise, orange painted edge</td></tr><tr><th scope="row">Colour</th><td><span class="sw" style="background:#1e1e20"></span><span class="sw" style="background:#ff4a1c"></span>Black · Tigre Orange</td></tr><tr><th scope="row">Process</th><td>Laser cut, deburred</td></tr></tbody></table><figure class="live" data-live="sierpinski"></figure></div>
  </article>
 </div></section>
+<section class="sec make" id="make"><div class="wrap">
+ <div class="sec-h"><h2 data-r>HOW THEY GET <em>MADE</em></h2><span class="mono">Plan · not yet made · targets and estimates labelled</span></div>
+ <p class="mk-intro">Nothing on this page has been made yet: what exists is the Grasshopper definitions, the Rhino geometry and the renders. This is the route I would take each object down, with the tolerance I would hold a first sample to and the test I would run before spending money.</p>
+ <ol class="mk-flow" aria-label="Route from solver to object">
+  <li><b>A</b><span>Freeze the solve</span></li>
+  <li><b>B</b><span>Bake + check: closed, thickness, smallest feature</span></li>
+  <li><b>C</b><span>Export: DXF, STL or cut list</span></li>
+  <li><b>D</b><span>Cut, or print master → mould → cast</span></li>
+  <li><b>E</b><span>Finish: polish, glaze, anodise, coat</span></li>
+  <li><b>F</b><span>Assemble: beads into tray, caps on rods</span></li>
+ </ol>
+ <div class="mk-grid">
+  <details class="mk"><summary><span class="mk-n">01 · CORAL PAIR</span><span class="mk-k">Laser + waterjet from the solved curve</span></summary><dl>
+   <div><dt>PARTS</dt><dd>2 flat parts: 3 mm cast acrylic, 1.5 mm aluminium</dd></div>
+   <div><dt>ROUTE</dt><dd>Bake the closed curve → DXF → laser the acrylic, waterjet the aluminium → flame/buff the acrylic edge; bead-blast + anodise the aluminium</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Profile ±0.2 mm · narrowest gap between branches ≥ 1.5 mm, wider than a waterjet kerf (~1 mm, estimate) · flat to 0.5 mm over the part</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>Measure the solved curve’s narrowest gap before cutting; if it is under the kerf, re-run the solve with a larger collide radius instead of editing by hand. <a href="#coral">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">02 · THREE SHELLS</span><span class="mk-k">PLA master → plaster mould → slip cast</span></summary><dl>
+   <div><dt>PARTS</dt><dd>1 shell × 3 finishes (raw mesh, Quad Remesh, Catmull-Clark)</dd></div>
+   <div><dt>ROUTE</dt><dd>Thicken the relaxed mesh → print the master in PLA, scaled up for shrinkage → two-part plaster mould split along the opening rim → slip cast stoneware → glaze</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Wall 4–5 mm · master scaled +12% for firing shrinkage (estimate, clay-dependent) · no undercut across the split line</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>Draft check of the shell in Rhino against the split plane, then one test tile of the chosen clay to measure the real shrinkage. <a href="#shells">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">03 · OCULUS SHELL</span><span class="mk-k">CNC foam mould → glass-fibre plaster</span></summary><dl>
+   <div><dt>PARTS</dt><dd>1 shell + painted edge band</dd></div>
+   <div><dt>ROUTE</dt><dd>Subdivided mesh → CNC foam mould → glass-fibre reinforced plaster lay-up → hand-sand matte → mask and paint the orange band</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Shell 8–10 mm (estimate) · base ring flat to ±1 mm so it stands without rocking · oculus Ø ±2 mm</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>Does it stand? Print a small-scale copy and check the base sits on three points or a full ring, as the compression solve predicts. <a href="#oculus">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">04 · GLASS CLUSTERS</span><span class="mk-k">Drilled tray + lampworked beads</span></summary><dl>
+   <div><dt>PARTS</dt><dd>1 steel tray, pins, one bead per solved point</dd></div>
+   <div><dt>ROUTE</dt><dd>Export the solved centres as a drill list → CNC drill the tray → white powder coat → lampwork garnet beads → pin beads in place (assembly)</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Hole position ±0.2 mm · hole Ø = pin Ø + 0.1 mm · bead Ø spread ±0.5 mm (hand-made, estimate)</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>The solve assumes equal spheres. Re-run it with the measured spread of 20 real beads and check no two still overlap. <a href="#clusters">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">05 · RIPPLE PLATES</span><span class="mk-k">CNC-milled mould → cast PU resin</span></summary><dl>
+   <div><dt>PARTS</dt><dd>1 plate per field (one drop, two drops)</dd></div>
+   <div><dt>ROUTE</dt><dd>Rebuilt mesh → CNC-mill the mould with a ball-nose cutter → polish the mould → pour translucent PU resin → demould</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Wave height ±0.3 mm · ≥1° draft on the rim · polished mould for a gloss face (TARGET 80+ GU)</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>Mill a 100 mm test patch to see whether the step-over shows as facets in the wave troughs, and whether bubbles sit there. <a href="#ripple">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">06 · RIPPLE VASE</span><span class="mk-k">3D-printed master → slip cast → gloss glaze</span></summary><dl>
+   <div><dt>PARTS</dt><dd>1 vase + glazed lip</dd></div>
+   <div><dt>ROUTE</dt><dd>TriRemesh vase → printed master → plaster mould → slip cast earthenware → gloss glaze, orange lip</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Ripple depth ≥1.5 mm so a gloss glaze (~0.3 mm, estimate) does not fill it in · wall 4 mm</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>One glazed test of the shallowest ripple: does the glaze pool and erase the waves? <a href="#vase">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">07 · RECURSIVE RODS</span><span class="mk-k">Cut list from Record Data → brass rod</span></summary><dl>
+   <div><dt>PARTS</dt><dd>N brass rods + N dip-coated caps</dd></div>
+   <div><dt>ROUTE</dt><dd>Record Data list → cut list → saw-cut solid brass → face, polish → dip-coat caps → lay out by pass (assembly)</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Length ±0.2 mm · each rod 80% of the last, so the shortest must stay above the saw’s minimum cut (≥ 15 mm, estimate)</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>Check the cut list: at which pass the length drops below the shortest piece the saw can hold, and cap the loop there. <a href="#rods">See object ↑</a></dd></div>
+  </dl></details>
+  <details class="mk"><summary><span class="mk-n">08 · SIERPINSKI PLATE</span><span class="mk-k">Laser cut 2 mm aluminium</span></summary><dl>
+   <div><dt>PARTS</dt><dd>1 plate</dd></div>
+   <div><dt>ROUTE</dt><dd>Recorded triangles → DXF → laser 2 mm aluminium → deburr → black anodise → paint the edge orange</dd></div>
+   <div><dt>TOLERANCE · TARGET</dt><dd>Smallest triangle ≥ 6 mm (3× sheet) · profile ±0.1 mm</dd></div>
+   <div><dt>TEST FIRST · PLANNED</dt><dd>Find the recursion depth where the smallest triangle falls under the laser’s minimum feature, and stop the loop one pass before. <a href="#sierpinski">See object ↑</a></dd></div>
+  </dl></details>
+ </div>
+ <details class="mk-test"><summary class="mono">WHAT I WOULD TEST FIRST · PLANNED, NOT DONE</summary><ol>
+  <li><b>Smallest feature vs the process.</b> Coral gaps, Sierpinski triangles and the shortest rod all come from a solver that knows nothing about kerf or saws: measure them in Grasshopper and stop the solve or loop before they break the rule.</li>
+  <li><b>Clay shrinkage and glaze fill.</b> One test tile for the shells and the vase sets the master scale and the minimum ripple depth.</li>
+  <li><b>Real beads in a perfect solve.</b> Re-run the cluster packing with measured bead sizes before drilling a tray.</li>
+ </ol></details>
+</div></section>
 <section class="sec lgrid" id="method"><div class="wrap">
  <div class="sec-h"><h2 data-r>THE <em>METHOD</em></h2><span class="mono">Four steps, every object</span></div>
  <div class="steps">
@@ -119,7 +195,7 @@ html[data-theme=light] .logic b{color:#B8390B}
 <footer class="foot"><div class="wrap"><div><p class="mono">Henry Mauricio Ortega · Tigre Studio</p><h3>FOUND FORMS</h3><p class="mono" style="margin-top:10px">Geometry from my own Grasshopper definitions, developed during the Master in Parametric Design at ControlMad, 2026.</p></div><a class="btn hot" href="//tigrestudio.co/">Back to the portfolio</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbImg" alt=""><p class="mono" id="lbCt"></p><p id="lbCap"></p><div class="row"><button id="lbP" type="button">← Prev</button><button id="lbN" type="button">Next →</button><button class="x" id="lbX" type="button">Close</button></div></div>
 <script src="live.js?v=1"></script>
-<script src="case.js"></script>
+<script src="case.js?v=2"></script>
 <script src="../ts/field-kit.js?v=1" defer></script>
 <script src="/tl/layer.js?v=26" defer></script>
 </body>

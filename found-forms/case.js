@@ -21,3 +21,5 @@
     els.forEach(function(e){io.observe(e)});
   }
 })();
+/* MAKE cards: open on desktop, closed on phone */
+(function(){if(matchMedia('(min-width: 901px)').matches)document.querySelectorAll('details.mk,details.mk-test').forEach(function(d){d.open=true})})();
