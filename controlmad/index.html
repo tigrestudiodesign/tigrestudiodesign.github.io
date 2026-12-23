@@ -926,7 +926,7 @@ var TR_RULES=[
  [/^Ver la unidad (\S+) →$/,function(m){return 'See unit '+m[1]+' →'}],
  [/^Unidad (\S+) · (.+?) · (.+)$/,function(m){return 'Unit '+m[1]+' · '+TT(m[2])+' · '+m[3].replace(' y ',' and ')}],
  [/^(.+?) · (.+)$/,function(m){var a=TT(m[1]),b=TT(m[2]);return (a===m[1]&&b===m[2])?m[0]:a+' · '+b}]];
-function TT(k){if(EN_DICT[k]!==undefined)return EN_DICT[k];for(var i=0;i<TR_RULES.length;i++){var m=k.match(TR_RULES[i][0]);if(m)return TR_RULES[i][1](m)}if(k.indexOf(' · ')>0){var pre=k.match(/^(Ampliar:? )?([\s\S]*)$/),parts=pre[2].split(' · '),ch=false,out=parts.map(function(x){var t=EN_DICT[x];if(t!==undefined&&t!==x){ch=true;return t}return x});if(ch)return (pre[1]?'Enlarge: ':'')+out.join(' · ')}return k}
+function TT(k){if(EN_DICT[k]!==undefined)return EN_DICT[k];if(k.indexOf(' · ')>0){var pre=k.match(/^(Ampliar:? )?([\s\S]*)$/),parts=pre[2].split(' · '),ch=false,out=[];for(var a=0;a<parts.length;){for(var b=parts.length;b>a;b--){var seg=parts.slice(a,b).join(' · '),t=EN_DICT[seg];if(t!==undefined&&t!==seg){out.push(t);ch=true;break}}if(b===a){out.push(parts[a]);a++}else a=b}if(ch)return (pre[1]?'Enlarge: ':'')+out.join(' · ')}for(var i=0;i<TR_RULES.length;i++){var m=k.match(TR_RULES[i][0]);if(m)return TR_RULES[i][1](m)}return k}
 </script>
 <script>
 {
