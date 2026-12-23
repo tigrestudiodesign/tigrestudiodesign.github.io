@@ -181,7 +181,7 @@ def build(name, verts, faces, fmat, mats):
     me.polygons.foreach_set('use_smooth', [True] * len(faces))
     return ob
 
-def tube(name, ctrl, prof, zones, ring=40, n=160, ref=(1, 0, 0), sx=None, expo=2.0, rib=(0.012, 0.09), rule=None):
+def tube(name, ctrl, prof, zones, ring=40, n=160, ref=(1, 0, 0), sx=None, expo=2.0, rib=(0.012, 0.09), rule=None, ribw=None):
     """sweep a superellipse section along a smoothed path.
     prof(t)->r (or (rx,ry)); zones: list of (t0,t1,matkey,ribbed)."""
     path = catmull(ctrl, n)
@@ -207,12 +207,13 @@ def tube(name, ctrl, prof, zones, ring=40, n=160, ref=(1, 0, 0), sx=None, expo=2
         t = T[i]; r = prof(t)
         rx, ry = (r, r) if np.isscalar(r) else r
         z = zone_at(t)
+        f = 1.0; k = 0.5
         if z[3]:
             k = abs(math.sin(math.pi * s[i] / rib[0])) ** 0.7
             f = 1 + rib[1] * (k - 0.5)
-            rx *= f; ry *= f
-        for c_, s_ in zip(se(ca), se(sa)):
-            verts.append(p + N[i] * rx * c_ + B[i] * ry * s_)
+        for c0_, s0_, c_, s_ in zip(ca, sa, se(ca), se(sa)):
+            ff = f if (ribw is None or not z[3]) else 1 + ribw(c0_, s0_) * rib[1] * (k - 0.5)
+            verts.append(p + N[i] * rx * ff * c_ + B[i] * ry * ff * s_)
         ringz.append(keys.index(z[2]))
     verts = np.array(verts); faces = []; fm = []
     R = len(path)
@@ -266,6 +267,73 @@ def torus(name, center, axis, R, r, mat, n=64, m=16):
             faces.append((a, b_, c, d))
     return build(name, np.array(verts), faces, [0] * len(faces), [mi(mat)])
 
+def _sstep(a, b, x):
+    u = min(1.0, max(0.0, (x - a) / (b - a))); return u * u * (3 - 2 * u)
+
+def torso_ribw(ca, sa):
+    """quilting weight around the torso: full on the front, flat under the flank and back vent panels"""
+    return 1.0 - max(_sstep(0.55, 0.8, abs(ca)), _sstep(0.35, 0.6, sa))
+
+def vent_panel(o, tprof, side, z0=0.99, L=0.46, expo=2.6, rib=(0.075, 0.035), lift=0.0015):
+    """a vent panel on the torso flank (x+/x-) or back (y+): rounded-rectangle outline, conforming to the
+    quilted torso, plus a closed piping tube along its edge."""
+    se = lambda c: np.sign(c) * np.abs(c) ** (2.0 / expo)
+    if side == 'y+': zc, hh, hw = 1.18, 0.115, 0.095      # back vent: centre, half-height, half-width (m, along x)
+    else:            zc, hh, hw = 1.20, 0.15, 0.075       # flank vents: half-width along y
+    def surf(u, z, off):
+        t = (z - z0) / L; rx, ry = tprof(t)
+        if side == 'y+':
+            ca = np.clip(np.sign(u) * (abs(u) / rx) ** (expo / 2.0), -1, 1); sa = math.sqrt(max(0.0, 1 - ca * ca))
+        else:
+            sa = np.clip(np.sign(u) * (abs(u) / ry) ** (expo / 2.0), -1, 1); ca = math.sqrt(max(0.0, 1 - sa * sa))
+            if side == 'x-': ca = -ca
+        f = 1 + torso_ribw(ca, sa) * rib[1] * (abs(math.sin(math.pi * (z - z0) / rib[0])) ** 0.7 - 0.5)
+        rx *= f; ry *= f
+        p = np.array((rx * se(ca), ry * se(sa), z))
+        # outward normal of the superellipse section (gradient of |x/rx|^e + |y/ry|^e)
+        nx = np.sign(p[0]) * abs(p[0] / rx) ** (expo - 1) / rx; ny = np.sign(p[1]) * abs(p[1] / ry) ** (expo - 1) / ry
+        nn = np.array((nx, ny, 0.0)); nn /= max(1e-9, np.linalg.norm(nn))
+        return np.array(o) + p + nn * off
+    NE = 6.0; ring = 160; rr = 28
+    def outline(r, th):
+        c, s_ = math.cos(th), math.sin(th)
+        return r * hw * np.sign(c) * abs(c) ** (2 / NE), zc + r * hh * np.sign(s_) * abs(s_) ** (2 / NE)
+    verts = [surf(0.0, zc, lift)]; faces = []
+    ths = np.linspace(0, 2 * math.pi, ring, endpoint=False)
+    for i in range(1, rr + 1):
+        r = (i / rr) ** 0.8
+        for th in ths:
+            u, z = outline(r, th); verts.append(surf(u, z, lift))
+    for j in range(ring):
+        faces.append((0, 1 + j, 1 + (j + 1) % ring))
+    for i in range(rr - 1):
+        a0 = 1 + i * ring; a1 = a0 + ring
+        for j in range(ring):
+            faces.append((a0 + j, a1 + j, a1 + (j + 1) % ring, a0 + (j + 1) % ring))
+    vm = mi('vent' if side != 'y+' else 'vent_z')
+    if side == 'y+' and SHOT != 'zones' and not os.environ.get('KNITMAP'):
+        vm = bpy.data.materials.get('vent spacer mesh XZ') or dots_mat('vent spacer mesh XZ', P['birch'], '#2E2C29', k=820, thr=0.5, axes='XZ')
+    pan = build('vent_' + side, np.array(verts), faces, [0] * len(faces), [vm])
+    sol = pan.modifiers.new('s', 'SOLIDIFY'); sol.thickness = 0.0015; sol.offset = -1
+    # piping: a 3.5 mm round cord along the outline, bound in the slate-moss rib
+    pr = 0.0035; m = 14; pv = []; pf = []
+    pts = []
+    for th in ths:
+        u, z = outline(1.0, th); pts.append(surf(u, z, lift + pr * 0.55))
+    pts = np.array(pts); n = len(pts)
+    for i in range(n):
+        tg = pts[(i + 1) % n] - pts[i - 1]; tg /= np.linalg.norm(tg)
+        u, z = outline(1.0, ths[i]); base = surf(u, z, 0.0); nrm = pts[i] - base; nrm -= tg * np.dot(nrm, tg); nrm /= np.linalg.norm(nrm)
+        bn = np.cross(tg, nrm)
+        for k in range(m):
+            b_ = 2 * math.pi * k / m; pv.append(pts[i] + (nrm * math.cos(b_) + bn * math.sin(b_)) * pr)
+    for i in range(n):
+        for k in range(m):
+            a = i * m + k; b_ = ((i + 1) % n) * m + k; c = ((i + 1) % n) * m + (k + 1) % m; d = i * m + (k + 1) % m
+            pf.append((a, b_, c, d))
+    pip = build('vent_edge_' + side, np.array(pv), pf, [0] * len(pf), [mi('moss')])
+    return [pan, pip]
+
 # ---------------------------------------------------------------- the robot
 POSE = 'carry' if SHOT == 'living' else 'stand'
 def robot(off=(0, 0, 0), explode=0.0):
@@ -275,13 +343,13 @@ def robot(off=(0, 0, 0), explode=0.0):
         w = lerpk(t, [(0, 0.15), (0.25, 0.165), (0.62, 0.205), (0.86, 0.2), (1, 0.16)])
         d = lerpk(t, [(0, 0.115), (0.4, 0.13), (0.75, 0.14), (1, 0.12)])
         k = rounded(t, 0.14, 0.35); return (w * (0.6 + 0.4 * k) if t > 0.8 or t < 0.2 else w, d * k)
-    def trule(c, n):
-        z = c[2] - o[2]
-        if abs(n[0]) > 0.72 and 1.04 < z < 1.36: return 'vent'
-        if n[1] > 0.6 and 1.06 < z < 1.30 and abs(c[0] - o[0]) < 0.11: return 'vent_z'
-        return None
+    # Dec 2026 clean-up: the vents were painted face by face (normal threshold), which left a stair-stepped
+    # edge on the quilted torso. They are now separate panels with an exact rounded-rectangle outline that
+    # follow the torso surface, sit 1.5 mm proud and are closed by a bound rib edge (piping).
     parts.append(tube('torso', [o + (0, 0, 0.99), o + (0, 0, 1.2), o + (0, 0, 1.45)], tprof, [(0, 1, 'oat', True)],
-                      ring=64, n=140, ref=(1, 0, 0), expo=2.6, rib=(0.075, 0.035), rule=trule))
+                      ring=64, n=140, ref=(1, 0, 0), expo=2.6, rib=(0.075, 0.035), ribw=torso_ribw))
+    for side in ('x+', 'x-', 'y+'):
+        parts += vent_panel(o, tprof, side)
     # sternum touch tab: a soft terracotta pill, the one place to tap or guide
     parts.append(tube('tab', [o + (-0.06, -0.143, 1.29), o + (0.06, -0.143, 1.29)], lambda t: (0.02 * rounded(t, 0.35, 0.3), 0.008 * rounded(t, 0.35, 0.3)),
                       [(0, 1, 'terra', False)], ring=32, n=40, ref=(0, 0, 1), expo=2.2))
@@ -328,8 +396,11 @@ def robot(off=(0, 0, 0), explode=0.0):
         # humanoid leg: hip, full thigh, defined knee slightly forward, calf, slim ankle
         ctrl = [o + e + (x * 0.8, 0.0, 0.9), o + e + (x * 0.98, 0.0, 0.82), o + e + (x * 1.02, -0.012, 0.66), o + e + (x * 1.03, -0.02, 0.49),
                 o + e + (x * 1.03, -0.005, 0.32), o + e + (x * 1.03, 0.005, 0.15), o + e + (x * 1.03, 0.0, 0.045)]   # ends inside the foot: no gap at the ankle
-        prof = lambda t: lerpk(t, [(0, 0.074), (0.1, 0.08), (0.3, 0.074), (0.44, 0.06), (0.5, 0.058), (0.56, 0.06), (0.66, 0.063), (0.8, 0.05), (0.92, 0.038), (1, 0.034)]) * rounded(t, 0.03, 0.6)
-        zones = [(0, 0.1, 'moss', True), (0.1, 0.42, 'oat', False), (0.42, 0.56, 'moss', True), (0.56, 0.9, 'birch', False), (0.9, 1, 'moss', True)]
+        # Dec 2026 clean-up: the top of the leg used to be ribbed and as wide as the thigh inside the pelvis, so rib
+        # rings poked out through the pelvis sides. Inside the pelvis the leg is now a slim smooth stub; the ribbed
+        # hip sleeve starts at the pelvis hem and swells to the thigh below it.
+        prof = lambda t: lerpk(t, [(0, 0.05), (0.06, 0.054), (0.11, 0.08), (0.3, 0.074), (0.44, 0.06), (0.5, 0.058), (0.56, 0.06), (0.66, 0.063), (0.8, 0.05), (0.92, 0.038), (1, 0.034)]) * rounded(t, 0.03, 0.6)
+        zones = [(0, 0.06, 'moss', False), (0.06, 0.13, 'moss', True), (0.13, 0.42, 'oat', False), (0.42, 0.56, 'moss', True), (0.56, 0.9, 'birch', False), (0.9, 1, 'moss', True)]
         parts.append(tube('leg%d' % sgn, ctrl, prof, zones, ring=40, n=200, rib=(0.0115, 0.13)))
         # foot: soft rounded pad, champagne heel tab
         f0 = o + e + (x * 1.03, 0.06, 0.04); f1 = o + e + (x * 1.03, -0.17, 0.04)
@@ -423,6 +494,26 @@ if SHOT in ('hero', 'back', 'knee', 'hand', 'zones'):
         torus('dock_ring', (0, -0.04, 0.031), (0, 0, 1), 0.36, 0.006, 'champ')
     if SHOT == 'zones':
         area('k', (0, -4, 3), (0, 0, 1), 6, 300)
+    elif SHOT == 'hero':
+        # Dec 2026 product relight: one big soft key from camera-left, a fill at about a tenth, two thin rims
+        # linked to the robot only (no bright wedge on the sweep), a darker graded sweep for edge contrast.
+        bpy.data.objects['sweep'].data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = hexc('#A99F92')
+        sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.14
+        area('key', (-2.7, -1.7, 2.2), (0.1, 0, 1.0), 2.6, 600, '#FFF3E4')
+        area('fill', (3.0, -2.2, 1.1), (0, 0, 1.0), 3.0, 45, '#EEF2FF')
+        rc = bpy.data.collections.new('robot'); sc.collection.children.link(rc)
+        for ob in _parts:
+            rc.objects.link(ob)
+        r1 = area('rimR', (1.3, 1.9, 1.7), (0.05, 0, 1.0), 0.35, 900, '#FFE9D2', sy=2.4)
+        r2 = area('rimL', (-1.6, 1.4, 1.9), (0, 0, 1.0), 0.35, 260, '#F3F5FF', sy=2.4)
+        for r in (r1, r2):
+            r.light_linking.receiver_collection = rc
+        area('top', (0.0, -0.3, 3.2), (0, -0.04, 0), 1.2, 120, '#FFFFFF')
+        # at full-figure distance the 6 mm course bands alias into contour rings on the head and thighs:
+        # keep the knit tone, soften its relief for this shot only
+        for mn in ('oatmeal knit', 'birch knit'):
+            for nd in bpy.data.materials[mn].node_tree.nodes:
+                if nd.type == 'BUMP': nd.inputs['Strength'].default_value = 0.08
     else:
         area('key', (-2.2, -2.4, 2.6), (0, 0, 1.0), 2.2, 520, '#FFF1DE')
         area('fill', (2.6, -1.6, 1.2), (0, 0, 1.0), 3.0, 160, '#F4F6FF')
