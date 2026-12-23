@@ -252,6 +252,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .hlamp:after{content:'';position:absolute;inset:10px;pointer-events:none;background:linear-gradient(var(--hot),var(--hot)) left top/18px 2px no-repeat,linear-gradient(var(--hot),var(--hot)) left top/2px 18px no-repeat,linear-gradient(var(--hot),var(--hot)) right top/18px 2px no-repeat,linear-gradient(var(--hot),var(--hot)) right top/2px 18px no-repeat}
 @media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"k" "h" "fig" "lead" "meta"}.hlamp{justify-self:stretch;max-width:none;margin-top:22px}}
 @media(max-width:560px){.hero{padding-top:40px}.hlamp figcaption{font-size:10px;letter-spacing:.08em}}
+
+/* b59 lamp CMF + make */
+@media(max-width:760px){.lfold .fig .cap{position:static}.lfold .fig img{display:block;width:100%;height:auto}.lcm .tag{position:static;display:block;background:none;padding:0;margin:-6px 0 8px;font-size:10px}}
+
+@media(max-width:560px){#ceil{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#ceil .cap{font-size:10px;letter-spacing:.08em;padding:5px 8px}}
+
+.lcm{margin-top:24px}.lcm .lcm-logic{font-size:14px;line-height:1.5;margin:4px 0 14px;max-width:880px}.lcm .lcm-logic b{color:var(--hot)}
+.lcm-t{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+.lcm-t th{font:700 10px JB;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.lcm-t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.lcm-t td:first-child{font-weight:700;white-space:nowrap}.lcm-t td:first-child span{display:block;font:700 10px JB;letter-spacing:.12em;color:var(--hot)}
+.lcm-chip{display:flex;gap:8px;align-items:flex-start}.lcm-chip i{flex:none;width:22px;height:22px;border-radius:3px;box-shadow:0 0 0 1px var(--mut);margin-top:1px}
+.lcm-chip small{display:block;color:var(--mut);font-size:11px}
+.lcm-h{font:700 11px JB;letter-spacing:.16em;color:var(--hot);text-transform:uppercase;margin:22px 0 6px}
+.lcm-note{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.5}.lcm-note b{color:var(--fg)}
+.lfold{margin-top:24px;border:1px solid var(--line);background:var(--card)}
+.lfold>summary{cursor:pointer;list-style:none;padding:14px 18px;font:700 12px JB;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.lfold>summary::-webkit-details-marker{display:none}.lfold>summary:before{content:'+ ';color:var(--hot)}.lfold[open]>summary:before{content:'− '}
+.lfold>summary span{color:var(--mut);font-weight:400}.lfold>.lfold-b{padding:0 18px 18px}.lfold .rules{margin-top:10px}
+@media(max-width:760px){.lcm-t thead{display:none}.lcm-t,.lcm-t tbody,.lcm-t tr,.lcm-t td{display:block;width:100%}
+.lcm-t tr{border-bottom:1px solid var(--line);padding:8px 0}.lcm-t td{border:0;padding:3px 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}
+.lcm-t td:before{content:attr(data-l);font:700 9.5px JB;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.lcm-t td:first-child{white-space:normal;font-size:14px;display:block}.lcm-t td:first-child:before{content:none}}
 </style>
 <link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script><style id="tigre-nav">
 /* Tigre System v3 · nav: one line at every width */
@@ -438,13 +461,26 @@ nav .wrap{flex-wrap:nowrap}
    </ol>
    </div>
   </div>
-  <div class="fig" style="margin-top:36px"><img src="img/lamps.webp" width="2560" height="1440" alt="Three lit pendant lamps seen from below: through each frosted shade the orange street ribs of Tokyo, Paris and New York read as a glowing city map" loading="lazy"><div class="cap"><b>FIG 5.1</b> CITY LAMPS · TOKYO · PARIS · NEW YORK · seen from below, 2700 K · Cycles render of the analysis meshes at 1 : 25</div></div>
+
+  <div class="box lcm" id="lampcmf"><span class="tag">LAMP CMF + HOW IT IS MADE · DESIGN TARGETS</span>
+   <p class="lcm-h" style="margin-top:4px">CMF · THE MILAN LAMP IN THE HERO</p>
+   <p class="lcm-logic"><b>Colour logic:</b> one warm frost for everything that glows, one orange for the city, one natural aluminium for everything you touch or hang it by. Every city uses the same three colours; only the street ribs change.</p>
+   <table class="lcm-t"><thead><tr><th>Part</th><th>Material · process</th><th>Colour</th><th>Finish target (60°)</th><th>Why</th></tr></thead><tbody><tr><td data-l="Part"><span>01</span>SHADE</td><td data-l="Material · process">Clear SLA photopolymer, printed in one piece with the ribs; both faces bead-blasted to a frost</td><td data-l="Colour"><div class="lcm-chip"><i style="background:#E7E2DB"></i><div>Warm frost<small>#E7E2DB · L*a*b* 90 / 0 / 4</small></div></div></td><td data-l="Finish target">Matte frost, 8–12 GU</td><td data-l="Why">Diffuses the LED with no hot spot; 2 mm thin, like the 5 cm shell it scales</td></tr><tr><td data-l="Part"><span>02</span>STREET RIBS</td><td data-l="Material · process">Same print as the shade (12 mm deep); masked and sprayed with 2K polyurethane, opaque</td><td data-l="Colour"><div class="lcm-chip"><i style="background:#FF5A1F"></i><div>Tigre orange<small>#FF5A1F · L*a*b* 60 / 60 / 63</small></div></div></td><td data-l="Finish target">Satin, 25–35 GU</td><td data-l="Why">Opaque, so the city reads as dark lines through the glow when lit, and as orange lines when off</td></tr><tr><td data-l="Part"><span>03</span>LED COLLAR + CAP</td><td data-l="Material · process">6061 aluminium, CNC-turned; bead-blasted, clear anodised</td><td data-l="Colour"><div class="lcm-chip"><i style="background:#E7E8EB"></i><div>Natural anodised<small>#E7E8EB · L*a*b* 92 / 0 / −2</small></div></div></td><td data-l="Finish target">Satin, 30–40 GU, fine blast</td><td data-l="Why">The only hard, precise part: holds the shade at the crown and pulls heat off the LED</td></tr><tr><td data-l="Part"><span>04</span>CORD</td><td data-l="Material · process">2-core cable, black textile braid, 1.2 m</td><td data-l="Colour"><div class="lcm-chip"><i style="background:#272729"></i><div>Graphite black<small>#272729 · L*a*b* 16 / 0 / −1</small></div></div></td><td data-l="Finish target">Matte braid, under 5 GU</td><td data-l="Why">Disappears against a dark ceiling, so the shade reads alone</td></tr><tr><td data-l="Part"><span>05</span>CEILING CANOPY</td><td data-l="Material · process">6061 aluminium, spun (CNC at prototype volume); same anodise as 03</td><td data-l="Colour"><div class="lcm-chip"><i style="background:#E7E8EB"></i><div>Natural anodised<small>#E7E8EB · L*a*b* 92 / 0 / −2</small></div></div></td><td data-l="Finish target">Satin, 30–40 GU, fine blast</td><td data-l="Why">Matches 03, so the two metal ends of the lamp read as one family</td></tr></tbody></table>
+   <p class="lcm-h">HOW IT IS MADE · AND WHAT TO TEST FIRST</p>
+   <table class="lcm-t"><thead><tr><th>Part</th><th>At 50 per city</th><th>At 500 per city (estimate)</th><th>Joint</th><th>Test first (planned)</th></tr></thead><tbody><tr><td data-l="Part"><span>01 + 02</span>SHADE + RIBS</td><td data-l="50 per city">SLA print per city, no tooling (the street ribs change with every city)</td><td data-l="500 per city">Vacuum-cast PU from an SLA master, one silicone mould per city</td><td data-l="Joint">Crown flange clamped between 03 collar and cap, no glue: the shade swaps per city</td><td data-l="Test first">Light from below: brightest-to-darkest patch on the shade under 3 : 1 at 2700 K</td></tr><tr><td data-l="Part"><span>02</span>RIB PAINT</td><td data-l="50 per city">Hand masking, spray, bake</td><td data-l="500 per city">Masking jig per city</td><td data-l="Joint">Paint on the print</td><td data-l="Test first">Cross-hatch adhesion (ISO 2409), class 0–1; masking time per lamp</td></tr><tr><td data-l="Part"><span>03</span>COLLAR + CAP</td><td data-l="50 per city">CNC turning</td><td data-l="500 per city">CNC turning (no change)</td><td data-l="Joint">M3 screws through the shade crown; LED disc screwed to the collar</td><td data-l="Test first">Collar under 60 °C after 2 h at full power</td></tr><tr><td data-l="Part"><span>04</span>CORD</td><td data-l="50 per city">Bought cable</td><td data-l="500 per city">Bought cable</td><td data-l="Joint">Strain-relief gland in the cap and canopy</td><td data-l="Test first">Hang 5 × the lamp weight for 1 h: no slip, no crack at the crown</td></tr><tr><td data-l="Part"><span>05</span>CANOPY</td><td data-l="50 per city">CNC turning</td><td data-l="500 per city">Metal spinning</td><td data-l="Joint">Two screws to a ceiling bracket</td><td data-l="Test first">Fit over a standard ceiling box</td></tr></tbody></table>
+   <p class="lcm-note"><b>Design targets, not measurements.</b> Colours are taken from the render materials; gloss, volumes and processes are my proposal. No lamp has been printed, built or tested, and none of the tests above has been run. The LED disc is a bought dimmable module (2200–4000 K); selling it would also need electrical safety approval, not started.</p>
+  </div>
+  <details class="lfold"><summary>MORE LAMP RENDERS <span>· FIG 5.1 + 5.2 · six cities lit from below</span></summary><div class="lfold-b">
+  <div class="fig" style="margin-top:0"><img src="img/lamps.webp" width="2560" height="1440" alt="Three lit pendant lamps seen from below: through each frosted shade the orange street ribs of Tokyo, Paris and New York read as a glowing city map" loading="lazy"><div class="cap"><b>FIG 5.1</b> CITY LAMPS · TOKYO · PARIS · NEW YORK · seen from below, 2700 K · Cycles render of the analysis meshes at 1 : 25</div></div>
   <div class="fig" style="margin-top:20px"><img src="img/lamps_b.webp" width="2560" height="1440" alt="Three more lit city lamps seen from below: Barcelona's grid and diagonal, Moscow's rings and São Paulo's loops in orange ribs under frosted shades" loading="lazy"><div class="cap"><b>FIG 5.2</b> BARCELONA · MOSCOW · SÃO PAULO · same shell, three street networks</div></div>
+  </div></details>
+  <details class="lfold"><summary>THREE RULES FROM THE ROOF <span>· curve first · rib the moments · connect to ground</span></summary><div class="lfold-b">
   <div class="rules">
    <div class="box rule"><div class="num">01</div><h3 style="margin-top:10px">CURVE FIRST</h3><p style="margin-top:8px">Shape before section. A flat plate needs 3.3× the material and still fails, so let the geometry do the work before adding thickness.</p></div>
    <div class="box rule"><div class="num">02</div><h3 style="margin-top:10px">RIB THE MOMENTS</h3><p style="margin-top:8px">Put stiffeners where bending lives, along the principal moment lines. Everywhere else stays a thin membrane.</p></div>
    <div class="box rule"><div class="num">03</div><h3 style="margin-top:10px">CONNECT TO GROUND</h3><p style="margin-top:8px">A pattern is only structure when it is one connected network that reaches the supports. Applies to a roof, a shoe upper or a lamp.</p></div>
   </div>
+  </div></details>
  </div>
 </section>
 
