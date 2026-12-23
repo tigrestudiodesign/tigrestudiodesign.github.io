@@ -3187,7 +3187,7 @@ function home(){
  <span class="spectrum thin"></span>
 
  <section id="selected" class="band light section"><div class="wrap">
-  <p class="eyebrow">Selected Work · Start here</p><h2 class="sh-title">FOOTWEAR FIRST, THEN THE SYSTEMS BEHIND IT</h2><p class="sh-sub">Ten projects, filed like parts. Each card says what I did and what the tools did.</p>
+  <p class="eyebrow">Selected Work · Start here</p><h2 class="sh-title">FOOTWEAR FIRST, THEN THE SYSTEMS BEHIND IT</h2><p class="sh-sub">${SEL6.length} projects, filed like parts. Each card says what I did and what the tools did.</p>
   <div class="self" role="group" aria-label="Filter selected work">${SELF.map(([k,t],i)=>`<button type="button" data-f="${k}" aria-pressed="${i?'false':'true'}">${t}<i>${k==='all'?SEL6.length:SEL6.filter(x=>SELX[x[0]][1].includes(k)).length}</i></button>`).join('')}</div>
   <div class="sel6">${SEL6.map((x,i)=>`<a class="sel-c${i<2||i>=6?' big':''}" data-d="${SELX[x[0]][1].join(' ')}" href="${x[0].endsWith('/')?x[0]:'#'+x[0]}"><div class="media ${i%2?'bl':'tr'}">${im(x[1],x[2],i<2?'eager':'')}</div><p class="pcode"><b>${SELX[x[0]][0]}</b>${x[3]}</p><h3>${esc(x[2])}</h3><p>${esc(x[4])}</p><p class="sel-o">${esc(x[5])}</p>${x[6]?`<p class="sel-d">${esc(x[6])}</p>`:''}</a>`).join('')}</div>
  </div></section>
