@@ -244,6 +244,43 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
 .pfold>summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .pfold .plate{margin-top:0;border-top:0}
 @media(max-width:900px){.cs60{grid-template-columns:minmax(0,1fr)}.cs60>div{padding:13px 15px 14px;gap:5px}.cs60 p{font-size:14px}}
+
+/* MAKE plan (skin) */
+#make .mkhead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+#make .flag{font:700 11px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);border:1px solid var(--hot-ink);padding:5px 8px}
+#make .intro{max-width:46em;margin:0 0 18px}
+.mk-h3{font:400 clamp(24px,2.4vw,32px)/1 var(--disp);text-transform:uppercase;margin:30px 0 10px}
+.mkl{border-top:2px solid var(--ink)}
+.mkl .hdr,.mkp>summary{display:grid;grid-template-columns:4.2em minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.3fr) 1.2em;gap:14px;align-items:baseline}
+.mkl .hdr{padding:8px 0;border-bottom:1px solid var(--line);font:700 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.mkp{border-bottom:1px solid var(--line)}
+.mkp>summary{cursor:pointer;list-style:none;padding:11px 0;font-size:15px}
+.mkp>summary::-webkit-details-marker{display:none}
+.mkp>summary::after{content:"+";font:700 15px/1 "JetBrains Mono",monospace;color:var(--hot-ink);text-align:right}
+.mkp[open]>summary::after{content:"\2013"}
+.mkp>summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.mkp .l{font:700 11px "JetBrains Mono",monospace;letter-spacing:.07em;color:var(--hot-ink)}
+.mkp b{font-weight:800}
+.mkp .t{font:700 12.5px/1.45 "JetBrains Mono",monospace;letter-spacing:.02em}
+.mkb{display:grid;grid-template-columns:4.2em minmax(0,1.2fr) minmax(0,2.9fr) 1.2em;gap:14px;padding:0 0 14px;font-size:14.5px;line-height:1.5}
+.mkb>div{grid-column:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+.mkb p{margin:0}
+.mkb i{font:700 10.5px "JetBrains Mono",monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block}
+.asm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:a}
+.asm li{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.asm li>span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--hotx)}
+.asm img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);margin-top:auto}
+.asm .ph{margin-top:auto;aspect-ratio:1/1;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:8px;font:700 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.asm-note{font-size:14px;color:var(--mut);margin:10px 0 0;max-width:52em}
+.tst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.tst li{border:1px solid var(--line);background:var(--alt);padding:12px 14px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.tst li>span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--hot-ink)}
+.tst li>em{font:700 11.5px/1.4 "JetBrains Mono",monospace;font-style:normal;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.honest{margin-top:18px;padding:12px 14px;border:1px solid var(--hot-ink);font-size:14.5px;line-height:1.5}
+.honest b{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);margin-right:6px}
+@media(max-width:900px){.mkl .hdr{display:none}.mkp>summary{grid-template-columns:3.2em minmax(0,1fr) 1.2em;gap:4px 10px}.mkp>summary .l{grid-row:1/3}.mkp>summary b{grid-column:2}.mkp>summary .p{grid-column:2;font-size:14px;color:var(--mut)}.mkp>summary .t{display:none}.mkp>summary::after{grid-column:3;grid-row:1}.mkb{grid-template-columns:minmax(0,1fr);padding-left:calc(3.2em + 10px)}.mkb>div{grid-column:1;grid-template-columns:minmax(0,1fr)}.mkb .tm{display:block}.asm{grid-template-columns:repeat(2,minmax(0,1fr))}.asm .ph{display:none}}
+@media(min-width:901px){.mkb .tm{display:none}}
+@media(max-width:900px){.asm img{display:none}.asm{gap:8px}.asm li{font-size:14px;gap:4px}.tst{gap:8px}.tst li{padding:10px 12px;gap:4px;font-size:14px}.mk-h3{margin:24px 0 8px}#make .intro{font-size:15.5px;margin-bottom:12px}.asm-note{font-size:13.5px}.mkp>summary{padding:9px 0}}
 </style>
 
 <header class="hbar"><a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0h20.75A3.25 3.25 0 0 1 24 3.25V7H15.75v21h-7.5V7H0z"/></svg>TIGRE<small>TG-01 · UPPER</small></a>
@@ -331,6 +368,41 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
   <figure class="fig"><img src="img/foot.webp" alt="TG-01 foot built like a sneaker: knit upper, moulded heel counter, pull tab, white EVA midsole, rubber outsole with side lugs and toe cap."><figcaption><b>Shoe-built foot</b><span class="mono mut">EVA · rubber · TPU counter</span></figcaption></figure>
   <figure class="fig"><img src="img/head.webp" alt="TG-01 head in the Night colourway: charcoal knit hood, smoked visor band with two light-blue LED eyes, ear pods with graphite rings."><figcaption><b>Knit hood and visor</b><span class="mono mut">Night colourway</span></figcaption></figure>
  </div>
+</div></section>
+
+<section class="band" id="make"><div class="wrap">
+ <div class="tp-tb"><div class="sn"><small>Plan</small><b>Make</b></div><div><small>View</small><b>Skin build</b></div><div><small>Part groups</small><b>7</b></div><div><small>Volume</small><b>2,000 / yr · assumed</b></div><div><small>Status</small><b>Untested</b></div><div><small>Rev</small><b>TG-01 · v2</b></div></div>
+ <div class="mkhead"><h2>How the skin gets made</h2><span class="flag">Plan · targets · nothing made yet</span></div>
+ <p class="intro">Each Rhino layer becomes a part a footwear or soft-goods factory already knows how to make. Processes are picked for an <b>assumed 2,000 robots a year</b>: a number chosen to decide tooling, not a forecast.</p>
+ <h3 class="mk-h3">Part list · process per part</h3>
+ <div class="mkl" role="list" aria-label="Skin part list with process and target tolerance">
+  <div class="hdr" aria-hidden="true"><span>Layer</span><span>Part</span><span>Process at 2,000 / yr</span><span>Target tolerance</span><span></span></div>
+  <details class="mkp"><summary><span class="l">L30</span><b>Body knit skin</b><span class="p">Flat-bed 3D knit, fully fashioned panels</span><span class="t">Panel size &plusmn;2&nbsp;% after relax</span></summary><div class="mkb"><div><p><i>Material</i>Engineered knit: recycled polyester with elastane (proposal). One yarn system, denser where it covers.</p><p><i>Why this process at 2,000 / yr</i>Knit to shape, so no cutting waste and no tooling: only a machine program. Colourway = yarn change.</p><p><i>Joins to</i>Rib zones (same panel), overlays (welded), closure strip.</p><p class="tm"><i>Target tolerance</i>Panel size &plusmn;2&nbsp;% after relax</p></div></div></details>
+  <details class="mkp"><summary><span class="l">L30</span><b>Rib zones · knee, elbow, ankle, waist</b><span class="p">Rib structure knit into the same panel, no seam</span><span class="t">Stretch &ge;&nbsp;40&nbsp;%, recovery &ge;&nbsp;95&nbsp;%</span></summary><div class="mkb"><div><p><i>Material</i>Same yarn, rib stitch.</p><p><i>Why this process at 2,000 / yr</i>A seam across a joint would fail first; knitting the rib in removes it.</p><p><i>Joins to</i>Body knit, continuous.</p><p class="tm"><i>Target tolerance</i>Stretch &ge;&nbsp;40&nbsp;%, recovery &ge;&nbsp;95&nbsp;%</p></div></div></details>
+  <details class="mkp"><summary><span class="l">L40</span><b>TPU overlay lines</b><span class="p">Laser-cut TPU film, hot-press welded on flat panels</span><span class="t">Placement &plusmn;1.0&nbsp;mm · peel &ge;&nbsp;20&nbsp;N/25&nbsp;mm</span></summary><div class="mkb"><div><p><i>Material</i>TPU film, about 0.4&nbsp;mm, in the colourway accent (orange, sky-blue, gold).</p><p><i>Why this process at 2,000 / yr</i>Welding is flat, fast and needs only a cheap press jig; no stitching through the knit.</p><p><i>Joins to</i>Knit panels, before they are closed.</p><p class="tm"><i>Target tolerance</i>Placement &plusmn;1.0&nbsp;mm · peel &ge;&nbsp;20&nbsp;N/25&nbsp;mm</p></div></div></details>
+  <details class="mkp"><summary><span class="l">L50</span><b>Counters · shoulder, knee, hip</b><span class="p">Injection-moulded TPU, aluminium tool</span><span class="t">Gap to skeleton 3&nbsp;&plusmn;&nbsp;1&nbsp;mm · wall 2.0&nbsp;&plusmn;&nbsp;0.15&nbsp;mm</span></summary><div class="mkb"><div><p><i>Material</i>Stiff TPU, gloss as in the renders. Draft &ge;&nbsp;1&deg; on the outer shell.</p><p><i>Why this process at 2,000 / yr</i>At 2,000 robots, 6 counters each, an aluminium tool pays back; the shape is too deep to thermoform cleanly.</p><p><i>Joins to</i>Heat-bonded to the skin through a TPU film (proposal).</p><p class="tm"><i>Target tolerance</i>Gap to skeleton 3&nbsp;&plusmn;&nbsp;1&nbsp;mm · wall 2.0&nbsp;&plusmn;&nbsp;0.15&nbsp;mm</p></div></div></details>
+  <details class="mkp"><summary><span class="l">L60</span><b>Back closure · eyelets, lace, pull loops</b><span class="p">Moulded graphite eyelets set in a TPU strip; braided cord; webbing loops</span><span class="t">Eyelet pitch &plusmn;0.5&nbsp;mm · pull-out &ge;&nbsp;150&nbsp;N</span></summary><div class="mkb"><div><p><i>Material</i>Nylon eyelets, braided polyester cord in the accent colour, polyester webbing.</p><p><i>Why this process at 2,000 / yr</i>Bought-in footwear trims: no new tools, proven suppliers.</p><p><i>Joins to</i>Closure strip welded to the back panels; lace is the only fixing.</p><p class="tm"><i>Target tolerance</i>Eyelet pitch &plusmn;0.5&nbsp;mm · pull-out &ge;&nbsp;150&nbsp;N</p></div></div></details>
+  <details class="mkp"><summary><span class="l">L70</span><b>Feet · knit upper, counter, EVA, rubber</b><span class="p">Footwear line: compression-moulded EVA midsole and rubber outsole, cemented</span><span class="t">Midsole 55&nbsp;&plusmn;&nbsp;3 Asker&nbsp;C · sole bond &ge;&nbsp;30&nbsp;N/cm</span></summary><div class="mkb"><div><p><i>Material</i>Knit upper, TPU heel counter, EVA midsole, rubber outsole with side lugs and toe cap.</p><p><i>Why this process at 2,000 / yr</i>The foot is a shoe; a shoe factory can build it as one.</p><p><i>Joins to</i>Ankle rib zone; foot unit fits over the skeleton foot.</p><p class="tm"><i>Target tolerance</i>Midsole 55&nbsp;&plusmn;&nbsp;3 Asker&nbsp;C · sole bond &ge;&nbsp;30&nbsp;N/cm</p></div></div></details>
+  <details class="mkp"><summary><span class="l">L80</span><b>Visor band</b><span class="p">Injection-moulded smoked polycarbonate, hard-coated</span><span class="t">Flush to hood &plusmn;0.3&nbsp;mm · gap 0.8&nbsp;&plusmn;&nbsp;0.3&nbsp;mm</span></summary><div class="mkb"><div><p><i>Material</i>Smoked polycarbonate, gloss, scratch-resistant hard coat.</p><p><i>Why this process at 2,000 / yr</i>Clear part, optical surface: needs a polished steel or aluminium tool.</p><p><i>Joins to</i>Clips to the head structure; the knit hood tucks behind it.</p><p class="tm"><i>Target tolerance</i>Flush to hood &plusmn;0.3&nbsp;mm · gap 0.8&nbsp;&plusmn;&nbsp;0.3&nbsp;mm</p></div></div></details>
+ </div>
+ <h3 class="mk-h3">Assembly order</h3>
+ <ol class="asm">
+  <li><span>01 Knit</span>Knit the flat panels (body, sleeves, legs, hood) with the rib zones already in.<div class="ph">Flat panels · no image yet</div></li>
+  <li><span>02 Weld</span>Weld the TPU overlay lines onto the panels while they are still flat, in a press jig.<div class="ph">Press jig · no image yet</div></li>
+  <li><span>03 Bond</span>Heat-bond the counters and the eyelet strip; set the eyelets.<div class="ph">Counters · see layer 3 above</div></li>
+  <li><span>04 Close</span>Link the panels into one skin with the back left open for the lace.<div class="ph">Linked seams · no image yet</div></li>
+  <li><span>05 Dress</span>Dress it over the skeleton like an upper on a last, then lace the back.<img src="img/back.webp" alt="Laced back closure with graphite eyelets and an orange cord" loading="lazy" width="1200" height="1200"></li>
+  <li><span>06 Finish</span>Fit the cemented foot units, clip the visor, add the label.<img src="img/foot.webp" alt="Shoe-built foot: knit upper, heel counter, EVA midsole, rubber outsole" loading="lazy" width="1200" height="1200"></li>
+ </ol>
+ <p class="asm-note">The render in Built in layers shows the parts in the order you see them. In a factory the overlays go on first, while the knit is flat, because welding a closed 3D skin needs a last for every size. Service is step 05 backwards: unlace, lift off, wash.</p>
+ <h3 class="mk-h3">What I would test first <span class="flag" style="font-size:10px;vertical-align:middle">Planned, not run</span></h3>
+ <ol class="tst">
+  <li><span>1 · Stretch</span>One knit sleeve over a printed forearm, swept through the full elbow range: no bagging at rest, no tight spot when bent.<em>Rib stretch &ge;&nbsp;40&nbsp;%, recovery &ge;&nbsp;95&nbsp;%</em></li>
+  <li><span>2 · Weld + wash</span>TPU overlay welded to knit swatches; peel before and after 20 washes at 40&nbsp;&deg;C.<em>Peel stays &ge;&nbsp;20&nbsp;N/25&nbsp;mm</em></li>
+  <li><span>3 · Pattern</span>Flatten the Rhino skin into panels, knit one, put it back on the model and compare.<em>Within &plusmn;2&nbsp;% of the 3D surface</em></li>
+  <li><span>4 · Dress</span>One person takes the skin off and puts it back on, no tools.<em>Target &le;&nbsp;10&nbsp;min for a full skin</em></li>
+ </ol>
+ <p class="honest"><b>Honest status</b>A digital study. No panel has been knitted, no tool cut, no supplier asked. Volume is an assumption; every tolerance and test value above is a target to start from, not a measurement.</p>
 </div></section>
 
 <section class="band" id="colourways"><div class="wrap">
@@ -597,5 +669,6 @@ $('lbx').onclick=()=>lb.close();$('lbz').onclick=()=>{lb.classList.toggle('big')
 <footer><div class="band mono mut"><span>Tigre Studio · Henry Ortega · 2026</span><span>All renders made from the author's own Rhino geometry</span></div><div class="stripe"></div></footer>
 
 <script src="/hire/devnote.js" data-lane="sg" data-look="A robot skin built in layers, like an upper on a last|172 parts on construction layers a supplier can pull one at a time|Exploded actuator and battery sheets with a service procedure" defer></script>
+<script>(()=>{const m=matchMedia('(min-width:901px)');const set=()=>document.querySelectorAll('#make .mkp').forEach(d=>d.open=m.matches);set();m.addEventListener('change',set)})();</script>
 </body>
 </html>
