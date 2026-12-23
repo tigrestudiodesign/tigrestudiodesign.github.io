@@ -169,6 +169,33 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
 .back:hover{color:var(--hot-ink)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+/* case in 60 seconds */
+.c60{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.c60c{background:var(--card);padding:18px 18px 20px;display:grid;gap:8px;align-content:start}
+.c60c h3{font-size:clamp(22px,1.9vw,28px);line-height:.95}
+.c60c p:not(.mono){font-size:15px;line-height:1.45}
+.c60t{margin-top:4px;padding:6px 8px;border:1px solid var(--hot-ink);color:var(--hot-ink);font-size:10.5px;letter-spacing:.06em}
+@media(max-width:1000px){.c60{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.c60{grid-template-columns:minmax(0,1fr)}.c60c{padding:14px 16px 16px}}
+/* make + test */
+.mkt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:clamp(40px,5vw,64px);border-top:2px solid currentColor;padding-top:18px}
+.mkt h3{font-size:clamp(30px,2.8vw,44px);margin-top:8px}
+.mkt table{width:100%;border-collapse:collapse;font:13.5px/1.4 var(--body);font-variant-numeric:tabular-nums;margin-top:14px}
+.mkt th,.mkt td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
+.mkt thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mkt tbody th{font:700 11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.mkt td b{font:700 12px/1.4 var(--mono)}
+.mkt ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.mkt li{background:var(--card);padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;font-size:14.5px;line-height:1.4}
+.mkt li>b{font:400 24px/1 var(--disp);color:var(--hot-ink);grid-row:span 2}
+.mkt li span{font:500 11px/1.35 var(--mono);color:var(--muted);letter-spacing:.04em}
+.mkt .plan{display:inline-block;margin-left:8px;padding:3px 6px;border:1px solid var(--hot-ink);color:var(--hot-ink);font:700 10px/1 var(--mono);letter-spacing:.1em;vertical-align:middle}
+@media(max-width:900px){.mkt{grid-template-columns:minmax(0,1fr)}}
+.imgfold{margin-top:22px;border-top:1px solid var(--line)}
+.imgfold summary{cursor:pointer;list-style:none;padding:14px 0;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.imgfold summary::-webkit-details-marker{display:none}
+.imgfold summary::before{content:"+ ";color:var(--hot-ink)}.imgfold[open] summary::before{content:"\2212 "}
+.imgfold .mk{margin-top:4px}
 .noscript{padding:20px;background:var(--hot);color:#000;font:700 13px var(--mono)}
 </style>
 <meta name="tl-film" content="img/film.mp4|img/film.jpg|Lamp, exploded view, engine, base and guide">
@@ -202,6 +229,12 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
   </div>
  </div>
  <div class="stage" id="stage"><canvas id="lamp" aria-label="3D lamp. Drag to spin it."></canvas><p class="mono muted hint" aria-hidden="true">Drag to spin · mm</p></div>
+ <div class="c60" role="list" aria-label="The case in 60 seconds">
+  <div class="c60c" role="listitem"><p class="mono hot">Who</p><h3>A client, not a CAD user</h3><p>Someone who wants their own table lamp, sized and printed at home, without opening Grasshopper.</p></div>
+  <div class="c60c" role="listitem"><p class="mono hot">Problem</p><h3>Twist breaks the ribs</h3><p>Twisted, the fins smeared into bands. Capped, the shade was a vase. It also had to print and sit without glue.</p></div>
+  <div class="c60c" role="listitem"><p class="mono hot">Decision</p><h3>Ribs ride the twist</h3><p>Points turn with the twist. Two skins make an open 1.6&nbsp;mm wall. A base groove cut to the shade's footprint holds it, no fixings.</p></div>
+  <div class="c60c" role="listitem"><p class="mono hot">Result</p><h3>19 sliders, 10-page guide</h3><p>A locked engine, seven presets and a guide from file to plugged-in LED.</p><p class="c60t mono">Renders from the model. Nothing here measured or tested on a printed sample.</p></div>
+ </div>
 </section>
 
 <section id="room" class="band" aria-labelledby="h-room">
@@ -209,7 +242,7 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
  <div class="wrap">
   <div class="sh"><p class="num">At home</p><div><h2 id="h-room" class="rv">Light it up</h2><p class="lead rv">The same geometry you just spun, ray traced. <b>Thin valleys let the light through, solid fins hold it back</b>, so the ribs draw themselves when the lamp is on.</p></div></div>
   <div class="room"><figure class="rv w"><img src="img/room_evening.webp" alt="The twisted ribbed lamp lit on a walnut sideboard at night, with three books and a ceramic cup" loading="lazy" width="1920" height="1080"><figcaption><b>Evening</b><span>Walnut base, warm light on plaster</span></figcaption></figure><figure class="rv "><img src="img/room_macro.webp" alt="Close-up of the lit shade: 96 fine ribs twisting up the wall" loading="lazy" width="1920" height="1080"><figcaption><b>Ribs, lit</b><span>96 fins, a 1.6 mm wall between them</span></figcaption></figure><figure class="rv "><img src="img/room_day.webp" alt="The lamp switched off in daylight on a pale stone block" loading="lazy" width="1920" height="1080"><figcaption><b>Off, in daylight</b><span>White shade on a turned base</span></figcaption></figure><figure class="rv w"><img src="img/room_family.webp" alt="Five lit lamps on plinths against an orange wall, each with a different twist and profile" loading="lazy" width="1920" height="1080"><figcaption><b>Five of the seven presets</b><span>One definition, different sliders</span></figcaption></figure></div>
-<style>.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line,#8884);border:1px solid var(--line,#8884);margin-top:28px}.mk div{background:var(--card,var(--mkbg,#111113));padding:20px 18px;display:grid;gap:8px;align-content:start}.mk b{font-size:20px;line-height:1.05;text-transform:uppercase}.mk p{margin:0!important;font-size:15px!important;line-height:1.5;max-width:none!important}.mk .k{font:400 12px/1 var(--mono,monospace);letter-spacing:.1em;color:var(--hot,#ff5a1f)}html[data-theme=light] .mk div{background:var(--card,#ebe8e1)}@media(max-width:900px){.mk{grid-template-columns:1fr 1fr}}@media(max-width:560px){.mk{grid-template-columns:1fr}}</style><div class="mk" role="list" aria-label="How the images are made"><div role="listitem"><span class="k">01</span><b>Geometry</b><p>The slices and ribs come straight from the lamp data behind the 3D view above. No remodelling for the render.</p></div><div role="listitem"><span class="k">02</span><b>Material</b><p>A translucent shell whose brightness follows the real wall thickness: 1.6 mm in the valleys, more in the fins.</p></div><div role="listitem"><span class="k">03</span><b>Light</b><p>Two small warm sources inside the shade, plus a cool window far to the left for contrast.</p></div><div role="listitem"><span class="k">04</span><b>Render</b><p>Path traced in Blender Cycles at 1920 px. No image generation.</p></div></div>
+<style>.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line,#8884);border:1px solid var(--line,#8884);margin-top:28px}.mk div{background:var(--card,var(--mkbg,#111113));padding:20px 18px;display:grid;gap:8px;align-content:start}.mk b{font-size:20px;line-height:1.05;text-transform:uppercase}.mk p{margin:0!important;font-size:15px!important;line-height:1.5;max-width:none!important}.mk .k{font:400 12px/1 var(--mono,monospace);letter-spacing:.1em;color:var(--hot,#ff5a1f)}html[data-theme=light] .mk div{background:var(--card,#ebe8e1)}@media(max-width:900px){.mk{grid-template-columns:1fr 1fr}}@media(max-width:560px){.mk{grid-template-columns:1fr}}</style><details class="imgfold"><summary>How the images are made · 4 steps</summary><div class="mk" role="list" aria-label="How the images are made"><div role="listitem"><span class="k">01</span><b>Geometry</b><p>The slices and ribs come straight from the lamp data behind the 3D view above. No remodelling for the render.</p></div><div role="listitem"><span class="k">02</span><b>Material</b><p>A translucent shell whose brightness follows the real wall thickness: 1.6 mm in the valleys, more in the fins.</p></div><div role="listitem"><span class="k">03</span><b>Light</b><p>Two small warm sources inside the shade, plus a cool window far to the left for contrast.</p></div><div role="listitem"><span class="k">04</span><b>Render</b><p>Path traced in Blender Cycles at 1920 px. No image generation.</p></div></div></details>
  </div>
 </section>
 
@@ -260,18 +293,47 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
     <p class="mono muted cmf-note">Print settings come from the 10-page user guide shown in 05 / Shipped. Colours (hex + CIELAB D65), gloss (GU at 60&deg;) and light values are design targets; none has been measured on a sample yet.</p>
    </div>
   </div>
+  <div class="mkt" id="make">
+   <div>
+    <p class="mono hot">Make · fits and tolerances</p>
+    <h3>How the parts fit</h3>
+    <table aria-label="Each fit on the lamp with its size and clearance">
+     <thead><tr><th scope="col">Part · fit</th><th scope="col">Size</th><th scope="col">Process · clearance</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Shade in groove</th><td>The shade's own footprint</td><td><b>+0.3&nbsp;mm</b> printed<br><b>+0.5&nbsp;mm</b> turned walnut</td></tr>
+      <tr><th scope="row">LED in pocket</th><td>&Oslash;49 puck, &le;&nbsp;8 thick</td><td>Bought in. <b>&Oslash;50 × 8</b> pocket, +1&nbsp;mm</td></tr>
+      <tr><th scope="row">Cord exit</th><td>Cord &le;&nbsp;&Oslash;6</td><td>Bought-in cord set. <b>&Oslash;6</b> hole + underside slot</td></tr>
+      <tr><th scope="row">Shade wall</th><td>1.6&nbsp;mm valleys</td><td>FDM PLA, <b>4 × 0.4&nbsp;mm</b> perimeters, 0.2 layers</td></tr>
+      <tr><th scope="row">Base</th><td>&Oslash;124 × 28</td><td>Turned walnut, or FDM wood-fill PLA: 3 perimeters, 20&nbsp;% infill</td></tr>
+     </tbody>
+    </table>
+    <p class="mono muted cmf-note">Sizes in mm, from the model and the user guide. Assembly: puck into pocket, cord through hole and slot, shade into groove. No tools, no glue.</p>
+   </div>
+   <div>
+    <p class="mono hot">Test · what would be checked first <span class="plan">PLANNED, NOT RUN</span></p>
+    <h3>Test plan</h3>
+    <ol>
+     <li><b>1</b>Fit: the shade drops into the groove by hand and lifts straight out.<span>Check 0.3&nbsp;mm on a printed base, 0.5&nbsp;mm on walnut</span></li>
+     <li><b>2</b>Light: no hot spot of the puck shows through the 1.6&nbsp;mm valleys.<span>Opal puck, 2700&nbsp;K, lamp on in a dark room</span></li>
+     <li><b>3</b>Heat: shade stays well below the point where PLA softens.<span>Surface temperature after an hour on</span></li>
+     <li><b>4</b>Colour: printed base against walnut.<span>Target &Delta;E &le; 3, as in the CMF spec</span></li>
+    </ol>
+   </div>
+  </div>
  </div>
 </section>
 
 <section id="oops" class="band" aria-labelledby="h-oops">
  <div class="wrap">
-  <div class="sh"><p class="num">04 / Oops</p><div><h2 id="h-oops" class="rv">Three ways it went wrong</h2><p class="lead rv">Every version taught the definition something. Here are the bugs that made it better.</p></div></div>
+  <div class="sh"><p class="num">04 / Oops</p><div><h2 id="h-oops" class="rv">Three ways it went wrong</h2><p class="lead rv">Every version taught the definition something. Here are the bugs that made it better. The short version sits in the hero cards; the full story is folded below.</p></div></div>
+  <details class="imgfold" id="oops-fold"><summary>The three bugs and their fixes · smeared ribs, the vase, the hollow puck</summary>
   <div class="lessons">
-   <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">01</div><h3>The smeared ribs</h3><p class="oops">The first loft came out with horizontal bands instead of clean fins. The points sat at fixed angles while the shape twisted past them.</p><p class="fix"><b>FIX</b>Turn the points <i>with</i> the twist, so every fin is the same column of points from bottom to top.</p></article>
-   <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">02</div><h3>It was a vase</h3><p class="oops">Capped top and bottom, the shade was a beautiful closed solid. Also not a lamp.</p><p class="fix"><b>FIX</b>Two skins, ribbed outside and smooth inside, joined by two flat rings. Open at both ends, 1.6 mm wall, prints as a normal part.</p></article>
-   <article class="lesson rv"><span class="stamp">FIXED</span><div class="big">03</div><h3>The hollow puck</h3><p class="oops">The first base looked oddly unfinished. Grasshopper's Cylinder is an open tube with no ends.</p><p class="fix"><b>FIX</b>A lathe profile for the base, and every cutter capped before the boolean. Now it carves clean.</p></article>
+   <article class="lesson"><span class="stamp">FIXED</span><div class="big">01</div><h3>The smeared ribs</h3><p class="oops">The first loft came out with horizontal bands instead of clean fins. The points sat at fixed angles while the shape twisted past them.</p><p class="fix"><b>FIX</b>Turn the points <i>with</i> the twist, so every fin is the same column of points from bottom to top.</p></article>
+   <article class="lesson"><span class="stamp">FIXED</span><div class="big">02</div><h3>It was a vase</h3><p class="oops">Capped top and bottom, the shade was a beautiful closed solid. Also not a lamp.</p><p class="fix"><b>FIX</b>Two skins, ribbed outside and smooth inside, joined by two flat rings. Open at both ends, 1.6 mm wall, prints as a normal part.</p></article>
+   <article class="lesson"><span class="stamp">FIXED</span><div class="big">03</div><h3>The hollow puck</h3><p class="oops">The first base looked oddly unfinished. Grasshopper's Cylinder is an open tube with no ends.</p><p class="fix"><b>FIX</b>A lathe profile for the base, and every cutter capped before the boolean. Now it carves clean.</p></article>
   </div>
   <p class="mono muted lessons-hint" aria-hidden="true">Swipe for all three &rarr;</p>
+  </details>
  </div>
 </section>
 
