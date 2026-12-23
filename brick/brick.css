@@ -352,3 +352,11 @@ footer p{font-size:13px;color:var(--muted);max-width:900px}
  .jb-cutimg>.jb-pin{display:inline-grid}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* the case in 60 seconds */
+.case4{border-bottom:1px solid var(--line)}
+.case4 .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.case4 .wrap>div{padding:28px 24px 32px 0}.case4 .wrap>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.case4 h3{font-size:clamp(19px,1.6vw,24px);line-height:1.02;margin:10px 0 10px}.case4 p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+@media(max-width:1000px){.case4 .wrap{grid-template-columns:1fr 1fr}.case4 .wrap>div:nth-child(3){padding-left:0;border-left:0}.case4 .wrap>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:620px){.case4 .wrap{grid-template-columns:1fr}.case4 .wrap>div,.case4 .wrap>div+div{padding:18px 0;border-left:0}.case4 .wrap>div+div{border-top:1px solid var(--line)}}

@@ -144,7 +144,7 @@ const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function bar(){const u=U();return`<div class="stripe"></div><header class="bar"><a class="logo" href="${ROOT}"><i>${LOGO}</i><span>${esc(u.series)}</span></a><nav>
  ${PAGE!=='home'?`<a class="chip" href="../">← ${esc(u.home)}</a>`:''}<a class="chip" href="${PAGE==='home'?'../':'../../'}">TIGRE STUDIO</a>
  <button class="chip" id="lang" aria-label="Español / English">${u.lang}</button><button class="chip" id="theme" aria-label="${u.theme}">${SUN}</button></nav></header>`}
-function foot(){return`<footer><div class="wrap"><p class="mono" style="margin-bottom:14px;color:var(--ink)">TIGRE STUDIO · HENRY ORTEGA · <a href="${PAGE==='home'?'../':'../../'}">TIGRESTUDIODESIGN.GITHUB.IO</a></p><p>${esc(U().legal)}</p></div></footer><div class="grain"></div>`}
+function foot(){return`<footer><div class="wrap"><p class="mono" style="margin-bottom:14px;color:var(--ink)">TIGRE STUDIO · HENRY ORTEGA · <a href="${PAGE==='home'?'../':'../../'}">TIGRESTUDIO.CO</a></p><p>${esc(U().legal)}</p></div></footer><div class="grain"></div>`}
 
 /* ---------- home ---------- */
 function home(){
@@ -161,6 +161,7 @@ function home(){
   <p class="mono muted hint">${esc(u.drag)}</p>
   <div class="ttl"><p class="mono hot" style="margin-bottom:16px">TIGRE STUDIO · ${esc(u.free)}</p><h1>${lang==='es'?'GRASSHOPPER,<br>LADRILLO <span class="o">A</span> LADRILLO.':'GRASSHOPPER,<br>BRICK <span class="o">BY</span> BRICK.'}</h1><p class="sub">${esc(u.tag)}</p></div>
   <button class="chip reset" id="reset">↺ ${esc(u.reset)}</button></section>
+ ${caseRow()}
  ${prodSec()}
  <section class="ribbon" aria-hidden="true"><div class="rows">${rows}</div></section>
  <section class="dither"><canvas id="dz"></canvas><div class="in"><h2>${(lang==='es'?['UNA REGLA.','MIL MODELOS.']:['ONE RULE.','ENDLESS BUILDS.']).map(t=>`<span>${t}</span>`).join('<br>')}</h2><p>${esc(u.manifesto)}</p></div></section>
@@ -168,6 +169,12 @@ function home(){
  ${makeSec()}
  </main>`+foot();
 }
+
+/* ---------- the case in 60 seconds ---------- */
+function caseRow(){const es=lang==='es';
+ const c=es?[['QUIÉN','DISEÑADORES GRÁFICOS','Gente que abre Grasshopper por primera vez y ve cajas grises, puertos y ninguna pista.'],['PROBLEMA','EL PRIMER DÍA ASUSTA','Entradas, salidas y árboles de datos llegan juntos, en un idioma de ingeniería.'],['DECISIÓN','CAMBIAR CAJAS POR PIEZAS','Cada componente va junto a la pieza que funciona igual. El curso también se arma con las manos: un ladrillo propio, con su ajuste, color y proceso.'],['RESULTADO','2 VOLÚMENES, 2 IDIOMAS','Gratis y sin registro. El ladrillo es un concepto en CAD: todavía no se ha moldeado.']]
+ :[['WHO','GRAPHIC DESIGNERS','People who open Grasshopper for the first time and see grey boxes, ports and no clue where to start.'],['PROBLEM','DAY ONE IS SCARY','Inputs, outputs and data trees all arrive at once, in engineering language.'],['DECISION','SWAP BOXES FOR BRICKS','Each component sits beside the brick that works the same way. The idea gets an object too: my own brick, with its fit, colour and process.'],['RESULT','2 VOLUMES, 2 LANGUAGES','Free, no sign-up. The brick is a CAD concept: it has not been moulded yet.']];
+ return`<section class="case4" aria-label="${es?'El caso en 60 segundos':'The case in 60 seconds'}"><div class="wrap">${c.map(x=>`<div><span class="mono hot">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div></section>`}
 
 /* ---------- the jelly brick as a product (home, under the hero) ---------- */
 const JB={
@@ -437,16 +444,18 @@ function playground(){
  const css=getComputedStyle(document.documentElement);
  const spec=[
   {id:'r',name:'RADIUS 5.0',c:'yellow',ins:[],outs:['N'],fx:.06,fy:.13,studs:4},
-  {id:'h',name:'HEIGHT 10.0',c:'yellow',ins:[],outs:['N'],fx:.08,fy:.38,studs:4},
+  {id:'h',name:'HEIGHT 10.0',c:'yellow',ins:[],outs:['N'],fx:.08,fy:.33,studs:4},
   {id:'ci',name:'CIRCLE',c:'cherry',ins:['P','R'],outs:['C'],fx:.33,fy:.12,studs:4},
-  {id:'uz',name:'UNIT Z',c:'lime',ins:['F'],outs:['V'],fx:.36,fy:.38,studs:3},
+  {id:'uz',name:'UNIT Z',c:'lime',ins:['F'],outs:['V'],fx:.36,fy:.33,studs:3},
   {id:'ex',name:'EXTRUDE',c:'orange',ins:['B','D'],outs:['E'],fx:.6,fy:.22,studs:4},
   {id:'pt',name:'POINT',c:'grape',ins:[],outs:['P'],fx:.86,fy:.04,studs:1,round:1},
-  {id:'out',name:'RESULT',c:'cyan',ins:['IN'],outs:[],fx:.8,fy:.44,studs:3}];
+  {id:'out',name:'RESULT',c:'cyan',ins:['IN'],outs:[],fx:.8,fy:.41,studs:3}];
+ /* phone: a staggered layout so each brick is big enough to read and to grab */
+ const SMALL={r:[.03,.0],ci:[.36,.09],ex:[.61,.2],uz:[.36,.3],h:[.03,.39],out:[.72,.42],pt:[.44,.47]};
  const links0=[['r',0,'ci',1],['h',0,'uz',0],['ci',0,'ex',0],['uz',0,'ex',1],['ex',0,'out',0]];
  let B=[],links=[],drag=null,tip=null;
- function layout(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;S=Math.max(W<700?.36:.62,Math.min(1.15,W/1300))}
- function reset(){layout();B=spec.map(s=>({...s,x:0,y:s.fy*Hh+70,vx:0,vy:0,wob:0}));B.forEach(b=>{b.x=Math.max(10,Math.min(b.fx*W,W-bw(b)-34*S))});links=links0.map(l=>({a:l[0],ao:l[1],b:l[2],bi:l[3],broken:false,tx:0,ty:0,tvx:0,tvy:0}))}
+ function layout(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;S=Math.max(W<700?Math.min(.8,W/600):.62,Math.min(1.15,W/1300))}
+ function reset(){layout();B=spec.map(s=>(W<700?{...s,fx:SMALL[s.id][0],fy:SMALL[s.id][1]}:s)).map(s=>({...s,x:0,y:s.fy*Hh+70,vx:0,vy:0,wob:0}));B.forEach(b=>{b.x=Math.max(10,Math.min(b.fx*W,W-bw(b)-34*S))});links=links0.map(l=>({a:l[0],ao:l[1],b:l[2],bi:l[3],broken:false,tx:0,ty:0,tvx:0,tvy:0}))}
  const get=id=>B.find(b=>b.id===id);
  const bw=b=>(b.round?64:Math.max(118,b.studs*38))*S,bh=b=>(b.round?64:70)*S;
  function port(b,side,i){const n=side==='in'?b.ins.length:b.outs.length,h=bh(b);return[side==='in'?b.x:b.x+bw(b),b.y+h*(i+1)/(n+1)]}
@@ -478,7 +487,8 @@ function playground(){
   if(warnOf(b)){ctx.strokeStyle='#FF8A00';ctx.lineWidth=3;rr(b.x-5,b.y-5,w+10,h+10,14*S);ctx.setLineDash([6,5]);ctx.stroke();ctx.setLineDash([]);
    ctx.fillStyle='#FF8A00';ctx.beginPath();ctx.arc(b.x+w+2,b.y-6,10*S,0,7);ctx.fill();ctx.fillStyle='#0B0B0C';ctx.textAlign='center';ctx.font=`700 ${Math.round(12*S)}px JBM,monospace`;ctx.fillText('!',b.x+w+2,b.y-2)}
   ctx.restore();
-  /* HUD callout */
+  /* HUD callout: desktop only, the labels are too small to read on a phone */
+  if(W<700)return;
   const ink=css.getPropertyValue('--ink').trim()||'#F2EEE6';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=1;
   const ax=b.x+w*.7,ay=b.y-(b.round?0:16*S),hx=ax+28*S,hy=ay-24*S;ctx.strokeRect(ax-3,ay-3,6,6);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(hx,hy);ctx.lineTo(hx+60*S,hy);ctx.stroke();
   ctx.font=`700 ${Math.round(9.5*S)}px JBM,monospace`;ctx.textAlign='left';ctx.fillText(`CMP-${(B.indexOf(b)+1).toString().padStart(4,'0')} · ${b.name.split(' ')[0]}`,hx+2,hy-5*S);
@@ -494,7 +504,7 @@ function playground(){
  }
  function frame(now){
   const dt=Math.min(.05,(now-t0)/1000);t0=now;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);
-  const brk=Math.min(560,W*.42)*S;
+  const brk=W<700?250:Math.min(560,W*.42)*S;
   links.forEach(l=>{const A=get(l.a),Bb=get(l.b),a=port(A,'out',l.ao),b=port(Bb,'in',l.bi);
    if(!l.broken){const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len>brk&&drag){l.broken=true;l.tx=(a[0]+b[0])/2;l.ty=(a[1]+b[1])/2;l.tvx=0;l.tvy=0;Bb.wob=1;A.wob=1}
     else tube(a,b,COL[A.c],COL[Bb.c],Math.max(.15,Math.min(1,260*S/Math.max(len,1))))}
@@ -503,7 +513,7 @@ function playground(){
   B.forEach(b=>{b.wob*=Math.pow(.02,dt);drawBrick(b,now)});
   /* RESULT readout */
   const o=get('out'),ok=chainOK(),ink=css.getPropertyValue('--ink').trim()||'#F2EEE6';ctx.font=`700 ${Math.round(11*S)}px JBM,monospace`;ctx.textAlign='left';ctx.fillStyle=ok?ink:'#FF8A00';
-  ctx.fillText(ok?(lang==='es'?'→ TUBO ABIERTO · R 5 · H 10':'→ OPEN TUBE · R 5 · H 10'):(lang==='es'?'→ ADVERTENCIA · ENTRADA VACÍA':'→ WARNING · EMPTY INPUT'),o.x,o.y+bh(o)+26*S);
+  ctx.fillText(ok?(lang==='es'?'→ TUBO ABIERTO · R 5 · H 10':'→ OPEN TUBE · R 5 · H 10'):(lang==='es'?'→ ADVERTENCIA · ENTRADA VACÍA':'→ WARNING · EMPTY INPUT'),o.x,o.y+bh(o)+(W<700?34:26)*S);
   if(!reduce||drag||tip)requestAnimationFrame(frame);else setTimeout(()=>requestAnimationFrame(frame),250);
  }
  function hit(x,y){for(let i=B.length-1;i>=0;i--){const b=B[i];if(x>=b.x-6&&x<=b.x+bw(b)+16*S&&y>=b.y-18*S&&y<=b.y+bh(b)+6)return b}return null}
