@@ -112,6 +112,21 @@ section.band{padding:clamp(90px,10vw,150px) 0;border-top:1px solid var(--line)}
 .tri figcaption span{font:500 12px/1.4 var(--mono);letter-spacing:.06em}
 .tri .tall{grid-row:span 2}
 @media(max-width:900px){.tri{grid-template-columns:1fr}.tri .tall{grid-row:auto}}
+/* form from the model */
+.fm{margin-top:56px;border-top:1px solid var(--line);padding-top:26px}
+.fm-h{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px;align-items:end}
+.fm-h h3{font-size:clamp(30px,3.4vw,52px);margin-top:8px}
+.fm-h p.muted{max-width:62ch;font-size:16px}
+.fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
+.fm-grid figure{margin:0;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.fm-grid img{width:100%;height:auto;display:block;aspect-ratio:var(--ar)}
+.fm-grid figcaption{padding:12px 14px 14px;display:grid;gap:6px}
+.fm-grid figcaption b{font:400 24px/1 var(--disp);text-transform:uppercase}
+.fm-grid figcaption span{font:500 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.fm-pair{grid-column:1/-1}
+.fm-pair .two{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.fm-note{margin-top:14px;font-size:11px;line-height:1.6;max-width:110ch}
+@media(max-width:900px){.fm-h{grid-template-columns:1fr;gap:6px}.fm-grid{grid-template-columns:1fr}.fm-pair .two{grid-template-columns:1fr}.fm-grid figcaption b{font-size:20px}}
 /* cmf spec */
 .cmf{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px;margin-top:22px;align-items:stretch}
 .cmf-fig{margin:0;display:flex;flex-direction:column;gap:10px}
@@ -298,6 +313,15 @@ footer{padding:36px 0 60px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28p
    <figure class="tall rv"><img src="img/exploded.webp" alt="Exploded view: the twisted ribbed shade lifted above its turned base" loading="lazy" width="1000" height="1400"><figcaption><b>Lift-off</b><span>Shade 107 &times; 108 &times; 200 mm · base &Oslash;124</span></figcaption></figure>
    <figure class="rv"><img src="img/base-top.webp" alt="Top of the base: a rounded-triangle groove around a round LED pocket with a centre cable hole" loading="lazy" width="1400" height="1000"><figcaption><b>The lock</b><span>Groove = shade footprint ± 0.3 mm · LED pocket &Oslash;50</span></figcaption></figure>
    <figure class="rv"><img src="img/base-under.webp" alt="Underside of the base with a cable slot running from the centre to the edge" loading="lazy" width="1400" height="1000"><figcaption><b>The exit</b><span>Centre hole + underside slot for the cable</span></figcaption></figure>
+  </div>
+  <div class="fm" id="form-model" aria-labelledby="h-fm">
+   <div class="fm-h rv"><div><p class="mono hot">Form · from the model</p><h3 id="h-fm">Ribs, wall and seat, up close</h3></div><p class="muted">What the spinning lamp can't show: the rib profile at the open rim, the seat in section, and a dimensioned elevation, off and on. Same rings as the 3D engine above.</p></div>
+   <div class="fm-grid">
+    <figure class="rv"><img src="img/form-rib.webp" style="--ar:1/1" alt="Close-up of the open top rim of the shade: 96 fine ribs spiral up the wall and the cut edge shows the scalloped rib profile against the smooth inner skin" loading="lazy" width="1400" height="1400"><figcaption><b>The rib, at the rim</b><span>96 ribs ride the 120° twist. The open top edge shows the profile: 3.6&nbsp;mm at a fin, 1.6&nbsp;mm in a valley, smooth inner skin. Raking light from the left.</span></figcaption></figure>
+    <figure class="rv"><img src="img/form-seat.webp" style="--ar:5/4" alt="Section through the lamp's axis: the thin ribbed shade wall drops into a groove in the walnut base; a grey LED puck sits in a round pocket; a small centre hole leads to a slot on the underside" loading="lazy" width="1500" height="1200"><figcaption><b>The seat, in section</b><span>Cut through the axis. The wall drops 6&nbsp;mm into a groove cut to its own footprint, ±0.3&nbsp;mm. Puck in the &Oslash;50 × 8 pocket, &Oslash;6 hole to the underside slot. Caps: orange shade, brown base, grey puck.</span></figcaption></figure>
+    <figure class="rv fm-pair"><div class="two"><img src="img/form-elev.webp" style="--ar:3/4" alt="Front elevation of the lamp with dimensions: shade 106.7 mm wide and 200 mm tall, base 124 mm across and 28 mm high, 222 mm overall" loading="lazy" width="1200" height="1600"><img src="img/form-elev-lit.webp" style="--ar:3/4" alt="The same front elevation with the lamp switched on in the dark: warm light glows through the shade and the spiral ribs read as fine lines of light and shade" loading="lazy" width="1200" height="1600"></div><figcaption><b>Front elevation, off and on</b><span>Orthographic, mm. Width and depth measured from the model (106.7 × 107.7, the same as the readout in the hero). On: a warm point light at the puck; the light through the wall is simulated, not measured.</span></figcaption></figure>
+   </div>
+   <p class="mono muted fm-note">Rendered in Blender Cycles from lamp-data.json: the rings the 3D engine above draws, sampled from the Grasshopper definition (preset ORIGINAL), smoothed between points. Base: the page's lathe profile with the fit-table groove, pocket and hole. Slot width (6&nbsp;mm) and puck shape are stand-ins.</p>
   </div>
   <div class="cmf" id="cmf">
    <figure class="rv cmf-fig"><img src="img/lit.webp" alt="The finished lamp switched on: warm light through the ribbed shade on its walnut base, in front of a deep red wall" loading="lazy" width="1920" height="1200"><figcaption class="mono muted">Assembled and lit</figcaption></figure>
