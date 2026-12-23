@@ -1,7 +1,7 @@
 """PARAMETRIC KEYPAD · FORM views from the CAD solids (Dec 23 2026). Tigre Studio.
 Adapted from keypad_cad_render.py. Reads parts.json and the placed per-body STLs (mm, Z up, front to -Y, USB-C on the +Y rear wall),
 exported with the 3D Builds CLI from the design 'Teclado paramétrico' (one --stl --body per part, placed by the assembly's bounding boxes).
-usage: python3.11 tools/kp_form_views.py <cad_dir> <under|rear|section|seam> <out.png> [W H spp]   (CLAY=1 for a clay check)
+usage: python3.11 tools/kp_form_views.py <cad_dir> <under|rear|section|seam> <out.png> [W H spp]   (CLAY=1 for a clay check; TINT=0 for the first, untinted section)
 """
 import sys, os, json, math
 import bpy, bmesh
@@ -34,11 +34,15 @@ M = dict(caja=mat('case', '#E4E1DA', .62, spec=.25, grain=.15), placa=DARK, base
   perilla=mat('knob', '#1B1C1F', .34, .7), punto=ORANGE, usb=mat('shell', '#B9BDC3', .28, 1), usb_lengueta=EPOXY, conector_usb=mat('cream', '#EFE9D8', .5), controlador=EPOXY, memoria=EPOXY,
   regulador=EPOXY, cristal=STEEL, pasivo=mat('ceramic', '#C8B48A', .5), separador=BRASS, tornillo=STEEL, pata=mat('rubber', '#2A2B2E', .85))
 M['conector_placa'] = M['conector_usb']
+if SHOT == 'section' and os.environ.get('TINT', '1') == '1':   # section only: lift the dark lower stack so plate, board and base read as separate layers
+    M['placa'] = mat('plate_t', '#8E99A6', .45, .55)            # switch plate: light slate anodise
+    M['base'] = mat('base_t', '#5E6672', .45, .55)              # base: mid slate, darker than the plate
+    M['pcb'] = M['placa_usb'] = mat('pcb_t', '#2E7D5B', .6, spec=.2)   # main board: lighter solder-mask green
 CUT = mat('cut', '#FF5A1F', .7, spec=.15)   # section faces: Tigre orange, flat
 _flat = {}
 def flat(m):   # matte copy of a part's material for its section faces (orange parts go darker so the orange case cut stays alone)
     if m.name not in _flat:
-        k = .12 if m.name == 'orange' else .8
+        k = .12 if m.name == 'orange' else 1.0 if m.name.endswith('_t') else .8
         c = m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value
         f = bpy.data.materials.new(m.name+'_cut'); f.use_nodes = True; b = f.node_tree.nodes['Principled BSDF']
         b.inputs['Base Color'].default_value = [c[0]*k, c[1]*k, c[2]*k, 1]; b.inputs['Roughness'].default_value = .8; b.inputs['Specular IOR Level'].default_value = .15
