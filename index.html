@@ -113,6 +113,21 @@ section{position:relative}
 @media(max-width:820px){.hero .cap,.hero .read{grid-column:1/-1}.hint{display:none}}
 @media(max-width:520px){.brand span{display:none}.nav a{padding:0 9px;font-size:11px}.bar{gap:12px}.nav{gap:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:36px}}
 
+/* proof: the 60-second answer for someone hiring */
+.proof{background:var(--ground);border-block:1px solid var(--line);padding:clamp(28px,4vw,56px) 0;position:relative;z-index:1}
+.proof h2{font-size:clamp(30px,3.4vw,54px);margin:0;max-width:17ch}
+.proof .pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:end}
+.proof dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-left:1px solid var(--line)}
+.proof dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0 20px;border-right:1px solid var(--line)}
+.proof dt{font:700 12px/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.proof dd{margin:0;font:400 clamp(44px,5vw,84px)/.86 var(--disp)}
+.proof ul{grid-column:1/-1;list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.proof li a{display:flex;justify-content:space-between;gap:12px;align-items:center;height:100%;min-height:64px;padding:14px 18px;background:var(--card);color:var(--ink);text-decoration:none;font:700 13px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.proof li a:hover,.proof li a:focus-visible{background:var(--hot);color:#0B0B0C;outline:0}
+.proof li span{color:var(--hot-ink)}.proof li a:hover span,.proof li a:focus-visible span{color:inherit}
+@media(max-width:820px){.proof .pg{grid-template-columns:1fr}.proof ul{grid-template-columns:1fr 1fr}.proof dl div{padding:0 12px}.proof dl div:first-child{padding-left:12px}}
+@media(max-width:420px){.proof ul{grid-template-columns:1fr}.proof li a{min-height:52px}}
+
 /* manifest */
 .band{padding:clamp(96px,14vw,200px) 0}
 .scrimbox{background:var(--scrim);backdrop-filter:blur(2px)}
@@ -125,7 +140,7 @@ section{position:relative}
 @media(max-width:820px){.manifest .lead{grid-column:1/-1}.manifest .cols{grid-template-columns:1fr}}
 
 /* stages: the field re-solves */
-.stages{height:300vh}
+.stages{height:210vh}
 .stage-pin{position:sticky;top:0;height:100svh;display:grid;align-content:end;padding:0 0 clamp(28px,5vw,64px)}
 .stage-pin .wrap{width:100%}
 .stage-copy{grid-column:1/7;background:var(--ground);padding:22px 24px 26px;border-left:4px solid var(--hot)}
@@ -337,7 +352,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 @media(prefers-reduced-motion:reduce){.mood>.mood-bg{transform:none;transition:none}}
 </style>
 <link rel="stylesheet" href="system/techpack.css">
-<meta name="tl-film" content="img/reel/tigre-reel.mp4|img/reel/tigre-reel.jpg|The reel · six projects in 28 seconds|section.hero">
+<meta name="tl-film" content="img/reel/tigre-reel.mp4|img/reel/tigre-reel.jpg|The reel · six projects in 28 seconds|section.proof">
 <style id="mw-css">
 .mw{padding:clamp(72px,10vw,160px) 0;position:relative}
 .mw-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -405,6 +420,7 @@ p{text-wrap:pretty}
 .skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){.wpv,.wf button{transition:none}.sp{display:none}}
 </style>
+<style>/* the contact form sits on solid ground, not on the stripes */.contact form:has(textarea){background:var(--ground)!important;border:1px solid var(--line);padding:clamp(16px,2vw,28px)}.contact form :is(input,select,textarea){background:var(--card)!important;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent)!important;color:var(--ink)!important}</style>
 </head>
 <body data-cursor>
 <a class="skip" href="#content">Skip to content</a>
@@ -478,6 +494,13 @@ p{text-wrap:pretty}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.defn .gh{display:none}.defn .dh{max-width:none;right:16px}.defn .panel{right:16px;min-width:0}}
 </style>
+  <section class="proof" aria-labelledby="h-proof">
+    <div class="wrap pg">
+      <h2 id="h-proof">From concept to the factory floor</h2>
+      <dl><div><dt>Years at Nike, concept to production</dt><dd>16.5</dd></div><div><dt>Years with factories in Taichung</dt><dd>~3</dd></div><div><dt>Tech manuals factories build from</dt><dd>50+</dd></div></dl>
+      <ul><li><a href="hire/#nike">Footwear development <span>→</span></a></li><li><a href="jv-pattern-study/">Pattern + cut parts <span>→</span></a></li><li><a href="soft-goods/">Soft goods for robots <span>→</span></a></li><li><a href="downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download>Résumé, PDF <span>↓</span></a></li></ul>
+    </div>
+  </section>
   <section class="fresh" id="new" aria-labelledby="h-new">
     <div class="wrap">
       <div class="fresh-h"><h2 id="h-new" data-split>Hero projects</h2><a class="mono hot" href="#work" data-r>All projects ↓</a></div>
