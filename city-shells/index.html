@@ -239,6 +239,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .lgal-g span{position:absolute;left:6px;bottom:5px;font:700 9.5px JB;letter-spacing:.1em;color:#F4F1E9;text-shadow:0 1px 3px #000}
 .lgal-g button[aria-current=true]{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
 @media(max-width:760px){.lgal-g{grid-template-columns:repeat(3,1fr)}}
+
+/* hero: the lamp beside the headline (desktop), under it (phone) */
+.hgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"k fig" "h fig" "lead fig" "meta fig";column-gap:44px;align-items:start}
+.hgrid>.k{grid-area:k}.hgrid>h1{grid-area:h;font-size:clamp(54px,6.6vw,108px)}.hgrid>.lead{grid-area:lead}.hgrid>.meta{grid-area:meta}
+.hlamp{grid-area:fig;margin:0;position:relative;border:1px solid var(--line);background:#050506;max-width:600px;justify-self:end;width:100%}
+.hlamp img{display:block;width:100%;height:auto;aspect-ratio:1}
+.hlamp figcaption{border-top:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:11px;letter-spacing:.12em;line-height:1.55;padding:9px 12px;text-transform:uppercase}
+.hlamp figcaption b{color:var(--hot)}
+.hlamp figcaption a{color:var(--hot);text-decoration:none;font-weight:700;white-space:nowrap}
+.hlamp figcaption a:hover{text-decoration:underline}
+.hlamp:after{content:'';position:absolute;inset:10px;pointer-events:none;background:linear-gradient(var(--hot),var(--hot)) left top/18px 2px no-repeat,linear-gradient(var(--hot),var(--hot)) left top/2px 18px no-repeat,linear-gradient(var(--hot),var(--hot)) right top/18px 2px no-repeat,linear-gradient(var(--hot),var(--hot)) right top/2px 18px no-repeat}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"k" "h" "fig" "lead" "meta"}.hlamp{justify-self:stretch;max-width:none;margin-top:22px}}
+@media(max-width:560px){.hero{padding-top:40px}.hlamp figcaption{font-size:10px;letter-spacing:.08em}}
 </style>
 <link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script><style id="tigre-nav">
 /* Tigre System v3 · nav: one line at every width */
@@ -267,10 +280,16 @@ nav .wrap{flex-wrap:nowrap}
 <main id="main">
 <header class="hero" data-tigre-field data-tf-mode="pattern" data-tf-iso="10">
  <div class="wrap">
+  <div class="hgrid">
   <p class="k">Karamba3D · Doubly curved shell · Tigre Studio · Dec 2026</p>
   <h1 style="margin-top:14px">12 CITIES,<br><em>ONE</em> ROOF</h1>
+  <figure class="hlamp">
+   <img src="img/hero_lamp_milan.webp" width="1800" height="1800" alt="Design concept: a lit pendant lamp seen from below. Its frosted shade is the analysed shell at 1 : 25, and Milan's canal ring and the radial corsi run underneath it as orange ribs, meeting an aluminium collar around the LED." fetchpriority="high" decoding="async">
+   <figcaption><b>DESIGN CONCEPT</b> · CITY LAMP, MILAN · 400 × 400 MM SHADE, THE 10 M ROOF AT 1 : 25 · RIBS = MILAN'S STREETS · CYCLES RENDER OF THE MODEL · <a href="#lamps">SEE 05 APPLIED →</a></figcaption>
+  </figure>
   <p class="lead">A 10 × 10 m concrete shell on eight supports. First the curvature that makes it light, then ribs where the forces flow, then a game: what if the ribs were a city's streets? Twelve street networks from four continents, each one analysed as a real structure.</p>
   <div class="meta"><span class="chip h">Rhino + Grasshopper</span><span class="chip">Karamba3D 3</span><span class="chip">Galapagos · 169 shells</span><span class="chip">Kangaroo2 · Human</span><span class="chip">Blender renders</span></div>
+  </div>
   <ol class="steps" aria-label="The three moves">
    <li><a href="#form"><span class="sn">01 · CURVE</span><b>3.3×</b><span>less concrete than a flat plate, and the flat plate still fails</span></a></li>
    <li><a href="#nervi"><span class="sn">02 · RIB</span><b>79%</b><span>of the work is membrane action once ribs follow the moments</span></a></li>
