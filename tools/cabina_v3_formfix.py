@@ -1,4 +1,4 @@
-"""CABINA 01 v3_C · form fixes, Dec 23-24 2026. Answers the FORM note "floating screen pod, chrome bead".
+"""CABINA 01 v3_C · form fixes, Dec 2026. Answers the FORM note "floating screen pod, chrome bead".
 Runs on top of tools/cabina_v3_capfix.py (flat end caps) and Henry's v3_C scripts in /home/claude/cab, which stay unchanged:
 model3 builds the 142 parts, then this script edits PARTS before shot4/scene3 render them.
 
