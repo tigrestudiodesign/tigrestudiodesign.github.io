@@ -2017,6 +2017,13 @@ a:focus-visible{outline-color:var(--or)}
 @media (max-width:900px){.sy-hw-ex{grid-template-columns:1fr}.sy-hw-f{grid-template-columns:1fr 1fr}}
 /* v64: CMF material renders */
 .cn-mat{margin:0}.cn-mat img{display:block;width:100%;height:auto}.cn-mat figcaption{font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:6px 0 12px}
+.on-dark form:has(textarea){background:rgba(11,11,12,.94);border:1px solid #2A2B2E;padding:24px}.on-dark form:has(textarea) :is(input,select,textarea){background:#1D1E21;border:1px solid #9A958C}@media(max-width:600px){.on-dark form:has(textarea){padding:16px}}
+/* Tigre System V3.1: controls and data labels speak in JetBrains Mono; Palatino italic stays for the line under a headline */
+.nav li a,.btn,.fg-tabs a,.feature .go,.fr .go,.hero-soc>span,.hero-latest span{font:700 11px/1.3 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.btn{min-height:44px;padding:0 18px}.btn:active{transform:translateY(1px)}
+.fg-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+.stats span,.facts dt,.contact-list li span:first-child{font:700 11px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+@media(min-width:1101px){.nav li a{font-size:11px}}
 </style><style id="tigre-v3">
 /* Tigre System v3 layer (Dec 2026): Paper + Ink, accent-text for orange words on Paper, JetBrains Mono micro-type. Source: /system/ */
 :root{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid-d:#2A2B2E;--muted-l:#595959;--muted-d:#8C8C8C;--or-ink:#B8390B;--accent-text:#B8390B;--surface-raised:#FBF9F5;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--paper:#F2EEE6;--ink:#0B0B0C}
@@ -2045,7 +2052,7 @@ html[data-theme=dark] body{background:#0B0B0C}
 @media(max-width:1240px){.nav-soc{display:none!important}}
 @media(max-width:1180px){.nav nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.nav ul{margin:0!important;padding-right:28px}}
 @media(max-width:980px){.nav .brand span{display:none}}
-@media(max-width:720px){.nav-cta{display:none}.nav .wrap{gap:14px}.nav ul{gap:16px}.v3-tog{padding:0 10px}.v3-tog span:not(:first-child),.v3-tog{font-size:0}.v3-tog span{font-size:11px}.v3-tog span{display:none}html:not([data-theme=dark]) .v3-tog span:first-child,html[data-theme=dark] .v3-tog span:last-child{display:inline;opacity:1}}
+@media(max-width:720px){.nav-cta{display:none}.nav .wrap{gap:14px}.nav ul{gap:16px}.v3-tog{padding:0 10px}.v3-tog{font-size:0}.v3-tog span{font-size:11px}.v3-tog span{display:none}html:not([data-theme=dark]) .v3-tog span:first-child,html[data-theme=dark] .v3-tog span:last-child{display:inline;opacity:1}}
 </style>
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.v3-tog');if(!b)return;var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}});})();</script>

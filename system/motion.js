@@ -27,6 +27,7 @@
   [data-tilt]:hover .tm-glare{opacity:1}
   [data-magnet]{transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
   .tm-cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;mix-blend-mode:difference;color:#fff}
+  .tm-cursor{opacity:0;transition:opacity .3s}.tm-cursor.on{opacity:1}.tm-cursor .x,.tm-cursor .y,.tm-cursor .rd{transition:opacity .4s}.tm-cursor.idle .x,.tm-cursor.idle .y,.tm-cursor.idle .rd{opacity:0!important}
   .tm-cursor .x,.tm-cursor .y{position:fixed;background:#fff;opacity:.35}
   .tm-cursor .x{left:0;right:0;height:1px}.tm-cursor .y{top:0;bottom:0;width:1px}
   .tm-cursor .ring{position:fixed;width:28px;height:28px;margin:-14px 0 0 -14px;border:1.5px solid #fff;transition:width .3s,height .3s,margin .3s,border-radius .3s}
@@ -103,10 +104,11 @@
   function cursor() {
     if (!FINE || RM || D.querySelector('.tm-cursor')) return; const c = D.createElement('div'); c.className = 'tm-cursor'; c.setAttribute('aria-hidden', 'true');
     c.innerHTML = '<i class="x"></i><i class="y"></i><i class="ring"></i><span class="rd"></span>'; D.body.appendChild(c);
-    const [x, y, ring, rd] = c.children; let px = innerWidth / 2, py = innerHeight / 2, rx = px, ry = py;
-    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; c.classList.toggle('on-link', !!e.target.closest('a,button,[data-magnet],input,label')) });
+    const [x, y, ring, rd] = c.children; let idle, px = innerWidth / 2, py = innerHeight / 2, rx = px, ry = py;
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!c.classList.contains('on')) { rx = px; ry = py; c.classList.add('on') } c.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => c.classList.add('idle'), 900); c.classList.toggle('on-link', !!e.target.closest('a,button,[data-magnet],input,label')) });
     const loop = () => { rx += (px - rx) * .2; ry += (py - ry) * .2; x.style.top = py + 'px'; y.style.left = px + 'px'; ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
       rd.style.left = px + 14 + 'px'; rd.style.top = py + 14 + 'px'; rd.textContent = `X ${String(Math.round(px)).padStart(4, '0')} · Y ${String(Math.round(py)).padStart(4, '0')}`; requestAnimationFrame(loop) }; loop();
+    D.documentElement.addEventListener('pointerleave', () => c.classList.remove('on'));
   }
   /* AUTO MODE · <script src="motion.js" data-auto="full|light"> enhances a page with no markup changes.
      light: cursor, split section heads, decoding eyebrows, magnetic buttons. full: also stripe wipes on figures below the fold.

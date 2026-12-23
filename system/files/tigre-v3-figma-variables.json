@@ -194,7 +194,7 @@
    "ink": {
     "$type": "color",
     "$value": "#0B0B0C",
-    "$description": "Primary text, the mark, rules. 18.1:1 on ground in both themes."
+    "$description": "Primary text, the mark, rules. 17.0:1 on ground in both themes."
    },
    "ink-muted": {
     "$type": "color",
@@ -278,7 +278,7 @@
    "ink": {
     "$type": "color",
     "$value": "#F2EEE6",
-    "$description": "Primary text, the mark, rules. 18.1:1 on ground in both themes."
+    "$description": "Primary text, the mark, rules. 17.0:1 on ground in both themes."
    },
    "ink-muted": {
     "$type": "color",

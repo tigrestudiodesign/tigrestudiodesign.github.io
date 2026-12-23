@@ -100,7 +100,7 @@ section{position:relative}
 .hb span{transition:transform .25s}
 .hb:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}.hb:hover span{transform:translateX(4px)}
 .hb.pri{background:#FF5A1F;border-color:#FF5A1F;color:#0B0B0C}.hb.pri:hover{box-shadow:4px 4px 0 var(--ink)}
-.hav{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-muted,#6b6862);flex-basis:100%}
+.hav{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--ink);flex-basis:100%;line-height:1.5}.hav{width:fit-content;flex-basis:auto;background:var(--scrim);padding:6px 10px 6px 8px;margin-top:6px}.hav i{flex:none}
 .hav i{width:8px;height:8px;border-radius:50%;background:#1fbf5a;box-shadow:0 0 0 0 #1fbf5a88;animation:hav 2s infinite}
 @keyframes hav{70%{box-shadow:0 0 0 8px #1fbf5a00}100%{box-shadow:0 0 0 0 #1fbf5a00}}
 @media(max-width:820px){.hero .hcta{grid-column:1/-1}}
@@ -111,7 +111,7 @@ section{position:relative}
 .readout b{color:var(--hot-ink);font-weight:700}
 .hint{position:absolute;right:var(--pad);top:96px;text-align:right}
 @media(max-width:820px){.hero .cap,.hero .read{grid-column:1/-1}.hint{display:none}}
-@media(max-width:520px){.brand span{display:none}.nav a{padding:0 9px;font-size:11px}.bar{gap:12px}.nav{gap:2px}}
+@media(max-width:520px){.brand span{display:none}.nav a{padding:0 9px;font-size:11px}.bar{gap:12px}.nav{gap:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:36px}}
 
 /* manifest */
 .band{padding:clamp(96px,14vw,200px) 0}
@@ -761,7 +761,7 @@ const P=[
   idea:'Men\'s sloper, sleeve block and raglan method used step by step, the G9 details added, and the real pieces sewn around a mannequin in a cloth sim.',
   out:'17 pieces, 17/17 seam and spec checks in UK 40, six sizes re-drafted, a 14-sheet tech pack and Jevero file.',
   pair:[['jk-harrington/img/r_back_c.webp','Back: umbrella yoke and raglan seams'],['jk-harrington/img/tp-04.webp','Raglan development, front']]},
- {slug:'jv-pattern-study',t:'JV PATTERN STUDY',d:'Footwear · Pattern engineering + grading',y:'2026',img:'img/sel__jv-pattern-study.webp',alt:'Double standard of a basketball boot on a 10 mm grid tech pack sheet, medial above and lateral below the crease fold',link:'jv-pattern-study/',
+ {slug:'jv-pattern-study',t:'JV PATTERN STUDY',d:'Footwear · Pattern engineering + grading',y:'2026',img:'jv-pattern-study/img/jv-tr01-cutkit.webp',alt:'The 15 cut parts of the JV-TR01 trainer laid out flat in orange, ink, white and stone, rendered from the 1:1 pattern outlines',link:'jv-pattern-study/',
   sub:'Three uppers in US men\'s 9, from the last to graded cut parts, documented like a factory tech pack.',
   role:'Pattern engineering · Grading · Documentation',tools:'Rhino 9 · Jevero 2027 · Python with Claude',
   brief:'Take Frank Jones\'s trainer and basketball methods, plus a soccer boot adapted from his trainer, and run them all the way to a production-style package.',
