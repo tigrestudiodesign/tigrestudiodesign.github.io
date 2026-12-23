@@ -3279,16 +3279,99 @@ function hknPage(){
  ${nextLink('product',{id:HS.id,title:'HESTIA'})}</main>`+foot();
 }
 
+/* HESTIA: case in 60 seconds, how the skin would be made, colourway logic. Scoped styles (hsx-) live in hsxStyle(). */
+const HSX={
+ parts:[
+  ['01','Cage frame','Aluminium · graphite #3A3B3D','Part of the robot, not the skin: the cover is designed to its snap points','Hidden structure','Snap-point positions ±0.3 mm to the model'],
+  ['02','Snap-fit shell','PC/ABS · warm white #EDEBE6','Injection-moulded, 2 mm wall, 1° draft minimum, snap posts moulded in','40 GU · light clear coat','Snap undercut 0.8 mm · 20–40 N to pull a panel off'],
+  ['03','Spacer mesh','3D warp-knit spacer · birch #958E82','Die-cut per panel, edges heat-sealed, laid into the shell recesses','4 GU · matte','6 ±0.5 mm thick · ≥ 68 cm² open area at the vents'],
+  ['04','Knit skin panels','3D knit, recycled PES / wool, hydrophobic finish · oatmeal #B9A787','Knit to shape on a flatbed, washed and relaxed, snap tape sewn to the edge','2 GU · heathered jersey face','Panel size ±2 % after 5 washes · Martindale ≥ 40,000'],
+  ['05','Rib flex sleeves','Elastane 1×1 rib · slate moss #5E6555','Knit as tubes on the same flatbed, 6–8 mm pleats, 11.5 mm pitch at the knee','3 GU · matte rib','≤ 30 % fabric strain at full bend · 10,000 cycles'],
+  ['06','Grip zones','Seed knit + silicone dots · terracotta #B65A3A','Knit into the forearm and palm panels, dots screen-printed and heat-cured','20 GU on the dots','Dry and wet grip · no tack transfer after 5 washes'],
+  ['07','Vent panels','Spacer mesh, 3.5 mm cord bound in slate-moss rib','Separate panels with a rounded outline, piping sewn round the edge, 1.5 mm proud of the torso','4 GU · matte','Outline within ±1 mm of the shell opening'],
+  ['08','Sensor window','Open technical weave · graphite #2A2B2B','Woven, cut and clamped in a frame in front of the depth cameras and LiDAR','25 GU','Depth and LiDAR return unchanged through it'],
+  ['09','Hands + carry handle','6061 aluminium · champagne #C9B48C','CNC-machined, bead-blasted, anodised, chamfer diamond-cut after anodising','35 GU body · bright chamfer','Colour ΔE ≤ 1.5 between hand, handle and collar'],
+  ['10','Visor','Smoked PC · #07080A','Injection-moulded, high-gloss hard coat, warm light strips behind','95 GU','No haze after a cleaning-cloth rub test']],
+ steps:[['Frame','The robot as built: snap points located'],['Shell','PC/ABS panels snap onto the frame'],['Mesh','Spacer mesh into the shell recesses'],['Window','Sensor weave frame and visor fitted'],['Sleeves','Rib tubes over hip, knee, ankle, shoulder, elbow'],['Skin','Knit panels snap on at the champagne points'],['Vents','Bound vent panels over the flank inlets and back outlet'],['Hardware','Hands and handle last; reverse to wash']],
+ tests:[['Abrasion + fire','Martindale rub test and TB 117-2013 cover-fabric test on the outer knit','≥ 40,000 rubs · pass'],['Sleeve rig','A rib sleeve on a knee jig, 0 to 120°, cycled','≤ 30 % strain · 10,000 cycles'],['Sensor return','Depth camera and LiDAR through the graphite weave against bare','return unchanged'],['Airflow','Torso CFD, then a fan test with the full skin on','10 L/s · ≤ 1.5 m/s at the skin'],['Sound','Impedance tube on knit + spacer mesh, then the vent labyrinth','15–20 dB on 2–4 kHz whine'],['Wash','Panels off, 5 machine washes, refit on the shell','size ±2 % · snaps still hold']],
+ cw:[['Body knit',['#E4DCCB','#B9A787','#3B3C3E']],['Vent mesh',['#CEC6B8','#958E82','#2C2D2F']],['Rib sleeves',['#A9A194','#5E6555','#1D1E20']],['Sensor weave',['#2A2B2B','#2A2B2B','#151617']],['Shell',['#F2EFE9','#EDEBE6','#2A2B2D']],['Grip · fixed',['#B65A3A','#B65A3A','#B65A3A'],1],['Hardware · fixed',['#C9B48C','#C9B48C','#C9B48C'],1]]
+};
+function hsxStyle(){return `<style>
+.hsx-c60 .bc-c60c p{font-size:15px}
+.hsx-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 22%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.hsx-pr li{background:var(--white);padding:14px 16px 16px;min-width:0}.hsx-pr b{font:700 11px var(--mono);color:var(--accent-text,#B8390B)}.hsx-pr h3{font-size:17px;text-transform:uppercase;margin:6px 0 4px;line-height:1.1}.hsx-pr p{margin:0;font-size:14px;line-height:1.4}
+.hsx-ph{margin-top:26px}
+.hsx-hon{font:400 12px/1.5 var(--mono);max-width:92ch;margin:20px 0 0;padding:10px 12px;border:1px solid var(--accent-text,#B8390B)}.hsx-hon b{color:var(--accent-text,#B8390B);margin-right:8px}
+.hsx-as{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.hsx-as li{background:var(--white);padding:12px 12px 14px;min-width:0}.hsx-as b{font:700 11px var(--mono);color:var(--accent-text,#B8390B)}.hsx-as h3{font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}.hsx-as p{margin:0;font-size:13px;line-height:1.35}
+.hsx-tb th[scope=row]{font-weight:700}.hsx-tb th[scope=row] small{display:block;font:700 10px var(--mono);color:var(--accent-text,#B8390B)}.hsx-tb td,.hsx-tb th{padding-right:14px;vertical-align:top;font-size:14px}.hsx-tb td:nth-child(4),.hsx-tb td:nth-child(5){font-family:var(--mono);font-size:12px}.hsx-tb td:nth-child(5){color:var(--accent-text,#B8390B)}
+.hsx-cap{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 0}
+.hsx-m{display:none}.hsx-bf{padding-block:8px 36px}.hsx-bf .more{margin-top:0}
+.hsx-h3{margin:34px 0 4px;text-transform:uppercase;font-size:20px}
+.hsx-ts{list-style:none;margin:8px 0 0;padding:0}.hsx-ts li{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:16px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.hsx-ts b{text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.06em}.hsx-ts i{font:400 12px/1.4 var(--mono);font-style:normal;color:var(--accent-text,#B8390B);text-align:right}
+.hsx-cw table{width:100%;border-collapse:collapse;margin-top:22px}.hsx-cw th,.hsx-cw td{text-align:left;padding:9px 10px 9px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);vertical-align:middle}
+.hsx-cw thead th{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-top:2px solid currentColor}.hsx-cw thead th small{display:block;font-weight:400;color:var(--muted);letter-spacing:.04em;text-transform:none}
+.hsx-cw tbody th{font-size:14px;font-weight:700}.hsx-cw td span{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono)}.hsx-cw td i{display:inline-block;width:30px;height:20px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);flex:none}
+.hsx-cw tr.fx th,.hsx-cw tr.fx td span{color:var(--accent-text,#B8390B)}
+.hsx-lg{margin:18px 0 0;font-size:16px;max-width:70ch}.hsx-lg b{font:700 11px var(--mono);letter-spacing:.1em;color:var(--accent-text,#B8390B);margin-right:8px}
+@media(max-width:1100px){.hsx-as{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:899px){.hsx-tw{display:none}.hsx-m{display:block;margin-top:14px;border-top:2px solid currentColor}
+ .hsx-m details{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.hsx-m summary{cursor:pointer;padding:11px 0;display:grid;gap:2px;list-style:none}.hsx-m summary::-webkit-details-marker{display:none}
+ .hsx-m summary b{font-size:15px;text-transform:uppercase}.hsx-m summary b::after{content:" +";color:var(--accent-text,#B8390B)}.hsx-m details[open] summary b::after{content:" –"}.hsx-m summary span{font:400 11px/1.4 var(--mono);color:var(--muted)}
+ .hsx-tm{margin-top:22px;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.hsx-tm summary{padding:12px 0}.hsx-tm summary b{font-size:16px}.hsx-tm[open] summary b::after{content:" –"}
+ .hsx-m dl{margin:0 0 12px;font-size:14px}.hsx-m dt{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}.hsx-m dd{margin:2px 0 0}
+ .hsx-pr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hsx-c60 .bc-c60c{gap:4px;padding:12px 14px}.hsx-c60 .bc-c60c h3{font-size:19px}.hsx-c60 .bc-c60c p{font-size:14px;line-height:1.38}.hsx-c60{padding-block:32px 40px}
+ .hsx-pr li{padding:10px 14px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px}.hsx-pr li b{grid-row:1/3;padding-top:3px}.hsx-pr h3{margin:0 0 4px;font-size:15px}.hsx-pr p{font-size:13.5px;line-height:1.38}
+ .hsx-as{grid-template-columns:minmax(0,1fr)}.hsx-as li{display:grid;grid-template-columns:24px 82px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 10px}.hsx-as h3{margin:0;font-size:13px}.hsx-as p{font-size:12px}
+ .hsx-ts li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;font-size:12.5px;line-height:1.35}.hsx-ts span{grid-column:1/-1;grid-row:2}.hsx-ts i{font-size:11px}
+ .hsx-hon{font-size:11px;padding:8px 10px}
+ .hsx-cw table{margin-top:14px}.hsx-cw .hsx-lg{font-size:14.5px;margin-top:10px}.hsx-cw th,.hsx-cw td{padding:5px 6px 5px 0}.hsx-cw td i{height:12px!important}.hsx-cw tbody th{font-size:12.5px}.hsx-cw td span{display:grid;gap:3px;font-size:9.5px}.hsx-cw td i{width:100%;max-width:56px;height:16px}.hsx-cw thead th{font-size:10px}}
+</style>`}
+function hsxCase(){return `<section class="band light bc-c60s hsx-c60"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
+ <div class="bc-c60" role="list" aria-label="The case in 60 seconds">
+  <div class="bc-c60c" role="listitem"><small>Who</small><h3>A robot at home</h3><p>Families, early adopters and assisted-living homes sharing rooms with a ~1.75 m bipedal humanoid.</p></div>
+  <div class="bc-c60c" role="listitem"><small>Problem</small><h3>Built for the warehouse</h3><p>Hard shells, exposed actuators, matte black. A soft skin must not block its airflow, its joints or its sensors.</p></div>
+  <div class="bc-c60c" role="listitem"><small>Decision</small><h3>A washable knit cover</h3><p>Knit panels snap onto a PC/ABS shell over a spacer-mesh air gap. Rib pleats at the joints, terracotta only where you hold.</p></div>
+  <div class="bc-c60c" role="listitem"><small>Result</small><h3>A model, a spec, 3 covers</h3><p>Blender model and renders, a zone map, three colourways and first-pass sizing: 142 mm of extra sleeve at the knee, 10 L/s of cooling air.</p><p class="bc-c60t">Concept. Nothing knitted, moulded or tested yet; the numbers are hand calculations.</p></div>
+ </div>
+ <p class="bc-c60h hsx-ph"><b>WHAT THIS PROVES</b><span>For a consumer hardware, soft-goods or CMF team</span></p>
+ <ol class="hsx-pr">
+  <li><b>01</b><h3>CMF with limits</h3><p>Every colour, knit and finish answers to airflow, joint travel or sensor clearance, not only to taste.</p></li>
+  <li><b>02</b><h3>Soft goods on hard parts</h3><p>Knit covers planned around a moulded shell, snaps and a wash cycle: one product, two supply chains.</p></li>
+  <li><b>03</b><h3>Numbers before samples</h3><p>Strain, airflow and sound sized by hand first, so the first samples and tests are the right ones.</p></li>
+ </ol>
+</div></section>`}
+function hsxMake(){return `<section class="band light section hsx-mk"><div class="wrap"><h2 class="sh-title" style="font-size:32px">HOW THE SKIN WOULD BE MADE</h2><p class="sh-sub">Ten parts / Process per part / Assembly order / TARGET tolerances / Planned tests</p>
+ <p class="hsx-hon"><b>PLAN, NOT A BUILD</b> The model, the renders and the hand calculations are real. Processes are my plan, every finish and tolerance is a TARGET and every test below is planned: nothing here has been knitted, moulded or measured.</p>
+ <ol class="hsx-as" aria-label="Assembly order">${HSX.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
+ <p class="hsx-cap">Part list · chest to hands · colour hexes from the Warm colourway</p>
+ <div class="hsx-tw"><table class="tbl hsx-tb"><thead><tr><th scope="col">Part</th><th scope="col">Material · colour</th><th scope="col">Process (plan)</th><th scope="col">Finish TARGET</th><th scope="col">Fit / performance TARGET</th></tr></thead>
+ <tbody>${HSX.parts.map(([n,a,b,c,d,e])=>`<tr><th scope="row"><small>${n}</small>${a}</th><td>${b}</td><td>${c}</td><td>${d}</td><td>${e}</td></tr>`).join('')}</tbody></table></div>
+ <div class="hsx-m">${HSX.parts.map(([n,a,b,c,d,e])=>`<details><summary><b>${n} · ${a}</b><span>${d}</span></summary><dl><dt>Material · colour</dt><dd>${b}</dd><dt>Process (plan)</dt><dd>${c}</dd><dt>TARGET</dt><dd>${e}</dd></dl></details>`).join('')}</div>
+ <h3 class="hsx-h3 hsx-tw">What I Would Test First</h3>
+ <ol class="hsx-ts hsx-tw">${HSX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol>
+ <details class="hsx-m hsx-tm"><summary><b>What I would test first</b><span>${HSX.tests.length} planned tests · ${HSX.tests.map(t=>t[0]).join(' · ')}</span></summary><ol class="hsx-ts">${HSX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol></details>
+</div></section>`}
+function hsxCw(){const N=['01 · KESTIA','02 · HESTIA','03 · MESTIA'],S=['White','Yellow','Black'];
+ return `<section class="band light section hsx-cw"><div class="wrap"><h2 class="sh-title" style="font-size:32px">COLOURWAY LOGIC</h2><p class="sh-sub">Three covers / One shell / Two colours that never move</p>
+ <p class="hsx-lg"><b>RULE</b>The neutrals follow the room; terracotta and champagne never change, so every HESTIA says “hold here, lift here” the same way.</p>
+ <table><thead><tr><th scope="col">Part</th>${N.map((n,i)=>`<th scope="col">${n}<small>${S[i]}</small></th>`).join('')}</tr></thead>
+ <tbody>${HSX.cw.map(([p,h,fx])=>`<tr${fx?' class="fx"':''}><th scope="row">${p}</th>${h.map(x=>`<td><span><i style="background:${x}"></i>${x}</span></td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p class="fine" style="margin-top:14px">Hexes are the material values in the Blender set (tools/hestia_render.py: sand, warm and graphite palettes), not measured fabric. Colour TARGET for production: ΔE ≤ 1.0 against an approved lab dip per yarn lot.</p>
+</div></section>`}
+
 function hsPage(){
  const I=HS.img;
  const fig=(r,c,cls='')=>`<figure class="${cls}">${im(r,c)}<figcaption>${esc(c)}</figcaption></figure>`;
- return head('product','New')+`<main>
+ return head('product','New')+`<main>${hsxStyle()}
  ${pfHead({k:`New · Concept Study / CMF · Soft Goods · Robotics`,h:`HESTIA`,m:`Home Ergonomic &amp; Soft Textile Integration Architecture · An industrial biped, dressed for the living room`,
   n:`Warehouse humanoids are built for logistics: hard shells, exposed actuators, matte black. HESTIA asks what the same class of bipedal robot needs to wear to live with a family, without blocking its airflow, its joints or its sensors.`,
   f:[[`Role`,`Concept, CMF, soft-goods engineering, 3D, rendering`],[`Tools`,`Blender Cycles · Python · NumPy · Matplotlib`],[`Direction`,`Warm Minimalist`],[`Platform`,`Home humanoid, ~1.75 m (original design)`]],
   tall:1,img:['../img/hs3__hero.webp',1600,2000],alt:'HESTIA standing on its oak dock, full figure in a graded studio: oatmeal knit skin, slate-moss rib joints, bound birch vent panel on the flank, terracotta grip zones, black glass visor',tag:'Full figure, ~1.75 m · Concept · Blender Cycles render'})}
 <div class="hk-ban"><div class="wrap"><a href="#hestia-knit-nodes"><b>THIS STUDY FEEDS HESTIA × KNIT NODES</b><span>Its joint demands meet the Knit Nodes behaviour model, and the engine picks a knit for every zone.</span><i>→</i></a></div></div>
- 
+ ${hsxCase()}
  <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Launch Set</h2><p class="sh-sub">Visor / Grip / Three colourways / Vizcom render pass over the Blender set</p>
   <details class="more sy-old"><summary>BEFORE THE CLEAN-UP · THE FIRST HERO, DEC 2026</summary><div class="sy-old-g" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start"><figure><img src="../img/hs__hero.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Earlier HESTIA hero render: the flank vent painted face by face with a stepped edge, and hip rib rings showing through the pelvis cover" style="aspect-ratio:4/5;object-fit:contain"><figcaption class="fine">FIRST HERO</figcaption></figure><p class="fine" style="margin:0">The first hero render, kept for the record. Its flank vent was painted onto the quilted torso face by face, so the edge stepped, and the ribbed hip sleeves were as wide as the thigh inside the pelvis, so rib rings poked out at the sides. In the model the vents are now separate panels with a rounded outline and a bound rib edge, the quilting runs flat under them, and the leg is a slim stub inside the pelvis with the hip rib starting at the hem. Same model, relit: one soft key, a weak fill, two thin rims on the robot only.</p></div></details>
   <div class="hs-launch"><div class="hs-l1 hs-lw"><figure>${im(['../img/hs2__hero2.webp?v=4',1600,1000],'HESTIA three-quarter view on the dock')}<figcaption>Three-quarter: humanoid legs with a full thigh, defined knee and calf, every joint in slate-moss rib.</figcaption></figure>
@@ -3299,11 +3382,11 @@ function hsPage(){
   <figure class="el-fig" style="margin-top:24px">${im(['../img/hs2__living.webp?v=4',1600,1000],'HESTIA in a sunlit living room carrying folded towels')}<figcaption>At home: carrying folded towels past a bouclé sofa.</figcaption></figure>
  </div></section>
 
- <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Brief</h2><p class="sh-sub">Approachable / Durable / Three rules it cannot break</p>
+ <section class="band light hsx-bf"><div class="wrap"><details class="more"><summary>THE FULL BRIEF · WHAT THE SKIN MUST SURVIVE · THREE RULES IT CANNOT BREAK</summary><h2 class="sh-title" style="font-size:32px">The Brief</h2><p class="sh-sub">Approachable / Durable / Three rules it cannot break</p>
   <div class="cb-feature" style="padding-top:24px"><p class="intro" style="margin:0">Make a utility robot feel like furniture and not like machinery, for families, early adopters and assisted-living homes. The skin has to survive pet hair, spills, dust and sun, and every softness decision answers to three engineering rules.</p>
   <div class="stats" style="margin-top:0"><div><b>6</b><span>Colours, one hot</span></div><div><b>6</b><span>Textile zones</span></div><div><b>40k</b><span>Martindale target</span></div><div><b>10 L/s</b><span>Cooling air, sized</span></div></div></div>
   <div class="cols" style="padding-top:32px">${HS.rules.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
- </div></section>
+ </details></div></section>
 
  <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">CMF: Warm Minimalist</h2><p class="sh-sub">Living-room neutrals / One hot colour, only where you touch</p>
   <figure class="el-fig" style="margin-bottom:28px">${im(['../img/hs__board.webp',1800,1100],'HESTIA material board: six physical samples numbered to the palette: oatmeal jersey and slate-moss rib as real yarn, birch spacer mesh, terracotta knit with silicone grip dots, champagne anodised aluminium with diamond-cut chamfers, graphite open technical weave in a sensor window frame')}<figcaption>00 · The palette as material: 01 oatmeal jersey, 02 birch vent mesh, 03 slate-moss 1×1 rib, 04 terracotta knit with silicone grip dots, 05 champagne anodised aluminium with a diamond-cut chamfer, 06 graphite sensor weave. Every knit and weave is real yarn geometry.</figcaption></figure>
@@ -3311,6 +3394,7 @@ function hsPage(){
  </div></section>
 
  ${cmfSec('hestia','alt')}
+ ${hsxCw()}
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Zone Map</h2><p class="sh-sub">Eight zones / Each one earns its material</p>
   <div class="el-two"><figure class="el-fig">${im(I.zones,'Zone map of HESTIA with eight callouts: sensor weave, rib flex sleeves, terracotta grip, champagne hands, oatmeal knit, vent mesh, birch knit, slate-moss feet')}<figcaption>02 · Flat-colour zone render with callouts.</figcaption></figure>
   <div><p class="intro" style="margin-top:0">Every zone is a rule written into the model: the script assigns material by position and surface direction, so moving a vent or widening a grip changes the render, the zone map and the numbers together.</p>
@@ -3399,6 +3483,7 @@ function pnPage(){
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Control</h2><p class="sh-sub">Pre-shape / Wrap / Squeeze / Hold / Vent</p>
   <figure class="el-fig">${im(I.control,'Control sheet: pneumatic loop from pump and accumulator through inlet and exhaust valves to fingers and thumb with pressure feedback to an Arduino, and a grip sequence chart')}<figcaption>03 · A 0.4 L accumulator gives a full grip without waiting for the pump, and drops only to 111 kPa. Exhaust valves are normally open: if HESTIA loses power, the hand opens.</figcaption></figure>
  </div></section>
+ ${hsxMake()}
 
  <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Grip</h2><p class="sh-sub">Fingers one way / Thumb the other</p>
   <div class="el-two"><figure class="el-fig pn-ab" data-s="open"><div class="pn-ab-st"><div class="pn-ab-i o">${im(I.topOpen,'Top view of PNEUMA at 20 kPa: the five knit fingers pre-shaped into an open curl, the palm 30 mm short of the mug')}</div><div class="pn-ab-i c">${im(I.top,'Top view of PNEUMA holding a mug of coffee at 70 kPa: four knit fingers wrap from the curved champagne palm, HESTIA forearm behind')}</div></div>
