@@ -247,7 +247,7 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
 
 /* MAKE plan (skin) */
 #make .mkhead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
-#make .flag{font:700 11px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);border:1px solid var(--hot-ink);padding:5px 8px}
+#make .flag{white-space:nowrap;display:inline-block;font:700 11px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);border:1px solid var(--hot-ink);padding:5px 8px}
 #make .intro{max-width:46em;margin:0 0 18px}
 .mk-h3{font:400 clamp(24px,2.4vw,32px)/1 var(--disp);text-transform:uppercase;margin:30px 0 10px}
 .mkl{border-top:2px solid var(--ink)}
@@ -270,7 +270,7 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
 .asm li{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
 .asm li>span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--hotx)}
 .asm img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);margin-top:auto}
-.asm .ph{margin-top:auto;aspect-ratio:1/1;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:8px;font:700 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.asm .crop{margin:auto 0 0;position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line);background:#d7dadb}.asm .crop img{position:absolute;width:527.8%;max-width:none;height:auto;left:-277.8%;top:-66.7%;aspect-ratio:auto;border:0;margin:0;object-fit:fill}.asm .crop figcaption{position:absolute;left:0;bottom:0;padding:3px 6px;background:var(--ground);font:700 9.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
 .asm-note{font-size:14px;color:var(--mut);margin:10px 0 0;max-width:52em}
 .tst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
 .tst li{border:1px solid var(--line);background:var(--alt);padding:12px 14px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
@@ -278,9 +278,9 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
 .tst li>em{font:700 11.5px/1.4 "JetBrains Mono",monospace;font-style:normal;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 .honest{margin-top:18px;padding:12px 14px;border:1px solid var(--hot-ink);font-size:14.5px;line-height:1.5}
 .honest b{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);margin-right:6px}
-@media(max-width:900px){.mkl .hdr{display:none}.mkp>summary{grid-template-columns:3.2em minmax(0,1fr) 1.2em;gap:4px 10px}.mkp>summary .l{grid-row:1/3}.mkp>summary b{grid-column:2}.mkp>summary .p{grid-column:2;font-size:14px;color:var(--mut)}.mkp>summary .t{display:none}.mkp>summary::after{grid-column:3;grid-row:1}.mkb{grid-template-columns:minmax(0,1fr);padding-left:calc(3.2em + 10px)}.mkb>div{grid-column:1;grid-template-columns:minmax(0,1fr)}.mkb .tm{display:block}.asm{grid-template-columns:repeat(2,minmax(0,1fr))}.asm .ph{display:none}}
+@media(max-width:900px){.mkl .hdr{display:none}.mkp>summary{grid-template-columns:3.2em minmax(0,1fr) 1.2em;gap:4px 10px}.mkp>summary .l{grid-row:1/3}.mkp>summary b{grid-column:2}.mkp>summary .p{grid-column:2;font-size:14px;color:var(--mut)}.mkp>summary .t{grid-column:2;font-size:11.5px;color:var(--hot-ink)}.mkp>summary .t::before{content:"TARGET · ";color:var(--mut)}.mkb .tm{display:none!important}.mkp>summary::after{grid-column:3;grid-row:1}.mkb{grid-template-columns:minmax(0,1fr);padding-left:calc(3.2em + 10px)}.mkb>div{grid-column:1;grid-template-columns:minmax(0,1fr)}.mkb .tm{display:block}.asm{grid-template-columns:repeat(2,minmax(0,1fr))}.asm .crop{display:none}}
 @media(min-width:901px){.mkb .tm{display:none}}
-@media(max-width:900px){.asm img{display:none}.asm{gap:8px}.asm li{font-size:14px;gap:4px}.tst{gap:8px}.tst li{padding:10px 12px;gap:4px;font-size:14px}.mk-h3{margin:24px 0 8px}#make .intro{font-size:15.5px;margin-bottom:12px}.asm-note{font-size:13.5px}.mkp>summary{padding:9px 0}}
+@media(max-width:900px){.asm img{display:none}.asm{gap:8px}.asm li{font-size:14px;gap:4px}.tst{gap:8px}.tst li{padding:10px 12px;gap:4px;font-size:14px}.mk-h3{margin:20px 0 6px}#make .intro{font-size:15.5px;margin-bottom:12px}.asm-note{font-size:13.5px}.mkp>summary{padding:8px 0;gap:2px 10px}.mkp>summary b{font-size:14.5px;line-height:1.35}.mkp>summary .p{font-size:13.5px;line-height:1.35}.mkp>summary .t{font-size:11px;line-height:1.35}.tst li{font-size:13.5px;line-height:1.4}.honest{font-size:13.5px;margin-top:12px}.asm li{line-height:1.38}#make .tp-tb{margin-bottom:16px}}
 </style>
 
 <header class="hbar"><a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0h20.75A3.25 3.25 0 0 1 24 3.25V7H15.75v21h-7.5V7H0z"/></svg>TIGRE<small>TG-01 · UPPER</small></a>
@@ -387,10 +387,10 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
  </div>
  <h3 class="mk-h3">Assembly order</h3>
  <ol class="asm">
-  <li><span>01 Knit</span>Knit the flat panels (body, sleeves, legs, hood) with the rib zones already in.<div class="ph">Flat panels · no image yet</div></li>
-  <li><span>02 Weld</span>Weld the TPU overlay lines onto the panels while they are still flat, in a press jig.<div class="ph">Press jig · no image yet</div></li>
-  <li><span>03 Bond</span>Heat-bond the counters and the eyelet strip; set the eyelets.<div class="ph">Counters · see layer 3 above</div></li>
-  <li><span>04 Close</span>Link the panels into one skin with the back left open for the lace.<div class="ph">Linked seams · no image yet</div></li>
+  <li><span>01 Knit</span>Knit the flat panels (body, sleeves, legs, hood) with the rib zones already in.</li>
+  <li><span>02 Weld</span>Weld the TPU overlay lines onto the panels while they are still flat, in a press jig.</li>
+  <li><span>03 Bond</span>Heat-bond the counters and the eyelet strip; set the eyelets.<figure class="crop"><img src="img/layers.webp" alt="Crop of the Built in layers render, stage 3: orange moulded shoulder counters and TPU overlay lines on the knit" loading="lazy" width="1900" height="1134"><figcaption>Crop · layer 3 render</figcaption></figure></li>
+  <li><span>04 Close</span>Link the panels into one skin with the back left open for the lace.</li>
   <li><span>05 Dress</span>Dress it over the skeleton like an upper on a last, then lace the back.<img src="img/back.webp" alt="Laced back closure with graphite eyelets and an orange cord" loading="lazy" width="1200" height="1200"></li>
   <li><span>06 Finish</span>Fit the cemented foot units, clip the visor, add the label.<img src="img/foot.webp" alt="Shoe-built foot: knit upper, heel counter, EVA midsole, rubber outsole" loading="lazy" width="1200" height="1200"></li>
  </ol>
