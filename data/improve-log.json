@@ -1509,5 +1509,6 @@
   {"date": "2026-12-23", "project": "textile-park", "change": "Textile Park: a what-this-proves card (parametric material families) and a colour, material, finish section with per-part finish targets and a colourway rule.", "files": ["textile-park/index.html"]},
   {"date": "2026-12-23", "project": "ohm-01", "change": "OHM-01: the case in 60 seconds and what this proves under the hero; a make block with assembly order, target tolerances and a planned test list.", "files": ["ohm/index.html"]},
   {"date": "2026-12-23", "project": "vuelta", "change": "VUELTA: the case in 60 seconds with what this proves, and a per-part CMF spec across the three colourways with finish targets.", "files": ["vuelta/index.html"]},
-  {"date": "2026-12-23", "project": "parametric-keypad", "change": "Parametric Keypad: the case in 60 seconds under the header, and close-ups of the edge wrap, key pocket and knob from the CAD render.", "files": ["full/index.html"]}
+  {"date": "2026-12-23", "project": "parametric-keypad", "change": "Parametric Keypad: the case in 60 seconds under the header, and close-ups of the edge wrap, key pocket and knob from the CAD render.", "files": ["full/index.html"]},
+  {"date": "2026-12-23", "project": "found-forms", "change": "FOUND FORMS puts the Coral Pair render on the first screen: beside the headline on desktop, directly under it on phone, with a caption naming it as a Vizcom pass over my own Rhino geometry.", "files": ["found-forms/index.html", "found-forms/case.css"]}
 ]
