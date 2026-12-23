@@ -161,11 +161,63 @@ function home(){
   <p class="mono muted hint">${esc(u.drag)}</p>
   <div class="ttl"><p class="mono hot" style="margin-bottom:16px">TIGRE STUDIO · ${esc(u.free)}</p><h1>${lang==='es'?'GRASSHOPPER,<br>LADRILLO <span class="o">A</span> LADRILLO.':'GRASSHOPPER,<br>BRICK <span class="o">BY</span> BRICK.'}</h1><p class="sub">${esc(u.tag)}</p></div>
   <button class="chip reset" id="reset">↺ ${esc(u.reset)}</button></section>
+ ${prodSec()}
  <section class="ribbon" aria-hidden="true"><div class="rows">${rows}</div></section>
  <section class="dither"><canvas id="dz"></canvas><div class="in"><h2>${(lang==='es'?['UNA REGLA.','MIL MODELOS.']:['ONE RULE.','ENDLESS BUILDS.']).map(t=>`<span>${t}</span>`).join('<br>')}</h2><p>${esc(u.manifesto)}</p></div></section>
  <section class="sec"><div class="wrap"><div class="sh"><div><span class="mono kick">${D.vols.length} ${lang==='es'?'VOLÚMENES':'VOLUMES'} · EN / ES</span><h2>${esc(u.vols)}</h2></div><a class="chip hot" href="vol-01/">${esc(u.start)} →</a></div><div class="roll">${tk}</div></div></section>
  ${makeSec()}
  </main>`+foot();
+}
+
+/* ---------- the jelly brick as a product (home, under the hero) ---------- */
+const JB={
+ k:{en:'FROM COURSE TO PRODUCT · DESIGN CONCEPT',es:'DEL CURSO AL PRODUCTO · CONCEPTO DE DISEÑO'},
+ h:{en:'THE JELLY BRICK, MADE REAL.',es:'LA PIEZA DE GOMITA, HECHA REAL.'},
+ lead:{en:'For Grasshopper learners and studio desks: a soft brick to hold while you read a definition. The course only draws its bricks, so I turned its drawing rule into a family of six moulded bricks and a base plate, every size set by one rule. The geometry is my own: square nubs press into square sockets, with no round studs or tubes.',es:'Para quien aprende Grasshopper y para la mesa del estudio: una pieza blanda para tener en la mano mientras lees una definición. El curso solo dibuja sus piezas, así que convertí su regla de dibujo en una familia de seis piezas moldeadas y una placa base, cada tamaño definido por una regla. La geometría es propia: tetones cuadrados que entran a presión en cuencas cuadradas, sin tetones redondos ni tubos.'},
+ status:{en:'DESIGN CONCEPT · MODELLED AS A CAD ASSEMBLY, RENDERED FROM THE SOLIDS · NOTHING MOULDED OR TESTED',es:'CONCEPTO DE DISEÑO · MODELADO COMO ENSAMBLE CAD, RENDERIZADO DESDE LOS SÓLIDOS · NADA MOLDEADO NI PROBADO'},
+ cap:{en:'FIG JB-01 · Six sizes on the 6 × 4 base plate. The blue 2 × 2 lies upside down to show its square sockets. Blender Cycles, from the CAD solids.',es:'FIG JB-01 · Seis tamaños sobre la placa base de 6 × 4. La 2 × 2 azul está boca abajo para mostrar sus cuencas cuadradas. Blender Cycles, desde los sólidos CAD.'},
+ ruleH:{en:'ONE RULE · P = 32 MM',es:'UNA REGLA · P = 32 MM'},
+ rule:[['L = n × P − 0.4',{en:'length of any brick: n nubs, 0.2 mm gap a side',es:'largo de cualquier pieza: n tetones, 0,2 mm de holgura por lado'}],
+  ['H = 0.75 × P',{en:'24 mm body; a nub adds 0.15 × P = 4.8 mm',es:'cuerpo de 24 mm; el tetón suma 0,15 × P = 4,8 mm'}],
+  ['0.5 × P',{en:'square nub, 16 mm, 3° draft, 1.6 mm round',es:'tetón cuadrado de 16 mm, 3° de salida, radio 1,6 mm'}],
+  ['nub − 0.4',{en:'socket 15.6 mm: soft rubber grips by squeeze',es:'cuenca de 15,6 mm: el caucho blando sujeta por presión'}],
+  ['0.1 × P',{en:'3.2 mm wall, open underneath',es:'pared de 3,2 mm, abierta por debajo'}],
+  ['0.25 × P',{en:'8 mm plan corners, 1° draft on the sides',es:'esquinas de 8 mm en planta, 1° de salida en los lados'}]],
+ famH:{en:'THE FAMILY · ONE RULE, SIX SIZES',es:'LA FAMILIA · UNA REGLA, SEIS TAMAÑOS'},
+ famC:{en:['SIZE','L × W × H MM','MASS · EST','COLOUR · COURSE ROLE'],es:['TAMAÑO','L × A × H MM','MASA · EST','COLOR · FUNCIÓN EN EL CURSO']},
+ fam:[['1 × 1','31.6 × 31.6 × 28.8','13.9 g','yellow',{en:'Numbers in · slider',es:'Números que entran · slider'}],
+  ['1 × 2','63.6 × 31.6 × 28.8','25.4 g','grape',{en:'Points',es:'Puntos'}],
+  ['1 × 3','95.6 × 31.6 × 28.8','37.0 g','cyan',{en:'What comes out',es:'Lo que sale'}],
+  ['2 × 2','63.6 × 63.6 × 28.8','44.2 g','cherry',{en:'First shape · also in blue: switch',es:'Primera forma · también en azul: interruptor'}],
+  ['3 × 2','95.6 × 63.6 × 28.8','62.9 g','lime',{en:'Ground · direction',es:'Suelo · dirección'}],
+  ['2 × 4','127.6 × 63.6 × 28.8','81.6 g','orange',{en:'The operation',es:'La operación'}],
+  ['6 × 4 '+'PLATE','192 × 128 × 11.2','133.5 g','#5E5A55',{en:'Base plate: same nubs, same rule',es:'Placa base: mismos tetones, misma regla'}]],
+ famN:{en:'H includes the nub. Mass is the CAD volume × 1.12 g/cm³ for LSR (1.15 for the plate): an estimate, not a weighed part.',es:'H incluye el tetón. La masa es el volumen CAD × 1,12 g/cm³ para LSR (1,15 la placa): una estimación, no una pieza pesada.'},
+ cmfH:{en:'CMF + MAKE · DESIGN TARGETS, NOT SAMPLED',es:'CMF + FABRICACIÓN · OBJETIVOS DE DISEÑO, SIN MUESTRA'},
+ cmfC:{en:['PART','MATERIAL','PROCESS','FINISH · TARGET','FIRST TEST · PLANNED'],es:['PARTE','MATERIAL','PROCESO','ACABADO · OBJETIVO','PRIMERA PRUEBA · PLANEADA']},
+ cmf:[[{en:'BRICK BODY · 6 SIZES',es:'CUERPO · 6 TAMAÑOS'},'#FF8A00',{en:'Translucent liquid silicone (LSR), Shore 50A, tinted',es:'Silicona líquida (LSR) translúcida, Shore 50A, teñida'},{en:'LSR injection moulding, straight pull: nubs up, sockets cored from below, parting line at the foot edge, no side actions',es:'Moldeo por inyección de LSR, desmoldeo recto: tetones arriba, cuencas con machos desde abajo, línea de partición en el borde inferior, sin correderas'},{en:'Gloss skin from an SPI A-2 polished cavity; colour to the course hex at ΔE ≤ 2',es:'Piel brillante con cavidad pulida SPI A-2; color al hex del curso con ΔE ≤ 2'},{en:'Fill and flash check on the 2 × 4, the longest flow; no visible knit line on the top face',es:'Revisión de llenado y rebaba en la 2 × 4, el flujo más largo; sin línea de unión visible arriba'}],
+  [{en:'NUB + SOCKET',es:'TETÓN + CUENCA'},'#FFBF73',{en:'Same shot as the body: one material, no inserts',es:'Misma inyección que el cuerpo: un material, sin insertos'},{en:'0.4 mm interference, square in square; 3° draft on the nub, socket walls 1.6 mm',es:'0,4 mm de interferencia, cuadrado en cuadrado; 3° de salida en el tetón, paredes de cuenca de 1,6 mm'},{en:'Nubs polished; socket walls VDI 3400 Ref 21 so they leave the core and still grip',es:'Tetones pulidos; paredes de cuenca VDI 3400 Ref 21 para que salgan del macho y sigan sujetando'},{en:'Pull-apart force of one nub, then 500 press-and-pull cycles. TARGET: 2 to 4 N, under 20 % loss',es:'Fuerza para separar un tetón, luego 500 ciclos de presionar y tirar. OBJETIVO: 2 a 4 N, menos de 20 % de pérdida'}],
+  [{en:'BASE PLATE',es:'PLACA BASE'},'#5E5A55',{en:'LSR, Shore 70A, warm grey, opaque',es:'LSR, Shore 70A, gris cálido, opaco'},{en:'LSR moulding, 3.2 mm floor over a shallow pocket so the wall stays even',es:'Moldeo de LSR, piso de 3,2 mm sobre un rebaje para mantener la pared uniforme'},{en:'Matte, VDI 3400 Ref 27, so the bricks are the only gloss on the desk',es:'Mate, VDI 3400 Ref 27, para que las piezas sean lo único brillante en la mesa'},{en:'24 h at 40 °C on a flat desk. TARGET: lies flat, under 0.5 mm warp',es:'24 h a 40 °C sobre una mesa plana. OBJETIVO: queda plana, menos de 0,5 mm de alabeo'}],
+  [{en:'COLOUR SET',es:'SET DE COLOR'},'#22C7E8',{en:'Seven colour pastes, the course hexes',es:'Siete pastas de color, los hex del curso'},{en:'Paste dosed at the LSR mixer; one tool per size, colours run in sequence',es:'Pasta dosificada en el mezclador de LSR; un molde por tamaño, los colores en secuencia'},{en:'Translucent: light passes through the 3.2 mm wall, the nubs read darker',es:'Translúcido: la luz atraviesa la pared de 3,2 mm, los tetones se leen más oscuros'},{en:'Colour-blind simulation of the seven: size must tell the risk pairs apart (yellow/lime, cherry/orange)',es:'Simulación de daltonismo de los siete: el tamaño debe distinguir los pares de riesgo (amarillo/lima, cereza/naranja)'}]],
+ honest:{en:'DESIGN CONCEPT: modelled and rendered, not moulded. No samples, no grip test and no tool quote yet. Every TARGET is a goal and every EST is an estimate.',es:'CONCEPTO DE DISEÑO: modelado y renderizado, no moldeado. Aún no hay muestras, ni prueba de sujeción, ni cotización de molde. Cada OBJETIVO es una meta y cada EST una estimación.'}
+};
+function prodSec(){
+ const fc=L(JB.famC),cc=L(JB.cmfC);
+ const rule=JB.rule.map(([a,b])=>`<li><b class="mono">${esc(a)}</b><span>${esc(L(b))}</span></li>`).join('');
+ const fam=JB.fam.map(([sz,dim,ms,c,role])=>{const hx2=(COL[c]||c).toUpperCase();return`<tr><td class="mono jb-sz">${esc(sz)}</td><td class="mono">${esc(dim)}</td><td class="mono">${esc(ms)}</td><td><span class="jb-dot" style="background:${hx2}"></span><span class="mono jb-hex">${hx2}</span> ${esc(L(role))}</td></tr>`}).join('');
+ const cmf=JB.cmf.map(([n,hx2,m,pr,f,t])=>`<details class="jb-d" data-dopen><summary class="jb-n"><span class="jb-dot" style="background:${hx2}"></span>${esc(L(n))}</summary><div class="jb-c"><div><span class="mono muted jb-lab">${esc(cc[1])}</span>${esc(L(m))}</div><div><span class="mono muted jb-lab">${esc(cc[2])}</span>${esc(L(pr))}</div><div><span class="mono muted jb-lab">${esc(cc[3])}</span>${esc(L(f))}</div><div><span class="mono muted jb-lab">${esc(cc[4])}</span>${esc(L(t))}</div></div></details>`).join('');
+ return`<section class="sec jb" id="product"><div class="wrap">
+ <div class="jb-top"><div class="jb-head"><span class="mono kick">${esc(L(JB.k))}</span><h2>${esc(L(JB.h))}</h2></div>
+ <figure class="jb-fig"><img src="${ROOT}img/jb-family.webp" width="2200" height="1375" alt="${esc(L(JB.cap))}" loading="eager" decoding="async"><figcaption class="mono">${esc(L(JB.cap))}</figcaption></figure>
+ <div class="jb-copy"><p class="jb-lead">${esc(L(JB.lead))}</p><p class="mono jb-status">${esc(L(JB.status))}</p>
+ <h3 class="jb-h3 mono">${esc(L(JB.ruleH))}</h3><ul class="jb-rule">${rule}</ul></div></div>
+ <h3 class="mk-h jb-h">${esc(L(JB.famH))}</h3>
+ <div class="jb-tw"><table class="jb-fam"><thead><tr>${fc.map(c=>`<th class="mono">${esc(c)}</th>`).join('')}</tr></thead><tbody>${fam}</tbody></table></div>
+ <p class="mono mk-note">${esc(L(JB.famN))}</p>
+ <h3 class="mk-h jb-h">${esc(L(JB.cmfH))}</h3>
+ <div class="jb-cmf"><div class="jb-row jb-hd mono muted">${cc.map(c=>`<span>${esc(c)}</span>`).join('')}</div>${cmf}</div>
+ <p class="mono mk-gap">${esc(L(JB.honest))}</p>
+ </div></section>`;
 }
 
 /* ---------- how it is made: fit · CMF · make (home) ---------- */
@@ -202,6 +254,7 @@ const MK={
   ['acid',{en:'THE MANIFESTO',es:'EL MANIFIESTO'},{en:'“One rule” band, never a part',es:'Franja “Una regla”, nunca una pieza'}],
   ['#FF5A1F',{en:'THE ONE ACTION',es:'LA ÚNICA ACCIÓN'},{en:'Wire ends, Start, Reset',es:'Fin de cable, Empezar, Reiniciar'}]],
  cwL:{en:'Colour logic: numbers going in are yellow, what comes out is cyan, and Tigre orange #FF5A1F is kept for the one thing to press or the end of a wire. The hexes never change between light and dark; only the ground flips (#0B0B0C ↔ #F2EEE6).',es:'Lógica: lo que entra es amarillo, lo que sale es cian, y el naranja Tigre #FF5A1F se reserva para lo único que hay que pulsar o el final de un cable. Los hex no cambian entre claro y oscuro; solo cambia el fondo (#0B0B0C ↔ #F2EEE6).'},
+ siteF:{en:'THE COURSE SITE · FILES, BUILD ORDER, DRAWING TOLERANCES, PLANNED TESTS',es:'EL SITIO DEL CURSO · ARCHIVOS, ORDEN, TOLERANCIAS DE DIBUJO, PRUEBAS PLANEADAS'},
  mkH:{en:'MAKE · HOW IT IS BUILT',es:'FABRICACIÓN · CÓMO SE CONSTRUYE'},
  mcols:{en:['PART','WHAT IT IS','PROCESS','SIZE · MEASURED'],es:['PARTE','QUÉ ES','PROCESO','TAMAÑO · MEDIDO']},
  mparts:[[{en:'CONTENT',es:'CONTENIDO'},'content.js',{en:'Every word in EN + ES; each brick as numbers (w × d studs, height, colour key); each node as type + ports',es:'Cada palabra en EN + ES; cada pieza como números (w × d tetones, altura, color); cada nodo como tipo + puertos'},{en:'Hand-written data, no CMS',es:'Datos escritos a mano, sin CMS'},'30 KB'],
@@ -246,11 +299,13 @@ function makeSec(){
  <div class="mk-cmf"><div class="mk-fig">${specBrick()}</div><div class="mk-rows"><div class="mk-head mono muted"><span>${esc(cols[0])}</span><span>${esc(cols[1])}</span><span>${esc(cols[2])}</span><span>${esc(cols[3])}</span><span>${esc(cols[4])}</span></div>${parts}</div></div>
  <p class="mono mk-note">${esc(L(MK.mould))}</p>
  <h3 class="mk-h mk-h2">${esc(L(MK.cwH))}</h3><div class="mk-sws">${cw}</div><p class="mk-sub">${esc(L(MK.cwL))}</p>
+ <details class="mk-fold mk-site"><summary class="mono">${esc(L(MK.siteF))}</summary>
  <h3 class="mk-h">${esc(L(MK.mkH))}</h3>
  <div class="mk-rows mk-mrows"><div class="mk-head mk-head3 mono muted"><span>${esc(mc[0])}</span><span>${esc(mc[1])}</span><span>${esc(mc[2])}</span><span>${esc(mc[3])}</span></div>${mparts}</div>
  <details class="mk-fold mk-asf" data-dopen><summary class="mono">${esc(L(MK.asH))}</summary><ol class="mk-as">${as}</ol></details>
  <div class="mk-two"><details class="mk-fold" data-dopen><summary class="mono">${esc(L(MK.tolH))}</summary><ul class="mk-list">${tol}</ul></details>
  <details class="mk-fold" data-dopen><summary class="mono">${esc(L(MK.tstH))}</summary><ul class="mk-list mk-tst">${tst}</ul></details></div>
+ </details>
  <p class="mono mk-gap">${esc(L(MK.honest))}</p>
  </div></section>`;
 }
