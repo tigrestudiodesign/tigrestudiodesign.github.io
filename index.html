@@ -1048,8 +1048,8 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['irbis','pantera','jv-pattern-study','talus','tg-01','tg-3','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01'].includes(p.slug)?1:0})}
+const TOP=['irbis','pantera','jv-pattern-study','talus','tg-01','tg-3','rt-01','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01','rt-01'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;
