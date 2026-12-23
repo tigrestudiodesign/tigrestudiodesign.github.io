@@ -4,15 +4,16 @@
 <meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pattern + Tooling Lab · Henry Ortega · Tigre Studio</title>
-<meta name="description" content="Henry Ortega's footwear engineering lab: two study programs he built for himself, one for bottom tooling and one for upper pattern engineering, with interactive explainers and his PANTERA pattern case study.">
+<meta name="description" content="Henry Ortega's footwear engineering lab: two study programs he built for himself, one for bottom tooling and one for upper pattern engineering, with interactive explainers, a midsole mold and cutting dies in CAD, and his PANTERA pattern case study.">
 <link rel="canonical" href="//tigrestudio.co/lab/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tigrestudio.co/lab/">
 <meta property="og:title" content="Pattern + Tooling Lab · Henry Ortega">
 <meta property="og:description" content="Sketch to pattern to tooling: the footwear engineering programs I built for myself, and the work they produce.">
-<meta property="og:image" content="https://tigrestudio.co/pantera/img/og-card.jpg">
+<meta property="og:image" content="https://tigrestudio.co/lab/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
 <script>try{var t=localStorage.getItem('tigre-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../system/tokens.css">
 <style>
@@ -219,7 +220,8 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .d3 table{width:100%;border-collapse:collapse;font:600 11px var(--font-mono)}.d3 th,.d3 td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--grid-line)}.d3 th:first-child,.d3 td:first-child{text-align:left}
 .d3 tr.on td{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:800}
 </style>
-<meta name="tl-film" content="img/film.mp4|img/film.jpg|The slides mold opens · Blender, rendered headless from the lab files|#draft3d">
+<link rel="stylesheet" href="lab-cad.css?v=1">
+<meta name="tl-film" content="img/film-tm01.mp4|img/film-tm01.jpg|The TM-01 mold opens · Rendered from the CAD solids|#tm01">
 <meta name="tl-mood" content="../img/mood/loop/lab.mp4|Open the mold.|Mood · tooling bench||../img/mood/lab.webp">
 </head>
 <body>
@@ -227,7 +229,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <header class="nav">
  <div class="wrap">
   <a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z" fill="#FF5A1F"/></svg>Henry Ortega</a>
-  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#primer">Words</a><a href="#play">Play</a><a href="#flat3d">3D</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
+  <nav aria-label="Sections"><a href="#schools">Schools</a><a href="#walk">Sketch → Tooling</a><a href="#primer">Words</a><a href="#play">Play</a><a href="#flat3d">3D</a><a href="#tm01">Mold</a><a href="#toolroom">Tools</a><a href="#pantera">PANTERA</a><a href="../hire/#fw">Portfolio</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch between Paper (light) and Ink (dark) mode">Paper / Ink</button>
   <a class="cta" href="#contact">Contact</a>
  </div>
@@ -241,14 +243,14 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
    <h1>Pattern<em>+</em><br>Tooling lab</h1>
    <p class="lede">For sixteen and a half years at Nike I wrote the manuals factories built from. Since August I have gone deeper into the two disciplines that decide whether a shoe can be made: <b>upper pattern engineering</b> and <b>bottom tooling</b>. I built a study program for each, and I work through them every week in Rhino 9 and Grasshopper. Below: what they cover, how the ideas work, and the shoes they produce.</p>
   </div>
-  <div class="hero-fig" id="heroFig" role="img" aria-label="Running shoe cutaway: upper pattern pieces on top, midsole and outsole tooling below, with the parting line marked"></div>
+  <div class="hero-fig" id="heroFig"><img src="img/hero.webp" width="1600" height="1200" fetchpriority="high" alt="The TM-01 midsole mold, open: a white wavy sole between four orange slides, with the steel top lifted off"></div>
  </div>
  <div class="wrap">
   <div class="spec">
    <div><b>02</b><span class="mono">Self-built schools</span></div>
    <div><b>16.5</b><span class="mono">Years in Nike footwear</span></div>
    <div><b>19/19</b><span class="mono">PANTERA checks in tolerance</span></div>
-   <div><b>08</b><span class="mono">Interactive explainers, 3 in 3D</span></div>
+   <div><b>14</b><span class="mono">Tools + dies in CAD, part by part</span></div>
   </div>
  </div>
 </section>
@@ -261,7 +263,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
   </div>
   <div class="schools">
    <article class="school">
-    <div class="plate" id="plateTL"></div>
+    <div class="plate" id="plateTL"><img src="img/school-tooling.webp" width="1600" height="920" loading="lazy" alt="The same mold pulled apart on blue: base plate, cavity plate with orange slides, the sole and the top"></div>
     <div class="body">
      <p class="mono hot">School 01 · Bottoms</p>
      <h3>Tooling Engineering</h3>
@@ -276,7 +278,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
     </div>
    </article>
    <article class="school">
-    <div class="plate" id="platePT"></div>
+    <div class="plate" id="platePT"><img src="img/school-pattern.webp" width="1600" height="920" loading="lazy" alt="Five steel cutting dies with orange caps lifted off a hide, each with the cut boot part under it"></div>
     <div class="body">
      <p class="mono hot">School 02 · Uppers</p>
      <h3>Pattern Engineering</h3>
@@ -304,7 +306,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <section id="primer">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">01b · The words</span><h2>The two crafts,<br>in plain English</h2></div>
+   <div><span class="mono">01b · The words</span><h2>The two crafts, <br>in plain English</h2></div>
    <p>Pattern engineering decides how flat material wraps a 3D foot. Tooling engineering decides how a 3D bottom comes out of steel. Ten words carry most of both. General shop-floor knowledge, nothing from the private study sites.</p>
   </div>
   <div class="terms"><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 38c2-10 10-20 20-22 6-1 9 4 13 7 5 3 11 4 12 10 1 4-2 7-6 7H10c-3 0-5-1-4-2z"/><path class="h" d="M8 44h42"/></svg><b>Last</b><p>The foot-shaped form a shoe is built on. Every pattern line and every tooling surface is measured from it.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40c4-12 12-20 22-20 8 0 14 6 18 12"/><path class="h" d="M8 40h40" stroke-dasharray="3 4"/><path d="M8 40c4-6 12-10 22-10"/></svg><b>Mean form</b><p>The last's side surface averaged and flattened into one 2D shape: the honest outline of the 3D form on paper.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="2"/><path class="h" d="M14 36c4-10 12-16 22-16 4 0 7 2 9 5"/><path d="M14 36h30"/></svg><b>Standard</b><p>The master pattern drawn on the mean form, with the design lines, from which every part is cut.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 40c4-12 12-20 24-20"/><path class="h" d="M8 44c4-14 14-24 30-24" stroke-dasharray="3 3"/><path d="M36 20v6"/></svg><b>Allowance</b><p>Extra material added to a part: lasting allowance to pull under the last, seam allowance to stitch, folding allowance for edges.</p></article><article class="term"><span class="k">Pattern</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40c3-8 9-14 16-14"/><path d="M10 40c4-11 12-19 22-19"/><path class="h" d="M10 40c5-14 15-24 28-24"/></svg><b>Grading</b><p>Making every size from the base size. Length steps a third of an inch; width and girth grow less, so it is not a scale-up.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="40" height="36" rx="2"/><path class="h" d="M4 28h48"/><path d="M18 22c4-3 16-3 20 0v12c-4 3-16 3-20 0z"/></svg><b>Parting line</b><p>Where the two halves of the mold meet. It leaves a fine line on the part, so it has to sit somewhere you can live with.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 46l6-36h16l6 36"/><path class="h" d="M20 10l-4 36"/><path d="M28 6v6"/></svg><b>Draft</b><p>A slight taper on every wall so the part slides out of the steel. No draft, and the part drags or tears.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h36v28H10z"/><path class="h" d="M18 22c6 0 6 12 12 12s6-12 12-12"/><path d="M28 4v8"/></svg><b>Undercut</b><p>A shape that hooks the steel when the mold opens straight. Fix the shape, or add slides that move sideways first.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="20" width="20" height="16" rx="2" stroke-dasharray="3 3"/><rect class="h" x="10" y="14" width="36" height="28" rx="3"/></svg><b>Expansion</b><p>Injection foam grows after it leaves the mold, so the cavity is cut smaller than the part by the foam's ratio.</p></article><article class="term"><span class="k">Tooling</span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="28" r="8"/><circle class="h" cx="38" cy="28" r="8"/><path d="M26 28h4"/></svg><b>T0 · T1</b><p>The first shots from new steel. They are measured against the CAD; corrections are cut into the tool before the next round.</p></article></div>
@@ -388,7 +390,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 <section id="flat3d">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">03a · In 3D · Pattern</span><h2>Wrap it,<br>flatten it</h2></div>
+   <div><span class="mono">03a · In 3D · Pattern</span><h2>Wrap it, <br>flatten it</h2></div>
    <p>The core move of pattern engineering, on a real 3D upper: my TALUS knit cut into parts, then unrolled from the top centre line onto the table, the way a mean form comes off the last. Drag it flat and watch what stretches.</p>
   </div>
   <div class="d3">
@@ -410,10 +412,43 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
  </div>
 </section>
 
+<!--cd01-->
+<section id="cd01" class="cad grid-bg">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">03b · In CAD · CD-01</span><h2>Then cut it</h2></div>
+   <p>A flat pattern becomes a shoe part when a steel blade in the same shape goes through leather. These are the dies for five parts of my PANTERA boot, with the hide, the board, the check templates and the hand tools. <b>Lift the dies</b> and follow the parts.</p>
+  </div>
+  <div class="d3">
+   <div class="d3v" id="cdv"><div class="hud"><span class="mono">On the hide</span><span class="mono">CD-01 · MM</span></div><span class="hint mono">Loading the dies…</span></div>
+   <div class="d3c">
+    <p class="mono hot">Pattern engineering · CAD</p>
+    <h3 id="cdh">Dies down</h3>
+    <p id="cdt" style="min-height:64px" aria-live="polite">Five dies sit on the hide, edge down. One press stroke cuts each part.</p>
+    <div class="row"><button type="button" class="playb" id="cdplay">▶ Cut and check</button><div class="row seg" id="cdmode" role="group" aria-label="View"><button type="button" aria-pressed="true" data-m="final">Real</button><button type="button" aria-pressed="false" data-m="blueprint">Blueprint</button><button type="button" aria-pressed="false" data-m="xray">X-ray</button></div></div>
+    <label class="dl" id="cdopenl"><span>Lift</span><input type="range" id="cdopen" min="0" max="100" value="0"><output>0 %</output></label>
+    <label class="dl" id="cdexl"><span>Explode</span><input type="range" id="cdex" min="0" max="100" value="0"><output>0 %</output></label>
+    <label class="dl" id="cdsll"><span>Slice</span><input type="range" id="cdsl" min="0" max="100" value="0"><output>Off</output></label>
+    <div class="pc" id="cdcard"></div>
+    <p class="d3n">Outlines from my own PANTERA pattern, with every corner rounded so a strip of steel can follow it. Checked in CAD for collisions and for the bevel side. Not made yet: my first strength estimate says the edge needs a stronger strip before a real press.</p>
+   </div>
+  </div>
+  <div class="facts">
+   <div><b>One blade per part</b><p>19 mm of steel strip, bent to the outline. The slope is ground on the outside, so the part keeps a square edge.</p></div>
+   <div><b>Notches do the talking</b><p>Tiny teeth in the blade mark where the next part lines up. The stitcher never has to measure.</p></div>
+   <div><b>Holes in the same stroke</b><p>Small steel tubes inside the die punch 4 mm holes while the blade cuts.</p></div>
+   <div><b>The template decides</b><p>A die bends a little every day. Lay the part on the clear template and you see it before the shoe does.</p></div>
+  </div>
+  <div class="bpr" id="cdsheet"><div class="sheet-g"><div class="vw" data-v="top"><b>Top, the whole set</b></div><div class="vw" data-v="tools"><b>Thickness and lap gauges</b></div><div class="vw" data-v="iso"><b>Three-quarter</b></div><div class="vw" data-v="vamp"><b>Vamp part</b></div></div>
+   <div class="tb"><div><small>Title</small><b>TIGRE CD-01 upper cutting dies</b></div><div><small>Parts</small><b>52</b></div><div><small>Dies</small><b>5</b></div><div><small>Unit</small><b>mm</b></div><div><small>Date</small><b>Dec 2026</b></div><div><small>Drawn by</small><b>H. Ortega</b></div></div></div>
+ </div>
+</section>
+<!--/cd01-->
+
 <section id="draft3d" class="grid-bg">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">03b · In 3D · Mold</span><h2>Will it come<br>out of the steel?</h2></div>
+   <div><span class="mono">03c · In 3D · Mold</span><h2>Will it come <br>out of the steel?</h2></div>
    <p>The sketch's wave sidewall, built as a real 3D midsole on my TALUS last and rocker, then checked the way a tooling engineer checks a file: every surface coloured by its draft against the direction the steel pulls away. Red hooks the steel. Pick a fix and open the mold.</p>
   </div>
   <div class="d3">
@@ -430,16 +465,49 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
     <div class="d3s"><div><b id="d3u">–</b><span>Undercut</span></div><div><b id="d3l">–</b><span>Under 3°</span></div><div><b id="d3o">–</b><span>Clears</span></div></div>
     <div class="scrub"><span class="mono">Closed</span><input type="range" id="d3open" min="0" max="100" value="0" aria-label="Open the mold"><span class="mono">Open</span></div>
     <div class="row"><button type="button" class="playb" id="d3play">▶ Open / close</button><div class="row seg" id="d3show"><button type="button" aria-pressed="true" data-s="part">Part</button><button type="button" aria-pressed="false" data-s="mold">+ Steel</button></div></div>
-    <p class="d3n">Geometry: my own TALUS outline, rocker and a parametric wave, meshed in Python (signed distance → marching cubes). Draft = angle between each surface and the pull: plates pull ±Z from a parting line at mid-sidewall; slides pull sideways. Simplified on purpose: no vents, pins or heating channels.</p>
+    <p class="d3n">Geometry: my own TALUS outline, rocker and a parametric wave, meshed in Python (signed distance → marching cubes). Draft = angle between each surface and the pull: plates pull ±Z from a parting line at mid-sidewall; slides pull sideways. Simplified on purpose. The full tool, with pins, water and screws, is right below.</p>
    </div>
   </div>
  </div>
 </section>
 
+<!--tm01-->
+<section id="tm01" class="cad">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">03d · In CAD · TM-01</span><h2>Then build <br>the real mold</h2></div>
+   <p>The check above says the wave needs side slides. So this is that mold, modelled in CAD as a working tool: 110 parts, four moving slides, eight angled pins, water, air and every screw. <b>Open it</b> and watch how the sole gets free.</p>
+  </div>
+  <div class="d3">
+   <div class="d3v" id="tmv"><div class="hud"><span class="mono">Closed</span><span class="mono">TM-01 · MM</span></div><span class="hint mono">Loading the mold…</span></div>
+   <div class="d3c">
+    <p class="mono hot">Tooling engineering · CAD</p>
+    <h3 id="tmh">Closed</h3>
+    <p id="tmt" style="min-height:84px" aria-live="polite">Everything is locked. Foam goes in at the top and fills the space between the slides, the core and the insert.</p>
+    <div class="row"><button type="button" class="playb" id="tmplay">▶ Open / close</button><div class="row seg" id="tmmode" role="group" aria-label="View"><button type="button" aria-pressed="true" data-m="final">Steel</button><button type="button" aria-pressed="false" data-m="blueprint">Blueprint</button><button type="button" aria-pressed="false" data-m="xray">X-ray</button></div></div>
+    <label class="dl" id="tmopenl"><span>Open</span><input type="range" id="tmopen" min="0" max="100" value="0"><output>0 %</output></label>
+    <label class="dl" id="tmexl"><span>Explode</span><input type="range" id="tmex" min="0" max="100" value="0"><output>0 %</output></label>
+    <label class="dl" id="tmsll"><span>Slice</span><input type="range" id="tmsl" min="0" max="100" value="0"><output>Off</output></label>
+    <div class="pc" id="tmcard"></div>
+    <p class="d3n">My own midsole outline and heights. Checked in CAD for collisions through the opening move and for draft on every slide. Not cut in steel, and not checked for pressure, heat or flow: a mold maker does that.</p>
+   </div>
+  </div>
+  <div class="facts">
+   <div><b>Why it needs slides</b><p>The wave hooks the steel by up to 2.9 mm, all the way round. In a plain two-plate mold the sole would tear.</p></div>
+   <div><b>What moves them</b><p>Pins that lean 18°. The press only goes up and down, and the angle turns that into sideways.</p></div>
+   <div><b>What holds them shut</b><p>Four wedge blocks. When foam pushes out, the slide pushes on solid steel, not on a pin.</p></div>
+   <div><b>How the sole gets out</b><p>Every sidewall has at least 5° of draft along its slide’s pull. Then air lifts it and a hand takes it.</p></div>
+  </div>
+  <div class="bpr" id="tmsheet"><div class="sheet-g"><div class="vw" data-v="front"><b>Front</b></div><div class="vw" data-v="side"><b>Right side</b></div><div class="vw" data-v="top"><b>Top</b></div><div class="vw" data-v="iso"><b>Three-quarter</b></div></div>
+   <div class="tb"><div><small>Title</small><b>TIGRE TM-01 midsole slide mold</b></div><div><small>Parts</small><b>110</b></div><div><small>Weight</small><b>232 kg, est.</b></div><div><small>Unit</small><b>mm</b></div><div><small>Date</small><b>Dec 2026</b></div><div><small>Drawn by</small><b>H. Ortega</b></div></div></div>
+ </div>
+</section>
+<!--/tm01-->
+
 <section id="foam3d">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">03c · In 3D · Foam + sizes</span><h2>The cavity is not<br>the part</h2></div>
+   <div><span class="mono">03e · In 3D · Foam + sizes</span><h2>The cavity is not <br>the part</h2></div>
    <p>Two numbers that surprise people outside the factory. Injection foam grows after it leaves the mold, so the steel is cut smaller than the shoe. And a size run is not a scale-up: length steps a third of an inch per size, width grows less, the stack barely moves.</p>
   </div>
   <div class="d3">
@@ -471,10 +539,42 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
  </div>
 </section>
 
+<!--room-->
+<section id="toolroom" class="cad">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="mono">03f · In CAD · Tool room</span><h2>Nine tools, pulled apart</h2></div>
+   <p>The tools a bottom goes through, from the first casting to the last check. Each one is a CAD model at real size, directed by me and modelled with an AI partner. Pick one and <b>drag it apart</b>.</p>
+  </div>
+  <div class="tr2" id="room">
+   <div class="v"><video muted playsinline preload="none" poster="img/tools/c04.jpg" aria-label="Sand casting, exploded view"></video></div>
+   <div class="c">
+    <div class="tl2" role="group" aria-label="Tools">
+     <button type="button" aria-pressed="true" data-t="img/tools/c04" data-a="Sand casting, exploded view" data-p="How the first block gets close to its shape. Sand is packed around a pattern, the pattern comes out, and metal goes into the hole it leaves. The pattern is 1.3 % too big on purpose, because metal shrinks as it cools."><span>01</span>Sand casting</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c02" data-a="From last to tool, exploded view" data-p="Everything hangs from the last. Its bottom sets the coordinates, the sole parts are built against it, and the cutter follows them into aluminium."><span>02</span>From last to tool</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c05" data-a="Rubber outsole mold, exploded view" data-p="Two hot platens, two plates, one weighed piece of rubber. It’s laid in by hand and pressed until it cures."><span>03</span>Rubber outsole mold</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c11" data-a="Rubber pods, four at once, exploded view" data-p="Small parts share a mold. The preforms weigh a little more than the part, and the extra runs into the groove around it."><span>04</span>Rubber pods, four at once</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c07" data-a="Compression foam mold, exploded view" data-p="The foam goes in bigger than the hole. Heat and pressure push it down to size and give it its skin."><span>05</span>Compression foam mold</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c03" data-a="Midsole slide mold, exploded view" data-p="TM-01, the one above. The orange slides leave first, sideways, so the wave can lift out."><span>06</span>Midsole slide mold</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c06" data-a="Injection mold, exploded view" data-p="For hard parts, like a plate. Plastic goes in at the top, water cools it, and thin pins push it out."><span>07</span>Injection mold</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c10" data-a="Slab mold, exploded view" data-p="A test tool. One shot gives four known thicknesses, so you learn how the foam behaves before you cut the real mold."><span>08</span>Slab mold</button>
+     <button type="button" aria-pressed="false" data-t="img/tools/c01" data-a="The part you measure, exploded view" data-p="A steel outline laid on top of the sole. If you see foam all around it, the size is right."><span>09</span>The part you measure</button>
+    </div>
+    <div class="ctl">
+     <p id="roomp" aria-live="polite">How the first block gets close to its shape. Sand is packed around a pattern, the pattern comes out, and metal goes into the hole it leaves. The pattern is 1.3 % too big on purpose, because metal shrinks as it cools.</p>
+     <label>Closed<input type="range" id="roomr" min="0" max="100" value="100" aria-label="Pull the tool apart"><output>100 %</output></label>
+     <button type="button" class="playb" id="roomplay" style="min-height:44px">▶ Pull it apart</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<!--/room-->
+
 <section id="pantera" class="grid-bg">
  <div class="wrap">
   <div class="sh">
-   <div><span class="mono">04 · Pattern proof</span><h2>PANTERA<br>BB-01</h2></div>
+   <div><span class="mono">04 · Pattern proof</span><h2>PANTERA <br>BB-01</h2></div>
    <p>The pattern school applied end to end: a basketball boot double standard and eleven parts at size, engineered in code on a 3D last, wrapped back on the last to check, and printed as a paper mock-up kit and a tech pack. Drag the boot to turn it.</p>
   </div>
   <div class="pan">
@@ -519,7 +619,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 
 <section class="contact" id="contact">
  <div class="wrap">
-  <h2>Let's talk<br>pattern<em>+</em>tooling</h2>
+  <h2>Let's talk <br>pattern<em>+</em>tooling</h2>
   <p>I am looking for a footwear design, development or engineering role where pattern and tooling knowledge counts. A 15-minute call is all it takes: weekdays 1–4 PM Pacific, and I can start in 1–2 weeks.</p>
   <div class="row">
    <a class="btn" href="https://www.linkedin.com/in/henryortega" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -578,45 +678,6 @@ function drawUpper(g,o={}){
  el('path',{d:S.upper,fill:'none',stroke:o.edge||W,'stroke-width':1.4},g);
  return gg;
 }
-
-/* ---------- hero ---------- */
-(function(){const s=svg(400,300);grid(s,400,300);
- const g=el('g',{transform:'translate(0 20)'},s);
- drawUpper(g);drawSole(g);
- el('line',{x1:24,y1:203,x2:384,y2:203,stroke:A,'stroke-width':1.2,'stroke-dasharray':'6 4'},g);
- txt(g,24,222,'PARTING LINE',{c:A});
- [[150,74,'TONGUE',120,40],[200,112,'EYESTAY',230,60],[60,130,'COUNTER',22,60],[300,160,'VAMP',332,110],[200,186,'MIDSOLE',190,236],[300,207,'OUTSOLE POD',318,240]].forEach(([x,y,t,tx,ty])=>{el('line',{x1:x,y1:y,x2:tx,y2:ty+(ty>y?-8:4),stroke:'#ffffff70','stroke-width':.8},g);el('circle',{cx:x,cy:y,r:2.2,fill:A},g);txt(g,tx,ty,t,{c:W})});
- txt(s,16,22,'PATTERN ABOVE · TOOLING BELOW',{c:'#8d8a84'});txt(s,384,22,'TS-RUN · LATERAL',{c:'#8d8a84',a:'end'});
- document.getElementById('heroFig').appendChild(s)})();
-
-/* ---------- school plates ---------- */
-(function(){/* tooling: shoe with hatched midsole + section */
- const s=svg(400,230);grid(s,400,230);const g=el('g',{transform:'translate(-6 -8) scale(.78)'},s);
- el('path',{d:S.upper,fill:'#ffffff08',stroke:'#ffffff40','stroke-width':1},g);
- el('path',{d:S.mid,fill:hatch(s,'#ffffff38'),stroke:W,'stroke-width':1.4},g);el('path',{d:S.wave,fill:'none',stroke:W,'stroke-width':1},g);
- el('path',{d:S.out,fill:A},g);
- el('line',{x1:150,y1:150,x2:150,y2:224,stroke:A,'stroke-width':1.2,'stroke-dasharray':'4 3'},g);txt(g,154,224,'A',{c:A,s:10,w:700});
- /* section inset */
- const x0=300,y0=60;el('rect',{x:x0-6,y:y0-14,width:100,height:120,fill:'#0B0B0C',stroke:'#ffffff30'},s);
- el('path',{d:`M${x0+10} ${y0+20}C${x0+30} ${y0+28} ${x0+58} ${y0+28} ${x0+78} ${y0+20}L${x0+84} ${y0+64}L${x0+4} ${y0+64}Z`,fill:hatch(s,'#ffffff40'),stroke:W},s);
- el('rect',{x:x0+4,y:y0+64,width:80,height:8,fill:A},s);
- el('line',{x1:x0-2,y1:y0+46,x2:x0+92,y2:y0+46,stroke:A,'stroke-dasharray':'4 3'},s);
- el('path',{d:`M${x0+4} ${y0+64}L${x0+10} ${y0+20}`,stroke:BL,'stroke-width':2},s);
- txt(s,x0,y0-2,'SECTION A–A',{c:W});txt(s,x0,y0+90,'DRAFT 3° · PL',{c:BL});
- txt(s,14,222,'SCHOOL 01 · BOTTOM UNIT · MOLD · DRAFT',{c:'#8d8a84'});
- document.getElementById('plateTL').appendChild(s);
- /* pattern: blueprint upper with design lines + flattened pieces */
- const t=svg(400,230);grid(t,400,230);const h=el('g',{transform:'translate(-14 -18) scale(.8)'},t);
- drawUpper(h,{mono:true,edge:W});
- el('path',{d:S.mid,fill:'none',stroke:'#ffffff30'},h);
- /* lasting allowance dashed */
- el('path',{d:'M46 178C120 181 250 186 366 194',fill:'none',stroke:A,'stroke-dasharray':'5 3','stroke-width':1.2},h);
- txt(h,250,200,'LASTING ALLOWANCE',{c:A});
- /* flattened pieces on right */
- const fx=292;[['VAMP','M0 0C30 -8 66 -2 86 20C70 30 30 34 0 28Z',0],['QUARTER','M0 0L60 -4C64 14 62 30 58 40L4 38Z',52],['COUNTER','M0 0C18 -6 34 -2 40 8L36 34L0 30Z',108]].forEach(([n,d,y],i)=>{const q=el('g',{transform:`translate(${fx} ${40+y})`},t);el('path',{d,fill:i==0?'#ffffff10':'none',stroke:i==1?A:W,'stroke-width':1.2},q);txt(q,0,-6,n,{c:i==1?A:'#bdb8ae'})});
- txt(t,14,222,'SCHOOL 02 · DESIGN LINES · PARTS AT SIZE',{c:'#8d8a84'});
- document.getElementById('platePT').appendChild(t);
-})();
 
 /* ---------- 9 step figures ---------- */
 const FIG={
@@ -1094,6 +1155,7 @@ if(bbox)lazy(bbox,async()=>{const {THREE,OrbitControls,GLTFLoader,MeshoptDecoder
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!RM){o.disconnect();setTimeout(()=>{stop=tween(0,1,1800,v=>{grow=v;setFoam()})},600)}},{threshold:.6}).observe(bbox);
  r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)})});
 </script>
+<script type="module" src="lab-cad.js?v=1"></script>
 <script src="/tl/layer.js?v=26" defer></script>
 <script src="../contact/contact.js?v=2" defer></script>
 <script src="/hire/devnote.js" data-lane="fw" data-look="Bottom-tooling and upper-pattern explainers|A walkthrough from sketch to tooling|Applied to my own PANTERA boot" defer></script>

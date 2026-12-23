@@ -1498,5 +1498,6 @@
       "jv-pattern-study/index.html",
       "data/improve-log.json"
     ]
-  }
+  },
+  {"date": "2026-12-23", "project": "lab", "change": "Lab: the 3D drawings are now real CAD. TM-01 midsole slide mold (110 parts, opens, explodes, slices, dimensioned sheet), CD-01 cutting dies for five PANTERA parts (lift, check on templates, sheet), a tool room with nine tools you drag apart, new hero, school pictures and opening film. Homepage and hire cards show the mold.", "files": ["lab/", "system/product-stage.js", "index.html", "hire/index.html"]}
 ]

@@ -123,7 +123,7 @@ export class Sheet {
   constructor(el, model, o) {
     this.el = el; this.o = o; const r = this.r = new T.WebGLRenderer({antialias: true, alpha: true}); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.domElement.className = 'sheet-gl'; r.domElement.setAttribute('aria-hidden', 'true'); el.prepend(r.domElement);
     const s = this.s = new T.Scene(); this.fill = new T.MeshBasicMaterial({polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2, side: T.DoubleSide}); this.ln = new T.LineBasicMaterial(); this.hu = hull('#fff', .42);
-    for (const b of model.J.bodies) { const g = model.geo[b.m], n = new T.Group(), m = new T.Matrix4().makeBasis(new T.Vector3(...b.x), new T.Vector3(...b.y), new T.Vector3(...b.z)); n.add(new T.Mesh(g.G, this.fill), new T.Mesh(g.G, this.hu), new T.LineSegments(g.L, this.ln)); n.name = b.m; n.quaternion.setFromRotationMatrix(m); n.position.set(...b.o); s.add(n) }
+    for (const b of model.J.bodies) { const g = model.geo[b.m], n = new T.Group(), m = new T.Matrix4().makeBasis(new T.Vector3(...b.x), new T.Vector3(...b.y), new T.Vector3(...b.z)); n.add(new T.Mesh(g.G, this.fill), new T.Mesh(g.G, this.hu), new T.LineSegments(g.L, this.ln)); n.name = b.m; if (o.flat?.test(b.m)) n.children[1].visible = false; n.quaternion.setFromRotationMatrix(m); n.position.set(...b.o); s.add(n) }
     new ResizeObserver(() => this.draw()).observe(el); new MutationObserver(() => this.draw()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); this.draw();
   }
   draw() {
