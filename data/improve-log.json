@@ -1515,5 +1515,6 @@
   {"date": "2026-12-23", "project": "texture-lab", "change": "Texture Lab: a wider product-first hero with three part thumbnails, the case in 60 seconds, what this proves, and a file-to-part section with targets and what is untested.", "files": ["texture-lab/index.html"]},
   {"date": "2026-12-23", "project": "brick-by-brick", "change": "Brick by Brick: a how-it-is-made section with what this proves, the drawn brick colour spec, a part list, assembly order and a planned test list.", "files": ["brick/"]},
   {"date": "2026-12-23", "project": "twisted-lamp", "change": "Twisted Lamp: a what-this-proves strip, each point linked to its evidence on the page.", "files": ["twisted-lamp/index.html"]},
-  {"date": "2026-12-23", "project": "tg-01", "change": "TG-01: a how-the-skin-gets-made section with part processes, target tolerances, assembly order and planned tests.", "files": ["tg-01/index.html"]}
+  {"date": "2026-12-23", "project": "tg-01", "change": "TG-01: a how-the-skin-gets-made section with part processes, target tolerances, assembly order and planned tests.", "files": ["tg-01/index.html"]},
+  {"date": "2026-12-23", "project": "found-forms", "change": "Found Forms: the case in 60 seconds after the hero, and a how-they-get-made section with a route from solver to object, target tolerances per object and planned tests.", "files": ["found-forms/"]}
 ]
