@@ -229,6 +229,21 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
 .viewer .list{background:var(--ground)}
 .dia{background:var(--card)}
 .tp-tb{margin-top:0}
+/* case in 60 seconds (b53) */
+.cs60{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cs60>div{background:var(--card);padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.cs60 span.mono{letter-spacing:.16em;color:var(--hot-ink)}
+.cs60 h3{font:400 clamp(20px,1.7vw,26px)/1 var(--disp);text-transform:uppercase;margin:0}
+.cs60 p{font-size:14.5px;line-height:1.45;margin:0}
+.cs60 em{font:700 11px/1.4 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);margin-top:auto;padding-top:4px}
+.pfold{margin-top:22px;border-top:2px solid var(--ink)}
+.pfold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.pfold>summary::-webkit-details-marker{display:none}
+.pfold>summary::after{content:"+";font:700 16px/1 "JetBrains Mono",monospace;color:var(--hot-ink)}
+.pfold[open]>summary::after{content:"\2013"}
+.pfold>summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.pfold .plate{margin-top:0;border-top:0}
+@media(max-width:900px){.cs60{grid-template-columns:minmax(0,1fr)}.cs60>div{padding:13px 15px 14px;gap:5px}.cs60 p{font-size:14px}}
 </style>
 
 <header class="hbar"><a class="brand" href="../"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0h20.75A3.25 3.25 0 0 1 24 3.25V7H15.75v21h-7.5V7H0z"/></svg>TIGRE<small>TG-01 · UPPER</small></a>
@@ -240,6 +255,7 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
   <p class="mono mut">TG-01 · Home humanoid · 2026</p>
   <h1>Upper</h1>
   <p class="lede">A home robot whose skin is built like a shoe, and the actuators and battery that move it. Footwear construction, CMF and technical illustration, applied to the newest object people will live with.</p><div class="cta"><a class="b hot" href="#takeapart">Take it apart</a><a class="b" href="#spec">Spec it yourself</a><a class="b" href="#service">Service sheet</a></div>
+  <details class="pfold"><summary><span class="mono">Full spec · 7 rows · height to role</span></summary>
   <div class="plate">
    <div><span class="mono mut">Height</span><span>1.60 m, built for a kitchen, not a factory</span></div>
    <div><span class="mono mut">Construction</span><span>7 layers, 172 parts: skeleton, knit skin, welded TPU overlays, moulded counters, laced closure, soles</span></div>
@@ -249,8 +265,15 @@ dialog.lb #lbx{border-color:#FF5A1F;color:#FF5A1F}
    <div><span class="mono mut">Tools</span><span>Rhino geometry · Blender CMF renders · three.js configurator</span></div>
    <div><span class="mono mut">Role</span><span>Concept, form, CMF, technical illustration, interactive prototype</span></div>
   </div>
+  </details>
  </div>
  <figure class="fig heroimg" style="margin:0"><img src="img/hero.webp" alt="TG-01 Upper home humanoid in the Clay colourway: oat knit skin, Tigre-orange moulded counters and overlay lines, graphite joints and shoe-built feet."></figure>
+ <div class="cs60" role="list" aria-label="The case in 60 seconds">
+  <div role="listitem"><span class="mono">WHO</span><h3>People living with a home robot</h3><p>A 1.6 m humanoid that shares a kitchen with its owners, and the soft-goods team that has to dress, wash and repair it.</p></div>
+  <div role="listitem"><span class="mono">PROBLEM</span><h3>A knit, but no construction</h3><p>Published home-robot skins describe a knit and a liner. None say where the skin stretches, where it wears, how it closes, or how a panel is replaced.</p></div>
+  <div role="listitem"><span class="mono">DECISION</span><h3>Build the skin like an upper</h3><p>Each shoe part maps onto the robot: engineered knit, rib collars at every joint, welded TPU overlays, moulded counters, a laced back closure so the skin comes off for the wash.</p></div>
+  <div role="listitem"><span class="mono">RESULT</span><h3>One model, every view</h3><p>7 layers and 172 parts in one model drive the renders, three colourways, the take-apart viewer, the actuator and battery sheets and a service procedure.</p><em>Digital study &middot; nothing built or tested</em></div>
+ </div>
 </div></section>
 
 <section class="nums-band"><div class="wrap"><div><b>7</b><span>Construction layers</span></div><div><b>172</b><span>Parts in the skin build</span></div><div><b>29</b><span>Joints</span></div><div><b>83</b><span>N·m knee peak</span></div><div><b>2.52</b><span>kWh hot-swap pack</span></div><div><b>3</b><span>Colourways</span></div></div></section>
