@@ -9,7 +9,7 @@ import bpy, bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 SRC, SHOT, OUT = sys.argv[1:4]
-W, H, SPP = [int(v) for v in (sys.argv[4:7] or (1600, 1000, 64))]
+W, H, SPP = [int(v) for v in (sys.argv[4:7] or (2000, 1250, 64))]
 MM = .001; EX = False; CLAY = os.environ.get('CLAY') == '1'
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 
@@ -30,7 +30,7 @@ STEEL = mat('steel', '#A9ADB3', .3, 1); BRASS = mat('brass', '#C9A45A', .3, 1); 
 ORANGE = mat('orange', '#FF4D12', .36, spec=.45, grain=.06); INK = mat('legend', '#26272A', .6)
 DARK = mat('anodise', '#24262A', .42, .65, grain=.1)
 M = dict(caja=mat('case', '#E4E1DA', .62, spec=.25, grain=.15), placa=DARK, base=DARK, pcb=PCB, placa_usb=PCB, interruptor=mat('switch', '#1E1F22', .4), zocalo=mat('socket', '#2B2D31', .6),
-  led=mat('led', '#F4F1E6', .3), vastago=ORANGE, tecla=mat('pbt', '#F3F1EB', .36, spec=.45, grain=.06), tecla_encendido=ORANGE, encoder=mat('zinc', '#8D9197', .4, 1), eje=BRASS,
+  led=mat('led', '#F4F1E6', .3), vastago=ORANGE, tecla=mat('pbt', '#F3F1EB', .36, spec=.45, grain=.06), tecla_encendido=mat('pbt_orange', '#FF4D12', .46, spec=.3, grain=.06), encoder=mat('zinc', '#8D9197', .4, 1), eje=BRASS,
   perilla=mat('knob', '#1B1C1F', .14, 0, spec=.5), punto=ORANGE, usb=mat('shell', '#B9BDC3', .28, 1), usb_lengueta=EPOXY, conector_usb=mat('cream', '#EFE9D8', .5), controlador=EPOXY, memoria=EPOXY,
   regulador=EPOXY, cristal=STEEL, pasivo=mat('ceramic', '#C8B48A', .5), separador=BRASS, tornillo=STEEL, pata=mat('rubber', '#2A2B2E', .85))
 M['conector_placa'] = M['conector_usb']
@@ -100,7 +100,15 @@ def grp(n, keys):   # receiver collection for light linking: a card that only on
     for o in parts:
         if o.name.startswith(keys): g.objects.link(o)
     return g
-CAPS, KNOB = grp('caps', ('tecla',)), grp('knob', ('perilla', 'punto'))
+CAPS, KNOB, PWR = grp('caps', tuple('tecla_%d' % i for i in range(10))), grp('knob', ('perilla', 'punto')), grp('power', ('tecla_encendido',))
+# the knob must not mirror the orange power key (it read as a glowing core in the knurl): hide that key from glossy rays only
+for o in parts:
+    if o.name == 'tecla_encendido': o.visible_glossy = False
+# knob: glossy top (35 GU target), rougher knurled side, switched by the surface normal
+km = M['perilla']; kt = km.node_tree; kb = kt.nodes['Principled BSDF']
+gn = kt.nodes.new('ShaderNodeNewGeometry'); sz = kt.nodes.new('ShaderNodeSeparateXYZ'); mr = kt.nodes.new('ShaderNodeMapRange')
+mr.inputs['From Min'].default_value = .55; mr.inputs['From Max'].default_value = .85; mr.inputs['To Min'].default_value = E('KSIDE', .42); mr.inputs['To Max'].default_value = .07
+kt.links.new(gn.outputs['Normal'], sz.inputs[0]); kt.links.new(sz.outputs['Z'], mr.inputs['Value']); kt.links.new(mr.outputs['Result'], kb.inputs['Roughness'])
 def soft(loc, sx, sy, p, col='#FFFFFF', only=False, look=T, spread=None):
     l = bpy.data.lights.new('l', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]
     if spread: l.spread = math.radians(spread)
@@ -114,14 +122,19 @@ soft((-.40, .10, .26), .55, .40, E('KEY', 2.0), '#FFF9F2')
 # FILL: weak and broad from camera-right, low, keeps the front wall and the shadow side readable
 soft((.34, -.36, .10), .50, .50, E('FILL', .26), '#EEF2FF')
 # RIM: thin strip behind-right, product only, draws the back and right top edges against the cove
-soft((.22, .24, .045), .40, .025, E('RIM', 2.5), '#FFFFFF', only=True, look=(0, 0, .016))
+RIMC = bpy.data.collections.new('rimset')   # everything but the power key: the rim mirrored as a blown hotspot on its top
+for o in parts:
+    if o.name != 'tecla_encendido': RIMC.objects.link(o)
+soft((.22, .24, .045), .40, .025, E('RIM', 2.5), '#FFFFFF', only=RIMC, look=(0, 0, .016))
 # TOP: a weak overhead box so the top face stays the lightest plane (top > left wall > front wall)
 soft((0, -.02, .42), .40, .25, E('TOP', .22), '#FFFFFF')
 # REFLECTOR softbox: placed on the mirror direction of the camera off a flat key top, so its hard-edged rectangle shows in caps and knob
 # (two cards on that line: a broad one only the keycaps see, a thin strip only the knob sees, so the knob top keeps its black and its dot)
 MIR = T+Vector((.155, .255, .173)).normalized()*.30
 soft(MIR, E('BW', .30), E('BH', .05), E('BOX', .016), '#FFFFFF', only=CAPS, spread=40)
-soft(MIR+Vector((0, 0, E('KZ', 0))), .30, E('KH', .006), E('KBOX', .008), '#FFFFFF', only=KNOB, spread=40)
+KT = Vector((.0245, .0125, .032)); kd = KT-Vector(CAM); kd.z = -kd.z   # knob top centre (from parts.json) and its mirror ray
+soft(KT+kd.normalized()*.30+Vector((0, 0, E('KZ', .006))), .30, E('KH', .006), E('KBOX', .0025), '#FFFFFF', only=KNOB, look=KT, spread=40)
+soft(MIR, E('BW', .30), E('BH', .05), E('PBOX', .02), '#FFFFFF', only=PWR, spread=40)   # power key: its own, dimmer card so the hotspot holds colour
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(os.environ.get('EXPO', .4))
