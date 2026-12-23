@@ -41,8 +41,8 @@ def mat(kind, col):
     elif kind == 'Silicone': r, spec = .45, .35
     elif kind == 'PA12': r, spec = .55, .35; bump(3000, .15, .0001)   # SLS: fine matte grain
     elif kind == 'Moulded pulp': r, spec = .95, .1; bump(420, .5, .0005, 8)
-    elif kind.startswith('Greyboard'): r, spec = .6, .3; bump(2400, .08, .0002)
-    elif kind == 'UV varnish': r, coat = .2, .6
+    elif kind.startswith('Greyboard'): r, spec = (.95, 0) if SHOT == 'hero' else (.6, .3); bump(2400, .08, .0002)   # hero: the lid top faces the sweep, keep it black
+    elif kind == 'UV varnish': r, coat, spec = (.9, 0, 0) if SHOT == 'hero' else (.2, .6, .4)
     elif kind == 'clay': r, spec = .6, .3
     elif kind == 'cove': r, spec = .9, .2
     else: r = .5
