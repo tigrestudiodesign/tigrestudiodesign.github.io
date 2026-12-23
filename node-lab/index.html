@@ -473,6 +473,52 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 .next:hover{border-color:var(--hot)}.next:hover b{color:var(--hot-ink)}
 @media(max-width:800px){.next{grid-template-columns:1fr}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* WHAT THIS PROVES strip */
+.proves{padding:clamp(28px,4vw,56px) 0 clamp(10px,2vw,24px)}
+.prh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:end;margin-bottom:18px}
+.prh h2{font-size:clamp(34px,4.4vw,64px)}
+.prh p{font-size:clamp(15px,1.15vw,18px);color:var(--muted);max-width:64ch;margin:10px 0 0}.prh p b{color:var(--ink)}
+.prg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-color:var(--ground)}
+.prg a{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--ground) 88%,transparent);border-right:1px solid var(--line);transition:background .25s}
+.prg a:last-child{border-right:0}
+.prg a:hover,.prg a:focus-visible{background:color-mix(in srgb,var(--hot) 9%,var(--ground))}
+.prg b{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--hot-ink)}
+.prg h3{font-size:clamp(22px,1.9vw,30px)}
+.prg p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}.prg p strong{color:var(--ink);font-weight:600}
+.prg .art{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font:700 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.prg a:hover .art{color:var(--hot-ink)}
+@media(max-width:1000px){.prg{grid-template-columns:repeat(2,minmax(0,1fr))}.prg a:nth-child(2){border-right:0}.prg a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:800px){.prh{grid-template-columns:1fr;gap:4px}}
+@media(max-width:520px){.prg{grid-template-columns:1fr}.prg a{border-right:0;border-bottom:1px solid var(--line)}.prg a:last-child{border-bottom:0}}
+/* CMF spec table */
+.cmfk{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin-bottom:18px}
+.cmfk span{flex:1 1 0;min-width:0;height:54px;position:relative}
+.cmfk span i{position:absolute;left:6px;bottom:5px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;font-style:normal;color:#0B0B0C;background:#F2EEE6cc;padding:2px 4px}
+.cmfk span.k{flex:0 0 auto;width:clamp(90px,12vw,160px);background:#121416}
+.cmfk span.k i{background:#0B0B0Ccc;color:#F2EEE6}
+.cmfr{border-left:3px solid var(--hot);padding:12px 16px;background:var(--card);margin-bottom:22px;font-size:clamp(15px,1.15vw,18px);line-height:1.45}
+.cmfr b.mono{display:block;color:var(--hot-ink);margin-bottom:4px}
+.cmft{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmft th{white-space:normal;vertical-align:bottom}
+.cmft td{white-space:normal;vertical-align:top;line-height:1.4;padding:12px 8px}
+.cmft tr{cursor:default}.cmft tbody tr:hover td{background:none}
+.cmft td.nm{font:400 19px/1 var(--disp);text-transform:uppercase;white-space:nowrap}.cmft td.nm small{display:block;font:700 10px/1.4 var(--mono);letter-spacing:.1em;color:var(--hot-ink);margin-bottom:4px}
+.cmft .tg{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--hot-ink);border:1px solid currentColor;padding:2px 4px;margin-right:4px;vertical-align:1px}
+.cmft .sw{display:flex;flex-direction:column;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
+.cmft .sw span{display:flex;align-items:center;gap:6px}
+.cmft .sw i{width:22px;height:22px;flex:none;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.cmft td.why2{color:var(--muted);min-width:24ch}
+.cmfn{margin-top:14px}
+@media(max-width:900px){
+ .cmft thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .cmft,.cmft tbody,.cmft tr,.cmft td{display:block;width:100%}
+ .cmft tr{border:1px solid var(--line);background:var(--card);margin-bottom:12px;padding:6px 12px}
+ .cmft td{border-bottom:1px dashed var(--line);padding:9px 0}.cmft td:last-child{border-bottom:0}
+ .cmft td[data-k]::before{content:attr(data-k);display:block;font:700 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+ .cmft .sw{flex-direction:row;flex-wrap:wrap;gap:12px}
+ .cmfk span.k{width:56px}
+ .cmfk span i{display:none}
+}
 </style>
 <meta name="tl-mood" content="../img/mood/loop/nodes.mp4|Signals between nodes.|Mood · node graph||../img/mood/nodes.webp">
 </head>
@@ -524,6 +570,18 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div class="cmpbox" id="cmpBox" hidden></div>
   <div class="bl"><span class="big" id="pName">Ti Voronoi</span><span class="mono muted" id="pHint">Drag · zoom · ← → switch joints</span></div>
   <i class="load" id="pBar"></i>
+ </div>
+</section>
+
+<section id="proves" class="proves" aria-labelledby="h-proves">
+ <div class="wrap">
+  <div class="prh"><p class="mono hot">For a product team</p><div><h2 id="h-proves">What this proves</h2><p>Choosing <b>material, process and finish</b> for a consumer part that carries a person, and showing the numbers behind the choice. Each claim points to the thing on this page that backs it.</p></div></div>
+  <div class="prg">
+   <a href="#cmf"><b>01</b><h3>Material + process range</h3><p><strong>9 materials, 10 processes:</strong> casting, brazing, TIG, laser cutting, metal printing, carbon moulding, CNC wood.</p><span class="art">Artefact · CMF spec table ↓</span></a>
+   <a href="#trade"><b>02</b><h3>Strength vs weight calls</h3><p><strong>30 Karamba3D analyses</strong> (10 joints × 3 loads), ranked by stiffness per gram, not by looks.</p><span class="art">Artefact · scatter + leaderboard ↓</span></a>
+   <a href="#method"><b>03</b><h3>Fast parametric variants</h3><p><strong>One Grasshopper file, ten settings.</strong> Tubes, supports and loads never change, so only the joint is compared.</p><span class="art">Artefact · ten recipes + CSV ↓</span></a>
+   <a href="#shell"><b>04</b><h3>Honest about limits</h3><p>Quick beam model <strong>cross-checked with shell meshes</strong> on 3 joints. A design study, not a certified frame test: no physical samples shown.</p><span class="art">Artefact · shell check ↓</span></a>
+  </div>
  </div>
 </section>
 
@@ -608,6 +666,41 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
     </div>
    </div>
   </div>
+ </div>
+</section>
+
+<section id="cmf" class="band" aria-labelledby="h-cmf">
+ <div class="wrap">
+  <div class="sh"><p class="num">04B / CMF</p><div><h2 id="h-cmf" class="rv">Colour, material, finish</h2><p class="lead rv">Each joint's material and process come from the study. The <b>finish targets</b> are my proposal for building it, and each one has a job beyond looks.</p></div></div>
+  <div class="cmfk rv" role="img" aria-label="Node colours of the ten joints, sampled from the renders, plus the gloss black seat tube that stays constant">
+<span style="background:#A5A5A7" title="V01 Cromo Lug #A5A5A7"><i>V01</i></span>
+<span style="background:#DE6948" title="V02 Fillet Fat #DE6948"><i>V02</i></span>
+<span style="background:#C2C4C6" title="V03 Alu Gusset #C2C4C6"><i>V03</i></span>
+<span style="background:#AAA8A7" title="V04 Ti Tree #AAA8A7"><i>V04</i></span>
+<span style="background:#757371" title="V05 Ti Voronoi #757371"><i>V05</i></span>
+<span style="background:#AE8557" title="V06 Bamboo Hemp #AE8557"><i>V06</i></span>
+<span style="background:#C9CAC9" title="V07 Bamboo Spider #C9CAC9"><i>V07</i></span>
+<span style="background:#C3B099" title="V08 Ash Block #C3B099"><i>V08</i></span>
+<span style="background:#45474B" title="V09 Carbon Mono #45474B"><i>V09</i></span>
+<span style="background:#C9CBCD" title="V10 Hex Origami #C9CBCD"><i>V10</i></span>
+<span class="k" title="Seat tube #121416"><i>Constant</i></span></div>
+  <p class="cmfr rv"><b class="mono">Colourway logic</b>The node always shows its <b>raw process finish</b> (metal, braze, print, wood, weave), so you can name the process from the surface alone. Colour lives on the tubes. The gloss-black seat tube <span class="mono">#121416</span> repeats across most renders, so your eye compares only the joint. One exception: V02, painted because a fillet is meant to disappear.</p>
+  <div class="rv"><table class="cmft">
+   <thead><tr><th scope="col">Joint</th><th scope="col">Material</th><th scope="col">Process</th><th scope="col">Finish · target</th><th scope="col">Colour · from render</th><th scope="col">Why</th></tr></thead>
+   <tbody>
+    <tr><td class="nm"><small>V01</small>Cromo Lug</td><td data-k="Material">Lug: 4130 steel (cast)<br>Tubes: 4130 steel</td><td data-k="Process">Investment-cast lug + silver braze</td><td data-k="Finish · target"><span class="tg">Target</span>Lug: satin clear powder, 25–35 GU @60°<br>Tubes: gloss enamel, ≥85 GU @60°</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#A5A5A7"></i>Lug #A5A5A7</span><span><i style="background:#175B43"></i>Tube #175B43</span></div></td><td class="why2" data-k="Why">The lug stays bare-looking so the braze line, the craft, is the product. Paint must be easy to touch up, because a torch repair is the point of this joint.</td></tr>
+    <tr><td class="nm"><small>V02</small>Fillet Fat</td><td data-k="Material">Fillet: bronze braze<br>Tubes: oversize 4130</td><td data-k="Process">Hand-built bronze fillet, sanded smooth</td><td data-k="Finish · target"><span class="tg">Target</span>Fillet blended to Ra ≤1.6 µm before primer; whole frame gloss paint ≥85 GU</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#DE6948"></i>Frame #DE6948</span></div></td><td class="why2" data-k="Why">The one node painted over: a sanded fillet is meant to vanish into one surface. High gloss shows every ripple, so the finish doubles as the quality check.</td></tr>
+    <tr><td class="nm"><small>V03</small>Alu Gusset</td><td data-k="Material">Node + tubes: 7005 aluminium</td><td data-k="Process">TIG weld + laser-cut 4 mm gusset, T6 heat treat</td><td data-k="Finish · target"><span class="tg">Target</span>Bead-blast + clear anodise, 10–15 µm film, 10–20 GU matte</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#C2C4C6"></i>Gusset #C2C4C6</span><span><i style="background:#121416"></i>Seat tube #121416</span></div></td><td class="why2" data-k="Why">Anodise protects the 7005 without hiding the laser-cut holes; matte hides weld-bead variation. Weld zones can anodise darker, so a test coupon comes first.</td></tr>
+    <tr><td class="nm"><small>V04</small>Ti Tree</td><td data-k="Material">Node: Ti-6Al-4V (printed)<br>Tubes: Ti-3Al-2.5V</td><td data-k="Process">Laser powder-bed fusion, bonded sleeves</td><td data-k="Finish · target"><span class="tg">Target</span>Raw titanium; twigs bead-blasted to Ra ≤6 µm (as-printed is rougher)</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#AAA8A7"></i>Node #AAA8A7</span></div></td><td class="why2" data-k="Why">Its peak stress (84%) sits in a twig. A rough printed skin is where fatigue cracks start, so here the finish is part of the strength, not decoration.</td></tr>
+    <tr><td class="nm"><small>V05</small>Ti Voronoi</td><td data-k="Material">Node: Ti-6Al-4V lattice<br>Tubes: Ti-3Al-2.5V</td><td data-k="Process">LPBF lattice, 3.2 mm struts, HIP treated</td><td data-k="Finish · target"><span class="tg">Target</span>HIP, then chemical etch to Ra ≤6 µm on struts; raw titanium colour</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#757371"></i>Node #757371</span></div></td><td class="why2" data-k="Why">Blast media can't reach inside the cells, so etching is the only way to smooth them. The finish sets a design rule: no closed cells that trap powder or acid.</td></tr>
+    <tr><td class="nm"><small>V06</small>Bamboo Hemp</td><td data-k="Material">Wrap: hemp tow + bio-epoxy<br>Tubes: bamboo culms</td><td data-k="Process">Mitred culms, hand-wound hemp tow</td><td data-k="Finish · target"><span class="tg">Target</span>UV-stable satin clear, 20–35 GU; wind pattern left visible</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#AE8557"></i>Wrap #AE8557</span><span><i style="background:#CAB18C"></i>Culm #CAB18C</span></div></td><td class="why2" data-k="Why">Natural fibre and bio-epoxy yellow in sunlight, so the clear is functional. Satin, not gloss, so the hand-wound texture reads as craft rather than flaw.</td></tr>
+    <tr><td class="nm"><small>V07</small>Bamboo Spider</td><td data-k="Material">Node: AlSi10Mg (printed)<br>Tubes: bamboo</td><td data-k="Process">LPBF two-layer web, culms bonded into sleeves</td><td data-k="Finish · target"><span class="tg">Target</span>White powder coat, 60–70 GU, fine texture</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#C9CAC9"></i>Node #C9CAC9</span><span><i style="background:#C2A674"></i>Culm #C2A674</span></div></td><td class="why2" data-k="Why">White splits the made part from the grown tube at a glance. Powder coat covers the as-printed surface; the fine texture hides layer lines.</td></tr>
+    <tr><td class="nm"><small>V08</small>Ash Block</td><td data-k="Material">Node + tubes: 13-ply ash laminate</td><td data-k="Process">5-axis CNC, epoxy-bonded bores</td><td data-k="Finish · target"><span class="tg">Target</span>Hard-wax oil, ≤10 GU matte, open grain; bores masked</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#C3B099"></i>Node #C3B099</span></div></td><td class="why2" data-k="Why">Warm to touch and re-oiled at home. Bores are masked so oil never reaches the epoxy bond line.</td></tr>
+    <tr><td class="nm"><small>V09</small>Carbon Mono</td><td data-k="Material">Node + tubes: carbon prepreg (quasi-iso)</td><td data-k="Process">Bladder-moulded, 1.6 mm wall</td><td data-k="Finish · target"><span class="tg">Target</span>Cosmetic 2×2 twill outer ply under gloss clear, ≥85 GU</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#45474B"></i>Node #45474B</span></div></td><td class="why2" data-k="Why">The race-bike benchmark look. The clear coat is an inspection window: dry spots and wrinkles in the layup show before the frame ships.</td></tr>
+    <tr><td class="nm"><small>V10</small>Hex Origami</td><td data-k="Material">Node + tubes: 304 stainless, 2 mm sheet</td><td data-k="Process">Fibre-laser cut, press-folded, spot welded</td><td data-k="Finish · target"><span class="tg">Target</span>Electropolish after welding, Ra ≤0.4 µm, bright</td><td data-k="Colour · from render"><div class="sw"><span><i style="background:#C9CBCD"></i>Plate #C9CBCD</span></div></td><td class="why2" data-k="Why">Stainless needs no paint. One electropolish step clears heat tint at the spot welds and deburrs every laser-cut hex edge.</td></tr>
+   </tbody>
+  </table></div>
+  <p class="mono muted cmfn">Material and process: from the study data (Results CSV below). Finish values are TARGETS, not measurements: gloss in GU at 60°, roughness as Ra. None has been applied or measured. Hexes sampled from the renders above.</p>
  </div>
 </section>
 
@@ -999,7 +1092,7 @@ const mini=(()=>{const el=$('mini'),mc=$('mcv');let mr=null,ms,mcam,holder,code=
   const j=J.find(x=>x.code===c);$('mName').textContent=j.code+' '+j.name};
  const show=v=>{on=v&&scrollY>200&&scrollY<D.documentElement.scrollHeight-innerHeight*1.6;el.classList.toggle('on',on);if(on){init();if(code&&!holder.children.length)set(code)}};
  addEventListener('scroll',()=>{if(!vis)show(true)},{passive:true});
- const secs=[['why','Why'],['loads','Load it'],['trade','Trade-off'],['ten','The ten'],['shell','Shell check'],['method','Method'],['takeaways','So what?']];
+ const secs=[['why','Why'],['loads','Load it'],['trade','Trade-off'],['ten','The ten'],['cmf','CMF'],['shell','Shell check'],['method','Method'],['takeaways','So what?']];
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=secs.find(x=>x[0]===e.target.id);if(s)$('mSec').textContent=s[1]}}),{rootMargin:'-45% 0px -45% 0px'});secs.forEach(s=>{const n=$(s[0]);if(n)so.observe(n)});
  $('hitb')&&$('hitb').addEventListener('click',()=>{kick=1;el.classList.remove('kick');void el.offsetWidth;el.classList.add('kick')});
  let t=0;const loop=()=>{requestAnimationFrame(loop);if(!on||!mr)return;t+=.016;holder.rotation.y=scrollY*.0035+(RM?0:t*.15);holder.rotation.x=Math.sin(scrollY*.0012)*.18;if(kick>0){holder.position.y=-Math.sin(kick*Math.PI)*.02;kick=Math.max(0,kick-.05)}mr.setSize(mc.clientWidth,mc.clientHeight,false);mcam.aspect=mc.clientWidth/mc.clientHeight;mcam.updateProjectionMatrix();mr.render(ms,mcam)};loop();
