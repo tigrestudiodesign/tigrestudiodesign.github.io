@@ -206,6 +206,55 @@ details.origin summary{cursor:pointer;list-style:none;font:700 12px/1.4 var(--mo
 .xpl .xn.l{flex-direction:row-reverse;transform:translate(calc(-100% + 16px),-50%)}
 @media(max-width:700px){.xpl .xn b{width:24px;height:24px;font-size:12px;border-width:1.5px}.xpl .xn span{display:none}.xpl .xn,.xpl .xn.l{transform:translate(-12px,-50%);left:var(--mx);top:var(--my)}}
 details.origin .split{margin-top:16px}
+/* case in 60 seconds + what this proves */
+.case{padding:clamp(40px,5vw,72px) 0 clamp(50px,6vw,90px);border-top:1px solid var(--line);background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:32px 32px}
+.case-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:18px}
+.case-h h2{font-size:clamp(30px,3.4vw,48px)}
+.case-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.case-g div{background:var(--ground);padding:18px 18px 20px}
+.case-g .mono{color:var(--hot-ink);display:block;margin-bottom:8px}
+.case-g p{font-size:15px;line-height:1.45}
+.case-g p b{font-weight:600}
+.proves{margin-top:26px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 24px;align-items:start}
+.proves>p.mono{color:var(--hot-ink);padding-top:4px}
+.proves ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.proves li{border-top:2px solid var(--hot);padding-top:10px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.proves li b{display:block;color:var(--ink);font:400 22px/1 var(--disp);text-transform:uppercase;margin-bottom:6px}
+.proves li a{color:var(--hot-ink);font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-decoration:none;display:block;width:max-content;margin-top:8px}
+@media(max-width:1000px){.case-g{grid-template-columns:repeat(2,minmax(0,1fr))}.proves{grid-template-columns:1fr}.proves ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.case-g div{padding:14px 12px 16px}.case-g p{font-size:14px}.proves ul{grid-template-columns:1fr;gap:10px}.proves li b{font-size:19px;display:inline;margin-right:6px}}
+/* cmf per-part spec */
+.spec{margin-top:clamp(40px,5vw,64px)}
+.spec-h{font-size:clamp(28px,2.8vw,42px)}
+.spec .logic{margin-top:12px;max-width:80ch;font-size:16px}
+.spec .logic b{color:var(--hot-ink);font:700 11px/1 var(--mono);letter-spacing:.1em;margin-right:8px}
+.sp-head,.sp-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,1.6fr);gap:16px}
+.sp-head{margin-top:20px;border-top:2px solid currentColor;padding:10px 0 8px;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent)}
+.sp-head span{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sp-row{border-bottom:1px solid var(--line);position:relative}
+.sp-row>summary{list-style:none;position:absolute;left:0;top:14px;width:15%;pointer-events:none}
+.sp-row>summary::-webkit-details-marker{display:none}
+.sp-row>summary b{font:700 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;display:block}
+.sp-row>summary b small{display:block;font-weight:500;font-size:10px;color:var(--muted);text-transform:none;margin-top:3px}
+.sp-row>summary span{display:none}
+.sp-body{padding:14px 0;font-size:14px;line-height:1.45}
+.sp-body>div:first-child{grid-column-start:2}
+.sp-body small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.sp-body .why{color:var(--muted)}
+.sp-body .tg{font:700 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--hot-ink);border:1px solid var(--hot-ink);padding:2px 4px;margin-right:6px;vertical-align:1px}
+.sw{display:grid;gap:6px}
+.sw p{display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 10.5px/1.2 var(--mono);letter-spacing:.04em}
+.sw i{width:20px;height:20px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.sw p span{color:var(--muted)}
+.sp-l{display:none}
+@media(max-width:900px){.sp-head{display:none}
+ .sp-row>summary{position:static;width:auto;pointer-events:auto;cursor:pointer;padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+ .sp-row>summary span{display:inline;font:500 11px/1.3 var(--mono);color:var(--muted);text-align:right}
+ .sp-row>summary::after{content:'+';font:700 14px/1 var(--mono);color:var(--hot-ink);flex:none}
+ .sp-row[open]>summary::after{content:'–'}
+ .sp-body{grid-template-columns:1fr;padding-top:0;gap:12px}.sp-body>div:first-child{grid-column-start:auto}
+ .sp-l{display:block;font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .sw{display:flex;flex-wrap:wrap;gap:6px 14px}.sw .sp-l{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -231,6 +280,24 @@ details.origin .split{margin-top:16px}
  </div>
  <figure class="heroimg"><img src="img/v2_hero_signal.webp" width="2000" height="1400" alt="VUELTA 02 in the Signal colourway: an ink bent-steel frame holding two open orange braided coils, tight in the middle and opening towards the frame, lashed to the tubes" fetchpriority="high"><figcaption class="mono">SIGNAL · RENDERED FROM THE MODEL</figcaption></figure>
 </section>
+
+<section class="case" aria-labelledby="case-h"><div class="wrap">
+ <div class="case-h"><h2 id="case-h">THE CASE IN 60 SECONDS</h2><p class="mono muted">FOOTWEAR PATTERN SKILLS → A LOUNGE CHAIR</p></div>
+ <div class="case-g">
+  <div><span class="mono">WHO</span><p>Small living rooms and studios that want a lounge chair <b>without a block of foam</b>.</p></div>
+  <div><span class="mono">PROBLEM</span><p>Upholstery is <b>glued and stapled</b>: hard to repair, and it hides the structure.</p></div>
+  <div><span class="mono">DECISION</span><p>Remove everything but the braid. <b>One sewn coil per opening</b>, spaced by a seated-body estimate, lashed to a bent steel frame. Version 01's felt panels went.</p></div>
+  <div><span class="mono">RESULT</span><p>A model, Cycles renders in 3 colourways, <b>1:1 DXF coil templates</b>, a part and process table. <b>Not built:</b> seams, sag and frame are untested (see 06).</p></div>
+ </div>
+ <div class="proves"><p class="mono">WHAT THIS PROVES</p>
+  <ul>
+   <li><b>Computational form</b>Python + Rhino turn a pressure estimate into coil spacing, 258 tack positions and lash points.<a href="#coil">02 COIL →</a></li>
+   <li><b>Pattern engineering</b>Footwear pattern thinking moved to furniture: full-size templates on DXF layers, ready for Rhino and Jevero.<a href="#patterns">04 PATTERN →</a></li>
+   <li><b>Design for making</b>Four parts, no glue: process at 50 and 1,000 units, tolerances, repairable with a knife and a cord.<a href="#make">03 MAKE →</a></li>
+   <li><b>CMF + honesty</b>A colourway rule per part with finish targets, and a list of what must be tested before a prototype.<a href="#cmf">05 CMF →</a></li>
+  </ul>
+ </div>
+</div></section>
 
 <section id="idea" class="band"><div class="wrap">
  <div class="sh"><p class="num">01 · Idea</p><div><h2>THE BRAID IS THE CHAIR</h2>
@@ -293,6 +360,47 @@ details.origin .split{margin-top:16px}
   <figure class="cwimg"><img id="cwimg" src="img/v2_hero_signal.webp" width="2000" height="1400" alt="VUELTA 02 in the selected colourway" loading="lazy"></figure>
   <div><div class="chips"><button class="chip" data-cw="0" aria-pressed="true">SIGNAL</button><button class="chip" data-cw="1" aria-pressed="false">CAÑA</button><button class="chip" data-cw="2" aria-pressed="false">PAPEL</button></div><p class="mono muted tagline" id="cwcap">Ink frame, orange braid</p><ul class="cmfl" data-cwp="0" ><li><i style="background:#0E0E10"></i><b>Frame</b><span class="mono muted">#0E0E10 · L*4 a*0 b*-1 · Powder coat, 30 GU (target)</span></li><li><i style="background:#FF5A1F"></i><b>Braid 3 + 5</b><span class="mono muted">#FF5A1F · L*60 a*60 b*63 · Recycled PET cord</span></li><li><i style="background:#FF5A1F"></i><b>Tacks + lashing</b><span class="mono muted">#FF5A1F · L*60 a*60 b*63 · Ø3 braided cord</span></li></ul><ul class="cmfl" data-cwp="1" hidden><li><i style="background:#5A2E1C"></i><b>Frame</b><span class="mono muted">#5A2E1C · L*24 a*18 b*20 · Powder coat, 30 GU (target)</span></li><li><i style="background:#141312"></i><b>Braid 3</b><span class="mono muted">#141312 · L*6 a*0 b*1 · Black cord</span></li><li><i style="background:#D9C49A"></i><b>Braid 5</b><span class="mono muted">#D9C49A · L*80 a*1 b*24 · Natural cord</span></li><li><i style="background:#141312"></i><b>Tacks + lashing</b><span class="mono muted">#141312 · L*6 a*0 b*1 · Ø3 braided cord</span></li></ul><ul class="cmfl" data-cwp="2" hidden><li><i style="background:#EDE8DF"></i><b>Frame</b><span class="mono muted">#EDE8DF · L*92 a*0 b*5 · Powder coat, 30 GU (target)</span></li><li><i style="background:#121214"></i><b>Braid 3 + 5</b><span class="mono muted">#121214 · L*6 a*0 b*-1 · Recycled PET cord</span></li><li><i style="background:#121214"></i><b>Tacks + lashing</b><span class="mono muted">#121214 · L*6 a*0 b*-1 · Ø3 braided cord</span></li></ul></div>
  </div>
+ <div class="spec" id="cmf-spec">
+  <h3 class="spec-h">PER-PART SPEC · ALL THREE COLOURWAYS</h3>
+  <p class="logic"><b>COLOURWAY LOGIC</b>The frame is the neutral line and the braid carries the colour; tacks and lashing always match the inner 3-strand braid, so a joint never adds a third colour.</p>
+  <div class="sp-head" aria-hidden="true"><span>Part</span><span>Material · process</span><span>Finish target</span><span>Signal · Caña · Papel</span><span>Why</span></div>
+  <details class="sp-row" open><summary><b>Frame<small>side loops + cross tubes · #1 #2</small></b><span>30 GU satin</span></summary>
+   <div class="sp-body">
+    <div><span class="sp-l">Material · process</span>Steel tube Ø22 × 1.5, mandrel bent R66, welded<small>Powder coated after welding</small></div>
+    <div><span class="sp-l">Finish target</span><span class="tg">TARGET</span>Satin powder coat, 30 ± 5 GU at 60°<small>Colour ΔE ≤ 1.5 to the hex</small></div>
+    <div class="sw"><span class="sp-l" style="grid-column:1/-1">Colour</span><p><i style="background:#0E0E10"></i>#0E0E10 <span>ink</span></p><p><i style="background:#5A2E1C"></i>#5A2E1C <span>oxide</span></p><p><i style="background:#EDE8DF"></i>#EDE8DF <span>paper</span></p></div>
+    <div class="why"><span class="sp-l">Why</span>The frame should read as one drawn line behind the coil. Satin, not gloss, so the bent tube shows its shape without hot highlights competing with the braid.</div>
+   </div></details>
+  <details class="sp-row" open><summary><b>Braid 3-strand<small>16 mm · loaded centre · #3</small></b><span>Matte cord · ΔE ≤ 2</span></summary>
+   <div class="sp-body">
+    <div><span class="sp-l">Material · process</span>Cord, 3-strand braid 16 mm, 11.1 m · recycled PET in Signal and Papel<small>Sewn braid to braid on the 1:1 template</small></div>
+    <div><span class="sp-l">Finish target</span><span class="tg">TARGET</span>Matte yarn, no sheen; colour ΔE ≤ 2 between batches<small>Caña: black, as caña flecha's dark strand</small></div>
+    <div class="sw"><span class="sp-l" style="grid-column:1/-1">Colour</span><p><i style="background:#FF5A1F"></i>#FF5A1F <span>orange</span></p><p><i style="background:#141312"></i>#141312 <span>black</span></p><p><i style="background:#121214"></i>#121214 <span>ink</span></p></div>
+    <div class="why"><span class="sp-l">Why</span>The tight centre is where you sit, so it carries the strongest colour. In Caña it is the dark core, so the eye finds the seat first.</div>
+   </div></details>
+  <details class="sp-row" open><summary><b>Braid 5-strand<small>27 mm · open outer turns · #3</small></b><span>Matte cord · ΔE ≤ 2</span></summary>
+   <div class="sp-body">
+    <div><span class="sp-l">Material · process</span>Cord, 5-strand braid 27 mm, 5.2 m · recycled PET in Signal and Papel<small>Spliced once to the 3-strand, sewn on the template</small></div>
+    <div><span class="sp-l">Finish target</span><span class="tg">TARGET</span>Matte yarn, same as the 3-strand; colour ΔE ≤ 2<small>Caña: natural, as caña flecha's pale strand</small></div>
+    <div class="sw"><span class="sp-l" style="grid-column:1/-1">Colour</span><p><i style="background:#FF5A1F"></i>#FF5A1F <span>orange</span></p><p><i style="background:#D9C49A"></i>#D9C49A <span>natural</span></p><p><i style="background:#121214"></i>#121214 <span>ink</span></p></div>
+    <div class="why"><span class="sp-l">Why</span>Colour by braid width: the only colourway that splits the two braids is Caña, so the splice point becomes visible instead of hidden. No Zenú pinta is used.</div>
+   </div></details>
+  <details class="sp-row" open><summary><b>Tacks<small>258 sewn tacks · #3</small></b><span>Matches inner braid</span></summary>
+   <div class="sp-body">
+    <div><span class="sp-l">Material · process</span>Short sewn tacks every 46 mm across open turns<small>Sewn at the template marks</small></div>
+    <div><span class="sp-l">Finish target</span><span class="tg">TARGET</span>Matte, colour matched to the 3-strand, ΔE ≤ 2</div>
+    <div class="sw"><span class="sp-l" style="grid-column:1/-1">Colour</span><p><i style="background:#FF5A1F"></i>#FF5A1F <span>orange</span></p><p><i style="background:#141312"></i>#141312 <span>black</span></p><p><i style="background:#121214"></i>#121214 <span>ink</span></p></div>
+    <div class="why"><span class="sp-l">Why</span>From above the tacks draw radial lines between the turns; matched to the core they read as part of the coil, not as stitching on top.</div>
+   </div></details>
+  <details class="sp-row" open><summary><b>Lashing<small>Ø3 braided cord · #4</small></b><span>Matches inner braid</span></summary>
+   <div class="sp-body">
+    <div><span class="sp-l">Material · process</span>Ø3 braided cord, hand whipped every 40 ± 5 mm, knotted<small>Replaceable without tools</small></div>
+    <div><span class="sp-l">Finish target</span><span class="tg">TARGET</span>Matte cord, colour ΔE ≤ 2 to the 3-strand<small>Wear on powder coat untested (see 06)</small></div>
+    <div class="sw"><span class="sp-l" style="grid-column:1/-1">Colour</span><p><i style="background:#FF5A1F"></i>#FF5A1F <span>orange</span></p><p><i style="background:#141312"></i>#141312 <span>black</span></p><p><i style="background:#121214"></i>#121214 <span>ink</span></p></div>
+    <div class="why"><span class="sp-l">Why</span>The lashing is the joint you cut to take the chair apart, so it stays the braid's colour and wraps the frame like a continuation of the coil.</div>
+   </div></details>
+  <p class="mono muted cmf-note">ALL GLOSS AND ΔE VALUES ARE DESIGN TARGETS, NOT MEASUREMENTS · HEXES ARE THE RENDER COLOURS · A BUILT CAÑA VERSION WOULD USE REAL CAÑA FLECHA BRAID FROM TUCHÍN (SEE ORIGIN)</p>
+ </div>
 </div></section>
 
 <section id="test" class="band"><div class="wrap">
@@ -339,6 +447,7 @@ D.querySelectorAll('[data-cw]').forEach(b=>b.addEventListener('click',()=>{const
  D.querySelectorAll('[data-cw]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
  D.querySelectorAll('[data-cwp]').forEach(p=>p.hidden=+p.dataset.cwp!==i);
  const im=D.getElementById('cwimg');im.style.opacity=.2;const n=new Image();n.onload=()=>{im.src=IM[i];im.style.opacity=1};n.src=IM[i];D.getElementById('cwcap').textContent=CAP[i]}));
+const mq=matchMedia('(max-width:900px)'),spec=()=>D.querySelectorAll('.sp-row').forEach(d=>d.open=!mq.matches);spec();mq.addEventListener('change',spec);
 })();
 </script>
 <script src="../system/motion.js" data-auto="full"></script>
