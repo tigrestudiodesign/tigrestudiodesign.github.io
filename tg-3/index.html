@@ -161,6 +161,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 .herofig.has60 figcaption{border-bottom:0}
 .hero{padding-top:clamp(40px,4.5vw,64px)}.hero .facts{margin-top:28px}.herofig.has60{margin-top:20px}
 @media(max-width:900px){.cs60{grid-template-columns:minmax(0,1fr)}.cs60>div{padding:13px 15px 14px;gap:5px}.cs60 p{font-size:14px}}
+.hg{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "h" "f" "c" "d"}
+.hg>.facts{grid-area:d}
+.hg>.hg-k{grid-area:k}.hg>h1{grid-area:h}.hg>.cap{grid-area:c}.hg>.herofig{grid-area:f;margin-top:22px}
+.hg .herofig img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+.hg .herofig figcaption{border-bottom:1px solid var(--line)}
+.hero .cs60{border-top:1px solid var(--line);margin-top:28px}
+@media(min-width:1000px){.hg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(32px,3.4vw,56px);grid-template-areas:"k f" "h f" "c f" "d f";grid-template-rows:auto auto auto 1fr;align-items:start}
+ .hg>h1{font-size:clamp(72px,7.4vw,124px)}.hg>.herofig{margin-top:0;align-self:start}.hg>.facts{grid-template-columns:repeat(2,minmax(0,1fr));align-self:start}.hg .herofig img{aspect-ratio:1/1;max-height:calc(100vh - 210px);min-height:420px}}
 </style>
 <meta name="tl-film" content="img/film.mp4|img/film.jpg|Clay to product to finish">
 <meta name="tl-mood" content="../img/mood/loop/tg3.mp4|Grip without crushing.|Mood · soft gripper||../img/mood/tg3.webp">
@@ -175,11 +183,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 </header>
 <main id="main">
 <section class="hero"><div class="wrap">
- <p class="mono muted">Robotics · End-effector design · CMF · Tigre Studio · Dec 2026</p>
+ <div class="hg">
+ <p class="mono muted hg-k">Robotics · End-effector design · CMF · Tigre Studio · Dec 2026</p>
  <h1 style="margin-top:14px">TG-3 · HANDS FOR A <em>HUMANOID</em></h1>
+ <figure class="fig herofig has60"><img src="img/hero_cad.webp" width="1920" height="1200" alt="The Asimov 1 humanoid's left forearm ending in the TG-3 gripper rendered from its CAD parts: graphite split clamp adapter, knurled steel lock ring, amber quick-change plate, graphite body with side covers and an amber status light, amber clevises and three four-bar fingers with black ribbed pads, against an amber wall" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · rendered from the CAD parts · Blender Cycles</figcaption></figure>
  <p class="cap">An open humanoid model ended at a bare wrist. So it got hands: a three-finger industrial gripper designed from the flange up, sized to the robot, and dressed in three finishes.</p>
  <dl class="facts mono"><div><dt>Role</dt><dd>Gripper design, wrist interface, CMF, renders</dd></div><div><dt>Base robot</dt><dd>Asimov 1 · NVIDIA SimReady</dd></div><div><dt>Tools</dt><dd>Blender · Python · OpenUSD</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
- <figure class="fig herofig has60"><img src="img/hero_cad.webp" width="1920" height="1200" alt="The Asimov 1 humanoid's left forearm ending in the TG-3 gripper rendered from its CAD parts: graphite split clamp adapter, knurled steel lock ring, amber quick-change plate, graphite body with side covers and an amber status light, amber clevises and three four-bar fingers with black ribbed pads, against an amber wall" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on the left wrist · rendered from the CAD parts · Blender Cycles</figcaption></figure>
+ </div>
  <div class="cs60" role="list" aria-label="The case in 60 seconds">
   <div role="listitem"><span class="mono">WHO</span><h3>THE PEOPLE WHO FIT IT</h3><p>Integrators and technicians who fit, swap and service hands on an open humanoid, in a lab, a showroom or on a warehouse night shift.</p></div>
   <div role="listitem"><span class="mono">PROBLEM</span><h3>A WRIST, NO HAND</h3><p>The open SimReady humanoid (26 bodies, 35 kg, 1.25 m) ends at a plain &Oslash; 38 mm wrist, and in its zero pose that wrist rests on the thigh.</p></div>
