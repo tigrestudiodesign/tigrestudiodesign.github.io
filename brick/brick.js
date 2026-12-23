@@ -164,7 +164,95 @@ function home(){
  <section class="ribbon" aria-hidden="true"><div class="rows">${rows}</div></section>
  <section class="dither"><canvas id="dz"></canvas><div class="in"><h2>${(lang==='es'?['UNA REGLA.','MIL MODELOS.']:['ONE RULE.','ENDLESS BUILDS.']).map(t=>`<span>${t}</span>`).join('<br>')}</h2><p>${esc(u.manifesto)}</p></div></section>
  <section class="sec"><div class="wrap"><div class="sh"><div><span class="mono kick">${D.vols.length} ${lang==='es'?'VOLÚMENES':'VOLUMES'} · EN / ES</span><h2>${esc(u.vols)}</h2></div><a class="chip hot" href="vol-01/">${esc(u.start)} →</a></div><div class="roll">${tk}</div></div></section>
+ ${makeSec()}
  </main>`+foot();
+}
+
+/* ---------- how it is made: fit · CMF · make (home) ---------- */
+const MK={
+ k:{en:'CMF · MAKE · FIT',es:'CMF · FABRICACIÓN · ENCAJE'},
+ h:{en:'HOW IT IS MADE.',es:'CÓMO ESTÁ HECHO.'},
+ fitH:{en:'WHAT THIS PROVES',es:'QUÉ DEMUESTRA'},
+ fit:[
+  [{en:'A VISUAL SYSTEM',es:'UN SISTEMA VISUAL'},{en:'One drawing rule for every brick, eight colours with jobs, the same hexes in light and dark.',es:'Una regla de dibujo para cada pieza, ocho colores con oficio, los mismos hex en claro y oscuro.'},{en:'→ colour-role and CMF thinking for a product line',es:'→ pensar colores por función y CMF para una línea de producto'}],
+  [{en:'EXPLAINING A TOOL',es:'EXPLICAR UNA HERRAMIENTA'},{en:'25 brick ↔ component pairs (14 + 11) across two volumes, in English and Español.',es:'25 pares pieza ↔ componente (14 + 11) en dos volúmenes, en English y Español.'},{en:'→ instructions, onboarding, packaging inserts',es:'→ instrucciones, onboarding, insertos de empaque'}],
+  [{en:'PROTOTYPING A BEHAVIOUR',es:'PROTOTIPAR UN COMPORTAMIENTO'},{en:'A drag-and-snap wire toy and live sliders, hand-coded, so the idea can be tried, not just read.',es:'Un juguete de cables que se estiran y rompen y sliders en vivo, a mano, para probar la idea, no solo leerla.'},{en:'→ testing how a thing feels before tooling',es:'→ probar cómo se siente algo antes del molde'}],
+  [{en:'SHIPPING IT',es:'PUBLICARLO'},{en:'2 volumes out, 3 free PDFs, 5 more volumes on the roll.',es:'2 volúmenes publicados, 3 PDF gratis, 5 volúmenes más en el rollo.'},{en:'→ finishing and publishing, not just starting',es:'→ terminar y publicar, no solo empezar'}]],
+ gap:{en:'WHAT IT DOES NOT PROVE: physical making. No moulded brick exists and no learner has been tested yet.',es:'LO QUE NO DEMUESTRA: fabricación física. No existe una pieza moldeada y aún no se ha probado con alumnos.'},
+ cmfH:{en:'CMF · THE JELLY BRICK',es:'CMF · LA PIEZA DE GOMITA'},
+ cmfS:{en:'Every brick on this site is drawn by one function from these rules. Hexes shown for the orange brick (#FF8A00); every colour follows the same recipe.',es:'Cada pieza del sitio la dibuja una sola función con estas reglas. Hex de la pieza naranja (#FF8A00); todos los colores siguen la misma receta.'},
+ cols:{en:['PART','MATERIAL READ','PROCESS · HOW IT IS DRAWN','FINISH · TARGET','REASON'],es:['PARTE','LECTURA DE MATERIAL','PROCESO · CÓMO SE DIBUJA','ACABADO · OBJETIVO','RAZÓN']},
+ parts:[
+  ['A',{en:'TOP FACE',es:'CARA SUPERIOR'},'#FFCA8C',{en:'Tinted jelly, lit',es:'Gomita teñida, iluminada'},{en:'SVG gradient, 3 stops: base +55% white → +12% → base',es:'Degradado SVG, 3 paradas: base +55% blanco → +12% → base'},{en:'TARGET: brightest face, top stop 55% toward white',es:'OBJETIVO: la cara más clara, parada superior 55% hacia blanco'},{en:'Key light from the top so the stud grid reads first',es:'Luz principal desde arriba para leer primero los tetones'}],
+  ['B',{en:'FRONT FACE',es:'CARA FRONTAL'},'#A65A00',{en:'Body colour',es:'Color de cuerpo'},{en:'Vertical gradient: base → 35% black',es:'Degradado vertical: base → 35% negro'},{en:'TARGET: mid value, starts on the true hex',es:'OBJETIVO: valor medio, empieza en el hex exacto'},{en:'Carries the colour name; kept closest to the swatch',es:'Lleva el nombre del color; la más fiel a la muestra'}],
+  ['C',{en:'SIDE FACE',es:'CARA LATERAL'},'#804500',{en:'Shadow side',es:'Lado en sombra'},{en:'Vertical gradient: 12% → 50% black',es:'Degradado vertical: 12% → 50% negro'},{en:'TARGET: darkest face, bottom at 50% black',es:'OBJETIVO: la cara más oscura, base a 50% negro'},{en:'Depth without a drop shadow on drawing sheets',es:'Profundidad sin sombra proyectada en las láminas'}],
+  ['D',{en:'STUDS',es:'TETONES'},'#FFBF73',{en:'Moulded cylinder',es:'Cilindro moldeado'},{en:'Side gradient + top ellipse at +45% white + glint at 60% white',es:'Degradado lateral + elipse superior +45% blanco + brillo 60% blanco'},{en:'TARGET: Ø 0.60 × 0.22 unit, readable at 24 px per stud',es:'OBJETIVO: Ø 0,60 × 0,22 unidad, legible a 24 px por tetón'},{en:'The stud is the rule. It must read at the smallest size',es:'El tetón es la regla. Debe leerse en el tamaño más pequeño'}],
+  ['E',{en:'SPECULAR STREAK',es:'REFLEJO'},'#FFFFFF',{en:'High-gloss jelly',es:'Gomita de alto brillo'},{en:'One white line, 0.12 unit wide, 50% opacity, on the front top edge',es:'Una línea blanca de 0,12 unidad, 50% de opacidad, en el borde frontal'},{en:'TARGET: exactly one streak per brick',es:'OBJETIVO: exactamente un reflejo por pieza'},{en:'Reads as a gummy toy, not a matte CAD part, with no noise',es:'Se lee como juguete de gomita, no como pieza CAD mate, sin ruido'}],
+  ['F',{en:'OUTLINE',es:'CONTORNO'},'#8C4C00',{en:'Edge',es:'Arista'},{en:'1 px stroke, base +45% black; ghost bricks dashed 4/4 at 28%',es:'Trazo de 1 px, base +45% negro; piezas fantasma punteadas 4/4 al 28%'},{en:'TARGET: 1 px at 1×, same hue as the body',es:'OBJETIVO: 1 px a 1×, mismo tono que el cuerpo'},{en:'Crisp edges on both #0B0B0C and #F2EEE6 grounds',es:'Aristas nítidas sobre fondo #0B0B0C y #F2EEE6'}],
+  ['G',{en:'CONTACT SHADOW',es:'SOMBRA DE CONTACTO'},'#000000',{en:'Ground contact (hero only)',es:'Contacto con el suelo (solo portada)'},{en:'Canvas ellipse, black at 25%, offset 8 px right',es:'Elipse en canvas, negro al 25%, desplazada 8 px'},{en:'TARGET: 25% opacity, 0.55 × brick width',es:'OBJETIVO: 25% de opacidad, 0,55 × ancho de pieza'},{en:'Grounds the bricks you drag so they feel heavy',es:'Asienta las piezas que arrastras para que pesen'}]],
+ mould:{en:'IF IT WERE EVER MOULDED AS A TEACHING SET · TARGET, NOT SAMPLED: translucent tinted PC, SPI A-2 polish, ≥ 85 GU at 60°, the eight hexes below as colour standards at ΔE ≤ 2.',es:'SI ALGÚN DÍA SE MOLDEARA COMO KIT · OBJETIVO, SIN MUESTRA: PC translúcido teñido, pulido SPI A-2, ≥ 85 GU a 60°, los ocho hex de abajo como estándar de color con ΔE ≤ 2.'},
+ cwH:{en:'COLOURWAY · COLOUR = ROLE',es:'COLORES · COLOR = FUNCIÓN'},
+ cw:[['yellow',{en:'NUMBERS IN',es:'NÚMEROS QUE ENTRAN'},{en:'Radius, Height, Turntable = slider',es:'Radio, Altura, Tornamesa = slider'}],
+  ['cherry',{en:'FIRST SHAPE · ERROR',es:'PRIMERA FORMA · ERROR'},{en:'Circle, the won’t-click brick, Vol 01',es:'Círculo, la pieza que no encaja, Vol 01'}],
+  ['orange',{en:'THE OPERATION · WARNING',es:'LA OPERACIÓN · AVISO'},{en:'Extrude, 2×4 brick = component',es:'Extrude, pieza 2×4 = componente'}],
+  ['lime',{en:'GROUND · DIRECTION',es:'SUELO · DIRECCIÓN'},{en:'Baseplate = canvas, Unit Z, Vol 03',es:'Placa base = canvas, Unit Z, Vol 03'}],
+  ['cyan',{en:'WHAT COMES OUT',es:'LO QUE SALE'},{en:'Result, Panel, Bake',es:'Resultado, Panel, Bake'}],
+  ['grape',{en:'POINTS · PACKED GROUPS',es:'PUNTOS · GRUPOS'},{en:'Point, 1×1 round, Cluster, Vol 02',es:'Punto, redonda 1×1, Cluster, Vol 02'}],
+  ['blue',{en:'SWITCHES',es:'INTERRUPTORES'},{en:'Lever = Boolean toggle',es:'Palanca = Boolean toggle'}],
+  ['acid',{en:'THE MANIFESTO',es:'EL MANIFIESTO'},{en:'“One rule” band, never a part',es:'Franja “Una regla”, nunca una pieza'}],
+  ['#FF5A1F',{en:'THE ONE ACTION',es:'LA ÚNICA ACCIÓN'},{en:'Wire ends, Start, Reset',es:'Fin de cable, Empezar, Reiniciar'}]],
+ cwL:{en:'Colour logic: numbers going in are yellow, what comes out is cyan, and Tigre orange #FF5A1F is kept for the one thing to press or the end of a wire. The hexes never change between light and dark; only the ground flips (#0B0B0C ↔ #F2EEE6).',es:'Lógica: lo que entra es amarillo, lo que sale es cian, y el naranja Tigre #FF5A1F se reserva para lo único que hay que pulsar o el final de un cable. Los hex no cambian entre claro y oscuro; solo cambia el fondo (#0B0B0C ↔ #F2EEE6).'},
+ mkH:{en:'MAKE · HOW IT IS BUILT',es:'FABRICACIÓN · CÓMO SE CONSTRUYE'},
+ mcols:{en:['PART','WHAT IT IS','PROCESS','SIZE · MEASURED'],es:['PARTE','QUÉ ES','PROCESO','TAMAÑO · MEDIDO']},
+ mparts:[[{en:'CONTENT',es:'CONTENIDO'},'content.js',{en:'Every word in EN + ES; each brick as numbers (w × d studs, height, colour key); each node as type + ports',es:'Cada palabra en EN + ES; cada pieza como números (w × d tetones, altura, color); cada nodo como tipo + puertos'},{en:'Hand-written data, no CMS',es:'Datos escritos a mano, sin CMS'},'30 KB'],
+  [{en:'RENDERER',es:'RENDERIZADOR'},'brick.js',{en:'Draws every brick, node, wire and drawing sheet from that data; the hero toy runs on canvas',es:'Dibuja cada pieza, nodo, cable y lámina desde esos datos; el juguete de portada corre en canvas'},{en:'Plain JavaScript → SVG, no framework; every course brick drawn in code',es:'JavaScript simple → SVG, sin framework; cada pieza del curso dibujada en código'},'47 KB'],
+  [{en:'STYLE',es:'ESTILO'},'brick.css',{en:'Light + dark tokens, the eight colours, layout',es:'Tokens claro + oscuro, los ocho colores, maquetación'},{en:'CSS variables, one file',es:'Variables CSS, un archivo'},'16 KB'],
+  [{en:'PDF EDITIONS',es:'EDICIONES PDF'},'downloads/',{en:'Vol 01 EN, Vol 01 ES, Vol 02 EN',es:'Vol 01 EN, Vol 01 ES, Vol 02 EN'},{en:'PDF edition of the same pairs, free download',es:'Edición PDF de los mismos pares, descarga gratis'},{en:'3 × 11 pages · 380–455 KB',es:'3 × 11 páginas · 380–455 KB'}],
+  [{en:'PAGE IMAGES',es:'IMÁGENES DE PÁGINA'},'img/gb…',{en:'The PDF pages for the on-page gallery',es:'Las páginas del PDF para la galería'},{en:'Served as webp',es:'Servidas en webp'},{en:'26 webp files',es:'26 archivos webp'}]],
+ asH:{en:'ORDER OF ASSEMBLY · ONE PAIR, IDEA TO PAGE',es:'ORDEN DE MONTAJE · UN PAR, DE IDEA A PÁGINA'},
+ as:[{en:'Pick a brick that behaves like the component',es:'Elegir una pieza que se comporte como el componente'},{en:'Write it twice: EN + ES',es:'Escribirlo dos veces: EN + ES'},{en:'Spec the brick (w, d, h, colour) and the node’s ports',es:'Especificar la pieza (w, d, h, color) y los puertos del nodo'},{en:'Render the sheet: title block, BRK code, NTS',es:'Renderizar la lámina: cajetín, código BRK, sin escala'},{en:'Add a live demo: slider or toggle',es:'Añadir demo en vivo: slider o toggle'},{en:'Cheat sheet + numbers',es:'Resumen + números'},{en:'Export the PDF and page images',es:'Exportar el PDF y las imágenes'}],
+ tolH:{en:'DRAWING TOLERANCES · FROM THE CODE',es:'TOLERANCIAS DE DIBUJO · DEL CÓDIGO'},
+ tol:[['1 stud',{en:'= 1 unit; 24 px per unit on sheets, scaled to fit, never above 1.6×',es:'= 1 unidad; 24 px por unidad en láminas, escalado, nunca más de 1,6×'}],['1.2 u',{en:'brick height; a plate is 0.34 of a brick',es:'altura de pieza; una placa es 0,34 de pieza'}],['Ø 0.6 u',{en:'stud, 0.22 u tall',es:'tetón, 0,22 u de alto'}],['30°',{en:'isometric axes, every sheet',es:'ejes isométricos, todas las láminas'}],['760 × 440',{en:'drawing sheet viewBox',es:'viewBox de la lámina'}],['7 px',{en:'wire, with a 1.6 px highlight',es:'cable, con brillo de 1,6 px'}],['min(560 px, 42% W)',{en:'wire stretch before it snaps (× screen scale)',es:'estiramiento antes de que el cable se rompa (× escala)'}],['26 / 40 px',{en:'pick-up radius of a broken wire / snap radius to a port',es:'radio para recoger un cable roto / radio de enganche al puerto'}]],
+ tstH:{en:'WHAT I WOULD TEST FIRST · PLANNED, NOT DONE',es:'QUÉ PROBARÍA PRIMERO · PLANEADO, NO HECHO'},
+ tst:[{en:'Five Rhino beginners, Vol 01 only, no help: do they build the first extrude? TARGET: 4 of 5 in under 20 min.',es:'Cinco principiantes de Rhino, solo Vol 01, sin ayuda: ¿logran el primer extrude? OBJETIVO: 4 de 5 en menos de 20 min.'},
+  {en:'Phone thumb test on the hero at 390 px: drop a broken wire back on a port. TARGET: 8 of 10 tries land first time.',es:'Prueba con el pulgar en el móvil a 390 px: devolver un cable roto a un puerto. OBJETIVO: 8 de 10 al primer intento.'},
+  {en:'Colour-blind simulation of the eight hexes; yellow/lime and cherry/orange are the risk pairs. TARGET: no meaning carried by hue alone.',es:'Simulación de daltonismo de los ocho hex; amarillo/lima y cereza/naranja son los pares de riesgo. OBJETIVO: ningún significado solo por el tono.'},
+  {en:'Print the PDF in greyscale on A4. TARGET: top, front and side faces still read as 3 distinct greys.',es:'Imprimir el PDF en grises en A4. OBJETIVO: las caras superior, frontal y lateral se leen como 3 grises distintos.'},
+  {en:'A Spanish-speaking Grasshopper user reads the ES terms against the Spanish Rhino interface.',es:'Un usuario de Grasshopper hispanohablante revisa los términos ES contra la interfaz de Rhino en español.'}],
+ honest:{en:'UNTESTED: no learner testing has been run, and there are no download or completion numbers. Every TARGET above is a goal, not a result.',es:'SIN PROBAR: no se ha hecho prueba con alumnos y no hay cifras de descargas ni de finalización. Cada OBJETIVO es una meta, no un resultado.'}
+};
+function specBrick(){
+ const u=34,b={w:4,d:2,h:1,c:'orange'};let s=brickSVG(b,0,0,0,u);
+ const pts2=[['A',P(1.4,.6,1.2,u),[-150,-118]],['D',P(3.5,.5,1.42,u),[120,-92]],['E',P(1.6,2,1.08,u),[-176,30]],['B',P(1.2,2,.45,u),[-150,118]],['C',P(4,1.2,.6,u),[150,40]],['F',P(4,2,0,u),[120,126]],['G',P(2.4,2.6,0,u),[-20,160]]];
+ const [gx,gy]=P(2,1,0,u);
+ s=`<ellipse cx="${gx+8}" cy="${gy+u*.9}" rx="${u*4*.55*1.2}" ry="${u*.5}" fill="#000" opacity=".25"/>`+s;
+ pts2.forEach(([k,[x,y],[lx,ly]])=>{s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${HOT}"/><path d="M${x},${y} L${lx},${ly}" class="hudl"/><circle cx="${lx}" cy="${ly}" r="11" fill="var(--ground)" stroke="var(--ink)"/><text x="${lx}" y="${ly+4}" text-anchor="middle" class="hud">${k}</text>`});
+ return`<svg class="mk-svg" viewBox="-200 -150 400 330" role="img" aria-label="${esc(L(MK.cmfH))}"><defs><pattern id="mkg" width="20" height="20" patternUnits="userSpaceOnUse" x="-200" y="-150"><circle cx="1" cy="1" r="1" class="gdot"/></pattern></defs><rect x="-200" y="-150" width="400" height="330" fill="url(#mkg)"/>${s}<text x="-190" y="-132" class="hud" style="fill:var(--muted)">FIG MK · 2×4 · #FF8A00 · NTS</text></svg>`;
+}
+function makeSec(){
+ const fit=MK.fit.map(([h,p,w])=>`<div class="mk-fit"><h3>${esc(L(h))}</h3><p>${esc(L(p))}</p><p class="mono hot">${esc(L(w))}</p></div>`).join('');
+ const cols=L(MK.cols);
+ const parts=MK.parts.map(([k,n,hx2,m,pr,f,r])=>`<details class="mkr" data-dopen><summary><b class="mono hot">${k}</b><span class="mk-n">${esc(L(n))}</span><span class="mono mk-hx"><i style="background:${hx2}"></i>${hx2}</span></summary><div class="mkc"><div><span class="mono muted">${esc(cols[1])}</span>${esc(L(m))}</div><div><span class="mono muted">${esc(cols[2])}</span>${esc(L(pr))}</div><div><span class="mono muted">${esc(cols[3])}</span>${esc(L(f))}</div><div><span class="mono muted">${esc(cols[4])}</span>${esc(L(r))}</div></div></details>`).join('');
+ const cw=MK.cw.map(([c,role,use])=>{const hx2=(COL[c]||c).toUpperCase();return`<div class="mk-sw"><i style="background:${hx2}"></i><span class="mono">${hx2}</span><b>${esc(L(role))}</b><span class="muted">${esc(L(use))}</span></div>`}).join('');
+ const mc=L(MK.mcols);
+ const mparts=MK.mparts.map(([n,f,w,pr,sz])=>`<details class="mkr" data-dopen><summary><span class="mk-n">${esc(L(n))}</span><span class="mono mk-hx">${esc(L(sz))}</span></summary><div class="mkc mkc3"><div><span class="mono muted">${esc(mc[1])}</span><code class="mono hot">${esc(f)}</code> ${esc(L(w))}</div><div><span class="mono muted">${esc(mc[2])}</span>${esc(L(pr))}</div><div class="mk-dsz"><span class="mono muted">${esc(mc[3])}</span>${esc(L(sz))}</div></div></details>`).join('');
+ const as=MK.as.map((a,i)=>`<li><b class="mono hot">${String(i+1).padStart(2,'0')}</b><span>${esc(L(a))}</span></li>`).join('');
+ const tol=MK.tol.map(([a,b])=>`<li><b class="mono">${esc(a)}</b><span>${esc(L(b))}</span></li>`).join('');
+ const tst=MK.tst.map((a,i)=>`<li><b class="mono hot">T${i+1}</b><span>${esc(L(a))}</span></li>`).join('');
+ return`<section class="sec mk" id="made"><div class="wrap">
+ <div class="sh"><div><span class="mono kick">${esc(L(MK.k))}</span><h2>${esc(L(MK.h))}</h2></div></div>
+ <h3 class="mk-h">${esc(L(MK.fitH))}</h3><div class="mk-fits">${fit}</div><p class="mono mk-gap">${esc(L(MK.gap))}</p>
+ <h3 class="mk-h">${esc(L(MK.cmfH))}</h3><p class="mk-sub mk-cmfs">${esc(L(MK.cmfS))}</p>
+ <div class="mk-cmf"><div class="mk-fig">${specBrick()}</div><div class="mk-rows"><div class="mk-head mono muted"><span>${esc(cols[0])}</span><span>${esc(cols[1])}</span><span>${esc(cols[2])}</span><span>${esc(cols[3])}</span><span>${esc(cols[4])}</span></div>${parts}</div></div>
+ <p class="mono mk-note">${esc(L(MK.mould))}</p>
+ <h3 class="mk-h mk-h2">${esc(L(MK.cwH))}</h3><div class="mk-sws">${cw}</div><p class="mk-sub">${esc(L(MK.cwL))}</p>
+ <h3 class="mk-h">${esc(L(MK.mkH))}</h3>
+ <div class="mk-rows mk-mrows"><div class="mk-head mk-head3 mono muted"><span>${esc(mc[0])}</span><span>${esc(mc[1])}</span><span>${esc(mc[2])}</span><span>${esc(mc[3])}</span></div>${mparts}</div>
+ <details class="mk-fold mk-asf" data-dopen><summary class="mono">${esc(L(MK.asH))}</summary><ol class="mk-as">${as}</ol></details>
+ <div class="mk-two"><details class="mk-fold" data-dopen><summary class="mono">${esc(L(MK.tolH))}</summary><ul class="mk-list">${tol}</ul></details>
+ <details class="mk-fold" data-dopen><summary class="mono">${esc(L(MK.tstH))}</summary><ul class="mk-list mk-tst">${tst}</ul></details></div>
+ <p class="mono mk-gap">${esc(L(MK.honest))}</p>
+ </div></section>`;
 }
 
 /* ---------- volume page ---------- */
@@ -379,7 +467,7 @@ function mount(){
  document.title=PAGE==='home'?`${U().series} · Tigre Studio`:`VOL. ${D.vols.find(v=>v.slug===PAGE.replace('v','vol-')).n} · ${L(D.vols.find(v=>v.slug===PAGE.replace('v','vol-')).t)} · ${U().series}`;
  $('#lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('bb-lang',lang)}catch(e){}const y=scrollY;mount();scrollTo(0,y)};
  $('#theme').onclick=()=>{setTheme(curTheme()==='dark'?'light':'dark');if(PAGE==='home'){}};
- if(PAGE==='home'){playground();dither();tickets()}
+ if(PAGE==='home'){playground();dither();tickets();if(matchMedia('(min-width:901px)').matches)$$('[data-dopen]').forEach(d=>d.open=true)}
  if(PAGE==='v01'){['fr','fh'].forEach(i=>$('#'+i).addEventListener('input',drawV01));drawV01()}
  if(PAGE==='v02'){drawMatch();drawTrays();
   $$('#mm button').forEach(b=>b.onclick=()=>{if(b.dataset.m!=null){mMode=+b.dataset.m;$$('#mm [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{mFull=b.dataset.b==='1';$$('#mm [data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b))}drawMatch()});
