@@ -88,3 +88,4 @@ footer{padding:28px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28p
 @media(max-width:1000px){.phw>img{height:auto;min-height:0;aspect-ratio:16/11}.phw-t{position:static;grid-template-columns:1fr}.phw{display:flex;flex-direction:column}.phw>img{order:2}.phw h1{font-size:clamp(50px,13.5vw,120px)}.fline .facts{grid-template-columns:1fr 1fr}.miss{grid-template-columns:1fr 1fr}.reach{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.miss{grid-template-columns:1fr}.miss svg{height:84px}.play .stage{min-height:400px;height:56vh}}
 @media(max-width:640px){.phw>img{aspect-ratio:20/11}.play .stage{min-height:340px;height:46vh}}
+@media(min-width:1001px){.phw>img{height:auto;min-height:0;aspect-ratio:20/11}}
