@@ -696,6 +696,13 @@ const P=[
   idea:'Perforation where you sit, knit where you lean, relief where sound or grip passes, tonal grain on hard plastics. Part names drive the map, so one palette swap re-dresses the whole cabin.',
   out:'A package study, line sketches, a 142-part lofted model, a CMF map and spec sheet, and Cycles renders in SIGNAL, GLACIER and OXIDE.',
   pair:[['cabina-01/img/cmf_map.webp?v=4','CMF map: eight materials colour-coded on the cockpit parts'],['cabina-01/img/sketch_34.webp?v=4','Line sketch of the driver zone']]},
+ {slug:'rt-02',nw:1,t:'RT-02 Robot Arm',d:'Product design · Robotics · Learning',y:'2026',img:'img/sel__rt-02.webp',link:'rt-02/',alt:'RT-02: a small white arm on a console with orange keys, next to a larger robot arm copying its pose',
+  sub:'A robot arm kit that kids teach by hand. Bend the small arm and the big one copies you. You can play with it right on the page.',
+  role:'Product design, CMF, interaction, AI-directed CAD',tools:'CAD as code with Claude · Blender Cycles · three.js',
+  brief:'Turn a robot arm into a learning kit for ages 10 and up, built with an adult, with no soldering and no code to start.',
+  idea:'A small twin of the arm is the remote control. You bend it, the big arm copies, and two large keys record the move and play it back.',
+  out:'A digital prototype with 168 parts, a playable version, blueprints, a reach map, a 13-move build and six print plates. Nothing built yet: a fit test comes next.',
+  pair:[['rt-02/img/exploded.webp','168 parts, pulled apart'],['rt-02/img/hands.webp','Spare hands: pen, scoop and soft gripper']]},
  {slug:'rt-01',nw:1,t:'RT-01 Terminal',d:'Product design · Electronics · CMF',y:'2026',img:'img/sel__rt-01.webp',link:'rt-01/',alt:'RT-01: a paper-white Bluetooth speaker shaped like a small computer, with a smiling screen, round keys, a graphite side dial and an orange handle',
   sub:'A portable speaker shaped like a small computer, with a face that follows the music. Taken apart in full: 119 parts, blueprints, build, print and the path to market.',
   role:'Product design, CMF, art direction, AI-directed CAD',tools:'CAD as code with Claude · Blender Cycles · three.js',
@@ -1048,8 +1055,8 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['irbis','pantera','jv-pattern-study','tg-01','tg-3','rt-01','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01','rt-01'].includes(p.slug)?1:0})}
+const TOP=['irbis','pantera','jv-pattern-study','tg-01','tg-3','rt-02','rt-01','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01','rt-01','rt-02'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;

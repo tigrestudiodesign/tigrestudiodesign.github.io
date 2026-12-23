@@ -62,6 +62,7 @@
     ['/robot-perforation/', 'ROBOT PERFORATION', 'A perforated mark for every unit', 'robot-perforation/img/rp__og.jpg?v=6', 'Brand · CMF'],
     ['/robot-perforation/soft/', 'HOME SOFT', 'Soft-contact CMF for the same robot', 'robot-perforation/img/rp__soft_og.jpg?v=12', 'CMF'],
     ['/robot-perforation/system/', 'UNIT SYSTEM', 'A design system for a robot fleet', 'robot-perforation/img/rp__ds_og.jpg?v=5', 'Design system'],
+    ['/rt-02/', 'RT-02 ROBOT ARM', 'Teach it by hand', 'rt-02/img/og.jpg', 'Product · Robotics'],
     ['/rt-01/', 'RT-01 TERMINAL', 'A speaker with a face', 'rt-01/img/og.jpg', 'Product'],
     ['/tg-3/', 'TG-3 GRIPPER', 'Hands for a humanoid', 'tg-3/img/og.jpg', 'Product'],
     ['/city-shells/', 'CITY SHELLS', '12 cities, one roof', 'city-shells/img/og.jpg', 'Computational'],

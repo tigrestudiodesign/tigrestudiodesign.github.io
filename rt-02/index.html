@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RT-02 Robot Arm · TIGRE · Henry Ortega</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TIGRE RT-02: a robot arm kids teach by hand. Bend the small twin and the big arm copies it. Playable 3D, blueprints, reach map, exploded view, build and print plan, and the path to market.">
+<meta property="og:type" content="article"><meta property="og:title" content="RT-02 · Teach it by hand · Tigre Studio">
+<meta property="og:description" content="A learning kit you can play with right on the page: bend the little arm, record a move, stack the blocks.">
+<meta property="og:image" content="https://tigrestudio.co/rt-02/img/og.jpg"><meta property="og:url" content="https://tigrestudio.co/rt-02/">
+<link rel="canonical" href="https://tigrestudio.co/rt-02/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../ts/ts-fonts.css"><link rel="stylesheet" href="../system/product-line.css">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>RT-02</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#play">Play</a><a href="#missions">Missions</a><a href="#think">Think</a><a href="#live">3D</a><a href="#blueprint">Blueprint</a><a href="#anatomy">Anatomy</a><a href="#electronics">Electronics</a><a href="#build">Build</a><a href="#print">Print</a><a href="#cmf">Materials</a><a href="#process">Process</a><a href="#market">Market</a><a href="#family">Family</a></nav>
+ <button class="tog" id="tog" type="button" aria-label="Toggle light and dark mode">Paper / Ink</button>
+</header>
+<main id="main">
+
+<section class="phw">
+ <img src="img/hero.webp" width="2200" height="1210" fetchpriority="high" alt="A small white arm on a console with two orange keys and a red stop button, and a larger robot arm beside it in the same pose, holding an orange block">
+ <div class="phw-t"><h1>Teach it by hand</h1><p class="tag">RT-02 is a robot arm kit for ages 10 and up, built with an adult. Bend the small arm and the big one copies you. Press record, and it does the move again on its own.</p></div>
+</section>
+<div class="fline"><div class="wrap"><dl class="facts"><div><dt>Role</dt><dd>Product design, CMF, art direction</dd></div><div><dt>Method</dt><dd>Parametric CAD, directed with AI</dd></div><div><dt>Height</dt><dd>255 mm, with five moving joints</dd></div><div><dt>Status</dt><dd>Digital prototype, not built yet</dd></div></dl></div></div>
+<div class="sixty">
+ <div><h3>Who it's for</h3><p>Kids who take things apart, and the parent, teacher or older friend who builds with them.</p></div>
+ <div><h3>The problem</h3><p>Most robot kits start with code. The fun part comes last, and many kids never get there.</p></div>
+ <div><h3>The decision</h3><p>Start with your hands. A small twin of the arm is the remote control, so the first lesson takes ten seconds.</p></div>
+ <div><h3>The result</h3><p>168 parts, 60 of them printed, and no soldering. It has been checked and safety reviewed on screen. Nothing is built yet.</p></div>
+</div>
+
+<section id="play" class="band play"><div class="wrap">
+ <div class="sh"><h2>Go on, bend it</h2><p>Grab any part of the <b>small arm</b> and pull. The big arm follows. Close the orange finger on a block to pick it up. <b>First mission: put one block on another.</b></p></div>
+ <div class="live">
+  <div class="stage" id="ps"><div class="load">Loading the arms</div><div class="say" id="say" role="status" hidden><i></i><span></span></div><span class="hint">Pull the small arm. Drag the background to look around.</span></div>
+  <div class="side">
+   <div class="deck" id="pc" role="group" aria-label="Console"><button type="button" class="go" id="rec" aria-pressed="false">Record</button><button type="button" class="go" id="ply" aria-pressed="false">Play</button><button type="button" class="stop" id="stp">Stop</button></div>
+   <div class="deck"><button type="button" id="demo">Show me how</button><button type="button" id="rst">Reset the blocks</button></div>
+   <div id="js"></div>
+   <div class="card"><h3 id="mh">Blocks stacked: 0</h3><p id="mp">Pick up the orange block, move it over another one, and let go.</p></div>
+  </div>
+ </div>
+ <p class="note" style="margin-top:14px">A simple game version of the real thing. It uses the real joints and limits, but it doesn't simulate weight, slip or motor strength.</p>
+</div></section>
+
+<section id="missions" class="band"><div class="wrap">
+ <div class="sh"><h2>Five missions</h2><p>Each hand on the kit asks a different question. The answer is always something real engineers deal with every day.</p></div>
+ <div class="miss" id="ms"></div>
+ <figure class="fig" style="margin-top:clamp(28px,4vw,56px)"><img class="tr" src="img/hands.webp" width="1800" height="1125" loading="lazy" alt="Three spare robot hands on round stands: a pen holder with an orange knob, a white scoop and a gray soft gripper" style="width:100%;max-height:640px;object-fit:cover"><figcaption><b>Spare hands.</b> Pen, scoop and soft gripper. Pinch the orange key and a hand slides off; push until it clicks to put one on.</figcaption></figure>
+</div></section>
+
+<section id="think" class="band"><div class="wrap">
+ <div class="sh"><h2>How a robot thinks</h2><p>You think "grab that". The robot only knows <b>angles</b>. This is the puzzle in between.</p></div>
+ <div class="reach"><svg id="rm" viewBox="-190 -300 400 330" role="img" aria-label="Side view of the arm with a cloud of dots showing every place its hand can reach. Drag to move the hand."></svg>
+  <div><h3 id="rh">Drag the orange dot</h3><p>Every gray dot is a place where the hand can be. The three joints bend up to 70° each way, so some spots close to the base are out of reach.</p><p>Move the target and watch the three numbers change together. Turning a place into angles is called <b>inverse kinematics</b>. Your own brain does it each time you pick up a glass.</p>
+  <div class="kp" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b id="a1">0°</b><span>shoulder</span></div><div><b id="a2">0°</b><span>elbow</span></div><div><b id="a3">0°</b><span>wrist</span></div></div></div></div>
+</div></section>
+
+<section id="live" class="band"><div class="wrap">
+ <div class="sh"><h2>Take it apart</h2><p>All 168 parts of the CAD model. Turn it, pull it open, look through it. <b>Click any part</b> to see what it is and how it's made.</p></div>
+ <div class="live">
+  <div class="stage" id="stage"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
+  <div class="side">
+   <div class="deck" id="modes" role="group" aria-label="View"><button type="button" data-m="final" aria-pressed="true">Final</button><button type="button" data-m="blueprint" aria-pressed="false">Blueprint</button><button type="button" data-m="clay" aria-pressed="false">Clay</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" class="sq" data-z=".85" aria-label="Zoom in">+</button><button type="button" class="sq" data-z="1.18" aria-label="Zoom out">−</button></div>
+   <label class="dial"><span>Explode</span><input id="ex" type="range" min="0" max="100" value="0"><output id="exo">0 %</output></label>
+   <div class="deck" id="fin" role="group" aria-label="Colour"><button type="button" data-f="paper" aria-pressed="true"><i class="sw" style="background:#F1EDE3"></i>Paper</button><button type="button" data-f="ink" aria-pressed="false"><i class="sw" style="background:#17181B"></i>Ink</button><button type="button" data-f="signal" aria-pressed="false"><i class="sw" style="background:#FF5A1F"></i>Signal</button></div>
+   <div class="deck" id="vw" role="group" aria-label="Look at"><button type="button" data-v="all" aria-pressed="true">Everything</button><button type="button" data-v="arm" aria-pressed="false">Big arm</button><button type="button" data-v="twin" aria-pressed="false">Twin</button></div>
+   <div class="card" id="card" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="shots" style="margin-top:clamp(32px,4vw,60px)">
+  <figure class="fig w7"><img class="tr" src="img/copy.webp" width="1800" height="1125" loading="lazy" alt="Side view on orange: the small arm and the big arm in exactly the same pose"><figcaption><b>Same pose, two sizes.</b> The twin is about 70 % of the big arm. Every joint matches in order, direction and range.</figcaption></figure>
+  <figure class="fig w5"><img src="img/console.webp" width="1800" height="1125" loading="lazy" alt="The console from above: red stop button, two round orange keys and the small white arm"><figcaption><b>The console.</b> Record, play, stop. The red light blinks for three seconds before the arm moves by itself.</figcaption></figure>
+  <figure class="fig w12"><img src="img/stack.webp" width="1800" height="1125" loading="lazy" alt="The big arm on a deep blue background, its gripper open above two stacked blocks, an orange block waiting beside it" style="width:100%;max-height:760px;object-fit:cover"><figcaption><b>It has eyes.</b> They're only two dots, but they make the gripper look at what it grabs. RT-01 has a smile; RT-02 has a stare.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="blueprint" class="band bp"><div class="wrap">
+ <div class="sh"><h2>Blueprint</h2><p>True views, drawn live from the model. <b>All sizes in millimetres.</b></p></div>
+ <div class="sheet" id="sheet"><div class="sheet-g" style="grid-auto-rows:clamp(300px,34vw,500px)"><div class="vw" data-v="front"><b>Front</b></div><div class="vw" data-v="iso"><b>Three-quarter</b></div><div class="vw" data-v="top"><b>Top</b></div><div class="vw" data-v="side"><b>Right side</b></div></div>
+  <div class="tb"><div><small>Title</small><b>TIGRE RT-02 robot arm</b></div><div><small>Parts</small><b>168</b></div><div><small>Unit</small><b>mm</b></div><div><small>Revision</small><b>2, safety pass</b></div><div><small>Date</small><b>Dec 2026</b></div><div><small>Drawn by</small><b>H. Ortega</b></div></div></div>
+</div></section>
+
+<section id="anatomy" class="band"><div class="wrap">
+ <div class="sh"><h2>Anatomy</h2><p>The arm is one module, repeated. A housing, a motor, a yoke and an orange click key make a joint. Three of those make an arm.</p></div>
+ <div class="xp"><div class="xp-i" id="xi"><img class="tr" src="img/exploded.webp" width="1800" height="1350" loading="lazy" alt="Exploded view of RT-02: the console and small arm on the left, spare hands in the middle, the big arm pulled apart joint by joint on the right"></div><ol class="pl" id="xl"></ol></div>
+</div></section>
+
+<section id="electronics" class="band"><div class="wrap">
+ <div class="sh"><h2>One plug, one colour</h2><p>Each joint has its own coloured tape and its own plug. Match the colours and it works. Nobody needs a soldering iron.</p></div>
+ <div class="wire"><svg viewBox="0 0 1200 430" role="img" aria-label="Wiring diagram. Power runs from the 5 volt supply through a 3 amp fuse, the stop button and connectors, then through one fuse per joint to five motors. Signals run from the twin's five sensors and two keys to the controller, and from the controller to the motors." id="wd"></svg></div>
+ <p class="note" style="margin-top:12px">Orange lines carry motor power. Dashed lines carry signals. Stop cuts the orange line itself, whatever the program is doing.</p>
+ <div class="kp"><div><b>5 V</b><span>for the motors, from a plug-in supply.</span></div><div><b>6</b><span>fuses: one for the whole arm and one for each joint.</span></div><div><b>5</b><span>sensors in the twin, one per joint.</span></div><div><b>≈$200</b><span>in bought parts, before screws, wire and filament. An estimate.</span></div></div>
+ <div class="tw" style="margin-top:clamp(36px,4vw,60px)"><table class="tbl stk"><thead><tr><th>Part</th><th>What it does</th><th>Bought as</th></tr></thead><tbody id="et"></tbody></table></div>
+</div></section>
+
+<section id="build" class="band"><div class="wrap">
+ <div class="sh"><h2>Build it</h2><p>The full plan has 64 small steps, with the wiring and the tests. Here is the build as 13 moves, in the real order.</p></div>
+ <div class="bd"><div class="stage" id="bst"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
+  <div class="bd-t"><div><div class="n" id="bn">1</div><h3 id="bh"></h3><p id="bp"></p></div>
+   <div><div class="ticks" id="bt" role="group" aria-label="Build steps"></div><div class="deck"><button type="button" class="sq" id="bprev" aria-label="Previous step">←</button><button type="button" class="sq" id="bnext" aria-label="Next step">→</button><button type="button" class="go" id="bplay" aria-pressed="false">Play the build</button><button type="button" id="bmode" aria-pressed="false">Blueprint</button></div></div></div>
+ </div>
+</div></section>
+
+<section id="print" class="band"><div class="wrap">
+ <div class="sh"><h2>Six plates</h2><p>60 printed pieces on a 256 mm bed. About <b>523 g of PETG</b>, <b>420 g of PLA</b> and <b>11 g of soft TPU</b>, plus supports.</p></div>
+ <figure class="fig" style="margin-bottom:28px"><img class="tr" src="img/plates.webp" width="2000" height="1000" loading="lazy" alt="Six black print beds with every printed part of RT-02 laid out"><figcaption>The whole kit, laid out as it prints.</figcaption></figure>
+ <div class="bd"><div class="stage" id="pst"><div class="load">Loading the plates</div><span class="hint">Drag to turn</span></div>
+  <div class="bd-t"><div><div class="n" id="pn">1</div><h3 id="pm"></h3><p id="pp"></p></div><div class="deck" id="pk" role="group" aria-label="Plate"></div></div></div>
+</div></section>
+
+<section id="cmf" class="band"><div class="wrap">
+ <div class="sh"><h2>Orange means hands on</h2><p>Same rule as RT-01. If it's orange, you turn it, press it, pinch it or pick it up. Red is saved for one thing: stop.</p></div>
+ <figure class="fig"><img class="tr" src="img/trio.webp" width="2000" height="1000" loading="lazy" alt="Three robot arms side by side in near-black, warm white and orange"><figcaption><b>Ink, Paper, Signal.</b> Colour studies. Paper is the lead.</figcaption></figure>
+ <div class="tw" style="margin-top:clamp(32px,4vw,56px)"><table class="tbl stk"><thead><tr><th>Part</th><th>Colour</th><th>Prototype</th><th>In production</th><th>Why change</th></tr></thead><tbody id="ct"></tbody></table></div>
+ <p class="note" style="margin-top:14px">The production column is a proposal. A toolmaker, a supplier and a toy test lab would confirm it.</p>
+</div></section>
+
+<section id="process" class="band"><div class="wrap">
+ <div class="sh"><h2>Designed for small hands</h2><p>I set the idea, the look and who it's for. An AI partner (Claude) wrote the CAD as code and ran the checks. Making it for kids changed almost everything.</p></div>
+ <div class="tw"><table class="tbl stk"><thead><tr><th>When</th><th>What we found</th><th>What changed</th></tr></thead><tbody>
+  <tr><th>1. The first arm</th><td data-l="Found">A good-looking arm that needed soldering, a computer and an adult's patience.</td><td data-l="Changed">A <b>twin you bend</b>, two big keys, and no solder.</td></tr>
+  <tr><th>2. Small parts</th><td data-l="Found">The orange click keys were loose and small enough to choke on.</td><td data-l="Changed">Each key is now <b>screwed to its module</b>. The blocks are too big to swallow.</td></tr>
+  <tr><th>3. The stop button</th><td data-l="Found">The board might have kept feeding the motors over USB after a stop.</td><td data-l="Changed">Motor power <b>no longer goes through the board</b>. Stop cuts it directly, and the build tests that before anything can move.</td></tr>
+  <tr><th>4. Waking up</th><td data-l="Found">After a stop the arm hangs loose. The next key press could have whipped it back at full speed.</td><td data-l="Changed">A <b>perch with a switch</b>. The arm won't start unless it's folded there, and it rises slowly.</td></tr>
+  <tr><th>5. Moving on its own</th><td data-l="Found">It folded itself after 20 seconds without warning.</td><td data-l="Changed">A red light <b>blinks for three seconds</b> first.</td></tr>
+  <tr><th>6. Still open</th><td data-l="Found">Stretched right out, the shoulder motor has very little strength to spare.</td><td data-l="Changed">The program avoids those poses for now. A stronger shoulder is <b>on the list for version three</b>.</td></tr>
+ </tbody></table></div>
+ <p class="note" style="margin-top:14px">These are checks on a digital model and a simulated program. Nothing has been printed, wired or tested with children. Someone qualified has to check a finished one before a child uses it.</p>
+</div></section>
+
+<section id="market" class="band"><div class="wrap">
+ <div class="sh"><h2>From desk to classroom</h2><p>A toy has to earn more trust than a speaker. This is the route I'd plan.</p></div>
+ <div class="road" id="rd"></div>
+ <div class="tw"><table class="tbl stk"><thead><tr><th>What has to change</th><th>Prototype</th><th>Product</th></tr></thead><tbody>
+  <tr><th>Build time</th><td data-l="Prototype">64 steps, with an adult</td><td data-l="Product"><b>Target: one afternoon.</b> Joints arrive assembled and kids click the arm together</td></tr>
+  <tr><th>Loose screws</th><td data-l="Prototype">76 screws and 8 nuts</td><td data-l="Product"><b>Target: none in the box.</b> They stay inside sealed joints</td></tr>
+  <tr><th>Motors</th><td data-l="Prototype">Hobby servos that can't report their position</td><td data-l="Product"><b>Servos with feedback.</b> The arm knows when it's blocked, and you can teach it by moving the big arm too</td></tr>
+  <tr><th>Coding</th><td data-l="Prototype">Record and play</td><td data-l="Product"><b>Blocks on a tablet</b> that show the move you just taught, so you can change it</td></tr>
+  <tr><th>Toy rules, US first</th><td data-l="Prototype">None met or tested</td><td data-l="Product">The ASTM F963 toy standard, tests at a CPSC-accepted lab and a Children's Product Certificate, plus FCC rules for the electronics. <b>A test lab confirms the final list.</b></td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section id="family" class="band fam"><div class="wrap">
+ <div class="sh"><h2>Second of four</h2><p>RT-02 follows the rules that RT-01 set: one accent, a face, knurled discs where things turn, and everything opens with a hex key. It adds one of its own.</p></div>
+ <div class="dna" id="dna"></div>
+ <div class="line">
+  <div class="first"><img src="img/copy.webp" width="1800" height="1125" loading="lazy" alt="RT-02 robot arm and its twin"><div class="tx"><h3>RT-02 Robot arm</h3><p>Learning kit. Digital prototype, December 2026.</p></div></div>
+  <div class="slot on"><a href="../rt-01/"><div class="tx"><h3>RT-01 Terminal</h3><p>A speaker with a face. See the first one →</p></div></a></div>
+  <div class="slot"><div class="tx"><h3>RT-03 Home control</h3><p>Next. Keys and dials that run lights, music and scenes.</p></div></div>
+  <div class="slot"><div class="tx"><h3>RT-04</h3><p>To be decided.</p></div></div>
+ </div>
+</div></section>
+</main>
+<div class="spectrum"></div>
+<footer><div class="wrap"><span>RT-02 · Design by Henry Ortega, Tigre Studio, 2026</span><span>Every image is rendered from the CAD model</span><a href="../#/work">All work</a></div></footer>
+<script type="module" src="rt02.js"></script>
+<script src="/tl/layer.js?v=26" defer></script>
+</body>
+</html>
