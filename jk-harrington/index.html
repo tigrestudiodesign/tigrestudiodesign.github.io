@@ -22,7 +22,7 @@ nav b{font:800 15px/1 "Inter Tight",Inter;letter-spacing:.02em;margin-right:auto
 nav b i{width:14px;height:17px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 25%,65% 25%,65% 100%,35% 100%,35% 25%,0 25%)}
 #tog{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:99px;padding:8px 12px;cursor:pointer}
 section{padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--line)}
-.hero{padding-top:60px}.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+.hero{padding-top:36px}.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
 .stats div{background:var(--card);padding:16px}.stats b{display:block;font:800 clamp(26px,3vw,40px)/1 "Inter Tight",Inter}
@@ -50,16 +50,30 @@ a{color:var(--acc)}
 .files a{display:inline-block;margin:6px 10px 0 0;border:1px solid var(--acc);padding:10px 14px;text-decoration:none;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em}
 dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:transparent}dialog img{max-width:96vw;max-height:94vh;display:block}dialog::backdrop{background:rgba(0,0,0,.8)}
 svg text{font-family:"JetBrains Mono",monospace}
-@media(max-width:860px){.hgrid,.two,.who,.three{grid-template-columns:1fr}.four,.seq{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}}
+.hero .hx{max-width:none;padding-left:max(28px,calc((100vw - 1240px)/2 + 28px));padding-right:0;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center}
+.hx .hfig{order:2}.hx h1{font-size:clamp(36px,3.9vw,60px);margin:6px 0 14px}.hlede{font-size:clamp(17px,1.35vw,19px);max-width:44ch;margin:0}
+.hx .stats{margin-top:22px}.hx .stats div{padding:12px 14px}.hx .stats b{font-size:clamp(22px,2.2vw,32px)}
+.hfig{border-right:0}.hfig figcaption{background:rgba(255,255,255,.55);padding:4px 7px}
+details.fold{margin-top:14px;border-top:1px solid var(--line)}details.fold>summary{cursor:pointer;list-style:none;padding:10px 0;color:var(--acc)}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"+ ";font-weight:700}details.fold[open]>summary::before{content:"− "}
+details.fold .lede{font-size:17px;margin:4px 0 0}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 18px}
+.sw div{background:var(--card);padding:0 0 12px}.sw i{display:block;height:74px;margin-bottom:10px;border-bottom:1px solid var(--line)}.sw b{display:block;font:700 14px/1.2 "Inter Tight",Inter;text-transform:uppercase;padding:0 12px}.sw span{display:block;padding:2px 12px 0}
+.tart{background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 18px),repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 6px,transparent 6px 18px),#2E4834}
+.cmf table{min-width:1000px}.cmf td{font-size:14.5px}.cmf td .sq{display:inline-block;width:12px;height:12px;border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
+.tgt{font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:2px 4px;margin-right:4px;white-space:nowrap}
+.rule{border-left:4px solid var(--acc);background:var(--card);padding:16px 20px;margin-top:18px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:860px){.hgrid,.two,.who,.three{grid-template-columns:1fr}.four,.seq{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}
+.hero{padding-top:0}.hero .hx{grid-template-columns:1fr;gap:22px;padding-right:28px}.hfig figcaption{position:static;background:none;padding:6px 14px 8px;font-size:10.5px}.hx .hfig{order:0;margin:0 -28px;border-left:0;border-right:0;border-top:0}.sw{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<nav><div class="wrap"><a href="../" data-ts-brand style="color:inherit;text-decoration:none;font:800 15px/1 'Inter Tight',Inter;display:inline-flex;align-items:center;gap:8px;margin-right:auto">TIGRE STUDIO</a><a class="mono" href="#why">WHY</a><a class="mono" href="#ref">REFERENCE</a><a class="mono" href="#wrong">WHAT WENT WRONG</a><a class="mono" href="#method">METHOD</a><a class="mono" href="#steps">STEPS</a><a class="mono" href="#bug">THE BUG</a><a class="mono" href="#pieces">PIECES</a><a class="mono" href="#checks">CHECKS</a><a class="mono" href="#threed">3D</a><a class="mono" href="#files">FILES</a></div></nav>
+<nav><div class="wrap"><a href="../" data-ts-brand style="color:inherit;text-decoration:none;font:800 15px/1 'Inter Tight',Inter;display:inline-flex;align-items:center;gap:8px;margin-right:auto">TIGRE STUDIO</a><a class="mono" href="#why">WHY</a><a class="mono" href="#ref">REFERENCE</a><a class="mono" href="#wrong">WHAT WENT WRONG</a><a class="mono" href="#method">METHOD</a><a class="mono" href="#steps">STEPS</a><a class="mono" href="#bug">THE BUG</a><a class="mono" href="#pieces">PIECES</a><a class="mono" href="#checks">CHECKS</a><a class="mono" href="#threed">3D</a><a class="mono" href="#cmf">CMF</a><a class="mono" href="#files">FILES</a></div></nav>
 
-<header class="hero"><div class="wrap hgrid">
-<div><p class="mono k">TIGRE APPAREL · JV-JK02 · PATTERN ENGINEERING CASE STUDY · DEC 2026</p>
+<header class="hero"><div class="wrap hgrid hx">
+<figure class="render hfig"><img src="img/r_front_hero.webp" alt="The Harrington, sewn from the pattern pieces in a cloth simulation and rendered: raglan sleeves, stand collar with two buttons, brass zip, flap pockets" width="1180" height="900" fetchpriority="high"><figcaption class="mono">SIMULATED FROM THE PATTERN · RACING GREEN · BRASS ZIP · UK 40</figcaption></figure>
+<div class="htxt"><p class="mono k">TIGRE APPAREL · JV-JK02 · PATTERN ENGINEERING · DEC 2026</p>
 <h1>A MEN'S JACKET, <em>FROM BODY TO 3D</em></h1>
-<p class="lede">My first apparel pattern. A Harrington in the spirit of the Baracuta G9, size UK 40, drafted from published pattern-cutting methods. Every seam was checked against its partner, the jacket was graded into six sizes, and the real pieces were sewn together in a cloth simulation. Built with Claude in Python, Rhino 9 and Jevero, and rendered in Blender.</p>
-<div class="stats"><div><b>17</b><span class="mono dim">PATTERN PIECES</span></div><div><b>17/17</b><span class="mono dim">CHECKS PASS · UK 40</span></div><div><b>114 CM</b><span class="mono dim">FINISHED CHEST</span></div><div><b>6</b><span class="mono dim">SIZES · UK 36–46</span></div></div></div>
-<figure class="render"><img src="img/r_front_c.webp" alt="The Harrington, sewn from the pattern pieces in a cloth simulation and rendered: raglan sleeves, stand collar with two buttons, brass zip, flap pockets" width="1148" height="896"><figcaption class="mono">SIMULATED FROM THE PATTERN · BLENDER CYCLES</figcaption></figure>
+<p class="hlede">A G9-type Harrington, UK 40: drafted from published methods, every seam checked, sewn in a cloth simulation.</p>
+<div class="stats"><div><b>17</b><span class="mono dim">PATTERN PIECES</span></div><div><b>17/17</b><span class="mono dim">CHECKS PASS · UK 40</span></div><div><b>114 CM</b><span class="mono dim">FINISHED CHEST</span></div><div><b>6</b><span class="mono dim">SIZES · UK 36–46</span></div></div>
+<details class="fold"><summary class="mono">FULL INTRO</summary><p class="lede">My first apparel pattern. A Harrington in the spirit of the Baracuta G9, size UK 40, drafted from published pattern-cutting methods. Every seam was checked against its partner, the jacket was graded into six sizes, and the real pieces were sewn together in a cloth simulation. Built with Claude in Python, Rhino 9 and Jevero, and rendered in Blender.</p></details></div>
 </div></header>
 
 <section id="why"><div class="wrap two">
@@ -185,6 +199,24 @@ svg text{font-family:"JetBrains Mono",monospace}
 <tr><td>Motion</td><td>Walk cycle, After Effects</td><td>Turntable next, then a walk</td></tr>
 </tbody></table></div>
 <p>Two habits I took from her straight away. She lights so the outline of the garment reads, so these renders now have two strip lights behind the jacket. And the garment is judged moving on a body, never as a frozen shape, which is why the arms came down.</p></div>
+</div></section>
+
+<section id="cmf"><div class="wrap">
+<p class="mono k">09.2 · CMF</p><h2>ONE GREEN, <em>ONE WARM METAL</em></h2>
+<p class="lede">Every part, what it is made of, how it goes on, and the finish I am aiming for. Materials come from the bill of materials on sheet J12; colours are sampled from the detail renders above. The finishes are targets for sampling: none has been checked on real cloth yet.</p>
+<div class="sw">
+<div><i style="background:#2E4834"></i><b>Racing green</b><span class="mono dim">SHELL · #2E4834</span></div>
+<div><i style="background:#384635"></i><b>Rib green</b><span class="mono dim">RIB · #384635</span></div>
+<div><i style="background:#2E4834;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 9px)"></i><b>Tonal thread</b><span class="mono dim">TEX 40 · #2E4834</span></div>
+<div><i style="background:#C09667"></i><b>Antique brass</b><span class="mono dim">ZIP · #C09667</span></div>
+<div><i style="background:#77604F"></i><b>Horn-look</b><span class="mono dim">BUTTONS · #77604F</span></div>
+<div><i class="tart"></i><b>Tartan</b><span class="mono dim">LINING · SCHEMATIC</span></div>
+</div>
+<div class="tbl cmf"><table><thead><tr><th>PART · PIECES</th><th>MATERIAL</th><th>PROCESS</th><th>FINISH</th><th>COLOUR</th><th>WHY</th></tr></thead><tbody>
+<tr><td><b>SHELL</b><br><span class='mono dim'>01–05 · 06S · 09 · 10 · 12</span></td><td>Cotton/poly twill, water repellent, 150 cm wide · approx. 1.6 m</td><td>Cut on the straight grain · single needle + overlock · 5 mm tonal topstitch</td><td><span class='tgt'>TARGET</span>Matte twill face, no sheen; water beads off (DWR)</td><td class='mono'><span class='sq' style='background:#2E4834'></span>#2E4834</td><td>The G9 is a rain jacket: the umbrella yoke sheds water, so the cloth has to as well. Matte keeps the raglan and yoke lines reading as shape, not shine.</td></tr><tr><td><b>RIB · COLLAR, CUFFS, WAISTBAND</b><br><span class='mono dim'>06 · 07 · 08</span></td><td>1×1 rib knit</td><td>Cut cross-rib, cut shorter than its seam, stretched on so it pulls in</td><td><span class='tgt'>TARGET</span>Matte knit, tonal to the shell; clean 1×1 wale (4 render points per wale)</td><td class='mono'><span class='sq' style='background:#384635'></span>#384635</td><td>Closes neck, wrists and hem. Tonal, so the body reads as one block and only the metal stands out.</td></tr><tr><td><b>ZIP</b><br><span class='mono dim'>CF · UK 40</span></td><td>Two-way #5 metal, separating, 65 cm</td><td>Set into the CF between shell and facing, runs through the rib</td><td><span class='tgt'>TARGET</span>Antique brass, satin not mirror; Tigre T pull</td><td class='mono'><span class='sq' style='background:#C09667'></span>#C09667</td><td>The one warm accent on the front. Two-way so the hem can open when sitting.</td></tr><tr><td><b>BUTTONS</b><br><span class='mono dim'>2 collar · 2 flaps · 1 inside</span></td><td>24L (15 mm) horn-look</td><td>Buttonhole machine on the dog-ear lap and flaps</td><td><span class='tgt'>TARGET</span>Semi-gloss horn-look, cross-stitched in tonal thread</td><td class='mono'><span class='sq' style='background:#77604F'></span>#77604F</td><td>Brown sits between the brass and the green, so the trims read as one family.</td></tr><tr><td><b>BODY LINING</b><br><span class='mono dim'>L1 · L2 · 11 · 13</span></td><td>Tartan cotton, 150 cm · approx. 0.9 m</td><td>Bagged to the facings, waistband and cuffs</td><td><span class='tgt'>TARGET</span>Fraser-style tartan, soft plain hand</td><td class='mono'>PATTERN · NOT RENDERED</td><td>The G9's signature inside. All the colour goes on the inside, seen only when the jacket opens.</td></tr><tr><td><b>SLEEVE LINING</b><br><span class='mono dim'>L3 · L4</span></td><td>Polyester · approx. 0.7 m</td><td>Assembled with the body lining, bagged at the cuff</td><td><span class='tgt'>TARGET</span>Smooth, slight sheen</td><td class='mono'>TBD · TONAL</td><td>Slippery so the arm slides in over a knit; not seen when worn.</td></tr><tr><td><b>THREAD</b><br><span class='mono dim'>All seams</span></td><td>Tex 40 poly core</td><td>7 stitches per inch · 5 mm topstitch</td><td><span class='tgt'>TARGET</span>Tonal to the shell</td><td class='mono'><span class='sq' style='background:#2E4834'></span>#2E4834</td><td>Stitching is there to hold the shape, not to decorate it.</td></tr>
+</tbody></table></div>
+<div class="rule"><p class="mono k" style="margin:0 0 6px">COLOURWAY LOGIC</p><p style="margin:0">One dark tonal body (shell, rib and thread in the same green), one warm metal accent (brass zip, brown buttons), and colour only on the inside (tartan lining). A new colourway swaps the body colour and keeps the other two rules.</p></div>
+<p class="mono dim" style="margin-top:12px">HEX VALUES ARE AVERAGED PIXELS FROM D_COLLAR AND D_ZIP. UNDER THE CORAL STUDIO LIGHT IN THE HERO THE SAME CLOTH READS WARMER. THE TARTAN SWATCH IS A SCHEMATIC, NOT THE REAL SETT.</p>
 </div></section>
 
 <section id="who"><div class="wrap">
