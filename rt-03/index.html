@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RT-03 Home Control · TIGRE · Henry Ortega</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TIGRE RT-03: a desk control for lights, music and scenes, with a face inside its dial. Playable room, live 3D, blueprint, exploded view, wiring, build and print plan.">
+<meta property="og:type" content="article"><meta property="og:title" content="RT-03 · Turn it down · Tigre Studio">
+<meta property="og:description" content="One big ring, three knobs and eight keys run a small room, right on the page.">
+<meta property="og:image" content="https://tigrestudio.co/rt-03/img/og.jpg"><meta property="og:url" content="https://tigrestudio.co/rt-03/">
+<link rel="canonical" href="https://tigrestudio.co/rt-03/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../ts/ts-fonts.css"><link rel="stylesheet" href="../system/product-line.css?v=3">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>RT-03</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#play">Play</a><a href="#signal">Signal</a><a href="#live">3D</a><a href="#blueprint">Blueprint</a><a href="#anatomy">Anatomy</a><a href="#electronics">Electronics</a><a href="#build">Build</a><a href="#print">Print</a><a href="#cmf">Materials</a><a href="#process">Process</a><a href="#market">Market</a><a href="#family">Family</a></nav>
+ <button class="tog" id="tog" type="button" aria-label="Toggle light and dark mode">Paper / Ink</button>
+</header>
+<main id="main">
+
+<section class="phw">
+ <img src="img/hero.webp" width="2200" height="1210" fetchpriority="high" alt="RT-03: a low white desk control with graphite sides, three dark knobs, eight keys and a large orange ring around a round screen with two eyes">
+ <div class="phw-t"><h1>Turn it down</h1><p class="tag">RT-03 is a desk control for lights, music and scenes. The big ring turns, the face inside it stays still and watches.</p></div>
+</section>
+<div class="fline"><div class="wrap"><dl class="facts"><div><dt>Role</dt><dd>Product design, CMF, art direction</dd></div><div><dt>Method</dt><dd>Parametric CAD, directed with AI</dd></div><div><dt>Size</dt><dd>220 × 146 × 98 mm</dd></div><div><dt>Status</dt><dd>Digital prototype, not built yet</dd></div></dl></div></div>
+<div class="sixty">
+ <div><h3>The object</h3><p>A small deck that sits on a desk or a sideboard. One hand, no phone, no menus.</p></div>
+ <div><h3>The problem</h3><p>Dimming a lamp now means unlocking a phone, finding an app and waiting. Guests can't do it at all.</p></div>
+ <div><h3>The decision</h3><p>One control per idea. The ring dims, the knobs tune, the keys call a whole scene, and one orange key turns everything off.</p></div>
+ <div><h3>The result</h3><p>82 parts, 18 of them printed, and no soldering. It has been checked on screen. Nothing is built, and its program still has to be written.</p></div>
+</div>
+
+<section id="play" class="band play"><div class="wrap">
+ <div class="sh"><h2>Run the room</h2><p><b>Turn the orange ring</b> to dim the lamp. Turn a knob, press a key, and watch the room and the eyes react. Sound starts when you press play.</p></div>
+ <div class="live">
+  <div class="room" id="room"><svg id="rs" viewBox="0 0 1200 780" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A living room with a lamp, a screen, a window and a speaker"></svg><div class="stage" id="ps"><div class="load">Loading the deck</div></div><div class="say" id="say" role="status"><i></i><span>Turn the ring</span></div></div>
+  <div class="side">
+   <div id="js"></div>
+   <div class="deck keys8" id="ks" role="group" aria-label="Keys"></div>
+   <div class="card"><h3 id="mh">Evening</h3><p id="mp"></p></div>
+  </div>
+ </div>
+ <p class="note" style="margin-top:14px">A made-up room that shows what each control is for. The real deck has no program yet, so nothing here is a recording of it.</p>
+</div></section>
+
+<section id="signal" class="band"><div class="wrap">
+ <div class="sh"><h2>How a turn becomes light</h2><p>The ring isn't wired to the lamp. It sends a short message, and that message makes four hops. <b>Break one and see what still works.</b></p></div>
+ <div class="wire"><svg id="sg" viewBox="0 0 1200 300" role="img" aria-label="A message travels from the ring to the deck, over Wi-Fi to the home hub, and then to the lamp"></svg></div>
+ <div class="deck" style="margin-top:18px" id="sgd" role="group" aria-label="Try the message"><button type="button" class="go" data-a="send">Turn the ring</button><button type="button" data-a="wifi" aria-pressed="false">Cut the Wi-Fi</button><button type="button" data-a="hub" aria-pressed="false">Switch off the hub</button></div>
+ <div class="card" style="margin-top:20px;max-width:62ch" aria-live="polite"><h3 id="sh">Everything is on</h3><p id="sp">Press “Turn the ring” and follow the dot.</p></div>
+</div></section>
+
+<section id="live" class="band"><div class="wrap">
+ <div class="sh"><h2>Take it apart</h2><p>All 82 parts of the CAD model. Turn it, pull it open, look through it. <b>Click any part</b> to see what it is and how it's made.</p></div>
+ <div class="live">
+  <div class="stage" id="stage"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
+  <div class="side">
+   <div class="deck" id="modes" role="group" aria-label="View"><button type="button" data-m="final" aria-pressed="true">Final</button><button type="button" data-m="blueprint" aria-pressed="false">Blueprint</button><button type="button" data-m="clay" aria-pressed="false">Clay</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" class="sq" data-z=".85" aria-label="Zoom in">+</button><button type="button" class="sq" data-z="1.18" aria-label="Zoom out">−</button></div>
+   <div><label class="dial"><span>Explode</span><input id="ex" type="range" min="0" max="100" value="0"><output id="exo">0 %</output></label>
+   <label class="dial"><span>Slice</span><input id="sl" type="range" min="0" max="100" value="0"><output id="slo">Off</output></label></div>
+   <div class="deck" id="fin" role="group" aria-label="Colour"><button type="button" data-f="paper" aria-pressed="true"><i class="sw" style="background:#F1EDE3"></i>Paper</button><button type="button" data-f="ink" aria-pressed="false"><i class="sw" style="background:#17181B"></i>Ink</button><button type="button" data-f="signal" aria-pressed="false"><i class="sw" style="background:#FF5A1F"></i>Signal</button></div>
+   <div class="deck"><button type="button" id="back">See the back</button><button type="button" id="belly">See inside</button></div>
+   <div class="card" id="card" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="shots" style="margin-top:clamp(32px,4vw,60px)">
+  <figure class="fig w7"><img class="tr" src="img/macro.webp" width="1800" height="1125" loading="lazy" alt="Close view on orange: the big ring around two white eyes, three knobs and a row of white keys ending in an orange one"><figcaption><b>The ring and the eyes.</b> The ring is 84 mm across, so your whole hand can turn it. The face stays upright.</figcaption></figure>
+  <figure class="fig w5"><img src="img/under.webp" width="1800" height="1125" loading="lazy" alt="RT-03 upside down with its floor off, showing the key boards, the knob boards, a plug hub and the back of the screen"><figcaption><b>Underneath.</b> The floor comes off with nine screws. Every board plugs into the next one.</figcaption></figure>
+  <figure class="fig w5"><img src="img/back.webp" width="1800" height="1125" loading="lazy" alt="The plain white back of RT-03 on deep blue, with one small slot for the cable"><figcaption><b>Back.</b> One slot, one USB cable. Wall power never comes inside.</figcaption></figure>
+  <figure class="fig w7"><img src="img/night.webp" width="1800" height="1125" loading="lazy" alt="RT-03 in a dark room, lit warm from one side, its eyes half closed"><figcaption><b>Night.</b> The screen is the only thing that glows. In the night scene its eyes get sleepy.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="blueprint" class="band bp"><div class="wrap">
+ <div class="sh"><h2>Blueprint</h2><p>True views, drawn live from the model. <b>All sizes in millimetres.</b></p></div>
+ <div class="sheet" id="sheet"><div class="sheet-g"><div class="vw" data-v="front"><b>Front</b></div><div class="vw" data-v="iso"><b>Three-quarter</b></div><div class="vw" data-v="top"><b>Top</b></div><div class="vw" data-v="side"><b>Right side</b></div></div>
+  <div class="tb"><div><small>Title</small><b>TIGRE RT-03 home control</b></div><div><small>Parts</small><b>82</b></div><div><small>Unit</small><b>mm</b></div><div><small>Revision</small><b>2, key and wall pass</b></div><div><small>Date</small><b>Dec 2026</b></div><div><small>Drawn by</small><b>H. Ortega</b></div></div></div>
+</div></section>
+
+
+<section id="anatomy" class="band"><div class="wrap">
+ <div class="sh"><h2>Anatomy</h2><p>RT-01's idea, lying down: one outline pushed out to 208 mm and closed by two side cheeks. Everything else hangs from it.</p></div>
+ <div class="xp"><div class="xp-i" id="xi"><img class="tr" src="img/exploded.webp" width="1800" height="1350" loading="lazy" alt="Exploded view of RT-03: ring, knobs and keys above, side cheeks left and right, boards and floor below"></div><ol class="pl" id="xl"></ol></div>
+</div></section>
+
+<section id="electronics" class="band"><div class="wrap">
+ <div class="sh"><h2>Everything plugs in</h2><p>Seven ready-made boards and short cables. The round screen is also the brain and the Wi-Fi. Nobody needs a soldering iron.</p></div>
+ <div class="wire"><svg viewBox="0 0 1200 400" role="img" aria-label="Wiring diagram. A 5 volt USB adapter feeds the round screen. A hub joins the screen to three knob boards, and two key boards plug into the first and third knob boards. The screen talks to the home hub over Wi-Fi." id="wd"></svg></div>
+ <p class="note" style="margin-top:12px">Orange is power. Dashed lines carry signals. The hub also steps the 5 V signals down to the 3.3 V that the screen can take, so nothing should plug straight into the screen.</p>
+ <div class="kp"><div><b>5 V</b><span>from a bought USB adapter. No wall power inside.</span></div><div><b>7</b><span>boards, all plug-in.</span></div><div><b>0</b><span>solder joints.</span></div><div><b>≈$110</b><span>in boards and switches, before cables, adapter, screws and filament. An estimate.</span></div></div>
+ <div class="tw" style="margin-top:clamp(36px,4vw,60px)"><table class="tbl stk"><thead><tr><th>Part</th><th>What it does</th><th>Bought as</th></tr></thead><tbody id="et"></tbody></table></div>
+</div></section>
+
+<section id="build" class="band"><div class="wrap">
+ <div class="sh"><h2>Build it</h2><p>The full plan has 20 steps, with the wiring and the tests. Here are the 13 that add a part, in the real order.</p></div>
+ <div class="bd"><div class="stage" id="bst"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
+  <div class="bd-t"><div><div class="n" id="bn">1</div><h3 id="bh"></h3><p id="bp"></p></div>
+   <div><div class="ticks" id="bt" role="group" aria-label="Build steps"></div><div class="deck"><button type="button" class="sq" id="bprev" aria-label="Previous step">←</button><button type="button" class="sq" id="bnext" aria-label="Next step">→</button><button type="button" class="go" id="bplay" aria-pressed="false">Play the build</button><button type="button" id="bmode" aria-pressed="false">Blueprint</button></div></div></div>
+ </div>
+</div></section>
+
+
+<section id="print" class="band"><div class="wrap">
+ <div class="sh"><h2>Four plates</h2><p>18 printed pieces on a 256 mm bed. About <b>400 g of PLA</b> and <b>31 g of PETG</b>, plus supports inside the body.</p></div>
+ <figure class="fig" style="margin-bottom:28px"><img class="tr" src="img/plates.webp" width="2000" height="800" loading="lazy" alt="Four black print beds with every printed part of RT-03 laid out, the white body standing on its end"><figcaption>The whole kit, laid out as it prints.</figcaption></figure>
+ <div class="bd"><div class="stage" id="pst"><div class="load">Loading the plates</div><span class="hint">Drag to turn</span></div>
+  <div class="bd-t"><div><div class="n" id="pn">1</div><h3 id="pm"></h3><p id="pp"></p></div><div class="deck" id="pk" role="group" aria-label="Plate"></div></div></div>
+</div></section>
+
+
+<section id="cmf" class="band"><div class="wrap">
+ <div class="sh"><h2>Two orange parts</h2><p>Same rule as the rest of the family. The two orange parts are the ones you reach for without looking: the ring, and the key that ends the day.</p></div>
+ <figure class="fig"><img class="tr" src="img/trio.webp" width="2000" height="860" loading="lazy" alt="Three RT-03 decks side by side in near-black, warm white and orange"><figcaption><b>Ink, Paper, Signal.</b> Colour studies. Paper is the lead.</figcaption></figure>
+ <div class="tw" style="margin-top:clamp(32px,4vw,56px)"><table class="tbl stk"><thead><tr><th>Part</th><th>Colour</th><th>Prototype</th><th>In production</th><th>Why change</th></tr></thead><tbody id="ct"></tbody></table></div>
+ <p class="note" style="margin-top:14px">The production column is a proposal. A toolmaker and a supplier would confirm it.</p>
+</div></section>
+
+
+<section id="process" class="band"><div class="wrap">
+ <div class="sh"><h2>What the checks changed</h2><p>I set the idea, the look and how it should behave. An AI partner (Claude) wrote the CAD as code, checked it and found most of what's below.</p></div>
+ <div class="tw"><table class="tbl stk"><thead><tr><th>When</th><th>What we found</th><th>What changed</th></tr></thead><tbody>
+  <tr><th>1. The face</th><td data-l="Found">A dial on the right and a face on the left. It looked like a small RT-01.</td><td data-l="Changed">The face moved <b>inside the dial</b>. That's the whole character now.</td></tr>
+  <tr><th>2. The keys</th><td data-l="Found">Each key hit its switch after 0.3 mm. It looked right and couldn't be pressed.</td><td data-l="Changed">Real switch sizes and <b>4 mm of travel</b>.</td></tr>
+  <tr><th>3. The leaning wall</th><td data-l="Found">A hand resting on the dial bent it by about 7 mm.</td><td data-l="Changed">An <b>upright wall inside</b>, tied to the floor. Now an estimated 1.6 mm.</td></tr>
+  <tr><th>4. The cables</th><td data-l="Found">Standard cables didn't reach the hub.</td><td data-l="Changed">The hub moved onto the inner wall. <b>Two stock lengths</b> do the job.</td></tr>
+  <tr><th>5. The voltage</th><td data-l="Found">The knob and key boards talk at 5 V. The screen's pins take 3.3 V.</td><td data-l="Changed">All signals pass <b>through the hub</b>, which steps them down.</td></tr>
+  <tr><th>6. Still open</th><td data-l="Found">There is no program yet, and some sizes of the bought parts are guesses.</td><td data-l="Changed">Next: <b>measure the real boards</b>, print a test set and write the program.</td></tr>
+ </tbody></table></div>
+ <p class="note" style="margin-top:14px">These are checks on a digital model. Nothing has been printed or plugged in. Someone qualified has to check a finished one before it's left on. It's meant for lights, music and scenes, not for heaters, ovens or locks, and “All off” is not an emergency stop.</p>
+</div></section>
+
+<section id="market" class="band"><div class="wrap">
+ <div class="sh"><h2>From desk to shelf</h2><p>The hard part of a home control isn't the plastic. It's working with whatever people already own. This is the route I'd plan.</p></div>
+ <div class="road" id="rd"></div>
+ <div class="tw"><table class="tbl stk"><thead><tr><th>What has to change</th><th>Prototype</th><th>Product</th></tr></thead><tbody>
+  <tr><th>Set-up</th><td data-l="Prototype">Load a program from a computer</td><td data-l="Product"><b>Target: two minutes.</b> Scan a code, pick a room, done</td></tr>
+  <tr><th>What it talks to</th><td data-l="Prototype">One home system that I'd write it for</td><td data-l="Product"><b>Matter</b>, the shared smart-home standard, so it isn't tied to one brand</td></tr>
+  <tr><th>Boards</th><td data-l="Prototype">Seven boards and six cables</td><td data-l="Product"><b>One board</b>, with the same knobs and switches on it</td></tr>
+  <tr><th>Keys</th><td data-l="Prototype">Printed caps with engraved icons</td><td data-l="Product"><b>Two-shot moulded caps</b>, so the icons can't wear off</td></tr>
+  <tr><th>Rules, US first</th><td data-l="Prototype">None met or tested</td><td data-l="Product">FCC rules for anything with Wi-Fi, and a safety-listed power adapter. <b>A test lab confirms the final list.</b></td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section id="family" class="band fam"><div class="wrap">
+ <div class="sh"><h2>Third of four</h2><p>Same outline trick, same screws, same orange. RT-03 adds one rule that the next one can use.</p></div>
+ <div class="dna" id="dna"></div>
+ <div class="line">
+  <div class="first"><img src="img/macro.webp" width="1800" height="1125" loading="lazy" alt="RT-03 home control, close up"><div class="tx"><h3>RT-03 Home control</h3><p>Lights, music, scenes. Digital prototype, December 2026.</p></div></div>
+  <div class="slot on"><a href="../rt-01/"><div class="tx"><h3>RT-01 Terminal</h3><p>A speaker with a face. See the first one →</p></div></a></div>
+  <div class="slot on"><a href="../rt-02/"><div class="tx"><h3>RT-02 Robot arm</h3><p>Kids teach it by hand. See the second →</p></div></a></div>
+  <div class="slot"><div class="tx"><h3>RT-04</h3><p>To be decided.</p></div></div>
+ </div>
+</div></section>
+</main>
+<div class="spectrum"></div>
+<footer><div class="wrap"><span>RT-03 · Design by Henry Ortega, Tigre Studio, 2026</span><span>Every image is rendered from the CAD model</span><a href="../#/work">All work</a></div></footer>
+<script type="module" src="rt03.js"></script>
+<script src="/tl/layer.js?v=26" defer></script>
+</body>
+</html>

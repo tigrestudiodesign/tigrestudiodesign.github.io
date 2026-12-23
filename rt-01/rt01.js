@@ -17,7 +17,7 @@ const card = p => { const e = $('#card'); if (!p) { e.innerHTML = '<h3>119 parts
 const opts = {finish: FIN, role, face: 'face', metal: new Set(['drivers', 'pupil_screws', 'left_screws', 'right_screws', 'handle_screws', 'shaft_screws', 'set_screws', 'left_lid_screws', 'back_lid_screws', 'back_box_screws', 'left_box_screws', 'tray_screws', 'bay_screws', 'latch_screws', 'clamp_screws', 'shelf_screws', 'tone_nuts']), shell: new Set(['core', 'right_cheek', 'left_cheek', 'screen', 'glass', 'face', 'key_panel', 'keys', 'handle', 'left_box', 'back_box', 'light_tray', 'light_guide', 'left_lid', 'back_lid'])};
 const FRONT = [.56, -.8, .33], BACK = [-.5, .82, .3], MID = [6, 0, 96];
 let main;
-const when = (el, fn) => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); fn().catch(x => { const l = el.querySelector('.load'); if (l) l.textContent = 'The 3D view could not start in this browser. The pictures on this page show the same model.'; console.warn(x) }) } }, {rootMargin: '500px'}); o.observe(el) };
+const when = (el, fn) => { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); fn().catch(x => { const l = el.querySelector('.load'); if (l) l.textContent = 'The 3D view could not start in this browser. The pictures on this page show the same model.'; console.warn(x) }) } }, {rootMargin: '500px'}); o.observe(el) };
 const M = () => load('data/');
 
 /* ---------- live stage ---------- */

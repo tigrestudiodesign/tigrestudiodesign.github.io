@@ -60,7 +60,7 @@ export class Stage {
     this.root = new T.Group(); s.add(this.root); this.shadow = this.contact(); s.add(this.shadow); if (!o.bed) this.product();
     this.wide = o.wide || 1;   /* how much wider than tall the subject is, so narrow screens step back */
     this.span = o.span || 330; this.setView(o.view || [.62, -.84, .36], o.look || [0, 0, 92], this.span, 0);
-    new ResizeObserver(() => this.size()).observe(el); this.size(); new IntersectionObserver(e => { this.vis = e[0].isIntersecting; this.dirty = 2 }).observe(el);
+    new ResizeObserver(() => this.size()).observe(el); this.size(); new IntersectionObserver(e => { this.vis = e.at(-1).isIntersecting; this.dirty = 2 }).observe(el);
     if (o.onPick) this.picker(); const loop = t => { requestAnimationFrame(loop); if (this.vis && !document.hidden) this.tick(t) }; requestAnimationFrame(loop);
   }
   contact() { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 8, 64, 64, 62); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.55, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const m = new T.Mesh(new T.PlaneGeometry(...(this.o.shadow?.size || [330, 360])), new T.MeshBasicMaterial({map: new T.CanvasTexture(c), transparent: true, depthWrite: false})); m.position.set(...(this.o.shadow?.at || [0, 0, -8.4])); m.visible = !this.o.bed; return m }
@@ -83,8 +83,8 @@ export class Stage {
     }
     this.setMode('final');
   }
-  /* rig: joints from the CAD, each a turn about an axis at the exported pose. pose = {joint: degrees} */
-  solveFor(pose) { const M = {}, by = Object.fromEntries(this.rig.joints.map(j => [j.id, j])), f = id => { if (M[id]) return M[id]; const j = by[id], o = new T.Vector3(...j.o), a = (pose[j.of || id] - j.at) * Math.PI / 180, m = new T.Matrix4().makeTranslation(o).multiply(new T.Matrix4().makeRotationAxis(new T.Vector3(...j.ax), a)).multiply(new T.Matrix4().makeTranslation(o.clone().negate())); return M[id] = j.p ? f(j.p).clone().multiply(m) : m }; for (const j of this.rig.joints) f(j.id); return M }
+  /* rig: joints from the CAD, each a turn about an axis at the exported pose, or with slide:1 a move along it. pose = {joint: degrees or mm} */
+  solveFor(pose) { const M = {}, by = Object.fromEntries(this.rig.joints.map(j => [j.id, j])), f = id => { if (M[id]) return M[id]; const j = by[id], o = new T.Vector3(...j.o), a = (pose[j.of || id] - j.at) * Math.PI / 180, m = j.slide ? new T.Matrix4().makeTranslation(new T.Vector3(...j.ax).multiplyScalar(pose[j.of || id] - j.at)) : new T.Matrix4().makeTranslation(o).multiply(new T.Matrix4().makeRotationAxis(new T.Vector3(...j.ax), a)).multiply(new T.Matrix4().makeTranslation(o.clone().negate())); return M[id] = j.p ? f(j.p).clone().multiply(m) : m }; for (const j of this.rig.joints) f(j.id); return M }
   solve() { this.M = this.solveFor(this.pose); this.Q = {}; for (const k in this.M) this.Q[k] = new T.Quaternion().setFromRotationMatrix(this.M[k]) }
   setPose(p) { let ch = false; for (const k in p) if (Math.abs(this.pose[k] - p[k]) > 1e-4) { this.pose[k] = p[k]; ch = true } if (ch) { this.solve(); this.dirty = Math.max(this.dirty, 1) } return ch }
   hit(ev, filter) { const R = this._R ??= new T.Raycaster(), b = this.r.domElement.getBoundingClientRect(); R.setFromCamera(new T.Vector2((ev.clientX - b.left) / b.width * 2 - 1, 1 - (ev.clientY - b.top) / b.height * 2), this.c); return R.intersectObjects(this.parts.filter(p => p.n.visible && (!filter || filter(p))).map(p => p.m), false)[0]?.object.userData.p }

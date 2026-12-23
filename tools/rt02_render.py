@@ -21,13 +21,13 @@ def mat(n, col, rough=.5, metal=0, coat=0, spec=.35, grain=0, emit=0, layer=0):
     return m
 CW = dict(paper=dict(cheek='#F1EDE3', dark='#3A3D42', hot='#FF5A1F'), ink=dict(cheek='#1E1F23', dark='#4A4D54', hot='#FF5A1F'), signal=dict(cheek='#FF5A1F', dark='#17181B', hot='#F2EEE6'))
 ROLE = {}
-for k, v in dict(cheek='base servo_housing gripper_palm pen_hand scoop_hand eye_housing console twin_turret twin_link twin_hand twin_sensor_cover white_mission_block', hot='click_key drive_disc gear_guard big_key_record big_key_play thumb_knob twin_finger mission_block perch_cover').items():
+for k, v in dict(cheek='base shoulder_turret servo_housing gripper_palm pen_hand scoop_hand eye_housing console twin_turret twin_link twin_hand twin_sensor_cover white_mission_block', hot='click_key drive_disc shoulder_disc gear_guard big_key_record big_key_play thumb_knob twin_finger mission_block perch_cover').items():
     for m in v.split(): ROLE[m] = k
 def mats(cw):
     c = CW[cw]; R = {k: mat(k+cw, c[k], .46 if k != 'hot' else .4, grain=.05, coat=.1 if k == 'hot' else 0) for k in c}; st = mat('steel', '#B9BEC5', .28, 1)
     X = dict(micro_servo=mat('servo', '#2F64A8', .3, coat=.3), light_micro_servo=mat('servo2', '#3F82CC', .3, coat=.3), controller_with_plug_in_shield=mat('pcb', '#1F6F78', .38, coat=.4), joint_sensor=mat('pcbk', '#1B1D21', .4, coat=.4), stop_button=mat('red', '#D0201F', .3, coat=.5),
       light_module=mat('lamp', '#E02A1A', .3, coat=.3), pupils=mat('pupil', '#101114', .18, coat=.8), soft_driven_finger=mat('tpu', '#8A9098', .7), one_arm_servo_horn=mat('horn', '#F4F2EC', .4))
-    X['soft_free_finger'] = X['soft_driven_finger']; X['two_arm_servo_horn'] = X['one_arm_servo_horn']; X['push_button_module'] = X['folded_switch_board'] = X['joint_sensor']
+    X['standard_servo'] = mat('servo3', '#1B1D21', .35, coat=.3); X['large_servo_horn'] = X['one_arm_servo_horn']; X['steel_weight_strips'] = st; X['soft_free_finger'] = X['soft_driven_finger']; X['two_arm_servo_horn'] = X['one_arm_servo_horn']; X['push_button_module'] = X['folded_switch_board'] = X['joint_sensor']
     if cw != 'paper': X['mission_block'] = mat('blk', '#FF5A1F', .4)
     return lambda k: X.get(k) or (st if 'screw' in k or 'nut' in k or 'bolt' in k or k == 'folded_switch_lever' else R[ROLE.get(k, 'dark')])
 BUF = {}
@@ -79,7 +79,7 @@ def aim(loc, look, lens, f=None):
 FOOT = 0; EXPO = 0
 def studio(k=1, key=420, fill=70, rim=180, side=1, look=(0, 0, .8)):
     soft((-4.6*k*side, -4.2*k, 6.2*k), look, 4*k, 3*k, key*k*k, '#FFF6EA'); soft((6*k*side, -3.5*k, 2.4*k), look, 4*k, 4*k, fill*k*k, '#EAF1FF'); soft((1*k*side, 5*k, 5.5*k), look, 5*k, 1.4*k, rim*k*k)
-ARM = lambda b: not b.startswith(('twin.', 'pen_', 'scoop', 'soft_', 'keys[4', 'keys[5', 'keys[6', 'key_screws[4', 'key_screws[5', 'key_screws[6', 'block'))
+ARM = lambda b: not b.startswith(('twin.', 'pen_', 'scoop', 'soft_', 'keys[3', 'keys[4', 'keys[5', 'key_screws[3', 'key_screws[4', 'key_screws[5', 'block'))
 TWIN = lambda b: b.startswith('twin.'); BLK = lambda b: b.startswith('block'); C = (-1.75, 0, 1.0)
 P1 = both(-18, 12, -52, -62, -14.5)
 if SHOT == 'hero':
