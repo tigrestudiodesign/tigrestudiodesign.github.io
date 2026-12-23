@@ -3,6 +3,8 @@
 Geometry: the closed outlines of the step-6 PARTS drawing in jv-pattern-study/index.html
 (aria-label "JV-TR01 step 6"), scaled 2.083 mm per SVG unit (areas match sheet 12),
 each part extruded to its MATERIAL + SKIVE SPEC thickness, EMBER colourway.
+Backing parts sit under the part they support (25F under 25, 29R under 29, 02L under 02, 09R under 09),
+lifted apart by LIFT so the layers read. Positions are laid out for the picture; outlines and gauges are not changed.
 Perforations and T marks come from the same drawing. Nothing here is a photo of a cut part.
 
 Run:  /usr/bin/python3.11 tools/jv_cutkit_render.py OUT.png [samples] [WxH]
@@ -11,6 +13,7 @@ import re, sys, math
 import bpy, bmesh
 from shapely.geometry import Polygon
 from shapely.validation import make_valid
+from shapely.affinity import translate
 
 HERE = __file__.rsplit('/tools/', 1)[0]
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/jv_cutkit.png'
@@ -156,16 +159,24 @@ def solid(name, pg, z0, t, material, bevel=0.00025):
         f.use_smooth = False
     return ob
 
+# picture layout: top-left corner of each part in mm (x right, y down) and its lift; None = resting on the mat
+LIFT = 34.0
+LAY = {'01': (0, 0, 0), '25F': (303, 4, 0), '25': (300, 0, LIFT), '29R': (308, 168, 0), '29': (305, 165, LIFT * .8),
+       '11R': (492, 140, 0), '02L': (305, 290, 0), '02': (304, 289, LIFT * .8), '26': (482, 285, 0), '11': (10, 318, 0),
+       '15': (155, 330, 0), '09R': (315, 404, 0), '09': (311, 400, LIFT * .7), '37': (432, 388, 0), '35': (492, 398, 0)}
+shift = {}
 parts = {}
 for nm, pts in zip(names, outlines):
     t_mm, mk = SPEC[nm]
     pg = poly_of(pts)
-    parts[nm] = (solid('P' + nm, pg, 0.0, t_mm / 1000, M[mk], 0.0004 if mk == 'foam' else 0.00025), pg, t_mm / 1000)
+    lx, ly, lz = LAY[nm]; bx = pg.bounds; dx, dy = lx / 1000 - bx[0], -ly / 1000 - bx[3]
+    shift[nm] = (dx, dy, lz / 1000); pg = translate(pg, dx, dy)
+    parts[nm] = (solid('P' + nm, pg, lz / 1000, t_mm / 1000, M[mk], 0.0004 if mk == 'foam' else 0.00025), pg, t_mm / 1000)
 
 # perforations through 01 (circles from the drawing; r 0.35 u = 0.73 mm)
 cut = None
 for cx, cy, r in circles:
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r * U, depth=0.01, location=(cx * U, -cy * U, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r * U, depth=0.01, location=(cx * U + shift['01'][0], -cy * U + shift['01'][1], 0))
     o = bpy.context.active_object
     bpy.ops.object.transform_apply(location=True, scale=True)
     if cut is None:
@@ -175,9 +186,7 @@ for cx, cy, r in circles:
         bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); cut.select_set(True)
         bpy.context.view_layer.objects.active = cut; bpy.ops.object.join()
 if cut is not None:
-    host = min(parts.items(), key=lambda kv: kv[1][1].distance(Polygon([(circles[0][0] * U, -circles[0][1] * U),
-                                                                          (circles[0][0] * U + 1e-6, -circles[0][1] * U),
-                                                                          (circles[0][0] * U, -circles[0][1] * U + 1e-6)])))[0]
+    host = '01'  # all perforations sit on the vamp of part 01
     ob = parts[host][0]
     bo = ob.modifiers.new('perf', 'BOOLEAN'); bo.object = cut; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
     # boolean before bevel so the holes get the edge round too
@@ -188,9 +197,10 @@ if cut is not None:
 # T marks (EMBER: paper T), raised 0.25 mm on the part they sit on
 logo_pgs = []
 for i, pts in enumerate(logos):
-    pg = poly_of(pts); logo_pgs.append(pg)
-    host = max(parts.items(), key=lambda kv: kv[1][1].intersection(pg).area)[0]
-    t_host = parts[host][2]
+    pg = poly_of(pts)
+    host = max(parts, key=lambda k: translate(parts[k][1], -shift[k][0], -shift[k][1]).intersection(pg).area)
+    pg = translate(pg, shift[host][0], shift[host][1]); logo_pgs.append(pg)
+    t_host = parts[host][2] + shift[host][2]
     solid('T%d' % i, pg, t_host - 0.00005, 0.0003, M['logo'], 0.00008)
 
 # ---------- cutting mat with a 10 mm grid
@@ -207,8 +217,8 @@ br = nt.nodes.new('ShaderNodeTexBrick'); br.offset = 0.0; br.squash = 1.0
 br.inputs['Scale'].default_value = 1.0
 br.inputs['Brick Width'].default_value = 0.010; br.inputs['Row Height'].default_value = 0.010
 br.inputs['Mortar Size'].default_value = 0.00035; br.inputs['Mortar Smooth'].default_value = 0.2
-br.inputs['Color1'].default_value = srgb('#1C1E1F'); br.inputs['Color2'].default_value = srgb('#1C1E1F')
-br.inputs['Mortar'].default_value = srgb('#27292B')
+br.inputs['Color1'].default_value = srgb('#A8A298'); br.inputs['Color2'].default_value = srgb('#A8A298')
+br.inputs['Mortar'].default_value = srgb('#9F988D')
 br2 = nt.nodes.new('ShaderNodeTexBrick'); br2.offset = 0.0; br2.squash = 1.0
 br2.inputs['Brick Width'].default_value = 0.10; br2.inputs['Row Height'].default_value = 0.10
 br2.inputs['Mortar Size'].default_value = 0.0007
@@ -217,7 +227,7 @@ br2.inputs['Mortar'].default_value = (0, 0, 0, 1)
 nt.links.new(tc.outputs['Object'], br.inputs['Vector']); nt.links.new(tc.outputs['Object'], br2.inputs['Vector'])
 mix2 = nt.nodes.new('ShaderNodeMix'); mix2.data_type = 'RGBA'  # every 100 mm a warmer line
 nt.links.new(br2.outputs['Fac'], mix2.inputs['Factor'])
-nt.links.new(br.outputs['Color'], mix2.inputs[6]); mix2.inputs[7].default_value = srgb('#3A2F28')
+nt.links.new(br.outputs['Color'], mix2.inputs[6]); mix2.inputs[7].default_value = srgb('#938B7F')
 nt.links.new(mix2.outputs[2], bsdf.inputs['Base Color'])
 matob.data.materials.append(mm)
 
@@ -234,14 +244,14 @@ def place(nm):
         pg = pg.difference(lg.buffer(0.006))
     if pg.geom_type != 'Polygon':
         pg = max(pg.geoms, key=lambda g: g.area)
-    for size in (0.016, 0.012):
+    for size in (() if nm in ('25F', '29R', '02L', '09R') else (0.015, 0.012)):
         w, h = 0.62 * size * n + 0.003, size * 0.8 + 0.003
         c = polylabel(pg, tolerance=0.0005)
         if pg.contains(sbox(c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)):
-            return c.x, c.y, parts[nm][2], size, SPEC[nm][1] in ('tricot', 'foam', 'tpu', 'nonwoven')
+            return c.x, c.y, parts[nm][2] + shift[nm][2], size, SPEC[nm][1] in ('tricot', 'foam', 'tpu', 'nonwoven')
     pg = parts[nm][1]; minx_, miny_, maxx_, _ = pg.bounds
     xs = pg.intersection(sbox(minx_, miny_, maxx_, miny_ + 0.004)).centroid.x
-    return xs, miny_ - 0.012, 0.0, 0.014, False
+    return xs, miny_ - 0.011, 0.0, 0.012, True
 for nm in names:
     x, y, z, size, light_bg = place(nm)
     cu = bpy.data.curves.new('L' + nm, 'FONT'); cu.body = nm; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
@@ -251,10 +261,10 @@ for nm in names:
     print('LABEL', nm, round(x, 3), round(y, 3), 'on part' if z else 'on mat')
 
 # ---------- camera + light
-cam = bpy.data.cameras.new('cam'); cam.lens = 76; cam.sensor_width = 36
+cam = bpy.data.cameras.new('cam'); cam.lens = 90; cam.sensor_width = 36
 camob = bpy.data.objects.new('cam', cam); sc.collection.objects.link(camob); sc.camera = camob
-elev = math.radians(52); dist = 2.05
-tgt = (cxm, cym - 0.01, 0)
+elev = math.radians(43); dist = 1.75  # lower than the first version (52): the part edges and their shadows show
+tgt = (cxm, cym - 0.005, 0)
 camob.location = (tgt[0] + 0.0, tgt[1] - dist * math.cos(elev), dist * math.sin(elev))
 d = camob.location.copy(); import mathutils
 dirv = mathutils.Vector(tgt) - d
@@ -269,9 +279,10 @@ def area(name, loc, size, power, color=(1, 1, 1), look=tgt, shape='RECTANGLE', s
     v = mathutils.Vector(look) - mathutils.Vector(loc); o.rotation_euler = v.to_track_quat('-Z', 'Y').to_euler()
     return o
 
-area('key', (cxm - 1.6, cym + 0.2, 1.25), 1.3, 62, shape='RECTANGLE', sy=0.9)
-area('fill', (cxm + 1.7, cym - 1.0, 1.0), 1.6, 3.2)
-area('rim', (cxm + 0.3, cym + 1.7, 0.55), 1.8, 32, color=(1.0, 0.93, 0.86), sy=0.25, shape='RECTANGLE')
+# one small raking key from the back left: each thin part throws a shadow you can read its gauge from
+area('key', (cxm - 1.5, cym + 0.75, 0.62), 0.32, 42, color=(1.0, 0.97, 0.93), shape='RECTANGLE', sy=0.32)
+area('top', (cxm + 0.2, cym + 0.3, 1.9), 1.6, 17, shape='RECTANGLE', sy=1.0)
+area('fill', (cxm + 1.7, cym - 1.0, 1.0), 1.6, 7.0)
 
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = 'PNG'
