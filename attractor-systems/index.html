@@ -9,7 +9,7 @@
 <meta property="og:description" content="Distance as a design input: perforated halftone panels and a pavilion whose openings and columns are sized by an attractor, built in Grasshopper and specified for fabrication.">
 <meta property="og:image" content="https://tigrestudio.co/attractor-systems/img/halftone.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="case.css?v=6">
+<link rel="stylesheet" href="case.css?v=7">
 <link rel="stylesheet" href="../system/product-first.css?v=1">
 <script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script><meta name="tl-film" content="img/film.mp4|img/film.jpg|One idea at two scales">
 <meta name="tl-mood" content="../img/mood/loop/attractor.mp4|Fields that pull form.|Mood · attractor field||../img/mood/attractor.webp">
@@ -19,7 +19,7 @@
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="ATTRACTOR SYSTEMS sections"><div class="wrap">
  <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ ATTRACTOR SYSTEMS</span></a>
- <ul><li><a href="#field">Live field</a></li><li><a href="#panels">Panels</a></li><li><a href="#pavilion">Pavilion</a></li><li><a href="#uses">Uses</a></li><li><a href="//tigrestudio.co/">Portfolio ↗</a></li></ul>
+ <ul><li><a href="#field">Live field</a></li><li><a href="#panels">Panels</a></li><li><a href="#spec">Spec</a></li><li><a href="#pavilion">Pavilion</a></li><li><a href="#uses">Uses</a></li><li><a href="//tigrestudio.co/">Portfolio ↗</a></li></ul>
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
@@ -29,8 +29,17 @@
  <p class="tag">DISTANCE IS A DESIGN INPUT.</p>
  <p class="lede">One idea, two scales. Measure how far every element is from something, pass that number through a curve, and let it set a size. At hand scale it perforates a panel; at building scale it opens a roof and thickens the columns that hold it. Move the attractor and the whole pattern answers.</p>
  <div class="spec"><div><span class="mono">Systems</span><b>2</b></div><div><span class="mono">Ways to move an attractor</span><b>3</b></div><div><span class="mono">Hole radius</span><b>0.05 → 0.62</b></div><div><span class="mono">Fabrication sizes</span><b>Gene Pool</b></div></div>
- <div class="hero-img"><button class="shot" type="button" data-full="img/pre_roof_aerial.webp" aria-label="Enlarge: Attractor pavilion, my Rhino model: a wavy perforated roof on round columns, openings sized by distance to the attractor"><img src="img/pre_roof_aerial.webp" alt="Attractor pavilion, my Rhino model: a wavy perforated roof on round columns, openings sized by distance to the attractor" width="1600" height="900" fetchpriority="high"></button><span class="pf-cap">My Rhino model · not the Vizcom pass</span></div>
+ <div class="hero-img"><button class="shot" type="button" data-full="img/halftone.webp" aria-label="Enlarge: Drilled light panels: two brushed aluminium plates whose hole sizes follow the attractor field, lit orange from behind"><img src="img/halftone.webp" alt="Drilled light panels: two brushed aluminium plates whose hole sizes follow the attractor field, lit orange from behind" width="1800" height="1005" fetchpriority="high"></button><span class="pf-cap">Drilled light panel · Vizcom pass on my Rhino geometry · viewport in 01</span></div>
 </div></header>
+<section class="c60 grid" id="case60" aria-label="The case in 60 seconds"><div class="wrap">
+ <div class="c60h"><h2>THE CASE IN 60 SECONDS</h2><span class="mono">Pattern engineering for perforated products</span></div>
+ <div class="c60g">
+  <div><b>WHO</b><p>Product teams that need holes or texture that change across a part: speaker grilles, upper perforation, lit panels. Built by me in Grasshopper.</p></div>
+  <div><b>PROBLEM</b><p>A flat repeat ignores where a part needs air, light or strength. A free gradient does the opposite: hundreds of hole sizes nobody can tool.</p></div>
+  <div><b>DECISION</b><p>Size every hole by its distance to an attractor (sine, remap), then <i>snap each size to a short list of real ones</i>: stepped drill bits, a Gene Pool of parts.</p></div>
+  <div class="r"><b>RESULT</b><p>One definition built three ways; a Rhino model of two 3 mm aluminium panels and a pavilion; Vizcom passes; a live field. <i>Not yet made:</i> no sample shown, light and airflow untested.</p></div>
+ </div>
+</div></section>
 <section class="sec grid" id="field" style="padding-top:0"><div class="wrap">
  <div class="sec-h"><h2>THE <em>FIELD</em>, LIVE</h2><span class="mono">Move the cursor · the knobs change the pattern</span></div>
  <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0a0a0a">
@@ -55,6 +64,27 @@
   <table class="cmf"><tbody><tr><th scope="row">Material</th><td>3 mm aluminium sheet</td></tr><tr><th scope="row">Finish</th><td>Brushed, clear anodise</td></tr><tr><th scope="row">Colour</th><td><span class="sw" style="background:#c8c8c6"></span><span class="sw" style="background:#ff4a1c"></span>Natural aluminium · Tigre Orange backlight</td></tr><tr><th scope="row">Process</th><td>CNC drilled with stepped bit sizes snapped to the remapped radii</td></tr><tr><th scope="row">Light</th><td>Edge-lit LED panel 40 mm behind, on standoffs</td></tr></tbody></table></div>
  </article>
 </div></section>
+<section class="sec grid" id="spec"><div class="wrap">
+ <div class="sec-h"><h2>PART <em>SPEC</em></h2><span class="mono">01 panel + 02 pavilion · CMF · make · test plan</span></div>
+ <table class="spt"><caption class="mono" style="text-align:left;caption-side:top;padding-bottom:10px">Per part · <span class="tg">TARGET</span>= my spec target, not a measured value</caption><thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">Process</th><th scope="col">Finish target</th><th scope="col">Colour</th><th scope="col">Reason</th></tr></thead><tbody><tr><th scope="row">Face plate</th><td>Aluminium sheet, 3 mm · <span class="tg">TARGET</span>5052-H32</td><td>CNC drilled, stepped bits snapped to the remapped radii; deburr both faces</td><td><span class="tg">TARGET</span>Linear brush, Ra 0.4–0.8 µm · clear anodise 10–15 µm · 15–25 GU at 60°</td><td><span class="sw" style="background:#c8c8c6"></span><span class="hx">#C8C8C6</span> natural</td><td>Low gloss keeps the hole field readable from any angle; anodise keeps prints and oxide off the grain.</td></tr><tr><th scope="row">Corner standoffs</th><td><span class="tg">TARGET</span>Stainless 304</td><td>Turned, threaded; hold the plate off the light</td><td><span class="tg">TARGET</span>Bead-blast satin, Ra 0.8–1.6 µm</td><td><span class="sw" style="background:#c0bab7"></span><span class="hx">#C0BAB7</span></td><td>Matte caps sit quietly against the brush instead of catching hot highlights.</td></tr><tr><th scope="row">Light panel</th><td>Edge-lit LED panel, 40 mm behind the plate</td><td>Bought-in module on standoffs</td><td><span class="tg">TARGET</span>Opal diffuser ≥ 85 % transmission, no visible LED dots</td><td><span class="sw" style="background:#ff4a1c"></span><span class="hx">#FF4A1C</span> Tigre Orange</td><td>The holes are the graphic; even light behind them makes every hole read at its true size.</td></tr><tr><th scope="row">Roof cassette</th><td>Aluminium cassette panels (pavilion)</td><td>Laser cut, sizes from the Gene Pool</td><td><span class="tg">TARGET</span>Polyester powder coat, satin 30 ± 5 GU</td><td><span class="sw" style="background:#f1f0ec;box-shadow:0 0 0 1px #0003"></span><span class="hx">#F1F0EC</span> signal white</td><td>White bounces light down through the openings; satin hides panel-to-panel flatness drift.</td></tr><tr><th scope="row">Columns</th><td>Spun precast concrete (pavilion)</td><td>Cast to Gene Pool diameters only</td><td><span class="tg">TARGET</span>Fair-faced, clear matte seal ≤ 10 GU</td><td><span class="sw" style="background:#b9b5ae"></span><span class="hx">#B9B5AE</span> raw concrete</td><td>Raw grey lets the white roof and the light do the work; few diameters means few moulds.</td></tr></tbody></table>
+ <div class="spcards"><p class="mono" style="margin:0 0 10px">Per part · tap to open · <span class="tg">TARGET</span>= spec target, not measured</p><details><summary><b>Face plate</b><span>Brushed · 15–25 GU</span></summary><dl><dt>Material</dt><dd>Aluminium sheet, 3 mm · <span class="tg">TARGET</span>5052-H32</dd><dt>Process</dt><dd>CNC drilled, stepped bits snapped to the remapped radii; deburr both faces</dd><dt>Finish</dt><dd><span class="tg">TARGET</span>Linear brush, Ra 0.4–0.8 µm · clear anodise 10–15 µm · 15–25 GU at 60°</dd><dt>Colour</dt><dd><span class="sw" style="background:#c8c8c6"></span><span class="hx">#C8C8C6</span> natural</dd><dt>Why</dt><dd>Low gloss keeps the hole field readable from any angle; anodise keeps prints and oxide off the grain.</dd></dl></details><details><summary><b>Corner standoffs</b><span>Satin · Ra 0.8–1.6</span></summary><dl><dt>Material</dt><dd><span class="tg">TARGET</span>Stainless 304</dd><dt>Process</dt><dd>Turned, threaded; hold the plate off the light</dd><dt>Finish</dt><dd><span class="tg">TARGET</span>Bead-blast satin, Ra 0.8–1.6 µm</dd><dt>Colour</dt><dd><span class="sw" style="background:#c0bab7"></span><span class="hx">#C0BAB7</span></dd><dt>Why</dt><dd>Matte caps sit quietly against the brush instead of catching hot highlights.</dd></dl></details><details><summary><b>Light panel</b><span>40 mm gap · opal</span></summary><dl><dt>Material</dt><dd>Edge-lit LED panel, 40 mm behind the plate</dd><dt>Process</dt><dd>Bought-in module on standoffs</dd><dt>Finish</dt><dd><span class="tg">TARGET</span>Opal diffuser ≥ 85 % transmission, no visible LED dots</dd><dt>Colour</dt><dd><span class="sw" style="background:#ff4a1c"></span><span class="hx">#FF4A1C</span> Tigre Orange</dd><dt>Why</dt><dd>The holes are the graphic; even light behind them makes every hole read at its true size.</dd></dl></details><details><summary><b>Roof cassette</b><span>Satin · 30 ± 5 GU</span></summary><dl><dt>Material</dt><dd>Aluminium cassette panels (pavilion)</dd><dt>Process</dt><dd>Laser cut, sizes from the Gene Pool</dd><dt>Finish</dt><dd><span class="tg">TARGET</span>Polyester powder coat, satin 30 ± 5 GU</dd><dt>Colour</dt><dd><span class="sw" style="background:#f1f0ec;box-shadow:0 0 0 1px #0003"></span><span class="hx">#F1F0EC</span> signal white</dd><dt>Why</dt><dd>White bounces light down through the openings; satin hides panel-to-panel flatness drift.</dd></dl></details><details><summary><b>Columns</b><span>Matte · ≤ 10 GU</span></summary><dl><dt>Material</dt><dd>Spun precast concrete (pavilion)</dd><dt>Process</dt><dd>Cast to Gene Pool diameters only</dd><dt>Finish</dt><dd><span class="tg">TARGET</span>Fair-faced, clear matte seal ≤ 10 GU</dd><dt>Colour</dt><dd><span class="sw" style="background:#b9b5ae"></span><span class="hx">#B9B5AE</span> raw concrete</dd><dt>Why</dt><dd>Raw grey lets the white roof and the light do the work; few diameters means few moulds.</dd></dl></details></div>
+ <p class="cwl"><b>Colourway logic:</b> the drilled metal never changes; colourways live in the light (Tigre Orange #FF4A1C, or a warm white as a proposed option), so one cut file and one set of drill bits make every colourway.</p>
+ <details class="mk" open data-pc><summary class="sec-h"><h3>HOW IT IS <em>MADE</em></h3><span class="mono">Panel · assembly order · tolerances · test plan</span></summary>
+ <ol class="asm">
+  <li><b>Export</b>Grasshopper writes hole centres grouped by snapped size: one list per drill bit.</li>
+  <li><b>Drill</b>CNC drills one bit at a time, so tool changes = number of sizes (estimate: the size count you pick).</li>
+  <li><b>Finish</b>Deburr both faces, brush along one axis, then clear anodise so the hole walls match the face.</li>
+  <li><b>Mount</b>Standoffs to the wall, LED panel 40 mm behind, face plate last: it lifts off for service.</li>
+ </ol>
+ <p class="mono" style="margin:0"><span class="tg">TARGET</span>hole position ± 0.1 mm · web between holes ≥ 1.5 mm, else the hole drops one size · holes under 1 mm are not drilled</p>
+ <details class="fo" open data-pc><summary><em>WHAT I WOULD TEST FIRST</em> · planned, not done</summary><div><ol>
+  <li><b>Coupon.</b> Drill a small offcut with every snapped size; check burr, and whether the densest rings warp the 3 mm sheet.</li>
+  <li><b>Light gap.</b> Is 40 mm enough for even glow, or do large holes show hot spots? Try three gaps.</li>
+  <li><b>Anodise at the hole wall.</b> Does the drilled edge take the same colour as the brushed face?</li>
+  <li><b>Reading distance.</b> At what distance do the rings read? Tune the frequency knob from the live field above.</li>
+ </ol></div></details>
+ </details>
+</div></section>
 <section class="sec lgrid" id="pavilion"><div class="wrap">
  <div class="sec-h"><h2>ATTRACTOR <em>PAVILION</em></h2><span class="mono">02 · building scale</span></div>
  <article class="obj" style="border-top:0;padding-top:0;border-color:#0002">
@@ -75,6 +105,21 @@
 </div></section>
 <section class="sec" id="uses"><div class="wrap">
  <div class="sec-h"><h2>WHERE IT <em>GOES</em></h2><span class="mono">The same field, other products</span></div>
+ <div class="fitx">
+  <div><p class="num">The skill under the roof</p><h3>GRADED PERFORATION A FACTORY CAN MAKE</h3>
+   <p>The pavilion is the big demo. The skill a product team would hire for is the rule underneath: open where the part needs air or light, solid where it needs strength or grip, and every hole one of a few real sizes.</p>
+   <details class="pfo" open data-pc><summary class="mono">Where the proof is on this page</summary><ul class="proof">
+    <li><b>Field logic · on this page</b>Closest Point → sine → remap, built three ways in my <a href="#panels">Grasshopper definition</a>.</li>
+    <li><b>Manufacturing snap · on this page</b>Find Similar Member against a Gene Pool, so the <a href="#pavilion">pavilion</a> needs a handful of parts.</li>
+    <li><b>Spec · on this page</b>3 mm aluminium, stepped drill bits, finish targets per part in the <a href="#spec">panel spec</a>.</li>
+   </ul></details>
+   <p class="mono note2" style="margin:0">Right: the same rule on a round grille, running in your browser. Drag to move the driver. A sketch with example values (Ø 80 mm, 0.8 mm sheet, pitch 3.2 mm, holes Ø 1.0–2.8 mm), not a modelled or tested part.</p>
+  </div>
+  <div><div class="grl"><canvas id="grl" role="img" aria-label="Browser sketch: a round speaker grille whose hole sizes follow the distance to a draggable driver point, with a solid grip band, each hole snapped to a set number of drill sizes"></canvas><span class="tagd">Browser sketch · example values</span></div>
+   <div class="grlc" role="group" aria-label="Number of drill sizes"><span class="mono">Drill sizes</span><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="5" aria-pressed="true">5</button><button type="button" data-n="8" aria-pressed="false">8</button><button type="button" data-n="0" aria-pressed="false">Free</button></div>
+   <div class="grlo" aria-live="polite"><div><span class="mono">Holes</span><b id="gH">0</b></div><div><span class="mono">Unique sizes</span><b id="gU">0</b></div><div><span class="mono">Open area</span><b id="gA">0</b></div><div><span class="mono">Min web</span><b id="gW">0</b></div></div>
+  </div>
+ </div>
  <div class="rel">
   <div style="border:1px solid var(--line);border-radius:16px;padding:20px;background:#111113"><span class="mono">Footwear</span><h3 style="font-size:26px;margin:8px 0 6px">Perforation maps</h3><p style="margin:0;color:#bdbdc2;font-size:15px">Breathing holes on an upper graded by a heat or pressure map instead of a flat pattern.</p></div>
   <div style="border:1px solid var(--line);border-radius:16px;padding:20px;background:#111113"><span class="mono">Hardware</span><h3 style="font-size:26px;margin:8px 0 6px">Speaker grilles</h3><p style="margin:0;color:#bdbdc2;font-size:15px">Open area where the driver needs it, solid where the hand grips, all snapped to standard drill sizes.</p></div>
@@ -118,6 +163,39 @@
  new IntersectionObserver(function(es){vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis&&!RM)raf=requestAnimationFrame(loop)}).observe(cv);
  fit();draw();
 })();
+</script>
+<script>
+(function(){var cv=document.getElementById('grl');if(!cv)return;var x=cv.getContext('2d'),W,N=5,drv=[.44,.4],drag=false;
+ var D=80,P=3.2,DMIN=1,DMAX=2.8,CUT=1;
+ function fit(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.width*d;x.setTransform(d,0,0,d,0,0);W=r.width;draw()}
+ function snap(v){if(!N)return v;var st=(DMAX-DMIN)/(N-1);return DMIN+Math.round((v-DMIN)/st)*st}
+ function draw(){if(!W)return;var s=W/(D+12),c=W/2,R=D/2;x.fillStyle='#0a0a0a';x.fillRect(0,0,W,W);
+  x.fillStyle='#2a2a2e';x.beginPath();x.arc(c,c,(R+3)*s,0,7);x.fill();x.fillStyle='#c8c8c6';x.beginPath();x.arc(c,c,R*s,0,7);x.fill();
+  var dx=(drv[0]-.5)*D,dy=(drv[1]-.5)*D,n=0,area=0,u={},minw=1e9,rows=[];
+  for(var j=-14;j<=14;j++){var row=[];for(var i=-14;i<=14;i++){var px=(i+(j&1?.5:0))*P,py=j*P*.866;
+   if(Math.hypot(px,py)>R-2.2){row.push(0);continue}
+   var gb=py>R*.52?0:1; /* solid grip band at the bottom */
+   var dd=Math.hypot(px-dx,py-dy),t=Math.max(0,1-dd/(R*1.05));t=t*t*(3-2*t);
+   var v=DMIN+(DMAX-DMIN)*t;if(!gb||v<CUT||t<.06){row.push(0);continue}
+   v=snap(v);row.push(v);n++;area+=Math.PI*v*v/4;u[v.toFixed(2)]=1;
+   x.fillStyle='#1b1b1d';x.beginPath();x.arc(c+px*s,c+py*s,v/2*s,0,7);x.fill();
+   x.fillStyle='rgba(255,74,28,'+(.25+.6*t)+')';x.beginPath();x.arc(c+px*s,c+py*s,v/2*s*.72,0,7);x.fill()}
+   rows.push(row)}
+  /* min web between horizontal neighbours */
+  for(var a=0;a<rows.length;a++)for(var b=1;b<rows[a].length;b++)if(rows[a][b]&&rows[a][b-1])minw=Math.min(minw,P-(rows[a][b]+rows[a][b-1])/2);
+  x.strokeStyle='#ff4a1c';x.setLineDash([4,4]);x.lineWidth=1;x.beginPath();x.moveTo(c-R*.86*s,c+R*.52*s);x.lineTo(c+R*.86*s,c+R*.52*s);x.stroke();x.setLineDash([]);
+  x.fillStyle='#0a0a0a';x.font='10px "JetBrains Mono",monospace';x.fillText('SOLID GRIP BAND',c-46,c+R*.7*s);
+  var ax=c+dx*s,ay=c+dy*s;x.strokeStyle='#ff4a1c';x.lineWidth=1.5;x.beginPath();x.arc(ax,ay,9,0,7);x.stroke();x.beginPath();x.moveTo(ax-15,ay);x.lineTo(ax+15,ay);x.moveTo(ax,ay-15);x.lineTo(ax,ay+15);x.stroke();
+  document.getElementById('gH').textContent=n;document.getElementById('gU').textContent=Object.keys(u).length;
+  document.getElementById('gA').textContent=(area/(Math.PI*R*R)*100).toFixed(1)+' %';document.getElementById('gW').textContent=(minw<1e8?minw.toFixed(1):'–')+' mm'}
+ function at(e){var r=cv.getBoundingClientRect(),k=(D+12)/D,px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;drv=[Math.min(.95,Math.max(.05,.5+(px-.5)*k)),Math.min(.95,Math.max(.05,.5+(py-.5)*k))];draw()}
+ cv.addEventListener('pointerdown',function(e){drag=true;cv.setPointerCapture(e.pointerId);at(e)});
+ cv.addEventListener('pointermove',function(e){if(drag||e.pointerType==='mouse')at(e)});
+ cv.addEventListener('pointerup',function(){drag=false});
+ document.querySelectorAll('.grlc button').forEach(function(b){b.addEventListener('click',function(){N=+b.dataset.n;document.querySelectorAll('.grlc button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});draw()})});
+ new ResizeObserver(fit).observe(cv);fit();
+})();
+if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('details[data-pc]').forEach(function(d){d.removeAttribute('open')});
 </script>
 <script src="/tl/layer.js?v=26" defer></script>
 </body>
