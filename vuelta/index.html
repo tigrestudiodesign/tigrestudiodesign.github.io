@@ -198,6 +198,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
 .origin p+p{margin-top:10px}
 details.origin summary{cursor:pointer;list-style:none;font:700 12px/1.4 var(--mono);letter-spacing:.08em}details.origin summary::before{content:'+ ';}details.origin[open] summary::before{content:'– '}details.origin p{margin-top:12px;color:var(--muted)}
 @media(max-width:900px){.split{grid-template-columns:1fr}.heroimg{height:58svh}}
+.xpl{position:relative;margin:0 auto 26px;max-width:1120px}
+.xpl .xpw{position:relative}.xpl picture{display:block}
+.xpl .xn{position:absolute;left:var(--x);top:var(--y);margin:0;transform:translate(-16px,-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
+.xpl .xn b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0B0B0C;color:#F2EEE6;border:2px solid #FF5A1F;font:700 14px/1 var(--mono)}
+.xpl .xn span{font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#0B0B0C;background:#F2EEE6e6;padding:5px 7px}
+.xpl .xn.l{flex-direction:row-reverse;transform:translate(calc(-100% + 16px),-50%)}
+@media(max-width:700px){.xpl .xn b{width:24px;height:24px;font-size:12px;border-width:1.5px}.xpl .xn span{display:none}.xpl .xn,.xpl .xn.l{transform:translate(-12px,-50%);left:var(--mx);top:var(--my)}}
+details.origin .split{margin-top:16px}
 </style>
 </head>
 <body>
@@ -243,18 +251,27 @@ details.origin summary{cursor:pointer;list-style:none;font:700 12px/1.4 var(--mo
 <section id="make" class="band"><div class="wrap">
  <div class="sh"><p class="num">03 · Make</p><div><h2>FOUR PARTS, NO GLUE</h2>
  <p class="lead">A frame, two coils, cord. Each coil is sewn flat on a full-size template, then lashed to the tubes: the cord whips around the side rails and cross tubes from every point of the outer turn. Volumes are planning estimates.</p></div></div>
+ <figure class="fig xpl"><div class="xpw"><picture><source media="(max-width:700px)" srcset="img/v2_explode_signal_m.webp" width="1296" height="1548"><img src="img/v2_explode_signal.webp" width="2400" height="1800" alt="VUELTA 02 exploded straight up on one axis: the ink steel frame on the floor, the orange lashing cords floating above it, and the seat and back coils with their tacks at the top" loading="lazy"></picture>
+  <p class="xn l" style="--x:33.2%;--y:60.8%;--mx:17%;--my:56.7%"><b>1</b><span>Side loop</span></p>
+  <p class="xn" style="--x:61.1%;--y:82.2%;--mx:68.8%;--my:81.7%"><b>2</b><span>Cross tube</span></p>
+  <p class="xn" style="--x:55.3%;--y:34.7%;--mx:57.9%;--my:26.3%"><b>3</b><span>Seat coil</span></p>
+  <p class="xn" style="--x:42.8%;--y:20.5%;--mx:34.7%;--my:9.9%"><b>3</b><span>Back coil</span></p>
+  <p class="xn" style="--x:60.1%;--y:49.8%;--mx:66.8%;--my:44%"><b>4</b><span>Lashing</span></p></div>
+  <figcaption>EXPLODED ON ONE AXIS · 1 SIDE LOOP · 2 CROSS TUBE · 3 SEAT + BACK COILS · 4 LASHING · NUMBERS MATCH THE TABLE · RENDERED IN CYCLES FROM THE VUELTA 02 MODEL · GAPS ARE FOR THE DRAWING ONLY</figcaption></figure>
  <div class="scroll"><table class="tbl stack">
-  <thead><tr><th>#</th><th>Part</th><th>Material</th><th>Process · 50 units</th><th>Process · 1,000 units (estimate)</th><th>Finish</th><th>Joint</th></tr></thead>
+  <thead><tr><th>#</th><th>Part</th><th>Material</th><th>Process · 50 units</th><th>Process · 1,000 units (estimate)</th><th>Finish</th><th>Tolerance (target)</th><th>Joint</th></tr></thead>
   <tbody>
-   <tr><td data-l="#">1</td><td data-l="Part"><b>Side loops ×2</b></td><td data-l="Material">Steel tube Ø22 × 1.5, 3189 mm each</td><td data-l="50 units">Mandrel bending (6 bends, R66), one butt weld</td><td data-l="1,000 units">CNC bender, robot weld</td><td data-l="Finish">Powder coat, 30 GU (target)</td><td data-l="Joint">Welded to cross tubes</td></tr>
-   <tr><td data-l="#">2</td><td data-l="Part"><b>Cross tubes ×6</b></td><td data-l="Material">Steel tube Ø22 × 1.5, 718 mm</td><td data-l="50 units">Saw cut, fish-mouth notch</td><td data-l="1,000 units">Laser tube cut</td><td data-l="Finish">Powder coat</td><td data-l="Joint">Welded</td></tr>
-   <tr><td data-l="#">3</td><td data-l="Part"><b>Seat + back coils</b></td><td data-l="Material">3-strand 16 mm × 11.1 m · 5-strand 27 mm × 5.2 m, ~74 m cord (estimate)</td><td data-l="50 units">Hand braided, sewn on a 1:1 template</td><td data-l="1,000 units">Machine braided, sewn on a jig</td><td data-l="Finish">Cord colour</td><td data-l="Joint">Braid sewn to braid, 258 tacks across the open turns</td></tr>
-   <tr><td data-l="#">4</td><td data-l="Part"><b>Lashing</b></td><td data-l="Material">Ø3 braided cord</td><td data-l="50 units">Hand whipped to the frame</td><td data-l="1,000 units">Hand whipped</td><td data-l="Finish">Cord colour</td><td data-l="Joint">Knotted, replaceable</td></tr>
+   <tr><td data-l="#">1</td><td data-l="Part"><b>Side loops ×2</b></td><td data-l="Material">Steel tube Ø22 × 1.5, 3189 mm each</td><td data-l="50 units">Mandrel bending (6 bends, R66), one butt weld</td><td data-l="1,000 units">CNC bender, robot weld</td><td data-l="Finish">Powder coat, 30 GU (target)</td><td data-l="Tolerance">Bends R66 ± 1 mm, loop ± 1.5 mm</td><td data-l="Joint">Welded to cross tubes</td></tr>
+   <tr><td data-l="#">2</td><td data-l="Part"><b>Cross tubes ×6</b></td><td data-l="Material">Steel tube Ø22 × 1.5, 718 mm</td><td data-l="50 units">Saw cut, fish-mouth notch</td><td data-l="1,000 units">Laser tube cut</td><td data-l="Finish">Powder coat</td><td data-l="Tolerance">Cut length 718 ± 0.5 mm</td><td data-l="Joint">Welded</td></tr>
+   <tr><td data-l="#">3</td><td data-l="Part"><b>Seat + back coils</b></td><td data-l="Material">3-strand 16 mm × 11.1 m · 5-strand 27 mm × 5.2 m, ~74 m cord (estimate)</td><td data-l="50 units">Hand braided, sewn on a 1:1 template</td><td data-l="1,000 units">Machine braided, sewn on a jig</td><td data-l="Finish">Cord colour</td><td data-l="Tolerance">Coil 672 × 502 (seat), 672 × 431 (back) ± 5 mm</td><td data-l="Joint">Braid sewn to braid, 258 tacks across the open turns</td></tr>
+   <tr><td data-l="#">4</td><td data-l="Part"><b>Lashing</b></td><td data-l="Material">Ø3 braided cord</td><td data-l="50 units">Hand whipped to the frame</td><td data-l="1,000 units">Hand whipped</td><td data-l="Finish">Cord colour</td><td data-l="Tolerance">Lash every 40 ± 5 mm</td><td data-l="Joint">Knotted, replaceable</td></tr>
   </tbody></table></div>
- <div class="split" style="margin-top:22px">
+ <details class="origin"><summary class="mono hot">CLAY RENDER + EDGE CLOSE-UP</summary>
+ <div class="split">
   <figure class="fig"><img src="img/v2_hero_clay.webp" width="2000" height="1400" alt="Clay render of VUELTA 02 in a single grey material, showing the coils as pure relief" loading="lazy"><figcaption>CLAY · FORM BEFORE COLOUR</figcaption></figure>
   <figure class="fig"><img src="img/v2_lace_signal.webp" width="1600" height="1200" alt="Close-up of the seat edge: the outer turn of the coil whipped to the steel side rail with cord" loading="lazy"><figcaption>EDGE · THE OUTER TURN IS WHIPPED TO THE RAIL EVERY 40 MM</figcaption></figure>
  </div>
+ </details>
 </div></section>
 
 <section id="patterns" class="band"><div class="wrap">
