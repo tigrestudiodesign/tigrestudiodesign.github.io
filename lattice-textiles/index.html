@@ -57,13 +57,52 @@ html[data-theme=light] .hstats div{background:var(--paper)}
 .chain div{background:#111113;padding:18px 16px;display:grid;gap:6px;align-content:start}.chain b{font:900 22px/1 var(--disp);text-transform:uppercase}.chain div>.mono:first-child{color:var(--hot)}
 html[data-theme=light] .chain{background:#d6d2ca;border-color:#d6d2ca}html[data-theme=light] .chain div{background:#ebe8e1}
 @media(max-width:1000px){.chain{grid-template-columns:repeat(2,1fr)}.chain div:last-child:nth-child(odd){grid-column:1/-1}}@media(max-width:600px){.chain{grid-template-columns:1fr 1fr}}
+/* case in 60 seconds + make */
+.c60{padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line)}
+.c60-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.c60-h h2{font:900 clamp(22px,2.4vw,32px)/1 var(--disp);margin:0;letter-spacing:.01em}
+.c60g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.c60g div{background:#111113;padding:20px 18px;display:grid;gap:8px;align-content:start}
+.c60g .k{font:400 12px/1 var(--mono);letter-spacing:.12em;color:var(--hot)}
+.c60g p{margin:0;font-size:16px;line-height:1.45;font-weight:600}
+.c60g p small{display:block;margin-top:8px;font:400 12px/1.5 var(--mono);opacity:.8}
+.c60g a{color:var(--hot)}
+@media(max-width:900px){.c60g{grid-template-columns:1fr 1fr}}@media(max-width:560px){.c60g{grid-template-columns:1fr}}
+.mtab{border:1px solid var(--line);margin-top:24px}
+.mrowx{display:grid;grid-template-columns:150px 1.1fr 1.2fr 1.3fr 1.4fr;gap:0;border-top:1px solid var(--line)}
+.mrowx:first-child{border-top:0}
+.mrowx>*{padding:14px 14px;font-size:14px;line-height:1.45;font-weight:500;margin:0;border-left:1px solid var(--line)}
+.mrowx>*:first-child{border-left:0}
+.mrowx.hd>*{font:400 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;padding-top:12px;padding-bottom:12px}
+.mrowx b{display:block;font:900 15px/1.15 var(--disp);text-transform:uppercase}.mrowx b+span{font:400 11px/1.3 var(--mono);color:var(--hot);letter-spacing:.08em}
+.tg{display:inline-block;font:400 10px/1 var(--mono);letter-spacing:.1em;border:1px solid var(--hot);color:var(--hot);padding:3px 5px;margin-right:6px;vertical-align:1px}
+.tg.f{border-color:currentColor;color:inherit;opacity:.7}
+.mrowx .lab{display:none}
+@media(max-width:900px){.mrowx{grid-template-columns:1fr}.mrowx.hd{display:none}.mrowx>*{border-left:0;padding:6px 16px}.mrowx>*:first-child{padding-top:16px}.mrowx>*:last-child{padding-bottom:16px}.mrowx .lab{display:block;font:400 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:2px}}
+.mstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;counter-reset:ms}
+.mstrip div{background:#111113;padding:16px 14px;display:grid;gap:6px;align-content:start;font-size:14px;line-height:1.4;font-weight:500}
+.mstrip .k{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--hot)}
+.mstrip b{font:900 16px/1.1 var(--disp);text-transform:uppercase}
+.mstrip .st{font:400 10px/1 var(--mono);letter-spacing:.12em;padding:4px 6px;justify-self:start;border:1px solid currentColor}
+.mstrip .st.done{color:#4fc28a}.mstrip .st.todo{opacity:.65}
+@media(max-width:1000px){.mstrip{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.mstrip{grid-template-columns:1fr 1fr}}
+.mtest{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,48px);margin-top:36px}
+.mtest h3,.mhonest h3{font:900 clamp(20px,2vw,28px)/1 var(--disp);margin:0 0 14px}
+.mtest ol{margin:0;padding-left:1.4em;display:grid;gap:10px}.mtest li{font-size:15px;line-height:1.5;font-weight:500}.mtest li::marker{color:var(--hot);font-family:var(--mono)}
+.mhonest{border:1px dashed var(--hot);padding:20px}
+.mhonest p{margin:0 0 10px;font-size:15px;line-height:1.5;font-weight:500}
+@media(max-width:800px){.mtest{grid-template-columns:1fr}}
+html[data-theme=light] .c60g,html[data-theme=light] .mstrip{background:#d6d2ca;border-color:#d6d2ca}
+html[data-theme=light] .c60g div,html[data-theme=light] .mstrip div{background:#ebe8e1}
+html[data-theme=light] .c60,html[data-theme=light] .mtab,html[data-theme=light] .mrowx,html[data-theme=light] .mrowx>*{border-color:#d6d2ca}
+html[data-theme=light] .mstrip .st.done{color:#1f7a4f}
 </style>
 </head>
 <body>
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
 <nav class="nav" aria-label="Lattice Textiles sections"><div class="wrap">
  <a data-ts-brand href="//tigrestudio.co/" style="text-decoration:none"><b>TIGRE STUDIO</b> <span class="mono">/ LATTICE TEXTILES</span></a>
- <ul><li><a href="#campo-perforado">01</a></li><li><a href="#onda-tejida">02</a></li><li><a href="#lineas-de-campo">03</a></li><li><a href="#voronoi-relieve">04</a></li><li><a href="#ripple-anemona">05</a></li><li><a href="#estructura-grafico">06</a></li><li><a href="#lattice-gradiente">07</a></li><li><a href="#datos-textil">08</a></li><li><a href="../texture-lab/">Recipes</a></li><li><a href="../cabina-01/">Cabina 01</a></li><li><a href="//tigrestudio.co/#/materials">Portfolio ↗</a></li></ul>
+ <ul><li><a href="#campo-perforado">01</a></li><li><a href="#onda-tejida">02</a></li><li><a href="#lineas-de-campo">03</a></li><li><a href="#voronoi-relieve">04</a></li><li><a href="#ripple-anemona">05</a></li><li><a href="#estructura-grafico">06</a></li><li><a href="#lattice-gradiente">07</a></li><li><a href="#datos-textil">08</a></li><li><a href="#make">Make</a></li><li><a href="../texture-lab/">Recipes</a></li><li><a href="../cabina-01/">Cabina 01</a></li><li><a href="//tigrestudio.co/#/materials">Portfolio ↗</a></li></ul>
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
@@ -75,6 +114,15 @@ html[data-theme=light] .chain{background:#d6d2ca;border-color:#d6d2ca}html[data-
  <div class="hstats"><div><b>8</b><span class="mono">material recipes</span></div><div><b>24</b><span class="mono">PBR material sets</span></div><div><b>3</b><span class="mono">colourways · 3 markets</span></div><div><b>16.5</b><span class="mono">years taking materials to production</span></div></div>
  <div class="hero-img"><button class="shot" type="button" data-full="img/up_board.webp" aria-label="Enlarge: The material library on one table: perforation, knit, data ribs, ripple, Voronoi and lattice samples in SIGNAL, GLACIER and OXIDE"><img src="img/up_board.webp" alt="The material library on one table: perforation, knit, data ribs, ripple, Voronoi and lattice samples in SIGNAL, GLACIER and OXIDE" width="1920" height="1080" fetchpriority="high"></button><span class="pf-cap">SIGNAL · GLACIER · OXIDE · Blender Cycles</span></div>
 </div></header>
+<section class="c60" id="case-60" aria-labelledby="hc60"><div class="wrap">
+ <div class="c60-h"><h2 id="hc60">THE CASE IN 60 SECONDS</h2><span class="mono">Who · problem · decision · result</span></div>
+ <div class="c60g" role="list">
+  <div role="listitem"><span class="k">WHO</span><p>CMF and product teams for footwear and car interiors: knit uppers, midsoles, seat inserts, door panels.<small>Three markets: performance / motorsport, EV interior, premium / heritage.</small></p></div>
+  <div role="listitem"><span class="k">PROBLEM</span><p>A mood board does not scale. Each new colourway, hole density or strut grade means redrawing every sample by hand.</p></div>
+  <div role="listitem"><span class="k">DECISION</span><p>Write each material as a Grasshopper rule, and give every colour a role (primary, accent, base, deep) so one palette recolours all eight.<small>Each rule exports the file its process needs: SVG, yarn curves, height map or mesh.</small></p></div>
+  <div role="listitem"><span class="k">RESULT</span><p>8 recipes, 24 tileable PBR sets (2048 px), Blender Cycles renders in SIGNAL, GLACIER and OXIDE.<small>Shown here: digital samples. No physical sample, machine trial or test result is shown yet. <a href="#make">What I would test first →</a></small></p></div>
+ </div>
+</div></section>
 <section class="sec lgrid" aria-labelledby="hcw"><div class="wrap">
  <h2 id="hcw" class="sec-h">THREE COLOURWAYS, THREE MARKETS</h2>
  <p class="lede" style="max-width:62ch">The same eight materials, recoloured by rule: each colour in a recipe maps to a role (primary, accent, base, deep), so a new palette updates every sample at once.</p>
@@ -87,6 +135,38 @@ html[data-theme=light] .chain{background:#d6d2ca;border-color:#d6d2ca}html[data-
  <button class="shot" type="button" data-full="img/up_board.webp" aria-label="Enlarge: Eighteen material samples in rows on a dark table: perforation, knit, data ribs, ripple, Voronoi and lattice in SIGNAL, GLACIER and OXIDE"><img src="img/up_board.webp" alt="Eighteen material samples in rows on a dark table: perforation, knit, data ribs, ripple, Voronoi and lattice in SIGNAL, GLACIER and OXIDE" width="1920" height="1080" loading="lazy"></button>
  <div class="up"><figure><button class="shot" type="button" data-full="img/up_02.webp" aria-label="Enlarge: Macro of a knit in Tigre orange and graphite yarns"><img src="img/up_02.webp" alt="Macro of a knit in Tigre orange and graphite yarns" width="1920" height="1080" loading="lazy"></button><figcaption><span class="mono">02 · ONDA TEJIDA</span>The yarn has a twist, so the light breaks along it.</figcaption></figure><figure><button class="shot" type="button" data-full="img/up_08.webp" aria-label="Enlarge: Macro of ice blue ribs of different widths held by graphite yarn"><img src="img/up_08.webp" alt="Macro of ice blue ribs of different widths held by graphite yarn" width="1920" height="1080" loading="lazy"></button><figcaption><span class="mono">08 · DATOS → TEXTIL</span>Rib width is data: thick where the value is high.</figcaption></figure><figure><button class="shot" type="button" data-full="img/up_07.webp" aria-label="Enlarge: Macro of a yellow to orange lattice of triangulated struts"><img src="img/up_07.webp" alt="Macro of a yellow to orange lattice of triangulated struts" width="1920" height="1080" loading="lazy"></button><figcaption><span class="mono">07 · LATTICE GRADIENTE</span>Struts thin out from support to flex.</figcaption></figure></div>
  <style>.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line,#8884);border:1px solid var(--line,#8884);margin-top:28px}.mk div{background:var(--card,var(--mkbg,#111113));padding:20px 18px;display:grid;gap:8px;align-content:start}.mk b{font-size:20px;line-height:1.05;text-transform:uppercase}.mk p{margin:0!important;font-size:15px!important;line-height:1.5;max-width:none!important}.mk .k{font:400 12px/1 var(--mono,monospace);letter-spacing:.1em;color:var(--hot,#ff5a1f)}html[data-theme=light] .mk div{background:var(--card,#ebe8e1)}@media(max-width:900px){.mk{grid-template-columns:1fr 1fr}}@media(max-width:560px){.mk{grid-template-columns:1fr}}</style><div class="mk" role="list" aria-label="How the images are made"><div role="listitem"><span class="k">01</span><b>Geometry</b><p>The sample meshes exported from the Grasshopper recipes, up to 500,000 faces each.</p></div><div role="listitem"><span class="k">02</span><b>Material</b><p>Colour stays per colourway. Yarn gets twist and sheen, leather gets grain, rubber lets a little light in.</p></div><div role="listitem"><span class="k">03</span><b>Light</b><p>One long strip across the surface for the relief, one cool strip behind for the edges.</p></div><div role="listitem"><span class="k">04</span><b>Render</b><p>62 mm lens at f/7, path traced in Blender Cycles. No image generation.</p></div></div>
+</div></section>
+<section class="sec" id="make" aria-labelledby="hmake"><div class="wrap">
+ <h2 id="hmake" class="sec-h">HOW EACH MATERIAL WOULD BE MADE</h2>
+ <p class="lede" style="max-width:66ch">Every recipe ends in a file a factory can use. The process and the geometry numbers come from each recipe below. The gauge and tolerance figures are my <span class="tg">TARGET</span> starting points for a first trial: none of them has been measured on a physical sample.</p>
+ <div class="mstrip" role="list" aria-label="Production order from recipe to part">
+  <div role="listitem"><span class="k">01</span><b>Recipe</b>Grasshopper rule, sliders for density and grade<span class="st done">DONE</span></div>
+  <div role="listitem"><span class="k">02</span><b>Export</b>SVG, yarn curves, height map or mesh, one per process<span class="st done">DONE</span></div>
+  <div role="listitem"><span class="k">03</span><b>Digital sample</b>PBR set + Cycles render in three colourways<span class="st done">DONE</span></div>
+  <div role="listitem"><span class="k">04</span><b>1:1 trial</b>One swatch per process, measured against the targets<span class="st todo">NOT YET</span></div>
+  <div role="listitem"><span class="k">05</span><b>Colour</b>Lab dips / colour drawdowns against the colourway hexes<span class="st todo">NOT YET</span></div>
+  <div role="listitem"><span class="k">06</span><b>On part</b>Morph onto the real panel, sole or seat and re-test<span class="st todo">NOT YET</span></div>
+ </div>
+ <div class="mtab" role="table" aria-label="Process and gauge targets per material">
+  <div class="mrowx hd" role="row"><span role="columnheader">Material</span><span role="columnheader">Layers / parts</span><span role="columnheader">Process · file out</span><span role="columnheader">Geometry (from recipe) · gauge</span><span role="columnheader">Test first</span></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Campo perforado</b><span>01 · LASER</span></p><p role="cell"><span class="lab">Layers / parts</span>Nappa panel · spacer backing · waxed thread</p><p role="cell"><span class="lab">Process · file out</span>Laser perforation · flat SVG</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>657 holes, Ø 0.9–3.3 mm<br><span class="tg">TARGET</span>hole Ø ±0.1 mm · leather web between holes ≥ 1.0 mm</p><p role="cell"><span class="lab">Test first</span>Tear at the stitch line where holes close; burn marks on GLACIER white</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Onda tejida</b><span>02 · KNIT</span></p><p role="cell"><span class="lab">Layers / parts</span>Warp yarn · weft yarn · spacer backing</p><p role="cell"><span class="lab">Process · file out</span>Flat-knit or jacquard · yarn-path curves for the knit programmer</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>32 × 32 yarns per tile<br><span class="tg">TARGET</span>machine gauge agreed with the programmer before sampling</p><p role="cell"><span class="lab">Test first</span>Can the sine over/under be knitted as drawn, or does it need a stitch-by-stitch rewrite</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Líneas de campo</b><span>03 · PRINT</span></p><p role="cell"><span class="lab">Layers / parts</span>Leatherette trim · silicone cord · anodised studs</p><p role="cell"><span class="lab">Process · file out</span>Screen or raised TPU print · vector lines</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>6 poles, 34 equal-width streamlines<br><span class="tg">TARGET</span>line ≥ 0.5 mm · registration ±0.3 mm</p><p role="cell"><span class="lab">Test first</span>Line fill-in where streamlines crowd near a pole</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Voronoi relieve</b><span>04 · MOULD</span></p><p role="cell"><span class="lab">Layers / parts</span>Rubber base · moulded lugs</p><p role="cell"><span class="lab">Process · file out</span>Compression-moulded rubber or injected TPU · mesh</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>260 relaxed cells, graded band<br><span class="tg">TARGET</span>cell-wall draft ≥ 3° · wall ≥ 1.0 mm</p><p role="cell"><span class="lab">Test first</span>Release from the mould at the deepest, tightest cells</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Ripple · anémona</b><span>05 · GRAIN</span></p><p role="cell"><span class="lab">Layers / parts</span>TPU relief · piping cord</p><p role="cell"><span class="lab">Process · file out</span>Laser-etched mould texture or emboss plate · height map</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>5 interfering sources, growth mesh<br><span class="tg">TARGET</span>etch depth set by the grain supplier's step size</p><p role="cell"><span class="lab">Test first</span>Whether the smooth height gradient survives as etched steps under raking light</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Estructura</b><span>06 · PRINT 3D</span></p><p role="cell"><span class="lab">Layers / parts</span>Printed PA12 cage · TPU heel shell</p><p role="cell"><span class="lab">Process · file out</span>SLS PA12 or MJF · mesh</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>topology optimisation, 7 load cases<br><span class="tg">TARGET</span>rib ≥ 1.0 mm thick</p><p role="cell"><span class="lab">Test first</span>Printed cage stiffness against what the optimisation assumed</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Lattice gradiente</b><span>07 · LATTICE</span></p><p role="cell"><span class="lab">Layers / parts</span>Printed TPU struts · rubber outsole</p><p role="cell"><span class="lab">Process · file out</span>DLS / SLA elastomer · mesh</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>3,456 BCC struts, radius graded by load<br><span class="tg">TARGET</span>thinnest strut ≥ 0.8 mm Ø</p><p role="cell"><span class="lab">Test first</span>Compression of a graded coupon against a uniform one; breaks at the thinnest struts</p></div>
+  <div class="mrowx" role="row"><p role="cell"><b>Datos → textil</b><span>08 · JACQUARD</span></p><p role="cell"><span class="lab">Layers / parts</span>Warp yarn · data ribs · spacer backing</p><p role="cell"><span class="lab">Process · file out</span>Jacquard or engineered knit · colour per warp</p><p role="cell"><span class="lab">Geometry · gauge</span><span class="tg f">RECIPE</span>240 lap samples, speed → colour, braking → ribs<br><span class="tg">TARGET</span>colours cut to the machine's yarn feeders</p><p role="cell"><span class="lab">Test first</span>Does the lap still read once 240 values are cut to a few yarn colours</p></div>
+ </div>
+ <div class="mtest">
+  <div><h3>WHAT I WOULD TEST FIRST</h3><ol>
+   <li><b>Lattice gradiente coupon:</b> print one graded and one uniform block, compress both. It tells whether the load-graded struts do anything a uniform lattice does not.</li>
+   <li><b>Campo perforado at the seam:</b> laser one nappa panel, stitch it, pull it. The holes closing near the stitch is the claim; this checks it.</li>
+   <li><b>Onda tejida with a knit programmer:</b> hand over the yarn curves and see how much of the drawn interlace survives the machine.</li>
+   <li><b>Colour:</b> dip SIGNAL orange on TPU yarn and GLACIER white on recycled PET against the hexes, before any colourway goes further.</li>
+  </ol></div>
+  <div class="mhonest"><h3>WHAT IS UNTESTED</h3><p>Everything physical. This page shows Grasshopper geometry, PBR maps and path-traced renders. No lasered, knitted, printed or moulded swatch, machine trial or measurement is shown here, so treat every gauge and tolerance above as a target until one is.</p><p class="mono" style="font-size:12px">The 16.5 years taking materials to production is why the targets are where they are; the trial is what would confirm them.</p></div>
+ </div>
 </div></section>
 <section class="rec" id="campo-perforado" aria-labelledby="h01"><div class="wrap">
 <div class="rec-h"><span class="num mono">01</span><h2 id="h01">CAMPO PERFORADO</h2><span class="mono en">Graded perforation</span></div>
