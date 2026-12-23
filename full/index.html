@@ -802,6 +802,20 @@ button.btn{cursor:pointer}
 .wl-flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.15fr) 28px minmax(0,1fr);gap:12px;align-items:center;margin-top:32px}
 .wl-col{display:grid;gap:12px}
 .wl-arrow{font-size:28px;color:var(--muted-d);text-align:center}
+.wt-sty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:28px 0 36px;border-top:2px solid currentColor}
+.wt-sty>div{padding:14px 18px 6px 0}.wt-sty small{font:700 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--accent-text,#C2410C)}.wt-sty p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.wt-x{margin:0}.wt-stage{position:relative;overflow:hidden;border-radius:4px;background:#191816}.wt-stage img{display:block;width:100%;height:auto}
+.wt-pin{position:absolute;transform:translate(-50%,-50%);z-index:1;font:700 12px/1 var(--mono);color:#0B0B0C;background:#FF5A1F;border:2px solid #F2EEE6;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.wt-x figcaption{position:relative;z-index:1;font-size:13px;line-height:1.45;margin-top:10px;opacity:.75}
+.wt-list{list-style:none;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.wt-list b{color:var(--accent-text,#C2410C);margin-right:10px}
+.wt-h{font:700 12px/1.2 var(--mono);letter-spacing:.12em;margin:40px 0 0}
+.wt-t .spc-chip i{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 45%,transparent)}.wt-t td b{font-weight:700}.wt-t td{vertical-align:middle}
+.wt-test{margin-top:28px;border-left:3px solid #FF5A1F;padding:4px 0 4px 16px}.wt-test small{font:700 10.5px/1 var(--mono);letter-spacing:.12em}.wt-test p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
+.wt-jump{margin:12px 0 0}.wt-jump a{font:700 11px/1 var(--mono);letter-spacing:.1em;color:#FF5A1F}
+@media (max-width:900px){.wt-sty{grid-template-columns:repeat(2,minmax(0,1fr))}.wt-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.wt-pin{width:22px;height:22px;font-size:10px;border-width:1.5px}table.tbl.wt-t,table.tbl.wt-t tbody{display:block;width:100%}table.tbl.wt-t thead{display:none}table.tbl.wt-t tr{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:10px;padding:12px 0 8px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}table.tbl.wt-t td{border:0;padding:2px 0;font-size:13px}table.tbl.wt-t td:nth-child(n+3){grid-column:1/-1;display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}table.tbl.wt-t td:nth-child(n+3)::before{content:attr(data-l);font:600 9.5px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6}table.tbl.wt-t td:nth-child(2){font-size:15px}table.tbl.wt-t td:first-child b{color:var(--accent-text,#C2410C)}table.tbl.wt-t .spc-chip{white-space:normal;flex-wrap:wrap}table.tbl.wt-t tbody tr:last-child>*{border-bottom:0}}
+@media (max-width:520px){.wt-sty{grid-template-columns:minmax(0,1fr)}}
 .wl-box{border-radius:10px;padding:14px 16px;color:#1d1d1f;border:1px solid rgba(0,0,0,.12)}
 .wl-box h3{margin:0 0 6px;font-size:17px}.wl-box ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.45}
 .wl-k{margin:0 0 2px;font:700 12px/1 var(--mono,monospace);letter-spacing:.06em;opacity:.7}
@@ -3961,8 +3975,25 @@ const WL={id:'world-logos-3d',
   ['Bake Outside The Solution','Baking is queued and run through GH_Document.ScheduleSolution, the safe way to change the Rhino document from a component. A batch is wrapped in one undo record.'],
   ['One Block Per Country','Each country is baked as a block named “Country Logo – <name>”, on the “Baked Logos” layer, with a material per flag colour. If the library file changes, the block refreshes itself.'],
   ['Find The Next Free Cell','With Auto Arrange on, the engine checks what is already baked and drops the next logo into the first empty 100 × 100 cell: 10 per row, 10 rows per plane, then a new plane to the right.']],
+ t01:WLI('t01_hero',2400,1350,'Design concept, not built: T-01, my own T mark made into a desk light with the page’s extrude, inset and bevel method. Orange PC/ABS front shell, ink rear cover, two opal diffusers lit under the arms, die-cast base and a knurled aluminium dimmer. Rendered in Blender Cycles from the real geometry.'),
+ t01x:WLI('t01_exploded',2400,1350,'T-01 exploded on one axis, front to back: 01 front shell (seated in 04 the base, with 06 the dimmer), 02 aluminium spreader with the two LED boards on its underside, 03 two opal diffusers, 05 rear cover with its four screw collars.'),
+ t01pins:[[1,'Front shell'],[2,'Spreader (LED boards under it)'],[3,'Diffusers ×2'],[4,'Base + foot pad'],[5,'Rear cover'],[6,'Knurled dimmer']],
+ t01cmf:[['01','Front shell','PC/ABS · injection-moulded, 2.5 mm wall','#FF5A1F','MT-11010 fine texture','8','The mark’s own orange. Texture hides sink over the four bosses and takes fingerprints.'],
+  ['05','Rear cover','PC/ABS · same tool family as 01','#0B0B0C','MT-11010 fine texture','6','Ink back reads as the letter’s shadow; the split line sits on the side, out of the front view.'],
+  ['03','Diffusers ×2','Opal light-diffusing PC · moulded, 3 mm','#F4F1EA','Frosted both faces, VDI 27','10','Hides the LED dots; off-white matches Paper when the light is off.'],
+  ['02','Spreader','6063 aluminium extrusion · cut to 180 mm','#B9BCBF','Brushed, bare','—','Carries LED heat along the bar and stiffens the bar where it crosses the stem.'],
+  ['02','LED boards ×2','Aluminium-core PCB · 12 LEDs each, 2700 K','#EDEDEA','White solder mask','—','Bought-in boards on thermal tape; warm white for a desk at night.'],
+  ['04','Base','Zamak 3 die-cast · black powder coat','#1A1A1C','Fine texture','15','Weight low and wide so the 192 mm bar cannot tip it: about 1.4 kg as modelled (solid, estimate).'],
+  ['04','Foot pad','Silicone 1.5 mm · die-cut','#3A3A3C','Matte','—','Grip and no scratches on the desk.'],
+  ['06','Dimmer','6061 aluminium · turned, 48-flute knurl','#C9CCCE','Bead-blast, clear anodise','—','The studio’s knurled hardware; the orange dot (pad print, #FF5A1F) shows the setting.']],
+ t01make:[['01 + 05','Shells','Injection moulding, one tool family','1° draft on side walls, 2.5 mm wall, split at mid-depth','4 × M3 × 12 screws from the back into bosses in 01'],
+  ['03','Diffusers','Injection moulding','0.4 mm clearance a side in the slot','Slide into the slot before 05 closes; trapped by both halves'],
+  ['02','Spreader + boards','Extrusion, cut; bought-in boards','Boards on thermal tape','Clamped between the halves (the rib detail is not modelled yet)'],
+  ['04','Base','Die casting, powder coat','1.5° draft, stem pocket 6 mm deep, 0.3 mm clearance','Stem fixing from below (not modelled yet)'],
+  ['06','Dimmer','CNC turning, knurl, anodise','Knob Ø 24 × 13 mm','D-shaft potentiometer under the base top']],
  parts:[['Flag','Stripes, fields, cantons and emblems, cut into separate solids per colour'],['Lettering','The country name as extruded type, with its own drop-shadow solid'],['Holder','A card with rim, a round badge rim, a plaque or a frame'],['Details','Stars, suns, crescents, underlines and accents']]
 };
+const WT_PINS=[[61.4,42.1],[51.7,33.3],[44.2,41.9],[65.5,90.0],[30.4,31.2],[69.9,76.9]];
 const CARD_WL={id:WL.id,isNew:true,kind:'Computational Design · Grasshopper',title:'World Logos 3D',meta:'198 country logos as a Rhino library, baked on demand by a C# Grasshopper engine',imgs:[WL.hero]};
 function wlPage(){
  const fig=(r,cls='')=>`<figure class="${cls}">${im(r,r[3])}<figcaption>${esc(r[3])}</figcaption></figure>`;
@@ -3972,8 +4003,25 @@ function wlPage(){
  ${pfHead({k:`New · Computational Design / Rhino 9 + Grasshopper`,h:`World Logos 3D`,m:`198 country logos as solid 3D blocks · a Rhino library, a C# Grasshopper engine and one button per country`,
   n:`A 3D logo for every country, from Algeria to Tuvalu, built as a reusable Rhino library. A Grasshopper definition turns that library into a tool: press a country’s button and its logo is baked into the model, or press Bake All and the whole world lays itself out on a grid.`,
   f:[[`Role`,`Logo system, Rhino library, Grasshopper tool design`],[`Tools`,`Rhino 9 · Grasshopper · C# · GrasshopperPlayer`],[`Output`,`198 logos · 4,529 solid parts · 1 definition`],[`Year`,`2026`]],
-  img:WL.hero,alt:WL.hero[3],tag:'Solid geometry, baked and lit in Rhino'})}
+  img:WL.t01,alt:WL.t01[3],tag:'Design concept · T-01 desk light from my own T mark · Cycles render, not built',x:`<p class="fine wt-jump"><a href="#wl-t01">T-01 · THE METHOD AS A PRODUCT ↓</a></p>`})}
  
+
+ <section class="band alt section wt" id="wl-t01"><div class="wrap"><h2 class="sh-title" style="font-size:32px">T-01 · The Method As A Product</h2><p class="sh-sub">Design concept / My own mark only / Not built or tested</p>
+  <div class="wt-sty">
+   <div><small>WHO</small><p>A desk that wants a small warm light, and a studio that wants its mark to be an object, not a sticker.</p></div>
+   <div><small>PROBLEM</small><p>The library proves the extrude, inset, bevel method on 198 flat logos. Does it hold up as a product with parts, light and weight?</p></div>
+   <div><small>DECISION</small><p>Only my own T mark. The bar becomes the light: two opal strips under the arms wash the desk. The stem carries the cord, a die-cast base holds it down.</p></div>
+   <div><small>RESULT</small><p>A six-part concept modelled to size (192 × 238 mm), rendered from that geometry. Nothing has been built or tested.</p></div>
+  </div>
+  <figure class="wt-x"><div class="wt-stage">${im(WL.t01x,WL.t01x[3])}${WL.t01pins.map(([n],i)=>`<span class="wt-pin" style="left:${WT_PINS[i][0]}%;top:${WT_PINS[i][1]}%">${n2(n-1)}</span>`).join('')}</div>
+   <figcaption>${esc(WL.t01x[3])}</figcaption></figure>
+  <ol class="wt-list">${WL.t01pins.map(([n,t])=>`<li><b>${n2(n-1)}</b>${esc(t)}</li>`).join('')}</ol>
+  <h3 class="wt-h">CMF · DESIGN TARGETS</h3>
+  <table class="tbl wt-t"><thead><tr><th>No.</th><th>Part</th><th>Material · process</th><th>Colour · CIELAB (D65)</th><th>Texture</th><th>Gloss 60° TARGET</th><th>Why</th></tr></thead><tbody>${WL.t01cmf.map(([n,p,m,h,t,g,w])=>`<tr><td data-l="No."><b>${n}</b></td><td data-l="Part"><b>${esc(p)}</b></td><td data-l="Material">${esc(m)}</td><td data-l="Colour">${cmfChip(h)}</td><td data-l="Texture">${esc(t)}</td><td data-l="Gloss">${g==='—'?'— (metal / bought-in)':g+' GU'}</td><td data-l="Why">${esc(w)}</td></tr>`).join('')}</tbody></table>
+  <h3 class="wt-h">HOW IT WOULD BE MADE · ESTIMATES, NOT QUOTES</h3>
+  <table class="tbl wt-t"><thead><tr><th>No.</th><th>Part</th><th>Process</th><th>Draft · fit</th><th>Joint</th></tr></thead><tbody>${WL.t01make.map(([n,p,a,b,c])=>`<tr><td data-l="No."><b>${n}</b></td><td data-l="Part"><b>${esc(p)}</b></td><td data-l="Process">${esc(a)}</td><td data-l="Draft · fit">${esc(b)}</td><td data-l="Joint">${esc(c)}</td></tr>`).join('')}</tbody></table>
+  <div class="wt-test"><small>PLANNED FIRST TESTS · NOT RUN</small><p>1 · LED board temperature after 2 h at 25 °C room: target under 60 °C. 2 · Tip: the base holds at a 10° tilt with the bar loaded at one end. 3 · No visible LED dots through the diffusers at 300 mm.</p></div>
+ </div></section>
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Brief</h2><p class="sh-sub">Every country / Real geometry / On demand</p>
   <div class="cb-feature" style="padding-top:24px"><p class="intro" style="margin:0">Make a 3D logo for every country, and make the set usable as a design asset rather than one heavy file. The 193 UN members are joined by Kosovo, Palestine, Vatican City, Taiwan and England, for 198 in all. Nothing is baked until you ask for it, and anything you bake is clean, named and undoable.</p>
@@ -3988,6 +4036,7 @@ function wlPage(){
  </div></section>
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Up Close</h2><p class="sh-sub">Eight logos, rendered on their own</p>
+  <div class="mono" style="margin:24px 0 32px">${fig(WL.hero)}</div>
   <ul class="ka-balls wl-singles">${WL.singles.map(([f,n,t])=>`<li>${im(WLI('s_'+f,900,900),t+' logo')}<b>${n}</b><span>${esc(t)}</span></li>`).join('')}</ul>
  </div></section>
 
