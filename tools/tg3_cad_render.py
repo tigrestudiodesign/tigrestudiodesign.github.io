@@ -1,6 +1,8 @@
 """TG-3 gripper · renders from the CAD solids (Dec 22 2026). Tigre Studio.
 Reads parts.json and the per-part STLs exported in assembled position (mm, +Z to the wrist, fingertips at -Z).
-usage: python3.11 tools/tg3_cad_render.py <out_dir_of_cad> <product|exploded|macro> <out.png> [W H spp]   env CLAY=1
+usage: python3.11 tools/tg3_cad_render.py <out_dir_of_cad> <product|exploded|macro|hero|wrist> <out.png> [W H spp]   env CLAY=1
+hero / wrist: the CAD gripper on the Asimov 1 left forearm (tg-3/data/asimov.glb, env ROBOT=path), wrist flange bottom at CAD z = +4 mm
+(the plate top: the split adapter clamps the Ø38 wrist from z 4 to 21). Parts split from the CAD STL by tools/tg3_split_stl.py.
 """
 import sys, os, json, math, re
 import bpy, bmesh
@@ -51,11 +53,31 @@ for p in json.load(open(os.path.join(SRC, 'parts.json')))['parts']:
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bm.to_mesh(me); bm.free()
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(28)); me.materials.clear(); me.materials.append(M[p['role']])
     o.matrix_world = ROT @ Matrix.Translation(off(p['body'], p['min'], p['max'])*MM) @ Matrix.Scale(MM, 4); objs.append(o)
-if not EX:   # Ø38 test bar in the clamp, runs out of frame
+ON_ROBOT = SHOT in ('hero', 'wrist')
+# the robot's own covers and frame are painted plastic: matte, so the decimated web mesh's small dents don't catch hot highlights
+M_RC = mat('robot cover', '#E08A2E', .62, spec=.25); M_RF = mat('robot frame', '#303136', .55, spec=.35)
+if ON_ROBOT:   # the robot's own left forearm (elbow link + wrist link), moved into the gripper's frame
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.environ.get('ROBOT', os.path.join(os.path.dirname(__file__), '..', 'tg-3', 'data', 'asimov.glb')))
+    new = [o for o in bpy.data.objects if o not in before]
+    keep = [o for o in new if o.type == 'MESH' and re.match(r'left_(elbow_link|wrist_yaw_link)', o.name)]
+    for o in new:
+        if o not in keep and o.type == 'MESH': bpy.data.objects.remove(o, do_unlink=True)
+    # web glb is Y-up in Blender: -90 deg about X gives Z-up; left wrist flange bottom sits at (-.0284, .1624, .6125)
+    T = (Matrix.Translation((0, 0, .004)) @ Matrix.Rotation(math.radians(float(os.environ.get('ARM_ROT', -100))), 4, 'Z')
+         @ Matrix.Translation((.0284, -.1624, -.6125)) @ Matrix.Rotation(math.radians(-90), 4, 'X'))
+    for o in keep:
+        mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = T @ mw
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+        for pg in o.data.polygons: pg.use_smooth = True
+        wn = o.modifiers.new('wn', 'WEIGHTED_NORMAL'); wn.keep_sharp = True; wn.weight = 50   # smooth its facets, keep its edges
+        o.data.materials.clear(); o.data.materials.append(M['graphite'] if CLAY else {'dark': M['black'], 'cover': M_RC}.get(o.name.split('__')[-1].split('.')[0], M_RF))
+        objs.append(o)
+if not EX and not ON_ROBOT:   # Ø38 test bar in the clamp, runs out of frame
     bpy.ops.mesh.primitive_cylinder_add(radius=.019, depth=.4, vertices=128, location=(0, 0, .2075)); o = bpy.context.object; bpy.ops.object.shade_smooth_by_angle(angle=.5)
     o.data.materials.append(mat('bar', '#1B1C1F' if not CLAY else '#C9C6C0', .35, coat=.4)); objs.append(o)
 bpy.context.view_layer.update()
-allc = [o.matrix_world @ Vector(c) for o in objs if o.name != 'Cylinder' for c in o.bound_box]
+allc = [o.matrix_world @ Vector(c) for o in objs if o.name != 'Cylinder' and not o.name.startswith('left_') for c in o.bound_box]
 lo = Vector(min(c[i] for c in allc) for i in range(3)); hi = Vector(max(c[i] for c in allc) for i in range(3)); ctr = (lo+hi)/2; print('bounds', lo, hi)
 prod = bpy.data.collections.new('product')
 for o in objs: prod.objects.link(o)
@@ -80,6 +102,8 @@ def aim(loc, look, lens, f=None):
     if f: cam.dof.use_dof = True; cam.dof.focus_distance = d.length-.02; cam.dof.aperture_fstop = f
 if SHOT == 'product': aim(Vector((-.29, -.55, .02)), (.004, 0, -.056), 84, 16)
 if SHOT == 'macro': aim(Vector((-.13, -.21, -.055)), (.002, 0, -.088), 85, 14)
+if SHOT == 'hero': aim(Vector((.36, -.60, .045)), (.001, 0, -.057), 96, 7)
+if SHOT == 'wrist': aim(Vector((-.15, -.26, .030)), (.002, 0, -.007), 90, 4)
 if EX: aim(c+Vector((-.16, -.86, .30)), c, 84)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
 sc.render.resolution_x, sc.render.resolution_y = W, H
