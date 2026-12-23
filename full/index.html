@@ -1548,6 +1548,28 @@ button.btn{cursor:pointer}
 .bc-hd-f .media{aspect-ratio:5/4;border-radius:10px;overflow:hidden;max-width:none}.bc-hd-f .media img{width:100%;height:100%;object-fit:cover;display:block}
 .bc-hd-cap{display:flex;gap:10px;align-items:baseline;margin-top:8px;font:400 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:inherit;opacity:.78}.bc-hd-cap b{color:#FF5A1F;font-weight:700;white-space:nowrap}
 @media(min-width:1000px){.bc-hd{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"h f" "n f" "d d";align-items:start}.bc-hd>.bc-hd-f{margin:6px 0 0}.bc-hd h1{font-size:clamp(64px,6.6vw,104px)}.bc-hd .note{max-width:30ch}.bc-hd .facts{margin-top:28px}}
+/* BASECAMP · case in 60 seconds + per-part CMF table (bc- scoped) */
+.bc-c60s{padding-block:44px 52px}
+.bc-c60h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:0 0 16px;font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}.bc-c60h b{color:var(--accent-text,#B8390B)}.bc-c60h span{color:var(--muted);font-weight:400}
+.bc-c60{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 22%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.bc-c60c{background:var(--white);padding:18px 18px 20px;display:grid;gap:8px;align-content:start;min-width:0}
+.bc-c60c>small{font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text,#B8390B)}
+.bc-c60c h3{font-size:clamp(20px,1.7vw,25px);line-height:1.02;margin:0;text-transform:uppercase}
+.bc-c60c p{margin:0;font-size:15px;line-height:1.45}
+.bc-c60t{margin-top:4px!important;padding:6px 8px;border:1px solid var(--accent-text,#B8390B);color:var(--accent-text,#B8390B);font:400 10.5px/1.45 var(--mono)!important;letter-spacing:.04em}
+@media(max-width:1000px){.bc-c60{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bc-c60{grid-template-columns:minmax(0,1fr)}.bc-c60c{padding:14px 16px 16px}}
+.bc-cw{margin:18px 0 0;padding:12px 14px;border-left:3px solid #FF5A1F;font-size:15px;line-height:1.5}.bc-cw b{font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--accent-text,#B8390B)}
+.bc-pt-h{margin:48px 0 0;font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}.bc-pt-h span{color:var(--muted);font-weight:400}
+table.tbl.bc-pt{margin-top:14px}
+.bc-pt td,.bc-pt th{font-size:13.5px}
+.bc-pt tbody th{white-space:normal!important;min-width:120px}
+.bc-pt .bc-tg{display:block;font:700 12px/1.35 var(--mono);white-space:nowrap}.bc-pt .bc-tg em{font-style:normal;font-size:9.5px;letter-spacing:.1em;padding:2px 4px;margin-left:6px;border:1px solid currentColor;color:var(--accent-text,#B8390B);vertical-align:1px}
+.bc-pt .bc-tg+small{display:block;font:400 11px/1.4 var(--mono);opacity:.7;margin-top:3px}
+.bc-sw{display:flex;flex-direction:column;gap:4px}.bc-sw span{display:flex;align-items:center;gap:6px;font:400 11px/1 var(--mono);white-space:nowrap}.bc-sw i{width:16px;height:16px;flex:0 0 16px;border:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.bc-pt .bc-open{font:700 10px/1 var(--mono);letter-spacing:.08em;padding:3px 5px;border:1px dashed currentColor;opacity:.8;white-space:nowrap}
+.bc-pt-n{margin-top:14px}.bc-ptw{overflow-x:auto;max-width:100%}
+@media(max-width:760px){.bc-pt thead{display:none}.bc-pt,.bc-pt tbody,.bc-pt tr,.bc-pt td,.bc-pt tbody th{display:block;width:auto}.bc-pt tr{padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.bc-pt td,.bc-pt tbody th{border:0!important;padding:3px 0!important}.bc-pt td[data-l]::before{content:attr(data-l);display:block;font:700 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-top:6px}.bc-pt .why{min-width:0!important}.bc-sw{flex-direction:row;flex-wrap:wrap;gap:6px 12px}}
 .bc-cad{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:40px}.bc-cad figure{margin:0}.bc-cad img{display:block;width:100%;height:auto;border-radius:10px}
 .bc-cad-t{font:700 13px/1.3 var(--mono);letter-spacing:.1em;margin:0 0 10px}.bc-cad p{margin:0 0 10px}
 @media(max-width:820px){.bc-cad{grid-template-columns:minmax(0,1fr)}}
@@ -2375,6 +2397,19 @@ const BC={id:'basecamp',title:'BASECAMP',
  pins:[[12.2,69.7],[15.4,46.8],[17.8,58.7],[29.8,61.0],[33.0,56.0],[43.6,55.5],[53.8,63.1],[68.8,41.2],[80.2,51.0],[72.8,69.4],[57.5,22.1],[45.4,28.2]],
  pins0:[[4.2,63.5],[14.4,42],[12.8,57],[20.5,48],[27.5,53.5],[40,45],[55,51],[73,65.5],[79.5,45],[69.2,82],[57.5,21.5],[49,26.5]],
  pspec:['6061 aluminium, diamond knurl · PC/ABS keys','Stainless Torx, bead blast · 8 at the front','66 × 66 × 2.2 mm · 150 holes, Ø 2.0 → 1.1 mm','PC/ABS graphite · pad-printed scales','Sits behind the orange plate · class-D amp','MCU, radio receiver, charger, lantern driver','Glass-filled PA, moulded in sand · VDI 33','2 × 18650 in parallel · user-replaceable','Stainless Torx T10 · label printed on the part','Graphite anodised arm · geared DC motor, ~1–3 W','Frosted PC diffuser · lifts 40 mm to light a room','Red silicone, raised ring · alone on top'],
+ ptab:[
+  ['Shell + back cover','Glass-filled PA, moulded-in sand','Injection moulded · one sleeve that draws to the back · 2.5 mm walls','8','VDI 33 texture · matte',[['#DDD4C2','sand']],'Everything you hold is matte and warm; the sand ground lets the signal colours read.'],
+  ['Faceplate','PC/ABS, graphite','Injection moulded · seats in a 1 mm pocket · scales pad-printed','18','Low sheen',[['#222326','graphite'],['#F1ECE1','print']],'A dark ground makes every printed scale readable.'],
+  ['Speaker plate','<span class="bc-open">OPEN</span> material not chosen yet','66 × 66 × 2.2 mm · 150 holes on a golden-angle spiral, Ø 2.0 → 1.1 mm · ink print','20','Match the orange keys',[['#FF5A1F','orange'],['#1A1A1C','print']],'Orange marks where the sound comes from. Big holes where the driver needs open area, small ones for strength at the screws.'],
+  ['Tune / dim dial','6061 aluminium · graphite anodised cap','Diamond knurl, 200 teeth, Ø 31 mm · clear anodise · orange index','45','Satin metal · cap 30 GU',[['#C9CBCD','aluminium'],['#3A3C40','cap'],['#FF5A1F','index']],'Knurled metal marks what you turn; knurl depth and tooth count are set for a gloved hand.'],
+  ['Light key + band slider','PC/ABS, moulded-in orange','Injection moulded · aluminium key bezel','20','Low sheen',[['#FF5A1F','orange']],'Orange means light: one of the two biggest keys.'],
+  ['Radio key','PC/ABS, moulded-in cream','Injection moulded · aluminium key bezel','20','Low sheen',[['#F1ECE1','cream']],'Cream means radio, so the two big keys never look alike.'],
+  ['SOS key','Red silicone · aluminium ring','Moulded silicone key with a raised ring','15','Matte',[['#E8321A','red'],['#C9CBCD','ring']],'Emergency only: alone on top, in red, with a ring you can feel.'],
+  ['Lantern diffuser','Frosted PC, light-diffusing grade','Injection moulded · lifts 40 mm out of the top','45','Satin, frosted',[['#EFE6D2','off-white']],'Gloss is saved for the lantern, so the light source reads apart from the matte body.'],
+  ['Lantern collar + cap','Aluminium collar · graphite anodised cap · orange ring','Knurled, clear-anodised collar · anodised cap','45','Collar · cap 30 GU',[['#C9CBCD','collar'],['#3A3C40','cap'],['#FF5A1F','ring']],'Same knurled metal as the dial: metal marks the parts your hand works.'],
+  ['Crank arm + knob','Aluminium arm, graphite anodise · aluminium hub · orange knob','Anodised arm · moulded knob (material open)','30','Satin',[['#3A3C40','arm'],['#C9CBCD','hub'],['#FF5A1F','knob']],'Hand power. Orange marks the one place to grab; graphite keeps the folded arm quiet.'],
+  ['Feet + bumpers','TPE','Overmoulded','3','Matte, grippy',[['#202124','']],'Grip on a shelf and protection when it is knocked over.'],
+  ['Fasteners','Stainless steel Torx T10','Bead blasted · 8 front, 4 back','40','Satin',[['#9A9DA1','']],'Service points left visible on purpose; the back label says a T10 opens it.']],
  cmf:[['#DDD4C2','Shell · sand'],['#222326','Faceplate · graphite'],['#FF5A1F','Signal · orange'],['#E8321A','SOS · red'],['#F1ECE1','Radio · cream'],['#C9CBCD','Knurled aluminium'],['#3A3C40','Crank arm · graphite'],['#1A1A1C','Print · ink']]
 };
 const CARD_BC={id:BC.id,isNew:true,kind:'Industrial Design',title:'BASECAMP',meta:'Emergency radio + lantern · Parametric grille · Python',imgs:[BC.img.crop]};
@@ -4010,6 +4045,15 @@ function bcPage(){
   <p class="note">A hand-crank emergency radio and lantern for camp and power cuts. It stands upright on a shelf, the speaker faces you behind an orange perforated plate, and the lantern pops out of the top. Every fastener is a Torx screw you can reach, so it gets repaired, not replaced.</p>
   <dl class="facts"><div><dt>Role</dt><dd>Concept, industrial design, CMF, graphics</dd></div><div><dt>Tools</dt><dd>Python · Blender · Cycles · Tinkercad Circuits · Arduino</dd></div><div><dt>Output</dt><dd>Assembly, elevations, exploded view, electronics architecture, working behaviour prototype</dd></div><div><dt>Brand</dt><dd>Tigre Studio original concept</dd></div></dl></div></section>
 
+ <section class="band light bc-c60s"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
+  <div class="bc-c60" role="list" aria-label="The case in 60 seconds">
+   <div class="bc-c60c" role="listitem"><small>Who</small><h3>Camp and power cuts</h3><p>Someone who needs light and news when there is no outlet, often in the dark.</p></div>
+   <div class="bc-c60c" role="listitem"><small>Problem</small><h3>Find it, power it, fix it</h3><p>The controls must be found blind, the power must come by hand, and a broken part should mean a repair, not a new radio.</p></div>
+   <div class="bc-c60c" role="listitem"><small>Decision</small><h3>Colour by job, screws in reach</h3><p>Orange for light, cream for radio, red SOS alone on top. One dial tunes or dims. A fold-out crank plus USB-C. Twelve Torx T10 screws open it all.</p></div>
+   <div class="bc-c60c" role="listitem"><small>Result</small><h3>44-solid CAD, manual, live sim</h3><p>An assembly of 44 solids (about 570 g, estimate), renders, a 12-page tech manual and a Tinkercad behaviour prototype you can run below.</p><p class="bc-c60t">Digital study. Nothing built: no drop, splash (IPX4 is a target) or sound test yet.</p></div>
+  </div>
+ </div></section>
+
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Design Intent</h2><p class="sh-sub">Find it in the dark / Power it without an outlet / Fix it with a screwdriver</p>
   <div class="cols"><div><h3>Find It In The Dark</h3><p>SOS sits alone on top, in red. Light and radio get the two biggest buttons: orange for light, cream for radio. One knurled dial tunes the radio or dims the light, and a slider picks AM, FM or WX.</p></div>
   <div><h3>Power Without An Outlet</h3><p>A fold-out crank on the side charges two user-replaceable 18650 cells. USB-C (5 V, 2 A) charges it at home, and three LEDs show the charge. The diffuser lifts 40 mm out of the top and turns the radio into a lantern.</p></div>
@@ -4096,8 +4140,12 @@ function bcPage(){
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Colour, Material, Finish</h2><p class="sh-sub">Warm neutrals for the body, signal colours for the functions</p>
   <div class="bc-label">${fig(I.top,'The pop-up lantern: a frosted diffuser in a knurled aluminium collar, with the SOS button on its own.','bc-bg')}
-  <div><ul class="bc-cmf">${BC.cmf.map(([h,l])=>`<li><i style="background:${h}"></i><b>${esc(l)}</b><code>${h}</code></li>`).join('')}</ul>
-  <p class="fine">Colour does a job: orange means light, red means SOS, and the graphite faceplate makes every printed scale readable. Knurled aluminium marks the parts your fingers turn.</p></div></div>
+  <div><p class="fine" style="margin-top:0">Colour does a job: orange means light, red means SOS, and the graphite faceplate makes every printed scale readable. Knurled aluminium marks the parts your fingers turn.</p>
+  <p class="bc-cw"><b>COLOURWAY LOGIC</b>Three layers, one rule each. Body = warm neutrals (sand shell, graphite face). Function = signal colours (orange light and power, cream radio, red SOS). Touch = metal (knurled aluminium where you turn, graphite anodise on the crank). A new colourway may change only the body neutrals; the signal colours carry meaning and stay fixed.</p>
+  <details class="more sy-old"><summary>THE FIRST PALETTE LIST · 8 SWATCHES</summary><ul class="bc-cmf">${BC.cmf.map(([h,l])=>`<li><i style="background:${h}"></i><b>${esc(l)}</b><code>${h}</code></li>`).join('')}</ul></details></div></div>
+  <p class="bc-pt-h">PER-PART CMF · 12 ROWS <span>/ material · process · finish target · hex · reason</span></p>
+  <div class="bc-ptw"><table class="tbl bc-pt"><thead><tr><th>Part</th><th>Material</th><th>Process (planned)</th><th>Finish · TARGET</th><th>Colour</th><th>Why</th></tr></thead><tbody>${BC.ptab.map(([p,m,pr,g,gs,cols,w])=>`<tr><th scope="row">${p}</th><td data-l="Material">${m}</td><td data-l="Process (planned)">${pr}</td><td data-l="Finish · target"><span class="bc-tg">${g} GU<em>TARGET</em></span><small>${gs}</small></td><td data-l="Colour"><div class="bc-sw">${cols.map(([h,n])=>`<span><i style="background:${h}"></i>${h}${n?' · '+n:''}</span>`).join('')}</div></td><td data-l="Why" class="why">${w}</td></tr>`).join('')}</tbody></table></div>
+  <p class="fine bc-pt-n">Hexes are the colours the CAD renders use (tools/basecamp_cad_render.py). Gloss values are design targets for a 60° meter; VDI 33 is about Ra 4.5 µm on the VDI 3400 scale. Processes are planned, not quoted: nothing has been moulded, printed or measured. The detailed gloss strip and CIELAB values follow in the CMF spec below.</p>
  </div></section>
 
  ${cmfSec('basecamp','alt')}
