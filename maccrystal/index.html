@@ -90,6 +90,20 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(68px,13vw,220px);line-height:.84;margin:14px 0 22px}
 .hero h1 em{font-style:normal;color:#FF5A26}
+/* product-first hero (Dec 2026) */
+.hero::after{background:linear-gradient(180deg,rgba(8,8,10,0) 46%,rgba(8,8,10,.86) 74%,rgba(8,8,10,.97) 92%)}
+.hero h1{font-size:clamp(64px,9.4vw,156px)}
+.hero .lede{max-width:62ch}
+.hero .hcap{position:absolute;z-index:2;left:var(--pad);top:84px;margin:0;display:flex;align-items:center;gap:8px;max-width:min(560px,60vw);font:700 10.5px/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#F2EEE6;background:rgba(8,8,10,.62);padding:7px 10px;border:1px solid #ffffff22}
+.hero .hcap i{width:8px;height:8px;flex:none;background:#FF5A1F}
+@media(max-width:760px){
+ .hero{justify-content:flex-start;min-height:0;padding:58px 0 34px}
+ .hero picture{display:block;position:relative}
+ .hero img{position:relative;inset:auto;height:auto;aspect-ratio:6/5;transform:none!important}
+ .hero::after{display:none}
+ .hero .hcap{position:relative;left:auto;top:auto;max-width:none;margin:0 var(--pad) 18px;background:none;border:0;border-left:2px solid #FF5A1F;padding:2px 0 2px 10px;font-size:9.5px}
+ .hero .hcap i{display:none}
+}
 .lede{max-width:46ch;font-size:clamp(18px,1.6vw,23px);line-height:1.38}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px;border-top:1px solid #ffffff2a;padding-top:18px}
 .stat b{display:block;font:400 clamp(44px,5.4vw,84px)/.9 var(--disp)}
@@ -103,7 +117,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </style>
 <main id="content" tabindex="-1">
 <section class="hero" id="hero" aria-labelledby="h1">
-  <img src="img/ALL10_lowangle_dark.webp" alt="Ten lattice midsoles in ten colours, seen from a low angle on black" fetchpriority="high">
+  <picture><source media="(max-width:760px)" srcset="img/midsole_hero_m.webp" width="1200" height="1000"><img src="img/midsole_hero.webp" width="2400" height="1500" alt="Design concept: a Kelvin-foam lattice midsole in orange, a bone foam sockliner on top and black rubber outsole pods underneath, on a dark studio sweep" fetchpriority="high"></picture>
+  <p class="hcap"><i></i>Design concept · Kelvin lattice midsole + outsole + sockliner · Cycles render of the built geometry · not printed</p>
   <div class="ticker" aria-hidden="true" id="ticker"></div>
   <div class="wrap">
     <span class="tag"><b>CD-04</b>Computational · Open-source tooling · Rhino 9 for Mac · 2026</span>
@@ -119,6 +134,87 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </section>
 
 
+<style>
+.msx{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--gut);align-items:start;margin-top:34px}
+.msfig{margin:0;background:#18181a;border:1px solid var(--line);position:relative}
+.msfig img{display:block;width:100%;height:auto}
+.msfig figcaption{position:relative;z-index:1;background:var(--card);border-top:1px solid var(--line);padding:9px 12px;font:600 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.msside{display:grid;gap:4px}
+.msstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.msstat div{background:var(--card);border:1px solid var(--line);padding:14px}
+.msstat b{display:block;font:400 clamp(30px,3vw,46px)/1 var(--disp);font-variant-numeric:tabular-nums}
+.msstat span{font:600 10px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.msstory{background:var(--card);border:1px solid var(--line);padding:18px}
+.msstory dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+.msstory dt{font:700 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink)}
+.msstory dd{margin:0;font-size:15px;line-height:1.45}
+.mswrap{margin-top:28px;overflow-x:auto}
+.mstbl{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.mstbl th{font:700 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink)}
+.mstbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.mstbl td:first-child{font:400 30px/1 var(--disp);color:var(--hot-ink);width:44px}
+.mstbl b{font-weight:600}
+.mschip{display:inline-flex;align-items:center;gap:8px;font:600 11px/1.35 var(--mono);letter-spacing:.04em}
+.mschip i{width:26px;height:26px;flex:none;border:1px solid var(--line)}
+.mstag{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.12em;padding:4px 6px;border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:1px}
+.msmake{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:28px}
+.msmake div{background:var(--card);border:1px solid var(--line);padding:16px}
+.msmake h3{font-size:24px;margin:6px 0 8px}
+.msmake p{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.msnote{margin-top:14px}
+.msfold{margin-top:18px;border:1px solid var(--line);background:var(--card)}
+.msfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.msfold>summary::-webkit-details-marker{display:none}
+.msfold>summary::before{content:"+";font:400 22px/1 var(--disp);color:var(--hot-ink);width:16px}
+.msfold[open]>summary::before{content:"−"}
+.msfold>.in{padding:4px 16px 18px}
+.msfold .rv{opacity:1;transform:none}
+@media(max-width:900px){.msx{grid-template-columns:1fr}.msmake{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .mstbl thead{display:none}
+ .mstbl,.mstbl tbody,.mstbl tr,.mstbl td{display:block;width:100%}
+ .mstbl tr{border-bottom:2px solid var(--line);padding:8px 0}
+ .mstbl td{border:0;padding:5px 0}
+ .mstbl td::before{content:attr(data-k);display:block;font:700 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+ .mstbl td:first-child::before{display:none}
+ .mstbl td:first-child{width:auto;font-size:26px}
+}
+</style>
+<section class="sec" id="midsole"><div class="wrap">
+  <div class="sh"><span class="n">00 · Product</span><h2>The lattice midsole, as a product</h2></div>
+  <p class="intro">The tooling below proves the lattices work on a Mac. This is what they are for: one midsole that a printer could make in one piece, with the parts a shoe needs around it. <b>Design concept: built as real geometry and rendered; nothing has been printed, fitted or tested.</b></p>
+  <div class="msx">
+    <figure class="msfig"><img src="img/midsole_exploded.webp" width="2400" height="1500" alt="Exploded view on one vertical axis: 1 sockliner on top, 2 printed lattice midsole in the middle, 3 rubber outsole heel and forefoot pods below" loading="lazy"><figcaption>Exploded on one axis · 1 sockliner · 2 lattice midsole · 3 outsole pods · Cycles render from the built meshes (tools/maccrystal_midsole.py) · design concept</figcaption></figure>
+    <div class="msside">
+      <div class="msstory"><dl>
+        <dt>Who</dt><dd>A runner who wants a soft heel landing and a firmer, quicker toe-off from one part.</dd>
+        <dt>Problem</dt><dd>A foam midsole is one density everywhere. Changing it by zone means gluing in pods.</dd>
+        <dt>Decision</dt><dd>L10 Kelvin foam from the test below, on a 12 mm cell, graded by strut thickness from heel to toe and locked between two 1.6 mm skins.</dd>
+        <dt>Result</dt><dd>One connected part: 7,103 struts, no loose ends, open sides so powder can leave the print. A concept, not a product yet.</dd>
+      </dl></div>
+      <div class="msstat">
+        <div><b>7,103</b><span>struts, one piece</span></div>
+        <div><b>1.7→1.24</b><span>strut Ø mm, heel → toe</span></div>
+        <div><b>34 / 24</b><span>stack mm heel / forefoot · 10 mm drop</span></div>
+        <div><b>~128 g</b><span>midsole, model volume × TPU · estimate</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mswrap"><table class="mstbl">
+    <thead><tr><th>#</th><th>Part</th><th>Material</th><th>Process</th><th>Colour</th><th>Finish target</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td data-k="#">1</td><td data-k="Part"><b>Sockliner</b><br>4 mm, follows the heel cup</td><td data-k="Material">Open-cell PU foam, about Shore C 35 <span class="mstag">TARGET</span></td><td data-k="Process">Die-cut from slab, heel cup heat-formed</td><td data-k="Colour"><span class="mschip"><i style="background:#B3AB9E"></i>BONE #B3AB9E<br>L 70.3 a 0.6 b 7.7</span></td><td data-k="Finish">Matte, under 3 GU at 60° <span class="mstag">TARGET</span></td><td data-k="Why">The only part the foot touches; a calm neutral so the orange lattice is the one loud thing.</td></tr>
+      <tr><td data-k="#">2</td><td data-k="Part"><b>Lattice midsole</b><br>Kelvin foam, 12 mm cell, 1.6 mm skins</td><td data-k="Material">TPU powder, 88A class</td><td data-k="Process">Powder-bed printed in one piece, depowdered, vapour-smoothed, dyed</td><td data-k="Colour"><span class="mschip"><i style="background:#FF5A1F"></i>TIGRE ORANGE #FF5A1F<br>L 60.5 a 60.4 b 63.0</span></td><td data-k="Finish">Satin, 15–25 GU at 60° after smoothing <span class="mstag">TARGET</span></td><td data-k="Why">The lattice is the reason to buy it, so it carries the colour. Smoothing seals the grainy print skin so it holds less dirt and the dye takes evenly.</td></tr>
+      <tr><td data-k="#">3</td><td data-k="Part"><b>Outsole</b><br>heel pod + forefoot pod</td><td data-k="Material">Carbon rubber, about Shore A 65 <span class="mstag">TARGET</span></td><td data-k="Process">Compression-moulded, 2.2 mm base with 7 mm hex lugs 1.6 mm deep</td><td data-k="Colour"><span class="mschip"><i style="background:#1B1B1D"></i>INK #1B1B1D<br>L 9.8 a 0.5 b −1.4</span></td><td data-k="Finish">Matte, 3–5 GU at 60° <span class="mstag">TARGET</span></td><td data-k="Why">Rubber only where the shoe wears: heel strike and toe-off. The open arch saves weight; black hides scuffs.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="msmake">
+    <div><span class="k">Make</span><h3>Print, finish, bond</h3><p>Midsole printed heel-down in TPU powder, depowdered through the open sides, bead-blasted, vapour-smoothed, then dyed. The flat 1.6 mm base skin is the bonding land: primer and PU adhesive to the two outsole pods. The sockliner lays in loose.</p></div>
+    <div><span class="k">Fit · targets</span><h3>Tolerances</h3><p>Outsole pod to base skin outline ±0.5 mm. Skin thickness 1.6 ±0.2 mm. Strut diameter ±0.15 mm against the 1.24 mm minimum. Sockliner 3.2 mm inside the midsole rim.</p></div>
+    <div><span class="k">Planned · not done</span><h3>First tests</h3><p>Heel and forefoot compression on a printed coupon, compared with the FEA further down (1,820 N foot strike). Outsole peel strength on the base skin. Compression fatigue to see where struts crack first. None of these has been run.</p></div>
+  </div>
+  <p class="mono muted msnote">Masses are model volume × material density (midsole ~128 g, outsole ~48 g, sockliner ~23 g, for a 281 mm sole): estimates, not weighed parts.</p>
+</div></section>
 <style>
 .asm{position:relative;height:320vh;background:#060607;color:#F2EEE6}
 .asm .pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -191,7 +287,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <section class="sec" id="audit"><div class="wrap">
   <div class="sh rv"><span class="n">01 · Audit</span><h2>What actually stops it?</h2></div>
   <p class="intro rv">In the ControlMad parametric design master, Crystallon's author, <b>Aaron Porterfield</b>, taught a week on lattices with the brand-new V3. It's open source (MIT) and still in development, currently Windows only. Before guessing, I pulled the C# out of all 43 components and read them. Run the audit, then tap any component.</p>
-  <div class="audit rv">
+  <details class="msfold"><summary>Open the audit · 43 components, tap any one</summary><div class="in">
+  <div class="audit">
     <div>
       <div class="chips" style="margin-bottom:12px" role="group" aria-label="Filter components">
         <button class="chip" type="button" data-f="all" aria-pressed="true">All 43</button>
@@ -209,6 +306,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <div class="ameter"><div><b id="m1">38</b><span>run as-is</span></div><div><b id="m2" class="hot">5</b><span>need programs</span></div><div><b id="m3">4</b><span>programs to build</span></div></div>
     </div>
   </div>
+</div></details>
 </div></section>
 
 <style>
@@ -281,7 +379,8 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 <section class="sec" id="fix"><div class="wrap">
   <div class="sh rv"><span class="n">03 · Fix</span><h2>Test it, then prove it</h2></div>
   <p class="intro rv">Before porting, I ran all 43 components on Windows with simple geometry and checked each result with numbers: closed cells, volumes that add up, convexity, flatness. <b>40 of 43 worked</b>, and the biggest lesson was that a Grasshopper cluster hides the errors of the script inside it. Every fix is an exact text patch; afterwards all 43 scripts compiled against Rhino 9 with <b>0 errors</b>.</p>
-  <div id="fixwrap" class="rv">
+  <details class="msfold"><summary>Open the before / after · 43 measured results</summary><div class="in">
+  <div id="fixwrap">
     <div class="fxbar"><button class="flip" id="flip" type="button" aria-pressed="false" aria-label="Show results after the fixes"><span>BEFORE</span><span>AFTER</span></button><span class="mono muted">Measured in Rhino 9.1 test documents · 10 Dec 2026</span></div>
     <div class="fixes" id="fixes"></div>
     <div class="fxnote">
@@ -291,6 +390,7 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
       <div><b>38 components</b>Errors inside a cluster now show on the canvas.</div>
     </div>
   </div>
+</div></details>
 </div></section>
 
 <style>
@@ -405,6 +505,7 @@ pre .c{color:#7d7a74}pre .g{color:#4CC37A}pre .o{color:#FF5A26}
 </div></section>
 <section class="sec" id="renders"><div class="wrap">
   <div class="sh rv"><span class="n">05 · Renders</span><h2>The full set</h2></div>
+  <figure class="msfig" style="margin:0 0 8px"><img src="img/ALL10_lowangle_dark.webp" alt="Ten lattice midsoles in ten colours, seen from a low angle on black" loading="lazy"><figcaption>All ten lattices, low angle · the page's previous opening image · Rhino 9 viewport capture</figcaption></figure>
   <div class="duo rv"><button type="button" data-lb="0"><img src="img/ALL10_catalogue_light.webp" alt="All ten lattices in two rows on a light background" loading="lazy"></button><button type="button" data-lb="1"><img src="img/ALL10_flatlay_dark.webp" alt="All ten lattices from above on black" loading="lazy"></button></div>
   <div class="strip rv" id="strip" aria-label="Lattice renders, scroll sideways"></div>
   <p class="mono muted">Rhino 9 viewport captures in Rendered mode, straight from the Mac test file · tap to enlarge</p>
