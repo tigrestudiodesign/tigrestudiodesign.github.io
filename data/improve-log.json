@@ -1516,5 +1516,6 @@
   {"date": "2026-12-23", "project": "brick-by-brick", "change": "Brick by Brick: a how-it-is-made section with what this proves, the drawn brick colour spec, a part list, assembly order and a planned test list.", "files": ["brick/"]},
   {"date": "2026-12-23", "project": "twisted-lamp", "change": "Twisted Lamp: a what-this-proves strip, each point linked to its evidence on the page.", "files": ["twisted-lamp/index.html"]},
   {"date": "2026-12-23", "project": "tg-01", "change": "TG-01: a how-the-skin-gets-made section with part processes, target tolerances, assembly order and planned tests.", "files": ["tg-01/index.html"]},
-  {"date": "2026-12-23", "project": "found-forms", "change": "Found Forms: the case in 60 seconds after the hero, and a how-they-get-made section with a route from solver to object, target tolerances per object and planned tests.", "files": ["found-forms/"]}
+  {"date": "2026-12-23", "project": "found-forms", "change": "Found Forms: the case in 60 seconds after the hero, and a how-they-get-made section with a route from solver to object, target tolerances per object and planned tests.", "files": ["found-forms/"]},
+{"date": "2026-12-23", "project": "pneuma", "change": "PNEUMA opens with the textile hand on the mug: the Cycles render now sits beside the title on desktop and directly under it on phone, with a caption. Intro, facts and the HESTIA banner kept; the separate hero band below is gone because the image moved up.", "files": ["full/index.html"]}
 ]
