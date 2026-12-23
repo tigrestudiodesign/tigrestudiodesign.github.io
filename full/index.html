@@ -1755,10 +1755,10 @@ a:focus-visible{outline-color:var(--or)}
  .egx-c60 .bc-c60c{gap:4px;padding:12px 14px}.egx-c60 .bc-c60c h3{font-size:19px}.egx-c60 .bc-c60c p{font-size:14px;line-height:1.38}
  .egx-ts li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;font-size:12.5px;line-height:1.35}.egx-ts span{grid-column:1/-1;grid-row:2}.egx-ts i{text-align:right;font-size:11px}
  .egx-hon{font-size:11px;padding:8px 10px}}
-@media(min-width:1000px){.pf.pf-tall:has(.knx-td){grid-template-columns:minmax(0,13fr) minmax(0,15fr)}}
-.knx-td,.knx-tp{display:inline}.knx-tp{display:none}
-@media(max-width:640px){.knx-td{display:none}.knx-tp{display:inline}}
-.knx-line{margin:40px 0 0}.knx-line .media{aspect-ratio:16/9}.knx-line figcaption{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+@media(min-width:1000px){.pf:has(.knx-hero){grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "b" "f";grid-template-rows:none;padding-top:4px}
+ .pf:has(.knx-hero) .pf-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px}.pf:has(.knx-hero) .num{margin:0;order:2}.wrap.case.pf:has(.knx-hero) h1{font-size:clamp(40px,3.9vw,58px);line-height:1;margin:0 0 14px}
+ .pf:has(.knx-hero) .pf-m>div{width:min(100%,calc((100svh - 200px)*16/9));margin-inline:auto}.pf:has(.knx-hero) .pf-m figcaption{width:min(100%,calc((100svh - 200px)*16/9));margin-inline:auto}
+ .pf:has(.knx-hero) .pf-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 48px;align-items:start;margin-top:28px}.pf:has(.knx-hero) .pf-b .note{margin-top:0}}
 .knx-ph{margin-top:28px}
 .knx-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 22%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .knx-pr li{background:var(--white);padding:14px 18px 16px;min-width:0}.knx-pr b{font:700 11px var(--mono);color:var(--accent-text,#B8390B)}.knx-pr h3{font-size:clamp(17px,1.4vw,21px);text-transform:uppercase;margin:6px 0 6px;line-height:1.05}.knx-pr p{margin:0;font-size:14.5px;line-height:1.42}
@@ -1777,7 +1777,7 @@ a:focus-visible{outline-color:var(--or)}
 @media(max-width:760px){.knx-as{grid-template-columns:minmax(0,1fr)}.knx-as li{display:grid;grid-template-columns:24px 70px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 10px}.knx-as h3{margin:0;font-size:13px}.knx-as p{font-size:12px}
  .knx-c60 .bc-c60c{gap:4px;padding:12px 14px}.knx-c60 .bc-c60c h3{font-size:19px}.knx-c60 .bc-c60c p,.knx-pr p{font-size:14px;line-height:1.38}.knx-pr li{padding:10px 14px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px}.knx-pr b{grid-row:1/3;padding-top:3px}.knx-pr h3{margin:0 0 4px;font-size:16px}.knx-ph{margin-top:22px}.knx-c60{padding-block:32px 40px}
  .knx-ts li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;font-size:12.5px;line-height:1.35}.knx-ts span{grid-column:1/-1;grid-row:2}.knx-ts i{font-size:11px}
- .knx-hon{font-size:11px;padding:8px 10px}.knx-line{margin-top:28px}}
+ .knx-hon{font-size:11px;padding:8px 10px}}
 .eg-fin{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:28px}.eg-fin figure{margin:0}.eg-fin img{display:block;width:100%;height:auto;border-radius:2px}
 .eg-fin figcaption{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-family:var(--serif);font-style:italic;color:var(--muted)}.eg-fin figcaption b{font-family:var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:inherit}
 .eg-fin .sw{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
@@ -3693,7 +3693,7 @@ function knPage(){
  ${pfHead({k:`New · Personal Study / CMF &amp; Computational Textiles`,h:`Computational Couture: Knit Nodes`,m:`Ten knit structures, one robotic joint · Rhino 9 + Python`,
   n:`Knit is a structure, not just a surface: the same yarn behaves very differently depending on how its loops interlock. I wanted to see that difference on a real part instead of a flat swatch, so every knit is fitted to the same cuff and has to stretch over the same bulging X-joint.`,
   f:[[`Role`,`Solo: modelling, scripting, behaviour model, rendering`],[`Tools`,`Rhino 9 · Python 3 / RhinoCommon · Blender Cycles`],[`Output`,`10 knits · 692 rounds · behaviour chart`],[`Focus`,`Material behaviour, textile CMF`]],
-  tall:1,img:KN.node,alt:KN.node[3],ph:['../img/kn__n_strain_rib1.webp',800,1000,'Rib 1×1 knit sleeve on the robotic X-joint, coloured by how much of its stretch each round uses'],tag:'<span class="knx-td">Rib 1×1 in white yarn · Vizcom pass over the Blender loops</span><span class="knx-tp">Rib 1×1 · Colour = stretch used · Blue low, red high</span>'})}
+  ar:'16/9',pa:'1',img:KN.hero,alt:KN.hero[3],ph:['../img/kn__n_strain_rib1.webp',800,1000,'Rib 1×1 knit sleeve on the robotic X-joint, coloured by how much of its stretch each round uses'],tag:'<span class="knx-hero">Colour = stretch used · Blue low, red high</span>'})}
  ${knxCase()}
 <div class="hk-ban"><div class="wrap"><a href="#hestia-knit-nodes"><b>THIS STUDY FEEDS HESTIA × KNIT NODES</b><span>Its stretch and capacity numbers dress HESTIA, the home humanoid, zone by zone.</span><i>→</i></a></div></div>
  
@@ -3701,7 +3701,6 @@ function knPage(){
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Structure Is A Material Choice</h2><p class="sh-sub">What's new / In numbers</p>
   <div class="cb-feature" style="padding-top:24px"><p class="intro" style="margin:0">A ten-stitch library (jersey, garter, two ribs, seed, cable, lace, tuck, slip-stitch and chevron) generated from one loop equation and knitted in the round onto an X-joint. A behaviour model colours every round by how much of its stretch it is using, and stiffer knits pull the sleeve slimmer.</p>
   <div class="stats" style="margin-top:0"><div><b>10</b><span>Knit structures</span></div><div><b>692</b><span>Knitted rounds</span></div><div><b>1</b><span>Loop equation</span></div><div><b>0</b><span>Hand-drawn stitches</span></div></div></div>
-  <figure class="knx-line"><div class="media tr-l">${im(KN.hero,KN.hero[3])}</div><figcaption>${esc(KN.hero[3])}</figcaption></figure>
  </div></section>
 
  <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Stitch Library</h2><p class="sh-sub">Ten structures / One parametric loop / Rules, not drawings</p>
