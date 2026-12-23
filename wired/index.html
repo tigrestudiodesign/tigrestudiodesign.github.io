@@ -270,6 +270,52 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 @media(max-width:600px){.gbar .goal{flex-basis:100%}.gbar .lv{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.wi-ph img{transform:none;transition:none}}
 </style>
+<style id="wi-make">
+.wi-fit{max-width:420px;margin:0 0 14px auto;text-align:left;border:1px solid var(--line);border-left:3px solid var(--hot);background:var(--card);padding:12px 14px}
+.wi-fit b{display:block;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot-ink);margin-bottom:7px}
+.wi-fit p{font-size:14.5px;line-height:1.45;max-width:none;margin:0}
+.wi-fit a{display:inline-block;margin-top:8px;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.htop .meta>p.mono{font-size:11.5px;margin:0}
+@media(max-width:800px){.wi-fit{margin:0 0 12px;max-width:none}.wi-fit p{font-size:14px}}
+.mk{scroll-margin-top:80px;margin-top:clamp(56px,6vw,90px);border-top:2px solid var(--ink);padding-top:18px}
+.mk-h{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:28px}
+.mk-h .num{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink);text-transform:uppercase;padding-top:6px}
+.mk-h h2{font-size:clamp(36px,4.6vw,68px)}
+.mk-h p{font-size:16px;color:var(--muted);max-width:64ch;margin-top:12px}.mk-h p b{color:var(--ink)}
+@media(max-width:800px){.mk-h{grid-template-columns:1fr;gap:6px}}
+.mk-ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.mk-ex{grid-template-columns:1fr}}
+.mk-fig{margin:0;border:1px solid var(--line);background:var(--mat);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:24px 24px;padding:14px}
+.mk-fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.mk-fig figcaption{font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.mk-ex .callouts li h3{font-size:21px}.mk-ex .callouts li p{font-size:14.5px}
+.mk-ex .callouts li em{font:700 10px/1 var(--mono);letter-spacing:.1em;font-style:normal;color:var(--hot-ink);text-transform:uppercase}
+.mk-cnt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:28px}
+.mk-cnt div{padding:14px 12px 12px 0}.mk-cnt b{display:block;font:400 clamp(30px,3.2vw,46px)/1 var(--disp)}
+.mk-cnt span{font:700 10px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.mk-cnt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mk-sub{font:700 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:40px 0 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.mk-sub span{color:var(--muted);font-weight:500}
+.mk-as{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;counter-reset:a}
+.mk-as li{border:1px solid var(--line);background:var(--card);padding:12px 10px;display:flex;flex-direction:column;gap:5px;position:relative}
+.mk-as li b{font:700 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--hot-ink)}
+.mk-as li h3{font-size:22px}.mk-as li p{font-size:13px;line-height:1.4;color:var(--muted)}
+.mk-as li.sub{border-style:dashed}
+.mk-as li.qc{background:var(--hot);border-color:var(--hot);color:#0B0B0C}.mk-as li.qc b,.mk-as li.qc p{color:#0B0B0C}
+@media(max-width:1100px){.mk-as{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.mk-as{grid-template-columns:1fr 1fr}}
+.mk-t{font-size:14px;line-height:1.45}.mk-t td{vertical-align:top;padding:11px 12px 11px 0}.mk-t th{padding:8px 12px 8px 0}
+.mk-t td:first-child{font-weight:600;min-width:150px}.mk-t td:nth-child(2){min-width:260px}.mk-t td:nth-child(3){color:var(--muted);min-width:220px}
+.mk-t .tg{font:700 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--hot-ink);border:1px solid currentColor;padding:2px 4px;margin-left:4px;white-space:nowrap}
+@media(max-width:760px){.mk-t thead{display:none}.mk-t,.mk-t tbody,.mk-t tr,.mk-t td{display:block}.mk-t tr{padding:12px 0;border-bottom:1px solid var(--line)}.mk-t td{padding:0;border:0;min-width:0!important}.mk-t td+td{margin-top:6px}
+ .mk-t td[data-l]::before{content:attr(data-l);display:block;font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.mk .tbl{overflow:visible}}
+.mk-test{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.mk-test{grid-template-columns:1fr}}
+.mk-test li{border-left:3px solid var(--hot);padding:4px 0 4px 16px}
+.mk-test li h3{font-size:23px}.mk-test li p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.mk-test li p.ps{font:600 11px/1.45 var(--mono);letter-spacing:.04em;color:var(--ink);margin-top:6px}
+.mk-note{margin-top:16px;font-size:10.5px;letter-spacing:.06em;text-transform:none}
+</style>
 </head>
 <body>
 <header class="bar" id="bar">
@@ -283,7 +329,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div><p class="mono hot">TIGRE › WIRED › 01 · Product exercise · 2026</p>
   <h1>WIRED<span>.</span></h1>
   <p>A Grasshopper you can hold. Maple tiles are the components, magnetic cords are the wires, and a cord only clicks into the socket that fits its data. </p></div>
-  <div class="meta mono muted">2–4 players · 20–40 min · 14+<br>Tabletop + phone app</div>
+  <div class="meta"><div class="wi-fit"><b>What this project proves</b><p>Toy and game product design, end to end: a physical interface you can't plug in wrong (shape-keyed magnetic jacks), a part list and process plan for a 50-set pilot, packaging, and a companion app.</p><a href="#make">How it's made &darr;</a></div><p class="mono muted">2–4 players · 20–40 min · 14+<br>Tabletop + phone app</p></div>
  </div>
 
 
@@ -469,6 +515,70 @@ CIRCLE + UNIT Z → EXTRUDE</pre>
   <tr><td data-l="Qty">1</td><td data-l="Part">Box, tray and 24-page rulebook</td><td data-l="Material">Greyboard, moulded pulp</td><td data-l="Process · 50 sets (est.)">Wrapped greyboard telescoping box with spot UV. The pulp tray tool is the biggest fixed cost, so a cut greyboard insert stands in for the pilot.</td><td data-l="Colour"><span class="ccs"><span class="cc" data-hex="#0B0B0C"></span><span class="cc" data-hex="#FF3D00"></span></span><small class="muted">Black wrap · orange spot UV</small></td><td data-l="Finish target">Wrap 3&ndash;5&nbsp;GU; spot UV 80+&nbsp;GU.</td><td class="wy" data-l="Why">Gloss only where it says WIRED, so the name catches the light on a shelf.</td></tr>
  </tbody></table></div>
   <p class="mono muted cmfx-note">Processes are estimates for a 50-set pilot. Colours (hex + CIELAB D65) and gloss (GU at 60&deg;) are design targets. Nothing has been sampled: WIRED exists today as a paper kit (Stage 01).</p>
+ </div>
+ <div class="mk" id="make">
+  <div class="mk-h rv"><div class="num">08 · How it's made</div><div><h2>One tile, taken apart</h2><p>Every component tile is the same stack: a maple body, shaped sockets with a magnet sealed inside, and felt feet. <b>Make the tile right and the other 59 follow.</b> Below: the parts, the order they go together, the fits I'm aiming for, and what I would test first. All of it is a plan; nothing here has been built or tested yet.</p></div></div>
+  <div class="mk-ex rv">
+   <figure class="mk-fig">
+    <svg viewBox="0 0 480 450" role="img" aria-label="Exploded side view of an M tile: a steel cord tip with a blue colour ring above a cap, a 6 mm magnet and a blue socket insert, all lined up over a pocket in the 14 mm maple body; a second socket shown already set in the right-hand pocket; two felt feet below">
+     <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 5" stroke-width="1.2"><path d="M135 40V300"/><path d="M104 372V398M416 372V398"/></g>
+     <path d="M135 52C135 20 200 16 268 14" stroke="#2D7BEF" stroke-width="10" stroke-linecap="round" fill="none"/>
+     <rect x="123" y="50" width="24" height="50" rx="3" fill="#C9CCCE" stroke="#0B0B0C" stroke-opacity=".5"/><rect x="123" y="82" width="24" height="8" fill="#2D7BEF"/>
+     <rect x="110" y="130" width="50" height="10" rx="2" fill="#2D7BEF" fill-opacity=".7" stroke="#0B0B0C" stroke-opacity=".5"/>
+     <rect x="120" y="160" width="30" height="14" rx="1.5" fill="#8A8F94" stroke="#0B0B0C" stroke-opacity=".5"/>
+     <path d="M110 200H120V216H150V200H160V250H110Z" fill="#2D7BEF" stroke="#0B0B0C" stroke-opacity=".5"/>
+     <rect x="80" y="300" width="360" height="70" rx="3" fill="#E3C9A0"/>
+     <g stroke="#B99E72" stroke-opacity=".6" stroke-width="1"><path d="M84 316H436M84 333H436M84 352H436"/></g>
+     <rect x="170" y="296" width="180" height="5" fill="#E0457B"/>
+     <rect x="110" y="300" width="50" height="50" fill="#B99E72" fill-opacity=".55" stroke="#6B5532" stroke-dasharray="3 3"/>
+     <path d="M360 300H370V316H400V300H410V350H360Z" fill="#E0457B" stroke="#0B0B0C" stroke-opacity=".5"/><rect x="370" y="300" width="30" height="10" fill="#E0457B" fill-opacity=".7" stroke="#0B0B0C" stroke-opacity=".5"/>
+     <rect x="92" y="398" width="24" height="8" rx="2" fill="#2A2A2C" stroke="currentColor" stroke-opacity=".45"/><rect x="404" y="398" width="24" height="8" rx="2" fill="#2A2A2C" stroke="currentColor" stroke-opacity=".45"/>
+     <g stroke="currentColor" stroke-opacity=".5" stroke-width="1"><path d="M150 75H205M163 135H205M153 167H205M163 225H205M432 300L446 284M120 402H205"/></g>
+     <g stroke="currentColor" stroke-width="1"><path d="M80 428H440M80 422V434M440 422V434M462 300V370M456 300H468M456 370H468"/></g>
+     <g font-family="JetBrains Mono,ui-monospace,monospace" font-weight="700" font-size="11" fill="currentColor"><text x="260" y="425" text-anchor="middle" style="paint-order:stroke;stroke:var(--mat);stroke-width:6px">72 MM · M TILE</text><text x="470" y="340" transform="rotate(90 470 340)" text-anchor="middle" font-size="10">14</text></g>
+     <g font-family="JetBrains Mono,ui-monospace,monospace" font-weight="700" font-size="12" text-anchor="middle"><g fill="#FF3D00"><circle cx="216" cy="75" r="11"/><circle cx="216" cy="135" r="11"/><circle cx="216" cy="167" r="11"/><circle cx="216" cy="225" r="11"/><circle cx="452" cy="274" r="11"/><circle cx="216" cy="402" r="11"/></g><g fill="#0B0B0C"><text x="216" y="79">1</text><text x="216" y="139">2</text><text x="216" y="171">3</text><text x="216" y="229">4</text><text x="452" y="278">5</text><text x="216" y="406">6</text></g></g>
+    </svg>
+    <figcaption>Exploded side view · M tile (72 × 72 × 14 mm) · left socket exploded, right socket set · schematic, sizes other than 72 and 14 mm not drawn to scale</figcaption>
+   </figure>
+   <ol class="callouts">
+    <li><b>01</b><div><h3>Cord tip</h3><p>Turned steel, bonded to bought-in silicone cord, with a colour ring. The magnet pulls it down into the socket. <em>Process est. · lathe + bond</em></p></div></li>
+    <li><b>02</b><div><h3>Cap</h3><p>Seals the magnet inside the socket so it can't be swallowed. Pull-out not tested yet. <em>Process est. · SLS PA12, pressed on</em></p></div></li>
+    <li><b>03</b><div><h3>6 mm magnet</h3><p>NdFeB disc, pressed into the socket cup, one per socket. <em>Bought in</em></p></div></li>
+    <li><b>04</b><div><h3>Socket insert</h3><p>PA12 nylon, dyed to its data type. Its shape is the key: round, square, triangle or hex. <em>Process est. · SLS for the pilot, injection-moulded at volume</em></p></div></li>
+    <li><b>05</b><div><h3>Tile body</h3><p>14 mm hard maple with routed socket pockets, laser-etched name, UV-printed tab band, hard-wax oil, edges broken R0.5. <em>Process est. · CNC, laser, UV print, oil</em></p></div></li>
+    <li><b>06</b><div><h3>Felt feet ×4</h3><p>Grip the felt mat so tiles stay on the 24 mm grid while you pull cords. <em>Bought in · die-cut dots</em></p></div></li>
+   </ol>
+  </div>
+  <div class="mk-cnt rv" aria-label="Part count per base set, worked out from the bill of materials">
+   <div><b>60</b><span>Maple bodies</span></div><div><b>~180</b><span>Sockets, magnets and caps each</span></div><div><b>240</b><span>Felt feet (60 × 4)</span></div><div><b>48</b><span>Steel tips (24 cords × 2)</span></div><div><b>6</b><span>Aluminium dials</span></div><div><b>1</b><span>Mat, box, tray, 84 cards</span></div>
+  </div>
+  <p class="mk-sub rv">Assembly order · one tile <span>planned sequence, not run yet · dashed = sub-assembly made in parallel</span></p>
+  <ol class="mk-as rv">
+   <li><b>01</b><h3>Rout</h3><p>CNC the maple body and its socket pockets from board.</p></li>
+   <li><b>02</b><h3>Etch</h3><p>Laser-etch the component name into the top.</p></li>
+   <li><b>03</b><h3>Print</h3><p>UV-print the tab band in the tab colour.</p></li>
+   <li><b>04</b><h3>Oil</h3><p>Break edges R0.5, hard-wax oil, dry.</p></li>
+   <li class="sub"><b>05</b><h3>Socket</h3><p>Press the magnet into the dyed socket, seal it under the cap.</p></li>
+   <li><b>06</b><h3>Set</h3><p>Press each socket into its pocket, the shape that matches its data type.</p></li>
+   <li><b>07</b><h3>Feet</h3><p>Four felt dots on the underside.</p></li>
+   <li class="qc"><b>08</b><h3>Check</h3><p>Go / no-go: the right cord clicks, the three wrong ones won't.</p></li>
+  </ol>
+  <p class="mk-sub rv">Fits and splits <span>every number here is a TARGET for the Stage 02 proto, not a measured result</span></p>
+  <div class="tbl rv"><table class="mk-t"><thead><tr><th>Part / interface</th><th>Fit, split or draft</th><th>Why</th></tr></thead><tbody>
+   <tr><td>Socket in maple pocket</td><td data-l="Fit">Light press fit, about 0.05&ndash;0.10&nbsp;mm interference <span class="tg">TARGET</span>. Routed pockets have round corners, so square, triangle and hex sockets get matching corner radii.</td><td data-l="Why">Wood moves with humidity; a light press holds the socket without splitting 14&nbsp;mm maple.</td></tr>
+   <tr><td>Cord tip in socket</td><td data-l="Fit">0.15&ndash;0.25&nbsp;mm clearance per side <span class="tg">TARGET</span> for SLS nylon. Each tip must be too big to enter any of the other three shapes.</td><td data-l="Why">A round tip slips into a square or hex socket of the same width, so tip sizes have to be stepped, not just shaped.</td></tr>
+   <tr><td>Cap on socket</td><td data-l="Fit">Split line at the cap face, flush with the maple top &plusmn;0.1&nbsp;mm <span class="tg">TARGET</span>.</td><td data-l="Why">The magnet must stay captive (14+ box rating) and the top must stay flat for the cord tip.</td></tr>
+   <tr><td>Socket, if moulded later</td><td data-l="Split">Parting line at the cap face, 1&deg; draft on the outer walls, 0.5&deg; inside <span class="tg">TARGET</span>.</td><td data-l="Why">Needed once volume pays for an injection tool (bill of materials, row 2).</td></tr>
+   <tr><td>Tile thickness</td><td data-l="Tolerance">14 &plusmn; 0.2&nbsp;mm <span class="tg">TARGET</span>, all tile sizes.</td><td data-l="Why">Cords run tile to tile; a step between tiles lifts a tip out of its socket.</td></tr>
+  </tbody></table></div>
+  <p class="mk-sub rv">What I would test first <span>planned, none done yet</span></p>
+  <ol class="mk-test rv">
+   <li><h3>Can a wrong plug be forced?</h3><p>On the Stage 02 maker proto, try every cord tip in every socket: 4 tips × 4 shapes = 16 pairs.</p><p class="ps">Pass target: 4 click, 12 refuse, even when pushed.</p></li>
+   <li><h3>Does the magnet stay in?</h3><p>Pull and twist the capped socket the way toy-safety magnet tests do, before any child-adjacent playtest.</p><p class="ps">Pass target: magnet stays sealed. Today: untested.</p></li>
+   <li><h3>Hold vs. release</h3><p>Slide a wired tile across the felt: does the cord stay in? Can you unplug it with one hand?</p><p class="ps">Pass target: stays in when dragged, comes out with one pull.</p></li>
+   <li><h3>Does the set fit the box?</h3><p>The CAD found a 72 mm tray holds 18 of the 60 tiles. Mock the tray at a deeper box and with thinner tiles, then pick.</p><p class="ps">Pass target: all 60 tiles, 24 cords and the cards in one box.</p></li>
+  </ol>
+  <p class="mono muted mk-note">Processes and counts are estimates worked out from the bill of materials above. Fits are design targets. No part has been made, measured or tested; WIRED exists today as a paper kit and CAD renders.</p>
  </div>
  <div class="chk rv">
   <div><h3>Magnet safety</h3><p>Small, strong magnets fall under strict toy-safety rules, so every magnet is fully enclosed and the box is rated 14+.</p></div>
