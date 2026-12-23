@@ -4885,13 +4885,98 @@ const CS={
   skills:['CMF','Pattern design','Footwear','Cultural research','Rendering'],
   st:['One last,','three editions,','Muisca roots.']},
  'penny-loafer':{sub:'A classic shoe, built part by part',
+  hf:(p,hero,label,facts)=>`<style>
+.lfx-hf .wrap{padding-block:2px 30px}.lfx-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;margin:0 0 14px}
+.lfx-top .num{margin:0 0 8px}.lfx-top h1{font-size:clamp(44px,5.2vw,84px);margin:0;line-height:.92}.lfx-top .meta{font-size:19px;border:0;padding:0 0 4px;max-width:48ch;text-align:right}
+.lfx-f{margin:0}.lfx-m{aspect-ratio:2.25/1}.lfx-m img{object-position:50% 56%}
+.lfx-f figcaption{color:#A9A59C;font:500 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}.lfx-f figcaption b{color:#FF5A1F;margin-right:6px}
+.lfx-b{padding-block:6px 30px}.lfx-fd>summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);font:700 12px/1.3 var(--mono);letter-spacing:.08em;color:#FF5A1F}.lfx-fd[open]>summary{margin-bottom:18px}.lfx-fd .note{margin-top:0}
+@media(max-width:760px){.lfx-top{gap:4px}.lfx-top h1{font-size:min(52px,12.5vw)}.lfx-top .meta{text-align:left;font-size:16px}.lfx-f{margin-inline:-16px}.lfx-m{aspect-ratio:1.3/1;border-radius:0}.lfx-m img{object-position:50% 52%}.lfx-f figcaption{padding:10px 16px 0}
+ .lfx-c60.bc-c60s{padding-block:30px 34px}.lfx-c60 .bc-c60c{padding:12px 14px 14px;gap:6px}.lfx-c60 .bc-c60c p{font-size:14px}}
+</style><section class="band dark lfx-hf"><div class="wrap">
+   <div class="lfx-top case"><div><p class="num">${p.isNew?'New · ':''}${label}${p.kind?' / '+p.kind:''}</p><h1>${esc(p.title)}</h1></div><p class="meta">${esc(p.meta)}</p></div>
+   <figure class="lfx-f"><div class="media tr-l lfx-m">${im(hero,hero[3],'heroimg')}</div><figcaption><b>FIG 0.1</b> Cognac pair · Blender Cycles render of the original Rhino file</figcaption></figure>
+  </div></section>
+  <section class="band light bc-c60s lfx-c60"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
+   <div class="bc-c60" role="list" aria-label="The case in 60 seconds">
+    <div class="bc-c60c" role="listitem"><small>Who</small><h3>A spec writer, now modelling</h3><p>Sixteen years writing the specs that turn footwear designs into factory parts. Here I drew the parts myself, in a master's unit.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Problem</small><h3>A shoe is parts, not a surface</h3><p>A model made as one skin cannot become a bill of materials or a colourway sheet.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Decision</small><h3>One part, one material</h3><p>Upper, strap, piping, heel tab, stitching, footbed and outsole, each its own Rhino layer. A colourway is a material swap.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Result</small><h3>One pair, three colourways</h3><p>A left and right pair in Rhino, rendered in Cycles in cognac, oxblood and bone, with an exploded view and a CMF spec.</p><p class="bc-c60t">Digital study. No last, pattern or sample made: fit and wear untested.</p></div>
+   </div>
+  </div></section>
+  <section class="band dark"><div class="wrap case lfx-b"><details class="lfx-fd"><summary>THE MODEL IN DETAIL · NOTE, COURSE, PARTS, SOFTWARE</summary><p class="note">${esc(p.note)}</p>
+   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></details></div></section>`,
+  cmf:()=>{
+   const W=[['Cognac','#7E3F1E'],['Oxblood','#4E1517'],['Bone','#CFC3AE']];
+   const MX=[['Upper · strap · piping','One dye',[['#7E3F1E','Cognac'],['#4E1517','Oxblood'],['#CFC3AE','Bone']]],
+    ['Heel tab','The accent',[['#2C4FB0','Cobalt'],['#B49C74','Champagne'],['#B65A3A','Terracotta']]],
+    ['Outsole','Darker than the upper',[['#1F1C1A','Black'],['#A86F3F','Gum'],['#3F3A32','Charcoal']]],
+    ['Sock lining','Never changes',[['#C8A273','Pig suede'],['#C8A273','Pig suede'],['#C8A273','Pig suede']]],
+    ['Moc stitch','Never changes',[['#E9DBB8','Cream'],['#E9DBB8','Cream'],['#E9DBB8','Cream']]]];
+   const SP=[['Vamp + quarter','Full-grain calf, aniline dyed','1.2–1.4 mm','Click, skive edges to 0.6 mm, close, last','20 GU · light wax · pebble grain kept','Takes the crease and the burnish'],
+    ['Saddle strap','Full-grain calf','1.6–1.8 mm','Click, cut the penny slot, burnish and ink the edge','22 GU','Stiffer than the vamp so the strap holds its line'],
+    ['Piping','Calf rolled over a cord','0.8 mm skin · 3 mm cord','Fold, skive, sew into the throat and collar seams','45 GU · glazed','A single bright line that draws the moc-toe'],
+    ['Heel tab','Calf, contrast dye','1.0–1.2 mm','Click, stitch over the back seam','35 GU','The colourway accent; covers the back seam'],
+    ['Sock lining','Pig suede on PU foam','0.6–0.8 mm suede · 4 mm foam','Die-cut, cement to the insole board','2 GU · napped','Comfort; matte so it never competes'],
+    ['Outsole','Rubber, flat','9 mm (model) · 60–65 Shore A','Compression-moulded slab, cut to the last, cemented','6 GU · fine matte','Grip and a quiet base'],
+    ['Moc stitch','Waxed cotton thread','0.8–1.0 mm · 4 tacks a side','Hand-sewn','10 GU','Construction made visible']];
+   return `<style>
+.lfx-mx{width:100%;border-collapse:collapse;margin-top:26px;font-size:14px}.lfx-mx th,.lfx-mx td{padding:9px 10px 9px 0;text-align:left;vertical-align:middle;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.lfx-mx thead th{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid currentColor}.lfx-mx thead i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.lfx-mx th[scope=row]{font-weight:700;text-transform:uppercase;font-size:13px}.lfx-mx th[scope=row] small{display:block;font:400 10.5px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.lfx-sw{display:flex;align-items:center;gap:8px}.lfx-sw i{flex:none;width:30px;height:22px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}.lfx-sw span{font:400 11px/1.25 var(--mono)}.lfx-sw em{font-style:normal;display:block;color:var(--muted)}
+.lfx-lg{margin:18px 0 0;padding:12px 14px;border-left:3px solid #FF5A1F;font-size:15px;line-height:1.5;max-width:92ch}.lfx-lg b{font:700 11px var(--mono);letter-spacing:.1em;color:var(--accent-text,#B8390B);margin-right:8px}
+.lfx-h3{font-size:20px;text-transform:uppercase;margin:36px 0 0}
+.lfx-st{margin-top:12px}.lfx-st th,.lfx-st td{padding:8px 12px 8px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}.lfx-st thead th{text-align:left;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.lfx-st th[scope=row]{white-space:nowrap}
+.lfx-st td:nth-child(3),.lfx-st td:nth-child(5){color:var(--accent-text,#B8390B);font-family:var(--mono);font-size:11.5px}
+.lfx-ph{display:none}
+@media(max-width:899px){.lfx-tw{display:none}.lfx-ph{display:block;margin-top:12px;border-top:2px solid currentColor}
+ .lfx-ph>summary{cursor:pointer;padding:12px 0;font:700 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--accent-text,#B8390B)}
+ .lfx-ph details{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}.lfx-ph details summary{cursor:pointer;padding:10px 0;display:grid;gap:2px;list-style:none}.lfx-ph details summary::-webkit-details-marker{display:none}
+ .lfx-ph details summary b{font-size:15px;text-transform:uppercase}.lfx-ph details summary b::after{content:" +";color:var(--accent-text,#B8390B)}.lfx-ph details[open] summary b::after{content:" –"}.lfx-ph details summary span{font:400 11px/1.4 var(--mono);color:var(--muted)}
+ .lfx-ph dl{margin:0 0 12px;font-size:14px}.lfx-ph dt{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}.lfx-ph dd{margin:2px 0 0}}
+@media(max-width:600px){.lfx-cmf .sh-sub{font-size:17px;padding-bottom:10px}.lfx-h3p{display:none}.lfx-sw span em{display:none}.lfx-lg{margin-top:14px}.lfx-mx{font-size:12px}.lfx-mx th,.lfx-mx td{padding:7px 4px 7px 0}.lfx-mx th[scope=row]{font-size:11px;width:28%}.lfx-sw{gap:4px}.lfx-sw i{width:13px;height:13px}.lfx-sw span{font-size:10px}.lfx-mx th[scope=row] small{font-size:9.5px}.lfx-mx thead th{font-size:9.5px;letter-spacing:.04em}.lfx-mx thead i{display:none}.lfx-lg{font-size:13.5px;line-height:1.45;padding:8px 12px}}
+</style><section class="band alt section lfx-cmf"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Colourway Logic</h2><p class="sh-sub">Leather, sole and colour, part by part: what changes and what never does</p>
+    <table class="lfx-mx"><thead><tr><th scope="col">Part</th>${W.map(([n,h])=>`<th scope="col"><i style="background:${h}"></i>${n}</th>`).join('')}</tr></thead>
+    <tbody>${MX.map(([a,r,c])=>`<tr><th scope="row">${a}<small>${r}</small></th>${c.map(([h,n])=>`<td><span class="lfx-sw"><i style="background:${h}"></i><span>${n}<em>${h}</em></span></span></td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="lfx-lg"><b>COLOURWAY LOGIC</b>One dye per shoe across upper, strap and piping. One accent at the heel tab, chosen to push against the dye: cobalt cools the warm cognac, champagne lifts the dark oxblood, terracotta warms the pale bone. The sole sits darker than the upper, except gum under oxblood so the shoe never goes dark on dark. Lining and stitch never change, so the factory buys them once.</p>
+    <h3 class="lfx-h3 lfx-h3p">Per-Part Spec</h3>
+    <div class="lfx-tw"><table class="tbl lfx-st"><thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">TARGET thickness</th><th scope="col">Process</th><th scope="col">TARGET finish · 60°</th><th scope="col">Why</th></tr></thead>
+    <tbody>${SP.map(([a,b,c,d,e,f])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td>${d}</td><td>${e}</td><td>${f}</td></tr>`).join('')}</tbody></table></div>
+    <details class="lfx-ph"><summary>PER-PART SPEC · 7 PARTS · THICKNESS + FINISH TARGETS</summary>${SP.map(([a,b,c,d,e,f])=>`<details><summary><b>${a}</b><span>${b} · ${c}</span></summary><dl><dt>Process</dt><dd>${d}</dd><dt>TARGET finish</dt><dd>${e}</dd><dt>Why</dt><dd>${f}</dd></dl></details>`).join('')}</details>
+    <p style="font:400 11px/1.5 var(--mono);color:var(--muted);margin:12px 0 0">Hexes are the render colours (charcoal sampled from the Bone render). Thickness, hardness and gloss are design TARGETs, not measurements.</p>
+   </div></section>`},
+  mk:()=>{
+   const ST=[['Pattern','Flatten upper, strap, tab and lining from the Rhino surfaces; add 5 mm seam and 15 mm lasting allowance'],['Click','Die-cut calf, suede and tabs; left and right from matched hide areas'],['Skive','Thin edges to 0.6 mm for the apron seam and the piping folds'],['Close','Hand-sew the moc apron to the vamp, join the quarters, stitch the heel tab over the back seam'],['Pipe','Fold the piping round the collar and throat and sew it in'],['Strap','Sew on the saddle strap, 4 tacks a side; cut the penny slot'],['Last','Pull over the last, heat-set, rough the lasting margin'],['Sole','Cement and press the 9 mm outsole'],['Finish','Sock lining in; wax and burnish; ink the strap edges']];
+   const TL=[['Pair length, left vs right','±1 mm'],['Strap centred on the vamp','±1 mm'],['Tack spacing','equal ±0.5 mm'],['Piping height','even ±0.3 mm'],['Sole edge to upper','flush ±0.5 mm']];
+   const TS=[['Fit','Wear trial on the sample size, walking and stairs','heel slip ≤ 5 mm'],['Sole bond','Peel test on the cemented outsole','≥ 4 N/mm'],['Upper flex','Bally flex on the calf','100,000 dry cycles, no finish crack'],['Rub fastness','Veslic rub on the oxblood dye, the most likely to mark','grey scale ≥ 4 dry · ≥ 3 wet'],['Slip','Outsole on wet tile','CoF ≥ 0.3']];
+   return `<style>
+.lfx-hon{font:400 12px/1.5 var(--mono);max-width:90ch;margin:20px 0 0;padding:10px 12px;border:1px solid var(--accent-text,#B8390B)}.lfx-hon b{color:var(--accent-text,#B8390B);margin-right:8px}
+.lfx-as{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.lfx-as li{background:var(--white);padding:12px 10px 14px;min-width:0}.lfx-as b{font:700 11px var(--mono);color:var(--accent-text,#B8390B)}.lfx-as h3{font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}.lfx-as p{margin:0;font-size:12.5px;line-height:1.35}
+.lfx-tl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.lfx-tl li{border:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:6px 10px;font-size:13px}.lfx-tl i{font:400 11.5px var(--mono);font-style:normal;color:var(--accent-text,#B8390B);margin-left:6px}
+.lfx-h3m{font-size:20px;text-transform:uppercase;margin:34px 0 6px}
+.lfx-ts{list-style:none;margin:0;padding:0}.lfx-ts li{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:16px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.lfx-ts b{text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.06em}.lfx-ts i{font:400 12px/1.4 var(--mono);font-style:normal;color:var(--accent-text,#B8390B);text-align:right}
+@media(max-width:1100px){.lfx-as{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.lfx-as{grid-template-columns:repeat(3,minmax(0,1fr))}.lfx-as li{padding:7px 8px}.lfx-as h3{font-size:12px;margin:2px 0 0}.lfx-as p{display:none}
+ .lfx-tl{display:block;font-size:12.5px;line-height:1.6}.lfx-tl li{display:inline;border:0;padding:0;font-size:12.5px}.lfx-tl li+li::before{content:' · ';color:var(--muted)}.lfx-h3m{font-size:17px;margin:24px 0 4px}.lfx-ts li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px;padding:7px 0}.lfx-ts span{grid-column:1/-1;grid-row:2}.lfx-hon{font-size:11px;padding:8px 10px;margin-top:14px}.lfx-mk .sh-sub{font-size:17px;padding-bottom:10px}.lfx-ts span{font-size:12.5px}.lfx-as{margin-top:18px}}
+</style><section class="band light section lfx-mk"><div class="wrap"><h2 class="sh-title" style="font-size:32px">How It Would Be Made</h2><p class="sh-sub">Construction / Assembly order / TARGET tolerances / Planned tests</p>
+    <p class="lfx-hon"><b>PLAN, NOT A BUILD</b> Planned construction: moccasin apron hand-sewn to the vamp, upper lasted and cemented to a flat 9 mm rubber sole. Cement suits a flat unit; Blake stitching is the upgrade if the shoe should be resoled. Model and renders are real; steps are my plan, tolerances are TARGETs, tests are planned. Nothing has been cut, lasted or worn.</p>
+    <ol class="lfx-as" aria-label="Assembly order">${ST.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
+    <h3 class="lfx-h3m">TARGET Tolerances</h3>
+    <ul class="lfx-tl">${TL.map(([a,b])=>`<li>${a}<i>${b}</i></li>`).join('')}</ul>
+    <h3 class="lfx-h3m">What I Would Test First</h3>
+    <ol class="lfx-ts">${TS.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol>
+   </div></section>`},
   extra:()=>vzPass('Vizcom render pass on the Blender pair / Same loafers, real leather',[['../img/lf__vz_studio.webp',2400,1340],'The cognac pair in a warm studio: burnished full-grain leather with fine creasing, cream stitch tacks, blue heel tabs and dark rubber soles','Cognac pair, studio light. Burnished leather, real creasing, the blue heel tab kept.'],[['../img/lf__vz_photo.webp',2400,1340],'A more photographic take with hand-sewn moc stitching and speckled rubber soles','Alternate: the most photographic take. Hand-sewn moc stitch and speckled rubber, but the blue tab fades to navy.'],'The pair, the parts and the colourway come from the Rhino model rendered in Blender Cycles. That hero render went into Vizcom (Instant Render) with a written spec: vegetable-tanned full-grain leather, burnished edges, waxed stitch tacks, suede footbed, cobalt heel tab, thin rubber outsole, warm studio backdrop. Four options came back; these two were kept.','What the AI pass changed: leather grain, creasing and light. What it reinterpreted: the stitch tacks become sewn stitches in the alternate, which is a design question, not a decision.')+`<section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Built Like A Tech Pack</h2><p class="sh-sub">Seven parts / One material each / Straight from the Rhino layers</p>
    <div class="el-two"><figure class="el-fig">${im(['../img/lf__r_exploded.webp',1200,1500],'Exploded loafer: outsole, suede footbed, leather upper, blue heel tab, piping, saddle strap and stitches, lifted apart in order')}<figcaption>Exploded in build order. Every part is a layer in the original Rhino file, so the render reads like a bill of materials.</figcaption></figure>
    <ol class="lf-bom">${[['Outsole','Rubber, 9 mm, flat'],['Footbed','Suede, padded'],['Upper','Full-grain leather, moc-toe'],['Heel tab','Contrast leather'],['Piping','Rolled leather, raised'],['Strap','Saddle strap, penny slot'],['Stitching','Waxed thread, 4 per side']].map(([a,b],i)=>`<li><b>${n2(i)}</b><span>${a}</span><em>${b}</em></li>`).join('')}</ol></div>
   </div></section>
   <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Three Colourways</h2><p class="sh-sub">Same geometry / New materials / No remodel</p>
    <div class="lf-cw">${[['../img/lf__r_side_cognac.webp','Cognac','Cognac leather · blue tab · black rubber'],['../img/lf__r_side_oxblood.webp','Oxblood','Oxblood leather · champagne tab · gum rubber'],['../img/lf__r_side_bone.webp','Bone','Bone leather · terracotta tab · charcoal rubber']].map(([k,n,d])=>`<figure>${im([k,1600,700],n+' colourway, side profile')}<figcaption><b>${n}</b> ${d}</figcaption></figure>`).join('')}</div>
-  </div></section>`,
+  </div></section>`+CS['penny-loafer'].cmf()+CS['penny-loafer'].mk(),
   b:['A Shoe Built Like A Tech Pack','Model a full pair of penny loafers in Rhino as separate, nameable parts: upper, strap, piping, heel tab, stitching, footbed and outsole.'],
   a:['Surfaces That Follow The Shoe','The upper wraps the shoe shape, with isocurves running along it in the wireframe. The saddle strap sits over the vamp with its penny slot, piping traces the moc-toe seam, and stitch details run along the sides.'],
   r:['Ready For Colorways','Every part carries its own material, so a new colorway is a material swap, not a remodel. The Rhino file went into Blender Cycles as-is and came out in three colourways.'],
