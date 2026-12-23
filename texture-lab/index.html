@@ -24,6 +24,69 @@ html[data-theme=light] .chain div{background:#ebe8e1}
 @media(max-width:760px){.chain{grid-template-columns:1fr 1fr}}
 </style>
 <style id="stg-css">.stg{margin:16px 0 0}.stg a{display:block;background:#ECE6DA;overflow:hidden;border-radius:10px}.stg img{width:100%;transition:transform 1s cubic-bezier(.16,1,.3,1)}.stg a:hover img{transform:scale(1.04)}.stg figcaption{margin-top:8px}.stg figcaption b{color:var(--hot)}</style>
+<style id="tl-case-css">
+/* product-first hero, 60-second case, fit and file-to-part (Dec 23 2026) */
+.hero.pf.tl>.wrap{grid-template-areas:"top" "h1" "tag" "img" "thumbs" "sub" "case" "fit" "lede" "stats" "chain"}
+.hero.pf.tl .tl-sub{grid-area:sub;max-width:52ch;font-size:clamp(17px,1.4vw,20px);line-height:1.45;margin:18px 0 0;color:#d9d8d4}
+.hero.pf.tl .tl-why{grid-area:lede;margin-top:22px}
+.hero.pf.tl .tl-why .lede{margin-top:12px}
+.tl-thumbs{grid-area:thumbs;display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tl-thumbs .shot{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
+.tl-thumbs img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.tl-thumbs .pf-cap{position:absolute;left:8px;bottom:8px;pointer-events:none;font:400 9.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:5px;background:rgba(11,11,12,.72);color:#F2EEE6}
+.tl-case{grid-area:case;margin-top:30px}
+.tl-case h2,.tl-fit h2{font-size:12px;color:var(--hot);margin:0 0 12px;letter-spacing:.14em}
+.tl-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tl-cards>div{background:#111113;padding:16px 18px}
+.tl-cards b{display:block;font:900 17px/1.15 var(--disp);text-transform:uppercase;margin:8px 0 8px}
+.tl-cards p{margin:0;font-size:14.5px;line-height:1.45;font-weight:500;color:#cfcfd3}
+.tl-cards em{font-style:normal;color:var(--hot);font-weight:700}
+.tl-fit{grid-area:fit;margin-top:22px;border:1px dashed var(--hot);border-radius:14px;padding:16px 18px}
+.tl-fit ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}
+.tl-fit li{font-size:14.5px;line-height:1.45;font-weight:500;color:#cfcfd3}
+.tl-fit li b{display:block;color:var(--paper);font-weight:800;margin-bottom:3px}
+.tl-fit a,.mk-intro a{color:var(--hot)}
+@media(min-width:1000px){
+ .hero.pf.tl>.wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr);
+  grid-template-areas:"top top" "h1 img" "tag img" "sub img" "lede thumbs" "case case" "fit fit" "stats stats" "chain chain";
+  grid-template-rows:auto auto auto 1fr auto auto auto auto auto}
+ .hero.pf.tl h1{font-size:clamp(56px,5.6vw,96px)}
+ .hero.pf.tl .tl-why{margin-top:14px;align-self:end}
+}
+@media(max-width:999px){.tl-cards{grid-template-columns:1fr 1fr}.tl-fit ul{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero.pf.tl .hero-img img{aspect-ratio:3/2;object-position:72% 50%}.hero.pf.tl .tl-thumbs img{aspect-ratio:4/3}.tl-cards,.tl-fit ul{grid-template-columns:1fr}.tl-cards>div{padding:14px 16px}.tl-thumbs{gap:6px}.tl-thumbs .shot{overflow:visible;background:none!important}.tl-thumbs img{border-radius:10px}.hero.pf.tl .tl-thumbs .pf-cap{position:static;display:block;background:none;color:var(--mute);padding:5px 0 0;font-size:9px;text-align:left}.hero.pf.tl .hero-img .pf-cap{font-size:9px;right:12px}}
+.tg{font:700 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;padding:2px 5px;border-radius:4px;background:var(--hot);color:#0b0b0c;vertical-align:1px}
+.mk-intro{max-width:70ch;font-size:16px;font-weight:500;color:#cfcfd3;margin:0 0 22px}
+.mk-tab{border-top:1px solid var(--line)}
+.mk-row{border-bottom:1px solid var(--line)}
+.mk-row summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px minmax(150px,1.1fr) 84px 3fr;gap:12px;align-items:baseline;padding:14px 0}
+.mk-row summary::-webkit-details-marker{display:none}
+.mk-row summary b{font:900 18px/1.1 var(--disp);text-transform:uppercase}
+.mk-row summary em{font-style:normal;font-weight:600;font-size:15px;color:#cfcfd3}
+.mk-tag{font:700 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--hot);border:1px solid var(--hot);border-radius:999px;padding:4px 7px;text-align:center;justify-self:start}
+.mk-body{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px;padding:0 0 18px 46px}
+.mk-body p{margin:0;font-size:14px;line-height:1.45;font-weight:500;color:#cfcfd3}
+.mk-body .mono{display:block;font-size:10.5px;margin-bottom:4px}
+.mk-honest{margin-top:26px;border:1px dashed var(--hot);border-radius:14px;padding:18px 20px}
+.mk-honest h3{font:900 clamp(18px,1.8vw,24px)/1 var(--disp);margin:0 0 10px}
+.mk-honest p{margin:0;font-size:15px;line-height:1.5;font-weight:500;max-width:90ch}
+@media(max-width:899px){
+ .mk-row summary{grid-template-columns:26px 1fr auto 14px;gap:4px 10px}
+ .mk-row summary em{grid-column:2/5;font-size:13.5px}
+ .mk-row summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--hot);grid-column:4;grid-row:1}
+ .mk-row summary .mk-tag{grid-column:3;grid-row:1}
+ .mk-row[open] summary::after{content:"−"}
+ .mk-body{grid-template-columns:1fr;padding:0 0 16px 36px}
+}
+html[data-theme=light] .hero.pf.tl .tl-sub,html[data-theme=light] .tl-cards p,html[data-theme=light] .tl-fit li,html[data-theme=light] .mk-intro,html[data-theme=light] .mk-body p,html[data-theme=light] .mk-row summary em{color:#3d3d42}
+html[data-theme=light] .tl-cards{background:#d6d2ca;border-color:#d6d2ca}
+html[data-theme=light] .tl-cards>div{background:#ebe8e1}
+html[data-theme=light] .tl-fit li b{color:var(--ink)}
+html[data-theme=light] .tl-thumbs .shot{background:#e2ded6}
+html[data-theme=light] .mk-tab,html[data-theme=light] .mk-row{border-color:#d6d2ca}
+html[data-theme=light] .tl-fit a,html[data-theme=light] .mk-intro a,html[data-theme=light] .tl-cards em,html[data-theme=light] .mk-tag,html[data-theme=light] .tl-case h2,html[data-theme=light] .tl-fit h2{color:#c23a10}
+html[data-theme=light] .mk-tag{border-color:#c23a10}
+</style>
 </head>
 <body>
 <a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
@@ -33,13 +96,37 @@ html[data-theme=light] .chain div{background:#ebe8e1}
 </div></nav>
 <div class="stripe"></div>
 <main id="main">
-<header class="hero grid pf"><div class="wrap">
+<header class="hero grid pf tl"><div class="wrap">
  <div class="hero-top"><span class="mono">Computational CMF · textiles · textures · 2026</span><span class="mono">Grasshopper → Rhino 9</span></div>
  <h1>TEXTURE<span>.</span><br>LAB</h1>
  <p class="tag">EVERYTHING I LEARNED, COMBINED.</p>
- <p class="lede">Single techniques make exercises; chains of them make products. Every recipe here picks one piece from each of five families, a source that says where, a pattern that says what, a mapping that puts it on the real part, a simulation or attractor that makes it believable, and a material that makes it buildable, and aims the result at car interiors, footwear and textile graphics.</p>
+ <p class="tl-sub">Eight texture recipes for seats, door trims and shoes. Each one ends twice: as a render on a curved part, and as a flat file for the laser, printer, knit machine or mould.</p>
+ <details class="steps tl-why"><summary class="mono">Why chains, not single techniques ↓</summary><p class="lede">Single techniques make exercises; chains of them make products. Every recipe here picks one piece from each of five families, a source that says where, a pattern that says what, a mapping that puts it on the real part, a simulation or attractor that makes it believable, and a material that makes it buildable, and aims the result at car interiors, footwear and textile graphics.</p></details>
+ <div class="tl-thumbs">
+  <button class="shot" type="button" aria-label="Enlarge: Campo Perforado: graded perforation on a seat panel"><img class="lt" src="img/perf_hero_light.webp" alt="Campo Perforado: graded perforation on a seat panel" width="1600" height="900"><img class="dk" src="img/perf_hero_dark.webp" alt="Campo Perforado: graded perforation on a seat panel" width="1600" height="900"><span class="pf-cap">Seat panel · perforation</span></button>
+  <button class="shot" type="button" aria-label="Enlarge: Estructura Como Gráfico: stress-path cage wrapped round a heel counter"><img class="lt" src="img/topo_hero_light.webp" alt="Estructura Como Gráfico: stress-path cage wrapped round a heel counter" width="1600" height="900"><img class="dk" src="img/topo_hero_dark.webp" alt="Estructura Como Gráfico: stress-path cage wrapped round a heel counter" width="1600" height="900"><span class="pf-cap">Heel counter · cage</span></button>
+  <button class="shot" type="button" aria-label="Enlarge: Lattice Gradiente: graded lattice midsole, thicker at heel and forefoot"><img class="lt" src="img/lattice_hero_light.webp" alt="Lattice Gradiente: graded lattice midsole, thicker at heel and forefoot" width="1600" height="900"><img class="dk" src="img/lattice_hero_dark.webp" alt="Lattice Gradiente: graded lattice midsole, thicker at heel and forefoot" width="1600" height="900"><span class="pf-cap">Midsole · lattice</span></button>
+ </div>
+ <div class="tl-case" aria-labelledby="tl-case-h">
+  <h2 id="tl-case-h" class="mono">THE CASE IN 60 SECONDS</h2>
+  <div class="tl-cards">
+   <div><span class="mono">WHO</span><b>COLOUR &amp; TRIM, CMF, FOOTWEAR</b><p>Designers who need a texture on a real part: seat leather, door trims, knit uppers, outsoles, midsoles.</p></div>
+   <div><span class="mono">PROBLEM</span><b>A FLAT SWATCH IGNORES THE PART</b><p>Holes run into stitch lines, cells ignore where the foot presses, a pattern stretches on a curved bolster, and the file gets redrawn for the laser or knit machine.</p></div>
+   <div><span class="mono">DECISION</span><b>ONE CHAIN, TWO OUTPUTS</b><p>Each texture is a Grasshopper chain driven by the part's own inputs (stitch curves, a pressure map, loads, a CSV), exporting the render and the flat file from the same definition.</p></div>
+   <div><span class="mono">RESULT</span><b>8 RECIPES · 86 STEPS · FILES</b><p>Rhino 9 renders, laser / print / mould SVGs and three colourways. <em>Untested:</em> nothing cut, knitted, printed or moulded yet; the lap data is invented, the heel loads are modelled, not measured.</p></div>
+  </div>
+ </div>
+ <div class="tl-fit">
+  <h2 class="mono">WHAT THIS PROVES FOR A CMF / CONSUMER-PRODUCT TEAM</h2>
+  <ul>
+   <li><b>Texture that follows the part.</b> Holes close at stitch lines (01), cells firm up under pressure (04), ribs follow load paths (06).</li>
+   <li><b>Production-format files, not only renders.</b> <a href="img/perf_LASER.svg">Laser SVG</a> · <a href="img/field_PRINT.svg">print SVG</a> · <a href="img/voronoi_MOULD.svg">mould SVG</a> · <a href="img/data_lap_telemetry.csv">data CSV</a>.</li>
+   <li><b>Colourway logic on the same geometry.</b> SIGNAL, GLACIER and OXIDE, rendered in <a href="../lattice-textiles/">Lattice Textiles</a>.</li>
+   <li><b>Fast variation.</b> Move a curve, swap an image or a CSV and the whole pattern updates: 86 steps written down so another designer can rebuild it.</li>
+  </ul>
+ </div>
  <div class="spec"><div><span class="mono">Recipes</span><b>8</b></div><div><span class="mono">Grasshopper steps</span><b>86</b></div><div><span class="mono">Plugins</span><b>Kangaroo · Karamba · Crystallon</b></div><div><span class="mono">Outputs</span><b>Render · flat file · .3dm</b></div></div>
- <div class="hero-img"><button class="shot" type="button" aria-label="Enlarge: Onda Tejida, recipe 01: a knitted wave panel graded from orange to amber, hero render"><img class="lt" src="img/weave_hero_light.webp" alt="Onda Tejida, recipe 01: a knitted wave panel graded from orange to amber, hero render" width="1600" height="900" fetchpriority="high"><img class="dk" src="img/weave_hero_dark.webp" alt="Onda Tejida, recipe 01: a knitted wave panel graded from orange to amber, hero render" width="1600" height="900" fetchpriority="high"></button><span class="pf-cap">Recipe 01 · Onda Tejida</span></div>
+ <div class="hero-img"><button class="shot" type="button" aria-label="Enlarge: Onda Tejida, recipe 02: a knitted wave wrapped on a curved seat bolster, graded from orange to amber, hero render"><img class="lt" src="img/weave_hero_light.webp" alt="Onda Tejida, recipe 02: a knitted wave wrapped on a curved seat bolster, graded from orange to amber, hero render" width="1600" height="900" fetchpriority="high"><img class="dk" src="img/weave_hero_dark.webp" alt="Onda Tejida, recipe 02: a knitted wave wrapped on a curved seat bolster, graded from orange to amber, hero render" width="1600" height="900" fetchpriority="high"></button><span class="pf-cap">Recipe 02 · Onda Tejida · knit on a seat bolster</span></div>
  <div class="chain">
   <div><span class="mono">01</span><b>Source</b><p class="mono">Image · attractor · data</p></div>
   <div><span class="mono">02</span><b>Pattern</b><p class="mono">Weave · hex · field</p></div>
@@ -49,6 +136,21 @@ html[data-theme=light] .chain div{background:#ebe8e1}
  </div>
 </div></header>
 
+<section class="sec" id="file-to-part"><div class="wrap">
+ <div class="sec-h"><h2>FILE → <em>PART</em></h2><span class="mono">HOW EACH TEXTURE WOULD BE MADE · TARGETS, NOT RESULTS</span></div>
+ <p class="mk-intro">Process and file per texture. <b>Recipe</b> numbers come from the definitions below; <i class="tg">TARGET</i> numbers are my starting points for a first trial, matching the make table in <a href="../lattice-textiles/">Lattice Textiles</a>. Tap a row to open it.</p>
+ <div class="mk-tab">
+  <details class="mk-row"><summary><span class="mono">01</span><b>Campo perforado</b><span class="mk-tag">LASER</span><em>Laser perforation of nappa</em></summary><div class="mk-body"><p><span class="mono">File out</span>perf_LASER.svg (flat cut file)</p><p><span class="mono">Recipe geometry</span>657 holes Ø 0.7–3.5 mm · hex pitch 5.2 mm · leather 1.4 mm</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>hole Ø ±0.1 mm · leather web between holes ≥ 1.0 mm (recipe minimum 1.7 mm)</p><p><span class="mono">Test first (planned)</span>Tear at the stitch lines where the holes close; burn marks on light colourways</p></div></details>
+  <details class="mk-row"><summary><span class="mono">02</span><b>Onda tejida</b><span class="mk-tag">KNIT</span><em>Flat-knit or jacquard spacer</em></summary><div class="mk-body"><p><span class="mono">File out</span>Yarn-path curves for the knit programmer</p><p><span class="mono">Recipe geometry</span>pitch 4.0 mm · yarn r 0.95 mm, +45 % at the seam · 28 warp · 46 weft</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>machine gauge 12–16 G, yarn pitch re-scaled from the 4 mm render with the programmer</p><p><span class="mono">Test first (planned)</span>Can the cosine over/under be knitted as drawn, or does it need a stitch-by-stitch rewrite</p></div></details>
+  <details class="mk-row"><summary><span class="mono">03</span><b>Líneas de campo</b><span class="mk-tag">PRINT</span><em>Screen print, raised TPU print or embroidery path</em></summary><div class="mk-body"><p><span class="mono">File out</span>field_PRINT.svg (vector lines)</p><p><span class="mono">Recipe geometry</span>84 lines · cord Ø 1.0 mm, 0.55 mm proud · 250 × 120 mm</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>line ≥ 0.5 mm · registration ±0.3 mm</p><p><span class="mono">Test first (planned)</span>Fill-in where lines crowd near a pole</p></div></details>
+  <details class="mk-row"><summary><span class="mono">04</span><b>Voronoi relajado</b><span class="mk-tag">MOULD</span><em>Compression-moulded rubber or injected TPU</em></summary><div class="mk-body"><p><span class="mono">File out</span>voronoi_MOULD.svg + mesh</p><p><span class="mono">Recipe geometry</span>460 cells · height 0.8–3.4 mm · groove 20–38 % of the cell</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>cell-wall draft ≥ 3° · wall ≥ 1.0 mm · depth ≤ 3.4 mm</p><p><span class="mono">Test first (planned)</span>Release from the mould at the deepest, tightest cells</p></div></details>
+  <details class="mk-row"><summary><span class="mono">05</span><b>Ripple + anémona</b><span class="mk-tag">GRAIN</span><em>Laser-etched mould grain or emboss plate</em></summary><div class="mk-body"><p><span class="mono">File out</span>Height map</p><p><span class="mono">Recipe geometry</span>relief ±0.9 mm (render scale, not etch depth) · cord Ø 1.1 mm</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>etch depth 0.05–0.15 mm · about +1° draft per 0.025 mm of depth (rule of thumb)</p><p><span class="mono">Test first (planned)</span>Does the smooth height gradient survive as etched steps under raking light</p></div></details>
+  <details class="mk-row"><summary><span class="mono">06</span><b>Estructura</b><span class="mk-tag">PRINT 3D</span><em>SLS PA12 or MJF cage on a TPU heel shell</em></summary><div class="mk-body"><p><span class="mono">File out</span>Mesh (STL)</p><p><span class="mono">Recipe geometry</span>24 % material kept · rib height 0–2.6 mm · shell 1.2 mm · heel R 42 mm</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>rib ≥ 1.0 mm thick</p><p><span class="mono">Test first (planned)</span>Printed cage stiffness against what the optimisation assumed</p></div></details>
+  <details class="mk-row"><summary><span class="mono">07</span><b>Lattice gradiente</b><span class="mk-tag">LATTICE</span><em>DLS / SLA elastomer print</em></summary><div class="mk-body"><p><span class="mono">File out</span>Welded STL, naked edges checked</p><p><span class="mono">Recipe geometry</span>3456 BCC struts Ø 0.9–2.6 mm · cell 10 mm · 14–24 mm tall</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>thinnest strut ≥ 0.8 mm Ø</p><p><span class="mono">Test first (planned)</span>Compression of a graded coupon against a uniform one; breaks at the thinnest struts</p></div></details>
+  <details class="mk-row"><summary><span class="mono">08</span><b>Datos → textil</b><span class="mk-tag">JACQUARD</span><em>Jacquard or engineered knit</em></summary><div class="mk-body"><p><span class="mono">File out</span>Colour map per weft + data_lap_telemetry.csv</p><p><span class="mono">Recipe geometry</span>240 samples → 61 wefts · rib r × (1 + 0.9·brake)</p><p><span class="mono"><i class="tg">TARGET</i> depth · draft · gauge</span>speed gradient cut to 4–6 yarn colours</p><p><span class="mono">Test first (planned)</span>Does the lap still read once 240 values are cut to a few yarn colours</p></div></details>
+ </div>
+ <div class="mk-honest"><h3>WHAT IS UNTESTED</h3><p>Everything physical. No swatch on this page has been lasered, knitted, printed or moulded, and no gauge or tolerance has been measured. The order I would test in: 01 laser coupon (cheapest, fastest), 04 mould release, 07 graded vs uniform compression coupon, then the knit trial for 02 and 08 with a programmer.</p></div>
+</div></section>
 <section class="sec" id="onda-tejida"><div class="wrap">
  <div class="sec-h"><h2>02 · <em>ONDA TEJIDA</em></h2><span class="mono">WOVEN WAVE · Knit / spacer mesh on a seat bolster</span></div>
  <article class="obj" style="border-top:0;padding-top:0">
@@ -185,6 +287,7 @@ html[data-theme=light] .chain div{background:#ebe8e1}
 // lightbox shows the image for the current theme
 document.querySelectorAll('.shot').forEach(function(s){s.addEventListener('click',function(){var dk=document.documentElement.dataset.theme!=='light';var im=s.querySelector(dk?'.dk':'.lt');s.dataset.full=im.getAttribute('src')},true)});
 </script>
+<script>if(matchMedia("(min-width:900px)").matches)document.querySelectorAll(".mk-row").forEach(function(d){d.open=true});</script>
 <script src="case.js"></script>
 <script src="/tl/layer.js?v=26" defer></script>
 </body>
