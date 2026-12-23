@@ -1,7 +1,6 @@
-"""ATTRACTOR S-01 desk speaker: studio renders from the 3D Builds CAD assembly (artifact 94270435, STEP per part,
-tessellated with OpenCascade, normals from the surfaces). Hero = assembled, 3/4 from front-left; explode = parts on one Z axis.
+"""ATTRACTOR S-01 desk speaker: studio renders from the 3D Builds CAD assembly (artifact 94270435, one fine STL per part). Hero = assembled, 3/4 from front-left; explode = parts on one Z axis.
 
-usage: /usr/bin/python3.11 tools/attractor_speaker_render.py <obj_dir> <hero|explode|top> <out.png> [W H spp]
+usage: python3 tools/attractor_speaker_render.py <stl_dir> <hero|detail|explode|top> <out.png> [W H spp]
 Writes <out>.json with the projected pin positions of each part (explode) for the page's numbered callouts.
 Standard view transform (lesson colour-transform) so the housing samples near #FF5A1F.
 """
@@ -46,39 +45,73 @@ M = {
  'knob':    mat('6061 bead-blast, clear anodised', '#D6D7D9', .42, metal=1),
  'baffle':  mat('PC/ABS black', '#1C1C1F', .62, spec=.25),
  'driver':  mat('driver, black cone and steel', '#26262A', .55, metal=.25),
- 'board':   mat('FR4 green', '#1F5C3B', .45, spec=.4),
- 'battery': mat('pouch cell', '#5A5C63', .38, metal=.5),
+ 'carrier': mat('PC/ABS light grey', '#D9DBDE', .55, spec=.2),
+ 'battery': mat('pouch cell', '#B4B7BC', .38, metal=.6),
  'foot':    mat('silicone 60A', '#3B3C40', .72, spec=.2),
- 'screws0': mat('304 stainless', '#A7A9AD', .3, metal=1),
+ 'steel':   mat('304 stainless', '#A7A9AD', .3, metal=1),
+ 'pcb':     mat('FR4 black solder mask', '#17181C', .4, spec=.45),
+ 'socket':  mat('nylon socket', '#E9E4D6', .55, spec=.25),
+ 'block':   mat('terminal block', '#2F6FB5', .5, spec=.3),
+ 'magnet':  mat('ferrite magnet', '#3A3A3E', .7, spec=.2),
+ 'foam':    mat('silicone foam', '#E8E3D8', .9, spec=.05),
+ 'pad':     mat('foam pad', '#55565B', .95, spec=.05),
 }
-SCREWS = [(38, 38, 52), (-38, 38, 52), (-48, -20, 52), (48, -20, 52)]
+for k in ('controller', 'charger', 'amp', 'encoder', 'thermistor', 'power_switch'): M[k] = M['pcb']
+M['shield'] = M['carrier']
+M['encoder_shaft'] = M['screws'] = M['driver_screws'] = M['tray_screws'] = M['steel']; M['pads0'] = M['pad']
+for k in ('baffle_seal', 'driver_seal', 'encoder_seal'): M[k] = M['foam']
+# second materials by position (mm, part axes): the CAD export has one body per part
+def zone(n, c):
+    x, y, z = c
+    if n == 'charger' and z > 29.62: return 'socket' if abs(x) > 9 else 'steel'
+    if n == 'controller' and z > 22.62: return 'steel' if y < -20 else 'socket'
+    if n == 'amp' and z > 22.62: return 'block' if y > -21.3 else 'pcb'
+    if n == 'encoder':
+        if z < 43.88: return 'socket'
+        if z > 45.52: return 'steel'
+    if n == 'driver':
+        r = math.hypot(x, y - 10)
+        if z < 21.7: return 'steel'
+        if z < 31.85 and r > 27: return 'magnet'
+    return n
+SEATS = {'screws': [(38, 38, 52), (-38, 38, 52), (-48, -20, 52), (48, -20, 52)],
+         'driver_screws': [(30.4, 40.4, 55), (-30.4, 40.4, 55), (-30.4, -20.4, 55), (30.4, -20.4, 55)],
+         'tray_screws': [(40, 6, 14.5), (-40, 6, 14.5), (11, -46, 14.5), (-11, -46, 14.5)]}
+SEATS = json.loads(os.environ['SEATS']) if os.environ.get('SEATS') else SEATS
 # exploded offsets along Z (mm): one axis, bottom to top
-EXP = {'foot': 2, 'housing': 74, 'battery': 172, 'board': 216, 'baffle': 266, 'screws0': 290, 'driver': 326, 'grille': 376, 'knob': 426}
-ORDER = ['foot', 'housing', 'battery', 'board', 'baffle', 'screws0', 'driver', 'grille', 'knob']
-NUM = {n: i + 1 for i, n in enumerate(ORDER)}
-
+EXP = {'foot': 0, 'housing': 24, 'battery': 96, 'thermistor': 96, 'pads0': 90, 'power_switch': 84, 'carrier': 128, 'tray_screws': 162,
+       'controller': 168, 'amp': 168, 'charger': 190, 'shield': 204, 'encoder': 214, 'encoder_shaft': 214, 'encoder_seal': 222,
+       'baffle_seal': 226, 'baffle': 238, 'screws': 256, 'driver_seal': 246, 'driver': 286, 'driver_screws': 308, 'grille': 318, 'knob': 338}
+SIDE = {'power_switch': (.092, -.05), 'controller': (-.016, -.012), 'amp': (.010, 0)}   # small sideways moves so nothing hides (m)
+ORDER = list(EXP)
+NUM = {n: i + 1 for i, n in enumerate(['foot', 'housing', 'power_switch', 'battery', 'carrier', 'controller', 'amp', 'charger', 'shield', 'encoder', 'baffle', 'driver', 'grille', 'knob'])}
+import bmesh
 objs = {}
 for n in ORDER:
-    # OBJ with normals from the CAD surfaces (OpenCascade per-face triangulation): exact shading, no slicer streaks
-    bpy.ops.wm.obj_import(filepath=os.path.join(D, n + '.obj'), forward_axis='Y', up_axis='Z')
+    bpy.ops.wm.stl_import(filepath=os.path.join(D, ('screws0' if n in SEATS else n) + '.stl'), forward_axis='Y', up_axis='Z')
     o = bpy.context.selected_objects[0]; o.name = n
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.001); bm.to_mesh(o.data); bm.free()
+    names = []; o.data.materials.clear()
+    for p in o.data.polygons:
+        k = zone(n, p.center)
+        if k not in names: names.append(k); o.data.materials.append(M[k])
+        p.material_index = names.index(k)
     o.scale = (.001, .001, .001); bpy.ops.object.transform_apply(scale=True)
-    o.data.materials.clear(); o.data.materials.append(M[n])
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(24))
     objs[n] = [o]
-# four screw copies from one screw body (own axes = seat frame on the boss top)
-s0 = objs['screws0'][0]; s0.location = Vector(SCREWS[0]) * .001
-for p in SCREWS[1:]:
-    c = s0.copy(); c.data = s0.data; bpy.context.collection.objects.link(c); c.location = Vector(p) * .001; objs['screws0'].append(c)
+    if n in SEATS:
+        o.location = Vector(SEATS[n][0]) * .001
+        for q in SEATS[n][1:]:
+            c = o.copy(); bpy.context.collection.objects.link(c); c.location = Vector(q) * .001; objs[n].append(c)
 if SHOT == 'explode':
     for n, l in objs.items():
-        for o in l: o.location.z += EXP[n] * .001
+        for o in l: o.location += Vector((*SIDE.get(n, (0, 0)), EXP[n] * .001))
 
 PROD = bpy.data.collections.new('prod')
 for l in objs.values():
     for o in l: PROD.objects.link(o)
 
 # seamless cove, a shade greyer than the page paper (lesson pale-sweep-contrast)
-import bmesh
 bpy.ops.mesh.primitive_plane_add(size=3, location=(0, .3, 0)); fl = bpy.context.object
 bm = bmesh.new(); bm.from_mesh(fl.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=80, use_grid_fill=True)
 for v in bm.verts:
@@ -99,7 +132,7 @@ nt.links.new(mx.outputs[2], b.inputs['Base Color'])
 fl.data.materials.append(cm)
 
 w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin('#8A8782'); w.node_tree.nodes['Background'].inputs[1].default_value = .25; sc.world = w
-ctr = Vector((0, 0, .04 if SHOT != 'explode' else .25))
+ctr = Vector((0, 0, .04 if SHOT != 'explode' else .21))
 def area(n, loc, sx, sy, e, col='#FFFFFF', tgt=None, link=False, glossy=True):
     l = bpy.data.lights.new(n, 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = e; l.color = lin(col)[:3]
     o = bpy.data.objects.new(n, l); bpy.context.collection.objects.link(o); o.location = loc
@@ -116,13 +149,15 @@ if SHOT == 'hero':
     co.location = (.20, -.46, .29); tg = Vector((-.004, .0, .036)); cam.lens = 82
 elif SHOT == 'top':
     co.location = (0, -.02, .55); tg = Vector((0, 0, .06)); cam.lens = 100
-else:
-    co.location = (-.74, -1.12, .80); tg = Vector((0, 0, .245)); cam.lens = 76
+elif SHOT == 'detail':   # grille and knob, long lens
+    co.location = (.17, -.30, .235); tg = Vector((.004, -.012, .066)); cam.lens = 135
+else:                    # USB port and knob face the camera, front right
+    co.location = (.62, -1.22, .74); tg = Vector((.004, 0, .214)); cam.lens = 98
 co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler()
-cam.dof.use_dof = SHOT == 'hero'; cam.dof.focus_distance = (Vector((0, -.02, .06)) - co.location).length; cam.dof.aperture_fstop = 11
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 8
+cam.dof.use_dof = SHOT in ('hero', 'detail'); cam.dof.focus_distance = (Vector((0, -.02, .066)) - co.location).length; cam.dof.aperture_fstop = 11
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .03
 sc.render.resolution_x, sc.render.resolution_y = W, H
-sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.0'))
+sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(os.environ.get('EXPO', '-2.8'))
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
 bpy.ops.render.render(write_still=True)
 # projected pin points for callouts (part centre, as fraction of the frame from top-left)
@@ -133,6 +168,6 @@ for n, l in objs.items():
     c = sum(bb, Vector()) / 8
     if n in ('housing', 'grille', 'baffle', 'foot'):     # pin on the visible front-left edge, not the hidden centre
         c = Vector((min(v.x for v in bb) * .62, min(v.y for v in bb) * .62, c.z))
-    p = world_to_camera_view(sc, co, c); pins[n] = {'n': NUM[n], 'x': round(p.x, 4), 'y': round(1 - p.y, 4)}
+    p = world_to_camera_view(sc, co, c); pins[n] = {'n': NUM.get(n, 0), 'x': round(p.x, 4), 'y': round(1 - p.y, 4)}
 json.dump(pins, open(OUT[:-4] + '.json', 'w'), indent=1)
 print('DONE', OUT)
