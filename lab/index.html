@@ -220,7 +220,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
 .d3 table{width:100%;border-collapse:collapse;font:600 11px var(--font-mono)}.d3 th,.d3 td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--grid-line)}.d3 th:first-child,.d3 td:first-child{text-align:left}
 .d3 tr.on td{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:800}
 </style>
-<link rel="stylesheet" href="lab-cad.css?v=1">
+<link rel="stylesheet" href="lab-cad.css?v=2">
 <meta name="tl-film" content="img/film-tm01.mp4|img/film-tm01.jpg|The TM-01 mold opens · Rendered from the CAD solids|#tm01">
 <meta name="tl-mood" content="../img/mood/loop/lab.mp4|Open the mold.|Mood · tooling bench||../img/mood/lab.webp">
 </head>
@@ -433,7 +433,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
     <p class="d3n">Outlines from my own PANTERA pattern, with every corner rounded so a strip of steel can follow it. Checked in CAD for collisions and for the bevel side. Not made yet: my first strength estimate says the edge needs a stronger strip before a real press.</p>
    </div>
   </div>
-  <div class="facts">
+  <div class="k3f">
    <div><b>One blade per part</b><p>19 mm of steel strip, bent to the outline. The slope is ground on the outside, so the part keeps a square edge.</p></div>
    <div><b>Notches do the talking</b><p>Tiny teeth in the blade mark where the next part lines up. The stitcher never has to measure.</p></div>
    <div><b>Holes in the same stroke</b><p>Small steel tubes inside the die punch 4 mm holes while the blade cuts.</p></div>
@@ -492,7 +492,7 @@ input[type=range]{width:100%;accent-color:#FF5A1F}
     <p class="d3n">My own midsole outline and heights. Checked in CAD for collisions through the opening move and for draft on every slide. Not cut in steel, and not checked for pressure, heat or flow: a mold maker does that.</p>
    </div>
   </div>
-  <div class="facts">
+  <div class="k3f">
    <div><b>Why it needs slides</b><p>The wave hooks the steel by up to 2.9 mm, all the way round. In a plain two-plate mold the sole would tear.</p></div>
    <div><b>What moves them</b><p>Pins that lean 18°. The press only goes up and down, and the angle turns that into sideways.</p></div>
    <div><b>What holds them shut</b><p>Four wedge blocks. When foam pushes out, the slide pushes on solid steel, not on a pin.</p></div>
@@ -1155,7 +1155,7 @@ if(bbox)lazy(bbox,async()=>{const {THREE,OrbitControls,GLTFLoader,MeshoptDecoder
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!RM){o.disconnect();setTimeout(()=>{stop=tween(0,1,1800,v=>{grow=v;setFoam()})},600)}},{threshold:.6}).observe(bbox);
  r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)})});
 </script>
-<script type="module" src="lab-cad.js?v=1"></script>
+<script type="module" src="lab-cad.js?v=2"></script>
 <script src="/tl/layer.js?v=26" defer></script>
 <script src="../contact/contact.js?v=2" defer></script>
 <script src="/hire/devnote.js" data-lane="fw" data-look="Bottom-tooling and upper-pattern explainers|A walkthrough from sketch to tooling|Applied to my own PANTERA boot" defer></script>
