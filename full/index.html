@@ -4128,14 +4128,88 @@ const AR={id:'arepa-ai',
   ['Campaign','“Not Generated.”: 5 key visuals, 5 posters, feed and story posts, out-of-home mockups, raytraced masters and the Rhino scenes.'],
   ['3D','A Rhino 9 model of the bag, cup, wrapped arepa, three Arepitos and the extruded logo, plus renders, texture maps and the build script.']]
 };
+/* arepa-ai · CMF per part + how it would be made (plan, not a print run). Hexes are the ones in tools/arepa_print_art.py and arepa_still_render.py */
+const ARX={
+ css:`<style>
+.arx-hon{font:400 12px/1.5 var(--mono);max-width:90ch;margin:20px 0 0;padding:10px 12px;border:1px solid var(--accent-text,#B8390B)}.arx-hon b{color:var(--accent-text,#B8390B);margin-right:8px}
+.arx-logic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:24px 0 0;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.arx-logic div{background:var(--white);padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center}.arx-logic i{grid-row:span 2;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 25%,transparent)}
+.arx-logic b{font:700 18px/1 var(--display,inherit);text-transform:uppercase}.arx-logic span{font:400 11px/1.3 var(--mono);color:var(--muted)}
+.arx-tb th[scope=row]{white-space:nowrap}.arx-tb td,.arx-tb th{padding-right:14px;vertical-align:top}.arx-tb .t{color:var(--accent-text,#B8390B);font-family:var(--mono);font-size:12px}
+.arx-sw{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}.arx-sw i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 30%,transparent)}.arx-hx{font:400 11px/1.4 var(--mono);display:block;margin-top:4px;color:var(--muted)}
+.arx-ph{display:none}
+.arx-as{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.arx-as li{background:var(--white);padding:12px 12px 14px;min-width:0}.arx-as b{font:700 11px var(--mono);color:var(--accent-text,#B8390B)}.arx-as h3{font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}.arx-as p{margin:0;font-size:13px;line-height:1.35}
+.arx-h3{font-size:20px;text-transform:uppercase;margin:36px 0 0}.arx-mk{margin-top:56px;padding-top:40px;border-top:2px solid currentColor}
+.arx-ts{list-style:none;margin:8px 0 0;padding:0}.arx-ts li{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,auto);gap:16px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.arx-ts b{text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.06em}.arx-ts i{font:400 12px/1.4 var(--mono);font-style:normal;color:var(--accent-text,#B8390B);text-align:right;max-width:30ch}
+@media(min-width:1000px){.pf:has(.arx-hero){grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "b" "f";grid-template-rows:none;padding-top:4px}
+ .pf:has(.arx-hero) .pf-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px}.pf:has(.arx-hero) .num{margin:0;order:2}.wrap.case.pf:has(.arx-hero) h1{font-size:clamp(40px,3.9vw,58px);line-height:1;margin:0 0 14px}
+ .pf:has(.arx-hero) .pf-m>div{aspect-ratio:16/9;width:min(100%,calc((100svh - 190px)*16/9));margin-inline:auto}.pf:has(.arx-hero) .pf-m img{object-position:50% 42%}.pf:has(.arx-hero) .pf-m figcaption{width:min(100%,calc((100svh - 190px)*16/9));margin-inline:auto}
+ .pf:has(.arx-hero) .pf-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 48px;align-items:start;margin-top:28px}.pf:has(.arx-hero) .pf-b .note{margin-top:0}}
+@media(max-width:1100px){.arx-as{grid-template-columns:repeat(4,minmax(0,1fr))}.arx-logic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.arx-tw{display:none}.arx-ph{display:block;margin-top:20px;border-top:2px solid currentColor}
+ .arx-ph details{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.arx-ph summary{cursor:pointer;padding:11px 0;display:grid;gap:2px;list-style:none}.arx-ph summary::-webkit-details-marker{display:none}
+ .arx-ph summary b{font-size:15px;text-transform:uppercase}.arx-ph summary b::after{content:" +";color:var(--accent-text,#B8390B)}.arx-ph details[open] summary b::after{content:" –"}.arx-ph summary span{font:400 11px/1.4 var(--mono);color:var(--muted)}
+ .arx-ph dl{margin:0 0 14px;font-size:14px}.arx-ph dt{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}.arx-ph dd{margin:2px 0 0}}
+@media(max-width:760px){.arx-cmf .sh-sub,.arx-mk .sh-sub{display:none}.arx-cmf .intro{font-size:16px}
+ .arx-logic div{padding:8px 10px;grid-template-columns:20px minmax(0,1fr);gap:2px 8px}.arx-logic i{width:20px;height:20px}.arx-logic b{font-size:14px}.arx-logic span{font-size:10px}
+ .arx-as{grid-template-columns:repeat(2,minmax(0,1fr))}.arx-as li{display:flex;gap:8px;align-items:baseline;padding:8px 10px}.arx-as h3{margin:0;font-size:13px}.arx-as p{display:none}
+ .arx-tsw .arx-ts{display:none}.arx-tsp{display:block}
+ .arx-hon{font-size:11px;padding:8px 10px}.arx-h3{font-size:17px;margin-top:24px}.arx-mk{margin-top:36px;padding-top:28px}.arx-ph summary{padding:9px 0}}
+@media(min-width:761px){.arx-tsp{display:none}}
+</style>`,
+ /* part, material + process, finish TARGET, hexes, colour share, reason */
+ cmf:[
+  ['Takeaway bag','Unbleached kraft, block-bottom bag 15 × 9 × 26 cm · one-ink flexo, Caribe','Uncoated, matte · TARGET ≤ 5 GU at 60°',['#C59866','#9C7046','#1533B8'],'Ground 60 + line 25','Food gets one ink: the kraft is the colour, so the bag reads calm in the hand and costs one plate.'],
+  ['Seal sticker','Ø 70 mm round label, coated paper, permanent adhesive · digital or flexo, die-cut','Satin varnish · TARGET 20 to 30 GU',['#F2452B','#FFF3D9','#1737D2'],'Accent 5','The one Ají thing on the bag: it closes the fold, carries the name and is the only place the face appears.'],
+  ['Deli wrapper','Greaseproof paper, Masa tone · one ink, Caribe pattern sleeve, zig-zag tear line','Matte · TARGET ≤ 10 GU',['#FFF3D9','#1737D2'],'Ground 60 + line 25','Same one-ink rule as the bag; Masa instead of kraft so grease shows less and the tear line reads.'],
+  ['Cup wrap','12 oz paper cup, Ø 90 top / Ø 62 base / 118 mm tall · offset, Masa ground, Caribe band, Maíz and Ají pintas','Light satin · TARGET 30 to 40 GU',['#FFF3D9','#1737D2','#FFC232','#F2452B'],'All four','Colour is allowed on the cup: it leaves the shop in a hand and works as the street sign.'],
+  ['Cup lid','Domed sip lid, solid Caribe · thermoformed PP or moulded fibre (open decision)','Gloss · TARGET 50 to 60 GU',['#1737D2'],'Line 25','A blue lid reads across the counter and links the cup to the bag print without a second ink on the bag.'],
+  ['Shop door','Door · Ají powder coat (named on the kit-of-parts sheet)','Gloss · TARGET 70 to 80 GU',['#F2452B'],'Accent 5','The one thing you should notice from the street: the door.'],
+  ['Fascia','Caribe fascia and Caribe tile (kit-of-parts sheet) · wordmark as lit channel letters','Glazed tile · TARGET 80+ GU',['#1737D2','#FFF3D9'],'Line 25','The wordmark at street scale in the brand blue; the awning carries Maíz and Masa.']],
+ logic:[['#FFF3D9','60','Masa or kraft ground'],['#1737D2','25','Caribe: type and line'],['#FFC232','10','Maíz: warmth'],['#F2452B','5','Ají: the one thing']],
+ parts:[
+  ['Bag','Kraft bag, bought blank or converted','One-ink flexo on the flat stock from the outlined print file, then converted to a block-bottom bag','Wordmark centred ±2 mm · Caribe on kraft ΔE00 ≤ 3 to an approved kraft drawdown','Buy, print'],
+  ['Seal','Round label','Printed on a roll, kiss-cut to Ø 70 mm, applied by hand at pickup','Die-cut to print ±0.5 mm · placed on the fold ±3 mm','Buy, print'],
+  ['Wrapper','Greaseproof sheet','One-ink sleeve printed on the roll, sheeted, zig-zag tear line perforated','Tear line within 3 mm of the art','Buy, print'],
+  ['Cup + wrap','12 oz paper cup','Wrap art printed flat, cup formed by the supplier; band seam on the back','Band seam step ≤ 1 mm · Caribe band ΔE00 ≤ 2 to the brand swatch','Buy, print'],
+  ['Lid','Domed sip lid','Supplier lid in Caribe; colour matched to the cup band','Snap fit on the cup rim, no gap','Buy'],
+  ['Print files','Vector, type to outlines','Already exist in the kit: bag ink, seal, cup wrap, wrapper sleeve','One ink per food part, checked in separations','Done']],
+ steps:[['Proof','Caribe drawn down on kraft and Masa paper, approve'],['Print','Bag stock, labels, sleeves, cup wraps'],['Convert','Bags formed, labels cut, cups formed'],['Wrap','Arepa off the plancha into the sleeve'],['Bag','Wrapped arepa into the kraft bag'],['Fold','Top folded down twice'],['Seal','Seal across the fold'],['Name','Name on the seal, onto the pickup shelf']],
+ tests:[['Ink on kraft','Drawdown of Caribe on unbleached kraft against the screen value. The render already darkens it to #1533B8 to fake absorption; a proof would confirm or correct it.','TARGET ΔE00 ≤ 3 to the approved proof'],
+  ['Grease','Con Todo in the wrapper for 15 minutes, check the paper and the bag','TARGET no strike-through to the bag'],
+  ['Steam + hold','Two hot arepas, bag folded and sealed, 15-minute walk','TARGET bag bottom intact, seal not lifted'],
+  ['Hot cup','Tinto at about 85 °C, lid on, cup tipped','TARGET no drip at the lid, wrap not softened at the grip'],
+  ['Rub','Printed bag rubbed against bag, as in a delivery bag','TARGET no visible ink loss on the wordmark']]
+};
+const arxCmf=()=>`<section class="band light section arx-cmf"><div class="wrap"><p class="eyebrow">02.1 · CMF per part</p><h2 class="sh-title" style="font-size:32px">Colour, Material, Finish</h2><p class="sh-sub">Part / Material + process / Finish TARGET / Hex / Reason</p>
+ <p class="intro"><b>Colourway logic.</b> One palette, one split: 60 ground, 25 Caribe, 10 Maíz, 5 Ají. Food packaging only ever uses the first two; colour is saved for the cup, the door and the sign.</p>
+ <div class="arx-logic">${ARX.logic.map(([h,n,t])=>`<div><i style="background:${h}"></i><b>${n} %</b><span>${t} · ${h}</span></div>`).join('')}</div>
+ <div class="arx-tw"><table class="tbl arx-tb"><thead><tr><th scope="col">Part</th><th scope="col">Material + process (plan)</th><th scope="col">Finish TARGET</th><th scope="col">Colour</th><th scope="col">Reason</th></tr></thead>
+ <tbody>${ARX.cmf.map(([a,b,c,h,s,r])=>`<tr><th scope="row">${a}</th><td>${b}</td><td class="t">${c}</td><td><span class="arx-sw">${h.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${s}<span class="arx-hx">${h.join(' · ')}</span></td><td>${r}</td></tr>`).join('')}</tbody></table></div>
+ <div class="arx-ph">${ARX.cmf.map(([a,b,c,h,s,r])=>`<details><summary><b>${a}</b><span><span class="arx-sw">${h.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${c}</span></summary><dl><dt>Material + process (plan)</dt><dd>${b}</dd><dt>Colour</dt><dd>${s} · ${h.join(' · ')}</dd><dt>Reason</dt><dd>${r}</dd></dl></details>`).join('')}</div>
+ <p class="arx-hon"><b>TARGETS</b> Gloss values are targets read from the render materials (bag roughness 0.86, cup 0.42, lid 0.32), not measured on a sample. Lid material is an open decision.</p>
+ ${arxMake()}
+</div></section>`;
+const arxMake=()=>`<div class="arx-mk"><p class="eyebrow">02.2 · Make</p><h3 class="sh-title" style="font-size:32px">How It Would Be Made</h3><p class="sh-sub">Process per part / Pack-out order / TARGET tolerances / Planned tests</p>
+ <p class="arx-hon"><b>PLAN, NOT A PRINT RUN</b> The print files, the 3D models at real size and the renders exist. Arepa.AI is a concept brand: nothing has been printed, quoted or tested. Every tolerance is a TARGET, every test is planned.</p>
+ <ol class="arx-as" aria-label="Production and pack-out order">${ARX.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
+ <div class="arx-tw"><table class="tbl arx-tb"><thead><tr><th scope="col">Part</th><th scope="col">Blank</th><th scope="col">Process (plan)</th><th scope="col">TARGET tolerance</th><th scope="col">Make / buy</th></tr></thead>
+ <tbody>${ARX.parts.map(([a,b,c,d,e])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td class="t">${d}</td><td>${e}</td></tr>`).join('')}</tbody></table></div>
+ <div class="arx-ph">${ARX.parts.map(([a,b,c,d,e])=>`<details><summary><b>${a}</b><span>${e} · ${b}</span></summary><dl><dt>Process (plan)</dt><dd>${c}</dd><dt>TARGET</dt><dd>${d}</dd></dl></details>`).join('')}</div>
+ <h3 class="arx-h3">What I Would Test First</h3>
+ <div class="arx-tsw"><ol class="arx-ts">${ARX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>${g}</i></li>`).join('')}</ol>
+ <div class="arx-ph arx-tsp">${ARX.tests.map(([h,t,g])=>`<details><summary><b>${h}</b><span>${g}</span></summary><dl><dt>Planned test</dt><dd>${t}</dd></dl></details>`).join('')}</div></div>
+</div>`;
 function arPage(){
  const fig=(r,c,cls='')=>`<figure class="${cls}">${im([r[0],r[1],r[2]],c)}<figcaption>${esc(c)}</figcaption></figure>`;
  const pg=(k,c)=>fig(AR.pg(k),c,'ar-pg');
- return head('brand','New')+`<main>
+ return head('brand','New')+`<main>${ARX.css}
  ${pfHead({k:`New · Brand Strategy &amp; Identity / Self-initiated`,h:`Arepa.AI`,m:`Strategy, identity, packaging, retail and launch for a Colombian arepa counter on SE Division St, Portland · 2D system, 3D renders, campaign`,
   n:`An arepa counter that borrows the name of the moment and keeps the recipe of the last three hundred years. The wink is in the name; everything else is serious: masa ground daily, arepas pressed by hand and griddled to order, Colombian coffee by the cup.`,
   f:[[`Role`,`Strategy, naming, identity, mascot, packaging, 3D, campaign art direction`],[`Deliverables`,`Launch campaign · 46-page brand book · 400+ files · Rhino models`],[`Formats`,`.ai · .svg · .pdf · .ase · .3dm`],[`Year`,`2026`]],
-  img:['../img/ar__still_hero.webp',2560,1600],alt:'Arepa.AI takeaway bag in unbleached kraft with one-ink Caribe Blue print and an Ají seal on the folded top, a 12 oz tinto cup with a Caribe lid and pintas band, and two griddled arepas on a dark stone counter',tag:'Bag, cup and arepas · Blender Cycles'})}
+  img:['../img/ar__still_hero.webp',2560,1600],alt:'Arepa.AI takeaway bag in unbleached kraft with one-ink Caribe Blue print and an Ají seal on the folded top, a 12 oz tinto cup with a Caribe lid and pintas band, and two griddled arepas on a dark stone counter',tag:'Bag, cup and arepas · Blender Cycles',x:'<i class="arx-hero" hidden></i>'})}
  
 
  <section class="band light section"><div class="wrap"><p class="eyebrow">01 · Brand strategy</p><h2 class="sh-title" style="font-size:32px">The Brand Strategy</h2><p class="sh-sub">Positioning / Audience / Pillars / Proof</p>
@@ -4159,6 +4233,7 @@ function arPage(){
   <div class="mono ar-real">${fig(ARI('still_store',1920,1200),'Storefront at dusk on SE Division St: the wordmark as lit channel letters on the Caribe fascia, Maíz and Masa scalloped awning, warm window, Ají door, seal blade sign. Built in Blender from the flat storefront drawing.')}</div>
   <p class="fine">Photoreal renders built in 3D from the brand's own vector files and lit like a product shoot. No AI-generated imagery; the models and print files are included in the kit.</p>
  </div></section>
+ ${arxCmf()}
 
  <section class="band light section"><div class="wrap"><p class="eyebrow">03 · The shop</p><h2 class="sh-title" style="font-size:32px">Opening Day</h2><p class="sh-sub">Location / Hours / Menu / Order flow / Launch plan</p>
   <div class="ar-shop">
