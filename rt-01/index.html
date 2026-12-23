@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RT-01 Rescue Terminal · TIGRE · Henry Ortega</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TIGRE RT-01: a portable Bluetooth speaker shaped like a small computer, with a face that follows the music. Live 3D, blueprints, exploded view, electronics, build and print plan, and the path to market.">
+<meta property="og:type" content="article"><meta property="og:title" content="RT-01 · A speaker with a face · Tigre Studio">
+<meta property="og:description" content="One product, taken apart in full: 119 parts, seven print plates, a face that follows the music, and the path from desk prototype to shop shelf.">
+<meta property="og:image" content="https://tigrestudio.co/rt-01/img/og.jpg"><meta property="og:url" content="https://tigrestudio.co/rt-01/">
+<link rel="canonical" href="https://tigrestudio.co/rt-01/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../ts/ts-fonts.css"><link rel="stylesheet" href="../system/product-line.css">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>RT-01</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#live">3D</a><a href="#views">Views</a><a href="#blueprint">Blueprint</a><a href="#anatomy">Anatomy</a><a href="#electronics">Electronics</a><a href="#build">Build</a><a href="#print">Print</a><a href="#cmf">Materials</a><a href="#process">Process</a><a href="#market">Market</a><a href="#family">Family</a></nav>
+ <button class="tog" id="tog" type="button" aria-label="Toggle light and dark mode">Paper / Ink</button>
+</header>
+<main id="main">
+
+<section class="ph">
+ <div class="ph-t">
+  <div><h1>A speaker with a face</h1>
+   <p class="tag">RT-01 is a portable Bluetooth speaker shaped like a small computer. Its smile grows with the music, its eyes blink, and it opens with a hex key.</p></div>
+  <dl class="facts"><div><dt>Role</dt><dd>Product design, CMF, art direction</dd></div><div><dt>Method</dt><dd>Parametric CAD, directed with AI</dd></div><div><dt>Size</dt><dd>185 × 221 × 213 mm</dd></div><div><dt>Status</dt><dd>Digital prototype, not built yet</dd></div></dl>
+ </div>
+ <div class="ph-i"><img src="img/hero.webp" width="2000" height="1250" fetchpriority="high" alt="RT-01: a paper-white desk computer with a smiling screen, four knobs, a round-key keyboard, a large graphite dial on its side and an orange carry handle"></div>
+</section>
+<div class="sixty">
+ <div><h3>The object</h3><p>A desk companion you can carry. Shop-bought electronics sit inside a 3D-printed shell, so one person can make one.</p></div>
+ <div><h3>The problem</h3><p>Most small speakers are sealed cans with no character and nothing to repair. This one shows how it works and lets you in.</p></div>
+ <div><h3>The decision</h3><p>One tube, two side cheeks. Everything bolts to that, so the body prints in three big pieces and opens from either side.</p></div>
+ <div><h3>The result</h3><p>119 parts, checked for overlaps and reviewed for safety twice on screen. The next step is a real fit test.</p></div>
+</div>
+
+<section id="live" class="band"><div class="wrap">
+ <div class="sh"><h2>Take it apart</h2><p>This is the real CAD model, all 119 parts of it. Turn it, slice it, pull it open. <b>Click any part</b> to see what it is and how it's made.</p></div>
+ <div class="live">
+  <div class="stage" id="stage"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
+  <div class="side">
+   <div class="deck" id="modes" role="group" aria-label="View"><button type="button" data-m="final" aria-pressed="true">Final</button><button type="button" data-m="blueprint" aria-pressed="false">Blueprint</button><button type="button" data-m="clay" aria-pressed="false">Clay</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" class="sq" data-z=".85" aria-label="Zoom in">+</button><button type="button" class="sq" data-z="1.18" aria-label="Zoom out">−</button></div>
+   <div><label class="dial"><span>Explode</span><input id="ex" type="range" min="0" max="100" value="0"><output id="exo">0 %</output></label>
+   <label class="dial"><span>Slice</span><input id="sl" type="range" min="0" max="100" value="0"><output id="slo">Off</output></label></div>
+   <div class="deck" id="fin" role="group" aria-label="Colour"><button type="button" data-f="paper" aria-pressed="true"><i class="sw" style="background:#F1EDE3"></i>Paper</button><button type="button" data-f="ink" aria-pressed="false"><i class="sw" style="background:#17181B"></i>Ink</button><button type="button" data-f="signal" aria-pressed="false"><i class="sw" style="background:#FF5A1F"></i>Signal</button></div>
+   <div class="deck"><button type="button" class="go" id="play" aria-pressed="false">Play a beat</button><button type="button" id="back">See the back</button></div>
+   <div class="card" id="card" aria-live="polite"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="views" class="band"><div class="wrap">
+ <div class="sh"><h2>It has a back, too</h2><p>Two big eyes turn by hand and watch whoever sits behind it. The left cheek and the back wall each hold a speaker.</p></div>
+ <div class="shots">
+  <figure class="fig w7"><img class="tr" src="img/back.webp" width="1800" height="1125" loading="lazy" alt="The back of RT-01 on orange: two round eyes with orange pupils, a grille of 25 holes that reads as a mouth, and a carry handle"><figcaption><b>Back.</b> The eyes turn on real shafts. The 25 holes below them are the rear speaker.</figcaption></figure>
+  <figure class="fig w5"><img src="img/macro.webp" width="1800" height="1125" loading="lazy" alt="Close view of the four knurled knobs, the small grille and the round white keys"><figcaption><b>Controls.</b> Orange is set once to full. Then treble, bass and light. The keys are a printed detail, for now.</figcaption></figure>
+  <figure class="fig w5"><img src="img/open.webp" width="1800" height="1125" loading="lazy" alt="RT-01 with its right cheek pulled away, showing the battery bay, speaker box and boards inside"><figcaption><b>Service side.</b> Four screws and the right cheek comes off with the amplifier on it.</figcaption></figure>
+  <figure class="fig w7"><img src="img/night.webp" width="1800" height="1125" loading="lazy" alt="RT-01 in the dark, its eyes and smile glowing, lit warm from the left and cool from the right"><figcaption><b>Night.</b> 64 small lights sit behind the face. Only the eyes and the smile let light through.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="blueprint" class="band bp"><div class="wrap">
+ <div class="sh"><h2>Blueprint</h2><p>True views, drawn live from the model. <b>All sizes in millimetres.</b></p></div>
+ <div class="sheet" id="sheet"><div class="sheet-g"><div class="vw" data-v="front"><b>Front</b></div><div class="vw" data-v="side"><b>Right side</b></div><div class="vw" data-v="top"><b>Top</b></div><div class="vw" data-v="iso"><b>Three-quarter</b></div></div>
+  <div class="tb"><div><small>Title</small><b>TIGRE RT-01 rescue terminal</b></div><div><small>Parts</small><b>119</b></div><div><small>Unit</small><b>mm</b></div><div><small>Revision</small><b>2, safety pass</b></div><div><small>Date</small><b>Dec 2026</b></div><div><small>Drawn by</small><b>H. Ortega</b></div></div></div>
+ <div class="para">
+  <svg id="ps" viewBox="-135 -205 270 235" role="img" aria-label="The side outline of RT-01, drawn from seven points"></svg>
+  <div><h3>Seven points make the whole shape</h3><p>The body is one outline pushed out to 152 mm. Move a point and the screen, the cheeks and the inside follow. That is how the next product in the family starts: same rules, new numbers.</p>
+   <label class="dial" style="margin-top:14px"><span>Screen lean</span><input id="pl" type="range" min="4" max="28" step=".2" value="14.2"><output id="plo"></output></label>
+   <label class="dial"><span>Height</span><input id="ph" type="range" min="110" max="196" value="172"><output id="pho"></output></label>
+   <label class="dial"><span>Key deck</span><input id="pd" type="range" min="24" max="100" value="72"><output id="pdo"></output></label>
+   <pre id="pc"></pre></div>
+ </div>
+</div></section>
+
+<section id="anatomy" class="band"><div class="wrap">
+ <div class="sh"><h2>Anatomy</h2><p>Four directions, one logic. Cheeks go sideways, the face comes forward, sound goes out the back and power drops down.</p></div>
+ <div class="xp"><div class="xp-i" id="xi"><img class="tr" src="img/exploded.webp" width="1800" height="1350" loading="lazy" alt="Exploded view of RT-01 with its cheeks, face layers, keys, speakers, boards and power bank floating apart"></div><ol class="pl" id="xl"></ol></div>
+</div></section>
+
+<section id="electronics" class="band"><div class="wrap">
+ <div class="sh"><h2>Bought boards, no solder</h2><p>Every board is an off-the-shelf part. Lever connectors, screw terminals and plugs join them, so nobody needs a soldering iron.</p></div>
+ <div class="wire"><svg viewBox="0 0 1200 450" role="img" aria-label="Wiring diagram. Power runs from the power bank through a 2 amp fuse and a switch to the Bluetooth receiver, amplifier and light controller. A 0.5 amp fuse protects the light panel. Sound runs from the phone to the receiver, tone board, amplifier and two speakers." id="wd"></svg></div>
+ <p class="note" style="margin-top:12px">Orange lines carry power. Dashed lines carry sound and signals.</p>
+ <div class="kp"><div><b>5 V</b><span>everywhere. Nothing inside touches mains power.</span></div><div><b>≈1.8 A</b><span>estimated worst case, on a switch rated 2 A. That's close, so it gets measured first.</span></div><div><b>2</b><span>fuses: 2 A for the whole unit, 0.5 A for the lights.</span></div><div><b>0</b><span>solder joints. Two cable plugs get cut off instead.</span></div></div>
+ <div class="tw" style="margin-top:clamp(36px,4vw,60px)"><table class="tbl stk"><thead><tr><th>Part</th><th>What it does</th><th>Bought as</th></tr></thead><tbody id="et"></tbody></table></div>
+</div></section>
+
+<section id="build" class="band"><div class="wrap">
+ <div class="sh"><h2>Build it</h2><p>The full plan has 47 steps. Here they are as 13 moves, in the real order. Each group flies in along the path it takes by hand.</p></div>
+ <div class="bd"><div class="stage" id="bst"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
+  <div class="bd-t"><div><div class="n" id="bn">1</div><h3 id="bh"></h3><p id="bp"></p></div>
+   <div><div class="ticks" id="bt" role="group" aria-label="Build steps"></div><div class="deck"><button type="button" class="sq" id="bprev" aria-label="Previous step">←</button><button type="button" class="sq" id="bnext" aria-label="Next step">→</button><button type="button" class="go" id="bplay" aria-pressed="false">Play the build</button><button type="button" id="bmode" aria-pressed="false">Blueprint</button></div></div></div>
+ </div>
+</div></section>
+
+<section id="print" class="band"><div class="wrap">
+ <div class="sh"><h2>Seven plates</h2><p>41 printed pieces on a 256 mm bed. About <b>745 g of PLA</b> and <b>245 g of PETG</b>, plus supports. PETG goes where it's warm or where it has to take a load.</p></div>
+ <figure class="fig" style="margin-bottom:28px"><img class="tr" src="img/plates.webp" width="2000" height="1000" loading="lazy" alt="Seven black print beds with every printed part of RT-01 laid out: cheeks, body, speaker boxes, face, battery bay, handle and knobs"><figcaption>The whole product, laid out as it prints.</figcaption></figure>
+ <div class="bd"><div class="stage" id="pst"><div class="load">Loading the plates</div><span class="hint">Drag to turn</span></div>
+  <div class="bd-t"><div><div class="n" id="pn">1</div><h3 id="pm"></h3><p id="pp"></p></div><div class="deck" id="pk" role="group" aria-label="Plate"></div></div></div>
+</div></section>
+
+<section id="cmf" class="band"><div class="wrap">
+ <div class="sh"><h2>Three moods, one orange</h2><p>Each colourway keeps one accent for the things you touch: the handle, the set knob, one key, the latches. In Signal the rule flips.</p></div>
+ <figure class="fig"><img class="tr" src="img/trio.webp" width="2000" height="1000" loading="lazy" alt="Three RT-01 terminals side by side: Ink in near-black, Paper in warm white, Signal in orange"><figcaption><b>Ink, Paper, Signal.</b> Colour studies. Paper is the lead.</figcaption></figure>
+ <div class="tw" style="margin-top:clamp(32px,4vw,56px)"><table class="tbl stk"><thead><tr><th>Part</th><th>Colour</th><th>Prototype</th><th>In production</th><th>Why change</th></tr></thead><tbody id="ct"></tbody></table></div>
+ <p class="note" style="margin-top:14px">The production column is a proposal. A toolmaker and a supplier would confirm wall sizes, resins and textures.</p>
+</div></section>
+
+<section id="process" class="band"><div class="wrap">
+ <div class="sh"><h2>Every check changed it</h2><p>I set the brief, the look and the decisions. An AI partner (Claude) wrote the CAD as code and ran the checks. The interesting part is what those checks broke.</p></div>
+ <div class="tw"><table class="tbl stk"><thead><tr><th>When</th><th>What we found</th><th>What changed</th></tr></thead><tbody>
+  <tr><th>1. First model</th><td data-l="Found">A handsome shell with nothing inside.</td><td data-l="Changed">It became a <b>working speaker</b>: power bank, amplifier, two sealed speaker boxes, no soldering.</td></tr>
+  <tr><th>2. Writing the build steps</th><td data-l="Found">The switch clamp blocked its own cables, and the amplifier tray had nothing to hold it.</td><td data-l="Changed">New clamp, new screw points. <b>If you can't write the step, you can't build it.</b></td></tr>
+  <tr><th>3. Safety review one</th><td data-l="Found">The battery hatch could turn open by itself. The orange dots could come loose.</td><td data-l="Changed">Latches <b>click every quarter turn</b> and say LOCKED. Dots go in from behind and stop on a shoulder.</td></tr>
+  <tr><th>4. Version two</th><td data-l="Found">The knobs were decoration and the face just glowed.</td><td data-l="Changed">Real treble, bass and light. A panel of <b>64 lights</b> follows the music.</td></tr>
+  <tr><th>5. Safety review two</th><td data-l="Found">Loud, distorted music could ask for about 3 A through a 2 A switch. A phone setting was the only thing keeping the lights cool.</td><td data-l="Changed"><b>8 ohm speakers</b>, two fuses, a heat-tougher face, and knobs held by set screws plus glue.</td></tr>
+ </tbody></table></div>
+ <p class="note" style="margin-top:14px">These are checks on a digital model. Nothing has been printed, wired or measured yet, and someone qualified should review it before anyone uses one.</p>
+</div></section>
+
+<section id="market" class="band"><div class="wrap">
+ <div class="sh"><h2>From desk to shelf</h2><p>One speaker proves the idea. A product needs tools, one circuit board, test labs and a lot fewer screws. This is the route I'd plan.</p></div>
+ <div class="road" id="rd"></div>
+ <div class="tw"><table class="tbl stk"><thead><tr><th>What has to change</th><th>Prototype</th><th>Product</th></tr></thead><tbody>
+  <tr><th>Screws</th><td data-l="Prototype">53, including the set screws</td><td data-l="Product"><b>Target: 12.</b> Snap fits inside, screws only where you service it</td></tr>
+  <tr><th>Electronics</th><td data-l="Prototype">Five separate boards and six lever connectors</td><td data-l="Product"><b>One board</b> with a pre-certified Bluetooth module, and the lights on it</td></tr>
+  <tr><th>Shell</th><td data-l="Prototype">Printed: slow, one at a time</td><td data-l="Product"><b>Injection moulded.</b> The tube splits in two so it can leave a mould</td></tr>
+  <tr><th>Keys</th><td data-l="Prototype">One printed piece that doesn't press</td><td data-l="Product"><b>Working keys</b> on a silicone sheet: skip, pause, sounds</td></tr>
+  <tr><th>Power</th><td data-l="Prototype">A shop-bought power bank</td><td data-l="Product"><b>A tested battery pack</b> you can still swap, with charging built in</td></tr>
+  <tr><th>Approvals to plan for, US first</th><td data-l="Prototype">None</td><td data-l="Product">FCC Part 15 for the radio, Bluetooth qualification, UL 62368-1 for safety, UN 38.3 to ship the battery. <b>A test lab confirms the final list.</b></td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section id="family" class="band fam"><div class="wrap">
+ <div class="sh"><h2>One language, four products</h2><p>RT-01 is the first of a small family. These five rules are what the others inherit.</p></div>
+ <div class="dna" id="dna"></div>
+ <div class="line">
+  <div class="first"><img src="img/hero.webp" width="2000" height="1250" loading="lazy" alt="RT-01 rescue terminal"><div class="tx"><h3>RT-01 Terminal</h3><p>Portable speaker. Digital prototype, December 2026.</p></div></div>
+  <div class="slot"><div class="tx"><h3>RT-02 Home control</h3><p>Next. A deck of keys and dials that runs things around the house: lights, music, scenes.</p></div></div>
+  <div class="slot"><div class="tx"><h3>RT-03</h3><p>To be decided.</p></div></div>
+  <div class="slot"><div class="tx"><h3>RT-04</h3><p>To be decided.</p></div></div>
+ </div>
+</div></section>
+</main>
+<div class="spectrum"></div>
+<footer><div class="wrap"><span>RT-01 · Design by Henry Ortega, Tigre Studio, 2026</span><span>Every image is rendered from the CAD model</span><a href="../#/work">All work</a></div></footer>
+<script type="module" src="rt01.js"></script>
+<script src="/tl/layer.js?v=26" defer></script>
+</body>
+</html>
