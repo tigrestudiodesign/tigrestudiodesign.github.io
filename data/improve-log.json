@@ -1489,5 +1489,14 @@
     "files": [
       "tg-01/index.html"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "project": "jv-pattern-study",
+    "change": "JV Pattern Study gets a CUT YIELD + FIRST TESTS section after the material spec: net material per pair for each part group at M 3.5, M 9 and M 18, computed from the trainer's sheet 12 cut outlines (outer sizes estimated); a cutting marker nesting 10 pairs of the real overlay parts on a 1.40 m microfibre roll with its utilisation; and four planned first tests with pass targets, labelled not run. The soccer boot's six step cards moved into a fold-out.",
+    "files": [
+      "jv-pattern-study/index.html",
+      "data/improve-log.json"
+    ]
   }
 ]
