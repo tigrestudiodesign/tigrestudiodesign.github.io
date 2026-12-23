@@ -820,6 +820,13 @@ const P=[
   idea:'Every part of the Rhino model is named, so 15 zones take one material each. One script builds the materials, maps the cloth and renders five cameras per story.',
   out:'Three material stories, a CIELAB zone spec, ten surface swatches and a side-by-side viewer on the exact same pixel.',
   pair:[['brosrob/img/knit_05_detail_head_torso.webp','Performance Knit: orange TPU discs over graphite knit'],['brosrob/img/home_05_detail_head_torso.webp','Warm Home: boucl\u00e9, cork and brass']]},
+ {slug:'enchufa',nw:1,t:'ENCHUFA',d:'Product design · Game · Campaign concept',y:'2026',img:'img/sel__enchufa.webp',alt:'Eleven birch tiles joined by orange, blue, pink and light blue cords, beside an open box and an orange lid that says ENCHUFA',link:'enchufa/',
+  sub:'A table game about building shapes, designed as if it were going to launch. It was never meant to.',
+  role:'Concept and direction of the product, box, campaign and page',tools:'CAD as code with Claude · Blender · JavaScript',
+  brief:'Take WIRED, a game concept that looked great and could not be sold, and ask what a real crowdfunding launch would demand of it.',
+  idea:'Write the challenges first, then cut everything they do not need. Sockets became holes, plugs learned to stack, dials became plywood wheels and the mat became the table.',
+  out:'From 60 tiles to 24 and a box 57% smaller. Twelve challenges you can play on the page, a concept campaign with a storyboard, a cost calculator and an honest verdict. Digital prototype, not built or played yet.',
+  pair:[['enchufa/img/stack.webp','Plugs stack, so one number can feed two tiles'],['enchufa/img/slider.webp','The slider is a wheel trapped in plywood']]},
  {slug:'wired',nw:1,t:'WIRED',d:'Product design · Game · Learning',y:'2026',img:'img/sel__wired.webp',alt:'A WIRED definition on a dark mat: maple Point, Slider, Circle, Unit Z and Extrude tiles joined by colour-coded wires into an orange Preview tile',link:'wired/',
   sub:'A tabletop Grasshopper: maple tiles are the components, magnetic cords are the wires, and a cord only clicks into the socket that fits its data.',
   role:'Concept, product design, packaging, card system, app UX, playable web game',tools:'Claude Design · JavaScript · Rhino 9 · Grasshopper',
@@ -1088,8 +1095,8 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['irbis','pantera','jv-pattern-study','tg-01','tg-3','rt-03','rt-02','rt-01','attractor-systems','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01','rt-01','rt-02','rt-03','attractor-systems'].includes(p.slug)?1:0})}
+const TOP=['irbis','pantera','jv-pattern-study','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;

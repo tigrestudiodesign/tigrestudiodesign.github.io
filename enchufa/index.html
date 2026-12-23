@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ENCHUFA · TIGRE · Henry Ortega</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ENCHUFA: a table game about building shapes by plugging tiles together. A Tigre Studio design exercise, taken all the way to a crowdfunding campaign that was never meant to launch.">
+<meta property="og:type" content="article"><meta property="og:title" content="ENCHUFA · Plug in a shape · Tigre Studio">
+<meta property="og:description" content="A table game you can play on the page, and the campaign it would need. A design exercise that was never launched.">
+<meta property="og:image" content="https://tigrestudio.co/enchufa/img/og.jpg"><meta property="og:url" content="https://tigrestudio.co/enchufa/">
+<link rel="canonical" href="https://tigrestudio.co/enchufa/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../ts/ts-fonts.css"><link rel="stylesheet" href="../system/product-line.css?v=3"><link rel="stylesheet" href="case.css">
+<script>try{var t=localStorage.getItem('tigre-theme');if(!document.documentElement.dataset.theme&&(t==='light'||t==='dark'))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>ENCHUFA</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#play">Play</a><a href="#decisions">Decisions</a><a href="#kit">Kit</a><a href="#campaign">Campaign</a><a href="#numbers">Numbers</a><a href="#verdict">Verdict</a></nav>
+ <button class="tog" id="tog" type="button" aria-label="Paper / Ink, switch light and dark">Paper / Ink</button>
+</header>
+<main id="main">
+<p class="flag"><b>Concept campaign.</b> Nothing here is for sale, and it was never launched. This is a design exercise.</p>
+<section class="phw">
+ <picture><source media="(max-width:1000px)" srcset="img/hero.webp"><img src="img/cover.webp" width="2000" height="1120" fetchpriority="high" alt="Eleven small birch tiles on a table, joined by orange, blue, pink and light blue cords, beside an open box of tiles and a bright orange lid that says ENCHUFA"></picture>
+ <div class="phw-t"><h1>Plug in a shape</h1><p class="tag">ENCHUFA is Spanish for “plug it in”. It's a table game about building shapes the way designers do in Grasshopper, with wooden tiles and cords instead of a screen.</p></div>
+</section>
+<div class="fline"><div class="wrap"><dl class="facts"><div><dt>Role</dt><dd>Concept, product and campaign design</dd></div><div><dt>Method</dt><dd>CAD as code, made with Claude</dd></div><div><dt>Kit</dt><dd>24 tiles, 18 cords, 24 cards</dd></div><div><dt>Status</dt><dd>Digital prototype, not built or played yet</dd></div></dl></div></div>
+<div class="sixty">
+ <div><h3>Who it's for</h3><p>Design students and curious people from 14 up, who learn better with their hands than with a manual.</p></div>
+ <div><h3>The problem</h3><p>Visual programming opens on a wall of icons. When a wire turns red, nobody tells you why.</p></div>
+ <div><h3>The decision</h3><p>Ask what it would take to really launch it, then cut everything that didn't survive the question.</p></div>
+ <div><h3>The result</h3><p>From 60 tiles to 24, and from about <span class="c1"></span> to about <span class="c2"></span> a kit, by my estimate. All 12 challenges still work.</p></div>
+</div>
+
+<section id="play" class="band"><div class="wrap">
+ <div class="sh"><h2>Try the twelve cards</h2><p>Pick a card. The table shows the answer, wired up. <b>Turn the wheels and watch the shape change.</b> Then break it and find the fault.</p></div>
+ <div class="deck pick" id="pick" role="group" aria-label="Challenge cards"></div>
+ <div class="tab">
+  <div class="mat" tabindex="0" role="region" aria-label="Tiles on the table"><svg id="mat" role="img"></svg></div>
+  <div class="out"><div class="cap"><h3 id="ct"></h3><p id="cl"></p></div><svg id="shape" viewBox="0 0 340 280" role="img"></svg><div class="dials" id="dials"></div><p class="say2" id="say" aria-live="polite"></p></div>
+ </div>
+ <div class="deck" style="margin-top:14px"><button type="button" class="go" id="break">Break it</button><button type="button" id="tell">Show me the fault</button><button type="button" id="reset">Put it back</button></div>
+</div></section>
+
+<section id="decisions" class="band"><div class="wrap">
+ <div class="sh"><h2>Seven cuts</h2><p>The first version, <a href="../wired/">called WIRED</a>, looked great and couldn't be sold. The CAD showed that its tray held 18 tiles out of 60. <b>These are the choices that turned it into a product.</b></p></div>
+ <div class="dec"><div><h3>60 tiles became 24</h3><p>I wrote the 12 challenges first and counted. <b>No card needs more than 14 tiles</b>, and every kind of tile earns its place on at least one card.</p><p>The fifth slider is the only spare. It's there for free play.</p></div><div class="tw" tabindex="0" role="region" aria-label="Tiles used by each card"><table class="use" id="use"></table></div></div>
+ <div class="dec"><div><h3>The socket became a hole</h3><p>WIRED had 180 moulded sockets, each hiding a magnet. Now the socket is a hole cut through the top two layers of plywood, and a soft plug grips it.</p><p><b>No magnets, no metal, no sockets to press in.</b> It also drops the strict rules that small, strong magnets bring.</p></div><svg class="sv" viewBox="0 0 640 330" id="sec" role="img" aria-label="Section drawings. Before: a steel plug, moulded socket, magnet and cap in solid maple. Now: one soft plug in a hole through layered plywood."></svg></div>
+ <div class="dec"><div><h3>The hexagon became a plus</h3><p>A hexagon plug nearly slides into a round hole, so WIRED needed a tiny pin to keep it out. A plus doesn't need one.</p><p>I tested all 12 wrong pairs in code. <b>The closest one would have to shrink by 8% to go in.</b> You can read each type by colour, by shape and by touch.</p></div><svg class="sv" viewBox="0 0 640 300" id="four" role="img" aria-label="Four plug shapes: round for numbers, square for points, triangle for curves, plus for surfaces"></svg></div>
+ <div class="dec"><div><h3>The splitter disappeared</h3><p>One number often has to feed two tiles. That needed a special Y cord, until the top of every plug got the same hole as the tiles.</p><p><b>Now plugs stack.</b> It's one part doing two jobs, and it's how the cords pack in the box too.</p></div><img src="img/stack.webp" width="1600" height="1000" loading="lazy" alt="Two orange plugs stacked on one tile, each with its own cord running to a different tile"></div>
+ <div class="dec"><div><h3>The dial became a wheel</h3><p>Six turned and knurled aluminium dials were lovely, and too expensive. The new slider is a wheel cut from the same plywood, trapped between two layers.</p><p>Its edge sticks out 3 mm so your thumb can turn it. <b>The laser cuts the grip for free.</b></p></div><img src="img/slider.webp" width="1600" height="1000" loading="lazy" alt="The slider tile taken apart: a face with a window, a toothed wheel numbered 0 to 11, a middle layer with room for the wheel and a floor with a pin"></div>
+ <div class="dec"><div><h3>The mat went away</h3><p>The old tiles sat 144 mm apart. Seven in a row would be 936 mm long, on a 600 mm mat. Smaller tiles bring the longest answer down to 564 mm.</p><p><b>So the table is the canvas.</b> The mat was cut, and the box got 57% smaller.</p></div><svg class="sv" viewBox="0 0 640 380" id="size" role="img" aria-label="To scale: old box 300 by 300 by 72 mm, new box 219 by 187 by 68 mm, and the longest row of tiles before and after"></svg></div>
+ <div class="dec"><div><h3>WIRED became ENCHUFA</h3><p>WIRED is already a famous magazine, so it was a poor name to put on a box. ENCHUFA says what you do with it, and where its designer comes from.</p><p>It's a working name. <b>A real launch would need a trademark search first.</b></p></div><img src="img/lid.webp" width="1314" height="1122" loading="lazy" alt="The orange box lid: a pale twisted tower, a black wire ending in a square plug, and the name ENCHUFA in heavy black letters"></div>
+</div></section>
+
+<section id="kit" class="band"><div class="wrap">
+ <div class="sh"><h2>Everything fits</h2><p>In the CAD, all 24 tiles, 18 cords and 24 cards sit in one tray with <b>no two parts touching where they shouldn't</b>. The tallest stack ends about 1 mm below the rim.</p></div>
+ <div class="shots">
+  <figure class="fig w12"><img class="tr" src="img/kit.webp" width="1800" height="1125" loading="lazy" alt="The open black box from above: four stacks of tiles, a card deck, and five rows of folded cords in orange, blue, pink and light blue, with the orange lid beside it"><figcaption><b>The full kit.</b> Tiles in four stacks of six. The cords store themselves by plugging into each other. The rulebook lies under the tray.</figcaption></figure>
+  <figure class="fig w12"><img src="img/macro.webp" width="1600" height="1000" loading="lazy" alt="Close view of slider and series tiles with orange cords, showing the striped plywood edges"><figcaption><b>Materials.</b> Birch plywood in three 3 mm layers, printed ink, and soft plastic cords moulded in one shot. The plywood edge is the only decoration.</figcaption></figure>
+ </div>
+ <div class="ver" style="margin-top:clamp(36px,4vw,64px)">
+  <div><h3>Build</h3><p>Draw a card and make the shape. On your own it's a puzzle. With friends, the team with the fewest tiles wins.</p></div>
+  <div><h3>Debug</h3><p>A second set of 12 cards has the same builds, each with one mistake. The shapes stop you from plugging in the wrong <i>type</i>. They can't stop a wrong <i>idea</i>, and that's what this mode teaches.</p></div>
+  <div><h3>Free play</h3><p>No card. Someone turns a wheel, everyone guesses what will happen, and then you check it on screen.</p></div>
+ </div>
+</div></section>
+
+<section id="campaign" class="band camp"><div class="wrap">
+ <div class="sh"><h2>If it launched</h2><p>This is the campaign I'd run. <b>It isn't live and nobody has backed it.</b> The prices and the goal come from the estimate further down.</p></div>
+ <div class="pg">
+  <div class="pg-t"><img src="img/hero.webp" width="2000" height="1120" loading="lazy" alt="ENCHUFA on a table with the box open"><div class="pg-s"><h3>The table game that builds shapes</h3><p>24 wooden tiles. 18 cords that only fit where they belong. No screen, no batteries.</p><dl><div><dt>Goal</dt><dd id="goal"></dd></div><div><dt>Kits needed</dt><dd id="need"></dd></div><div><dt>Length</dt><dd>30 days</dd></div><div><dt>Raised</dt><dd>Not launched</dd></div></dl></div></div>
+  <div class="tiers"><div><b class="p">$9</b><h4>Paper kit</h4><p>Print it, cut it, play tonight. All 24 tiles, 12 challenges and the rules.</p></div><div><b class="p">$79</b><h4>ENCHUFA</h4><p>The full wooden kit, with US shipping included. This is the one to choose.</p></div><div><b class="p">$360</b><h4>Classroom</h4><p>Five kits for up to 20 students, plus a lesson plan. $72 a kit.</p></div></div>
+ </div>
+ <div class="film" id="film"><h3>The 60 second film</h3></div>
+ <div class="cal"><h3>Before day one</h3><div><h4>1. Paper</h4><p>Ten games with a printed kit. If nobody asks to play again, stop here.</p></div><div><h4>2. Wood</h4><p>One laser-cut set. Do the plugs grip, and do they still grip after 500 goes?</p></div><div><h4>3. People</h4><p>A waiting list, short clips and two schools. Aim for 1,000 emails before launch.</p></div><div><h4>4. Launch</h4><p>Three factory quotes in hand, a video of real hands, and 30 days.</p></div></div>
+</div></section>
+
+<section id="numbers" class="band"><div class="wrap">
+ <div class="sh"><h2>Would it pay?</h2><p>Both versions, priced with the same rates for 1,000 kits. <b>These are my planning estimates, not factory quotes.</b> They're good for comparing two designs, not for signing a contract.</p></div>
+ <div id="bars"></div>
+ <div class="calc"><div><h3>Move the numbers</h3><div class="dial"><label for="pr">Price</label><input type="range" id="pr" min="39" max="149" step="5" value="79"><output id="pro"></output></div><div class="dial"><label for="kn">Kits</label><input type="range" id="kn" min="100" max="2000" step="50" value="600"><output id="kno"></output></div><p class="note" id="be" style="margin-top:14px;font-size:17px"></p><p class="note" style="margin-top:14px">Fees are 5% for Kickstarter, plus 3% and $0.30 a pledge for payments. The unit cost stays fixed here, but a small run would really cost more.</p></div><div><table class="sumt" id="st"></table></div></div>
+</div></section>
+
+<section id="verdict" class="band"><div class="wrap">
+ <div class="sh"><h2>Would I launch it?</h2><p><b>Not yet.</b> The numbers work for selling direct and fail in shops. A common rule sets the shop price at five times the landed cost. That would be about <span id="five"></span>, and nobody would pay it.</p></div>
+ <div class="ver"><div><h3>What worked</h3><ul><li>Writing the challenges before the parts</li><li>Asking one part to do two jobs</li><li>Letting the CAD say no</li></ul></div><div><h3>What I still don't know</h3><ul><li>If it's fun. Nobody has played it yet</li><li>If a soft plug grips plywood after hundreds of uses</li><li>If it could suit ages under 14. That takes lab tests</li></ul></div><div><h3>What's already out there</h3><p>Turing Tumble, a marble game about computer logic, raised $404,071 from 4,198 backers. SudoHopper3D already teaches Grasshopper with 126 cards, and its PDF is free. ENCHUFA has to win with your hands.</p></div></div>
+ <p class="src">How it was made: I directed the concept and Claude wrote the CAD, the checks and this page. A real campaign would have to say so, because Kickstarter asks creators to disclose AI use. It also requires a working prototype and doesn't allow photorealistic renders, so these pictures could not be used there.<br><br>Sources: <a href="https://help.kickstarter.com/en-us/articles/16236428-what-are-the-rules-for-hardware-and-product-design-projects">Kickstarter hardware rules</a> · <a href="https://updates.kickstarter.com/introducing-our-new-ai-policy/">Kickstarter AI policy</a> · <a href="https://www.tcf.team/blog/kickstarter-fees">Fees, Nov 2026</a> · <a href="https://www.thingelstad.com/2017/07/02/big-congratulations-to.html">Turing Tumble total</a> · <a href="https://digitalengineering247.com/article/mcneel-miamis-sudohopper-3d-card-game-list-year">SudoHopper3D</a> · <a href="https://brandonthegamedev.com/how-to-price-your-board-game/">The five times rule</a><br><br>Independent design exercise. Not connected to Kickstarter or to Robert McNeel &amp; Associates. Grasshopper and Rhino are their trademarks.</p>
+</div></section>
+</main>
+<div class="spectrum"></div>
+<footer><div class="wrap"><span>ENCHUFA · Design by Henry Ortega, Tigre Studio, 2026</span><span>Every product image is rendered from the CAD model</span><a href="../#/work">All work</a></div></footer>
+<script type="module" src="case.js"></script>
+<script src="/tl/layer.js?v=26" defer></script>
+</body>
+</html>
