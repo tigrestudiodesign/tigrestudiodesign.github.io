@@ -62,6 +62,72 @@ html[data-theme=light] .ohnx-l b.mono{color:#C2410C}
 html[data-theme=light] .fxw{border-color:#D8D1C4}
 html[data-theme=light] .fxm-in{background:#D8D1C4;border-top-color:#D8D1C4}
 </style>
+<style id="ohm-case">
+/* Case in 60 seconds + what this proves + make plan (added; built from facts already on this page) */
+.c60{padding:56px 0 8px}
+.c60-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid #fff;padding-bottom:12px;margin-bottom:20px}
+.c60-h h2{font-size:clamp(28px,3.2vw,44px);line-height:.95;margin:0}
+.c60-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2a2a2e;border:1px solid #2a2a2e}
+.c60-g>div{background:#111113;padding:18px 20px 20px;min-width:0}
+.c60-g .mono,.fit-l .mono,.mk .mk-k{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin:0 0 8px}
+.c60-g p{margin:0;font:500 15px/1.45 Inter,Arial,sans-serif;color:#e4e2de}
+.c60-g p small{display:block;margin-top:6px;font:400 11px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.c60-g .res{background:#16120f;box-shadow:inset 0 3px 0 var(--hot)}
+.fit{margin-top:20px;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px 32px;border:1px solid #2a2a2e;padding:20px 22px}
+.fit h3{font-size:clamp(20px,1.8vw,26px);line-height:1;margin:6px 0 0}
+.fit-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.fit-l li{font:400 14.5px/1.45 Inter,Arial,sans-serif;color:#c9c7c3;min-width:0}
+.fit-l li strong{color:var(--paper);font-weight:700}
+.fit-l .mono{display:inline;margin:0 8px 0 0;font-size:10.5px}
+.mk{margin-top:44px;border-top:1px solid #2a2a2e;padding-top:28px}
+.mk h3{font-size:clamp(22px,2vw,30px);line-height:1;margin:0 0 6px}
+.mk .mk-sub{margin:0 0 16px;font:400 15px/1.5 Inter,Arial,sans-serif;color:#cfcfd4;max-width:820px}
+.mk-ord{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:#2a2a2e;border:1px solid #2a2a2e;counter-reset:mk}
+.mk-ord li{background:#111113;padding:12px 10px 14px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#e4e2de;min-width:0;counter-increment:mk}
+.mk-ord li::before{content:counter(mk,decimal-leading-zero);display:block;font:700 18px/1 var(--mono);color:var(--hot);margin-bottom:6px}
+.mk-ord li em{display:block;margin-top:4px;font:400 10.5px/1.3 var(--mono);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.mk-tol{width:100%;border-collapse:collapse;font:400 14px/1.4 Inter,Arial,sans-serif;color:#cfcfd4;margin-bottom:8px}
+.mk-tol th,.mk-tol td{border-bottom:1px solid #2a2a2e;padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.mk-tol thead th{font:500 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mk-tol tbody th{color:var(--paper);font-weight:700}
+.mk-tg{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.12em;color:var(--hot);border:1px solid currentColor;padding:2px 4px;margin-right:6px;vertical-align:1px}
+.mk-ph{display:none}
+.mk-note{margin:6px 0 36px;font:400 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.mk-test{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2a2a2e;border:1px solid #2a2a2e}
+.mk-test li{background:#111113;padding:16px 18px;font:400 14px/1.45 Inter,Arial,sans-serif;color:#c9c7c3;min-width:0}
+.mk-test li strong{display:block;color:var(--paper);font-weight:700;margin-bottom:4px}
+.mk-test li .mono{display:block;margin-top:8px;font-size:10.5px;color:var(--mute)}
+.mk-test li b.mk-pass{color:var(--hot);font-weight:600}
+.mk-hon{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2a2a2e;border:1px solid #2a2a2e}
+.mk-hon>div{background:#111113;padding:14px 18px;font:400 14px/1.45 Inter,Arial,sans-serif;color:#c9c7c3}
+.mk-hon>div:last-child{box-shadow:inset 0 3px 0 var(--hot)}
+@media (max-width:1100px){.mk-ord{grid-template-columns:repeat(3,minmax(0,1fr))}.c60-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.c60{padding:40px 0 0}.c60-g{grid-template-columns:minmax(0,1fr)}.c60-g>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:14px 16px}.c60-g .mono{margin:2px 0 0}.c60-g p{font-size:14.5px}
+.fit{grid-template-columns:minmax(0,1fr);padding:16px}.fit-l{grid-template-columns:minmax(0,1fr)}
+.mk-ord{grid-template-columns:repeat(3,minmax(0,1fr))}.mk-ord li{padding:10px 8px 12px;font-size:12.5px}.mk-ord li em{display:none}
+.mk-tol{display:none}.mk-ph{display:block;border:1px solid #2a2a2e;margin-bottom:6px}
+.mk-ph details{border-top:1px solid #2a2a2e}.mk-ph details:first-child{border-top:0}
+.mk-ph summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font:700 14px/1.3 Inter,Arial,sans-serif;color:var(--paper)}
+.mk-ph summary::-webkit-details-marker{display:none}
+.mk-ph summary span{font:400 11px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--hot);text-align:right}
+.mk-ph details[open] summary{background:#141417}
+.mk-ph dl{margin:0;padding:6px 14px 12px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 10px;font:400 13.5px/1.4 Inter,Arial,sans-serif;color:#cfcfd4}
+.mk-ph dt{font:500 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mk-ph dd{margin:0}
+.mk-test{grid-template-columns:minmax(0,1fr)}.mk-test li{padding:10px 14px}.mk-test li .mono,.mk-test .mk-d,.mk .mk-sub,.c60-h>.mono{display:none}.mk{margin-top:32px;padding-top:22px}.mk-ord{margin-bottom:28px}.mk-note{margin-bottom:28px}.fit-l li{font-size:14px}.mk-hon>div:first-child{display:none}.c60-g>div{padding:12px 14px}.fit{margin-top:14px}.mk-hon{grid-template-columns:minmax(0,1fr)}}
+html[data-theme=light] .c60-h{border-bottom-color:#0B0B0C}
+html[data-theme=light] .c60-g,html[data-theme=light] .mk-ord,html[data-theme=light] .mk-test,html[data-theme=light] .mk-hon{background:#D8D1C4;border-color:#D8D1C4}
+html[data-theme=light] .c60-g>div,html[data-theme=light] .mk-ord li,html[data-theme=light] .mk-test li,html[data-theme=light] .mk-hon>div{background:#EAE5DB}
+html[data-theme=light] .c60-g .res{background:#F2E4D6}
+html[data-theme=light] .c60-g p,html[data-theme=light] .mk-ord li{color:#0B0B0C}
+html[data-theme=light] .c60-g p small,html[data-theme=light] .mk-ord li em,html[data-theme=light] .mk-note,html[data-theme=light] .mk-tol thead th,html[data-theme=light] .mk-test li .mono,html[data-theme=light] .mk-ph dt{color:#4F4B45}
+html[data-theme=light] .c60-g .mono,html[data-theme=light] .fit-l .mono,html[data-theme=light] .mk .mk-k,html[data-theme=light] .mk-ord li::before,html[data-theme=light] .mk-tg,html[data-theme=light] .mk-test li b.mk-pass,html[data-theme=light] .mk-ph summary span{color:#C2410C}
+html[data-theme=light] .fit,html[data-theme=light] .mk,html[data-theme=light] .mk-ph,html[data-theme=light] .mk-ph details,html[data-theme=light] .mk-tol th,html[data-theme=light] .mk-tol td{border-color:#D8D1C4}
+html[data-theme=light] .fit{background:#EAE5DB}
+html[data-theme=light] .fit-l li,html[data-theme=light] .mk-test li,html[data-theme=light] .mk-hon>div,html[data-theme=light] .mk .mk-sub,html[data-theme=light] .mk-tol,html[data-theme=light] .mk-ph dl{color:#2B2B2E}
+html[data-theme=light] .fit-l li strong,html[data-theme=light] .mk-test li strong,html[data-theme=light] .mk-tol tbody th,html[data-theme=light] .mk-ph summary{color:#0B0B0C}
+html[data-theme=light] .mk-ph details[open] summary{background:#E0D9CC}
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="OHM-01 sections"><div class="wrap">
@@ -109,6 +175,25 @@ html[data-theme=light] .fxm-in{background:#D8D1C4;border-top-color:#D8D1C4}
  </div>
  <details class="fx-d fxw fxp"><summary><span class="fx-t">SEE THE PAIR</span><span class="fx-s">Vizcom studio render pass on the Blender model · PUNCH</span><i aria-hidden="true">+</i></summary><div class="hero-img"><img src="img/vz_pair_punch.webp" width="2400" height="1340" alt="Vizcom studio render of the Blender model: a left and right pair of OHM-01 high-tops in PUNCH: orange quilted ripstop puffer uppers, violet soft-touch heel counters printed with OHM and lululemon, speckled perforated cream midsoles with yellow showing through."></div></details>
 </div></header>
+
+<section class="c60" id="case" aria-label="The case in 60 seconds"><div class="wrap">
+ <div class="c60-h"><h2>THE CASE IN 60 SECONDS</h2><span class="mono">Self-initiated, unofficial concept · 13 rounds</span></div>
+ <div class="c60-g">
+  <div><span class="mono">Who</span><p>A woman who walks to a 7 am studio class in the cold. She owns a great puffer; nothing on her feet feels like it.<small>Design persona, not consumer data</small></p></div>
+  <div><span class="mono">Problem</span><p>Too cold for a trainer, too short a trip for a winter boot, and always on and off at a studio door.</p></div>
+  <div><span class="mono">Decision</span><p>A puffer high-top: quilted upper with fleece inside, a 32 cm step-in collar with a bungee, a heel dial that warms the footbed, 4.2 mm parametric lugs.</p></div>
+  <div class="res"><span class="mono">Result</span><p>A coded parametric model, Cycles renders, 7 colourways, CMF specs, material maps and a construction plan.<small>No factory, no samples: nothing is tested yet</small></p></div>
+ </div>
+ <div class="fit">
+  <div><span class="mono" style="color:var(--hot)">For a consumer-product team</span><h3>WHAT THIS PROVES</h3></div>
+  <ul class="fit-l">
+   <li><span class="mono">01</span><strong>Insight to feature.</strong> Three moments in her day, each answered by one part of the shoe.</li>
+   <li><span class="mono">02</span><strong>A CMF system, not one render.</strong> One pair, 7 colourways, 10 base finishes plus 14 new ones, each with a reason.</li>
+   <li><span class="mono">03</span><strong>Parametric form I can debug.</strong> 393 graded holes and rule-based lugs, fixed in the geometry, not the render.</li>
+   <li><span class="mono">04</span><strong>Ready for development.</strong> Part list, process per part, assembly order, tolerance targets and what I'd test first (<a href="#make" style="color:inherit">below</a>).</li>
+  </ul>
+ </div>
+</div></section>
 
 
 
@@ -246,6 +331,60 @@ html[data-theme=light] .fxm-in{background:#D8D1C4;border-top-color:#D8D1C4}
   <tr><th scope="row">Dial</th><td>Anodised aluminium cap</td><td>CNC, knurled, anodised</td><td>TBD: an existing dial-closure system with a custom cap, or a simpler heel strap</td></tr>
   <tr><th scope="row">Trims</th><td>Braided bungee, nylon cord lock, woven webbing</td><td>Off the shelf, colour-matched</td><td>Lowest-risk parts; good place to carry colourway accents</td></tr>
  </tbody></table></div></details>
+ <div class="mk" id="make">
+  <span class="mk-k">Make plan · first pass</span><h3>ASSEMBLY ORDER</h3>
+  <p class="mk-sub">The order I'd hand a development team, from roll goods to the box. It follows the four stations above.</p>
+  <ol class="mk-ord">
+   <li>Decorate roll goods<em>R11 finishes, before cutting</em></li>
+   <li>Cut + quilt baffles<em>Ripstop, fill, fleece</em></li>
+   <li>Line + close collar<em>Thread the cinch channel</em></li>
+   <li>Mould the sole parts<em>Midsole, core, outsole</em></li>
+   <li>Bond bottom unit<em>One part before lasting</em></li>
+   <li>Load the counter<em>Heater layer, cell, controller</em></li>
+   <li>Last + cement<em>Upper onto bottom unit</em></li>
+   <li>Counter + toe cap<em>Bonded and stitched</em></li>
+   <li>Dial, bungee, QC<em>Pull loop, heat check, pack</em></li>
+  </ol>
+
+  <span class="mk-k">Tolerances · labelled TARGET</span><h3>KEY DIMENSIONS AND TARGETS</h3>
+  <p class="mk-sub">Dimensions come from the coded model. Tolerances are my starting targets for a first development round, to confirm with the factory.</p>
+  <table class="mk-tol"><caption class="sr">OHM-01 key dimensions and tolerance targets</caption>
+   <thead><tr><th scope="col">Part</th><th scope="col">From the model</th><th scope="col">Target</th><th scope="col">Split line / draft</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Midsole · EVA</th><td>393 holes, radius 0.6–2.0 mm; 0.7 mm min wall between holes</td><td><span class="mk-tg">TARGET</span>hole radius ±0.15 mm; wall ≥0.6 mm after shrink; 52 ±3 Asker C</td><td>Parting line on the colour line to the core; hole pins 1° draft</td></tr>
+    <tr><th scope="row">Core · TPU</th><td>Insert under the midsole, one tool</td><td><span class="mk-tg">TARGET</span>pocket fit 0 to +0.3 mm</td><td>Colour or glow additive changes per colourway, not the tool</td></tr>
+    <tr><th scope="row">Outsole · rubber</th><td>Lugs 4.2 mm (2.8 mm under the arch), 11.2 mm pitch, 14% taper</td><td><span class="mk-tg">TARGET</span>lug height ±0.3 mm; 60 ±3 Shore A</td><td>The 14% lug taper doubles as release draft; parting line at the sidewall</td></tr>
+    <tr><th scope="row">Heel counter · TPU</th><td>Houses dial, cell, controller; USB-C behind the pull loop</td><td><span class="mk-tg">TARGET</span>wall 2.0 ±0.15 mm; dial bore +0.05/0 mm; splash-proof seal (IPX4)</td><td>≥3° draft on the soft-touch textured faces</td></tr>
+    <tr><th scope="row">Dial cap · aluminium</th><td>Knurled, anodised</td><td><span class="mk-tg">TARGET</span>bore ±0.05 mm; anodise 10–15 µm</td><td>CNC; no draft needed</td></tr>
+    <tr><th scope="row">Upper</th><td>32 cm collar opening; quilted baffles</td><td><span class="mk-tg">TARGET</span>collar ±5 mm; baffle lines left to right ±1.5 mm</td><td>Decoration placed on the roll, before quilting</td></tr>
+    <tr><th scope="row">Heated footbed</th><td>32 °C target, capped at 40 °C</td><td><span class="mk-tg">TARGET</span>±2 °C at the toe thermistor</td><td>Fleece always between skin and heater</td></tr>
+   </tbody>
+  </table>
+  <div class="mk-ph">
+   <details><summary>Midsole · EVA <span>hole r ±0.15 mm</span></summary><dl><dt>Model</dt><dd>393 holes, radius 0.6–2.0 mm; 0.7 mm min wall</dd><dt>Target</dt><dd>TARGET: hole radius ±0.15 mm; wall ≥0.6 mm after shrink; 52 ±3 Asker C</dd><dt>Split</dt><dd>Parting line on the colour line; hole pins 1° draft</dd></dl></details>
+   <details><summary>Core · TPU <span>fit 0/+0.3 mm</span></summary><dl><dt>Model</dt><dd>Insert under the midsole, one tool</dd><dt>Target</dt><dd>TARGET: pocket fit 0 to +0.3 mm</dd><dt>Split</dt><dd>Colour or glow changes per colourway, not the tool</dd></dl></details>
+   <details><summary>Outsole · rubber <span>lugs ±0.3 mm</span></summary><dl><dt>Model</dt><dd>Lugs 4.2 mm (2.8 under the arch), 11.2 mm pitch, 14% taper</dd><dt>Target</dt><dd>TARGET: lug height ±0.3 mm; 60 ±3 Shore A</dd><dt>Split</dt><dd>Lug taper doubles as draft; parting line at the sidewall</dd></dl></details>
+   <details><summary>Heel counter · TPU <span>wall 2.0 ±0.15</span></summary><dl><dt>Model</dt><dd>Houses dial, cell, controller; USB-C behind the pull loop</dd><dt>Target</dt><dd>TARGET: wall 2.0 ±0.15 mm; dial bore +0.05/0 mm; splash-proof (IPX4)</dd><dt>Split</dt><dd>≥3° draft on textured faces</dd></dl></details>
+   <details><summary>Dial cap · aluminium <span>bore ±0.05 mm</span></summary><dl><dt>Model</dt><dd>Knurled, anodised</dd><dt>Target</dt><dd>TARGET: bore ±0.05 mm; anodise 10–15 µm</dd><dt>Split</dt><dd>CNC; no draft needed</dd></dl></details>
+   <details><summary>Upper <span>collar ±5 mm</span></summary><dl><dt>Model</dt><dd>32 cm collar opening; quilted baffles</dd><dt>Target</dt><dd>TARGET: collar ±5 mm; baffle lines left to right ±1.5 mm</dd><dt>Split</dt><dd>Decoration placed on the roll, before quilting</dd></dl></details>
+   <details><summary>Heated footbed <span>32 ±2 °C</span></summary><dl><dt>Model</dt><dd>32 °C target, capped at 40 °C</dd><dt>Target</dt><dd>TARGET: ±2 °C at the toe thermistor</dd><dt>Split</dt><dd>Fleece always between skin and heater</dd></dl></details>
+  </div>
+  <p class="mk-note">Targets are proposals, not measured values. Hardness, wall and seal numbers are starting points I'd expect a factory to adjust.</p>
+
+  <span class="mk-k">Planned · none of this has been run</span><h3>WHAT I WOULD TEST FIRST</h3>
+  <ol class="mk-test">
+   <li><strong>01 · Step-in</strong><span class="mk-d">On without hands through the 32 cm collar, damp hands, bag on one shoulder.</span> <b class="mk-pass">Pass: on in ≤5 s, heel does not fold.</b><span class="mono">Why first: the whole idea rests on it</span></li>
+   <li><strong>02 · Heat safety</strong><span class="mk-d">Footbed temperature on each dial level, worn and still.</span> <b class="mk-pass">Pass: 32 °C on level 1, never over 40 °C, off after 10 min still, boost drops after 30 min.</b><span class="mono">Also checks the ~5 h runtime target</span></li>
+   <li><strong>03 · Bond on clear + gum</strong><span class="mk-d">Peel test of the cemented bottom unit on the two hardest outsoles.</span> <b class="mk-pass">Pass: TARGET peel ≥3.0 N/mm.</b><span class="mono">Clear and gum bond worst</span></li>
+   <li><strong>04 · UV yellowing</strong><span class="mk-d">Clear rubber and gum after a xenon-arc exposure.</span> <b class="mk-pass">Pass: TARGET colour shift ΔE ≤3.</b><span class="mono">Decides if clear soles ship</span></li>
+   <li><strong>05 · Wicking</strong><span class="mk-d">Microfleece lining and sockliner after a sweaty class.</span> <b class="mk-pass">Pass: TARGET dry to the touch within 60 min.</b><span class="mono">She puts them back on after class</span></li>
+   <li><strong>06 · Fill weight</strong><span class="mk-d">Two or three fill weights, warmth against bulk at the flex line.</span> <b class="mk-pass">Pass: no bunching at the flex grooves after repeated flexing.</b><span class="mono">Open question from the part list</span></li>
+  </ol>
+  <div class="mk-hon">
+   <div><span class="mk-k">What exists</span>A coded Python SDF model, Blender Cycles renders, 13 design rounds, 7 colourways, CMF specs, material maps, this construction plan and a 2-page PDF.</div>
+   <div><span class="mk-k">What does not, yet</span>No factory, no samples, no physical prototype or heater circuit, no consumer data. Every TARGET above is untested.</div>
+  </div>
+ </div>
 </div></section>
 
 
