@@ -1,6 +1,8 @@
 """TG-3 gripper · renders from the CAD solids (Dec 22 2026). Tigre Studio.
 Reads parts.json and the per-part STLs exported in assembled position (mm, +Z to the wrist, fingertips at -Z).
-usage: python3.11 tools/tg3_cad_render.py <out_dir_of_cad> <product|exploded|macro|hero|wrist> <out.png> [W H spp]   env CLAY=1
+usage: python3.11 tools/tg3_cad_render.py <out_dir_of_cad> <product|exploded|macro|hero|wrist|og> <out.png> [W H spp]   env CLAY=1
+og: the share card (tg-3/img/og.jpg): the CAD gripper on its Ø38 test bar against a dark ink wall, no robot mesh.
+env SUBD=1 rounds the robot forearm's decimated web mesh with one subdivision level (hero / wrist).
 hero / wrist: the CAD gripper on the Asimov 1 left forearm (tg-3/data/asimov.glb, env ROBOT=path), wrist flange bottom at CAD z = +4 mm
 (the plate top: the split adapter clamps the Ø38 wrist from z 4 to 21). Parts split from the CAD STL by tools/tg3_split_stl.py.
 """
@@ -53,7 +55,7 @@ for p in json.load(open(os.path.join(SRC, 'parts.json')))['parts']:
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bm.to_mesh(me); bm.free()
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(28)); me.materials.clear(); me.materials.append(M[p['role']])
     o.matrix_world = ROT @ Matrix.Translation(off(p['body'], p['min'], p['max'])*MM) @ Matrix.Scale(MM, 4); objs.append(o)
-ON_ROBOT = SHOT in ('hero', 'wrist')
+ON_ROBOT = SHOT in ('hero', 'wrist') and os.environ.get('NOROBOT') != '1'   # NOROBOT=1: the CAD gripper on its smooth Ø38 test bar instead of the decimated robot mesh
 # the robot's own covers and frame are painted plastic: matte, so the decimated web mesh's small dents don't catch hot highlights
 M_RC = mat('robot cover', '#E08A2E', .62, spec=.25); M_RF = mat('robot frame', '#303136', .55, spec=.35)
 if ON_ROBOT:   # the robot's own left forearm (elbow link + wrist link), moved into the gripper's frame
@@ -70,6 +72,7 @@ if ON_ROBOT:   # the robot's own left forearm (elbow link + wrist link), moved i
         mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = T @ mw
         bpy.context.view_layer.objects.active = o; o.select_set(True)
         for pg in o.data.polygons: pg.use_smooth = True
+        if os.environ.get('SUBD') == '1': sd = o.modifiers.new('sd', 'SUBSURF'); sd.levels = sd.render_levels = 1
         wn = o.modifiers.new('wn', 'WEIGHTED_NORMAL'); wn.keep_sharp = True; wn.weight = 50   # smooth its facets, keep its edges
         o.data.materials.clear(); o.data.materials.append(M['graphite'] if CLAY else {'dark': M['black'], 'cover': M_RC}.get(o.name.split('__')[-1].split('.')[0], M_RF))
         objs.append(o)
@@ -83,7 +86,7 @@ prod = bpy.data.collections.new('product')
 for o in objs: prod.objects.link(o)
 # backdrop: one wall, amber, falling off to the corners
 bpy.ops.mesh.primitive_plane_add(size=6, location=(0, .55, 0), rotation=(math.radians(90), 0, 0)); wl = bpy.context.object
-wm = mat('wall', '#C9691B' if not CLAY else '#8E8B86', .95, spec=.05); wl.data.materials.append(wm)
+wm = mat('wall', ('#2A2A2E' if SHOT == 'og' else '#C9691B') if not CLAY else '#8E8B86', .95, spec=.05); wl.data.materials.append(wm)
 w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = lin('#C9A98A' if not CLAY else '#BBBBBB'); bg.inputs[1].default_value = .22; sc.world = w
 def soft(loc, look, sx, sy, p, col='#FFFFFF', only=False, spread=180):
     l = bpy.data.lights.new('l', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]; l.spread = math.radians(spread)
@@ -103,6 +106,7 @@ def aim(loc, look, lens, f=None):
 if SHOT == 'product': aim(Vector((-.29, -.55, .02)), (.004, 0, -.056), 84, 16)
 if SHOT == 'macro': aim(Vector((-.13, -.21, -.055)), (.002, 0, -.088), 85, 14)
 if SHOT == 'hero': aim(Vector((.36, -.60, .045)), (.001, 0, -.057), 96, 7)
+if SHOT == 'og': aim(Vector((-.30, -.50, .04)), (.004, 0, -.061), 68, 11)
 if SHOT == 'wrist': aim(Vector((-.15, -.26, .030)), (.002, 0, -.007), 90, 4)
 if EX: aim(c+Vector((-.16, -.86, .30)), c, 84)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
