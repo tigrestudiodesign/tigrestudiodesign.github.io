@@ -437,6 +437,8 @@ function setCW(k){const c=CW[k];['cover','frame','accent','dark'].forEach(r=>M[r
 setCW('graphite');
 const F32=g=>{for(const k of ['position','normal']){const a=g.getAttribute(k);if(!a||a.array instanceof Float32Array&&!a.isInterleavedBufferAttribute)continue;const n=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){n[i*3]=a.getX(i);n[i*3+1]=a.getY(i);n[i*3+2]=a.getZ(i)}g.setAttribute(k,new THREE.BufferAttribute(n,3))}return g};   // quantized glTF (KHR_mesh_quantization): back to float before baking transforms, or Int16 clamps at ±1 m
 const ld=new GLTFLoader();const get=u=>new Promise((r,j)=>ld.load(u,r,undefined,j));
+/* the 2.4 MB of models start downloading when the viewer is near the screen */
+await new Promise(ok=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();ok()}},{rootMargin:'500px'});o.observe(D.getElementById('sim'))});
 const [J,robot,grip]=await Promise.all([fetch('data/joints.json').then(r=>r.json()),get('data/asimov.glb'),get('data/tg3.glb')]);
 D.getElementById('load').remove();
 const links={};const L=n=>links[n]||(links[n]=new THREE.Group());
