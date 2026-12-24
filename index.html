@@ -1136,8 +1136,8 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['irbis','pantera','trama','jv-pattern-study','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-evo','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','trama','jv-pattern-study','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems','soft-evo'].includes(p.slug)?1:0})}
+const TOP=['irbis','pantera','jv-pattern-study','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-evo','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','trama','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems','soft-evo'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;
@@ -1272,7 +1272,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
 const PAL=['#FF3D00','#2D7BEF','#FCA000','#81176C','#E92100','#58BFE6','#0138F8','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8','#FF8A00','#7BD34A','#F5D000'];
 const toolsOf=p=>{const out=new Set();(p.tools||'').split('·').map(x=>x.trim()).forEach(t=>{for(const [n,re] of CANON)if(re.test(t))out.add(n)});return [...out]};
-const TOPN=['irbis','pantera','trama','jv-pattern-study','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','texture-lab','cabina-01'];/* phones: the selected work only, so every name can be read */
+const TOPN=['irbis','pantera','jv-pattern-study','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','texture-lab','cabina-01'];/* phones: the selected work only, so every name can be read */
 const projects=(innerWidth<760?P.filter(p=>TOPN.includes(p.slug)):P).map((p,i)=>({kind:'p',i,slug:p.slug,t:(p.t||'').toUpperCase(),d:p.d||'',disc:(p.d||'').split('·')[0].trim(),img:p.img,role:p.role||'',sub:p.sub||'',tools:toolsOf(p),x:0,y:0,vx:0,vy:0,w:0,h:44,pulse:0}));
 const cnt={};projects.forEach(p=>p.tools.forEach(t=>cnt[t]=(cnt[t]||0)+1));
 const tools=CANON.map(c=>c[0]).filter(n=>cnt[n]).map((n,k)=>({kind:'t',name:n,n:cnt[n],col:PAL[k%PAL.length],x:0,y:0,vx:0,vy:0,w:0,h:30,pulse:0}));
