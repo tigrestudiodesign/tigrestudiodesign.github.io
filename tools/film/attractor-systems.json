@@ -1,0 +1,159 @@
+{
+ "project": "attractor-systems",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN CONCEPT · RENDERED FROM THE S-01 CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · S-01",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CONSUMER ELECTRONICS · ATTRACTOR SYSTEMS · CMF",
+   "head": "S-01 SPEAKER",
+   "sub": "342 HOLES · 3 DRILL SIZES · 14 PARTS",
+   "line": "S zero one. A desk speaker whose grille is drawn by one rule.",
+   "cap": "S-01. A desk speaker whose grille is drawn by one rule."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "right",
+   "img": "attractor-systems/img/s01_hero_l.webp",
+   "move": "in",
+   "head": "MUSIC WITHIN REACH",
+   "sub": "A TARGET USER, NOT A TESTED ONE",
+   "bullets": [
+    "Someone who works at a laptop",
+    "A small Bluetooth speaker beside it",
+    "Turned up and down by hand"
+   ],
+   "line": "It is for someone who works at a laptop and wants music within reach, turned up and down by hand."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "ONE GRILLE, THREE JOBS.",
+   "hot_last": true,
+   "sub": "OPEN OVER THE CONE · SOLID AT THE KNOB · DRY AT THE BATTERY",
+   "line": "A desk speaker faces up. The cone needs air, the finger needs a solid spot, and a spill must stay off the battery."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "attractor-systems/img/s01_detail.webp",
+   "move": "in",
+   "head": "DISTANCE SETS EVERY HOLE",
+   "sub": "TWO ATTRACTORS · THE DRIVER AND THE KNOB",
+   "bullets": [
+    "342 holes, each sized by its distance",
+    "Snapped to 1.0, 1.8 and 2.6 mm drills",
+    "A solid 38 mm pad round the knob"
+   ],
+   "line": "Each of three hundred and forty-two holes is sized by its distance to the driver and the knob, then snapped to three drill sizes.",
+   "cap": "Each of 342 holes is sized by its distance to the driver and the knob, then snapped to three drill sizes."
+  },
+  {
+   "label": "04 · ONE RULE",
+   "theme": "dark",
+   "layout": "right",
+   "img": [
+    "attractor-systems/img/halftone.webp",
+    "attractor-systems/img/roof_aerial.webp"
+   ],
+   "caps": [
+    "3 MM ALUMINIUM PANELS",
+    "PAVILION ROOF AND COLUMNS"
+   ],
+   "head": "ONE RULE, TWO SCALES",
+   "sub": "THE SAME GRASSHOPPER DEFINITION",
+   "bullets": [
+    "Panels: hole size from distance",
+    "Pavilion: openings and columns too",
+    "Move the attractor, the pattern answers"
+   ],
+   "line": "The same rule perforates two aluminium panels and opens a pavilion roof."
+  },
+  {
+   "label": "05 · 14 PARTS",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/s01fr2/x_*.png",
+   "head": "14 PARTS, ONE AXIS",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD MODEL",
+   "line": "Fourteen parts in a hundred and twenty millimetre drum, fitted around a driver, boards and a battery you can buy.",
+   "cap": "Fourteen parts in a 120 mm drum, fitted around a driver, boards and a battery you can buy.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "attractor-systems/img/s01_explode.webp",
+   "move": "in",
+   "head": "MOULD, PUNCH, TURN",
+   "sub": "SIX ASSEMBLY STEPS · NO SPECIAL TOOLS",
+   "bullets": [
+    "Housing, tray, baffle: moulded PC/ABS, V-0",
+    "Grille: laser cut now, punched at volume",
+    "Knob: turned 6061, bead-blast, anodised"
+   ],
+   "line": "Moulded plastics, a grille laser cut now and punched at volume, and a turned aluminium knob."
+  },
+  {
+   "label": "07 · COST",
+   "theme": "dark",
+   "layout": "type",
+   "head": "ABOUT $29 A UNIT AT 5,000.",
+   "hot_last": true,
+   "sub": "ESTIMATE, NOT A QUOTE · ABOUT $315 FOR ONE PROTOTYPE · PLUS MOULDS",
+   "line": "An estimate: about twenty-nine dollars a unit at five thousand, plus the moulds. No supplier has been asked.",
+   "cap": "An estimate: about $29 a unit at 5,000, plus the moulds. No supplier has been asked."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/s01film/cw2.png",
+   "move": "in",
+   "head": "ONE DRUM, TWO COLOURS",
+   "sub": "SAME CAMERA · ONLY THE DRUM CHANGES",
+   "bullets": [
+    "The colour lives in the drum",
+    "Natural aluminium where you touch or listen",
+    "Black inside, so the holes read dark"
+   ],
+   "line": "The colour lives in the drum. What you touch is natural aluminium, and the inside is black, so the holes read dark."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "attractor-systems/img/s01_ink_l.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "A CAD MODEL · TESTS PLANNED, NOT RUN",
+   "bullets": [
+    "No sound, spill or charge test run",
+    "Bass falls away below about 230 Hz (estimate)",
+    "First test: 200 ml of water on the grille"
+   ],
+   "line": "Nothing is built or tested yet. The first test: two hundred millilitres of water on the grille. None may reach the tray.",
+   "cap": "Nothing is built or tested yet. The first test: 200 ml of water on the grille. None may reach the tray."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "S-01",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "S zero one. A design concept, not built yet.",
+   "cap": "S-01. A design concept, not built yet."
+  }
+ ]
+}

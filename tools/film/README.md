@@ -55,3 +55,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   The speaker opens on the page's exploded-view axes while it rises so the hatch latches clear the floor; camera eases from the hero view back to the
   exploded view, framed so the product stays clear of the head_top headline. 48 frames at 1280 x 720, 10 spp: ~30 s a frame on 2 CPUs.
   RT-01's player starts without native controls (they appear on play) and the PLAY FILM button sits bottom-left, so neither covers the product.
+- `attractor_explode.py`: ATTRACTOR S-01, the 14-part desk speaker from the 3D Builds CAD assembly (artifact 94270435): per-body STLs from the CLI's
+  `--built --fine` export (old kernel pieces needed; `screws0.stl` written at the origin, the render script places the copies), scene built by
+  `tools/attractor_speaker_launch.py` (SHOT=explode) without its final render; only the explode distance and the camera (hero -> FIG S1) move.
+  `F1=58 FILM_FRAMES=60 FILM_SPP=10`: ~60 s a frame on 2 CPUs. The frames were shifted 210 px right (left strip mirrored) so the `head_top`
+  headline clears the stack; poster at 0.97, once the camera has stopped. Captions: `line:82%` on every cue keeps two-line captions off the film footer.
