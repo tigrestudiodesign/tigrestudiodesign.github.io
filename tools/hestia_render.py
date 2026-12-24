@@ -1,6 +1,6 @@
 """HESTIA - soft-textile domestic humanoid (original design, Agility-class proportions). Tigre Studio 2026.
 usage: python3 hestia.py <shot> <out.png> [res_x] [res_y] [spp]
-shots: hero, back, living, knee, hand, exploded, zones
+shots: hero, back, living, knee, hand, exploded, exploded2, assembly, zones
 """
 import sys, math, os
 import numpy as np
@@ -763,6 +763,94 @@ if SHOT == 'exploded2':
     c = cam(tuple(float(v) for v in os.environ.get('CAM', '-2.35,-2.75,1.42').split(',')), tuple(float(v) for v in os.environ.get('LOOK', '0.05,-0.58,1.1').split(',')), float(os.environ.get('LENS', '48')))
     c.data.dof.use_dof = True; c.data.dof.focus_distance = (Vector(c.location) - Vector((0, -1.1, 1.2))).length; c.data.dof.aperture_fstop = float(os.environ.get('FST', '11'))
     sc.view_settings.exposure = float(os.environ.get('EXPO', '-0.3'))
+
+if SHOT == 'assembly':
+    # Dec 2026: the eight assembly steps of the make plan, pulled apart along one axis (X) and left at their true
+    # heights; the assembled robot stands at the end of the line. Frame, shell and mesh are the chest stack of
+    # 'exploded2' (front half, cut edge showing); every other group is the real robot() part, moved in X only.
+    import bmesh, json
+    from mathutils import Matrix
+    from bpy_extras.object_utils import world_to_camera_view
+    world('#E9E4DA', 0.16); cyc('#C9C0B2')
+    # at full-line distance the 820/m spacer-mesh dot grid aliases into moire: coarser grid for this shot only
+    for nd in M['vent'].node_tree.nodes:
+        if nd.type == 'MATH' and nd.operation == 'MULTIPLY' and abs(nd.inputs[1].default_value - 820) < 1: nd.inputs[1].default_value = float(os.environ.get('MESHK', '380'))
+    area('key', (-2.6, -3.2, 3.2), (0, 0, 1.1), 3.2, float(os.environ.get('KEY', '900')), '#FFF1DE')
+    area('fill', (3.4, -3.0, 1.2), (0, 0, 1.1), 3.5, 140, '#EEF2FF')
+    area('rim', (0.4, 2.4, 2.8), (0, 0, 1.2), 4.0, 520, '#FFE6C8', sy=1.2)
+    GAPX = float(os.environ.get('GAPX', '0.52')); X0 = float(os.environ.get('X0', '-2.05'))
+    def tp(t):
+        w = lerpk(t, [(0, 0.15), (0.25, 0.165), (0.62, 0.205), (0.86, 0.2), (1, 0.16)])
+        d = lerpk(t, [(0, 0.115), (0.4, 0.13), (0.75, 0.14), (1, 0.12)])
+        k = rounded(t, 0.14, 0.35); return (w * (0.6 + 0.4 * k) if t > 0.8 or t < 0.2 else w, d * k)
+    groups = {i: [] for i in range(8)}
+    ROT = math.radians(float(os.environ.get('ROT', '-28')))
+    for i, (nm, sc_, mat) in enumerate([('frame', 0.9, 'frame'), ('shell', 0.95, 'shell'), ('mesh', 0.985, 'vent')]):
+        ob = tube(nm, [(0, 0, 0.99), (0, 0, 1.2), (0, 0, 1.45)], lambda t, sc_=sc_: tuple(np.array(tp(t)) * sc_), [(0, 1, mat, False)],
+                  ring=(28 if nm == 'frame' else 72), n=(14 if nm == 'frame' else 120), expo=2.6)
+        me = ob.data; bm = bmesh.new(); bm.from_mesh(me)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, -0.035, 0)), plane_no=Vector((0, 1, 0)), clear_outer=True)
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=Vector((0, 0, 1.2)), matrix=Matrix.Rotation(ROT, 3, 'Z'))
+        bm.to_mesh(me); bm.free()
+        if nm == 'frame':
+            wf = ob.modifiers.new('w', 'WIREFRAME'); wf.thickness = 0.009; wf.use_even_offset = True; wf.use_boundary = True
+            ss = ob.modifiers.new('sub', 'SUBSURF'); ss.levels = 1; ss.render_levels = 2
+            ob.data.materials.clear(); ob.data.materials.append(M['frame'])
+        else:
+            sol = ob.modifiers.new('s', 'SOLIDIFY'); sol.thickness = {'shell': 0.005, 'mesh': 0.012}[nm]; sol.offset = 1
+        if nm == 'mesh':   # the chest layer faces -Y: its dot grid runs on X and Z (the YZ grid streaks across a front face)
+            ob.data.materials.clear(); ob.data.materials.append(dots_mat('spacer mesh XZ', P['birch'], '#2E2C29', k=float(os.environ.get('MESHK', '380')), thr=0.5, axes='XZ'))
+        bv = ob.modifiers.new('b', 'BEVEL'); bv.width = 0.0015; bv.segments = 2; bv.limit_method = 'ANGLE'
+        groups[i].append(ob)
+        if nm == 'shell':
+            for sx in (-0.095, 0.095):
+                for sz in (1.07, 1.2, 1.33):
+                    px, py = sx, -0.121; ca, sa = math.cos(ROT), math.sin(ROT)
+                    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.009, location=(px * ca - py * sa, px * sa + py * ca, sz))
+                    s_ = bpy.context.object; s_.data.materials.append(M['champ']); bpy.ops.object.shade_smooth(); groups[i].append(s_)
+    parts = robot()
+    last = ''
+    for ob in parts:
+        n = ob.name
+        g = None
+        if n.startswith('Sphere'): g = 3                                   # visor + eyes
+        elif n.startswith('head'): g = 3
+        elif n.startswith(('waist', 'neck')): g = 4
+        elif n.startswith(('torso', 'tab')): g = 5
+        elif n.startswith('vent'): g = 6
+        elif n.startswith(('hand', 'thumb', 'collar')): g = 7
+        if g is None:
+            bpy.data.objects.remove(ob, do_unlink=True); continue
+        groups[g].append(ob)
+    # hands and thumbs: pulled in toward the axis so the hardware group is no wider than the others (X only)
+    for ob in groups[7]:
+        if ob.name.startswith(('hand', 'thumb')):
+            mw = ob.matrix_world.copy(); xs = [ (mw @ v.co).x for v in ob.data.vertices ]; cx = sum(xs) / len(xs)
+            ob.location.x -= np.sign(cx) * 0.11
+    def gbox(objs):
+        dg = bpy.context.evaluated_depsgraph_get(); lo = Vector((9, 9, 9)); hi = Vector((-9, -9, -9))
+        for ob in objs:
+            for c in ob.bound_box:
+                w = ob.matrix_world @ Vector(c); lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
+        return lo, hi
+    bpy.context.view_layer.update()
+    for i in range(8):
+        lo, hi = gbox(groups[i]); cx = (lo.x + hi.x) / 2
+        for ob in groups[i]: ob.location.x += X0 + GAPX * i - cx; ob.location.z += float(os.environ.get('DZ', '-0.3'))   # whole line lowered together
+    RX_ = float(os.environ.get('ROBX', '2.3'))
+    robot(off=(RX_, 0.12, 0))
+    CAMP = tuple(float(v) for v in os.environ.get('CAM', '-0.5,-6.3,1.35').split(','))
+    LOOK = tuple(float(v) for v in os.environ.get('LOOK', '0.18,0,0.9').split(','))
+    c = cam(CAMP, LOOK, float(os.environ.get('LENS', '45')))
+    sc.view_settings.exposure = float(os.environ.get('EXPO', '-0.35'))
+    bpy.context.view_layer.update()
+    labs = []
+    for i in range(8):
+        lo, hi = gbox(groups[i])
+        p = world_to_camera_view(sc, c, Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z + 0.02)))
+        b = world_to_camera_view(sc, c, Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.02)))
+        labs.append(dict(i=i + 1, x=round(p.x * 100, 2), y=round((1 - p.y) * 100, 2), yb=round((1 - b.y) * 100, 2)))
+    json.dump(labs, open(OUT + '.json', 'w')); print('LABELS', labs)
 
 DOCKS = [0.0]
 if SHOT in ('reveal', 'hero2', 'face', 'grip', 'kneeK', 'shoulderK', 'torsoK'):

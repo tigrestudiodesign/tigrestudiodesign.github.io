@@ -3414,6 +3414,7 @@ const HSX={
   ['09','Hands + carry handle','6061 aluminium · champagne #C9B48C','CNC-machined, bead-blasted, anodised, chamfer diamond-cut after anodising','35 GU body · bright chamfer','Colour ΔE ≤ 1.5 between hand, handle and collar'],
   ['10','Visor','Smoked PC · #07080A','Injection-moulded, high-gloss hard coat, warm light strips behind','95 GU','No haze after a cleaning-cloth rub test']],
  steps:[['Frame','The robot as built: snap points located'],['Shell','PC/ABS panels snap onto the frame'],['Mesh','Spacer mesh into the shell recesses'],['Window','Sensor weave frame and visor fitted'],['Sleeves','Rib tubes over hip, knee, ankle, shoulder, elbow'],['Skin','Knit panels snap on at the champagne points'],['Vents','Bound vent panels over the flank inlets and back outlet'],['Hardware','Hands and handle last; reverse to wash']],
+ xv:[[4.3,35.5],[15.3,35.3],[26.1,34.9],[36.7,19.8],[47.0,30.5],[57.2,35.2],[67.0,40.0],[76.9,34.3]],
  tests:[['Abrasion + fire','Martindale rub test and TB 117-2013 cover-fabric test on the outer knit','≥ 40,000 rubs · pass'],['Sleeve rig','A rib sleeve on a knee jig, 0 to 120°, cycled','≤ 30 % strain · 10,000 cycles'],['Sensor return','Depth camera and LiDAR through the graphite weave against bare','return unchanged'],['Airflow','Torso CFD, then a fan test with the full skin on','10 L/s · ≤ 1.5 m/s at the skin'],['Sound','Impedance tube on knit + spacer mesh, then the vent labyrinth','15–20 dB on 2–4 kHz whine'],['Wash','Panels off, 5 machine washes, refit on the shell','size ±2 % · snaps still hold']],
  cw:[['Body knit',['#E4DCCB','#B9A787','#3B3C3E']],['Vent mesh',['#CEC6B8','#958E82','#2C2D2F']],['Rib sleeves',['#A9A194','#5E6555','#1D1E20']],['Sensor weave',['#2A2B2B','#2A2B2B','#151617']],['Shell',['#F2EFE9','#EDEBE6','#2A2B2D']],['Grip · fixed',['#B65A3A','#B65A3A','#B65A3A'],1],['Hardware · fixed',['#C9B48C','#C9B48C','#C9B48C'],1]]
 };
@@ -3425,6 +3426,11 @@ function hsxStyle(){return `<style>
 .hsx-hon{font:400 12px/1.5 var(--mono);max-width:92ch;margin:20px 0 0;padding:10px 12px;border:1px solid var(--accent-text,#AD3409)}.hsx-hon b{color:var(--accent-text,#AD3409);margin-right:8px}
 .hsx-as{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
 .hsx-as li{background:var(--white);padding:12px 12px 14px;min-width:0}.hsx-as b{font:700 11px var(--mono);color:var(--accent-text,#AD3409)}.hsx-as h3{font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}.hsx-as p{margin:0;font-size:13px;line-height:1.35}
+.hsx-xv{margin:26px 0 0}.hsx-xi{position:relative;background:#D9D1C4}.hsx-xi img{display:block;width:100%;height:auto}
+.hsx-xi span{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;white-space:nowrap}
+.hsx-xi span::after{content:"";width:1px;height:14px;background:#0B0B0C}.hsx-xi b{font:700 11px/1 var(--mono);background:#FF5A1F;color:#0B0B0C;padding:3px 5px}
+.hsx-xi em{font:700 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#0B0B0C}.hsx-xi .hsx-xr em{color:#3A3B3D}
+.hsx-xv figcaption{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:10px;max-width:110ch}.hsx-xv figcaption b{color:var(--accent-text,#AD3409);margin-right:8px}
 .hsx-tb th[scope=row]{font-weight:700}.hsx-tb th[scope=row] small{display:block;font:700 10px var(--mono);color:var(--accent-text,#AD3409)}.hsx-tb td,.hsx-tb th{padding-right:14px;vertical-align:top;font-size:14px}.hsx-tb td:nth-child(4),.hsx-tb td:nth-child(5){font-family:var(--mono);font-size:12px}.hsx-tb td:nth-child(5){color:var(--accent-text,#AD3409)}
 .hsx-cap{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 0}
 .hsx-m{display:none}.hsx-bf{padding-block:8px 36px}.hsx-bf .more{margin-top:0}
@@ -3445,6 +3451,7 @@ function hsxStyle(){return `<style>
  .hsx-pr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hsx-c60 .bc-c60c{gap:4px;padding:12px 14px}.hsx-c60 .bc-c60c h3{font-size:19px}.hsx-c60 .bc-c60c p{font-size:14px;line-height:1.38}.hsx-c60{padding-block:32px 40px}
  .hsx-pr li{padding:10px 14px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px}.hsx-pr li b{grid-row:1/3;padding-top:3px}.hsx-pr h3{margin:0 0 4px;font-size:15px}.hsx-pr p{font-size:13.5px;line-height:1.38}
+ .hsx-xi em,.hsx-xi .hsx-xr{display:none}.hsx-xi b{font-size:9px;padding:2px 3px}.hsx-xi span::after{height:6px}.hsx-xv{margin-top:18px}.hsx-xv figcaption{font-size:11px}
  .hsx-as{grid-template-columns:minmax(0,1fr)}.hsx-as li{display:grid;grid-template-columns:24px 82px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 10px}.hsx-as h3{margin:0;font-size:13px}.hsx-as p{font-size:12px}
  .hsx-ts li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;font-size:12.5px;line-height:1.35}.hsx-ts span{grid-column:1/-1;grid-row:2}.hsx-ts i{font-size:11px}
  .hsx-hon{font-size:11px;padding:8px 10px}
@@ -3466,6 +3473,8 @@ function hsxCase(){return `<section class="band light bc-c60s hsx-c60"><div clas
 </div></section>`}
 function hsxMake(){return `<section class="band light section hsx-mk"><div class="wrap"><h2 class="sh-title" style="font-size:32px">HOW THE SKIN WOULD BE MADE</h2><p class="sh-sub">Ten parts / Process per part / Assembly order / TARGET tolerances / Planned tests</p>
  <p class="hsx-hon"><b>PLAN, NOT A BUILD</b> The model, the renders and the hand calculations are real. Processes are my plan, every finish and tolerance is a TARGET and every test below is planned: nothing here has been knitted, moulded or measured.</p>
+ <figure class="hsx-xv"><div class="hsx-xi">${im(['../img/hs4__assembly.webp',2000,750],'HESTIA skin system exploded sideways on one axis in assembly order, numbered 01 to 08: graphite aluminium cage frame, warm-white PC-ABS snap shell with champagne snap points, birch spacer mesh, head with sensor weave band and black visor, slate-moss rib waist and neck sleeves, oatmeal knit torso skin with terracotta tab, three bound vent panels, champagne hands, carry handle and collar; the assembled robot stands at the right')}${HSX.xv.map(([x,y],i)=>`<span style="left:${x}%;top:${y}%"><b>${String(i+1).padStart(2,'0')}</b><em>${HSX.steps[i][0]}</em></span>`).join('')}<span class="hsx-xr" style="left:89.7%;top:6.6%"><em>Assembled</em></span></div>
+ <figcaption><b>EXPLODED · ONE AXIS · ASSEMBLY ORDER</b> Rendered from the Blender model (tools/hestia_render.py, shot “assembly”). Each group slides sideways only, so the numbers match the steps below; 01–03 show the chest section of frame, shell and mesh.</figcaption></figure>
  <ol class="hsx-as" aria-label="Assembly order">${HSX.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
  <p class="hsx-cap">Part list · chest to hands · colour hexes from the Warm colourway</p>
  <div class="hsx-tw"><table class="tbl hsx-tb"><thead><tr><th scope="col">Part</th><th scope="col">Material · colour</th><th scope="col">Process (plan)</th><th scope="col">Finish TARGET</th><th scope="col">Fit / performance TARGET</th></tr></thead>
@@ -3475,7 +3484,7 @@ function hsxMake(){return `<section class="band light section hsx-mk"><div class
  <ol class="hsx-ts hsx-tw">${HSX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol>
  <details class="hsx-m hsx-tm"><summary><b>What I would test first</b><span>${HSX.tests.length} planned tests · ${HSX.tests.map(t=>t[0]).join(' · ')}</span></summary><ol class="hsx-ts">${HSX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol></details>
 </div></section>`}
-function hsxCw(){const N=['01 · KESTIA','02 · HESTIA','03 · MESTIA'],S=['White','Yellow','Black'];
+function hsxCw(){const N=['01 · KESTIA','02 · HESTIA','03 · MESTIA'],S=['Sand','Oatmeal','Graphite'];
  return `<section class="band light section hsx-cw"><div class="wrap"><h2 class="sh-title" style="font-size:32px">COLOURWAY LOGIC</h2><p class="sh-sub">Three covers / One shell / Two colours that never move</p>
  <p class="hsx-lg"><b>RULE</b>The neutrals follow the room; terracotta and champagne never change, so every HESTIA says “hold here, lift here” the same way.</p>
  <table><thead><tr><th scope="col">Part</th>${N.map((n,i)=>`<th scope="col">${n}<small>${S[i]}</small></th>`).join('')}</tr></thead>
