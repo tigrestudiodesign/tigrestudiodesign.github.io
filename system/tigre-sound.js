@@ -116,6 +116,7 @@
     + '.tsnd .tsb{display:inline-flex;align-items:flex-end;gap:2px;height:14px}.tsnd .tsb i{display:block;width:2px;height:14px;background:currentColor;opacity:.85;transform:scaleY(var(--h,.4));transform-origin:50% 100%;transition:transform .12s linear,background .25s,opacity .25s}'
     + '.tsnd .tsb i:nth-child(1),.tsnd .tsb i:nth-child(5){--h:.35}.tsnd .tsb i:nth-child(2),.tsnd .tsb i:nth-child(4){--h:.65}.tsnd .tsb i:nth-child(3){--h:1}.tsnd.on .tsb i{background:#FF5A1F;opacity:1;transform:scaleY(.4)}.tsnd .tsl::after{content:" OFF";opacity:.55}.tsnd.on .tsl::after{content:" ON";color:#FF5A1F;opacity:1}'
     + '.tsnd.tsfix{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--ground,var(--paper,#F2EEE6))}'
+    + '@media(min-width:621px) and (max-width:1240px){.tsnd:not(.tsfix){padding:0 12px}.tsnd:not(.tsfix) .tsl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}'
     + '@media(max-width:620px){.tsnd{padding:0 10px;gap:6px}.tsnd .tsl{font-size:0}.tsnd .tsl::before{content:"SND";font-size:10px;letter-spacing:.1em}.tsnd .tsl::after{content:none!important}.tsnd.on .tsl::before{color:#FF5A1F}}@media(prefers-reduced-motion:reduce){.tsnd .tsb i{transition:none}}';
   function mount() {
     if (btn) return; var st = d.createElement('style'); st.id = 'tsnd-css'; st.textContent = css; d.head.appendChild(st);
