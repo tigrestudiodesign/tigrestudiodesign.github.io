@@ -656,20 +656,43 @@ const gridMat=new THREE.LineBasicMaterial({color:new THREE.Color(TH.line)});
 const padMat=new THREE.MeshBasicMaterial({color:new THREE.Color(TH.line)});
 const themeGrid=g=>{ g.material.dispose(); g.material=gridMat; return g; };
 const hero=makeViewer($('heroCanvas'),{cam:[-1,-35,16],target:[-11,-3,0.4],fov:34,zoom:false,shift:(w)=>w>760?[0.2,0]:[0,0.14]});
+/* Hero light, set like a product shot: one soft key from the front left that casts real shadows (the perforated textile draws its holes on the ground),
+   a weak sky fill, a cool rim from behind that only the balls and frames take (the ground is a shadow catcher), and a soft contact patch under every ball. */
+const HL={}; { const r=hero.r, S=hero.scene, phone=matchMedia('(max-width:760px)').matches;
+  r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  hero.hemi.intensity=0.55;
+  const key=new THREE.DirectionalLight(0xfff4e6,2.9); key.position.set(-26,-30,30); key.target.position.set(0,0,0); S.add(key); S.add(key.target);
+  key.castShadow=true; key.shadow.mapSize.set(phone?2048:4096,phone?2048:4096); key.shadow.radius=3; key.shadow.bias=-0.0004; key.shadow.normalBias=0.03;
+  const sc=key.shadow.camera; sc.left=-26; sc.right=26; sc.top=22; sc.bottom=-22; sc.near=1; sc.far=120; sc.updateProjectionMatrix();
+  const old=S.children.find(o=>o.isDirectionalLight&&o!==key); if(old) old.intensity=0.35; /* the viewer's default light becomes a weak fill */
+  const rim=new THREE.DirectionalLight(0xdfe9ff,1.5); rim.position.set(14,30,9); S.add(rim);
+  const catcher=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.ShadowMaterial({opacity:0.3,depthWrite:false})); catcher.position.z=0.002; catcher.receiveShadow=true; S.add(catcher);
+  const cv=document.createElement('canvas'); cv.width=cv.height=128; const cx=cv.getContext('2d'); const gr=cx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(0.55,'rgba(0,0,0,.55)'); gr.addColorStop(1,'rgba(0,0,0,0)'); cx.fillStyle=gr; cx.fillRect(0,0,128,128);
+  const aoMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),color:0x000000,transparent:true,opacity:0.22,depthWrite:false});
+  /* Ink mode: a shadow cannot show on a near-black floor, so the key lays a soft pool of light on the ground under the park and the shadows cut into it. */
+  const pc=document.createElement('canvas'); pc.width=pc.height=256; const px=pc.getContext('2d'); const pg=px.createRadialGradient(128,128,0,128,128,128); pg.addColorStop(0,'#fff'); pg.addColorStop(0.5,'#8a8a8a'); pg.addColorStop(1,'#000'); px.fillStyle=pg; px.fillRect(0,0,256,256);
+  const pool=new THREE.Mesh(new THREE.PlaneGeometry(46,26),new THREE.MeshLambertMaterial({color:0x6f6a62,alphaMap:new THREE.CanvasTexture(pc),transparent:true,opacity:0.5,depthWrite:false})); pool.position.set(1,2,0.001); pool.receiveShadow=true; S.add(pool);
+  /* and a lit disc under each ball, so the feet and the contact shadow have a floor to darken */
+  const padLit=new THREE.MeshLambertMaterial({color:0x8a857c,alphaMap:new THREE.CanvasTexture(pc),transparent:true,opacity:0.6,depthWrite:false});
+  Object.assign(HL,{key,rim,catcher,aoMat,pool,padLit}); }
 if(matchMedia('(max-width:760px)').matches){ hero.cam.position.lerp(hero.ctl.target,0.42); hero.ctl.update(); } /* phones: the park band is narrow, so the camera moves in and the balls read large */
 hero.ctl.autoRotate=!reduce; hero.ctl.autoRotateSpeed=0.28; hero.ctl.enablePan=false;
 { const gh=themeGrid(new THREE.GridHelper(140,140)); gh.rotation.x=Math.PI/2; gh.position.z=-0.01; hero.scene.add(gh);
   const lane=new THREE.Mesh(new THREE.PlaneGeometry(44,0.35),new THREE.MeshBasicMaterial({color:COL.hot})); lane.position.set(0,0,0.005); hero.scene.add(lane);
   for(const yy of [-1.2,1.2]){ const l2=new THREE.Mesh(new THREE.PlaneGeometry(44,0.04),padMat); l2.position.set(0,yy,0.005); hero.scene.add(l2);} }
 const HB=[], BALLMATS=[]; // hero balls
+const HERO_NODE=new THREE.SphereGeometry(0.06,16,12);
 BALLS.forEach((b,i)=>{
   const g=new THREE.Group(); const col=i%5, row=Math.floor(i/5); g.position.set((col-2)*7.5, 5-row*10, 0); hero.scene.add(g);
   const pad=new THREE.Mesh(new THREE.RingGeometry(2.55,2.75,72),padMat); g.add(pad);
-  for(const l of FRAME) g.add(tube(l[0],l[1],0.035,frameMatW));
+  const lit=new THREE.Mesh(new THREE.PlaneGeometry(7.2,7.2),HL.padLit); lit.position.z=0.0015; lit.receiveShadow=true; lit.userData.darkOnly=true; g.add(lit); HL.lits=(HL.lits||[]).concat(lit);
+  const ao=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),HL.aoMat); ao.position.z=0.004; g.add(ao);
+  for(const l of FRAME){ const t=tube(l[0],l[1],0.035,frameMatW); t.geometry.dispose(); t.geometry=new THREE.CylinderGeometry(0.035,0.035,t.geometry.parameters.height,16,1,true); t.castShadow=true; g.add(t); }
+  for(const n of NODES){ const k=new THREE.Mesh(HERO_NODE,frameMatW); k.position.set(n[0],n[1],n[2]); k.castShadow=true; g.add(k); }
   const R=parseRecipe(b.recipe), act=featureSet(b.feature);
   const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(ballCol(i)),side:THREE.DoubleSide,roughness:.55,metalness:.05}); if(BALLCOL[i]==='INK') mat.userData.ink=true; BALLMATS.push(mat);
   let deck=null; const meshes=[];
-  for(const p of act){ const {geo}=panelGeometry(p,R,act); const m=new THREE.Mesh(geo,mat); m.userData.ball=i; g.add(m); meshes.push(m); if(p==='deck') deck=m; }
+  for(const p of act){ const {geo}=panelGeometry(p,R,act); const m=new THREE.Mesh(geo,mat); m.castShadow=true; m.receiveShadow=true; m.userData.ball=i; g.add(m); meshes.push(m); if(p==='deck') deck=m; }
   const kid=new THREE.Mesh(new THREE.SphereGeometry(0.16,20,14),new THREE.MeshStandardMaterial({color:COL.hot,emissive:0x551400})); kid.position.set(CHILD[0],CHILD[1],Z_DECK+0.3); kid.visible=!!deck; g.add(kid);
   const base = deck? Float32Array.from(deck.geometry.attributes.position.array):null;
   HB.push({g,deck,base,kid,meshes,amp:(b.sag/100)*1.4,phase:i*0.63,sway:(b.sag/100)*0.25});
@@ -1032,6 +1055,7 @@ function applyTheme(){ readTheme();
   for(const v of VIEWERS){ v.scene.background.set(TH.ground); v.hemi.groundColor.set(TH.dark?0x202020:0x8a857c); }
   frameMatW.color.set(TH.ink); clothFrameMat.color.set(TH.ink); gridMat.color.set(TH.line); padMat.color.set(TH.line); ghostMat.color.set(TH.ink); segMat.color.set(TH.ink);
   BALLMATS.forEach(m=>{ if(m.userData.ink) m.color.set(TH.ink); });
+  hero.hemi.groundColor.set(TH.dark?0x1a1a1c:0x8a857c); HL.catcher.material.opacity=TH.dark?0.55:0.3; HL.aoMat.opacity=TH.dark?0.6:0.22; HL.pool.visible=TH.dark; (HL.lits||[]).forEach(m=>m.visible=TH.dark);
   B.dirty=true; document.querySelectorAll('.card canvas').forEach((cv,i)=>drawMini(cv,parseRecipe(BALLS[i].recipe))); drawSpark(); }
 new MutationObserver(()=>setTimeout(applyTheme,20)).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
 applyTheme(); setRO(-1);
