@@ -44,7 +44,7 @@ p{margin:0;text-wrap:pretty}
 .nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav a{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;text-decoration:none;font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .nav a b{color:var(--hot-ink);margin-right:6px}.nav a:hover{color:var(--hot-ink)}
-@media(max-width:1100px){.nav a span{display:none}.nav a b{margin:0}}
+@media(max-width:1100px){.nav a b{display:none}.nav a span{white-space:nowrap}}
 @media(max-width:520px){.brand small{display:none}}
 .knurl{position:relative;width:60px;height:32px;flex:none;border:1px solid var(--line);border-radius:16px;cursor:pointer;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 12%,transparent) 0 2px,transparent 2px 4px),var(--card)}
 .knurl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 55%,#8f8f8f);transition:transform .45s var(--ease)}
