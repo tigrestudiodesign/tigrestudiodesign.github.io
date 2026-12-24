@@ -1,0 +1,152 @@
+{
+ "project": "rt-03",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL PROTOTYPE · RENDERED FROM THE RT-03 CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · RT-03",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CONSUMER ELECTRONICS · PRODUCT DESIGN · CMF",
+   "head": "TURN IT DOWN",
+   "sub": "RT-03 HOME CONTROL · 82 CAD PARTS · 18 PRINTED · 3 COLOURWAYS",
+   "line": "R T zero three. A desk control for lights, music and scenes.",
+   "cap": "RT-03. A desk control for lights, music and scenes."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-03/img/hero.webp",
+   "move": "in",
+   "head": "DIMMING A LAMP TAKES A PHONE",
+   "sub": "ONE HAND, NO PHONE, NO MENUS",
+   "bullets": [
+    "Unlock a phone, find an app, wait",
+    "Guests can't do it at all",
+    "RT-03 sits on a desk or a sideboard"
+   ],
+   "line": "Dimming a lamp now means unlocking a phone, finding an app and waiting. Guests can't do it at all."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "ONE HAND, NO MENUS.",
+   "hot_last": true,
+   "sub": "A SMALL DECK THAT SITS ON A DESK OR A SIDEBOARD · NO PHONE",
+   "line": "A small deck that sits on a desk or a sideboard. One hand, no phone, no menus."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-03/img/macro.webp",
+   "move": "in",
+   "head": "ONE CONTROL PER IDEA",
+   "sub": "THE RING IS 84 MM ACROSS · THE FACE STAYS UPRIGHT",
+   "bullets": [
+    "The ring dims, the knobs tune",
+    "The keys call a whole scene",
+    "One orange key turns everything off"
+   ],
+   "line": "One control per idea. The ring dims, the knobs tune, the keys call a scene. One orange key turns it all off."
+  },
+  {
+   "label": "04 · 82 PARTS",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/rtf/fr/x_*.png",
+   "head": "82 PARTS, ONE OUTLINE",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD MODEL",
+   "line": "Eighty-two parts, hung from one outline and two side cheeks. Nine screws hold the floor on.",
+   "cap": "82 parts, hung from one outline and two side cheeks. Nine screws hold the floor on.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3
+  },
+  {
+   "label": "05 · ELECTRONICS",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-03/img/under.webp",
+   "move": "in",
+   "head": "SEVEN BOARDS, NO SOLDER",
+   "sub": "5 V FROM A BOUGHT USB ADAPTER · ≈$110 IN BOARDS, AN ESTIMATE",
+   "bullets": [
+    "Every board plugs into the next one",
+    "The round screen is also the brain and the Wi-Fi",
+    "Wall power never comes inside"
+   ],
+   "line": "Seven plug-in boards and no soldering. The round screen is also the brain and the Wi-Fi."
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-03/img/plates.webp",
+   "move": "in",
+   "head": "FOUR PLATES",
+   "sub": "18 PRINTED PIECES ON A 256 MM BED",
+   "bullets": [
+    "About 400 g of PLA and 31 g of PETG",
+    "Plus supports inside the body",
+    "20 build steps, with the wiring and the tests"
+   ],
+   "line": "Eighteen printed pieces on four plates: about four hundred grams of P L A and thirty-one of P E T G.",
+   "cap": "18 printed pieces on four plates: about 400 g of PLA and 31 g of PETG."
+  },
+  {
+   "label": "07 · CHECKS",
+   "theme": "dark",
+   "layout": "type",
+   "head": "THE CHECKS CHANGED IT.",
+   "hot_last": true,
+   "sub": "KEYS: 0.3 MM TO 4 MM OF TRAVEL · WALL: 7 MM BEND TO AN ESTIMATED 1.6 MM",
+   "line": "The keys hit their switches too soon, so now they travel four millimetres. A resting hand bent the wall, so an inner wall now holds it.",
+   "cap": "The keys hit their switches too soon, so now they travel 4 mm. A resting hand bent the wall, so an inner wall now holds it."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-03/img/trio.webp",
+   "move": "in",
+   "head": "TWO ORANGE PARTS",
+   "sub": "INK · PAPER · SIGNAL · COLOUR STUDIES, PAPER LEADS",
+   "bullets": [
+    "Orange for what you reach for without looking",
+    "The ring, and the key that ends the day",
+    "Same rule as the rest of the family"
+   ],
+   "line": "Ink, Paper and Signal. Only two parts are orange: the ring, and the key that ends the day."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-03/img/night.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "CHECKED ON SCREEN · NEXT: MEASURE THE REAL BOARDS",
+   "bullets": [
+    "Nothing printed or plugged in",
+    "No program yet",
+    "Some bought-part sizes are guesses"
+   ],
+   "line": "Nothing is printed or plugged in, and there is no program yet. Next: measure the real boards."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "RT-03",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "R T zero three. A digital prototype, not built yet.",
+   "cap": "RT-03. A digital prototype, not built yet."
+  }
+ ]
+}

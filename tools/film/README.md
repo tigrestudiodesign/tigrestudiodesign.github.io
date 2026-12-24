@@ -78,3 +78,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   yarns get the fibre-normal tile and one subdivision, as in `tools/trama_stager_set.py`. Layers lift in the page's order (threads, cross threads + toe cap,
   straps, sleeve; ring and screws drop) while the camera swings and pulls back. 48 frames at 1280 x 720, 10 spp: ~46 s a frame on 2 CPUs.
   The frames were shifted 150 px right (left strip mirrored) so the head_top headline clears the stack; the poster is the Noche colourway scene (whole bike).
+- `rt03_explode.py`: RT-03, the 82 CAD parts from `rt-03/data` (the page's own viewer files) with the materials, rig and studio of `tools/rt03_render.py`
+  (the head up to `P = dict(ring=22)` is exec'd). The deck opens on the page's exploded-view offsets while it rises clear of the cove; camera eases
+  from the hero 3/4 toward the exploded view. `HLENS=66 HLZ=.8 XLENS=58 XLZ=.55 FN=48`: ~35 s a frame at 10 spp on 2 CPUs. Poster at 0.97.
+  The title card's head must fit 1280 px: "RT-03 HOME CONTROL" ran off the frame, so the card uses the page's h1 (TURN IT DOWN).
