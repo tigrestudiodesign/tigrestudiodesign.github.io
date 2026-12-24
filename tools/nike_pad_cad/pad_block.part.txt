@@ -1,0 +1,10 @@
+partdown 2
+part "Pad base" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#D9BE92"
+  made by turn
+  sketch plan on xy { disc = circle(d: 98) }
+  disc = extrude(plan, 12, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(origin: [0, 0, -12], z: [0, 0, 1], x: [1, 0, 0])
+}

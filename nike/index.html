@@ -55,6 +55,9 @@
 @media(max-width:1000px){.case{grid-template-columns:1fr}.case .vis{position:static}}
 @media(max-width:640px){.prog-list thead{display:none}.prog-list tr{display:grid;grid-template-columns:72px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--grid-line)}.prog-list td{border:0;padding:0;width:auto!important}.prog-list td:first-child{grid-row:span 3}.prog-list td:last-child{white-space:normal}}
 
+.im:has(>.tag3d){position:relative;container-type:inline-size}
+.tag3d{position:absolute;font:700 clamp(8.5px,2.3cqw,13px)/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#F2EEE6;white-space:nowrap;pointer-events:none}
+.tag3d b{color:#FF7A47;font-weight:700}
 </style>
 </head>
 <body>
@@ -85,20 +88,7 @@
   <p class="eb">Case study 01 · Nike Air · 2010 – 2014</p>
   <h2 class="ctitle">Pad-printing<br>onto Flyknit</h2>
   <div class="case">
-   <div class="vis"><div class="im"><svg class="svgart" viewBox="0 0 400 300" role="img" aria-label="Diagram: pad-printing a graphic onto a knit upper. A silicone pad picks up ink from an etched plate and transfers it onto the curved knit surface.">
-     <rect width="400" height="300" fill="#0B0B0C"/>
-     <g stroke="#2A2B2E" stroke-width="1"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
-     <rect x="40" y="214" width="130" height="16" fill="#3A3B3F"/><rect x="62" y="210" width="86" height="6" fill="#FF5A1F"/>
-     <text x="40" y="250" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">01 · ETCHED PLATE + INK</text>
-     <path d="M190 70 q40 -30 80 0 v34 q-40 26 -80 0z" fill="#F2EEE6"/><rect x="216" y="34" width="28" height="36" fill="#8C8C8C"/>
-     <text x="96" y="64" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">02 · SILICONE PAD</text>
-     <path d="M120 150 C 170 120, 240 120, 300 160" stroke="#FF5A1F" stroke-width="2" fill="none" stroke-dasharray="5 5"/><path d="M296 152l8 9-12 2z" fill="#FF5A1F"/>
-     <path d="M230 230 C 270 190, 330 186, 370 210 L 370 262 C 330 244, 280 250, 230 270Z" fill="#26272B"/>
-     <g stroke="#3A3B3F" stroke-width="1.2"><path d="M236 240 C 272 208, 328 204, 366 224M236 252 C 274 222, 328 218, 366 238M238 264 C 276 236, 328 232, 366 252"/></g>
-     <path d="M262 236 C 288 214, 322 212, 346 224" stroke="#FF5A1F" stroke-width="6" fill="none"/>
-     <text x="230" y="290" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">03 · CURVED KNIT UPPER</text>
-     <text x="20" y="34" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">MILESTONE AWARD · 2014</text>
-    </svg></div><p class="cap">Diagram, redrawn for this page: plate → pad → curved knit. Not an internal document.</p></div>
+   <div class="vis"><div class="im"><img src="../hire/img/nk_pad_3d.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="CAD render: a pad-printing press. An etched steel plate holds orange ink on the left, a blue silicone pad hangs in the middle, and a curved grey knit upper on the right carries the printed graphic."><span class="tag3d" style="left:4%;top:64%"><b>01</b> Plate</span><span class="tag3d" style="left:15%;top:42%"><b>02</b> Silicone pad</span><span class="tag3d" style="left:64%;top:46%"><b>03</b> Curved knit</span></div><p class="cap">CAD render, redrawn for this page: plate → pad → curved knit. A generic press, not an internal document.</p></div>
    <div>
     <div class="blk"><h3>The problem</h3><p>Flyknit uppers are knitted in one piece: they stretch, they curve in three directions and their surface is never flat. On the Free 3.0 and 4.0, a printed graphic had to land on that surface cleanly, the same way on every pair, at production speed.</p></div>
     <div class="blk"><h3>My part</h3><p>As a Footwear Innovation Engineer at Nike Air I developed the pad-printing approach and took it from the lab to the factories. The same years I developed and scaled other bonding and decoration methods: automated screen printing, heat-press lamination and no-sew / fuse, across Lunarfly, Nike iD and Zoom Hyperfuse.</p></div>
@@ -115,24 +105,7 @@
   <p class="eb">Case study 02 · Nike Taiwan PMO · Nov 2014 – Jun 2017</p>
   <h2 class="ctitle">On the floor<br>in Taichung</h2>
   <div class="case">
-   <div class="vis"><div class="im"><svg class="svgart" viewBox="0 0 400 300" role="img" aria-label="Diagram: the link between Beaverton innovation teams and tier-1 factories in Taichung, carrying feasibility, material trials, tooling optimisation and visual engineering standards.">
-     <rect width="400" height="300" fill="#0B0B0C"/>
-     <g stroke="#2A2B2E" stroke-width="1"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
-     <circle cx="70" cy="120" r="9" fill="#F2EEE6"/><text x="38" y="150" fill="#F2EEE6" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">BEAVERTON</text><text x="38" y="164" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">INNOVATION TEAMS</text>
-     <circle cx="330" cy="120" r="9" fill="#FF5A1F"/><text x="282" y="150" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">TAICHUNG</text><text x="268" y="164" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">TIER-1 FACTORIES</text>
-     <path d="M80 120 C 160 60, 240 60, 320 120" stroke="#FF5A1F" stroke-width="2" fill="none"/>
-     <path d="M80 120 C 160 180, 240 180, 320 120" stroke="#8C8C8C" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
-     <text x="150" y="70" fill="#F2EEE6" font-family="monospace" font-size="9" letter-spacing="1">DESIGN INTENT →</text>
-     <text x="140" y="186" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">← FEASIBILITY + FIXES</text>
-     <g font-family="monospace" font-size="9" letter-spacing="1" fill="#F2EEE6">
-      <rect x="20" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="28" y="229">FLYKNIT</text>
-      <rect x="112" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="120" y="229">VAPORMAX</text>
-      <rect x="204" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="212" y="229">REACT</text>
-      <rect x="296" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="304" y="229">AIR</text>
-     </g>
-     <text x="20" y="270" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">FOUR PLATFORM BUILD-OUTS · NOV 2014 – JUN 2017</text>
-     <text x="20" y="34" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">EXPAT · ENGINEERING TECHNICAL LEAD</text>
-    </svg></div><p class="cap">Diagram, redrawn for this page. Not an internal document.</p></div>
+   <div class="vis"><div class="im"><img src="../hire/img/nk_link_3d.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="CAD render: a tabletop model of Beaverton and Taichung. An orange lane carries drawings from a design studio to a shoe factory, a grey lane brings a corrected sample back. Four blocks in front stand for knit, tubes, foam and an air capsule."></div><p class="cap">CAD render, redrawn for this page. Blocks, left to right: Flyknit, VaporMax, React, Air. Not an internal document.</p></div>
    <div>
     <div class="blk"><h3>The problem</h3><p>Four new platforms (Flyknit, VaporMax, React and Air) were being built out with tier-1 factories at the same time. Innovation teams in Beaverton and factory teams in Taiwan needed one person on site who understood both the design intent and the factory's constraints.</p></div>
     <div class="blk"><h3>My part</h3><p>Engineering Technical Lead, on expatriate assignment in Taichung for nearly three years: the technical liaison between Beaverton innovation teams and the tier-1 factories.</p></div>

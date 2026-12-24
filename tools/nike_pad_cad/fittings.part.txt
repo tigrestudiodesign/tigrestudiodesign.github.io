@@ -1,0 +1,13 @@
+partdown 2
+part "Air fittings" {
+  material "Brass" (density: 0.0085 g/mm3)
+  color "#C9A15A"
+  bought
+  designation "Elbow push-in fitting, 6 mm"
+  // x points out of the cylinder's side, z is up.
+  sketch plan on yz { stems = circle(d: 8.8, center: [0, 26]) + circle(d: 8.8, center: [0, 156]) }
+  stems = extrude(plan, 5, down: true)
+  sketch nut_plan on yz { nuts = move(ngon(6, across: 13), by: [0, 26]) + move(ngon(6, across: 13), by: [0, 156]) }
+  nuts = extrude(nut_plan, 9)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

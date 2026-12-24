@@ -1,0 +1,17 @@
+partdown 2
+part "Rod and pad plate" {
+  material "Chromed steel" (density: 0.00785 g/mm3)
+  color "#D3D6DB"
+  made by turn then coat
+  // z = 0 is the cylinder's lower end with the pad up.
+  sketch rod_plan on xy(-24) { rod = circle(d: 18) }
+  rod = extrude(rod_plan, 164)
+  sketch plate_plan on xy(-24) { disc = circle(d: 100) }
+  plate = extrude(plate_plan, 12, down: true)
+  hub = chamfer(edges(plate.start, plate.sides), 1.5)
+  sketch collar_plan on xy(-25) { ring = circle(d: 38) }
+  collar = extrude(collar_plan, 12)
+  soft = chamfer(edges(collar.top, collar.sides), 1.5)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame face = place(origin: [0, 0, -36], z: [0, 0, 1], x: [1, 0, 0])
+}

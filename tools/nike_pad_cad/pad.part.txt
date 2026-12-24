@@ -1,0 +1,10 @@
+partdown 2
+part "Silicone pad" {
+  material "Silicone rubber" (density: 0.0011 g/mm3)
+  color "#58BFE6"
+  made by mold
+  // A dome, so that it rolls onto the plate and the upper and pushes the air out.
+  sketch half on xz { half = path([0, 0], line([48, 0]), line([47, -14]), spline([[45.5, -28], [40.5, -44], [30.5, -57], [16, -66], [0, -70]])) }
+  dome = revolve(half, axis: y)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

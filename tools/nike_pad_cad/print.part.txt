@@ -1,0 +1,25 @@
+partdown 2
+part "Printed graphic" {
+  material "Pad ink" (density: 0.0012 g/mm3)
+  color "#FF5A1F"
+  made by "pad printing"
+  body = import("shoe_form.part")
+  sketch near on xy(0) { patch = rect(74, 74, center: [112, -10]) }
+  patch = cut(near, outside: true)
+  // Knit: columns of V stitches, 5 wide and 4 long. Depth is exaggerated so that it reads in a picture.
+  let across = formula(k, is: k * zigzag(y, 5))
+  let stitch = formula(k, is: 0.75 * k * max(1 - zigzag(x + across(1.1), 4) / 0.9, 0) + 0.45 * max(1 - (2.5 - across(1)) / 0.7, 0))
+  let knit = formula(k, is: k * min(stitch(1), 0.8))
+  outside_skin = cut(where: [inside < knit(1), z > 5], detail: 0.4)
+  sketch graphic on xy(0) {
+    // An invented striped disc. It stands for any artwork, and is no brand mark.
+    disc = circle(d: 54, center: [112, -10])
+    bars = rect(60, 8, center: [112, -10 - 23]) + rect(60, 7, center: [112, -10 - 13.5]) + rect(60, 6, center: [112, -10 - 4.5]) + rect(60, 5, center: [112, -10 + 4]) + rect(60, 4, center: [112, -10 + 12]) + rect(60, 3, center: [112, -10 + 19.5])
+    outline = disc & bars
+  }
+  shape = cut(graphic, outside: true)
+  sketch low on xz { below = rect(400, 100, center: [100, -30]) }
+  lower = cut(low)
+  inner = cut(import: "ink_core.part")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

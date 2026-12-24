@@ -1,0 +1,20 @@
+partdown 2
+part "Plate bed" {
+  material "Anodised aluminium" (density: 0.0027 g/mm3)
+  color "#26272B"
+  made by machine
+  sketch plan on xy { outline = rect(176, 226, center: [0, 42], corner: 5) }
+  block = extrude(plan, 22)
+  soft = chamfer(edges(block.top, block.sides), 1)
+  // The ink cup's bridge straddles the plate.
+  sketch post_plan on xy { posts = rect(12, 30, center: [-94, 98], corner: 2) + rect(12, 30, center: [94, 98], corner: 2) + rect(180, 30, center: [0, 98]) }
+  posts = extrude(post_plan, 20)
+  sketch tall_plan on xy { posts = rect(12, 30, center: [-94, 98], corner: 2) + rect(12, 30, center: [94, 98], corner: 2) }
+  tall = extrude(tall_plan, 100)
+  sketch bridge_plan on xy(88) { bar = rect(200, 30, center: [0, 98], corner: 2) }
+  bridge = extrude(bridge_plan, 14)
+  screw = hole(bridge.top, at: [0, 98], d: 16.4)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 22], z: [0, 1, 0], x: [1, 0, 0])
+  frame cup = place(origin: [0, 98, 44], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Carriage" {
+  material "Anodised aluminium" (density: 0.0027 g/mm3)
+  color "#AEB1B8"
+  made by machine
+  // Drawn as on the rails: x along the beam, y up, z out toward the front.
+  sketch plan on xy { outline = rect(112, 96, corner: 8) }
+  plate = extrude(plan, 14)
+  sketch arm_plan on plate.top { outline = rect(74, 70, corner: 6) }
+  arm = extrude(arm_plan, 41.7)
+  bore_seat = chamfer(edges(arm.top, arm.sides), 2)
+  bolts = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [94, 74]), d: 5.5, counterbore_d: 9.5, counterbore_depth: 5.5)
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame nose = place(origin: [0, 0, 55.7], z: [0, 0, 1], x: [1, 0, 0])
+}

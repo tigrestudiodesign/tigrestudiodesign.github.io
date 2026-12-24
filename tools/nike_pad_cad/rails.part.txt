@@ -1,0 +1,12 @@
+partdown 2
+part "Linear rails" {
+  material "Bright steel" (density: 0.00785 g/mm3)
+  color "#C6C9CF"
+  bought
+  designation "15 mm profile rail, 500 long"
+  // Drawn on the beam's front: x along the beam, z out of it.
+  sketch plan on xy { bars = rect(500, 15, center: [0, 27]) + rect(500, 15, center: [0, -27]) - repeat(circle(d: 5), at: grid(center: [0, 0], count: [9, 2], step: [58, 54])) }
+  bars = extrude(plan, 13)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame run = place(origin: [0, 0, 13.3], z: [1, 0, 0], x: [0, 0, 1])
+}

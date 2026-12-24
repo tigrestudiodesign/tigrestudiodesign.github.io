@@ -1,0 +1,19 @@
+partdown 2
+part "Etched plate" {
+  material "Polished steel" (density: 0.00785 g/mm3)
+  color "#C9CCD2"
+  made by grind then "etching"
+  sketch plan on xy { outline = rect(150, 210, center: [0, 44], corner: 3) }
+  plate = extrude(plan, 22)
+  soft = chamfer(edges(plate.top, plate.sides), 0.8)
+  // rough: etched 0.6 deep so that it shows. Real plates are etched about 0.025 mm.
+  sketch graphic on plate.top {
+    // An invented striped disc. It stands for any artwork, and is no brand mark.
+    disc = circle(d: 54, center: [0, 0])
+    bars = rect(60, 8, center: [0, -23]) + rect(60, 7, center: [0, -13.5]) + rect(60, 6, center: [0, -4.5]) + rect(60, 5, center: [0, 4]) + rect(60, 4, center: [0, 12]) + rect(60, 3, center: [0, 19.5])
+    outline = disc & bars
+  }
+  etch = cut(graphic, depth: 0.6)
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame floor = place(origin: [0, 0, 21.4], z: [0, 0, 1], x: [1, 0, 0])
+}

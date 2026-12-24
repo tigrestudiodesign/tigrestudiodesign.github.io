@@ -210,6 +210,9 @@ dialog.ql[open]{animation:pop .3s var(--ease)}
 .mood-cap{position:absolute;right:16px;bottom:12px;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#F2EEE6;opacity:.55;z-index:1;pointer-events:none}
 @media(max-width:820px){.mood>.mood-bg{opacity:.28;-webkit-mask:linear-gradient(180deg,transparent 30%,#000 90%);mask:linear-gradient(180deg,transparent 30%,#000 90%)}}
 @media(prefers-reduced-motion:reduce){.mood>.mood-bg{transform:none;transition:none}}
+.im:has(>.tag3d){position:relative;container-type:inline-size}
+.tag3d{position:absolute;font:700 clamp(8.5px,2.3cqw,13px)/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#F2EEE6;white-space:nowrap;pointer-events:none}
+.tag3d b{color:#FF7A47;font-weight:700}
 </style>
 <style>
 /* ---------- v4 · development-engineer refocus (Dec 22 2026) ---------- */
@@ -241,7 +244,6 @@ dialog.ql[open]{animation:pop .3s var(--ease)}
 .feat .me b,.tile .me b,.card2 .me b{display:block;font:700 10px/1.6 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
 .feat .res{margin-top:auto;padding-top:12px;border-top:1px solid var(--grid-line);font:700 11px/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .feat .res span{color:var(--accent-text)}
-.svgart{width:100%;height:100%;display:block}
 /* program tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
 .tile{display:block;text-decoration:none;color:inherit}
@@ -351,25 +353,12 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
  <div class="wrap">
   <div class="sec-head rv">
    <div><p class="eb">01 · Nike, 2010 – 2026</p><h2 class="h2">Concept to<br>factory floor</h2><p class="sub">The work that shipped. My part in each, in plain words.</p></div>
-   <p class="aside">Images are Nike's own public press images and launch stills. Results are Nike's published figures. No internal files are shown.</p>
+   <p class="aside">Images are Nike's own public press images and launch stills. Results are Nike's published figures. The two 3D scenes are CAD models made for this page. No internal files are shown.</p>
   </div>
 
   <div class="feat rv">
    <article>
-    <div class="im"><svg class="svgart" viewBox="0 0 400 300" role="img" aria-label="Diagram: pad-printing a graphic onto a knit upper. A silicone pad picks up ink from an etched plate and transfers it onto the curved knit surface.">
-     <rect width="400" height="300" fill="#0B0B0C"/>
-     <g stroke="#2A2B2E" stroke-width="1"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
-     <rect x="40" y="214" width="130" height="16" fill="#3A3B3F"/><rect x="62" y="210" width="86" height="6" fill="#FF5A1F"/>
-     <text x="40" y="250" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">01 · ETCHED PLATE + INK</text>
-     <path d="M190 70 q40 -30 80 0 v34 q-40 26 -80 0z" fill="#F2EEE6"/><rect x="216" y="34" width="28" height="36" fill="#8C8C8C"/>
-     <text x="96" y="64" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">02 · SILICONE PAD</text>
-     <path d="M120 150 C 170 120, 240 120, 300 160" stroke="#FF5A1F" stroke-width="2" fill="none" stroke-dasharray="5 5"/><path d="M296 152l8 9-12 2z" fill="#FF5A1F"/>
-     <path d="M230 230 C 270 190, 330 186, 370 210 L 370 262 C 330 244, 280 250, 230 270Z" fill="#26272B"/>
-     <g stroke="#3A3B3F" stroke-width="1.2"><path d="M236 240 C 272 208, 328 204, 366 224M236 252 C 274 222, 328 218, 366 238M238 264 C 276 236, 328 232, 366 252"/></g>
-     <path d="M262 236 C 288 214, 322 212, 346 224" stroke="#FF5A1F" stroke-width="6" fill="none"/>
-     <text x="230" y="290" fill="#8C8C8C" font-family="monospace" font-size="10" letter-spacing="1">03 · CURVED KNIT UPPER</text>
-     <text x="20" y="34" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">MILESTONE AWARD · 2014</text>
-    </svg></div>
+    <div class="im"><img src="img/nk_pad_3d.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="CAD render: a pad-printing press. An etched steel plate holds orange ink on the left, a blue silicone pad hangs in the middle, and a curved grey knit upper on the right carries the printed graphic."><span class="tag3d" style="left:4%;top:64%"><b>01</b> Plate</span><span class="tag3d" style="left:15%;top:42%"><b>02</b> Silicone pad</span><span class="tag3d" style="left:64%;top:46%"><b>03</b> Curved knit</span><span class="tag3d" style="left:4%;bottom:4%;opacity:.75">CAD render, redrawn · not a Nike file</span></div>
     <div class="bd">
      <p class="eb">Nike Air · 2010 – 2014</p>
      <h3>Pad-printing onto Flyknit</h3>
@@ -379,24 +368,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
     </div>
    </article>
    <article>
-    <div class="im"><svg class="svgart" viewBox="0 0 400 300" role="img" aria-label="Diagram: the link between Beaverton innovation teams and tier-1 factories in Taichung, carrying feasibility, material trials, tooling optimisation and visual engineering standards.">
-     <rect width="400" height="300" fill="#0B0B0C"/>
-     <g stroke="#2A2B2E" stroke-width="1"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
-     <circle cx="70" cy="120" r="9" fill="#F2EEE6"/><text x="38" y="150" fill="#F2EEE6" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">BEAVERTON</text><text x="38" y="164" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">INNOVATION TEAMS</text>
-     <circle cx="330" cy="120" r="9" fill="#FF5A1F"/><text x="282" y="150" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">TAICHUNG</text><text x="268" y="164" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">TIER-1 FACTORIES</text>
-     <path d="M80 120 C 160 60, 240 60, 320 120" stroke="#FF5A1F" stroke-width="2" fill="none"/>
-     <path d="M80 120 C 160 180, 240 180, 320 120" stroke="#8C8C8C" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
-     <text x="150" y="70" fill="#F2EEE6" font-family="monospace" font-size="9" letter-spacing="1">DESIGN INTENT →</text>
-     <text x="140" y="186" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">← FEASIBILITY + FIXES</text>
-     <g font-family="monospace" font-size="9" letter-spacing="1" fill="#F2EEE6">
-      <rect x="20" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="28" y="229">FLYKNIT</text>
-      <rect x="112" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="120" y="229">VAPORMAX</text>
-      <rect x="204" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="212" y="229">REACT</text>
-      <rect x="296" y="214" width="84" height="22" fill="none" stroke="#3A3B3F"/><text x="304" y="229">AIR</text>
-     </g>
-     <text x="20" y="270" fill="#8C8C8C" font-family="monospace" font-size="9" letter-spacing="1">FOUR PLATFORM BUILD-OUTS · NOV 2014 – JUN 2017</text>
-     <text x="20" y="34" fill="#FF5A1F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">EXPAT · ENGINEERING TECHNICAL LEAD</text>
-    </svg></div>
+    <div class="im"><img src="img/nk_link_3d.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="CAD render: a tabletop model of Beaverton and Taichung. An orange lane carries drawings from a design studio to a shoe factory, a grey lane brings a corrected sample back. Four blocks in front stand for knit, tubes, foam and an air capsule."><span class="tag3d" style="left:4%;bottom:4%;opacity:.75">CAD render, redrawn · not a Nike file</span></div>
     <div class="bd">
      <p class="eb">Nike Taiwan PMO · 2014 – 2017</p>
      <h3>On the floor in Taichung</h3>

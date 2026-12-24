@@ -1,0 +1,18 @@
+partdown 2
+part "Press frame" {
+  material "Painted steel" (density: 0.00785 g/mm3)
+  color "#F2EEE6"
+  made by weld then coat
+  sketch base_plan on xy { outline = rect(610, 310, center: [35, 35], corner: 18) }
+  base = extrude(base_plan, 28)
+  sketch column_plan on base.top { outline = rect(84, 64, center: [0, 146], corner: 8) }
+  column = extrude(column_plan, 330)
+  sketch beam_plan on xz(-96) { outline = rect(520, 84, center: [0, 400], corner: 10) }
+  beam = extrude(beam_plan, 84, down: true)
+  soft_base = fillet(edges(base.top, base.sides), 4)
+  soft_beam = fillet(edges(beam.front, beam.sides) + edges(beam.back, beam.sides), 3)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rails = place(origin: [0, 96, 400], z: [0, -1, 0], x: [1, 0, 0])
+  frame bed = place(origin: [-150, 0, 28], z: [0, 0, 1], x: [1, 0, 0])
+  frame holder = place(origin: [150, 0, 28], z: [0, 0, 1], x: [1, 0, 0])
+}

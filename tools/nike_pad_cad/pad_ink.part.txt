@@ -1,0 +1,18 @@
+partdown 2
+part "Ink film on the pad" {
+  material "Pad ink" (density: 0.0012 g/mm3)
+  color "#FF5A1F"
+  made by "pad printing"
+  // rough: drawn 0.25 mm thick so that it shows. A real film is a few microns.
+  sketch half on xz { half = path([0, -0.25], line([48.25, -0.25]), line([47.25, -14.25]), spline([[45.75, -28.25], [40.75, -44.25], [30.6, -57.25], [16, -66.25], [0, -70.25]])) }
+  dome = revolve(half, axis: y)
+  sketch graphic on xy {
+    // An invented striped disc. It stands for any artwork, and is no brand mark.
+    disc = circle(d: 54, center: [0, 0])
+    bars = rect(60, 8, center: [0, -23]) + rect(60, 7, center: [0, -13.5]) + rect(60, 6, center: [0, -4.5]) + rect(60, 5, center: [0, 4]) + rect(60, 4, center: [0, 12]) + rect(60, 3, center: [0, 19.5])
+    outline = disc & bars
+  }
+  shape = cut(graphic, outside: true)
+  core = cut(import: "pad.part")
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Cradle" {
+  material "Black plastic" (density: 0.0012 g/mm3)
+  color "#26272B"
+  made by print
+  // It carries the upper from below, straight under the pad's push.
+  sketch plan on xy { outline = rect(96, 58, corner: 14) }
+  block = extrude(plan, 62)
+  seat = cut(import: "shoe_form.part", origin: [112, -10, -72])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

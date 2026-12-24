@@ -1,0 +1,15 @@
+partdown 2
+part "Holder post" {
+  material "Anodised aluminium" (density: 0.0027 g/mm3)
+  color "#26272B"
+  made by machine
+  // The origin is on the base, under the print. The form's middle is 72 above it.
+  sketch foot_plan on xy { foot = rect(92, 40, center: [-58, 108], corner: 6) }
+  foot = extrude(foot_plan, 12)
+  sketch wall_plan on xz(-108) { wall = rect(66, 100, center: [-62, 50], corner: 6) }
+  wall = extrude(wall_plan, 18, both: true)
+  screws = hole(foot.top, at: [[-99, 108], [-18, 108]], d: 6.6, counterbore_d: 11, counterbore_depth: 6)
+  clamp = hole(wall.back, at: [[80, 72], [44, 72]], d: 6.6, counterbore_d: 11, counterbore_depth: 6)
+  frame foot_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame form = place(origin: [-112, 10, 72], z: [0, 0, 1], x: [1, 0, 0])
+}

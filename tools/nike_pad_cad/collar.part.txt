@@ -1,0 +1,14 @@
+partdown 2
+part "Rib collar" {
+  material "Rib knit" (density: 0.0006 g/mm3)
+  color "#24252A"
+  made by "knitting" then sew
+  body = import("shoe_form.part")
+  // Ribs run square to the collar's edge.
+  let ribs = formula(k, is: k * max(1 - zigzag(x, 3.6) / 0.9, 0))
+  sketch zone on xy(0) { band = path([-20, 50], spline([[2, 30], [24, 17], [48, 13], [72, 19], [92, 34], [106, 52]]), line([92, 62]), spline([[82, 45], [66, 31], [48, 26], [28, 29], [8, 40], [-20, 64]])) }
+  strip = cut(zone, outside: true)
+  room = cut(import: "form_core.part")
+  texture = cut(where: [inside < ribs(0.9), abs(z) > 0], detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

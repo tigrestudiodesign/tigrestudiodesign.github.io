@@ -1,0 +1,16 @@
+partdown 2
+part "Form core" {
+  // The shoe volume less the knit's 2.4 mm.
+  material "POM"
+  let slice = formula(h, w, is: spline([[-49.6, 0], [-47.6, 0.33 * w - 1.6], [-51 + 0.2 * h, 0.5 * w - 2.4], [-52 + 0.55 * h, 0.43 * w - 2.4], [-53 + 0.87 * h, 0.25 * w - 2.2], [-54.4 + h, 0], [-53 + 0.87 * h, 2.2 - 0.25 * w], [-52 + 0.55 * h, 2.4 - 0.43 * w], [-51 + 0.2 * h, 2.4 - 0.5 * w], [-47.6, 1.6 - 0.33 * w]]))
+  sketch s0 on yz(8) { o = slice(88, 44) }
+  sketch s1 on yz(26) { o = slice(102, 62) }
+  sketch s2 on yz(60) { o = slice(110, 70) }
+  sketch s3 on yz(95) { o = slice(106, 75) }
+  sketch s4 on yz(130) { o = slice(90, 82) }
+  sketch s5 on yz(165) { o = slice(73, 91) }
+  sketch s6 on yz(200) { o = slice(62, 96) }
+  sketch s7 on yz(232) { o = slice(54, 90) }
+  sketch s8 on yz(256) { o = slice(45, 66) }
+  body = loft([s0, s1, s2, s3, s4, s5, s6, s7, s8])
+}

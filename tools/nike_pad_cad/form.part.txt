@@ -1,0 +1,12 @@
+partdown 2
+part "Holder form" {
+  material "POM"
+  color "#FFC83D"
+  made by machine
+  body = import("form_core.part")
+  // The ankle block leaves through the collar and meets the holder's post.
+  sketch ankle_plan on xz(-20) { block = rect(52, 34, center: [50, 0], corner: 12) }
+  ankle = extrude(ankle_plan, 68, down: true)
+  frame foot = place(origin: [50, 88, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoe = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

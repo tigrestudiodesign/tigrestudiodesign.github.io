@@ -1,0 +1,14 @@
+partdown 2
+part "Ink in the etch" {
+  material "Pad ink" (density: 0.0012 g/mm3)
+  color "#FF5A1F"
+  made by "doctoring"
+  sketch graphic on xy {
+    // An invented striped disc. It stands for any artwork, and is no brand mark.
+    disc = circle(d: 54, center: [0, 0])
+    bars = rect(60, 8, center: [0, -23]) + rect(60, 7, center: [0, -13.5]) + rect(60, 6, center: [0, -4.5]) + rect(60, 5, center: [0, 4]) + rect(60, 4, center: [0, 12]) + rect(60, 3, center: [0, 19.5])
+    outline = disc & bars
+  }
+  film = extrude(graphic, 0.5)
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

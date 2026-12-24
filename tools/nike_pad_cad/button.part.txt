@@ -1,0 +1,10 @@
+partdown 2
+part "Start button" {
+  material "Black plastic" (density: 0.0012 g/mm3)
+  color "#FF5A1F"
+  bought
+  designation "Two-hand start button"
+  sketch half on xz { half = path([0, 0], line([21, 0]), line([21, 10]), line([15, 14]), line([15, 18]), arc([0, 24], radius: 24, way: ccw)) }
+  cap = revolve(half, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

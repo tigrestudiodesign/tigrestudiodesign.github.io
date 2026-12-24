@@ -1,0 +1,12 @@
+partdown 2
+part "Cup knob" {
+  material "Black plastic" (density: 0.0012 g/mm3)
+  color "#1B1C20"
+  bought
+  designation "Knurled knob, 34 mm"
+  sketch plan on xy { knob = circle(d: 34) - spin(circle(d: 4, center: [18, 0]), count: 18) }
+  knob = extrude(plan, 15)
+  soft = chamfer(edges(knob.top, knob.sides), 1)
+  bore = hole(knob.bottom, at: [0, 0], d: 16.2, depth: 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
