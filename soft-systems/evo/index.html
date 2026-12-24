@@ -6,7 +6,7 @@
 <title>SOFT SYSTEMS EVO · One material through every unit of the master · Tigre Studio</title>
 <meta name="description" content="SOFT SYSTEMS EVO by Henry Mauricio Ortega: one printable cushion (SS03-A CORE LATTICE on an EV armrest) taken through Rhino, Grasshopper, Kangaroo, Karamba3D, Crystallon, Python, rendering and 3D printing, every step documented.">
 <link rel="canonical" href="https://tigrestudio.co/soft-systems/evo/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://tigrestudio.co/soft-systems/evo/"><meta property="og:title" content="SOFT SYSTEMS EVO · One material through every unit of the master"><meta property="og:description" content="SS03-A CORE LATTICE on an EV door armrest, taken through Rhino, Grasshopper, Kangaroo, Karamba3D, Crystallon, Python, rendering and 3D printing."><meta property="og:image" content="https://tigrestudio.co/soft-systems/evo/img/e8_signal_hero.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tigrestudio.co/soft-systems/evo/"><meta property="og:title" content="SOFT SYSTEMS EVO · One material through every unit of the master"><meta property="og:description" content="SS03-A CORE LATTICE on an EV door armrest, taken through Rhino, Grasshopper, Kangaroo, Karamba3D, Crystallon, Python, rendering and 3D printing."><meta property="og:image" content="https://tigrestudio.co/soft-systems/evo/img/e8_studio_door.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF4A1C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../case.css?v=2">
 <script>try{var t=localStorage.getItem("tigre-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../../ts/ts-kit.css?v=3"><script src="../../ts/ts-kit.js?v=4" defer></script>
@@ -133,13 +133,25 @@ html[data-theme=light] .route i{color:#0e8a4b}
 .note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--hot);background:rgba(255,74,28,.14);font-size:15px}
 .sp-fig .shot{background:#f4f2ee}.sp-fig .sp-badge{top:auto;bottom:14px;left:auto;right:14px;color:#fff!important}html[data-theme=light] .sp-fig .shot,html[data-theme=light] .tp-board .shot{outline:1px solid #d6d2ca}
 .tp3 th:nth-child(1){width:22%!important}.tp3 th:nth-child(2){width:38%!important}.tp3 th:nth-child(3){width:40%!important}
-.r-big{margin-top:26px}.r-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.r-three figure{margin:0}.r-three figcaption{margin-top:8px;font-size:12px;opacity:.8}
+.evo-door{margin:32px 0 0}@media(min-width:1000px){.hero>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,3vw,48px);grid-template-rows:auto auto auto 1fr}.hero>.wrap>*{grid-column:1/-1}.hero>.wrap>h1,.hero>.wrap>.tag,.hero>.wrap>.lede{grid-column:1}.hero h1{font-size:clamp(64px,8vw,132px)!important}.hero h1 .br{display:block}.hero>.wrap>.evo-door{grid-column:2;grid-row:2/5;margin-top:28px}.evo-door .shot img{aspect-ratio:4/3!important;object-position:22% 100%}}.evo-door .shot img{aspect-ratio:16/9;object-fit:cover}.evo-door figcaption,.r-two figcaption{margin-top:8px;font-size:12px;opacity:.8}.r-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.r-two figure{margin:0}.r-two .shot img{aspect-ratio:16/10;object-fit:cover}@media(max-width:800px){.r-two{grid-template-columns:1fr}}.r-big{margin-top:26px}.r-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.r-three figure{margin:0}.r-three figcaption{margin-top:8px;font-size:12px;opacity:.8}
 @media(max-width:800px){.r-three{grid-template-columns:1fr}}
 .cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
 .cmp td,.cmp th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
 html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2ca}
 .cmp th{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 @media(max-width:800px){.cmp td:nth-child(5),.cmp th:nth-child(5){display:none}}
+.tpf{margin-top:clamp(40px,5vw,72px);border:1px solid var(--line);border-radius:14px}
+.tpf>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 22px;min-height:64px;box-sizing:border-box}
+.tpf>summary::-webkit-details-marker{display:none}
+.tpf-k{grid-column:1;color:var(--hot);font-size:11px;letter-spacing:.12em}
+.tpf-t{grid-column:1;font:900 clamp(22px,2.6vw,34px)/1 var(--disp)}
+.tpf-m{grid-column:1;font-size:11px;letter-spacing:.06em;opacity:.7;text-transform:uppercase}
+.tpf>summary i{grid-column:2;grid-row:1/4;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font:400 20px/1 var(--mono);font-style:normal;color:var(--hot);transition:transform .2s}
+.tpf[open]>summary i{transform:rotate(45deg);border-color:var(--hot)}
+.tpf>summary:hover .tpf-t,.tpf>summary:focus-visible .tpf-t{color:var(--hot)}
+.tpf>summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:14px}
+.tpf>.tp{margin:0;padding:0 22px 22px;border-top:0}
+.tpf.wire{margin-top:30px}.tpf.wire .cols{margin-top:6px}
 </style>
 </head>
 <body>
@@ -155,12 +167,13 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
  <h1>SOFT<span>.</span><i class="br"></i>EVO</h1>
  <p class="tag">ONE MATERIAL. EVERY UNIT OF THE MASTER.</p>
  <p class="lede">The SS03-A CORE LATTICE from <a href="../">SOFT SYSTEMS</a>, taken off the swatch and onto a real part: a 240 × 80 mm EV door armrest under a 50 N elbow. Each unit of the master becomes one station, and every station hands its result to the next, from the first NURBS surface to a print-ready STL. Every station is documented the same way: six steps, the board, the Grasshopper file.</p>
- <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>42</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
- <div class="hero-grid">
-  <button class="shot dark" type="button" data-full="img/e8_signal_hero.webp"><img src="img/e8_signal_hero.webp" alt="SS03-A EVO armrest lattice rendered in Substance 3D Stager, SIGNAL colourway" width="1600" height="998"></button>
-  <button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="SS03-A EVO armrest, OXIDE colourway" width="1600" height="998"></button>
-  <button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="SS03-A EVO armrest, GLACIER colourway" width="1600" height="1000"></button>
+ <figure class="evo-door"><button class="shot stu" type="button" data-full="img/e8_studio_door.webp" aria-label="Enlarge: SS03-A EVO armrest set in a cream EV door ledge with a metal frame"><img src="img/e8_studio_door.webp" alt="SS03-A EVO armrest set in a cream EV door ledge with a metal frame, window switches ahead of it and an orange light line above: the orange and amber zones sit under the elbow" width="1920" height="1080" fetchpriority="high"></button><figcaption class="mono">SIGNAL, in place &middot; the door card is a stand-in modelled for this picture; the armrest is the E3 file</figcaption></figure>
+ <div class="r-three">
+  <figure><button class="shot stu" type="button" data-full="img/e8_studio_signal.webp" aria-label="Enlarge: SS03-A EVO armrest"><img src="img/e8_studio_signal.webp" alt="SS03-A EVO armrest, SIGNAL colourway: orange and amber pressure zone on a graphite lattice" width="1600" height="998" loading="lazy"></button><figcaption class="mono">SIGNAL · orange on graphite</figcaption></figure>
+  <figure><button class="shot stu" type="button" data-full="img/e8_studio_oxide.webp" aria-label="Enlarge: SS03-A EVO armrest"><img src="img/e8_studio_oxide.webp" alt="SS03-A EVO armrest, OXIDE colourway: crimson and amber pressure zone on a warm dark lattice" width="1600" height="998" loading="lazy"></button><figcaption class="mono">OXIDE · crimson + amber</figcaption></figure>
+  <figure><button class="shot stu" type="button" data-full="img/e8_studio_glacier.webp" aria-label="Enlarge: SS03-A EVO armrest"><img src="img/e8_studio_glacier.webp" alt="SS03-A EVO armrest, GLACIER colourway: ice blue and white pressure zone on a cool grey lattice" width="1600" height="998" loading="lazy"></button><figcaption class="mono">GLACIER · ice on cool grey</figcaption></figure>
  </div>
+ <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>42</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
 </div></header>
 <section class="cstep" id="film" aria-labelledby="h-film"><div class="wrap">
  <div class="cstep-h"><span class="num mono">00 · 2:30 · NARRATED</span><h2 id="h-film">THE FILM</h2></div>
@@ -170,7 +183,7 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
 <section class="cstep" id="route" aria-labelledby="h-route"><div class="wrap">
  <div class="cstep-h"><span class="num mono">00</span><h2 id="h-route">THE ROUTE</h2></div>
  <p class="lede">Nine stations, one per unit. Every Grasshopper file is laid out the same way (six coloured columns, left to right, a READ ME, the solvers named) and every Rhino file carries a step-by-step board. Pick a station, then click through its steps.</p>
- <ul class="route"><li style="--c:#00B4E6"><a href="#e1"><b>E1 · CARRIER</b><span>Rhino · the armrest surface</span><i class="ok">Done</i></a></li><li style="--c:#FF3CAA"><a href="#e2"><b>E2 · ATTRACT</b><span>Grasshopper · elbow field</span><i class="ok">Done</i></a></li><li style="--c:#E6283C"><a href="#e3"><b>E3 · CONFORM</b><span>Data trees · lattice to the top</span><i class="ok">Done</i></a></li><li style="--c:#325AE6"><a href="#e4"><b>E4 · PRESS</b><span>Kangaroo + Anemone</span><i class="ok">Done</i></a></li><li style="--c:#965AFF"><a href="#e5"><b>E5 · LOAD</b><span>Karamba3D · structure</span><i class="ok">Done</i></a></li><li style="--c:#E6283C"><a href="#e6"><b>E6 · CELLS</b><span>Crystallon · voxels + cell</span><i class="ok">Done</i></a></li><li style="--c:#00B4E6"><a href="#e7"><b>E7 · CODE</b><span>Python · no plugin</span><i class="ok">Done</i></a></li><li style="--c:#FF3CAA"><a href="#e8"><b>E8 · RENDER</b><span>Stager · AI pass next</span><i class="ok">Stager done</i></a></li><li style="--c:#FF591F"><a href="#e9"><b>E9 · PRINT</b><span>TPU · print check · STL</span><i class="ok">Done</i></a></li></ul>
+ <ul class="route"><li style="--c:#00B4E6"><a href="#e1"><b>E1 · CARRIER</b><span>Rhino · the armrest surface</span><i class="ok">Done</i></a></li><li style="--c:#FF3CAA"><a href="#e2"><b>E2 · ATTRACT</b><span>Grasshopper · elbow field</span><i class="ok">Done</i></a></li><li style="--c:#E6283C"><a href="#e3"><b>E3 · CONFORM</b><span>Data trees · lattice to the top</span><i class="ok">Done</i></a></li><li style="--c:#325AE6"><a href="#e4"><b>E4 · PRESS</b><span>Kangaroo + Anemone</span><i class="ok">Done</i></a></li><li style="--c:#965AFF"><a href="#e5"><b>E5 · LOAD</b><span>Karamba3D · structure</span><i class="ok">Done</i></a></li><li style="--c:#E6283C"><a href="#e6"><b>E6 · CELLS</b><span>Crystallon · voxels + cell</span><i class="ok">Done</i></a></li><li style="--c:#00B4E6"><a href="#e7"><b>E7 · CODE</b><span>Python · no plugin</span><i class="ok">Done</i></a></li><li style="--c:#FF3CAA"><a href="#e8"><b>E8 · RENDER</b><span>Stager + Blender Cycles</span><i class="ok">Done</i></a></li><li style="--c:#FF591F"><a href="#e9"><b>E9 · PRINT</b><span>TPU · print check · STL</span><i class="ok">Done</i></a></li></ul>
 </div></section>
 <section class="cstep fam" id="e1" aria-labelledby="h-e1" style="--c:#00B4E6"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E1 · RHINO</span><h2 id="h-e1">CARRIER</h2></div>
@@ -361,14 +374,21 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
      </div>
 </div></section>
 <section class="cstep fam" id="e8" aria-labelledby="h-e8" style="--c:#FF3CAA"><div class="wrap">
- <div class="cstep-h"><span class="num mono">E8 · SUBSTANCE 3D STAGER</span><h2 id="h-e8">RENDER</h2></div>
- <p class="lede"><em>Three colourways for the same part.</em> The pressure zone glows where the elbow rests; the rest stays graphite so the structure reads. Rendered in Stager from the E3 lattice. The AI pass in ComfyUI follows the class on December 21–22, and it only goes on this page if it beats these renders.</p>
+ <div class="cstep-h"><span class="num mono">E8 · STAGER + BLENDER CYCLES</span><h2 id="h-e8">RENDER</h2></div>
+ <p class="lede"><em>Three colourways for the same part.</em> The colour is the pressure map: amber where the elbow lands, orange where the forearm rests, graphite where nothing presses. The E3 lattice went to Stager first to pick the colours, then into a Blender studio with a soft side key and a rim light so every strut reads.</p>
+ <div class="r-big"><button class="shot stu" type="button" data-full="img/e8_studio_detail.webp" aria-label="Enlarge: Close-up of the SIGNAL armrest at the elbow end"><img src="img/e8_studio_detail.webp" alt="Close-up of the SIGNAL armrest at the elbow end: amber struts at the peak, orange around them, graphite at the edge" width="1600" height="1179" loading="lazy"></button></div>
+ <div class="r-two">
+  <figure><button class="shot stu" type="button" data-full="img/e8_studio_edge.webp" aria-label="Enlarge: Close-up of the GLACIER armrest from the hand end"><img src="img/e8_studio_edge.webp" alt="Close-up of the GLACIER armrest from the hand end: open cool-grey lattice, thin struts, base skin visible underneath" width="1600" height="1000" loading="lazy"></button><figcaption class="mono">GLACIER · the hand end, where the struts are thinnest</figcaption></figure>
+  <figure><button class="shot stu" type="button" data-full="img/e8_studio_family.webp" aria-label="Enlarge: The three colourways side by side from above"><img src="img/e8_studio_family.webp" alt="The three colourways side by side from above: GLACIER, SIGNAL and OXIDE, each with the same pressure shape" width="1920" height="1080" loading="lazy"></button><figcaption class="mono">Same file, three materials: GLACIER, SIGNAL, OXIDE</figcaption></figure>
+ </div>
+ <details class="tpf" style="margin-top:14px"><summary><span class="mono tpf-k">E8 · FIRST PASS</span><span class="tpf-t">THE STAGER RENDERS</span><span class="mono tpf-m">Substance 3D Stager · where the three colourways were chosen</span><i aria-hidden="true">+</i></summary><div class="tp">
  <div class="r-big"><button class="shot dark" type="button" data-full="img/e8_signal_detail.webp"><img src="img/e8_signal_detail.webp" alt="E8 RENDER: SIGNAL colourway close-up, Tigre orange on graphite" width="1600" height="1179" loading="lazy"></button></div>
  <div class="r-three">
   <figure><button class="shot dark" type="button" data-full="img/e8_signal_hero.webp"><img src="img/e8_signal_hero.webp" alt="E8 RENDER: SIGNAL colourway, Tigre orange on graphite" width="1600" height="998" loading="lazy"></button><figcaption class="mono">SIGNAL · orange on graphite</figcaption></figure>
   <figure><button class="shot dark" type="button" data-full="img/e8_oxide_hero.webp"><img src="img/e8_oxide_hero.webp" alt="E8 RENDER: OXIDE colourway, crimson and amber on graphite" width="1600" height="998" loading="lazy"></button><figcaption class="mono">OXIDE · crimson + amber</figcaption></figure>
   <figure><button class="shot dark" type="button" data-full="img/e8_glacier_hero.webp"><img src="img/e8_glacier_hero.webp" alt="E8 RENDER: GLACIER colourway, icy blue on cool grey" width="1600" height="1000" loading="lazy"></button><figcaption class="mono">GLACIER · ice on cool grey</figcaption></figure>
  </div>
+ </div></details>
 </div></section>
 <section class="cstep fam" id="e9" aria-labelledby="h-e9" style="--c:#FF591F"><div class="wrap">
  <div class="cstep-h"><span class="num mono">E9 · 3D PRINTING</span><h2 id="h-e9">PRINT</h2></div>
