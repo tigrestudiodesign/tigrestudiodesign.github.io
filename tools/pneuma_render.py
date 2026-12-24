@@ -16,6 +16,8 @@ SPP = int(sys.argv[5]) if len(sys.argv) > 5 else 64
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOD = json.load(open(f'{ROOT}/data/pneuma.json'))
 K, EMAX = MOD['k'], MOD['eps_max']
+# hero close-up: the bound side seam is drawn a little wider and prouder so it reads as a bevelled edge at 1920 px
+BIND, BEAD, GATHER = (0.13, 0.0013, 0.00013) if SHOT == 'hero' else (0.09, 0.0009, 0.00025)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -141,7 +143,7 @@ def finger(name, L, w, h, kap, origin, t0, n0, wdir, p_kpa=0, ns=150, nphi=56, r
     L, w, h = L / 1000, w / 1000, h / 1000 * hscale
     t0, n0, wdir, origin = map(lambda a: np.array(a, float), (t0, n0, wdir, origin))
     eps = kap * h
-    gather = 0.00025 * max(0.0, 1 - eps / EMAX)
+    gather = GATHER * max(0.0, 1 - eps / EMAX)
     verts, uvs = [], []
     S = np.linspace(0, L, ns)
     phis = np.linspace(0, 2 * np.pi, nphi, endpoint=False)
@@ -167,7 +169,7 @@ def finger(name, L, w, h, kap, origin, t0, n0, wdir, p_kpa=0, ns=150, nphi=56, r
                 if part != 'bladder': v += gather * math.sin(2 * math.pi * s / 0.0055) * abs(sn) ** 2
             else:
                 v = ab - ab * abs(sn) ** (2 / 7.0)
-            y += 0.0009 * math.exp(-(sn / 0.12) ** 2) * math.copysign(1, cs)  # sewn edge bead
+            y += BEAD * math.exp(-(sn / 0.12) ** 2) * math.copysign(1, cs)  # sewn edge bead
             p = c + y * f * rootf * wdir + v * f * rootf * u
             verts.append(p)
             uvs.append((s, ph / (2 * np.pi) * (2 * ws + 2 * hs)))
@@ -179,7 +181,7 @@ def finger(name, L, w, h, kap, origin, t0, n0, wdir, p_kpa=0, ns=150, nphi=56, r
             faces.append((a, b, b + nphi, a + nphi))
             if part == 'bladder': fm.append(0); continue
             ph = phis[j]; sn = math.sin(ph); s = S[i]
-            if abs(sn) < 0.09: k = 3                       # edge binding
+            if abs(sn) < BIND: k = 3                       # edge binding
             elif sn > 0: k = 0                              # knit top
             elif pad and root_band < s < L - 0.006: k = 1   # grip print
             else: k = 2                                     # woven
@@ -230,8 +232,11 @@ def palm_hub(Rin, alpha, zr, thick=0.024):
     na, nz = 48, 2
     verts, faces, fm, uvs = [], [], [], []
     angs = np.linspace(math.pi - alpha, math.pi + alpha, na)
-    prof = [(Rin, zr[0] + 0.004), (Rin, zr[1] - 0.004), (Rin + 0.004, zr[1]), (Rin + thick - 0.004, zr[1]), (Rin + thick, zr[1] - 0.004),
-            (Rin + thick, zr[0] + 0.004), (Rin + thick - 0.004, zr[0]), (Rin + 0.004, zr[0])]
+    # rounded-rectangle section (r 4 mm, 7 steps per corner) so smooth shading follows real fillets, not 45-degree chamfers
+    rc = 0.004; prof = []
+    for (cr, cz, a0) in ((Rin + rc, zr[1] - rc, 180), (Rin + thick - rc, zr[1] - rc, 90), (Rin + thick - rc, zr[0] + rc, 0), (Rin + rc, zr[0] + rc, -90)):
+        for k in range(7):
+            t = math.radians(a0 - 90 * k / 6); prof.append((cr + rc * math.cos(t), cz + rc * math.sin(t)))
     for a in angs:
         for (r, z) in prof:
             verts.append((r * math.cos(a), r * math.sin(a), z)); uvs.append((a * Rin, z))
@@ -239,13 +244,15 @@ def palm_hub(Rin, alpha, zr, thick=0.024):
     for i in range(na - 1):
         for j in range(npf):
             p = i * npf + j; q = i * npf + (j + 1) % npf
-            faces.append((p, q, q + npf, p + npf)); fm.append(0 if j == 0 else 1)
+            faces.append((p, q, q + npf, p + npf)); fm.append(0 if j == npf - 1 else 1)   # inner flat (r = Rin, last point back to first) is the pad
+    # end caps: one flat ngon each (a centre fan folds the smooth shading into a diagonal crease)
+    ncap = []
     for end in (0, na - 1):
-        c = len(verts); verts.append(np.mean([verts[end * npf + j] for j in range(npf)], axis=0)); uvs.append((0, 0))
-        for j in range(npf):
-            a_, b_ = end * npf + j, end * npf + (j + 1) % npf
-            faces.append((a_, b_, c) if end else (b_, a_, c)); fm.append(1)
-    return build('palm', np.array(verts), faces, fm, [M['pad'], M['champ']], uvs, smooth=True)
+        ring = [end * npf + j for j in range(npf)]
+        faces.append(tuple(ring if end else ring[::-1])); fm.append(1); ncap.append(len(faces) - 1)
+    ob = build('palm', np.array(verts), faces, fm, [M['pad'], M['champ']], uvs, smooth=True)
+    for i in ncap: ob.data.polygons[i].use_smooth = False
+    return ob
 
 def hand(p_kpa, wrap=True):
     """wrap=True: fingers hug the mug (curvature = 1/R). Otherwise curvature from the model at p_kpa."""
@@ -285,7 +292,7 @@ def mug():
     ob = build('mug', verts, faces, [0] * len(faces), [M['ceramic']])
     bpy.ops.mesh.primitive_cylinder_add(radius=R_MUG - 0.0041, depth=0.001, vertices=96, location=(0, 0, 0.098)); bpy.context.object.data.materials.append(M['coffee'])
     bpy.ops.mesh.primitive_torus_add(major_radius=0.021, minor_radius=0.0055, location=(0.057 * math.cos(math.radians(53)), 0.057 * math.sin(math.radians(53)), 0.06), rotation=(math.radians(90), 0, math.radians(53)),
-                                     major_segments=64, minor_segments=20)
+                                     major_segments=160, minor_segments=40)
     h = bpy.context.object; h.data.materials.append(M['ceramic']); bpy.ops.object.shade_smooth()
     return ob
 
@@ -321,6 +328,37 @@ def launch_stage(s=0.25):
     area('rimR', (1.5 * s, 1.1 * s, 1.4 * s), (0, 0, 0.25 * s), 0.25 * s, 380 * s * s, '#BFD4FF', sy=2.6 * s)
     area('key', (-1.8 * s, -2.6 * s, 1.6 * s), (0, 0, 0.2 * s), 1.4 * s, 90 * s * s, '#FFF4E6')
 
+
+def link_to(light_ob, objs, name):
+    """Cycles light linking: the light reaches only these objects (rims must not paint the floor)"""
+    col = bpy.data.collections.new(name)
+    for o in objs: col.objects.link(o)
+    light_ob.light_linking.receiver_collection = col
+
+def hero_stage(product, champ_parts):
+    """hero close-up: one large soft key from the left side, weak fill, linked rims, grounded floor"""
+    world('#050506', 0.0)
+    bpy.ops.mesh.primitive_plane_add(size=10, location=(0, 0, 0)); fl = bpy.context.object
+    fm_, fnt, fb = node_mat('stage floor')
+    ao = fnt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.06; ao.samples = 24
+    mr = fnt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.12
+    fnt.links.new(ao.outputs['AO'], mr.inputs['Value'])
+    mul = fnt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+    mul.inputs[6].default_value = hexc('#2A2A2E'); fnt.links.new(mr.outputs[0], mul.inputs[7]); fnt.links.new(mul.outputs[2], fb.inputs['Base Color'])
+    fb.inputs['Roughness'].default_value = 0.42; fb.inputs['Coat Weight'].default_value = 0.25; fb.inputs['Coat Roughness'].default_value = 0.2
+    fl.data.materials.append(fm_)
+    bpy.ops.mesh.primitive_plane_add(size=10, location=(0, 1.0, 0)); wl = bpy.context.object; wl.rotation_euler = (math.radians(90), 0, 0)
+    wl.data.materials.append(plain('stage wall', '#121214', 0.9))
+    area('wallglow', (0.15, 0.7, 0.05), (0.15, 1.0, 0.45), 0.6, 9, '#F2C79A')       # soft gradient behind, low and warm
+    key = area('key', (-0.42, -0.30, 0.34), (0.0, -0.01, 0.055), 0.42, 30, '#FFF4E6', sy=0.30)   # large softbox, left side
+    fill = area('fill', (0.55, -0.45, 0.12), (0, 0, 0.06), 0.5, 3.2, '#E8EEF8')       # weak fill (~1:10)
+    rimT = area('rimTop', (0.02, 0.32, 0.36), (0, -0.01, 0.07), 0.10, 14, '#FFE6C8', sy=0.45)   # behind/above: top edges of the fingers
+    rimR = area('rimR', (0.40, 0.30, 0.16), (0, 0, 0.06), 0.06, 10, '#DCE6FF', sy=0.30)       # right/behind: mug and handle silhouette
+    rimL = area('rimL', (-0.30, 0.34, 0.22), (-0.06, 0, 0.06), 0.06, 7, '#FFD9A8', sy=0.30)    # left/behind: forearm top line
+    for lo, nm in ((rimT, 'lk_rimT'), (rimR, 'lk_rimR'), (rimL, 'lk_rimL')): link_to(lo, product, nm)
+    soft = area('palmbox', (0.30, -0.62, 0.36), (-0.04, -0.03, 0.06), 0.16, 5, '#FFFFFF', sy=0.06)  # strip softbox seen in the champagne palm
+    link_to(soft, champ_parts, 'lk_palm')
+
 def paper_sweep(col='#CFC6B8', s=0.3):
     sc.view_settings.exposure = -1.1
     verts = []; faces = []; W = 2; R = 0.3 * s
@@ -340,8 +378,12 @@ sc.cycles.max_bounces = 8; sc.render.resolution_x = RX; sc.render.resolution_y =
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -0.1
 
 if SHOT == 'hero':
-    hand(MOD['p_hold'], wrap=True); mug(); launch_stage()
-    cam((0.21, -0.40, 0.2), (-0.01, -0.005, 0.058), 62, fstop=5.6)
+    before = set(bpy.data.objects)
+    hand(MOD['p_hold'], wrap=True); mug()
+    product = [o for o in set(bpy.data.objects) - before if o.type == 'MESH']
+    hero_stage(product, [bpy.data.objects[n] for n in ('palm', 'wrist')])
+    c = cam((0.21, -0.40, 0.2), (-0.01, -0.005, 0.058), 62, fstop=11)
+    c.data.dof.focus_distance = (Vector((0.21, -0.40, 0.2)) - Vector((0.0, -0.042, 0.06))).length   # focus on the front of the fingers
 if SHOT == 'top':
     hand(MOD['p_hold'], wrap=True); mug(); launch_stage()
     cam((0.06, -0.2, 0.43), (-0.03, 0.0, 0.05), 50, fstop=8)
