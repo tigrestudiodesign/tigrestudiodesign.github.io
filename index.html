@@ -4,7 +4,7 @@
 <meta charset="utf-8"><link rel="stylesheet" href="ts/ts-fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Henry Ortega · Multidisciplinary Designer · Footwear, Soft Goods + Product</title>
-<script>(function(){var h=location.hash.slice(1);if(!h||h.charAt(0)==="/"||h==="content"||h==="definition")return;var lens=["fw","cm","dg","ux","work","range","career","how"];location.replace((lens.indexOf(h)>-1?"hire/#":"full/#")+h)})();</script>
+<script>(function(){var h=location.hash.slice(1);if(!h||h.charAt(0)==="/"||h==="content"||h==="definition")return;var lens=["fw","sg","md","cd","cm","dg","ux","range","career","how"];location.replace((lens.indexOf(h)>-1?"hire/#":"full/#")+h)})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Henry Ortega, Tigre Studio: multidisciplinary designer with 16 years in footwear at Nike, from concept to factory tooling. Footwear, soft goods, product, CMF and graphics, built in Rhino and Grasshopper.">
 <meta property="og:type" content="website">
@@ -358,7 +358,7 @@ body.is-404 .home,body.is-404 .case{display:none}
 @media(prefers-reduced-motion:reduce){.mood>.mood-bg{transform:none;transition:none}}
 </style>
 <link rel="stylesheet" href="system/techpack.css">
-<meta name="tl-film" content="img/reel/tigre-reel.mp4|img/reel/tigre-reel.jpg|The reel · six projects in 28 seconds|section.proof">
+<meta name="tl-film" content="img/reel/tigre-reel.mp4|img/reel/tigre-reel.jpg|The reel · six projects in 28 seconds|section.nikeb">
 <style id="mw-css">
 .mw{padding:clamp(72px,10vw,160px) 0;position:relative}
 .mw-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -431,11 +431,14 @@ p{text-wrap:pretty}
 .home .band{padding-block:clamp(64px,8.5vw,124px)}
 .home .contact{padding-top:clamp(80px,10vw,150px)}
 .home .mw{padding-block:clamp(56px,7vw,104px)}
-.home .stages{height:170vh}
 .home .mw-lede{background:var(--ground);padding:14px 16px;margin-left:-16px}
+.nikeb{padding:clamp(56px,7vw,96px) 0;background:var(--ground);position:relative}
+.nikeb .ft{font-weight:500}.nk-n{margin:16px 0 0;font-size:12px;opacity:1}
+@media(max-width:820px){.nikeb .fcard{grid-template-columns:1fr}.nikeb .fcard .im{aspect-ratio:16/9;height:auto}}
+@media(min-width:821px){#fresh .fcard:last-child:nth-child(3n+2){grid-column:span 2}#fresh .fcard:last-child:nth-child(3n+2) .im{aspect-ratio:auto;height:calc((min(100vw,1600px) - 2*var(--pad) - 2*var(--gut))/3*.75)}}
+.home .contact .ctas{margin-top:clamp(28px,3vw,44px)}.home .contact .ctas .cta{margin:0}
 #mwMore{display:none}
 @media(max-width:760px){
-.home .stages{height:150vh}
 .home .mw-g:not(.all) .mw-t:nth-child(n+5){display:none}
 #mwMore{display:flex}
 .home .idx.idx-top li:nth-child(n+8){display:none}
@@ -520,13 +523,32 @@ p{text-wrap:pretty}
     <div class="wrap pg">
       <h2 id="h-proof">From concept to the factory floor</h2>
       <dl><div><dt>Years at Nike, concept to production</dt><dd>16.5</dd></div><div><dt>Years with factories in Taichung</dt><dd>~3</dd></div><div><dt>Tech manuals factories build from</dt><dd>50+</dd></div></dl>
-      <ul><li><a href="hire/#nike">Footwear development <span>→</span></a></li><li><a href="jv-pattern-study/">Pattern + cut parts <span>→</span></a></li><li><a href="soft-goods/">Soft goods for robots <span>→</span></a></li><li><a href="hire/#md">Product, CMF + graphics <span>→</span></a></li><li><a href="downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download>Résumé, PDF <span>↓</span></a></li></ul>
+      <ul><li><a href="hire/#nike">Footwear development <span>→</span></a></li><li><a href="hire/#cd">Computational design <span>→</span></a></li><li><a href="soft-goods/">Soft goods for robots <span>→</span></a></li><li><a href="hire/#md">Product, CMF + graphics <span>→</span></a></li><li><a href="downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download>Résumé, PDF <span>↓</span></a></li></ul>
+    </div>
+  </section>
+  <section class="nikeb" id="nike" aria-labelledby="h-nike">
+    <div class="wrap">
+      <div class="fresh-h"><h2 id="h-nike" data-split>Sixteen years at Nike</h2><a class="mono hot" href="nike/" data-r>All cases →</a></div>
+      <div class="fresh-g">
+        <a class="fcard" href="nike/#flyknit" data-r><span class="im"><img src="hire/img/nk_pad_3d.webp" alt="CAD render of a pad-printing press: etched plate, blue silicone pad and a curved grey knit upper" loading="lazy" width="1600" height="1200"></span><span class="tx"><h3>Pad-printing onto Flyknit</h3><span class="d">Nike Air · 2010 – 2014</span><span class="ft">Developed the method and scaled it with the factories. Nike Milestone Award, 2014.</span><span class="go">Read the case →</span></span></a>
+        <a class="fcard" href="nike/#taichung" data-r><span class="im"><img src="hire/img/nk_link_3d.webp" alt="CAD render: a tabletop model of Beaverton and Taichung joined by lanes carrying drawings and samples" loading="lazy" width="1600" height="1200"></span><span class="tx"><h3>On the floor in Taichung</h3><span class="d">Nike Taiwan PMO · 2014 – 2017</span><span class="ft">Technical lead between Beaverton and tier-1 factories on Flyknit, VaporMax, React and Air.</span><span class="go">Read the case →</span></span></a>
+        <a class="fcard" href="nike/#hyper" data-r><span class="im"><img src="hire/img/nk_hyperboot.webp" alt="Nike × Hyperice Hyperboot, Nike press image" loading="lazy" width="1200" height="800"></span><span class="tx"><h3>Electronics inside soft goods</h3><span class="d">Nike × Hyperice · 2019 – 2025</span><span class="ft">Integration specs for Hyperboot: battery, heat, air and Bluetooth in a shoe. On sale May 2025.</span><span class="go">Read the case →</span></span></a>
+      </div>
+      <p class="mono muted nk-n">First two images: CAD scenes made for this site. Hyperboot: Nike press image.</p>
     </div>
   </section>
   <section class="fresh" id="new" aria-labelledby="h-new">
     <div class="wrap">
       <div class="fresh-h"><h2 id="h-new" data-split>Hero projects</h2><a class="mono hot" href="#work" data-r>All projects ↓</a></div>
       <div class="fresh-g" id="fresh"></div>
+    </div>
+  </section>
+
+  <section class="band" id="work" aria-labelledby="h-work" data-dim=".2">
+    <div class="wrap">
+      <div class="work-h"><h2 id="h-work" data-split>Work</h2><p class="mono muted" data-r data-scramble>14 projects · 3 new · 2026</p></div>
+      <ol class="idx idx-top" id="idx"></ol>
+      <p class="more-p"><button type="button" class="more-b mono" data-more="work" aria-expanded="false">Show all projects ↓</button><a class="arch-l mono" href="archive/">Study archive · 3 parked studies →</a></p>
     </div>
   </section>
 
@@ -600,30 +622,9 @@ p{text-wrap:pretty}
     </div>
   </section>
 
-  <section class="stages" aria-labelledby="h-stage" id="stages">
-    <div class="stage-pin">
-      <div class="wrap grid">
-        <div class="stage-copy" aria-live="polite">
-          <p class="mono hot" id="st-k">Stage 01 · Coat</p>
-          <h2 id="h-stage">The coat</h2>
-          <p id="st-p">Warped noise, sliced into eighteen bands. The pointer is a point attractor: the stripes part around it, the way they bunch on a tiger's shoulder.</p>
-        </div>
-        <div class="stage-ticks" role="group" aria-label="Field stages">
-          <button type="button" data-st="0" aria-current="step"><span class="mono">01</span><b>Coat</b></button>
-          <button type="button" data-st="1"><span class="mono">02</span><b>Pattern</b></button>
-          <button type="button" data-st="2"><span class="mono">03</span><b>Knit</b></button>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 
-  <section class="band" id="work" aria-labelledby="h-work" data-dim=".2">
-    <div class="wrap">
-      <div class="work-h"><h2 id="h-work" data-split>Work</h2><p class="mono muted" data-r data-scramble>14 projects · 3 new · 2026</p></div>
-      <ol class="idx idx-top" id="idx"></ol>
-      <p class="more-p"><button type="button" class="more-b mono" data-more="work" aria-expanded="false">Show all projects ↓</button><a class="arch-l mono" href="archive/">Study archive · 3 parked studies →</a></p>
-    </div>
-  </section>
+  
 
   <section class="band about" id="about" aria-labelledby="h-about" data-dim=".16">
     <div class="wrap grid">
@@ -631,11 +632,11 @@ p{text-wrap:pretty}
       <div class="txt">
         <p data-r>I spent sixteen years in footwear innovation bringing new materials and decoration processes, from bonding and lamination to printing on knit, out of the lab and onto the factory floor. Tigre Studio is where I design colour, material and finish with code, and render them as real materials.</p>
         <p data-r>Today I model in Rhino 9, script in Grasshopper and C#, and render the results myself. I hold an MA in Graphic Design (SHIFTA by ELISAVA) and I'm in a master's in parametric design at ControlMad.</p>
-        <div class="tm-stats" data-r><div><b data-odo="16">16</b><span class="mono muted">years on the factory side</span></div><div><b data-odo="14" id="tm-count">14</b><span class="mono muted">projects on this site</span></div><div><b data-odo="3">3</b><span class="mono muted">lanes: CMF, digital materials, computational</span></div></div>
+        <div class="tm-stats" data-r><div><b>16.5</b><span class="mono muted">years on the factory side</span></div><div><b data-odo="14" id="tm-count">14</b><span class="mono muted">projects on this site</span></div><div><b data-odo="3">3</b><span class="mono muted">lanes: footwear, soft goods, product</span></div></div>
         <ul class="spec mono" data-r>
           <li><span>Base</span><span>Portland, OR · remote</span></li>
           <li><span>Tools</span><span>Rhino 9 · Grasshopper · Substance 3D · Blender · C#</span></li>
-          <li><span>Lanes</span><span>CMF · Digital materials · Footwear · Products · Computational design</span></li>
+          <li><span>Lanes</span><span>Footwear · Soft goods · Product · CMF · Computational design</span></li>
           <li><span>Lived</span><span>Colombia · Norway · US · Taiwan</span></li>
           <li><span>Languages</span><span>English · Español · basic French</span></li>
         </ul>
@@ -683,6 +684,8 @@ p{text-wrap:pretty}
       <p class="mono hot" data-r data-scramble>Open to roles and commissions</p>
       <h2 id="h-contact" data-split>Let's draw<br>the field.</h2>
       <div class="ctas">
+        <a class="cta" href="mailto:ortegatohenry@gmail.com?subject=Role%20for%20Henry%20Ortega"><span>Email Henry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="cta" href="downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download><span>Résumé (PDF)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="cta" href="https://wa.me/19712170821?text=Hi%20Henry%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20with%20Tigre%20Studio." target="_blank" rel="noopener"><span>Message on WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="cta" href="https://www.linkedin.com/in/henryortega/" target="_blank" rel="noopener"><span>Message on LinkedIn</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="cta" href="hire/"><span>Hiring for: pick a role</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -1157,13 +1160,8 @@ const ST=[
  ['Stage 01 · Coat','The coat','Warped noise, sliced into eighteen bands. The pointer is a point attractor: the stripes part around it, the way they bunch on a tiger\'s shoulder.',18],
  ['Stage 02 · Pattern','The pattern','The same isocurves, wrapped around a last. Pattern engineering is slicing a surface at the right heights: the toe springs, the heel tightens, the lines follow.',22],
  ['Stage 03 · Knit','The knit','Flatten the field and it becomes courses of stitches. One definition, three readings: coat, pattern, knit.',30]];
-const stK=D.getElementById('st-k'),stH=D.getElementById('h-stage'),stP=D.getElementById('st-p'),ticks=[...D.querySelectorAll('[data-st]')];
 let cur=-1;
-function setStage(i,fromScroll){if(i===cur)return;cur=i;const s=ST[i];stK.textContent=s[0];stH.textContent=s[1];stP.textContent=s[2];
- ticks.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- field.S.tmode=i;field.S.iso=[6,22,30][i];roM.textContent=['Coat','Pattern','Knit'][i];roI.textContent=s[3];
- if(hasGSAP&&!RM)gsap.fromTo([stH,stP],{yPercent:30,opacity:0},{yPercent:0,opacity:1,duration:.7,ease:'expo.out',stagger:.05})}
-ticks.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.st;const el=D.getElementById('stages');const y=el.offsetTop+(i+.5)*(el.offsetHeight-innerHeight)/3;lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:RM?'auto':'smooth'});if(RM)setStage(i)}));
+function setStage(i){if(i===cur)return;cur=i;field.S.tmode=i;field.S.iso=[6,22,30][i];roM.textContent=['Coat','Pattern','Knit'][i];roI.textContent=ST[i][3]}
 setStage(0);
 
 /* ---------------- router + transitions ---------------- */
@@ -1189,7 +1187,7 @@ function route(){
  D.querySelectorAll('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));
  if(m){const i=P.findIndex(p=>p.slug===m[1]);if(i<0){nf();return 'nf'}
   renderCase(P[i],i);D.body.classList.add('is-case');D.title=`${P[i].t} · TIGRE · Henry Ortega`;field.S.tmode=[0,1,2][i%3];field.S.iso=[6,22,30][i%3];return 'case'}
- if(['/','/work','/about','/contact','/materials'].includes(h)){cur=-1;setStage(0);D.title='Henry Ortega · Tigre Studio · Computational CMF & Digital Materials';const sec=h.slice(1);if(sec)D.querySelector(`[data-nav="${sec}"]`)?.setAttribute('aria-current','page');return sec||'top'}
+ if(['/','/work','/about','/contact','/materials'].includes(h)){cur=-1;setStage(0);D.title='Henry Ortega · Multidisciplinary Designer · Footwear, Soft Goods + Product';const sec=h.slice(1);if(sec)D.querySelector(`[data-nav="${sec}"]`)?.setAttribute('aria-current','page');return sec||'top'}
  nf();return 'nf'}
 function nf(){D.body.classList.add('is-404');D.title='404 · TIGRE';caseEl.innerHTML='';D.getElementById('nf-h').innerHTML='<h1 id="h-nf" style="font-size:clamp(72px,15vw,240px)">This stripe<br>ends here.</h1>'}
 const wipe=[...D.querySelectorAll('#wipe i')];
@@ -1225,7 +1223,7 @@ if(!RM&&hasGSAP){
   .to('[data-intro]',{opacity:1,y:0,duration:.8,ease:'expo.out',stagger:.08},.95)
   .add(()=>R.classList.remove('motion'));
  // the stage section drives the field (one driver: scroll progress → mode)
- ScrollTrigger.create({trigger:'#stages',start:'top top',end:'bottom bottom',onUpdate:s=>{const i=Math.min(2,Math.floor(s.progress*3));if(!D.body.classList.contains('is-case'))setStage(i,true)},invalidateOnRefresh:true});
+ [['#work',1],['#about',2]].forEach(([t,k])=>ScrollTrigger.create({trigger:t,start:'top 60%',onEnter:()=>{if(!D.body.classList.contains('is-case'))setStage(k)},onLeaveBack:()=>{if(!D.body.classList.contains('is-case'))setStage(k-1)}}));/* coat, then pattern, then knit as you go down */
  // the field dims behind reading sections and comes back for the hero and stages
  const dimFor=()=>{if(D.body.classList.contains('is-case')){field.S.tdim=scrollY<innerHeight*.5?.6:.2;return}let v=1;D.querySelectorAll('[data-dim]').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.55&&r.bottom>innerHeight*.45)v=+el.dataset.dim});field.S.tdim=v};
  ScrollTrigger.create({onUpdate:dimFor});addEventListener('hashchange',()=>setTimeout(dimFor,900));

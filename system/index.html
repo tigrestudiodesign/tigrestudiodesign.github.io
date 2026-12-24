@@ -137,6 +137,7 @@ section[id]{scroll-margin-top:56px}
 <meta property="og:url" content="https://tigrestudio.co/system/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="tl-mood" content="../img/mood/loop/system.mp4|One system, every surface.|Mood · design desk||../img/mood/system.webp">
+<style>.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 24px}.f3 figure{margin:0;border:1px solid var(--grid-line);background:var(--surface-raised)}.f3-v{height:clamp(260px,30vw,420px);position:relative;overflow:hidden;background:var(--ground)}.f3 figcaption{padding:18px 20px 22px}.f3 b{display:block;font:900 22px/1 var(--font-head);margin-bottom:10px}.f3 span{font-size:15px;line-height:1.5;color:var(--ink-muted)}@media(max-width:760px){.f3{grid-template-columns:1fr}.f3-v{height:240px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -302,10 +303,12 @@ section[id]{scroll-margin-top:56px}
 <p class="eb">14 · Field</p>
 <h2 data-r>The Field</h2>
 <p class="lede">The signature of every Tigre page: a live field of isocurves, the same stripes a tiger wears and a pattern engineer draws. It moves slowly, bends around your pointer like a Grasshopper attractor, and always parts around words so text sits on clean ground.</p>
+<div class="f3">
+<figure><div class="f3-v" data-tigre-field data-tf-mode="coat" data-tf-iso="6"></div><figcaption><b>THE COAT</b><span>Warped noise, sliced into eighteen bands. The pointer is a point attractor: the stripes part around it, the way they bunch on a tiger's shoulder. For home, product and CMF pages.</span></figcaption></figure>
+<figure><div class="f3-v" data-tigre-field data-tf-mode="pattern" data-tf-iso="22"></div><figcaption><b>THE PATTERN</b><span>The same isocurves, wrapped around a last. Pattern engineering is slicing a surface at the right heights: the toe springs, the heel tightens, the lines follow. For footwear and structure pages.</span></figcaption></figure>
+<figure><div class="f3-v" data-tigre-field data-tf-mode="knit" data-tf-iso="30"></div><figcaption><b>THE KNIT</b><span>Flatten the field and it becomes courses of stitches. One definition, three readings: coat, pattern, knit. For systems, textiles and documentation.</span></figcaption></figure>
+</div>
 <div class="dl">
-<div><b>Coat</b><span>Warped stripes. Home, product and CMF pages.</span></div>
-<div><b>Pattern</b><span>Nested contours around a heel point. Footwear and structure pages.</span></div>
-<div><b>Knit</b><span>Courses with stitch loops. Systems, textiles, documentation.</span></div>
 <div><b>Rules</b><span>One field per page, in the hero. Orange only. Calm under text. Still when the visitor asks for reduced motion. Pauses off-screen.</span></div>
 </div>
 <p class="lede" style="margin-top:24px">Use it: add <code>data-tigre-field data-tf-mode="pattern"</code> to a hero and load <code>ts/field-kit.js</code>. Add <code>data-r</code> to anything that should rise into view.</p>
