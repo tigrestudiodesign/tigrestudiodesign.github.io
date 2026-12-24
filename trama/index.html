@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRAMA · TIGRE · Henry Ortega</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TRAMA: a mountain e-bike whose saddle has no foam. The weave does the work. An industrial design study by Tigre Studio, following Node Lab and Node Kit.">
+<meta property="og:type" content="article"><meta property="og:title" content="TRAMA · No foam. Just weave. · Tigre Studio">
+<meta property="og:description" content="A mountain e-bike whose saddle has no foam: the weave does the work. A digital design study, not built or ridden.">
+<meta property="og:image" content="https://tigrestudio.co/trama/img/og.jpg"><meta property="og:url" content="https://tigrestudio.co/trama/">
+<link rel="canonical" href="https://tigrestudio.co/trama/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0C'/%3E%3Cpath d='M4 4h20v6h-7v14h-6V10H4z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../ts/ts-fonts.css"><link rel="stylesheet" href="../system/product-line.css?v=3"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="trama.css">
+<script>try{var t=localStorage.getItem('tigre-theme');if(!document.documentElement.dataset.theme&&(t==='light'||t==='dark'))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg>TIGRE <small>TRAMA</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#seat">Seat</a><a href="#weaves">Weaves</a><a href="#bike">Bike</a><a href="#broke">What broke</a><a href="#colour">Colour</a><a href="#next">Next</a></nav>
+ <button class="tog" id="tog" type="button" aria-label="Paper / Ink, switch light and dark">Paper / Ink</button>
+</header>
+<main id="main">
+<p class="flag"><b>Design study.</b> Everything here is a CAD model. It hasn't been built, and nobody should ride it yet.</p>
+<section class="phw">
+ <img src="img/cover.webp" width="2000" height="1100" fetchpriority="high" alt="Orange steel mountain e-bike with a woven saddle, woven grips, a woven battery cover and tan tyres, on a pale background">
+ <div class="phw-t"><h1>No foam. Just weave.</h1><p class="tag">TRAMA is Spanish for the thread that crosses the loom, and for the plot of a story. It's a mountain e-bike where the textile has a job.</p></div>
+</section>
+<div class="fline"><div class="wrap"><dl class="facts"><div><dt>Role</dt><dd>Concept, textile and product design</dd></div><div><dt>Method</dt><dd>CAD as code, made with Claude</dd></div><div><dt>Series</dt><dd>Third, after <a href="../node-lab/">Node Lab</a> and <a href="../node-kit/">Node Kit</a></dd></div><div><dt>Status</dt><dd>Digital model, not built or ridden</dd></div></dl></div></div>
+<div class="sixty">
+ <div><h3>The question</h3><p>Fabric on a bike usually covers something. What if it carried the rider instead?</p></div>
+ <div><h3>The idea</h3><p>A saddle with no foam. One cover, tensioned over an open rim, with a different weave in each zone.</p></div>
+ <div><h3>The hard part</h3><p>The first version looked finished and wasn't. A safety review found ten ways it could hurt someone.</p></div>
+ <div><h3>Where it is</h3><p>All ten have been redesigned on screen. The next proof has to be a real sample.</p></div>
+</div>
+
+<section id="seat" class="band"><div class="wrap">
+ <div class="sh"><h2>One cover, four jobs</h2><p>The long white threads run whole from tail to nose. <b>Only the way they cross changes.</b> So the saddle goes from firm to springy with no seams between zones.</p></div>
+ <div class="t-two"><img src="img/seat.webp" width="1600" height="1200" loading="lazy" alt="Woven saddle on a stand: orange plain weave at the back, blue twill in the middle, yellow satin at the nose and an open mesh down the centre">
+ <dl class="zones"><div style="--z:#FF5A1F"><dt>Plain weave, at the back</dt><dd>The most crossings, so it's meant to be the firmest. It sits under the sit bones.</dd></div><div style="--z:#58BFE6"><dt>Twill, in the middle</dt><dd>Fewer crossings, so the threads can shift more and follow the thigh.</dd></div><div style="--z:#FFC83D"><dt>Satin, on the nose</dt><dd>Long floats make a smooth face, where legs rub most.</dd></div><div style="--z:var(--muted)"><dt>Open mesh, down the centre</dt><dd>Thinner threads leave gaps for air and take pressure off the middle.</dd></div></dl></div>
+ <figure class="t-full"><img src="img/macro.webp" width="1920" height="1080" loading="lazy" alt="Close view of the three weaves meeting, with thin threads and open gaps along the centre"><figcaption>Every thread is modelled over and under, following its weave. In a real one, a loom or a weaver decides what is possible. Rendered in Adobe Substance 3D Stager, like the picture above.</figcaption></figure>
+ <div class="dec"><div><h3>Seven layers, no glue</h3><p>From the top: long threads, cross threads, four purple backup straps, a soft sleeve, the rim, the steel rails, and an orange ring that pulls the cover tight.</p><p><b>If the cover ever tears, the straps are meant to catch the rider</b> before the hard parts do.</p></div><img src="img/seat_x.webp" width="1200" height="1500" loading="lazy" alt="The saddle taken apart in layers: white threads, coloured threads, purple straps, pale sleeve, dark rim, steel rails and orange ring with its screws"></div>
+ <div class="sagbox"><div><h3>How far do you sink?</h3><p>Move the sliders. A tighter cover sinks less, like a drum. The purple strap waits about 15 mm below.</p>
+  <label class="dial"><span>Load on the saddle</span><input id="kg" type="range" min="20" max="120" value="60"><output id="kgo"></output></label>
+  <label class="dial"><span>Cover tension</span><input id="ten" type="range" min="4" max="20" value="8"><output id="teno"></output></label>
+  <p class="sagsay" id="sagsay" aria-live="polite"></p><p class="fine">A one-line estimate: sink = 0.125 × load (N) ÷ tension (N/mm). It treats the cover as evenly tight, so it can't tell the weaves apart. Only a sample can.</p></div>
+  <svg id="sag" viewBox="0 0 640 380" role="img" aria-label="Section through the saddle showing how far the cover sinks towards the backup strap"></svg></div>
+</div></section>
+
+<section id="weaves" class="band"><div class="wrap">
+ <div class="sh"><h2>Six weaves, five jobs</h2><p>I started from a chart of six common weaves and put five of them to work. <b>Pick one.</b> The small grid is its recipe: a coloured square means the long thread is on top.</p></div>
+ <div class="deck pick" id="wp" role="group" aria-label="Weaves"></div>
+ <div class="wv"><svg id="big" viewBox="0 0 640 520" role="img"></svg><div class="wv-t"><svg id="draft" viewBox="0 0 160 160" role="img"></svg><h3 id="wn"></h3><p id="wd"></p><dl><div><dt>Crossings</dt><dd id="wc"></dd></div><div><dt>Longest float</dt><dd id="wf"></dd></div><div><dt>Where it lives</dt><dd id="wj"></dd></div></dl></div></div>
+</div></section>
+
+<section id="bike" class="band"><div class="wrap">
+ <div class="sh"><h2>A frame built around the thread</h2><p>Node Lab showed that a steel lug does a lot of work for its weight. TRAMA takes that further: <b>orange steel tubes, brazed into printed steel lugs.</b></p></div>
+ <figure class="t-full"><img src="img/hero.webp" width="1920" height="1200" loading="lazy" alt="The complete bike seen from the front right, with twin orange tubes, a battery inside the frame and a low, flat shock"><figcaption>Two arched tubes on top, two below that carry the battery, and a shock lying almost flat.</figcaption></figure>
+ <div class="wfam"><div><h3>Grips</h3><p>Basket weave, over a soft core.</p></div><div><h3>Battery cover</h3><p>Twill, to take knocks and mud.</p></div><div><h3>Shock sleeve</h3><p>Plain weave, to keep grit out.</p></div><div><h3>Tool straps</h3><p>Herringbone, holding a canvas roll.</p></div></div>
+ <figure class="t-full"><img src="img/detail.webp" width="1400" height="900" loading="lazy" alt="Close view of the woven battery cover, the shock sleeve and the tool straps on the orange tubes"><figcaption>The same threads and the same colours, from the saddle to the shock.</figcaption></figure>
+ <div class="dec"><div><h3>It moves</h3><p>In the model the rear wheel rises about 130 mm and the fork slides 150 mm. I moved each joint through its range and looked for parts that hit each other.</p><p><b>One still does:</b> the chain is drawn stiff, so it touches the chainring bolts near full travel.</p></div><img src="img/bump.webp" width="1600" height="1000" loading="lazy" alt="Side view of the bike with the fork and the rear suspension compressed"></div>
+ <figure class="t-full"><img src="img/bike_x.webp" width="1920" height="1200" loading="lazy" alt="The bike taken apart: wheels, rear triangle, frame, motor, battery, fork, bars and saddle floating apart"><figcaption>The whole bike, taken apart.</figcaption></figure>
+</div></section>
+
+<section id="broke" class="band"><div class="wrap">
+ <div class="sh"><h2>What broke</h2><p>Before any more pictures, I had Claude review both models as if someone would really ride them. <b>These are the ten faults it found, and what I changed.</b> The figures are estimates, not lab tests.</p></div>
+ <div class="tw" tabindex="0" role="region" aria-label="Faults and changes"><table class="tbl stk"><thead><tr><th>Part</th><th>What was wrong</th><th>What I changed</th></tr></thead><tbody>
+ <tr><th>Saddle rails</th><td data-l="Wrong">The steel was too soft. It would bend under a seated adult.</td><td data-l="Now">Tempered spring steel. A 100 kg load now uses about a quarter of its strength.</td></tr>
+ <tr><th>Saddle rim</th><td data-l="Wrong">Too thin for plastic.</td><td data-l="Now">A 16 mm rim and a 22 mm rear bridge. In a 300 kg hit, the estimate leaves a margin of 1.6.</td></tr>
+ <tr><th>Cover</th><td data-l="Wrong">Only friction held it. It could pull out.</td><td data-l="Now">Threads loop round the rim or are sewn in. The ring only tightens.</td></tr>
+ <tr><th>Backup straps</th><td data-l="Wrong">They touched the rim but weren't tied to it.</td><td data-l="Now">Each one wraps the rim and is sewn back on itself.</td></tr>
+ <tr><th>Saddle clamp</th><td data-l="Wrong">A solid block that couldn't clamp anything.</td><td data-l="Now">A lid and a cradle, with two bolts.</td></tr>
+ <tr><th>Brake discs</th><td data-l="Wrong">The bolts stopped short of the hubs. The discs would have spun freely.</td><td data-l="Now">Six-bolt mounts that meet the disc, with about 10 mm of thread.</td></tr>
+ <tr><th>Wheel axles</th><td data-l="Wrong">Nothing stopped them sliding out.</td><td data-l="Now">Both screw into the far side.</td></tr>
+ <tr><th>Handlebar</th><td data-l="Wrong">The usual load for a mountain bike would have folded it.</td><td data-l="Now">Stronger alloy, a thicker wall and a longer taper. Estimated margin: 1.67.</td></tr>
+ <tr><th>Battery</th><td data-l="Wrong">The mounting screws went inside the pack. That's a fire risk.</td><td data-l="Now">A bought, certified pack, held from outside with a key lock.</td></tr>
+ <tr><th>Frame tubes</th><td data-l="Wrong">A hard landing would have pushed them past their limit.</td><td data-l="Now">Thicker tubes. The estimated stress fell from 556 to 254 MPa, and the steel yields at 435.</td></tr>
+ </tbody></table></div>
+ <div class="cost"><b>+3.9 kg</b><p>That's what those changes cost. The bike went from about 27.6 to 31.5 kg, which is heavy even for an e-bike. <b>Getting it back down is the next design problem.</b></p></div>
+</div></section>
+
+<section id="colour" class="band"><div class="wrap">
+ <div class="sh"><h2>Three ways to dress it</h2><p>Threads and paint carry the colour, so one bike can change character and keep the same parts.</p></div>
+ <div class="deck pick" id="cp" role="group" aria-label="Colourways"><button type="button" data-i="hero" aria-pressed="true">Taller</button><button type="button" data-i="night" aria-pressed="false">Noche</button><button type="button" data-i="colombia" aria-pressed="false">Colombia</button></div>
+ <figure class="t-full"><img id="cw" src="img/hero.webp" width="1920" height="1200" loading="lazy" alt="Orange frame with blue and white weaves"><figcaption id="cc">Taller, “workshop”: orange tubes, bare steel, tan tyres.</figcaption></figure>
+</div></section>
+
+<section id="next" class="band"><div class="wrap">
+ <div class="sh"><h2>What it still needs</h2><p>A model can tell you what's wrong. <b>It can't tell you that it's right.</b></p></div>
+ <div class="ver"><div><h3>Weave one</h3><p>A full-size saddle cover, pulled tight on a rim. That's how to learn how firm each weave really is, and whether it stays comfortable.</p></div><div><h3>Test it</h3><p>Threads, straps, stitching and brazed joints have no strength figures yet. A frame engineer and real ISO 4210 tests come before any ride.</p></div><div><h3>Lose weight</h3><p>Look again at the lugs and the tubes, and keep only the metal that works.</p></div></div>
+ <p class="src">The six weaves come from a chart by Hanlin Textile. The first frame study borrowed the general layout of a sketch by another designer. This frame has its own shape and doesn't follow it. No brand was involved.</p>
+</div></section>
+</main>
+<div class="spectrum"></div>
+<footer><div class="wrap"><span>TRAMA · Design by Henry Ortega, Tigre Studio, 2026</span><span>Every product image is rendered from the CAD model</span><a href="../node-lab/">Node Lab</a><a href="../node-kit/">Node Kit</a><a href="../#/work">All work</a></div></footer>
+<script src="trama.js"></script>
+<script src="/tl/layer.js?v=26" defer></script>
+</body>
+</html>

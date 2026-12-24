@@ -6,7 +6,7 @@ import numpy as np,bpy
 from mathutils import Vector,Matrix
 SRC,OUT=sys.argv[1:3];W,H,SPP=map(int,sys.argv[3:6]);v3=lambda s:Vector([float(x)/1000 for x in s.split(',')])
 CAM,LOOK=v3(sys.argv[6]),v3(sys.argv[7]);LENS=float(sys.argv[8]);BG=sys.argv[9] if len(sys.argv)>9 else '#CFC8BA'
-D=json.load(open(SRC));bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
+PAL=json.loads(os.environ.get('PAL','{}'));YARN=int(os.environ.get('YARN','0'));D=json.load(open(SRC));bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
 def lin(h):
     c=[int(h[i:i+2],16)/255 for i in(1,3,5)];return[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in c]+[1]
 mats={}
@@ -15,11 +15,12 @@ def mat(kind,col):
     if k in mats:return mats[k]
     m=bpy.data.materials.new(kind+col);m.use_nodes=True;nt=m.node_tree;b=nt.nodes['Principled BSDF'];mats[k]=m;I=b.inputs
     I['Base Color'].default_value=lin(col);q=kind.lower();r,spec,coat=.42,.45,.12;bump=None
-    if 'painted' in q:r,coat=.38,.2
-    elif any(s in q for s in('steel','brass','alumin','chrome','metal')):I['Metallic'].default_value=1;r=.28;bump=(900,.00002)
+    if 'tpu' in q:r,spec,coat=.55,.3,0
+    elif 'painted' in q or '4130' in q:r,coat=.38,.2
+    elif any(s in q for s in('steel','stainless','6061','4130','316','brass','alumin','chrome','metal')):I['Metallic'].default_value=1;r=.28;bump=(900,.00002)
     elif any(s in q for s in('acrylic','glass','clear')):I['Alpha'].default_value=.55;r,coat=.12,1
     elif 'silicone' in q:r,spec,coat=.34,.5,.1;I['Subsurface Weight'].default_value=.12;I['Subsurface Radius'].default_value=(.004,.003,.002)
-    elif any(s in q for s in('knit','yarn','polyester','nylon','textile')):r,spec,coat=.9,.15,0;bump=(1800,.00012);I['Sheen Weight'].default_value=.35
+    elif any(s in q for s in('canvas','tenacity','webbing','knit','yarn','polyester','nylon','textile')):r,spec,coat=.9,.15,0;bump=(1800,.00012);I['Sheen Weight'].default_value=.35
     elif any(s in q for s in('kraft','card','paper')):r,spec,coat=.85,.15,0;bump=(900,.00005)
     elif 'ink' in q:r,spec,coat=.38,.4,.1
     elif 'rubber' in q:r,spec,coat=.7,.25,0
@@ -34,8 +35,10 @@ for b in D['bodies']:
     if k not in cache:
         F=dec(s['indices'],np.uint32).reshape(-1,3);me=bpy.data.meshes.new('m');me.from_pydata(P.tolist(),[],F.tolist());me.update()
         if len(s['normals'])==len(s['positions']):me.polygons.foreach_set('use_smooth',[True]*len(F));me.normals_split_custom_set_from_vertices(dec(s['normals'],np.float32).reshape(-1,3).tolist())
-        me.materials.append(mat(b['material'],b['color']));cache[k]=me
+        me.materials.append(mat(b['material'],PAL.get(b['color'].lower()+'|'+b['material'],PAL.get(b['color'].lower(),b['color']))));cache[k]=me
     o=bpy.data.objects.new(b['id'],cache[k]);bpy.context.collection.objects.link(o);o.matrix_world=Matrix.Scale(.001,4)@Matrix(A.tolist())
+    if YARN and any(t in b['material'].lower() for t in('yarn','tenacity')):
+        w=o.modifiers.new('w','WELD');w.merge_threshold=.02;sb=o.modifiers.new('s','SUBSURF');sb.levels=sb.render_levels=YARN
 S=(CAM-LOOK).length  # scene scale: the lights follow the camera distance
 v=[];f=[];pr=[(-4,0),(1.1*S,0)]+[(1.1*S+.7*S*math.sin(a),.7*S-.7*S*math.cos(a))for a in np.linspace(0,math.pi/2,16)]+[(1.8*S,5*S)]
 for y,z in pr:v+=[(-9,LOOK.y+y,lo/1000+z-.0002),(9,LOOK.y+y,lo/1000+z-.0002)]
