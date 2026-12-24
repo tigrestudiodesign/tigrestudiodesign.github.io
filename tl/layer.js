@@ -170,6 +170,8 @@
     '.tl-ix-b i{display:grid;grid-template-columns:repeat(3,4px);gap:2px}.tl-ix-b i u{display:block;width:4px;height:4px;background:#F2EEE6}.tl-ix-b i u:nth-child(5){background:var(--tl-acc-src)}',
     '.tl-ix-b kbd{font:inherit;color:#8F8A80;border:1px solid #3A3A3C;border-radius:4px;padding:3px 5px;letter-spacing:.04em}',
     '@media (hover:none){.tl-ix-b kbd{display:none}}',
+    /* compact: after a moment the pill shrinks to its 44 px grid icon so it never sits over tables or text; it opens again on a new section, hover or focus */
+    '.tl-ix-b.tl-mini{width:44px;padding:0;gap:0;justify-content:center}.tl-ix-b.tl-mini .tl-ix-t,.tl-ix-b.tl-mini .tl-ix-sec,.tl-ix-b.tl-mini kbd{display:none}',
     '.tl-ix-sec{max-width:min(34vw,280px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#A8A39A;font-weight:600;padding-left:10px;border-left:1px solid #3A3A3C}',
     '@media(max-width:600px){.tl-ix-sec{max-width:46vw}.tl-ix-b.tl-l .tl-ix-sec{display:none}}',
     '.tl-ix{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-start;justify-content:center;padding:min(10vh,80px) 16px 16px;background:rgba(5,5,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
@@ -327,12 +329,18 @@
       ov.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-sec]'); if (a) { e.preventDefault(); go(a); return; } if (e.target === ov || (e.target.closest && e.target.closest('.tl-ix-h button'))) close(); });
       body.appendChild(ov);
       var btn = d.createElement('button'); btn.type = 'button'; btn.className = 'tl-ix-b'; btn.setAttribute('aria-label', 'Open the project index'); btn.setAttribute('aria-haspopup', 'dialog');
-      btn.innerHTML = '<i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i>INDEX<span class="tl-ix-sec" hidden></span><kbd>' + (/Mac|iP/.test(navigator.platform) ? '⌘K' : 'CTRL K') + '</kbd>';
+      btn.innerHTML = '<i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i><span class="tl-ix-t">INDEX</span><span class="tl-ix-sec" hidden></span><kbd>' + (/Mac|iP/.test(navigator.platform) ? '⌘K' : 'CTRL K') + '</kbd>';
       btn.addEventListener('click', open); body.appendChild(btn); de.classList.add('tl-has-ix');
       d.querySelectorAll('.tl-foot-ix').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
       var railEl = d.querySelector('.tl-rail'), railIn = false;
       if (railEl && 'IntersectionObserver' in W) new IntersectionObserver(function (es) { railIn = es[0].isIntersecting; vis(); }).observe(railEl);
       var lab = btn.querySelector('.tl-ix-sec'), curS = '';
+      var miniT = 0, wasOn = false, hold = false;
+      function peek() { btn.classList.remove('tl-mini'); clearTimeout(miniT); miniT = setTimeout(function () { if (!hold) btn.classList.add('tl-mini'); }, 1800); }
+      btn.addEventListener('pointerenter', function () { hold = true; btn.classList.remove('tl-mini'); });
+      btn.addEventListener('pointerleave', function () { hold = false; peek(); });
+      btn.addEventListener('focus', function () { hold = true; btn.classList.remove('tl-mini'); });
+      btn.addEventListener('blur', function () { hold = false; peek(); });
       /* move to the left corner when the page has its own fixed widget bottom-right (mini viewers, toolbars) */
       var lastDodge = 0;
       function dodge() {
@@ -345,10 +353,11 @@
       }
       function vis() {
         btn.classList.toggle('on', W.scrollY > Math.min(600, innerHeight * .8) && !railIn);
+        var isOn = btn.classList.contains('on'); if (isOn && !wasOn) peek(); wasOn = isOn;
         var nw = Date.now(); if (nw - lastDodge > 400) { lastDodge = nw; dodge(); }
         if (!S.length || !lab) return; var c = '', k = 0;
         for (var i = 0; i < S.length; i++) { if (S[i][1].getBoundingClientRect().top < innerHeight * .35) { c = S[i][0]; k = i + 1; } }
-        if (c !== curS) { curS = c; lab.textContent = c ? String(k).padStart(2, '0') + ' / ' + String(S.length).padStart(2, '0') + ' · ' + c : ''; lab.hidden = !c; }
+        if (c !== curS) { curS = c; lab.textContent = c ? String(k).padStart(2, '0') + ' / ' + String(S.length).padStart(2, '0') + ' · ' + c : ''; lab.hidden = !c; if (c && wasOn) peek(); }
       }
       W.addEventListener('scroll', vis, { passive: true }); vis();
       d.addEventListener('keydown', function (e) {
