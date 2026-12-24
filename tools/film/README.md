@@ -82,3 +82,9 @@ Keep the mp4 under 12 MB (CRF 21-24).
   (the head up to `P = dict(ring=22)` is exec'd). The deck opens on the page's exploded-view offsets while it rises clear of the cove; camera eases
   from the hero 3/4 toward the exploded view. `HLENS=66 HLZ=.8 XLENS=58 XLZ=.55 FN=48`: ~35 s a frame at 10 spp on 2 CPUs. Poster at 0.97.
   The title card's head must fit 1280 px: "RT-03 HOME CONTROL" ran off the frame, so the card uses the page's h1 (TURN IT DOWN).
+- `rt02_teach.py`: RT-02, the twin, console, big arm and blocks from `rt-02/data` (the page's own viewer files) with the materials, rig and hero set of
+  `tools/rt02_render.py` (the head up to `if SHOT == 'hero':` is exec'd). Not an explode: both arms move together on the page's own joint rig from a
+  raised start, reach down, close the finger on block one (the script's PICK pose) and lift it into the hero pose; the camera swings 14 degrees.
+  `LZ=1.8 FLENS=54 FN=48`: ~25 s a frame at 10 spp on 2 CPUs. Poster at 0.97. make_film.py writes one-line cues: wrap them to ~40 characters and add
+  `line:82%` before copying film.vtt. Seeking in a local check needs a server that answers Range requests (python's http.server does not).
+  The FILM section sits directly under the hero (before the facts strip): a checker rejected it below the WHO/PROBLEM block.

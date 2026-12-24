@@ -1,0 +1,151 @@
+{
+ "project": "rt-02",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL PROTOTYPE · RENDERED FROM THE RT-02 CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · RT-02",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "LEARNING KIT · PRODUCT DESIGN · CMF",
+   "head": "TEACH IT BY HAND",
+   "sub": "RT-02 ROBOT ARM · 169 CAD PARTS · 58 PRINTED · 3 COLOURWAYS",
+   "line": "R T zero two. A robot arm kit for ages ten and up, built with an adult.",
+   "cap": "RT-02. A robot arm kit for ages 10 and up, built with an adult."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-02/img/hero.webp",
+   "move": "in",
+   "head": "MOST KITS START WITH CODE",
+   "sub": "THE FUN PART COMES LAST",
+   "bullets": [
+    "Most robot kits start with code",
+    "The fun part comes last",
+    "Many kids never get there"
+   ],
+   "line": "Most robot kits start with code. The fun part comes last, and many kids never get there."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "KIDS WHO TAKE THINGS APART.",
+   "hot_last": true,
+   "sub": "AND THE PARENT, TEACHER OR OLDER FRIEND WHO BUILDS WITH THEM",
+   "line": "Kids who take things apart, and the parent, teacher or older friend who builds with them."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/rtf2/fr/x_*.png",
+   "head": "START WITH YOUR HANDS",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD MODEL",
+   "line": "Start with your hands. Bend the small arm, and the big one copies you.",
+   "cap": "Start with your hands. Bend the small arm, and the big one copies you.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3
+  },
+  {
+   "label": "04 · RECORD",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-02/img/console.webp",
+   "move": "in",
+   "head": "RECORD, PLAY, STOP",
+   "sub": "THE TWIN IS ABOUT 70 % OF THE BIG ARM",
+   "bullets": [
+    "Press record, then play",
+    "It does the move again on its own",
+    "A red light blinks for three seconds first"
+   ],
+   "line": "Press record, and it does the move again on its own. A red light blinks for three seconds first."
+  },
+  {
+   "label": "05 · ELECTRONICS",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-02/img/exploded.webp",
+   "move": "in",
+   "head": "ONE PLUG, ONE COLOUR",
+   "sub": "5 V · 6 FUSES · ABOUT $230 IN BOUGHT PARTS, AN ESTIMATE",
+   "bullets": [
+    "Each joint has its own coloured tape and plug",
+    "Match the colours and it works",
+    "Nobody needs a soldering iron"
+   ],
+   "line": "Each joint has its own coloured tape and its own plug. Nobody needs a soldering iron."
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-02/img/plates.webp",
+   "move": "in",
+   "head": "SIX PLATES",
+   "sub": "58 PRINTED PIECES ON A 256 MM BED",
+   "bullets": [
+    "About 550 g of PETG and 414 g of PLA",
+    "11 g of soft TPU, plus supports",
+    "66 small build steps, with the wiring and the tests"
+   ],
+   "line": "Fifty-eight printed pieces on six plates, and a plan of sixty-six small build steps.",
+   "cap": "58 printed pieces on six plates, and a plan of 66 small build steps."
+  },
+  {
+   "label": "07 · SMALL HANDS",
+   "theme": "dark",
+   "layout": "type",
+   "head": "KIDS CHANGED ALMOST EVERYTHING.",
+   "hot_last": true,
+   "sub": "KEYS SCREWED ON · BLOCKS TOO BIG TO SWALLOW · STOP CUTS MOTOR POWER",
+   "line": "Making it for kids changed almost everything. Stop now cuts the motor power directly."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-02/img/trio.webp",
+   "move": "in",
+   "head": "ORANGE MEANS HANDS ON",
+   "sub": "INK · PAPER · SIGNAL · COLOUR STUDIES, PAPER LEADS",
+   "bullets": [
+    "If it's orange, you turn it, press it or pinch it",
+    "Red is saved for one thing: stop",
+    "Same rule as RT-01"
+   ],
+   "line": "If it's orange, you turn it, press it or pinch it. Red is saved for one thing: stop."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-02/img/stack.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "CHECKED ON A DIGITAL MODEL · NEXT: THE SEVEN-PART TEST SET",
+   "bullets": [
+    "Nothing printed, wired or tested with children",
+    "The elbow is now the weakest joint",
+    "Someone qualified checks a finished one first"
+   ],
+   "line": "Nothing has been printed, wired or tested with children. Next: print the seven-part test set."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "RT-02",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "R T zero two. A digital prototype, not built yet.",
+   "cap": "RT-02. A digital prototype, not built yet."
+  }
+ ]
+}
