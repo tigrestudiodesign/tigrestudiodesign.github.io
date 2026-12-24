@@ -1,0 +1,31 @@
+# PROJECT FILMS
+
+One narrated explainer film per project, in the style of the UNIT 1024 films on Robot Perforation
+(Henry, Dec 24 2026: "cada uno de mis proyectos ... un film que explique de qué se trata, con las mismas voces, los mismos acentos").
+
+## The house rules
+- Voice: Kokoro open-source TTS, voice `bf_emma` (British English female, synthetic), `lang en-gb`, speed 0.95. Credit it on the page; never present it as a real person.
+- Captions: WebVTT, English, on by default.
+- Score: the quiet generated pad + low pulse in `make_film.py`, ducked under the voice.
+- Look: 1280 x 720, ink / paper cards on the 40 px grid, `TIGRE STUDIO` top left with the orange rule, chapter label top right (`03 · MAKE`), heavy ALL-CAPS Inter Display Black headline, JetBrains Mono micro-type footer, spectrum stripe on the title and end cards.
+- Story order (60-80 s, 8-11 scenes): title · problem · the idea · how it works · how it is made · CMF · not proven yet · end card.
+- Pictures: only the project's own geometry. At least one shot rendered for the film from the real model (orbit, explode, turntable); the rest can be the page's own renders and drawings with a slow push. No generated images, no third-party marks, nothing Nike-proprietary.
+- Claims: only what the page already says. Estimates stay labelled. End with what is not proven yet.
+
+## Build
+```
+pip install --break-system-packages kokoro-onnx soundfile fonttools brotli
+mkdir -p /tmp/kok && cd /tmp/kok && for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+python3 tools/film/make_film.py tools/film/<project>.json /tmp/film/<project>      # ~1-2 min for 70 s
+```
+Then copy `film.mp4`, `film.jpg`, `film.vtt` into the project's `img/` and add the FILM section after the hero
+(see `vuelta/index.html`, class `tfilm`: `<video controls playsinline preload="none" poster>` + `<track kind="captions" default>`).
+Keep the mp4 under 12 MB (CRF 21-24).
+
+## 3D shots
+- `vuelta_orbit.py`: the VUELTA 03 studio set (from `tools/vuelta3_render.py`) with the camera orbiting the chair.
+  Model: `tools/vuelta3_model.py VUELTA_02.3dm OUTDIR` (Drive, 1.4 MB) writes `parts.npz`.
+  `FILM_FRAMES=72 FILM_ARC=50 FILM_W=1280 FILM_H=720 FILM_SPP=10 FILM_ZOOM=1.25 FILM_SHIFTX=-0.2` takes ~23 s a frame on 2 CPUs.
+- For other projects, copy the project's own render script the same way: keep its materials and lights, animate only the camera
+  (or the explode distance), render 60-90 frames at 1280 x 720 and 8-12 samples with denoise. `frames` in the storyboard plays them
+  across the scene; a scene longer than the frame count holds frames, so render about 24 frames per second of scene.

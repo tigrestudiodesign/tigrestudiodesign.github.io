@@ -1,0 +1,32 @@
+{
+ "project": "vuelta",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "CONCEPT FILM · EVERY IMAGE RENDERED FROM THE VUELTA 03 MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {"label": "00 · VUELTA 03", "theme": "dark", "layout": "title", "kicker": "FOOTWEAR TO FURNITURE · LOUNGE CHAIR", "head": "VUELTA 03", "sub": "NO FOAM · NO FABRIC · 16.9 M OF BRAID",
+   "line": "Vuelta zero three. A lounge chair with no foam, and no fabric."},
+  {"label": "01 · WHY", "theme": "dark", "layout": "type", "head": "GLUED. STAPLED. HIDDEN.", "hot_last": true, "sub": "WHAT UPHOLSTERY DOES TO A CHAIR",
+   "line": "Upholstery is glued and stapled. It is hard to repair, and it hides the structure."},
+  {"label": "02 · THE IDEA", "theme": "dark", "layout": "full", "frames": "/tmp/vf/studio_dark_*.png", "poster": true, "head": "NO FOAM. NO FABRIC.", "sub": "ONE SEWN COIL FOR THE SEAT · ONE FOR THE BACK · A BENT STEEL FRAME",
+   "line": "So everything goes, except the braid. One sewn coil for the seat, one for the back, lashed to a bent steel frame."},
+  {"label": "03 · ORIGIN", "theme": "light", "layout": "right", "img": "vuelta/img/v3_seam_signal.webp", "move": "in", "head": "SEWN BRAID TO BRAID", "sub": "FROM THE SOMBRERO VUELTIAO",
+   "line": "The structure comes from the sombrero vueltiao of the Zenú people of Colombia: a braided strip, sewn to itself, round and round."},
+  {"label": "04 · THE COIL", "theme": "light", "layout": "right", "img": "vuelta/img/v3_top_signal.webp", "move": "in", "head": "THE BODY SETS THE SPACING", "sub": "SEATED-BODY ESTIMATE · NOT A MEASUREMENT",
+   "bullets": ["Tight where you sit", "Opening ring by ring to the tube", "Every cord in a straight spoke"],
+   "line": "A seated-body estimate sets the spacing. Tight where you sit, opening ring by ring towards the tubes."},
+  {"label": "05 · MAKE", "theme": "light", "layout": "right", "img": "vuelta/img/v3_explode_signal.webp", "move": "out", "head": "FOUR PARTS, NO GLUE", "sub": "FRAME · TWO COILS · CORD",
+   "bullets": ["Steel tube, mandrel bent, powder coat", "Coils sewn flat on a 1:1 template", "Lashed to the frame, knotted, replaceable"],
+   "line": "Four parts, and no glue. A frame, two coils, and cord. Every part comes apart with a knife."},
+  {"label": "06 · PATTERN", "theme": "light", "layout": "right", "img": "vuelta/img/v3_template.webp", "move": "left", "head": "THE TEMPLATE IS THE PATTERN", "sub": "1:1 DXF · SEAT + BACK",
+   "line": "The pattern is a full-size coil template. Print it, pin it to a board, and sew it."},
+  {"label": "07 · CMF", "theme": "light", "layout": "right", "img": ["vuelta/img/v3_hero_signal.webp", "vuelta/img/v3_hero_cana.webp", "vuelta/img/v3_hero_papel.webp"], "caps": ["SIGNAL", "CAÑA", "PAPEL"], "head": "THREE COLOURWAYS, ONE CAMERA", "sub": "COLOUR LIVES IN THE BRAID AND THE FRAME",
+   "line": "Colour lives in the braid and the frame. Signal, Caña, and Papel, all from one camera.", "hold": 1.5},
+  {"label": "08 · NOT PROVEN YET", "theme": "dark", "layout": "right", "img": "vuelta/img/v3_hero_clay.webp", "move": "in", "head": "NOT BUILT YET", "sub": "TESTED FIRST",
+   "bullets": ["Seam strength under a 100 kg sitter", "Sag and creep of the open coil", "Lashing wear on powder coat", "Frame: FEA and a static load test"],
+   "line": "This is a rendered design, not a built chair. Seams, sag, lashing and the frame get tested first."},
+  {"label": "09 · TIGRE STUDIO", "theme": "dark", "layout": "end", "head": "VUELTA", "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Vuelta. Footwear pattern skills, turned into a chair."}
+ ]
+}
