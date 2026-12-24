@@ -79,7 +79,22 @@ pg('',f'''<div class="two"><div class="g" style="grid-template-rows:1fr 1fr">{im
 
 pg('d end',f'''{img("pantera/img/stripes.webp","position:absolute;inset:0 0 0 45%")}<div class="pad" style="position:relative"><h1>LET’S BUILD<br><em>SOMETHING<br>REAL.</em></h1><p class="l">I’m looking for a soft goods team: robotics, wearables, apparel or footwear. Portland, OR. Open to relocation.</p><p class="ct">ortegatohenry@gmail.com<br>971.217.0821<br>linkedin.com/in/henryortega</p><a class="btn" href="https://tigrestudio.co/hire/#sg">tigrestudio.co/hire</a></div><img class="qr" src="{qr}"><small class="qn">Studio work here is concept and digital study.</small>''','hire/#sg')
 assert len(pages)==N
-css=''.join(f'@font-face{{font-family:{n};src:local("{l}");font-weight:{w}}}' for n,l,w in (('H','Inter Display ExtraBold','800'),('B','Inter Medium','500'),('B','Inter Bold','700 900')))+''.join(f'@font-face{{font-family:M;src:url(../fonts/JetBrainsMono-{w}.woff2);font-weight:{w}}}' for w in (400,700))+'''
+def ttf(n):
+    """Inter as TrueType outlines: Chrome then embeds real fonts, sharp in every PDF viewer"""
+    from fontTools.ttLib import TTFont,newTable; from fontTools.pens.cu2quPen import Cu2QuPen; from fontTools.pens.ttGlyphPen import TTGlyphPen
+    o=f'{TMP}/{n}.ttf'
+    if os.path.exists(o): return o
+    f=TTFont(f'/usr/share/fonts/opentype/inter/{n}.otf');gs=f.getGlyphSet();order=f.getGlyphOrder();G={}
+    for g in order:
+        p=TTGlyphPen(gs);gs[g].draw(Cu2QuPen(p,1.0,reverse_direction=True));G[g]=p.glyph()
+    f['loca']=newTable('loca');f['glyf']=t=newTable('glyf');t.glyphOrder=order;t.glyphs=G
+    del f['CFF ']
+    if 'VORG' in f: del f['VORG']
+    t.compile(f)
+    m=f['maxp'];m.tableVersion=0x00010000
+    for k,v in dict(maxZones=1,maxTwilightPoints=0,maxStorage=0,maxFunctionDefs=0,maxInstructionDefs=0,maxStackElements=0,maxSizeOfInstructions=0,maxComponentElements=0,maxComponentDepth=0,maxPoints=0,maxContours=0,maxCompositePoints=0,maxCompositeContours=0).items(): setattr(m,k,v)
+    f['post'].formatType=2.0;f['post'].extraNames=[];f['post'].mapping={};f['post'].glyphOrder=order;f.sfntVersion='\x00\x01\x00\x00';f.save(o);return o
+css=''.join(f'@font-face{{font-family:{n};src:url(file://{ttf(l)});font-weight:{w}}}' for n,l,w in (('H','InterDisplay-ExtraBold','800'),('B','Inter-Medium','500'),('B','Inter-Bold','700 900')))+''.join(f'@font-face{{font-family:M;src:url(../fonts/JetBrainsMono-{w}.woff2);font-weight:{w}}}' for w in (400,700))+'''
 @page{size:1440px 900px;margin:0}*{box-sizing:border-box;margin:0}body{font:500 20px/1.5 B;color:#141414;-webkit-print-color-adjust:exact}
 .p{width:1440px;height:900px;position:relative;overflow:hidden;break-after:page;background:#F3EEE6;--mut:#55504a;--ln:#141414;--ac:#B4360A}.p:last-child{break-after:auto}.d{background:#0B0B0B;color:#F3EEE6;--mut:#b9b3a9;--ln:#F3EEE6;--ac:#FF5A1F}
 .p:before{content:"";position:absolute;inset:0;background:linear-gradient(#8882 1px,transparent 1px),linear-gradient(90deg,#8882 1px,transparent 1px);background-size:36px 36px;opacity:.45}.p>*{position:relative}
