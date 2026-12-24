@@ -46,3 +46,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   `FAZ=-66 FARC=-26 FN=48`: ~30 s a frame on 2 CPUs. Composite with `irbis_comp.py`. The TG-01 skin itself has no geometry in the cloud (no master under 10 MB).
 - `poster_at` on the poster scene (default 0.6) moves the poster grab; on a `frames` scene pick a moment when the camera has nearly stopped (0.95),
   or the neighbour-frame blend shows as a double image in the still.
+- `tg3_explode.py`: TG-3, the 91 CAD parts from `TG-3_gripper.fbx` (Drive, 3.1 MB) with the collar rebuilt at 48 x 40 mm, pulled apart along the
+  axis by the page's exploded-view offsets. `FN=95 FR0=.56 FR1=.88`: ~30 s a frame on 2 CPUs (bpy 5.0 under python3.11: `python3.11 -m pip install bpy`).
+- Player at 1440: the 16:9 player is ~720 px tall, so its native control bar can land on the fold. Put a centred PLAY FILM button on the poster
+  (`.tfplay`, see `tg-3/index.html`) and `data-tl-off` on the film's `<figure>`: the shared reveal layer's clip-path wipe otherwise blocks clicks
+  on the player for ~1 s as it scrolls in.
