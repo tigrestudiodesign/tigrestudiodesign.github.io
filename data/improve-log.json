@@ -1629,5 +1629,6 @@
 {"date": "2026-12-23", "project": "all projects", "change": "Phone menus show words instead of numbers on ten pages, and fourteen page titles carry Henry's name.", "files": ["10 pages"]},
 {"date": "2026-12-23", "project": "tg-3", "change": "The 3D robot downloads only when you reach it: the page starts at half the weight on a phone.", "files": ["tg-3/index.html"]},
 {"date": "2026-12-23", "project": "contact", "change": "The small print on the contact form is easier to read.", "files": ["contact/contact.js"]},
-{"date": "2026-12-23", "project": "all projects", "change": "The footwear and soft goods portfolio PDFs now embed real fonts, so the text is sharp in any viewer.", "files": ["tools"]}
+{"date": "2026-12-23", "project": "all projects", "change": "The footwear and soft goods portfolio PDFs now embed real fonts, so the text is sharp in any viewer.", "files": ["tools"]},
+{"date": "2026-12-23", "project": "all projects", "change": "New 12-page computational portfolio PDF. Each of the four hiring paths now has its own résumé and portfolio.", "files": ["tools/computational_portfolio.py"]}
 ]

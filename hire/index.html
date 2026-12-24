@@ -660,7 +660,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
    <li><b>Footwear</b><a href="../downloads/Henry-Ortega-Resume-Footwear-Development.pdf" download aria-label="Résumé, footwear (PDF)">Résumé ↓</a><a href="../downloads/Henry-Ortega-Portfolio-Footwear.pdf" download aria-label="Portfolio, footwear (PDF)">Portfolio ↓</a></li>
    <li><b>Soft goods</b><a href="../downloads/Henry-Ortega-Resume-Soft-Goods.pdf" download aria-label="Résumé, soft goods (PDF)">Résumé ↓</a><a href="../downloads/Henry-Ortega-Portfolio-Soft-Goods.pdf" download aria-label="Portfolio, soft goods (PDF)">Portfolio ↓</a></li>
    <li><b>Product + graphics</b><a href="../downloads/Henry-Ortega-Resume-Multidisciplinary-Design.pdf" download aria-label="Résumé, product + graphics (PDF)">Résumé ↓</a><a href="../downloads/Henry-Ortega-Portfolio-Product-CMF.pdf" download aria-label="Portfolio, product + graphics (PDF)">Portfolio ↓</a></li>
-   <li><b>Computational</b><a href="../downloads/Henry-Ortega-Resume-Computational-Design.pdf" download aria-label="Résumé, computational (PDF)">Résumé ↓</a><a href="../downloads/Henry-Ortega-Portfolio-Product-CMF.pdf" download aria-label="Portfolio, computational (PDF)">Portfolio ↓</a></li>
+   <li><b>Computational</b><a href="../downloads/Henry-Ortega-Resume-Computational-Design.pdf" download aria-label="Résumé, computational (PDF)">Résumé ↓</a><a href="../downloads/Henry-Ortega-Portfolio-Computational.pdf" download aria-label="Portfolio, computational (PDF)">Portfolio ↓</a></li>
   </ul>
   <div id="send"><div data-tcontact style="margin-top:28px"></div></div>
   <p class="fine">Henry Mauricio Ortega · Tigre Studio · Portland, OR · English / Español</p>
@@ -691,7 +691,7 @@ function setLens(id,scroll){const d=L[id];if(!d)return;
  document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===id));
  $('#role').textContent=d.role;$('#pitch').textContent=d.pitch;
  $('#stats').innerHTML=d.stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
- $('#cv').href=d.cv;$('#pf').href='../downloads/Henry-Ortega-Portfolio-'+({fw:'Footwear',sg:'Soft-Goods'}[id]||'Product-CMF')+'.pdf';
+ $('#cv').href=d.cv;$('#pf').href='../downloads/Henry-Ortega-Portfolio-'+({fw:'Footwear',sg:'Soft-Goods',cd:'Computational'}[id]||'Product-CMF')+'.pdf';
  [['#heroImg','#heroCap'],['#heroImg2','#heroCap2'],['#heroImg3','#heroCap3']].forEach((p,i)=>{const im=$(p[0]);im.src=d.fig[i][0];im.alt=d.fig[i][1];$(p[1]).innerHTML=d.fig[i][2]});
  if(scroll){const t=$(d.go);if(t)t.scrollIntoView({behavior:'smooth'})}
 }
