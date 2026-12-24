@@ -1,0 +1,57 @@
+item_no,size_us_m,component,qty,unit,net_passes_K,turns_p,thread_length_m,thread_mass_g,cycle_s_estimate,gap_mm,rev,status
+HILO-FB01-UP-060,6,"Upper, one thread",1,pc,94,13,28.73,27.1,190,5.993,A,concept
+HILO-FB01-SK-060,6,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-060,6,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-060,6,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-065,6.5,"Upper, one thread",1,pc,96,13,29.54,27.8,193,5.98,A,concept
+HILO-FB01-SK-065,6.5,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-065,6.5,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-065,6.5,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-070,7,"Upper, one thread",1,pc,97,13,30.14,28.4,195,5.984,A,concept
+HILO-FB01-SK-070,7,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-070,7,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-070,7,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-075,7.5,"Upper, one thread",1,pc,99,13,31.04,29.3,198,5.992,A,concept
+HILO-FB01-SK-075,7.5,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-075,7.5,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-075,7.5,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-080,8,"Upper, one thread",1,pc,101,13,32.04,30.2,203,5.982,A,concept
+HILO-FB01-SK-080,8,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-080,8,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-080,8,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-085,8.5,"Upper, one thread",1,pc,102,13,32.67,30.8,205,5.994,A,concept
+HILO-FB01-SK-085,8.5,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-085,8.5,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-085,8.5,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-090,9,"Upper, one thread",1,pc,103,13,33.32,31.4,207,6.028,A,concept
+HILO-FB01-SK-090,9,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-090,9,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-090,9,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-095,9.5,"Upper, one thread",1,pc,105,13,34.22,32.2,210,5.978,A,concept
+HILO-FB01-SK-095,9.5,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-095,9.5,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-095,9.5,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-100,10,"Upper, one thread",1,pc,107,14,35.15,33.1,213,5.973,A,concept
+HILO-FB01-SK-100,10,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-100,10,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-100,10,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-105,10.5,"Upper, one thread",1,pc,108,13,35.7,33.6,215,6.002,A,concept
+HILO-FB01-SK-105,10.5,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-105,10.5,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-105,10.5,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-110,11,"Upper, one thread",1,pc,110,13,36.69,34.6,218,5.974,A,concept
+HILO-FB01-SK-110,11,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-110,11,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-110,11,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-115,11.5,"Upper, one thread",1,pc,111,14,37.47,35.3,221,5.981,A,concept
+HILO-FB01-SK-115,11.5,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-115,11.5,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-115,11.5,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-120,12,"Upper, one thread",1,pc,112,15,38.28,36.1,224,6.022,A,concept
+HILO-FB01-SK-120,12,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-120,12,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-120,12,Stud tips,11,pc,,,,,,,A,concept
+HILO-FB01-UP-130,13,"Upper, one thread",1,pc,116,15,40.1,37.8,230,5.975,A,concept
+HILO-FB01-SK-130,13,Knit liner with cuff,1,pc,,,,,,,A,concept
+HILO-FB01-PL-130,13,Plate with 11 stud bases,1,pc,,,,,,,A,concept
+HILO-FB01-ST-130,13,Stud tips,11,pc,,,,,,,A,concept

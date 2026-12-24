@@ -1,0 +1,125 @@
+{
+ "model": "HILO FB-01",
+ "units": "mm",
+ "base_size": "US M9",
+ "grade": {
+  "length_per_size": 8.467,
+  "ball_girth_per_size": 6.35
+ },
+ "thread_d": 1.0,
+ "recipe": {
+  "NET": {
+   "gap": 6.0,
+   "lean": 0.13
+  },
+  "HEEL": {
+   "half": 0.105,
+   "v0": 0.04,
+   "v1": 0.8,
+   "gap": 3.0
+  },
+  "LOCK": {
+   "n": 3,
+   "strands": 4,
+   "gap": 2.3
+  },
+  "STRIKE": {
+   "gap": 3.8
+  },
+  "TOE": {
+   "gap": 2.7
+  },
+  "COLLAR": {
+   "turns_mm": 1.9,
+   "depth_mm": 11
+  },
+  "MARK": {
+   "size": 27,
+   "gap": 1.45
+  }
+ },
+ "models": {
+  "boot": {
+   "NET": {
+    "gap": 6.0,
+    "lean": 0.13
+   },
+   "HEEL": {
+    "half": 0.105,
+    "v0": 0.04,
+    "v1": 0.8,
+    "gap": 3.0
+   },
+   "LOCK": {
+    "n": 3,
+    "strands": 4,
+    "gap": 2.3
+   },
+   "STRIKE": {
+    "gap": 3.8
+   },
+   "TOE": {
+    "gap": 2.7
+   },
+   "COLLAR": {
+    "turns_mm": 1.9,
+    "depth_mm": 11
+   },
+   "MARK": {
+    "size": 27,
+    "gap": 1.45
+   }
+  },
+  "indoor": {
+   "NET": {
+    "gap": 5.0,
+    "lean": 0.13
+   },
+   "STRIKE": {
+    "gap": 3.2
+   },
+   "TOE": {
+    "gap": 2.2
+   },
+   "HEEL": {
+    "half": 0.105,
+    "v0": 0.04,
+    "v1": 0.8,
+    "gap": 3.0
+   },
+   "COLLAR": {
+    "turns_mm": 1.9,
+    "depth_mm": 11
+   },
+   "MARK": {
+    "size": 27,
+    "gap": 1.45
+   }
+  },
+  "run": {
+   "NET": {
+    "gap": 7.6,
+    "lean": 0.17
+   },
+   "HEEL": {
+    "half": 0.12,
+    "v0": 0.04,
+    "v1": 0.8,
+    "gap": 2.6
+   },
+   "LOCK": {
+    "n": 4,
+    "strands": 5,
+    "gap": 2.2
+   },
+   "COLLAR": {
+    "turns_mm": 1.9,
+    "depth_mm": 14
+   },
+   "MARK": {
+    "size": 27,
+    "gap": 1.45
+   }
+  }
+ }
+}

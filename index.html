@@ -854,6 +854,13 @@ const P=[
   idea:'Every part of the Rhino model is named, so 15 zones take one material each. One script builds the materials, maps the cloth and renders five cameras per story.',
   out:'Three material stories, a CIELAB zone spec, ten surface swatches and a side-by-side viewer on the exact same pixel.',
   pair:[['brosrob/img/knit_05_detail_head_torso.webp','Performance Knit: orange TPU discs over graphite knit'],['brosrob/img/home_05_detail_head_torso.webp','Warm Home: boucl\u00e9, cork and brass']]},
+ {slug:'hilo',nw:1,t:'HILO FB-01',d:'Footwear · Computational design · Football',y:'2026',img:'img/sel__hilo.webp',alt:'An orange football boot whose upper is one open thread over a black knit liner, on a black plate with white-tipped studs',link:'hilo/',
+  sub:'A football boot whose upper is one continuous thread, laid by a robot and solved again for every size.',
+  role:'Concept, thread logic, grading, robot path, factory manual, renders',tools:'Python with Claude · Rhino export · Blender Cycles · JavaScript',
+  brief:'A thread has one width. Stretch the size 9 drawing and every other size gets different holes. Design an upper that is the same shoe from size 6 to 13, and hand it over so a factory can run it.',
+  idea:'Write the upper as seven modules in millimetres. The size changes the number of passes, never the spacing, and only numbers that close as a single line are allowed.',
+  out:'Fourteen sizes with the main gap held at 6 mm, a robot path checked for tool clearance, a parts list by size and a four-page factory manual. A digital concept: not made or worn yet.',
+  pair:[['hilo/img/robot.webp','The robot lays the strike zone'],['hilo/img/sizes.webp','US 6, 8, 10 and 13 from one recipe']]},
  {slug:'trama',nw:1,t:'TRAMA',d:'Industrial design · Textile · Bike',y:'2026',img:'img/sel__trama.webp',alt:'A bike saddle woven in orange, blue and yellow threads, with no foam, on a black post',link:'trama/',
   sub:'A mountain e-bike whose saddle has no foam: one woven cover does the work. The third chapter after Node Lab and Node Kit.',
   role:'Concept, textile and product design, art direction',tools:'CAD as code with Claude · Substance 3D Stager · Blender · JavaScript',
@@ -1143,8 +1150,8 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['irbis','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-evo','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','jv-pattern-study','basecamp','trama','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems','soft-evo'].includes(p.slug)?1:0})}
+const TOP=['irbis','hilo','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-evo','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','hilo','jv-pattern-study','basecamp','trama','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems','soft-evo'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;
@@ -1280,7 +1287,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
 const PAL=['#FF3D00','#2D7BEF','#FCA000','#81176C','#E92100','#58BFE6','#0138F8','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8','#FF8A00','#7BD34A','#F5D000'];
 const toolsOf=p=>{const out=new Set();(p.tools||'').split('·').map(x=>x.trim()).forEach(t=>{for(const [n,re] of CANON)if(re.test(t))out.add(n)});return [...out]};
-const TOPN=['irbis','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','texture-lab','cabina-01'];/* phones: the selected work only, so every name can be read */
+const TOPN=['irbis','hilo','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','texture-lab','cabina-01'];/* phones: the selected work only, so every name can be read */
 const projects=(innerWidth<760?P.filter(p=>TOPN.includes(p.slug)):P).map((p,i)=>({kind:'p',i,slug:p.slug,t:(p.t||'').toUpperCase(),d:p.d||'',disc:(p.d||'').split('·')[0].trim(),img:p.img,role:p.role||'',sub:p.sub||'',tools:toolsOf(p),x:0,y:0,vx:0,vy:0,w:0,h:44,pulse:0}));
 const cnt={};projects.forEach(p=>p.tools.forEach(t=>cnt[t]=(cnt[t]||0)+1));
 const tools=CANON.map(c=>c[0]).filter(n=>cnt[n]).map((n,k)=>({kind:'t',name:n,n:cnt[n],col:PAL[k%PAL.length],x:0,y:0,vx:0,vy:0,w:0,h:30,pulse:0}));
