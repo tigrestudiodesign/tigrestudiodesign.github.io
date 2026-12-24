@@ -139,7 +139,7 @@ def chrome(d, sc, dark, idx, n):
     d.text((40, 32), 'TIGRE STUDIO', font=F(MONOB, 13), fill=fg); d.line((40, 52, 64, 52), fill=HOT, width=2)
     lab = sc.get('label', ''); d.text((W - 40 - d.textlength(lab, font=F(MONO, 12)), 33), lab, font=F(MONO, 12), fill=dim)
     foot = SB.get('footer', ''); d.text((40, H - 34), foot, font=F(MONO, 10), fill=dim)
-    pg = f'{idx + 1:02d} / {n:02d}'; d.text((W - 40 - d.textlength(pg, font=F(MONO, 11)), H - 35), pg, font=F(MONO, 11), fill=dim)
+    pg = f'{idx:02d} / {n - 1:02d}'; d.text((W - 40 - d.textlength(pg, font=F(MONO, 11)), H - 35), pg, font=F(MONO, 11), fill=dim)  # 00-based, like the scene labels
 
 
 def spectrum(base, y, h=6):
@@ -272,7 +272,7 @@ for n in range(NFR):
         prev_last = fr
     p.stdin.write(fr.tobytes())
     si_ = int(np.searchsorted(starts, n / FPS, side='right') - 1)
-    if not poster_done and SB['scenes'][si_].get('poster') and n / FPS > starts[si_] + durs[si_] * 0.6:
+    if not poster_done and SB['scenes'][si_].get('poster') and n / FPS > starts[si_] + durs[si_] * SB['scenes'][si_].get('poster_at', 0.6):  # poster_at: pick a still moment (frames scenes blend neighbours while moving)
         fr.save(f'{OUT}/film.jpg', quality=88); poster_done = True
 if not poster_done:
     fr.save(f'{OUT}/film.jpg', quality=88)

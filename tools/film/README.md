@@ -41,3 +41,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   thicknesses, EMBER) without its final render, then animates only the camera swing and the lift of parts 25, 29, 02 and 09 off their backing.
   `JV_DIST=2.05 FILM_ARC=30 FILM_FRAMES=48 FILM_SPP=10`: ~25 s a frame on 2 CPUs. Sheet scenes use crops of the page's own sheets so the drawing fills the frame.
 - `sub` lines on `full` (full-bleed) scenes are drawn in paper on an ink plate (since the JV film); keep them short anyway.
+- `tg01_a100_explode.py`: TG-01, the A100 knee actuator's 20 parts from `tg-01/mech.json` (the meshes the page's take-apart viewer loads), laid on
+  their side and pulled apart along the axis by the viewer's own offsets (slider to 0.75), camera swinging from the output-flange 3/4 toward the side.
+  `FAZ=-66 FARC=-26 FN=48`: ~30 s a frame on 2 CPUs. Composite with `irbis_comp.py`. The TG-01 skin itself has no geometry in the cloud (no master under 10 MB).
+- `poster_at` on the poster scene (default 0.6) moves the poster grab; on a `frames` scene pick a moment when the camera has nearly stopped (0.95),
+  or the neighbour-frame blend shows as a double image in the still.

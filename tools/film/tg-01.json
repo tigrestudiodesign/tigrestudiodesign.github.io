@@ -1,0 +1,164 @@
+{
+ "project": "tg-01",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · EVERY IMAGE RENDERED OR DRAWN FROM THE TG-01 MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · TG-01 UPPER",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "HOME HUMANOID · A SKIN BUILT LIKE A SHOE",
+   "head": "TG-01 UPPER",
+   "sub": "7 LAYERS · 172 PARTS · 29 JOINTS",
+   "line": "T G zero one. A home robot whose skin is built like a shoe.",
+   "cap": "TG-01. A home robot whose skin is built like a shoe."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A KNIT, BUT NO CONSTRUCTION.",
+   "hot_last": true,
+   "sub": "WHERE IT STRETCHES · WEARS · CLOSES · GETS REPLACED",
+   "line": "Published home-robot skins describe a knit, but not where it stretches, wears, closes, or gets replaced."
+  },
+  {
+   "label": "02 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-01/img/hero.webp",
+   "move": "in",
+   "head": "BUILD THE SKIN LIKE AN UPPER",
+   "sub": "A 1.6 M ROBOT FOR A KITCHEN, NOT A FACTORY",
+   "bullets": [
+    "Engineered knit, rib collars at every joint",
+    "Welded TPU overlays, moulded counters",
+    "A laced back closure"
+   ],
+   "line": "So the skin is built like a shoe upper: knit, rib collars, welded overlays and moulded counters."
+  },
+  {
+   "label": "03 · LAYERS",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-01/img/layers.webp",
+   "move": "left",
+   "head": "SEVEN LAYERS, ONE MODEL",
+   "sub": "SKELETON · KNIT · OVERLAYS · COUNTERS · FINISH",
+   "bullets": [
+    "172 parts on their own Rhino layers",
+    "The skeleton carries the load",
+    "The skin never does"
+   ],
+   "line": "Seven layers, one hundred and seventy-two parts. The skeleton carries the load, never the skin.",
+   "cap": "Seven layers, 172 parts. The skeleton carries the load, never the skin."
+  },
+  {
+   "label": "04 · CLOSURE",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "tg-01/img/back.webp",
+    "tg-01/img/foot.webp"
+   ],
+   "caps": [
+    "LACED BACK CLOSURE",
+    "SHOE-BUILT FOOT"
+   ],
+   "head": "OFF FOR THE WASH",
+   "sub": "UNLACE · LIFT OFF · WASH · RE-LACE",
+   "bullets": [
+    "The lace is the only fixing",
+    "Feet: EVA midsole, rubber outsole, TPU counter"
+   ],
+   "line": "The back laces closed, so the skin comes off for the wash. The feet are built as shoes.",
+   "hold": 0.2
+  },
+  {
+   "label": "05 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-01/img/lines.webp",
+   "move": "in",
+   "head": "PARTS A SHOE FACTORY KNOWS",
+   "sub": "PLANNED FOR AN ASSUMED 2,000 ROBOTS A YEAR",
+   "bullets": [
+    "Flat-bed knit, rib zones knitted in",
+    "TPU film welded while the panels are flat",
+    "Counters in an aluminium tool"
+   ],
+   "line": "Every layer is a part a shoe factory already makes: knit flat, weld flat, then dress it like an upper on a last."
+  },
+  {
+   "label": "06 · UNDER THE SKIN",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/tgf/fr/x_*_c.png",
+   "head": "UNDER THE SKIN: THE A100 KNEE",
+   "sub": "20 PARTS · RENDERED FOR THE FILM FROM THE TAKE-APART MODEL",
+   "line": "Underneath, twenty-nine joints. The knee: a frameless motor, two planetary stages, eighty-three newton metres at peak.",
+   "cap": "Underneath, 29 joints. The knee: a frameless motor, two planetary stages, 83 N·m at peak.",
+   "hold": 0.6,
+   "head_top": true
+  },
+  {
+   "label": "07 · BATTERY",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-01/img/b_sheet.webp",
+   "move": "in",
+   "head": "2.52 KWH OUT THROUGH THE BACK",
+   "sub": "B25 · 140 CELLS · 14S10P · 50.4 V",
+   "bullets": [
+    "Slides out through the laced back",
+    "Mates blind: hot-swap",
+    "46 kg robot, estimated"
+   ],
+   "line": "A two point five kilowatt-hour pack slides out through the same laced back.",
+   "cap": "A 2.5 kWh pack slides out through the same laced back."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-01/img/colourways.webp",
+   "move": "in",
+   "head": "CLAY · NIGHT · FIELD",
+   "sub": "ONE KNIT SYSTEM · COLOURWAY = YARN CHANGE",
+   "bullets": [
+    "Clay: reads as furniture",
+    "Night: hides wear",
+    "Field: the earthy car-interior palette"
+   ],
+   "line": "Three colourways. Clay reads as furniture. Night hides wear. Field is the earthy car-interior palette.",
+   "poster": true,
+   "poster_at": 0.55
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "tg-01/img/xray.webp",
+   "move": "in",
+   "head": "NOT BUILT YET",
+   "sub": "A DIGITAL STUDY",
+   "bullets": [
+    "No panel knitted, no tool cut",
+    "Loads and tolerances are estimates and targets",
+    "First test: a knit sleeve over a printed forearm"
+   ],
+   "line": "Nothing is knitted or built yet. The first test: one knit sleeve over a printed forearm."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "TG-01",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "T G zero one. A digital study, not built yet.",
+   "cap": "TG-01. A digital study, not built yet."
+  }
+ ]
+}
