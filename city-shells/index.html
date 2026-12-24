@@ -647,10 +647,11 @@ const SWEEP=[[0.0,0.0,10.876,0,4.439,4.49,1.14],[0.0,0.5,6.872,0,4.452,4.49,1.19
    <div class="sv"><div>MASS<b>${c[3].toFixed(2)} t</b></div><div>DEFLECTION<b>${c[4].toFixed(2)} cm</b></div><div>SHELL UTIL<b>${c[5].toFixed(2)}</b></div><div>RIB UTIL<b>${c[6].toFixed(2)}</b></div></div><div class="flipb">FLIP FOR THE MAP ↻</div></div>
    <div class="ba"><div class="top"><span>${c[1]} · 10 × 10 M</span><span class="rank">${c[7]} NODES</span></div><svg viewBox="-0.4 -0.4 10.8 10.8" aria-label="${c[1]} street network plan"></svg><div class="strl"></div><div class="flipb">FLIP BACK ↻</div></div></div>`;
   const flip=()=>el.classList.toggle('flip');el.onclick=flip;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};deck.appendChild(el);
-  fetch('data/'+c[0]+'.json').then(r=>r.json()).then(d=>{const svg=el.querySelector('svg');let s='<rect x="0" y="0" width="10" height="10" fill="none" stroke="var(--line)" stroke-width=".05"/>';
+  /* the street plan sits on the back of the card: fetched only when the card comes near */
+  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch('data/'+c[0]+'.json').then(r=>r.json()).then(d=>{const svg=el.querySelector('svg');let s='<rect x="0" y="0" width="10" height="10" fill="none" stroke="var(--line)" stroke-width=".05"/>';
    d.streets.forEach((st,k)=>{const p=st.p;let pts=[];for(let j=0;j<p.length;j+=2)pts.push((p[j]/100).toFixed(2)+','+(10-p[j+1]/100).toFixed(2));
     s+=`<polyline pathLength="1" points="${pts.join(' ')}" fill="none" stroke="${/link to support/i.test(st.n)?'var(--sky)':'var(--hot)'}" stroke-width=".11" stroke-linecap="round"><title>${st.n}</title></polyline>`});
-   svg.innerHTML=s;el.querySelector('.strl').textContent=d.streets.filter(s=>!/link to support/i.test(s.n)).map(s=>s.n).join(' · ')}).catch(()=>{})})})();
+   svg.innerHTML=s;el.querySelector('.strl').textContent=d.streets.filter(s=>!/link to support/i.test(s.n)).map(s=>s.n).join(' · ')}).catch(()=>{})},{rootMargin:'500px'}).observe(el)})})();
 
 
 (function(){const h=$('#howl');if(!h)return;const sc=h.querySelector('.howl-sc');if(sc){const c=()=>{if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.42};c();addEventListener('resize',c,{passive:true})}new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();h.classList.add('in')}},{threshold:.35}).observe(h)})();

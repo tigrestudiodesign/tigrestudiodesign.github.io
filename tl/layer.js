@@ -245,6 +245,7 @@
       var sk = d.createElement('a'); sk.className = 'tl-skip'; sk.href = '#' + main.id; sk.textContent = 'SKIP TO CONTENT';
       if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
       body.insertBefore(sk, body.firstChild);
+      sk.addEventListener('click', function (e) { e.preventDefault(); main.focus({ preventScroll: true }); main.scrollIntoView({ block: 'start' }); });/* never through the hash: /full/ routes on it */
     }
 
 
