@@ -10,6 +10,7 @@ Perforations and T marks come from the same drawing. Nothing here is a photo of 
 Lighting (Dec 23 b): low camera (32 deg), one large soft key from the left, fill about a tenth of it,
 a back rim linked to the parts only, and a mat that darkens toward the back so far edges read.
 Hero: JV_DIST=1.6 ... OUT.png 40 1440x940 -> jv-pattern-study/img/jv-tr01-kit-lit.webp
+Colourways: JV_CW=paper|ink|ember JV_DIST=1.6 ... OUT.png 40 1200x784 -> jv-pattern-study/img/jv-tr01-cw-<name>.webp
 
 Run:  /usr/bin/python3.11 tools/jv_cutkit_render.py OUT.png [samples] [WxH]
 """
@@ -105,15 +106,19 @@ def mat(name, base, rough, spec=0.5, bump=None, trans=0.0, sheen=0.0, coat=0.0):
         nt.links.new(out, bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bsdf.inputs['Normal'])
     return m
 
+# colourway (COLOURWAY LOGIC on the page): body + counter take the colour, overlays stay ink,
+# lining stays paper, T is the contrast hit.  JV_CW=ember (default, the hero) | paper | ink
+CW = os.environ.get('JV_CW', 'ember')
+BODY, TLOGO = {'ember': ('#FF5A1F', '#F2EEE6'), 'paper': ('#F2EEE6', '#FF5A1F'), 'ink': ('#0B0B0C', '#FF5A1F')}[CW]
 M = {
-    'leather': mat('leather', '#FF5A1F', 0.42, 0.5, (2600, 0.18, 'voronoi'), coat=0.08),
+    'leather': mat('leather', BODY, 0.42, 0.5, (2600, 0.18, 'voronoi'), coat=0.08),
     'micro': mat('micro', '#141416', 0.78, 0.25, (4000, 0.05, 'noise')),
     'mesh': mat('mesh', '#17181A', 0.85, 0.2, (900, 0.55, 'mesh')),
     'tricot': mat('tricot', '#F2EEE6', 0.88, 0.3, (5000, 0.06, 'noise'), sheen=0.3),
     'nonwoven': mat('nonwoven', '#8C8A84', 0.95, 0.2, (3000, 0.12, 'noise')),
     'tpu': mat('tpu', '#DCD6CA', 0.32, 0.5, None, trans=0.35),
     'foam': mat('foam', '#E6D7A6', 1.0, 0.0, None),
-    'logo': mat('logo', '#F2EEE6', 0.6, 0.4),
+    'logo': mat('logo', TLOGO, 0.6, 0.4),
 }
 
 def poly_of(pts):
@@ -263,7 +268,7 @@ def place(nm):
         w, h = 0.62 * size * n + 0.003, size * 0.8 + 0.003
         c = polylabel(pg, tolerance=0.0005)
         if pg.contains(sbox(c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)):
-            return c.x, c.y, parts[nm][2] + shift[nm][2], size, SPEC[nm][1] in ('tricot', 'foam', 'tpu', 'nonwoven')
+            return c.x, c.y, parts[nm][2] + shift[nm][2], size, (SPEC[nm][1] in ('tricot', 'foam', 'tpu', 'nonwoven') or (CW == 'paper' and SPEC[nm][1] == 'leather'))
     pg = parts[nm][1]; minx_, miny_, maxx_, _ = pg.bounds
     xs = pg.intersection(sbox(minx_, miny_, maxx_, miny_ + 0.004)).centroid.x
     return xs, miny_ - 0.014, 0.0, 0.016, True
