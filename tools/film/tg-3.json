@@ -1,0 +1,153 @@
+{
+ "project": "tg-3",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · RENDERED FROM THE TG-3 CAD PARTS · BASE ROBOT ASIMOV 1, CC BY 4.0 · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · TG-3",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "ROBOTICS · END-EFFECTOR DESIGN · CMF",
+   "head": "TG-3 GRIPPER",
+   "sub": "91 CAD PARTS · 3 FINGERS · 3 FINISHES",
+   "line": "T G three. Hands for a humanoid robot.",
+   "cap": "TG-3. Hands for a humanoid robot."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "tg-3/img/full_graphite.webp",
+   "move": "in",
+   "head": "A ROBOT WITH NO HANDS",
+   "sub": "BASE ROBOT: ASIMOV 1 BY ASIMOV INC. · CC BY 4.0",
+   "bullets": [
+    "Open humanoid model, 1.25 m, 35 kg",
+    "Every arm ends at a plain Ø38 mm wrist",
+    "No hand, no coupling"
+   ],
+   "line": "An open humanoid model ended at a bare wrist, thirty-eight millimetres across. No hand, no coupling.",
+   "cap": "An open humanoid model ended at a bare wrist, Ø38 mm. No hand, no coupling."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FOR THE PERSON WHO SWAPS THE HAND.",
+   "hot_last": true,
+   "sub": "EVERY PLACE IT COMES APART HAS TO BE EASY TO SEE",
+   "line": "It is for the technician who swaps the hand, so every place it comes apart has to be easy to see."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-3/img/tg_cad_product_v2.webp",
+   "move": "in",
+   "head": "FINGERS THAT CLOSE FLAT",
+   "sub": "PARALLELOGRAM FOUR-BAR · 2 + 1 LAYOUT",
+   "bullets": [
+    "Two equal 32 mm links per finger",
+    "Pins 9 mm apart: the pad stays upright",
+    "One angle drives all three fingers"
+   ],
+   "line": "Each finger is a parallelogram four-bar, so the pads stay upright as they close."
+  },
+  {
+   "label": "04 · COUPLING",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-3/img/wrist_cad_v2.webp",
+   "move": "in",
+   "head": "A REAL COUPLING",
+   "sub": "SPLIT ADAPTER · LOCK RING · QUICK-CHANGE PLATE",
+   "bullets": [
+    "A split adapter clamps the Ø38 mm wrist",
+    "A knurled ring locks the amber plate",
+    "Two amber marks line up when closed"
+   ],
+   "line": "A split adapter clamps the wrist. A knurled ring locks the amber plate, and two marks line up when it is closed."
+  },
+  {
+   "label": "05 · 91 PARTS",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/tg3film/fr2/x_*.png",
+   "head": "91 CAD PARTS, ONE AXIS",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD PARTS",
+   "line": "Ninety-one CAD parts, each a solid at its real size, pulled apart along one axis.",
+   "cap": "91 CAD parts, each a solid at its real size, pulled apart along one axis.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.06,
+   "hold": 0.4
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "tg-3/img/tg_cad_exploded_clay_v2.webp",
+   "move": "in",
+   "head": "PRINT FIRST, THEN MOULD",
+   "sub": "1,000 AND 20,000 UNITS · ESTIMATES",
+   "bullets": [
+    "First 1,000: printed PA12-GF, CNC-turned plate",
+    "At 20,000: 7 moulds and 1 extrusion die",
+    "Mould only once the design holds"
+   ],
+   "line": "Print and machine the first thousand. Mould at twenty thousand, once the design holds. Both are estimates.",
+   "cap": "Print and machine the first 1,000. Mould at 20,000, once the design holds. Both are estimates."
+  },
+  {
+   "label": "07 · FITS",
+   "theme": "dark",
+   "layout": "type",
+   "head": "EIGHT FITS, ALL TARGETS.",
+   "hot_last": true,
+   "sub": "PIN PRESSED IN THE CLEVIS · SLIP IN THE LINK · COVER GAP 0.30 ± 0.10 MM",
+   "line": "Eight fits are set as targets for a first drawing. None is measured yet."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/tg3film/cw3.png",
+   "move": "in",
+   "head": "ONE ROBOT, THREE SHIFTS",
+   "sub": "GRAPHITE / AMBER · PAPER / HOT · NIGHT / LIME",
+   "bullets": [
+    "Covers carry the colour",
+    "The accent marks where parts come apart",
+    "Grip is always black: it hides wear"
+   ],
+   "line": "Covers carry the colour, the accent marks where parts come apart, and the grip stays black."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "tg-3/img/hero_cad_v2.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "A DIGITAL STUDY · THREE TESTS BEFORE ANY TOOLING",
+   "bullets": [
+    "No motor or drive modelled yet",
+    "Nothing printed, built or loaded",
+    "First test: cycle one finger 10,000 times"
+   ],
+   "line": "Nothing is built yet, and no motor is modelled. The first test: cycle one printed finger ten thousand times.",
+   "cap": "Nothing is built yet, and no motor is modelled. The first test: cycle one printed finger 10,000 times."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "TG-3",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "T G three. A digital study, not built yet.",
+   "cap": "TG-3. A digital study, not built yet."
+  }
+ ]
+}
