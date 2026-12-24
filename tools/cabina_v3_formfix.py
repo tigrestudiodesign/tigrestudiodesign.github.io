@@ -250,8 +250,9 @@ shot4.render = render
 
 # ------------------------------------------------------------------ round 2 lighting for the hero ('key2')
 # large soft key through the windscreen side, a broad weak fill from the camera side, a thin rim behind the screen pod,
-# a low rim along the passenger side for the console edges, and one softbox placed at the mirror angle of the gloss
-# console top so it shows a single clean rectangle there. Khronos PBR Neutral keeps highlights from clipping.
+# a low rim along the passenger side for the console edges, and a small softbox aimed at the mirror angle of the gloss
+# console top with a black flag behind it. Result (checked at 200%): the piano-black top shows one bright band, which
+# comes from the key, not the softbox, and clips to white over ~1,500 px; the softbox barely reads. Not solved yet.
 from mathutils import Vector
 KEY2 = dict(key=340, fill=85, rim=70, crim=45, box=8)
 def lights_key2(a):
