@@ -60,3 +60,6 @@ Keep the mp4 under 12 MB (CRF 21-24).
   `tools/attractor_speaker_launch.py` (SHOT=explode) without its final render; only the explode distance and the camera (hero -> FIG S1) move.
   `F1=58 FILM_FRAMES=60 FILM_SPP=10`: ~60 s a frame on 2 CPUs. The frames were shifted 210 px right (left strip mirrored) so the `head_top`
   headline clears the stack; poster at 0.97, once the camera has stopped. Captions: `line:82%` on every cue keeps two-line captions off the film footer.
+- `softevo_orbit.py`: SOFT SYSTEMS EVO, the print-ready E9 armrest from `soft-systems/evo/files/SS03-A_EVO_E9_ARMREST_STL.zip` (unzip to `/tmp/e9`),
+  one TPU colour, camera orbit from the long side toward the elbow end. 48 frames at 1280 x 720, 9 spp: ~45 s a frame on 2 CPUs. Composite with `irbis_comp.py`.
+  The page's transparent station renders are put on ink first (the film loader drops alpha to black). EVO's film is `media/film.*`; the older 2:30 cut sits in a fold-out under it.

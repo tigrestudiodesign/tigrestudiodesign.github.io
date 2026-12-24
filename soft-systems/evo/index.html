@@ -152,6 +152,17 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
 .tpf>summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:14px}
 .tpf>.tp{margin:0;padding:0 22px 22px;border-top:0}
 .tpf.wire{margin-top:30px}.tpf.wire .cols{margin-top:6px}
+.efilm{position:relative;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0B0B0C}
+.efilm video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.efilm video::cue{font-size:clamp(15px,2vw,26px);line-height:1.3}
+.efk{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;margin-top:22px;opacity:.85}
+.efk b{color:var(--hot)}
+.efn{font-size:11px;line-height:1.5;margin:10px 0 0;max-width:90ch;opacity:.75}
+.efplay{position:absolute;left:clamp(10px,2.5vw,32px);bottom:clamp(10px,2.5vw,32px);display:flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;border:0;border-radius:999px;background:#FF5A1F;color:#0B0B0C;font:700 13px/1 var(--mono);letter-spacing:.12em;white-space:nowrap;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.efplay:hover,.efplay:focus-visible{background:#F2EEE6;outline:2px solid #FF5A1F;outline-offset:3px}
+.efplay i{display:block;width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.efplay[hidden]{display:none}
+@media(max-width:600px){.efplay{gap:8px;padding:10px 14px 10px 10px;font-size:11px;letter-spacing:.08em}.efplay i{border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}
 </style>
 </head>
 <body>
@@ -176,9 +187,17 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
  <div class="hstats"><div><b>9</b><span class="mono">stations · one per unit</span></div><div><b>42</b><span class="mono">explained steps</span></div><div><b>0</b><span class="mono">errors in every definition</span></div><div><b>1</b><span class="mono">STL ready for the slicer</span></div></div>
 </div></header>
 <section class="cstep" id="film" aria-labelledby="h-film"><div class="wrap">
- <div class="cstep-h"><span class="num mono">00 · 2:30 · NARRATED</span><h2 id="h-film">THE FILM</h2></div>
+ <div class="cstep-h"><span class="num mono">00 · 1:15 · NARRATED</span><h2 id="h-film">THE FILM</h2></div>
+ <p class="lede">The case in 75 seconds: who the armrest is for, how the arm draws the pressure map, the load cases that made it firmer, the print-ready part and what is not measured yet.</p>
+ <div class="efk mono"><span><b>SOFT SYSTEMS EVO</b> · IN 75 SECONDS</span><span>NARRATED FILM · SYNTHETIC VOICE · RENDERED FROM THE MODEL</span></div>
+ <figure class="efilm" data-tl-off><video playsinline preload="none" poster="media/film.webp" width="1280" height="720" aria-label="SOFT SYSTEMS EVO, a 75-second narrated film: the lattice taken off a swatch onto an EV door armrest, who it is for, the elbow pressure map, the lattice following the curved top, the load cases that sized every strut, why no strut was trimmed, a new Blender Cycles orbit of the print-ready E9 armrest, the three colourways and what is not measured yet">
+  <source src="media/film.mp4" type="video/mp4"><track kind="captions" src="media/film.vtt" srclang="en" label="English" default></video><button type="button" class="efplay" aria-label="Play the 75-second SOFT SYSTEMS EVO film with sound"><i aria-hidden="true"></i>PLAY FILM · 1:15</button></figure>
+ <p class="efn mono">Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · every picture comes from the EVO files on this page; the orbit of the print-ready armrest was rendered for this film in Blender Cycles from the E9 STL you can download below, in one TPU colour.</p>
+ <details class="tpf" style="margin-top:22px"><summary><span class="mono tpf-k">00 · THE LONG CUT</span><span class="tpf-t">THE 2:30 FILM</span><span class="mono tpf-m">The library, the six steps of a file, the nine stations, the three load cases and the print</span><i aria-hidden="true">+</i></summary><div class="tp">
  <p class="lede">The whole project in two and a half minutes: the library, the six steps of a file, the nine EVO stations, the three load cases, and the print.</p>
  <video class="film" controls preload="none" playsinline poster="media/soft_systems_film_poster.jpg" src="media/soft_systems_film.mp4"></video>
+ </div></details>
+<script>(function(){var f=document.querySelector(".efilm");if(!f)return;var v=f.querySelector("video"),b=f.querySelector(".efplay");b.addEventListener("click",function(){v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});});v.addEventListener("play",function(){b.hidden=true;v.controls=true});v.addEventListener("ended",function(){b.hidden=false});})();</script>
 </div></section>
 <section class="cstep" id="route" aria-labelledby="h-route"><div class="wrap">
  <div class="cstep-h"><span class="num mono">00</span><h2 id="h-route">THE ROUTE</h2></div>

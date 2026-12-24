@@ -1,0 +1,157 @@
+{
+ "project": "soft-evo",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · RENDERED FROM THE EVO GRASSHOPPER FILES · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · SOFT SYSTEMS EVO",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "SOFT SYSTEMS EVO · COMPUTATIONAL CMF · EV INTERIOR",
+   "head": "SOFT.EVO",
+   "sub": "9 STATIONS · 11,222 STRUTS · 1 PRINT-READY STL",
+   "line": "Soft Systems Evo. One material, taken off a swatch and onto a real part.",
+   "cap": "SOFT SYSTEMS EVO. One material, taken off a swatch and onto a real part."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "soft-systems/evo/img/e8_studio_door.webp",
+   "move": "in",
+   "head": "A SWATCH IS NOT A PART",
+   "sub": "240 × 80 MM EV DOOR ARMREST · 50 N ELBOW",
+   "bullets": [
+    "The SS03-A lattice began as a swatch",
+    "Here it becomes a door armrest",
+    "The door is a stand-in; the armrest is the file"
+   ],
+   "line": "The lattice began as a swatch. Here it is a door armrest for an electric car, under a fifty newton elbow.",
+   "cap": "The lattice began as a swatch. Here it is an EV door armrest, under a 50 N elbow."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FIRM UNDER THE ELBOW. SOFT WHERE NOTHING PRESSES.",
+   "hot_last": true,
+   "sub": "FOR A CAR INTERIOR · ONE MATERIAL · TPU 95A",
+   "line": "For a car interior: firm under the elbow, soft where nothing presses."
+  },
+  {
+   "label": "03 · THE IDEA",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/sef/img/e2_hero.png",
+   "move": "in",
+   "head": "THE ARM DRAWS THE MAP",
+   "sub": "1 ELBOW + 6 FOREARM POINTS · STRUT R 0.40–1.33 MM",
+   "bullets": [
+    "Seven attractors make a 0–1 field",
+    "The field sizes every strut",
+    "Thick under the elbow, thin at the hand"
+   ],
+   "line": "One elbow point and six forearm points make a pressure map. The map sizes every strut."
+  },
+  {
+   "label": "04 · CONFORM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/sef/img/e3_hero.png",
+   "move": "in",
+   "head": "THE LATTICE FOLLOWS THE TOP",
+   "sub": "11,222 STRUTS UNDER A CURVED NURBS TOP",
+   "bullets": [
+    "A 9 × 5 control net makes the top",
+    "Every node is remapped under it",
+    "One graph for every solver after"
+   ],
+   "line": "Eleven thousand, two hundred and twenty-two struts, remapped to follow the curved top.",
+   "cap": "11,222 struts, remapped to follow the curved top."
+  },
+  {
+   "label": "05 · LOAD",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/sef/img/e5_hero.png",
+   "move": "in",
+   "head": "TOO SOFT, THEN SIZED",
+   "sub": "KARAMBA3D · 3 LOAD CASES · 4 MM OR LESS",
+   "bullets": [
+    "Kangaroo: too soft for an elbow",
+    "Karamba: every strut scaled up, twice",
+    "Elbow 4.05 · hand 0.32 · lean 1.11 mm"
+   ],
+   "line": "Kangaroo showed it was too soft. Karamba sized the struts to four millimetres of sink or less, under three loads.",
+   "cap": "Kangaroo showed it was too soft. Karamba sized the struts to 4 mm of sink or less, under three loads."
+  },
+  {
+   "label": "06 · DECISION",
+   "theme": "dark",
+   "layout": "type",
+   "head": "TRIMMING BROKE IT. EVERY STRUT STAYS.",
+   "hot_last": true,
+   "sub": "SIZED, UNTRIMMED · 234.9 G · ABOUT 60 % MORE TPU",
+   "line": "Trimming the lazy struts made it collapse under a hand. So every strut stays, for about sixty percent more material.",
+   "cap": "Trimming the lazy struts made it collapse under a hand. So every strut stays, for about 60 % more material."
+  },
+  {
+   "label": "07 · PRINT",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/sef/fr/orbit_*_c.png",
+   "head": "PRINT-READY IN TPU 95A",
+   "sub": "RENDERED FOR THE FILM FROM THE E9 STL",
+   "line": "Printable: four thousand, four hundred and ninety-six struts, none under point nine millimetres, sized for a two hundred and fifty-six millimetre bed.",
+   "cap": "Printable: 4,496 struts, none under 0.9 mm, sized for a 256 mm bed.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "soft-systems/evo/img/e8_studio_signal.webp",
+    "soft-systems/evo/img/e8_studio_oxide.webp",
+    "soft-systems/evo/img/e8_studio_glacier.webp"
+   ],
+   "head": "THE COLOUR IS THE PRESSURE MAP",
+   "sub": "SIGNAL · OXIDE · GLACIER",
+   "bullets": [
+    "Amber where the elbow lands",
+    "Orange where the forearm rests",
+    "Graphite where nothing presses"
+   ],
+   "line": "Signal, Oxide, Glacier. The colour is the pressure map."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/sef/img/e4_hero.png",
+   "move": "in",
+   "head": "SIMULATED, NOT MEASURED",
+   "sub": "NEXT: PRINT ONE AND PRESS IT",
+   "bullets": [
+    "The Kangaroo press never settled",
+    "Karamba is linear: fine for a few mm",
+    "Mass and print time are upper bounds"
+   ],
+   "line": "The loads are simulated, not measured. Next: print one and press it."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "SOFT SYSTEMS EVO",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Soft Systems Evo. A print-ready file, not yet pressed.",
+   "cap": "SOFT SYSTEMS EVO. A print-ready file, not yet pressed."
+  }
+ ]
+}
