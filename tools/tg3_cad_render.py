@@ -88,6 +88,12 @@ for o in objs: prod.objects.link(o)
 bpy.ops.mesh.primitive_plane_add(size=6, location=(0, .55, 0), rotation=(math.radians(90), 0, 0)); wl = bpy.context.object
 wm = mat('wall', ('#2A2A2E' if SHOT == 'og' else '#C9691B') if not CLAY else '#8E8B86', .95, spec=.05); wl.data.materials.append(wm)
 w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = lin('#C9A98A' if not CLAY else '#BBBBBB'); bg.inputs[1].default_value = .22; sc.world = w
+if SHOT == 'og':   # a soft warm glow on the wall right behind the gripper (where the camera ray meets the wall), so the dark product separates
+    nt = wm.node_tree; b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'
+    S = 3.2; mp.inputs['Scale'].default_value = (S, S, S); mp.inputs['Location'].default_value = (-.34 * S, .17 * S, 0)   # Mapping scales, then adds: centre = -Location/Scale (lesson cove-gradient-mapping)
+    rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color = lin('#1C1C1F'); rp.color_ramp.elements[1].color = lin('#6A5442'); rp.color_ramp.elements[1].position = .9
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], gr.inputs['Vector']); nt.links.new(gr.outputs['Color'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], b.inputs['Base Color'])
 def soft(loc, look, sx, sy, p, col='#FFFFFF', only=False, spread=180):
     l = bpy.data.lights.new('l', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]; l.spread = math.radians(spread)
     o = bpy.data.objects.new('l', l); bpy.context.collection.objects.link(o); o.location = loc; o.visible_camera = False
@@ -106,7 +112,7 @@ def aim(loc, look, lens, f=None):
 if SHOT == 'product': aim(Vector((-.29, -.55, .02)), (.004, 0, -.056), 84, 16)
 if SHOT == 'macro': aim(Vector((-.13, -.21, -.055)), (.002, 0, -.088), 85, 14)
 if SHOT == 'hero': aim(Vector((.36, -.60, .045)), (.001, 0, -.057), 96, 7)
-if SHOT == 'og': aim(Vector((-.30, -.50, .04)), (.004, 0, -.061), 68, 11)
+if SHOT == 'og': aim(Vector((-.30, -.50, .04)), (.004, 0, -.068), 76, 11)
 if SHOT == 'wrist': aim(Vector((-.15, -.26, .030)), (.002, 0, -.007), 90, 4)
 if EX: aim(c+Vector((-.16, -.86, .30)), c, 84)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
