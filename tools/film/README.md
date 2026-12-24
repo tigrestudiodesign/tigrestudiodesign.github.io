@@ -68,3 +68,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   its final render; only the explode distance, the lantern glow and the camera (hero -> exploded, lenses x0.50 / x0.47 for 16:9) move. The cove is widened
   30x in x and raised to 4 m, and every light is hidden from the camera, or the wide swing shows the cove's end and the key softbox. 48 frames, 10 spp: ~50 s a frame.
   BASECAMP lives in full/index.html, so its film is `img/bc3__film.*` and the PLAY button calls the global `bcFilm()` (inline scripts in templates do not run).
+- `hilo_lay.py`: HILO FB-01, the one thread laid on the size 9 last in its real order (net, heel cup, bands, strike ribs, toe, T, collar), from the page's own
+  `hilo/files/HILO_FB-01_M9.3dm`. `python3 tools/film/hilo_export.py hilo/files/HILO_FB-01_M9.3dm /tmp/hf/m9.npz` writes the last (cut-edge saw-tooth relaxed,
+  folded slivers dropped) and the centreline lifted off the last (net one radius, raised modules 3.4 radii). The tube grows by length (curve bevel factor)
+  while the camera swings from the lateral heel 3/4 to the lateral toe 3/4. `FN=60 FSPP=10`: ~35 s a frame on 2 CPUs. Composite with `irbis_comp.py`.
+  Captions: headless Chromium does not wrap long cues at 390, so the VTT carries manual two-line breaks.

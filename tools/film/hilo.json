@@ -1,0 +1,164 @@
+{
+ "project": "hilo",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL CONCEPT · RENDERED FROM THE SOLVED THREAD · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · HILO",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "COMPUTATIONAL FOOTWEAR · FOOTBALL · CONCEPT",
+   "head": "HILO FB-01",
+   "sub": "ONE THREAD · 33.5 M · 32 G · 14 SIZES",
+   "line": "Hilo, F B zero one. A football boot made of one continuous thread.",
+   "cap": "HILO FB-01. A football boot made of one continuous thread."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "hilo/img/strike.webp",
+   "move": "in",
+   "head": "A THREAD HAS ONE WIDTH",
+   "sub": "STRETCH SIZE 9 AND THE HOLES RUN −10 % TO +12 %",
+   "bullets": [
+    "The foot grows, the nozzle does not",
+    "A stretched drawing opens or closes up",
+    "So each size becomes a different shoe"
+   ],
+   "line": "A thread has one width. Stretch the size nine drawing and the holes run ten percent small to twelve percent big.",
+   "cap": "A thread has one width. Stretch the size 9 drawing and the holes run −10 % to +12 %."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A LIGHT, CLOSE BOOT IN EVERY SIZE.",
+   "hot_last": true,
+   "sub": "FOR THE PLAYER · AND FOR THE FACTORY THAT BUILDS ALL 14 SIZES",
+   "line": "For a player who wants a light, close boot, and a factory that builds every size.",
+   "cap": "For a player who wants a light, close boot, and a factory that builds every size."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "hilo/img/heel.webp",
+   "move": "in",
+   "head": "MODULES IN MILLIMETRES",
+   "sub": "SEVEN MODULES · NO SEAMS · NO LACES",
+   "bullets": [
+    "Net, heel cup, bands, strike ribs, toe, collar, T",
+    "Each one a spacing rule, not a drawing",
+    "The size changes the passes, never the gap"
+   ],
+   "line": "So the upper is seven modules in millimetres. The size changes the passes, never the spacing.",
+   "cap": "So the upper is seven modules in millimetres. The size changes the passes, never the spacing."
+  },
+  {
+   "label": "04 · ONE LINE",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/hf/fr/lay_*_c.png",
+   "head": "ONE LINE, START TO FINISH",
+   "sub": "SIZE 9 · 33.5 M · FROM THE RHINO FILE",
+   "line": "One line, start to finish: net, heel, bands, strike ribs, toe, T and collar. Thirty-three and a half metres on a size nine.",
+   "cap": "One line, start to finish: net, heel, bands, strike ribs, toe, T and collar. 33.5 m on a size 9.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.4
+  },
+  {
+   "label": "05 · SIZES",
+   "theme": "light",
+   "layout": "right",
+   "img": "hilo/img/sizes.webp",
+   "move": "in",
+   "head": "GRADE THE RULE, NOT THE DRAWING",
+   "sub": "14 SIZES · EACH SOLVED FROM THE SAME RECIPE",
+   "bullets": [
+    "Size 6: 90 passes · size 13: 111",
+    "Only counts that close as one line",
+    "Main gap held at 5.97 to 6.02 mm"
+   ],
+   "line": "Each size is solved again, ninety passes to a hundred and eleven, and the main gap holds within three hundredths of six millimetres.",
+   "cap": "Each size is solved again, 90 passes to 111, and the main gap holds at 5.97 to 6.02 mm."
+  },
+  {
+   "label": "06 · ROBOT",
+   "theme": "dark",
+   "layout": "right",
+   "img": "hilo/img/robot.webp",
+   "move": "in",
+   "head": "THE PATH IS THE PATTERN",
+   "sub": "GENERIC NOZZLE AND POST · NOT A REAL MACHINE",
+   "bullets": [
+    "Position, tool direction, speed, module",
+    "Three checks on every size before a file",
+    "About 3 min 22 s on a size 9: an estimate"
+   ],
+   "line": "The path is the pattern, checked on every size. A size nine takes about three minutes twenty-two, by my estimate.",
+   "cap": "The path is the pattern, checked on every size. A size 9 takes about 3 min 22 s, an estimate."
+  },
+  {
+   "label": "07 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "hilo/img/explode.webp",
+   "move": "in",
+   "head": "FOUR PARTS, ONE EDGE",
+   "sub": "A 9 MM BOND BAND IN EVERY SIZE",
+   "bullets": [
+    "Thread upper, knit liner, plate, 11 stud tips",
+    "Supplier and upper line read the same edge",
+    "Rhino file, robot path, parts list, manual"
+   ],
+   "line": "Four parts meet on one nine millimetre band: the same edge in every size.",
+   "cap": "Four parts meet on one 9 mm band: the same edge in every size."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "hilo/img/pair.webp",
+   "move": "in",
+   "head": "SAME PATH, TWO COLOURWAYS",
+   "sub": "SIGNAL · PAPEL · MATERIAL TARGETS",
+   "bullets": [
+    "1.0 mm TPU thread, 32 g on a size 9",
+    "Recycled PET and elastane knit liner",
+    "Injected polyamide plate, TPU stud tips"
+   ],
+   "line": "A one millimetre T P U thread, a recycled knit liner, a polyamide plate. Two colourways, one path.",
+   "cap": "A 1 mm TPU thread, a recycled knit liner, a polyamide plate. Two colourways, one path."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "hilo/img/sole.webp",
+   "move": "in",
+   "head": "NOTHING LAID YET",
+   "sub": "COMPUTED AND RENDERED · NOT MADE OR WORN",
+   "bullets": [
+    "No thread laid, nobody has worn it",
+    "First: a 100 x 100 mm thread-on-thread patch",
+    "Robot speeds are working assumptions"
+   ],
+   "line": "No thread laid yet, and nobody has worn it. First, a flat test patch, thread on thread.",
+   "cap": "No thread laid yet, and nobody has worn it. First, a flat test patch, thread on thread."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "HILO FB-01",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Hilo. Computed and rendered, not made yet.",
+   "cap": "HILO FB-01. Computed and rendered, not made yet."
+  }
+ ]
+}
