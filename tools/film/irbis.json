@@ -1,0 +1,149 @@
+{
+ "project": "irbis",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · EVERY IMAGE RENDERED FROM THE IRBIS TR-01 MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · IRBIS TR-01",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "TRAINER · PATTERN + TOOLING ENGINEERING",
+   "head": "IRBIS TR-01",
+   "sub": "7 PARTS · 7 PLATES · 1 MOLD",
+   "line": "Irbis, T R zero one. One trainer, engineered from the last to the tool that presses its texture.",
+   "cap": "IRBIS TR-01. One trainer, engineered from the last to the tool that presses its texture."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "TEXTURE STOPS AT THE TOOL.",
+   "hot_last": true,
+   "sub": "ARTWORK STRETCHES OVER THE LAST AND RUNS INTO THE STITCHING",
+   "line": "Texture drawn as artwork stretches over the last, and runs into the stitching."
+  },
+  {
+   "label": "02 · DECISION",
+   "theme": "dark",
+   "layout": "full",
+   "img": "irbis/img/d_heel.webp",
+   "move": "in",
+   "poster": true,
+   "head_top": true,
+   "head": "ONE FILE: PATTERN, TEXTURE, TOOL",
+   "sub": "TEXTURE DESIGNED PER PART ON THE FLAT PATTERN",
+   "line": "So the pattern, the texture and the tooling live in one file."
+  },
+  {
+   "label": "03 · LAST",
+   "theme": "light",
+   "layout": "right",
+   "img": "irbis/img/f_flatten.webp",
+   "move": "in",
+   "head": "FLATTEN THE LAST",
+   "sub": "LSCM · STRETCH −7% / +4% · MEAN FORME",
+   "line": "The Pantera last is split and flattened, within minus seven and plus four percent stretch."
+  },
+  {
+   "label": "04 · PATTERN",
+   "theme": "light",
+   "layout": "right",
+   "img": "irbis/img/f_sizes.webp",
+   "move": "left",
+   "head": "SEVEN PARTS AT 1:1",
+   "sub": "TRAINER STANDARD AFTER FRANK JONES",
+   "bullets": [
+    "15 mm lasting allowance",
+    "8 mm under-lap · 4 mm fold",
+    "Printable 1:1 PDFs"
+   ],
+   "line": "On the mean forme, a trainer standard after Frank Jones: seven parts, with real allowances."
+  },
+  {
+   "label": "05 · TEXTURE",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/ir/fr/o_*_c.png",
+   "head": "SEVEN TEXTURES, BACK ON THE LAST",
+   "sub": "ORBIT RENDERED FOR THE FILM FROM THE IRBIS UPPER · BEFORE THE SOLE",
+   "line": "Each part gets its own texture: waves, rosettes, a weave, a ripple. Each one stops one point two millimetres inside the stitch line.",
+   "hold": 0.6
+  },
+  {
+   "label": "06 · PLATES",
+   "theme": "light",
+   "layout": "right",
+   "img": "irbis/img/plate_vamp.webp",
+   "move": "in",
+   "head": "FLAT EMBOSS PLATES",
+   "sub": "ALUMINIUM · RELIEF 0.35–0.55 MM",
+   "bullets": [
+    "One plate per cut part",
+    "Marking rib on the stitch line",
+    "Registration pins in the allowance"
+   ],
+   "line": "Seven aluminium plates emboss the cut parts flat, registered on pins."
+  },
+  {
+   "label": "07 · MOLD",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "irbis/img/undercut.webp",
+    "irbis/img/mold_exploded.webp"
+   ],
+   "caps": [
+    "V1 · 34% IN UNDERCUT",
+    "V2 · TOP CORE · 13%"
+   ],
+   "head": "A TOP CORE CUTS THE UNDERCUT",
+   "sub": "THREE-PART HEAT-AND-CHILL MOLD",
+   "line": "A two-part mold left thirty-four percent of the forefoot texture in undercut. A top core cuts it to thirteen.",
+   "hold": 0.8
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "irbis/img/hero.webp",
+    "irbis/img/cw_night.webp",
+    "irbis/img/cw_ember.webp"
+   ],
+   "caps": [
+    "SNOW",
+    "NIGHT",
+    "EMBER"
+   ],
+   "head": "ONE TOOL, THREE SHOES",
+   "sub": "ROSETTES EMBOSSED AND DYED IN ONE PRESS STROKE",
+   "line": "Embossed and dyed in one press stroke: one tool, three shoes. Snow, Night, and Ember.",
+   "hold": 1.5
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "irbis/img/shoe_exploded.webp",
+   "move": "in",
+   "head": "NOT MADE YET",
+   "sub": "A DIGITAL STUDY",
+   "bullets": [
+    "Renders, CAD and 1:1 PDFs, not a physical sample",
+    "5 mm lugs: a target, not wear-tested",
+    "Colour and gloss: design targets"
+   ],
+   "line": "A digital study, not a physical sample. The lugs and the finishes are targets, not tested yet."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "IRBIS",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Irbis. One shoe, engineered the whole way through."
+  }
+ ]
+}

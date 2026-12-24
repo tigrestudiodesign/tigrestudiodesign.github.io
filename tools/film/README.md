@@ -29,3 +29,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
 - For other projects, copy the project's own render script the same way: keep its materials and lights, animate only the camera
   (or the explode distance), render 60-90 frames at 1280 x 720 and 8-12 samples with denoise. `frames` in the storyboard plays them
   across the scene; a scene longer than the frame count holds frames, so render about 24 frames per second of scene.
+- `irbis_orbit.py`: IRBIS TR-01, the seven textured upper parts from `IRBIS_TR-01_shoe_light.glb` (Drive, LAB / IRBIS TR-01 / glb, 6 MB),
+  rosettes dyed by measured relief height, shadow catcher + transparent film composited on a paper gradient by `irbis_comp.py`.
+  48 frames at 1280 x 720, 10 spp: ~30 s a frame on 2 CPUs in one process.
+- Poster: put `"poster": true, "head_top": true` on a `full` scene so the headline sits at the top, clear of the player's controls at 390.

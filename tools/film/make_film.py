@@ -16,6 +16,7 @@ storyboard: {"project": "...", "repo": "/abs/repo", "footer": "...", "voice": "b
               "sub": "small mono line", "img": "path rel. to repo" | ["a.webp","b.webp"] (crossfade),
               "caps": ["SIGNAL","CAÑA","PAPEL"] (one per crossfade image), "frames": "/abs/glob_*.png",
               "layout": "right"|"full"|"type"|"title"|"end", "move": "in"|"out"|"left"|"none",
+              "head_top": true (full layout: headline at the top, so a poster frame keeps it clear of the controls),
               "bullets": ["..."], "hold": 1.0}]}
 """
 import sys, os, json, glob, math, subprocess, shutil
@@ -64,7 +65,7 @@ voice_track = np.zeros(int(TOTAL * SR) + SR, np.float32); cues = []
 for sc, a, t0 in zip(SB['scenes'], clips, starts):
     if len(a):
         i = int((t0 + PAD_IN) * SR); voice_track[i:i + len(a)] += a
-        cues.append((t0 + PAD_IN, t0 + PAD_IN + len(a) / SR, sc['line']))
+        cues.append((t0 + PAD_IN, t0 + PAD_IN + len(a) / SR, sc.get('cap', sc['line'])))  # cap: caption text when the spoken line spells a name out
 voice_track /= max(1e-6, np.abs(voice_track).max()) / 0.85
 
 # ---------------------------------------------------------------- score: soft pad + low pulse, ducked under the voice
@@ -191,7 +192,8 @@ def frame(n):
             if sc.get('head'):
                 g = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(g)
                 for yy in range(H):
-                    gd.line((0, yy, W, yy), fill=int(200 * max(0, (yy - H * 0.45) / (H * 0.55))))
+                    v = (H * 0.55 - yy) / (H * 0.55) if sc.get('head_top') else (yy - H * 0.45) / (H * 0.55)
+                    gd.line((0, yy, W, yy), fill=int(200 * max(0, v)))
                 im.paste(Image.new('RGB', (W, H), INK), (0, 0), g); fg = PAPER; dark = True
         else:
             bx, by = int(W * 0.37), 75
@@ -226,7 +228,7 @@ def frame(n):
             sw = td.textlength(sc['sub'], font=F(MONO, 15)); td.text(((W - sw) / 2, y0 + len(lines) * 84 + 18), sc['sub'], font=F(MONO, 15), fill=col(dim))
     else:
         if lay == 'full':
-            hx, hy, mw = 40, H - 220, W - 80; hs = 58
+            hx, hy, mw = 40, (96 if sc.get('head_top') else H - 220), W - 80; hs = 58  # head_top: headline clear of the player's controls
         else:
             hx, hy, mw = 40, 170, int(W * 0.33) - 20; hs = 50
         lines = wrap(td, sc.get('head', ''), F(HEAD, hs), mw)
