@@ -37,3 +37,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   materials; the sole stays on the floor while the upper parts, collar, tongue and laces lift and spread, stitch rows and eyelets riding on the
   part they sit on, camera swinging from the lateral 3/4 to the side. 48 frames at 1280 x 720, 10 spp: ~21 s a frame. Composite with `irbis_comp.py`.
   Pantera's film is `img/film_story.*`, because `img/film.*` is the older silent turntable loop (now in a fold-out under the film).
+- `jv_kit_stack.py`: JV PATTERN STUDY, the trainer's 15 cut parts. It runs `tools/jv_cutkit_render.py` (step-6 outlines from the page at 1:1, spec
+  thicknesses, EMBER) without its final render, then animates only the camera swing and the lift of parts 25, 29, 02 and 09 off their backing.
+  `JV_DIST=2.05 FILM_ARC=30 FILM_FRAMES=48 FILM_SPP=10`: ~25 s a frame on 2 CPUs. Sheet scenes use crops of the page's own sheets so the drawing fills the frame.
+- `sub` lines on `full` (full-bleed) scenes are drawn in paper on an ink plate (since the JV film); keep them short anyway.

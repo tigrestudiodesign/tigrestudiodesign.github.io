@@ -237,7 +237,13 @@ def frame(n):
         yb = hy + len(lines) * (hs + 4) + 14
         if sc.get('sub'):
             for l in wrap(td, sc['sub'], F(MONO, 14), mw):
-                td.text((hx, yb), l, font=F(MONO, 14), fill=col(HOT)); yb += 20
+                if lay == 'full':  # over a full-bleed picture: paper type on an ink plate, so the sub reads at 390
+                    lw_ = td.textlength(l, font=F(MONOB, 15))
+                    td.rectangle((hx - 6, yb - 4, hx + lw_ + 6, yb + 19), fill=(*INK, int(225 * a_in)))
+                    td.rectangle((hx - 6, yb - 4, hx - 3, yb + 19), fill=col(HOT))
+                    td.text((hx + 2, yb), l, font=F(MONOB, 15), fill=col(PAPER)); yb += 26
+                else:
+                    td.text((hx, yb), l, font=F(MONO, 14), fill=col(HOT)); yb += 20
             yb += 10
         for b in sc.get('bullets', []):
             td.rectangle((hx, yb + 7, hx + 6, yb + 13), fill=col(HOT))

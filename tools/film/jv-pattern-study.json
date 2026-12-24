@@ -1,0 +1,159 @@
+{
+ "project": "jv-pattern-study",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · EVERY IMAGE DRAWN OR RENDERED FROM THE JV PATTERNS · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · JV PATTERN STUDY",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "PATTERN ENGINEERING · THREE UPPERS",
+   "head": "JV PATTERNS",
+   "sub": "44 CUT PARTS · 3 SHOES · 1 METHOD",
+   "line": "J V Pattern Study. Three uppers, from a flattened last to graded cut parts.",
+   "cap": "JV PATTERN STUDY. Three uppers, from a flattened last to graded cut parts."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "SHARP POINTS FAIL FIRST.",
+   "hot_last": true,
+   "sub": "THE FIRST OUTLINES HAD 203 OF THEM",
+   "line": "Sharp points fail first. A point frays, lifts, and leaves a gap. The first outlines had two hundred and three.",
+   "cap": "Sharp points fail first. A point frays, lifts, and leaves a gap. The first outlines had 203."
+  },
+  {
+   "label": "02 · DECISION",
+   "theme": "dark",
+   "layout": "full",
+   "img": "/tmp/jvf/fr/x_047.png",
+   "move": "in",
+   "poster": true,
+   "head_top": true,
+   "head": "ONE METHOD, THREE SHOES",
+   "sub": "TRAINER · BASKETBALL · SOCCER",
+   "line": "So one method runs three shoes: a trainer, a basketball boot, and a soccer boot."
+  },
+  {
+   "label": "03 · FORME",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/jvf/crop_forme.png",
+   "move": "in",
+   "head": "FLATTEN THE LAST",
+   "sub": "LSCM, THEN ARAP · MEAN FEATHER LINE 337.1 MM",
+   "bullets": [
+    "Running last TS-RUN-01, 285 mm",
+    "Medial and lateral averaged into one forme"
+   ],
+   "line": "The last is flattened, medial and lateral, and averaged into one forme."
+  },
+  {
+   "label": "04 · RULES",
+   "theme": "light",
+   "layout": "right",
+   "img": "jv-pattern-study/img/JV-TR01_board.webp",
+   "move": "left",
+   "head": "THE BOOK, AS GEOMETRY",
+   "sub": "FRANK JONES TRAINER RULES · TOE SPRING 5.3°",
+   "bullets": [
+    "CP at a quarter of the last length",
+    "V 210 mm forward · 18 mm facing",
+    "Every style line a curve on the standard"
+   ],
+   "line": "Frank Jones's trainer rules become geometry: every style line a curve on the standard, not a guess."
+  },
+  {
+   "label": "05 · PARTS",
+   "theme": "light",
+   "layout": "right",
+   "frames": "/tmp/jvf/fr/x_*.png",
+   "head": "15 PARTS AT SIZE",
+   "sub": "RENDERED FOR THE FILM FROM THE STEP-6 OUTLINES",
+   "bullets": [
+    "8 mm underlays, mirrored on the fold",
+    "Each part at its spec thickness"
+   ],
+   "line": "The trainer's fifteen parts, each at its own thickness, the backing layers lifting off the parts they support.",
+   "cap": "The trainer's 15 parts, each at its own thickness, the backing layers lifting off the parts they support.",
+   "hold": 0.3
+  },
+  {
+   "label": "06 · CORNERS",
+   "theme": "light",
+   "layout": "right",
+   "img": "jv-pattern-study/img/jv-tr01-cutkit.webp",
+   "move": "in",
+   "head": "203 → 0 SHARP CORNERS",
+   "sub": "R 2.0 MM · R 1.5 MM UNDER 25 CM²",
+   "line": "Then every sharp corner is rounded for the knife. Two hundred and three, down to zero.",
+   "cap": "Then every sharp corner is rounded for the knife. 203, down to zero."
+  },
+  {
+   "label": "07 · GRADING",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/jvf/crop_grade.png",
+   "move": "in",
+   "head": "A FULL RUN",
+   "sub": "MEN'S AND WOMEN'S · GRADED IN CODE",
+   "bullets": [
+    "Length +4.23 mm per half size",
+    "Lasting, underlays and notches held",
+    "13-sheet tech pack + Jevero file per shoe"
+   ],
+   "line": "Each shoe is graded into a full men's and women's run, with a tech pack and a mock-up kit."
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "jv-pattern-study/img/jv-tr01-cw-paper.webp",
+    "jv-pattern-study/img/jv-tr01-cw-ink.webp",
+    "jv-pattern-study/img/jv-tr01-cw-ember.webp"
+   ],
+   "caps": [
+    "PAPER",
+    "INK",
+    "EMBER"
+   ],
+   "head": "ONE RULE, THREE COLOURWAYS",
+   "sub": "SAME PARTS, SAME CAMERA",
+   "bullets": [
+    "Leather 12 GU · microfibre 6 GU",
+    "Overlays stay ink · lining stays paper",
+    "Design targets, not measured"
+   ],
+   "line": "One colour rule: the body carries the colour, the overlays stay ink, the lining stays paper.",
+   "hold": 0.3
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "jv-pattern-study/img/jv-tr01-layers.webp",
+   "move": "in",
+   "head": "NOT CUT YET",
+   "sub": "A DIGITAL STUDY",
+   "bullets": [
+    "Nothing cut, skived or lasted",
+    "Materials and gloss are proposals",
+    "The paper fit test comes first"
+   ],
+   "line": "Nothing is cut or lasted yet. The paper fit test on the last comes first."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "JV PATTERNS",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "J V Pattern Study. A digital study, not cut yet.",
+   "cap": "JV PATTERN STUDY. A digital study, not cut yet."
+  }
+ ]
+}
