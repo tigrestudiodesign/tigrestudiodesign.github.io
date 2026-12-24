@@ -1,0 +1,174 @@
+{
+ "project": "basecamp",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · RENDERED FROM THE BC-01 CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · BASECAMP",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "BASECAMP BC-01 · EMERGENCY RADIO + LANTERN",
+   "head": "BASECAMP",
+   "sub": "HAND CRANK · POP-UP LANTERN · 12 TORX SCREWS",
+   "line": "Basecamp. A radio and lantern, built to be repaired.",
+   "cap": "BASECAMP. A radio and lantern, built to be repaired."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/bc3__hero.webp",
+   "move": "in",
+   "head": "NO OUTLET. OFTEN NO LIGHT.",
+   "sub": "FOR CAMP AND POWER CUTS",
+   "bullets": [
+    "Light and news with no outlet",
+    "Often used in the dark",
+    "Stands upright on a shelf"
+   ],
+   "line": "For camp and power cuts, when there is no outlet, often in the dark."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FIND IT BLIND. POWER IT BY HAND. FIX IT.",
+   "hot_last": true,
+   "sub": "A BROKEN PART SHOULD MEAN A REPAIR, NOT A NEW RADIO",
+   "line": "Find it blind, power it by hand, and fix it instead of replacing it."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/bcf/img/controls.png",
+   "move": "in",
+   "head": "COLOUR BY JOB",
+   "sub": "ORANGE LIGHT · CREAM RADIO · RED SOS",
+   "bullets": [
+    "Orange for light, cream for radio",
+    "Red SOS alone on top",
+    "One knurled dial tunes or dims"
+   ],
+   "line": "Colour by job: orange for light, cream for radio, a red S O S alone on top.",
+   "cap": "Colour by job: orange for light, cream for radio, a red SOS alone on top."
+  },
+  {
+   "label": "04 · POWER",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/bcf/img/power.png",
+   "move": "in",
+   "head": "POWER BY HAND",
+   "sub": "CRANK + USB-C 5 V 2 A · 2 × 18650",
+   "bullets": [
+    "A fold-out crank charges two cells",
+    "USB-C charges it at home",
+    "The lantern lifts 40 mm to light a room"
+   ],
+   "line": "A fold-out crank charges two cells, and the lantern lifts out to light a room."
+  },
+  {
+   "label": "05 · ARCHITECTURE",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/bc/frm/x_*.png",
+   "head": "44 SOLIDS · ONE AXIS",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD PARTS",
+   "line": "Real C A D: forty-four solids, coming apart front to back on one axis.",
+   "cap": "Real CAD: 44 solids, coming apart front to back on one axis.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.9
+  },
+  {
+   "label": "06 · REPAIR",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/bc3__back.webp",
+   "move": "in",
+   "head": "TWELVE SCREWS OPEN IT",
+   "sub": "STAINLESS TORX T10 · 8 FRONT · 4 BACK",
+   "bullets": [
+    "The back label says a T10 opens it",
+    "Every part inside is replaceable",
+    "Shell: one moulded sleeve, 2.5 mm walls"
+   ],
+   "line": "Twelve Torx screws open it, and the label on the back says so."
+  },
+  {
+   "label": "07 · GRILLE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/bcf/img/grille.png",
+   "move": "in",
+   "head": "ONE RULE DRAWS THE GRILLE",
+   "sub": "66 × 66 MM PLATE · 150 HOLES",
+   "bullets": [
+    "Holes on a golden-angle spiral",
+    "Ø 2.0 mm at the centre, 1.1 at the rim",
+    "Open area for sound, strength at the screws"
+   ],
+   "line": "One rule draws the grille: a hundred and fifty holes on a golden-angle spiral.",
+   "cap": "One rule draws the grille: 150 holes on a golden-angle spiral."
+  },
+  {
+   "label": "08 · BEHAVIOUR",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/bc2__el-states.webp",
+   "move": "in",
+   "head": "THE BEHAVIOUR RUNS",
+   "sub": "TINKERCAD CIRCUITS · ARDUINO · STAND-IN PARTS",
+   "bullets": [
+    "Ready, lantern, FM and WX",
+    "SOS beacon and crank charge",
+    "You can run it on the page"
+   ],
+   "line": "The behaviour runs in a Tinkercad prototype: light, radio, S O S and crank.",
+   "cap": "The behaviour runs in a Tinkercad prototype: light, radio, SOS and crank."
+  },
+  {
+   "label": "09 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/bc3__hero.webp",
+   "move": "out",
+   "head": "MATTE BODY, METAL WHERE YOU TURN",
+   "sub": "SAND PA · VDI 33 · KNURLED 6061",
+   "bullets": [
+    "Glass-filled PA shell, 8 GU target",
+    "Knurled aluminium dial, 45 GU",
+    "Gloss saved for the lantern"
+   ],
+   "line": "Matte where you hold it, knurled metal where you turn, gloss for the lantern."
+  },
+  {
+   "label": "10 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/bc3__exploded.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "DIGITAL STUDY · NO PROTOTYPE YET",
+   "bullets": [
+    "No drop, splash or sound test",
+    "IPX4 is a target, not a rating",
+    "570 g is an estimate from the CAD"
+   ],
+   "line": "Nothing is built yet: no drop, splash or sound test, and the weight is an estimate."
+  },
+  {
+   "label": "11 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "BASECAMP BC-01",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Basecamp. A CAD study, not built or tested yet.",
+   "cap": "BASECAMP. A CAD study, not built or tested yet."
+  }
+ ]
+}

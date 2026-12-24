@@ -1582,6 +1582,18 @@ button.btn{cursor:pointer}
 .bc-c60t{margin-top:4px!important;padding:6px 8px;border:1px solid var(--accent-text,#AD3409);color:var(--accent-text,#AD3409);font:400 10.5px/1.45 var(--mono)!important;letter-spacing:.04em}
 @media(max-width:1000px){.bc-c60{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bc-c60{grid-template-columns:minmax(0,1fr)}.bc-c60c{padding:14px 16px 16px}}
+/* BASECAMP · narrated film under the hero (bc-film scoped) */
+.bc-film{padding-block:clamp(22px,4vw,48px)}
+.bc-film .bcf-k{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:0 0 12px;font:700 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}.bc-film .bcf-k b{color:var(--accent-text,#AD3409)}.bc-film .bcf-k span{color:var(--muted);font-weight:400}
+.bc-film figure{position:relative;margin:0;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:6px;overflow:hidden;background:#000}
+.bc-film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.bc-film video::cue{font-size:clamp(15px,2vw,26px);line-height:1.3}
+.bc-film .bcf-play{position:absolute;left:clamp(10px,2.5vw,32px);bottom:clamp(10px,2.5vw,32px);display:flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;border:0;border-radius:999px;background:#FF5A1F;color:#0B0B0C;font:700 13px/1 var(--mono);letter-spacing:.12em;white-space:nowrap;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.bc-film .bcf-play:hover,.bc-film .bcf-play:focus-visible{background:#F2EEE6;outline:2px solid #FF5A1F;outline-offset:3px}
+.bc-film .bcf-play i{display:block;width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.bc-film .bcf-play[hidden]{display:none}
+.bc-film .bcf-n{margin:10px 0 0;max-width:90ch;font:400 11px/1.5 var(--mono);color:var(--muted)}
+@media(max-width:600px){.bc-film .bcf-play{gap:8px;padding:10px 14px 10px 10px;font-size:11px;letter-spacing:.08em}.bc-film .bcf-play i{border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}
 .bc-cw{margin:18px 0 0;padding:12px 14px;border-left:3px solid #FF5A1F;font-size:15px;line-height:1.5}.bc-cw b{font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--accent-text,#AD3409)}
 .bc-pt-h{margin:48px 0 0;font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}.bc-pt-h span{color:var(--muted);font-weight:400}
 table.tbl.bc-pt{margin-top:14px}
@@ -4454,6 +4466,7 @@ function brandSection(){
  </div></section>`;
 }
 
+function bcFilm(el,k){const f=el.closest('figure'),v=f.querySelector('video'),b=f.querySelector('.bcf-play');if(k===2){v.controls=true;v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{});}else if(k===1){b.hidden=true;v.controls=true}else b.hidden=false}
 function bcPage(){
  const I=BC.img;
  const fig=(r,c,cls='')=>`<figure class="${cls}">${im(r,c)}<figcaption>${esc(c)}</figcaption></figure>`;
@@ -4462,6 +4475,11 @@ function bcPage(){
   <figure class="bc-hd-f"><div class="media tr-l bc-bg">${im(I.cad,'BASECAMP BC-01 rebuilt as CAD: sand shell, graphite faceplate with printed tune scale, orange perforated speaker plate, knurled aluminium dial, orange light key and cream radio key, side crank and the lantern raised and glowing','heroimg')}</div><figcaption class="bc-hd-cap"><b>FIG 0.1</b> BC-01 from its CAD parts · 44 solids · Blender Cycles</figcaption></figure>
   <p class="note">A hand-crank emergency radio and lantern for camp and power cuts. It stands upright on a shelf, the speaker faces you behind an orange perforated plate, and the lantern pops out of the top. Every fastener is a Torx screw you can reach, so it gets repaired, not replaced.</p>
   <dl class="facts"><div><dt>Role</dt><dd>Concept, industrial design, CMF, graphics</dd></div><div><dt>Tools</dt><dd>Python · Blender · Cycles · Tinkercad Circuits · Arduino</dd></div><div><dt>Output</dt><dd>Assembly, elevations, exploded view, electronics architecture, working behaviour prototype</dd></div><div><dt>Brand</dt><dd>Tigre Studio original concept</dd></div></dl></div></section>
+
+ <section class="band alt bc-film" aria-labelledby="bcf-h"><div class="wrap"><p class="bcf-k"><span><b id="bcf-h">THE FILM</b> · BASECAMP IN 70 SECONDS</span><span>NARRATED FILM · SYNTHETIC VOICE · RENDERED FROM THE MODEL</span></p>
+  <figure data-tl-off><video playsinline preload="none" poster="../img/bc3__film_poster.webp" width="1280" height="720" onplay="bcFilm(this,1)" onended="bcFilm(this,0)" aria-label="BASECAMP, a 70-second narrated film: who the radio is for, finding it blind, powering it by hand and fixing it, colour by job, the crank and the lantern, the 44 CAD solids coming apart on one axis, twelve Torx screws, the spiral speaker grille, the simulated behaviour, the CMF and what is not built or tested yet"><source src="../img/bc3__film.mp4" type="video/mp4"><track kind="captions" src="../img/bc3__film.vtt" srclang="en" label="English" default></video><button type="button" class="bcf-play" onclick="bcFilm(this,2)" aria-label="Play the 70-second BASECAMP film with sound"><i aria-hidden="true"></i>PLAY FILM · 1:09</button></figure>
+  <p class="bcf-n">Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · every picture is rendered from the BC-01 model; the shot of the radio coming apart into its 44 CAD solids was rendered for this film in Blender Cycles, with the same materials, light and part offsets as the renders and the exploded view on this page.</p>
+ </div></section>
 
  <section class="band light bc-c60s"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
   <div class="bc-c60" role="list" aria-label="The case in 60 seconds">

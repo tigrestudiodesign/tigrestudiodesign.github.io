@@ -63,3 +63,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
 - `softevo_orbit.py`: SOFT SYSTEMS EVO, the print-ready E9 armrest from `soft-systems/evo/files/SS03-A_EVO_E9_ARMREST_STL.zip` (unzip to `/tmp/e9`),
   one TPU colour, camera orbit from the long side toward the elbow end. 48 frames at 1280 x 720, 9 spp: ~45 s a frame on 2 CPUs. Composite with `irbis_comp.py`.
   The page's transparent station renders are put on ink first (the film loader drops alpha to black). EVO's film is `media/film.*`; the older 2:30 cut sits in a fold-out under it.
+- `basecamp_explode.py`: BASECAMP BC-01, the 44 CAD solids from the 3D Builds design 'BASECAMP BC-01 radio' (artifact 3cdaf74b; old kernel pieces needed:
+  `--fine --built built.json`, then `tools/tg3_built_parts.py built.json STL_DIR`), scene built by `tools/basecamp_cad_render.py` (SHOT=exploded) without
+  its final render; only the explode distance, the lantern glow and the camera (hero -> exploded, lenses x0.50 / x0.47 for 16:9) move. The cove is widened
+  30x in x and raised to 4 m, and every light is hidden from the camera, or the wide swing shows the cove's end and the key softbox. 48 frames, 10 spp: ~50 s a frame.
+  BASECAMP lives in full/index.html, so its film is `img/bc3__film.*` and the PLAY button calls the global `bcFilm()` (inline scripts in templates do not run).
