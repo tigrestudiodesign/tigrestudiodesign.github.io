@@ -190,6 +190,19 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
 .cmfl i{grid-row:span 2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 2px var(--bg,transparent),0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}
 @media(max-width:600px){.tbl.stack thead{display:none}.tbl.stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.tbl.stack td{border:0;padding:3px 0 3px 8.5em;position:relative}.tbl.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;font:700 10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
 .cmfl b{font:400 24px/1 var(--disp);text-transform:uppercase}
+.cw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.cw3c{display:flex;flex-direction:column;gap:12px;border-top:2px solid currentColor;padding-top:12px;min-width:0}
+.cw3 figure{margin:0}.cw3 img{width:100%;height:auto;display:block}
+.cw3t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cw3t h3{font-size:clamp(28px,2.4vw,38px)}.cw3t p{font-size:11.5px;letter-spacing:.04em}
+.cw3low{display:flex;flex-direction:column;gap:12px}
+.cw3m figcaption{font:500 10px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.cw3 .cmfl{margin:0;gap:8px}
+.cw3 .cmfl li{grid-template-columns:30px minmax(0,1fr);column-gap:12px}
+.cw3 .cmfl i{width:30px;height:30px}
+.cw3 .cmfl b{font-size:19px}.cw3 .cmfl span{font-size:10.5px;line-height:1.35}
+@media(max-width:900px){.cw3{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media(max-width:600px){.cw3low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}.cw3 .cmfl b{font-size:16px}.cw3 .cmfl span{font-size:9.5px}.cw3 .cmfl li{grid-template-columns:24px minmax(0,1fr);column-gap:8px}.cw3 .cmfl i{width:24px;height:24px}}
 .cwimg{position:relative;margin:0}.cwimg img{width:100%;display:block;transition:opacity .35s}
 .steps2{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:2px}
 .steps2 li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
@@ -368,10 +381,33 @@ details.origin .split{margin-top:16px}
 <section id="cmf" class="band"><div class="wrap">
  <div class="sh"><p class="num">05 · CMF</p><div><h2>THREE COLOURWAYS, ONE CAMERA</h2>
  <p class="lead">With the felt gone, colour lives in the braid and the frame. <b>Signal</b> is the studio orange; <b>Caña</b> splits the two braids into the natural and black of caña flecha fibre, colour by braid width, not any traditional pinta; <b>Papel</b> turns the coil into a drawing on a pale frame. Colour and gloss values are design targets.</p></div></div>
- <div class="split">
-  <figure class="cwimg"><img id="cwimg" src="img/v3_hero_signal.webp" width="2000" height="1400" alt="VUELTA 03 in the selected colourway" loading="lazy"></figure>
-  <div><div class="chips"><button class="chip" data-cw="0" aria-pressed="true">SIGNAL</button><button class="chip" data-cw="1" aria-pressed="false">CAÑA</button><button class="chip" data-cw="2" aria-pressed="false">PAPEL</button></div><p class="mono muted tagline" id="cwcap">Ink frame, orange braid</p><ul class="cmfl" data-cwp="0" ><li><i style="background:#0E0E10"></i><b>Frame</b><span class="mono muted">#0E0E10 · L*4 a*0 b*-1 · Powder coat, 30 GU (target)</span></li><li><i style="background:#FF5A1F"></i><b>Braid 3 + 5</b><span class="mono muted">#FF5A1F · L*60 a*60 b*63 · Recycled PET cord</span></li><li><i style="background:#FF5A1F"></i><b>Tacks + lashing</b><span class="mono muted">#FF5A1F · L*60 a*60 b*63 · Ø3 braided cord</span></li></ul><ul class="cmfl" data-cwp="1" hidden><li><i style="background:#5A2E1C"></i><b>Frame</b><span class="mono muted">#5A2E1C · L*24 a*18 b*20 · Powder coat, 30 GU (target)</span></li><li><i style="background:#141312"></i><b>Braid 3</b><span class="mono muted">#141312 · L*6 a*0 b*1 · Black cord</span></li><li><i style="background:#D9C49A"></i><b>Braid 5</b><span class="mono muted">#D9C49A · L*80 a*1 b*24 · Natural cord</span></li><li><i style="background:#141312"></i><b>Tacks + lashing</b><span class="mono muted">#141312 · L*6 a*0 b*1 · Ø3 braided cord</span></li></ul><ul class="cmfl" data-cwp="2" hidden><li><i style="background:#EDE8DF"></i><b>Frame</b><span class="mono muted">#EDE8DF · L*92 a*0 b*5 · Powder coat, 30 GU (target)</span></li><li><i style="background:#121214"></i><b>Braid 3 + 5</b><span class="mono muted">#121214 · L*6 a*0 b*-1 · Recycled PET cord</span></li><li><i style="background:#121214"></i><b>Tacks + lashing</b><span class="mono muted">#121214 · L*6 a*0 b*-1 · Ø3 braided cord</span></li></ul></div>
+ <div class="cw3" id="cw3">
+  <article class="cw3c">
+   <figure class="cw3h"><img src="img/v3_hero_signal.webp" width="2000" height="1400" alt="VUELTA 03 in Signal: ink powder-coated frame, orange braid" loading="lazy"></figure>
+   <div class="cw3t"><h3>SIGNAL</h3><p class="mono muted">Ink frame, orange braid</p></div>
+   <div class="cw3low">
+    <figure class="cw3m"><img src="img/v3_macro_signal.webp" width="1200" height="800" alt="Signal close-up: the splice collar, double tacks and orange lashing whipped round the ink tube" loading="lazy"><figcaption>MACRO · MATTE CORD ON SATIN TUBE</figcaption></figure>
+    <ul class="cmfl"><li><i style="background:#0E0E10"></i><b>Frame</b><span class="mono muted">#0E0E10 · L*4 a*0 b*-1 · Powder coat, 30 GU (target)</span></li><li><i style="background:#FF5A1F"></i><b>Braid 3 + 5</b><span class="mono muted">#FF5A1F · L*60 a*60 b*63 · Recycled PET cord</span></li><li><i style="background:#FF5A1F"></i><b>Tacks + lashing</b><span class="mono muted">#FF5A1F · L*60 a*60 b*63 · Ø3 braided cord</span></li></ul>
+   </div>
+  </article>
+  <article class="cw3c">
+   <figure class="cw3h"><img src="img/v3_hero_cana.webp" width="2000" height="1400" alt="VUELTA 03 in Caña: oxide frame, black inner braid, natural outer braid" loading="lazy"></figure>
+   <div class="cw3t"><h3>CAÑA</h3><p class="mono muted">Oxide frame, black core, natural edge</p></div>
+   <div class="cw3low">
+    <figure class="cw3m"><img src="img/v3_macro_cana.webp" width="1200" height="800" alt="Caña close-up: black core braid meets the natural outer braid at the splice collar; black lashing on the oxide tube" loading="lazy"><figcaption>MACRO · MATTE CORD ON SATIN TUBE</figcaption></figure>
+    <ul class="cmfl"><li><i style="background:#5A2E1C"></i><b>Frame</b><span class="mono muted">#5A2E1C · L*24 a*18 b*20 · Powder coat, 30 GU (target)</span></li><li><i style="background:#141312"></i><b>Braid 3</b><span class="mono muted">#141312 · L*6 a*0 b*1 · Black cord</span></li><li><i style="background:#D9C49A"></i><b>Braid 5</b><span class="mono muted">#D9C49A · L*80 a*1 b*24 · Natural cord</span></li><li><i style="background:#141312"></i><b>Tacks + lashing</b><span class="mono muted">#141312 · L*6 a*0 b*1 · Ø3 braided cord</span></li></ul>
+   </div>
+  </article>
+  <article class="cw3c">
+   <figure class="cw3h"><img src="img/v3_hero_papel.webp" width="2000" height="1400" alt="VUELTA 03 in Papel: paper-white frame, ink braid" loading="lazy"></figure>
+   <div class="cw3t"><h3>PAPEL</h3><p class="mono muted">Paper frame, ink braid</p></div>
+   <div class="cw3low">
+    <figure class="cw3m"><img src="img/v3_macro_papel.webp" width="1200" height="800" alt="Papel close-up: ink braid, tacks and lashing whipped round the paper-white tube" loading="lazy"><figcaption>MACRO · MATTE CORD ON SATIN TUBE</figcaption></figure>
+    <ul class="cmfl"><li><i style="background:#EDE8DF"></i><b>Frame</b><span class="mono muted">#EDE8DF · L*92 a*0 b*5 · Powder coat, 30 GU (target)</span></li><li><i style="background:#121214"></i><b>Braid 3 + 5</b><span class="mono muted">#121214 · L*6 a*0 b*-1 · Recycled PET cord</span></li><li><i style="background:#121214"></i><b>Tacks + lashing</b><span class="mono muted">#121214 · L*6 a*0 b*-1 · Ø3 braided cord</span></li></ul>
+   </div>
+  </article>
  </div>
+ <p class="mono muted cmf-note">SAME CAMERA, SAME LIGHT FOR ALL THREE · MACROS: THE SEAM WHERE THE 3-STRAND IS SPLICED TO THE 5-STRAND, DOUBLE TACKS, AND THE LASHING WHIPPED ROUND THE TUBE · BLENDER CYCLES FROM THE VUELTA 03 MODEL · NOT BUILT</p>
  <div class="spec" id="cmf-spec">
   <h3 class="spec-h">PER-PART SPEC · ALL THREE COLOURWAYS</h3>
   <p class="logic"><b>COLOURWAY LOGIC</b>The frame is the neutral line and the braid carries the colour; tacks and lashing always match the inner 3-strand braid, so a joint never adds a third colour.</p>
