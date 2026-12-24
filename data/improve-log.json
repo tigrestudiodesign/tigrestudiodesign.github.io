@@ -1621,5 +1621,7 @@
 {"date": "2026-12-23", "project": "all projects", "change": "One ending on every project: a clear hiring strip matched to the work, then the next project in the same order as the homepage.", "files": ["tl/layer.js"]},
 {"date": "2026-12-23", "project": "nike", "change": "The first screen shows the work: three case pictures and three numbers beside the title.", "files": ["nike/index.html"]},
 {"date": "2026-12-23", "project": "all projects", "change": "Thirteen pages get their own JPG share card, so links pasted in LinkedIn or email show a picture.", "files": ["tools/share_cards.py"]},
-{"date": "2026-12-23", "project": "city-shells", "change": "The twelve street maps load when their card comes near: the page starts 3 MB lighter.", "files": ["city-shells/index.html"]}
+{"date": "2026-12-23", "project": "city-shells", "change": "The twelve street maps load when their card comes near: the page starts 3 MB lighter.", "files": ["city-shells/index.html"]},
+{"date": "2026-12-23", "project": "all projects", "change": "New 14-page footwear portfolio PDF: IRBIS, HILO, PANTERA, the cut parts and the Nike work, in the same design as the product one.", "files": ["tools/footwear_portfolio.py"]},
+{"date": "2026-12-23", "project": "contact", "change": "Recruiters read first that Henry is open to full-time roles now, with a one-minute link and his email.", "files": ["contact/index.html"]}
 ]
