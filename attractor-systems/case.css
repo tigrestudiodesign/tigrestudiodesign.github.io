@@ -226,3 +226,10 @@ html[data-theme=light] .spcards summary span,html[data-theme=light] .spcards dt{
 @media(max-width:900px){.pfo:not([open])>summary{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}}
 @media(max-width:560px){.c60g p{font-size:14px;line-height:1.38}#spec{padding:44px 0}.cwl{margin:12px 0 20px;font-size:15px}}
 @media(min-width:901px){.pfo[open]>summary::after{content:none}.grlo{max-width:560px}}
+/* S-01 case cards: the method cards fold away (open on click at every width) */
+.c60m{margin-top:14px}
+.c60m>summary{pointer-events:auto!important;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+.c60m>summary::after{content:"  +"!important;color:var(--hot);white-space:pre}
+.c60m[open]>summary::after{content:"  –"!important}
+.c60m>summary:hover{border-color:var(--hot)}
+.c60m .c60g{margin-top:4px}

@@ -40,7 +40,7 @@ def mat(name, hexc, rough, metal=0.0, spec=0.3, aniso=0.0, coat=0.0, bump=0.0, b
     return m
 
 M = {
- 'housing': mat('PC/ABS Tigre orange', '#FF5A1F', .48, spec=.12, bump=.25),
+ 'housing': mat('PC/ABS housing', os.environ.get('HOUSING', '#FF5A1F'), float(os.environ.get('HROUGH', '.48')), spec=float(os.environ.get('HSPEC', '.12')), bump=.25),   # HOUSING=#hex renders a second colourway with everything else unchanged
  'grille':  mat('5052 brushed, clear anodised', '#CDCED0', .30, metal=1, brush=True),
  'knob':    mat('6061 bead-blast, clear anodised', '#D6D7D9', .42, metal=1),
  'baffle':  mat('PC/ABS black', '#1C1C1F', .62, spec=.25),
