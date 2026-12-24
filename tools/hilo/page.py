@@ -73,14 +73,14 @@ main=f'''<header class="bar" id="bar">
  <div class="mods">{mods}</div>
  <h3 style="font-size:clamp(30px,3.4vw,48px);margin:clamp(40px,5vw,70px) 0 18px">SAME LIBRARY, THREE SHOES</h3>
  <div class="mods">{mdls}</div>
- <p class="muted" style="margin-top:14px;max-width:70ch">All three are drawn on the same last for a fair comparison. Only the recipe changes, and the recipe is a short text file. I wrote the library in Python with Claude as my coding partner; the rules, the zones and the checks are mine.</p>
+ <p class="muted" style="margin-top:14px;max-width:70ch">All three are drawn on the same last for a fair comparison. Only the recipe changes, and the recipe is a short text file. I set the brief and the direction. The Python library, the checks and the renders were built with Claude, Anthropic's AI, working to that brief.</p>
 </div></section>
 <section id="sizes" class="band"><div class="wrap">
  <div class="sh"><p class="num">03 · Sizes</p><div><h2>GRADE THE RULE, NOT THE DRAWING</h2><p class="lead">The last grows by standard steps: 8.47 mm in length and 6.35 mm in ball girth per full size. The thread does not. So the code picks a new number of passes for each size, and only accepts numbers that <b>close as a single line</b>.</p></div></div>
  {F("sizes","Four HILO boots in a row in US sizes 6, 8, 10 and 13, alternating orange on black and white on orange","US 6 · 8 · 10 · 13 · EACH ONE SOLVED FROM THE SAME RECIPE")}
  <div class="chart" style="margin-top:22px">{ch}</div>
  <details class="origin"><summary class="mono hot">ALL {len(S)} SIZES, IN NUMBERS</summary><div class="scroll"><table class="tbl stack"><thead><tr><th>US size</th><th>Passes</th><th>Solved gap</th><th>Stretched gap</th><th>Thread</th><th>Mass</th><th>Robot time</th></tr></thead><tbody>{rows}</tbody></table></div><p>Mass is for a 1.0 mm TPU thread at 1.20 g/cm³. Time is an estimate, see 04.</p></details>
- <p style="margin-top:20px;max-width:72ch"><b>Where it is weakest:</b> the toe bumper. Its rows have to end on whole numbers in a short space, so the measured gap runs {rng("g_TOE")} mm across the run. The heel ({rng("g_HEEL")}) and strike ribs ({rng("g_STRIKE")}) hold tighter. The toe is the next one to fix.</p>
+ <p style="margin-top:20px;max-width:72ch"><b>Where it is weakest:</b> the toe bumper. Its rows have to end on whole numbers in a short space, so the measured gap runs {rng("g_TOE")} mm across the run. That also misses its 2.7 mm target. The heel ({rng("g_HEEL")}, target 3.0) and the strike ribs ({rng("g_STRIKE")} measured where they fan in) stay steadier. The toe is the next one to fix.</p>
 </div></section>
 <section id="robot" class="band"><div class="wrap">
  <div class="sh"><p class="num">04 · Robot</p><div><h2>THE PATH IS THE PATTERN</h2><p class="lead">For each point the file gives a position, the direction of the tool, a speed and the module. Three checks run on every size before a file is written.</p></div></div>
@@ -106,12 +106,12 @@ main=f'''<header class="bar" id="bar">
  <div class="dl"><a href="files/HILO_FB-01_BOM-by-size.csv" download>Parts list, {len(S)} sizes · CSV ↓</a><a href="files/HILO_FB-01_Factory-Manual.pdf">Factory manual · PDF ↗</a></div>
 </div></section>
 <section id="trouble" class="band"><div class="wrap">
- <div class="sh"><p class="num">06 · Fixes</p><div><h2>WHAT WENT WRONG, AND WHY</h2><p class="lead">Four faults I hit while building the model. For each one I looked for the cause before touching the drawing.</p></div></div>
+ <div class="sh"><p class="num">06 · Fixes</p><div><h2>WHAT WENT WRONG, AND WHY</h2><p class="lead">Three faults found while building the model, and one shown by a test. For each one, the cause came before the change.</p></div></div>
  <div class="rc">
-  <article><h3>THE TOE CAME OUT EMPTY</h3><p><b>What I saw</b>Thread packed at the heel, big holes at the toe.</p><p><b>Cause</b>I spaced the passes by angle around the foot. The toe is a long edge seen from a small angle.</p><p><b>Fix</b>Space them by millimetres along the edge, at every height.</p></article>
-  <article><h3>THE INSIDE BANDS CROSSED</h3><p><b>What I saw</b>Clean bands outside, an X on the inside.</p><p><b>Cause</b>The order of the bands was mirrored at the bottom but not at the throat.</p><p><b>Fix</b>Count both ends in the same direction round the foot, on both sides.</p></article>
-  <article><h3>THE T LEANED OVER</h3><p><b>What I saw</b>A slanted logo, worse in some sizes.</p><p><b>Cause</b>It was drawn in the flow of the thread, and the flow leans at the ankle.</p><p><b>Fix</b>Draw the T square to the shoe, then drop it onto the last. Now it is 27 mm in every size.</p></article>
-  <article><h3>EVERY SIZE HAD OTHER HOLES</h3><p><b>What I saw</b>Size 6 closed up, size 13 opened.</p><p><b>Cause</b>I scaled the finished drawing. The foot grows, the nozzle does not.</p><p><b>Fix</b>Scale the last, keep the millimetres, solve the passes again.</p></article>
+  <article><h3>THE TOE CAME OUT EMPTY</h3><p><b>What it showed</b>In the first mapping, passes bunched at the heel and thinned out at the toe.</p><p><b>Cause</b>They were spaced by angle around the foot. The toe is a long edge seen from a small angle.</p><p><b>Fix</b>Space them by millimetres along the edge, at every height.</p></article>
+  <article><h3>THE INSIDE BANDS CROSSED</h3><p><b>What it showed</b>Clean bands outside, an X on the inside.</p><p><b>Cause</b>The order of the bands was mirrored at the bottom but not at the throat.</p><p><b>Fix</b>Count both ends in the same direction round the foot, on both sides.</p></article>
+  <article><h3>THE T LEANED OVER</h3><p><b>What it showed</b>A slanted logo on the first size 9.</p><p><b>Cause</b>It was drawn in the flow of the thread, and the flow leans at the ankle.</p><p><b>Fix</b>Draw the T square to the shoe, then drop it onto the last. Now it is 27 mm in every size.</p></article>
+  <article><h3>A STRETCHED COPY FAILS</h3><p><b>What the test showed</b>Stretch size 9 and size 6 closes up, size 13 opens.</p><p><b>Cause</b>The foot grows, the nozzle does not.</p><p><b>Fix</b>Scale the last, keep the millimetres, solve the passes again.</p></article>
  </div>
  <p style="margin-top:22px;max-width:70ch">The <a href="files/HILO_FB-01_Factory-Manual.pdf">factory manual</a> uses the same format for the shop floor: what you see, likely cause, what to check first, how to fix it.</p>
 </div></section>
