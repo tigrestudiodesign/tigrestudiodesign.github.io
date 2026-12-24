@@ -252,23 +252,35 @@ shot4.render = render
 # large soft key through the windscreen side, a broad weak fill from the camera side, a thin rim behind the screen pod,
 # a low rim along the passenger side for the console edges, and a small softbox aimed at the mirror angle of the gloss
 # console top with a black flag behind it. Result (checked at 200%): the piano-black top shows one bright band, which
-# comes from the key, not the softbox, and clips to white over ~1,500 px; the softbox barely reads. Not solved yet.
+# came from the key, not the softbox (fixed in round 2b by light linking, below).
+# Round 2b result (2000x1125, 128 spp): console top reads black with one narrow band, no clipping there; but 449
+# pixels still clip (min channel >= 250) elsewhere vs 196 in the 1600x900 r6 hero, so the page keeps r6.
 from mathutils import Vector
-KEY2 = dict(key=340, fill=85, rim=70, crim=45, box=8)
+KEY2 = dict(key=340, fill=85, rim=30, crim=45, box=0.7)
 def lights_key2(a):
-    A = shot4.area; c = Vector((-.5, 0, .6))
-    A((1.5, .45, 2.35), (-.45, 0, .55), 2.8, 1.8, KEY2['key'], (1, .97, .93))             # key, front-top (windscreen side)
-    A((-2.7, 2.7, 1.7), (-.5, .1, .6), 3.0, 3.0, KEY2['fill'], (.95, .97, 1))              # fill, camera side
-    A((.55, -1.35, 1.55), (-.13, -.07, .95), .16, 1.6, KEY2['rim'])                        # rim behind the screen pod
-    A((-.75, -1.7, .95), (-.6, 0, .55), .14, 1.8, KEY2['crim'], (.95, .97, 1))             # low rim, console edges
-    A((-.02, -1.25, 1.15), (-.6, 0, .55), .5, .18, KEY2['box'])                            # softbox seen in the gloss top
-    # black flag behind that softbox, seen only in glossy reflections (no camera, shadow or bounce), so the gloss
-    # console reflects one clean rectangle on black instead of the whole bright sweep
+    """Round 2b: the key, fill and rims are light-linked to everything except the gloss-black parts (console top,
+    climate pod), so their big shapes never mirror there as a white band. The gloss parts get their own long thin
+    softbox at the mirror angle for one narrow highlight, with a black flag behind it."""
+    A = shot4.area; scn = bpy.context.scene
+    gloss = {'CONSOLE_PANEL', 'CLIMATE_POD'}
+    rest = bpy.data.collections.new('LL_REST'); gl = bpy.data.collections.new('LL_GLOSS')
+    for o in list(scn.collection.objects):
+        if o.type != 'MESH': continue
+        (gl if o.name in gloss else rest).objects.link(o)
+    def L(o, coll): o.light_linking.receiver_collection = coll; return o
+    keyc = bpy.data.collections.new('LL_KEY')                     # the key also skips the polished screen bezel, whose
+    for o in rest.objects:                                        # rounded top edge otherwise clips to a white line
+        if o.name != 'SCREEN_BODY': keyc.objects.link(o)
+    L(A((1.5, .45, 2.35), (-.45, 0, .55), 2.8, 1.8, KEY2['key'], (1, .97, .93)), keyc)        # key, windscreen side
+    L(A((-2.7, 2.7, 1.7), (-.5, .1, .6), 3.0, 3.0, KEY2['fill'], (.95, .97, 1)), rest)         # fill, camera side
+    L(A((.55, -1.35, 1.55), (-.13, -.07, .95), .16, 1.6, KEY2['rim']), rest)                   # rim behind the screen pod
+    L(A((-.75, -1.7, .95), (-.6, 0, .55), .14, 1.8, KEY2['crim'], (.95, .97, 1)), rest)        # low rim, console edges
+    L(A((.03, -1.33, 1.18), (-.6, 0, .55), 1.1, .05, KEY2['box']), gl)                         # long thin softbox, gloss only
     me = bpy.data.meshes.new('FLAG'); me.from_pydata([(-.8, -.45, 0), (.8, -.45, 0), (.8, .45, 0), (-.8, .45, 0)], [], [(0, 1, 2, 3)])
     fm = bpy.data.materials.new('FLAG'); fm.use_nodes = True; fp = fm.node_tree.nodes['Principled BSDF']
     fp.inputs['Base Color'].default_value = (.003, .003, .003, 1); fp.inputs['Roughness'].default_value = 1; me.materials.append(fm)
-    o = bpy.data.objects.new('FLAG', me); bpy.context.collection.objects.link(o)
-    loc = Vector((.03, -1.36, 1.2)); o.location = loc; o.rotation_euler = (Vector((-.6, 0, .55)) - loc).to_track_quat('Z', 'Y').to_euler()
+    o = bpy.data.objects.new('FLAG', me); scn.collection.objects.link(o)
+    loc = Vector((.06, -1.42, 1.24)); o.location = loc; o.rotation_euler = (Vector((-.6, 0, .55)) - loc).to_track_quat('Z', 'Y').to_euler()
     o.visible_camera = False; o.visible_shadow = False; o.visible_diffuse = False; o.visible_transmission = False; o.visible_volume_scatter = False
 def go2(cw, views, w, h, spp, nt, out):
     os.makedirs(out, exist_ok=True)
