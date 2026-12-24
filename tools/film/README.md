@@ -73,3 +73,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   folded slivers dropped) and the centreline lifted off the last (net one radius, raised modules 3.4 radii). The tube grows by length (curve bevel factor)
   while the camera swings from the lateral heel 3/4 to the lateral toe 3/4. `FN=60 FSPP=10`: ~35 s a frame on 2 CPUs. Composite with `irbis_comp.py`.
   Captions: headless Chromium does not wrap long cues at 390, so the VTT carries manual two-line breaks.
+- `trama_explode.py`: TRAMA, the woven saddle on its display stand from the 3D Builds design 'TRAMA silla tejida' (artifact 08346082; old kernel pieces
+  needed: v2/kernel piece-1..5 + scripts.txt and solver piece-1..2, then `--built built.json --fine`). Reads the built JSON directly (no STL split),
+  yarns get the fibre-normal tile and one subdivision, as in `tools/trama_stager_set.py`. Layers lift in the page's order (threads, cross threads + toe cap,
+  straps, sleeve; ring and screws drop) while the camera swings and pulls back. 48 frames at 1280 x 720, 10 spp: ~46 s a frame on 2 CPUs.
+  The frames were shifted 150 px right (left strip mirrored) so the head_top headline clears the stack; the poster is the Noche colourway scene (whole bike).

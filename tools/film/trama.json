@@ -1,0 +1,164 @@
+{
+ "project": "trama",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN STUDY · RENDERED FROM THE CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · TRAMA",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "PRODUCT DESIGN · MOUNTAIN E-BIKE · DESIGN STUDY",
+   "head": "TRAMA",
+   "sub": "NO FOAM · JUST WEAVE · NOT BUILT OR RIDDEN",
+   "line": "Trama. A mountain e-bike whose saddle has no foam. The weave does the work.",
+   "cap": "TRAMA. A mountain e-bike whose saddle has no foam. The weave does the work.",
+   "bullets": []
+  },
+  {
+   "label": "01 · QUESTION",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FABRIC ON A BIKE USUALLY COVERS SOMETHING.",
+   "hot_last": true,
+   "sub": "WHAT IF IT CARRIED THE RIDER INSTEAD?",
+   "line": "Fabric on a bike usually covers something. What if it carried the rider instead?",
+   "cap": "Fabric on a bike usually covers something. What if it carried the rider instead?",
+   "bullets": []
+  },
+  {
+   "label": "02 · IDEA",
+   "theme": "light",
+   "layout": "right",
+   "img": "trama/img/seat.webp",
+   "move": "in",
+   "head": "ONE COVER, FOUR JOBS",
+   "sub": "LONG THREADS RUN WHOLE, TAIL TO NOSE",
+   "bullets": [
+    "Plain weave at the back: firmest",
+    "Twill in the middle, satin on the nose",
+    "More crossings firmer, long floats smoother"
+   ],
+   "line": "One cover over an open rim. The long threads run tail to nose. Only the way they cross changes.",
+   "cap": "One cover over an open rim. The long threads run tail to nose. Only the way they cross changes."
+  },
+  {
+   "label": "03 · LAYERS",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/tx/frs/tx_*.png",
+   "head": "SEVEN LAYERS",
+   "sub": "NO GLUE · FROM THE CAD MODEL · CYCLES",
+   "head_top": true,
+   "hold": 0.4,
+   "line": "Seven layers, no glue. Threads, backup straps, a soft sleeve, the rim, steel rails, and an orange ring that pulls it tight.",
+   "cap": "Seven layers, no glue. Threads, backup straps, a soft sleeve, the rim, steel rails, and an orange ring that pulls it tight.",
+   "bullets": [],
+   "move": "none"
+  },
+  {
+   "label": "04 · SAFETY",
+   "theme": "light",
+   "layout": "right",
+   "img": "trama/img/side.webp",
+   "move": "in",
+   "head": "IF THE COVER TEARS",
+   "sub": "THE STRAPS WAIT ABOUT 15 MM BELOW",
+   "bullets": [
+    "Purple aramid straps sewn round the rim",
+    "Sink estimate: 0.125 × load ÷ tension",
+    "Only a sample can tell the weaves apart"
+   ],
+   "line": "If the cover tears, the purple straps are meant to catch the rider, about fifteen millimetres below.",
+   "cap": "If the cover tears, the purple straps are meant to catch the rider, about 15 mm below."
+  },
+  {
+   "label": "05 · BIKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "trama/img/hero.webp",
+   "move": "in",
+   "head": "A FRAME BUILT AROUND THE THREAD",
+   "sub": "ORANGE STEEL TUBES · PRINTED STEEL LUGS",
+   "line": "Orange steel tubes, brazed into printed steel lugs, with the same threads on the grips, battery and shock.",
+   "cap": "Orange steel tubes, brazed into printed steel lugs, with the same threads on the grips, battery and shock.",
+   "bullets": [
+    "Grips: basket weave over a soft core",
+    "Battery cover: twill, for knocks and mud",
+    "Shock sleeve: plain weave, keeps grit out"
+   ]
+  },
+  {
+   "label": "06 · WHAT BROKE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "trama/img/bike_x.webp",
+   "move": "in",
+   "head": "TEN FAULTS, TEN CHANGES",
+   "sub": "FIGURES ARE ESTIMATES, NOT LAB TESTS",
+   "bullets": [
+    "Rails: tempered spring steel",
+    "Battery: a bought, certified pack",
+    "Frame stress estimate: 556 to 254 MPa"
+   ],
+   "line": "A review by Claude found ten ways it could hurt someone. All ten were redesigned on screen. Estimates, not lab tests.",
+   "cap": "A review by Claude found ten ways it could hurt someone. All ten were redesigned on screen. Estimates, not lab tests."
+  },
+  {
+   "label": "07 · WEIGHT",
+   "theme": "dark",
+   "layout": "type",
+   "head": "+3.9 KG. THE NEXT DESIGN PROBLEM.",
+   "hot_last": true,
+   "sub": "ABOUT 27.6 TO 31.5 KG · HEAVY, EVEN FOR AN E-BIKE",
+   "line": "The fixes cost three point nine kilos. Getting that back is the next design problem.",
+   "cap": "The fixes cost 3.9 kg. Getting that back is the next design problem.",
+   "bullets": []
+  },
+  {
+   "label": "08 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "trama/img/night.webp",
+   "move": "in",
+   "head": "THREE WAYS TO DRESS IT",
+   "sub": "TALLER · NOCHE · COLOMBIA",
+   "bullets": [
+    "Threads and paint carry the colour",
+    "The same parts in every colourway",
+    "Noche: yellow where hands and feet go"
+   ],
+   "line": "Threads and paint carry the colour. Same parts, three characters.",
+   "cap": "Threads and paint carry the colour. Same parts, three characters.",
+   "poster": true,
+   "poster_at": 0.7
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "trama/img/bump.webp",
+   "move": "in",
+   "head": "NOT BUILT, NOT RIDDEN",
+   "sub": "A CAD MODEL · THE NEXT PROOF IS A REAL SAMPLE",
+   "bullets": [
+    "First: weave one full-size cover on a rim",
+    "No strength figures yet for threads or joints",
+    "A frame engineer and ISO 4210 tests before any ride"
+   ],
+   "line": "Nothing is built or ridden yet. First, weave one full cover. Then real I S O forty-two ten tests before anyone rides it.",
+   "cap": "Nothing is built or ridden yet. First, weave one full cover. Then real ISO 4210 tests before anyone rides it."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "TRAMA",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Trama. A design study, not built or ridden yet.",
+   "cap": "TRAMA. A design study, not built or ridden yet.",
+   "bullets": []
+  }
+ ]
+}
