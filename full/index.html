@@ -2733,6 +2733,7 @@ function syPage(){
   <details class="more sy-old"><summary>EARLIER RENDERS · GRID FLOOR, DEC 2026</summary><div class="sy-old-g">${[['../img/sy__hero_tigre.webp',2000,1500,'Tigre'],['../img/sy__hw_hero.webp',2560,1600,'Paper'],['../img/sy__cw_ink.webp',2560,1600,'Ink'],['../img/sy__cw_tigre.webp',2560,1600,'Tigre'],['../img/sy__cw_sage.webp',2560,1600,'Sage'],['../img/sy__cw_macro.webp',2560,1600,'Knob macro']].map(([f,w,h,c])=>`<figure><img src="${f}" width="${w}" height="${h}" alt="Earlier SY-5000 HW-01 render on a grid floor: ${c}" loading="lazy" decoding="async"><figcaption class="fine">${c.toUpperCase()}</figcaption></figure>`).join('')}</div><p class="fine">The first set, before the studio relight: matte knobs, raised legends, a viewport-style grid floor.</p></details>
  </div></section>
  ${cmfSec('sy-5000','alt')}
+ <section data-tmood='["A wave, as ribbon", "Knurled knobs", "Patch cables", "Synth sunset", "Chladni plate", "Plastic shells, stacked", "Vinyl grooves", "Dance floor", "Candy buttons", "Bedroom studio"]' data-tmood-slug="sy-5000" data-tmood-title='SOUND <em>MOOD</em>'></section>
  ${nextLink('product',{id:'hestia-knit-nodes',title:'HESTIA × Knit Nodes'})}</main>`+foot();
 }
 
@@ -4598,6 +4599,7 @@ function bcPage(){
   <p class="fine">BASECAMP is a self-initiated Tigre Studio concept.</p>
  </div></section>
 
+ <section data-tmood='["Tent and stars", "Hand crank", "Canyon strata", "Things you pack", "Antenna, first light", "Lantern lens", "Wet canvas", "Three shells", "Storm coming", "Copper coil"]' data-tmood-slug="basecamp" data-tmood-title='CAMP <em>MOOD</em>'></section>
  <section class="statement">${im(I.crop,'BASECAMP close-up')}<p>Built to be <span class="it">repaired.</span></p></section>
  ${nextLink('product',{id:'parametric-keypad',title:'Parametric Keypad'})}</main>`+foot();
 }
@@ -6819,7 +6821,7 @@ function route(){
  else if(h===KP.id){html=keypadPage();title=KP.title+' · Henry Ortega'}
  else if((i=RH.findIndex(p=>p.id===h))>=0){html=CS[RH[i].id]?casePage(RH,i,'rhino','Rhino Workflow'):galleryPage(RH,i,'rhino','Rhino Workflow');title=RH[i].title+' · Henry Ortega'}
  document.body.classList.remove('gm-lock');
- if(html){app.innerHTML=html;app.dataset.view='project';scrollTo(0,0);mountGame();mountTT();mountRK();mountVX();mountSPC();mountKN();mountHKN();mountPN();mountTA();mountKH();mountBM();mountTZ();mountKA();mountSim();mountGrille();mountEnv();mountBcx();mountPV();mountFB();window.TigreFigures&&TigreFigures.mountAll(app);if(sub){const t=document.getElementById(h0);t&&requestAnimationFrame(()=>t.scrollIntoView({behavior:'instant',block:'start'}))}}
+ if(html){app.innerHTML=html;app.dataset.view='project';scrollTo(0,0);mountGame();mountTT();mountRK();mountVX();mountSPC();mountKN();mountHKN();mountPN();mountTA();mountKH();mountBM();mountTZ();mountKA();mountSim();mountGrille();mountEnv();mountBcx();mountPV();mountFB();window.TigreFigures&&TigreFigures.mountAll(app);window.TigreMood&&TigreMood();if(sub){const t=document.getElementById(h0);t&&requestAnimationFrame(()=>t.scrollIntoView({behavior:'instant',block:'start'}))}}
  else{
   if(app.dataset.view!=='home'){app.innerHTML=home();app.dataset.view='home';window.TigreFigures&&TigreFigures.mountAll(app)}
   const t=h&&document.getElementById(h); if(t) t.scrollIntoView({behavior:'instant',block:'start'}); else if(!h||h==='top') scrollTo({top:0,behavior:'instant'});
@@ -6844,7 +6846,7 @@ grid.classList.toggle('flt',f!=='all');
 </script><script>
 (function(){function tag(){try{var h=location.hash.slice(1);var c=(typeof SELX!=='undefined')&&SELX[h];if(!c)return;var n=document.querySelector('.wrap.case .num');if(!n||n.querySelector('.pc-tag'))return;n.insertAdjacentHTML('afterbegin','<span class="pc-tag">'+c[0]+'</span>')}catch(e){}}
 window.addEventListener('hashchange',function(){setTimeout(tag,60);setTimeout(tag,400)});setTimeout(tag,300);})();
-</script><script src="../system/motion.js" data-auto="light"></script>
+</script><script src="../mood/mood.js?v=3" defer></script><script src="../system/motion.js" data-auto="light"></script>
 <script>
 /* Tigre tech-pack title blocks on the hero project pages (same kit as TALUS, TG-3, OHM) */
 (()=>{const META={'sy-5000':['TIGRE SY-5000','Product · audio','Web Audio · Blender','SY · v3'],'arepa-ai':['Arepa.AI','Brand · identity','Rhino 9 · Cycles','AR · v2'],'basecamp':['BASECAMP','Product · documentation','Python · Blender','BC · v2']};
