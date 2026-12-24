@@ -217,6 +217,11 @@ section{position:relative}
 .stamps{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
 .stamps span{font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1.5px dashed var(--ink);transform:rotate(var(--r,0deg))}
 .stamps span.hot{border-style:solid;border-color:var(--accent);color:var(--accent-text)}
+.full{margin-top:36px;border-block:2px solid var(--ink)}
+.full>summary{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height:64px;padding:14px 0;cursor:pointer;list-style:none}.full>summary::-webkit-details-marker{display:none}
+.full>summary span{font:400 clamp(26px,2.6vw,38px)/1 var(--disp);text-transform:uppercase}.full>summary small{font:700 12px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.full>summary i{margin-left:auto;font:700 26px/1 var(--mono);font-style:normal;color:var(--hot-ink);transition:transform .3s}.full[open]>summary i{transform:rotate(45deg)}
+.full>summary:focus-visible{outline:2px solid var(--hot);outline-offset:4px}.full .route{margin-top:28px}.full .since{margin-block:56px 40px}
 .since{margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
 .since h3{font:400 clamp(36px,4.4vw,68px)/.92 var(--disp);text-transform:uppercase}
 .since h3 em{font-style:normal;color:var(--accent)}
@@ -626,7 +631,11 @@ p{text-wrap:pretty}
       <span class="mono hot" data-r>The long way here</span>
       <h2 id="h-story" data-split>Colombia to Beaverton, by way of the world.</h2>
       <p class="lead" data-r>I was born and raised in Colombia and spent my last year of high school in Sogndal, Norway. Back home I started college, until my family had to leave Colombia for our safety and start over in Florida. I studied graphic design there, then followed a dream to Oregon and joined Nike, where I spent sixteen and a half years in footwear: three of them living in Taiwan, every day working with partners in Taiwan and Korea. I know a design has to make sense in a review room in Beaverton, on a factory floor in Asia and on a shelf anywhere.</p>
-      <ol class="route" data-r>
+      <div class="stamps" aria-label="Places lived and travelled" data-r>
+        <span class="hot" style="--r:-2deg">Colombia · home</span><span style="--r:1.5deg">Norway · Sogndal</span><span style="--r:-1deg">Florida</span><span class="hot" style="--r:2deg">Oregon</span><span style="--r:-1.5deg">Taiwan · 3 yrs</span><span style="--r:1deg">Korea</span><span style="--r:-2deg">Western Europe</span><span style="--r:1.5deg">Australia</span><span style="--r:-1deg">New Zealand</span><span style="--r:2deg">EN · ES · basic FR</span>
+      </div>
+      <details class="full"><summary><span>The full route</span><small>8 stops, then four months of studio work</small><i aria-hidden="true">+</i></summary>
+      <ol class="route">
         <li><span class="k">01 · 0–17</span><b>Colombia</b><p>Born and raised. Spanish is my first language; colour and rhythm came from there.</p></li>
         <li><span class="k">02 · Senior year</span><b>Sogndal, Norway</b><p>My last year of high school, far from home, in a new language and a new culture.</p></li>
         <li><span class="k">03 · College</span><b>Colombia → Florida</b><p>Started college in Colombia; my family had to leave for our safety. AS in Graphic Design in Fort Lauderdale.</p></li>
@@ -636,12 +645,9 @@ p{text-wrap:pretty}
         <li><span class="k">07 · Masters</span><b>SHIFTA · ControlMad</b><p>MA in Graphic Design (GPA 3.8, May 2026). Now a Master in Parametric Design.</p></li>
         <li class="now"><span class="k">08 · Since Aug 2026</span><b>Tigre Studio</b><p>I left Nike in August and opened the studio the next week. Ready for the next team.</p></li>
       </ol>
-      <div class="stamps" aria-label="Places lived and travelled" data-r>
-        <span class="hot" style="--r:-2deg">Colombia · home</span><span style="--r:1.5deg">Norway · Sogndal</span><span style="--r:-1deg">Florida</span><span class="hot" style="--r:2deg">Oregon</span><span style="--r:-1.5deg">Taiwan · 3 yrs</span><span style="--r:1deg">Korea</span><span style="--r:-2deg">Western Europe</span><span style="--r:1.5deg">Australia</span><span style="--r:-1deg">New Zealand</span><span style="--r:2deg">EN · ES · basic FR</span>
-      </div>
       <div class="since">
-        <h3 data-r>Four months.<br>Zero<em> days</em> off.</h3>
-        <ul class="log" data-r>
+        <h3>Four months.<br>Zero<em> days</em> off.</h3>
+        <ul class="log">
           <li><span>Week 1</span>Left Nike, opened Tigre Studio, built its identity and design system and put this site live.</li>
           <li><span>Sep–Oct</span>Footwear concepts: OHM-01, PANTERA basketball boot pattern (19/19 checks), On 081 brief.</li>
           <li><span>Oct–Nov</span>CMF and robotics: HESTIA soft-goods skin, BrosRob, Robot Perforation in Rhino + Vizcom.</li>
@@ -651,6 +657,7 @@ p{text-wrap:pretty}
           <li><span>Every day</span>Applying, interviewing, and making something new.</li>
         </ul>
       </div>
+      </details>
       <blockquote class="quote" data-r>Hard work and dedication take you places. I have believed that my whole career.<cite>— Henry Ortega</cite></blockquote>
     </div>
   </section>
@@ -1391,6 +1398,7 @@ if(!D.querySelector('.skip')){const a=D.createElement('a');a.className='skip';a.
 const sp=D.createElement('i');sp.className='sp';sp.setAttribute('aria-hidden','true');D.body.appendChild(sp);
 const upd=()=>{const h=D.documentElement.scrollHeight-innerHeight;sp.style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener('scroll',upd,{passive:true});upd();
 // curated views: short by default, everything one click away
+D.querySelectorAll('details.full').forEach(d=>d.addEventListener('toggle',()=>{if(window.ScrollTrigger)window.ScrollTrigger.refresh()}));
 D.querySelectorAll('.more-b').forEach(b=>{const w=b.dataset.more==='work',t=b.textContent;b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.textContent=on?'Show less ↑':t;if(w)D.getElementById('idx').classList.toggle('idx-top',!on);else D.getElementById('plates').classList.toggle('pl-all',on);if(window.ScrollTrigger)ScrollTrigger.refresh()}});
 // work filter
 const CATS=[['all','All'],['cmf','CMF + materials',/cmf|material|textile|soft goods|knit/i],['fw','Footwear',/footwear|pattern|trail/i],['rb','Robotics',/robot/i],['cd','Computational',/computational|structure|tool|fabrication|grasshopper/i],['pd','Product + brand',/product|brand|hardware|electronics|lighting|game|ai imagery|visual/i]];
