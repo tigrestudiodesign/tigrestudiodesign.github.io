@@ -268,7 +268,7 @@ html[data-theme=dark] .hero{--black:#0B0B0C;--white:#F2EEE6}
 </style>
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('tigre-theme');if(t)r.dataset.theme=t}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('header .hd');if(!h)return;var b=document.createElement('button');b.type='button';b.className='v3-tog';b.setAttribute('aria-label','Switch between Paper (light) and Ink (dark) mode');b.innerHTML='<span>Paper</span> / <span>Ink</span>';h.appendChild(b);b.onclick=function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tigre-theme',n)}catch(e){}}});})();</script>
-<link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script><meta name="tl-film" content="img/film.mp4|img/film.jpg|V1 and V2 on the same last · one full turn each">
+<link rel="stylesheet" href="../ts/ts-kit.css?v=3"><script src="../ts/ts-kit.js?v=4" defer></script>
 <meta name="tl-mood" content="../img/mood/loop/pantera.mp4|The court at midnight.|Mood · hardwood + stripes||../img/mood/pantera.webp">
 <style id="tl-inkfig">html[data-theme=dark] .fig,html[data-theme=dark] .fig *{--black:#0B0B0C;--white:#F2EEE6;--alt:#E6E0D5;--grid-l:#D8D1C4;--grid:#d9d9d9;--muted:#595959;--muted-l:#595959;--or-ink:#AD3409;--accent-text:#AD3409}html[data-theme=dark] .fig{background:#F2EEE6;color:#0B0B0C;color-scheme:light;border-color:#3a3b3e}</style>
 <style>/* readable small text in both themes (system V3.1) */
@@ -289,6 +289,7 @@ html[data-theme=dark] :is(.num span,button .m,#turn){color:#A3A3A9}html[data-the
 </header>
 
 <style id="pst-css">.pboot{background:#C9CBCF}.pboot .tag{position:relative;z-index:1;background:#C9CBCF;line-height:1.35}.pboot img{aspect-ratio:1920/1040;object-fit:cover;object-position:50% 60%;padding:0}.hero-grid:has(.pboot){align-items:start}@media(min-width:901px){.hero-grid:has(.pboot){grid-template-columns:minmax(0,5.2fr) minmax(0,6.8fr)}}.ppat img{background:#fff;padding:12px 16px}@media(max-width:900px){.hero-grid .pboot{order:-1}}.pst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(24px,3vw,36px);background:rgba(242,238,230,.18);border:1px solid rgba(242,238,230,.18)}.pst>div{background:#0B0B0C;padding:16px 18px 18px;display:grid;gap:6px;align-content:start}.pst .k{font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.14em;color:#FF5A1F}.pst h3{margin:0;font:900 17px/1.1 var(--head,inherit);letter-spacing:.02em;text-transform:uppercase;color:#F2EEE6}.pst p{margin:0;font-size:14.5px;line-height:1.45;color:#D8D3C8}.pst .tg{margin-top:4px;font:700 10.5px/1.35 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#FF5A1F}@media(max-width:900px){.pst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pst{grid-template-columns:minmax(0,1fr)}.pst>div{padding:14px 16px}}</style>
+<style>.tfilm{background:#0B0B0C;color:#F2EEE6;padding:clamp(22px,4vw,56px) clamp(16px,5vw,72px)}.tfilm .tfw{max-width:1280px;margin:0 auto}.tfilm .tfk{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;color:#A8A39A;margin-bottom:12px}.tfilm .tfk b{color:#FF5A26}.tfilm figure{margin:0;border:1px solid #2A2A2C;border-radius:6px;overflow:hidden;background:#000}.tfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9}.tfilm .tfn{font-size:11px;line-height:1.5;color:#A8A39A;margin:10px 0 0;max-width:90ch}.tfilm details{margin-top:14px;border-top:1px solid #2A2A2C;padding-top:12px}.tfilm summary{cursor:pointer;font-size:11px;letter-spacing:.14em;color:#F2EEE6;list-style-position:inside}.tfilm summary b{color:#FF5A26}.tfilm details figure{margin-top:12px;max-width:760px}.tfilm .mono{font-family:"JetBrains Mono",ui-monospace,monospace}</style>
 <section class="hero" id="top" data-tigre-field data-tf-mode="pattern" data-tf-iso="9">
  <img class="field" src="img/stripes.webp" alt="">
  <div class="wrap hero-in">
@@ -312,6 +313,14 @@ html[data-theme=dark] :is(.num span,button .m,#turn){color:#A3A3A9}html[data-the
  </div>
  <span class="spectrum"></span>
 </section>
+<section class="tfilm" aria-labelledby="tfilm-h"><div class="tfw">
+ <div class="tfk mono"><span><b id="tfilm-h">THE FILM</b> · PANTERA IN 69 SECONDS</span><span>NARRATED FILM · SYNTHETIC VOICE · RENDERED FROM THE MODEL</span></div>
+ <figure><video controls playsinline preload="none" poster="img/film_story.jpg" width="1280" height="720" aria-label="PANTERA BB-01, a 69-second narrated film: fit judged by feel, Frank Jones's basketball standard run in code, digital taping of the last, eleven parts at size, the pattern measured back on the last, the boot coming apart into its parts, two colourways, the court sole and what is not proven yet">
+  <source src="img/film_story.mp4" type="video/mp4"><track kind="captions" src="img/film_story.vtt" srclang="en" label="English" default></video></figure>
+ <p class="tfn mono">Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · every picture is the PANTERA model and its pattern; the shot of the boot coming apart into its parts was rendered for this film in Blender Cycles from the HOME boot.</p>
+ <details><summary class="mono"><b>FILM</b> · V1 and V2 on the same last · one full turn each · LOOP · NO SOUND</summary>
+  <figure><video muted loop playsinline controls preload="none" poster="img/film.jpg" width="1280" height="720" aria-label="V1 and V2 on the same last · one full turn each"><source src="img/film.mp4" type="video/mp4"></video></figure></details>
+</div></section>
 
 <section class="band">
  <div class="wrap">

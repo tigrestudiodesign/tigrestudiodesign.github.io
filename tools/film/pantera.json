@@ -1,0 +1,151 @@
+{
+ "project": "pantera",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · EVERY IMAGE RENDERED FROM THE PANTERA BB-01 MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · PANTERA BB-01",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "BASKETBALL BOOT · PATTERN ENGINEERING",
+   "head": "PANTERA",
+   "sub": "BB-01 · 11 PARTS · 17 STEPS · 1 LAST",
+   "line": "Pantera. A basketball boot pattern, engineered on a three D last.",
+   "cap": "PANTERA. A basketball boot pattern, engineered on a 3D last."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FIT BY FEEL.",
+   "hot_last": true,
+   "sub": "A PATTERN STARTS AS TAPE ON A LAST, AND IS JUDGED BY EYE",
+   "line": "A pattern starts as tape on a last. Whether the flat parts still fit is judged by eye."
+  },
+  {
+   "label": "02 · DECISION",
+   "theme": "dark",
+   "layout": "full",
+   "img": "pantera/img/boot_pair.webp",
+   "move": "in",
+   "poster": true,
+   "head_top": true,
+   "head": "THE BOOK, IN CODE",
+   "sub": "FRANK JONES'S 17-STEP BASKETBALL STANDARD, RUN ON A 3D LAST",
+   "line": "So the book's method runs in code: Frank Jones's seventeen step basketball standard, on a three D last.",
+   "cap": "So the book's method runs in code: Frank Jones's 17-step basketball standard, on a 3D last."
+  },
+  {
+   "label": "03 · TAPING",
+   "theme": "light",
+   "layout": "right",
+   "img": "pantera/img/hero.webp",
+   "move": "in",
+   "head": "DIGITAL TAPING",
+   "sub": "SPLIT · FLATTEN · OUTSIDE SPRUNG 2.3° ONTO THE INSIDE",
+   "line": "The last is split and flattened, the way tape peels. The outside is sprung two point three degrees onto the inside.",
+   "cap": "The last is split and flattened, the way tape peels. The outside is sprung 2.3° onto the inside."
+  },
+  {
+   "label": "04 · PARTS",
+   "theme": "light",
+   "layout": "right",
+   "img": "pantera/img/pv/BB-01_V2_Patterns_1to1_A3_pages.webp",
+   "move": "left",
+   "head": "ELEVEN PARTS AT SIZE",
+   "sub": "DOUBLE STANDARD · INSIDE AND OUTSIDE",
+   "bullets": [
+    "2 mm radii on every cut line",
+    "89 sharp corners down to 0",
+    "Tech pack, Rhino 9 + DXF, paper kit"
+   ],
+   "line": "Eleven parts, cut at size, with two millimetre radii on every cut line.",
+   "cap": "Eleven parts, cut at size, with 2 mm radii on every cut line."
+  },
+  {
+   "label": "05 · FIT",
+   "theme": "light",
+   "layout": "right",
+   "img": "pantera/img/v2/hero.webp",
+   "move": "in",
+   "head": "BACK ON THE LAST",
+   "sub": "19 OF 19 BOOK MEASUREMENTS IN TOLERANCE",
+   "bullets": [
+    "Girth within 0.4 % of the V2 last",
+    "V2 leg runs to 162 mm"
+   ],
+   "line": "Wrapped back onto the last, all nineteen book measurements are in tolerance.",
+   "cap": "Wrapped back onto the last, all 19 book measurements are in tolerance."
+  },
+  {
+   "label": "06 · BUILD",
+   "theme": "light",
+   "layout": "right",
+   "frames": "/tmp/pa/fr/x_*_c.png",
+   "head": "ELEVEN PARTS, ONE BOOT",
+   "sub": "EXPLODE RENDERED FOR THE FILM FROM THE PANTERA MODEL",
+   "line": "Put back together in three D, the eleven parts become a boot.",
+   "cap": "Put back together in 3D, the eleven parts become a boot.",
+   "hold": 0.6
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "pantera/img/boot_hero.webp",
+    "pantera/img/boot_away.webp"
+   ],
+   "caps": [
+    "HOME",
+    "AWAY"
+   ],
+   "head": "ONE ORANGE, TWO COLOURWAYS",
+   "sub": "SATIN LEATHER 10–15 GU · NUBUCK ≤ 3 GU · FLASH 25–35 GU",
+   "line": "Satin leather, a matte nubuck frame, and one orange that never changes. Home and away read as one boot.",
+   "cap": "Satin leather, a matte nubuck frame, and one orange that never changes. HOME and AWAY read as one boot.",
+   "hold": 0.6
+  },
+  {
+   "label": "08 · SOLE",
+   "theme": "light",
+   "layout": "right",
+   "img": "pantera/img/boot_tread.webp",
+   "move": "in",
+   "head": "A SOLE FOR THE COURT",
+   "sub": "FOUR MOVES · FOUR DECISIONS",
+   "bullets": [
+    "Herringbone, 2.6 mm deep, to stop",
+    "Pivot disc under the ball, to turn",
+    "Outrigger to cut · raked gills to land"
+   ],
+   "line": "The sole answers four moves: stop, turn, cut and land."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "pantera/img/boot_exploded.webp",
+   "move": "in",
+   "head": "NOT SEWN YET",
+   "sub": "A DIGITAL STUDY",
+   "bullets": [
+    "Nothing cut, sewn or wear-tested",
+    "Colour and gloss: design targets",
+    "The paper test comes first"
+   ],
+   "line": "Nothing is cut, sewn or wear tested yet. The paper test comes first.",
+   "cap": "Nothing is cut, sewn or wear-tested yet. The paper test comes first."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "PANTERA",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Pantera. Fit, measured, not felt."
+  }
+ ]
+}

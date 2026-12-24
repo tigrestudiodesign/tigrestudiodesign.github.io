@@ -33,3 +33,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   rosettes dyed by measured relief height, shadow catcher + transparent film composited on a paper gradient by `irbis_comp.py`.
   48 frames at 1280 x 720, 10 spp: ~30 s a frame on 2 CPUs in one process.
 - Poster: put `"poster": true, "head_top": true` on a `full` scene so the headline sits at the top, clear of the player's controls at 390.
+- `pantera_explode.py`: PANTERA BB-01, the HOME boot from `PANTERA_BB-01_boot_light.glb` (Drive, LAB / PANTERA BB-01 / glb, 9.3 MB) with its own
+  materials; the sole stays on the floor while the upper parts, collar, tongue and laces lift and spread, stitch rows and eyelets riding on the
+  part they sit on, camera swinging from the lateral 3/4 to the side. 48 frames at 1280 x 720, 10 spp: ~21 s a frame. Composite with `irbis_comp.py`.
+  Pantera's film is `img/film_story.*`, because `img/film.*` is the older silent turntable loop (now in a fold-out under the film).
