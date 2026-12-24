@@ -81,13 +81,38 @@ class Shell:
         # phi: even spacing in mm round the last at every height (theta itself bunches up at the heel and thins at the toe)
         T2=np.linspace(0,1,721); hv=np.linspace(0,1,41); th_=np.repeat(T2,41); vv_=np.tile(hv,721); Y,_=s.raw(th_,vv_); Y=Y.reshape(721,41,3); d=np.linalg.norm(np.diff(Y,axis=0),axis=2); d=gf(d,4,axis=0,mode='wrap'); d=gf(d,2.5,axis=1,mode='nearest'); c=np.vstack([np.zeros((1,41)),np.cumsum(d,0)]); s.perim=c[-1]; ph=c/c[-1]; s.hv=hv
         s.P2T=np.stack([np.interp(np.linspace(0,1,721),ph[:,j],T2) for j in range(41)],1)
-        fb=s.at(np.linspace(0,1,720,endpoint=False),0)[0]; s.ph_toe=np.argmax(fb[:,1])/720
+        s.smooth(); fb=s.at(np.linspace(0,1,720,endpoint=False),0)[0]; s.ph_toe=np.argmax(fb[:,1])/720
+    def smooth(s,nu=480,nv=41,sg=1.6):
+        """one smooth surface over the mesh: the cut edge of a mesh is a saw-tooth, and measuring along it made the bond line 4 % too long"""
+        from scipy.interpolate import make_interp_spline as mk
+        ph=np.arange(nu)/nu; v=np.linspace(0,1,nv)
+        for it in range(3):   # re-space round the foot on the smooth surface until the millimetres are even
+            G=(s.at0(np.repeat(ph,nv),np.tile(v,nu))[0] if it==0 else s.at(np.repeat(ph,nv),np.tile(v,nu))[0]).reshape(nu,nv,3)
+            if it==0: G=gf(G,sg,axis=0,mode='wrap')
+            else:
+                H=np.concatenate([G,G[:1]]); d=np.linalg.norm(np.diff(H,axis=0),axis=2); d=gf(gf(d,2,axis=0,mode='wrap'),1.5,axis=1,mode='nearest'); c=np.vstack([np.zeros((1,nv)),np.cumsum(d,0)]); c/=c[-1]
+                Q=np.stack([np.interp(ph,c[:,j],np.linspace(0,1,nu+1)) for j in range(nv)],1); Q=Q-np.interp(0,[0,1],[0,1]); G=s.at(Q.ravel(),np.tile(v,nu))[0].reshape(nu,nv,3)
+            # back onto the last itself, and read the normals there
+            if it==0: tm=trimesh.Trimesh(s.V0,s.F0,process=False); vn=np.asarray(igl.per_vertex_normals(s.V0,s.F0)); import trimesh.proximity as tp
+            C,_,fi=tp.closest_point(tm,G.reshape(-1,3)); bc=trimesh.triangles.points_to_barycentric(s.V0[s.F0[fi]],C); Nn=(vn[s.F0[fi]]*bc[...,None]).sum(1).reshape(nu,nv,3); G=gf(C.reshape(nu,nv,3),1.,axis=0,mode='wrap'); Nn=gf(gf(Nn,3,axis=0,mode='wrap'),1,axis=1,mode='nearest')
+            E=np.concatenate([G[-8:],G,G[:9]]); EN=np.concatenate([Nn[-8:],Nn,Nn[:9]]); pe=np.arange(-8,nu+9)/nu
+            f=mk(v,mk(pe,E,k=3)(np.arange(-4,2*nu+5)/(2*nu)).transpose(1,0,2),k=3); vv=np.linspace(0,1,161); s.gX=f(vv).transpose(1,0,2)
+            f=mk(v,mk(pe,EN,k=3)(np.arange(-4,2*nu+5)/(2*nu)).transpose(1,0,2),k=1); n=f(vv).transpose(1,0,2); s.gN=n/np.linalg.norm(n,axis=2)[...,None]; s.gn=2*nu
+        X=s.at(np.repeat(np.arange(1441)/1440,41),np.tile(s.hv,1441))[0].reshape(1441,41,3); s.perim=np.linalg.norm(np.diff(X,axis=0),axis=2).sum(0); s.feather_len=s.perim[0]; s.collar_len=s.perim[-1]
     def raw(s,th,v):
         th=np.asarray(th,float)%1; v=np.clip(np.asarray(v,float),0,1); i=th*360; i0=np.floor(i).astype(int); f=i-i0; j=v*199; j0=np.minimum(j.astype(int),198); g=j-j0; U=s.V2U; i1=np.minimum(i0+1,360)
         u=(U[i0,j0]*(1-g)+U[i0,j0+1]*g)*(1-f)+(U[i1,j0]*(1-g)+U[i1,j0+1]*g)*f; X=s.I0(th,np.clip(u,.0006,.9994)); return X[:,:3],X[:,3:]/np.linalg.norm(X[:,3:],axis=1)[:,None]
-    def at(s,ph,v):
+    def at0(s,ph,v):
         ph,v=np.broadcast_arrays(np.asarray(ph,float)%1,np.clip(np.asarray(v,float),0,1)); i=ph*720; i0=np.floor(i).astype(int); f=i-i0; j=v*40; j0=np.minimum(j.astype(int),39); g=j-j0; i1=np.minimum(i0+1,720); P=s.P2T
         return s.raw((P[i0,j0]*(1-g)+P[i0,j0+1]*g)*(1-f)+(P[i1,j0]*(1-g)+P[i1,j0+1]*g)*f,v)
+    def at(s,ph,v):
+        ph,v=np.broadcast_arrays(np.asarray(ph,float)%1,np.clip(np.asarray(v,float),0,1)); i=ph*s.gn+4; i0=np.floor(i).astype(int); f=(i-i0)[...,None]; j=v*160; j0=np.minimum(j.astype(int),159); g=(j-j0)[...,None]
+        q=lambda A: (A[i0,j0]*(1-g)+A[i0,j0+1]*g)*(1-f)+(A[i0+1,j0]*(1-g)+A[i0+1,j0+1]*g)*f
+        n=q(s.gN); return q(s.gX),n/np.linalg.norm(n,axis=-1)[...,None]
+    def rows(s,c,half,v0,v1,gap):
+        """heights of rows exactly gap mm apart: the zone ends on a whole row, the gap does not give"""
+        t=np.linspace(0,1,601); L=np.mean([np.r_[0,np.cumsum(np.linalg.norm(np.diff(s.at(p,t)[0],axis=0),axis=1))] for p in np.linspace(c-half,c+half,7)],0); a=np.interp(v0,t,L); n=max(3,int(round((np.interp(v1,t,L)-a)/gap))+1)
+        return np.interp(a+gap*np.arange(n),L,t)
     def width(s,v): return np.interp(v,s.hv,s.perim)
 
 # ---------------------------------------------------------------- modules: each returns a list of (phi, v) polylines, drawn in millimetres
@@ -106,13 +131,15 @@ def net(S,gap=8.4,lean=.13,top=.985,K=None):
     for i in range(k):
         a=i*p/k; pts+=[(a,.0),(a+.5*p/k,top)]
     pts.append((p,.0)); pts=np.array(pts); return pts,dict(K=k,p=p,gap=S.width(0)/k)
-def serp(S,c,half,v0,v1,gap,taper=.35,along='phi',lean=0.):
+def serp(S,c,half,v0,v1,gap,taper=.35,along='phi',lean=0.,over=.02):
     """rows across a zone, turned round at the ends; rows are gap mm apart"""
-    L=S.len_at(c)*(v1-v0) if along=='phi' else S.width((v0+v1)/2)*2*half; n=max(3,int(round(L/gap))+1); out=[]
+    out=[]
+    if along=='phi': R=S.rows(c,half*over,v0,v1,gap); n=len(R)
+    else: W=S.width((v0+v1)/2); n=max(3,int(round(W*2*half/gap))+1); half=(n-1)*gap/W/2
     for i in range(n):
         t=i/(n-1)
-        if along=='phi': h=half*(1-taper*t**1.5); r=[(c-h,v0+(v1-v0)*t),(c,v0+(v1-v0)*t+lean),(c+h,v0+(v1-v0)*t)]
-        else: q=c-half+2*half*t; e=np.sin(np.pi*np.clip(.12+.76*t,0,1))**.6; r=[(q+lean*.0,v0),(q+lean,v0+(v1-v0)*e)]
+        if along=='phi': h=half*(1-taper*t**1.5); r=[(c-h,R[i]),(c,R[i]+lean),(c+h,R[i])]
+        else: q=c-half+2*half*t; e=np.sin(np.pi*np.clip(.12+.76*t,0,1))**.6; r=[(q,v0),(q+lean,v0+(v1-v0)*e)]
         out+=r if i%2==0 else r[::-1]
     return np.array(out)
 def bands(S,side,n=3,strands=4,gap=2.3,foot=(.0,.0),throat=0.,spread=.036):
@@ -152,7 +179,7 @@ def build(S,recipe=BOOT,K=None,naive=None):
         r=R['LOCK']; seg.append(('LOCK',bands(S,1,foot=(med(.36),med(.52)),throat=med(.80),**r))); seg.append(('LOCK',bands(S,1,foot=(lat(.52),lat(.36)),throat=lat(.80),**r)))
     if 'STRIKE' in R:
         r=R['STRIKE']; w=S.width(.25); seg.append(('STRIKE',serp(S,med(.765),.075,.10,.60,r['gap'],along='v',lean=.030))); seg.append(('STRIKE',serp(S,lat(.80),.048,.12,.52,r['gap'],along='v',lean=-.030)))
-    if 'TOE' in R: r=R['TOE']; seg.append(('TOE',serp(S,t,.085,.015,.13,r['gap'],.55)))
+    if 'TOE' in R: r=R['TOE']; seg.append(('TOE',serp(S,t,.085,.015,.13,r['gap'],.55,over=.75)))
     if 'MARK' in R: seg.append(('MARK',mark(S,lat(.30),.50,**R['MARK'])))
     if 'COLLAR' in R: seg.append(('COLLAR',collar(S,**R['COLLAR'])))
     out=[]; prev=None
@@ -167,7 +194,7 @@ def lay(S,mods,w=1.25):
     P=[];N=[];M=[]
     for n,q in mods:
         X,no=S.at(q[:,0],q[:,1])
-        if n=='COLLAR': X=gf(X,5,axis=0,mode='nearest')
+        if n=='COLLAR': X=gf(X,1.5,axis=0,mode='nearest')
         P.append(X); N.append(no); M+=[n]*len(X)
     P=np.vstack(P); N=np.vstack(N); M=np.array(M); return P,N,M
 
