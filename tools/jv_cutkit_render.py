@@ -7,6 +7,10 @@ Backing parts sit under the part they support (25F under 25, 29R under 29, 02L u
 lifted apart by LIFT so the layers read. Positions are laid out for the picture; outlines and gauges are not changed.
 Perforations and T marks come from the same drawing. Nothing here is a photo of a cut part.
 
+Lighting (Dec 23 b): low camera (32 deg), one large soft key from the left, fill about a tenth of it,
+a back rim linked to the parts only, and a mat that darkens toward the back so far edges read.
+Hero: JV_DIST=1.6 ... OUT.png 40 1440x940 -> jv-pattern-study/img/jv-tr01-kit-lit.webp
+
 Run:  /usr/bin/python3.11 tools/jv_cutkit_render.py OUT.png [samples] [WxH]
 """
 import re, sys, math
@@ -20,6 +24,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/jv_cutkit.png'
 SPP = int(sys.argv[2]) if len(sys.argv) > 2 else 96
 W, H = (map(int, sys.argv[3].split('x')) if len(sys.argv) > 3 else (2400, 1800))
 U = 0.002083  # metres per SVG unit
+import os
+ELEV = float(os.environ.get('JV_ELEV', 32)); DIST = float(os.environ.get('JV_DIST', 1.6)); LENS = float(os.environ.get('JV_LENS', 85))
+KEY = float(os.environ.get('JV_KEY', 58)); RIM = float(os.environ.get('JV_RIM', 28))
 
 src = open(HERE + '/jv-pattern-study/index.html', encoding='utf-8').read()
 a = src.find('aria-label="JV-TR01 step 6"'); b = src.find('</svg>', a)
@@ -228,7 +235,15 @@ nt.links.new(tc.outputs['Object'], br.inputs['Vector']); nt.links.new(tc.outputs
 mix2 = nt.nodes.new('ShaderNodeMix'); mix2.data_type = 'RGBA'  # every 100 mm a warmer line
 nt.links.new(br2.outputs['Fac'], mix2.inputs['Factor'])
 nt.links.new(br.outputs['Color'], mix2.inputs[6]); mix2.inputs[7].default_value = srgb('#938B7F')
-nt.links.new(mix2.outputs[2], bsdf.inputs['Base Color'])
+grad = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], grad.inputs[0])
+mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -0.04; mr.inputs['From Max'].default_value = 0.22
+mr.inputs['To Min'].default_value = 1.0; mr.inputs['To Max'].default_value = 0.42
+nt.links.new(grad.outputs['Y'], mr.inputs['Value'])
+mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+nt.links.new(mix2.outputs[2], mul.inputs[6])
+cm = nt.nodes.new('ShaderNodeCombineColor'); nt.links.new(mr.outputs[0], cm.inputs[0]); nt.links.new(mr.outputs[0], cm.inputs[1]); nt.links.new(mr.outputs[0], cm.inputs[2])
+nt.links.new(cm.outputs[0], mul.inputs[7])
+nt.links.new(mul.outputs[2], bsdf.inputs['Base Color'])
 matob.data.materials.append(mm)
 
 # labels: part numbers in paper ink on the mat or on the part they sit on
@@ -244,14 +259,14 @@ def place(nm):
         pg = pg.difference(lg.buffer(0.006))
     if pg.geom_type != 'Polygon':
         pg = max(pg.geoms, key=lambda g: g.area)
-    for size in (() if nm in ('25F', '29R', '02L', '09R') else (0.015, 0.012)):
+    for size in (() if nm in ('25F', '29R', '02L', '09R') else (0.022, 0.018, 0.015, 0.012)):
         w, h = 0.62 * size * n + 0.003, size * 0.8 + 0.003
         c = polylabel(pg, tolerance=0.0005)
         if pg.contains(sbox(c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)):
             return c.x, c.y, parts[nm][2] + shift[nm][2], size, SPEC[nm][1] in ('tricot', 'foam', 'tpu', 'nonwoven')
     pg = parts[nm][1]; minx_, miny_, maxx_, _ = pg.bounds
     xs = pg.intersection(sbox(minx_, miny_, maxx_, miny_ + 0.004)).centroid.x
-    return xs, miny_ - 0.011, 0.0, 0.012, True
+    return xs, miny_ - 0.014, 0.0, 0.016, True
 for nm in names:
     x, y, z, size, light_bg = place(nm)
     cu = bpy.data.curves.new('L' + nm, 'FONT'); cu.body = nm; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
@@ -261,11 +276,11 @@ for nm in names:
     print('LABEL', nm, round(x, 3), round(y, 3), 'on part' if z else 'on mat')
 
 # ---------- camera + light
-cam = bpy.data.cameras.new('cam'); cam.lens = 90; cam.sensor_width = 36
+cam = bpy.data.cameras.new('cam'); cam.lens = LENS; cam.sensor_width = 36
 camob = bpy.data.objects.new('cam', cam); sc.collection.objects.link(camob); sc.camera = camob
-elev = math.radians(43); dist = 1.75  # lower than the first version (52): the part edges and their shadows show
-tgt = (cxm, cym - 0.005, 0)
-camob.location = (tgt[0] + 0.0, tgt[1] - dist * math.cos(elev), dist * math.sin(elev))
+elev = math.radians(ELEV); dist = DIST  # low camera: the part walls and the gap under each lifted layer show
+tgt = (cxm, cym + 0.035, 0.006)
+camob.location = (tgt[0] + 0.0, tgt[1] - dist * math.cos(elev), tgt[2] + dist * math.sin(elev))
 d = camob.location.copy(); import mathutils
 dirv = mathutils.Vector(tgt) - d
 camob.rotation_euler = dirv.to_track_quat('-Z', 'Y').to_euler()
@@ -279,10 +294,18 @@ def area(name, loc, size, power, color=(1, 1, 1), look=tgt, shape='RECTANGLE', s
     v = mathutils.Vector(look) - mathutils.Vector(loc); o.rotation_euler = v.to_track_quat('-Z', 'Y').to_euler()
     return o
 
-# one small raking key from the back left: each thin part throws a shadow you can read its gauge from
-area('key', (cxm - 1.5, cym + 0.75, 0.62), 0.32, 42, color=(1.0, 0.97, 0.93), shape='RECTANGLE', sy=0.32)
-area('top', (cxm + 0.2, cym + 0.3, 1.9), 1.6, 17, shape='RECTANGLE', sy=1.0)
-area('fill', (cxm + 1.7, cym - 1.0, 1.0), 1.6, 7.0)
+# product-photo light: one large soft key low from the left (long readable shadows off every gauge),
+# a fill about a tenth of it from camera right, and a back rim linked to the parts only so it draws
+# their far edges without washing the mat
+area('key', (cxm - 1.7, cym + 0.55, 1.15), 1.3, KEY, color=(1.0, 0.97, 0.92), sy=0.8)
+area('fill', (cxm + 1.6, cym - 1.3, 0.9), 1.4, KEY * 0.09)
+rim = area('rim', (cxm + 0.55, cym + 1.25, 0.32), 0.7, RIM, color=(1.0, 0.98, 0.95), sy=0.2)
+pc = bpy.data.collections.new('parts')
+for o in list(sc.collection.objects):
+    # leather is left out: the low rim put a pink sheen on its coat and broke the EMBER orange
+    if o.type in ('MESH', 'FONT') and o is not matob and not (o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'leather'):
+        pc.objects.link(o)
+rim.light_linking.receiver_collection = pc
 
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = 'PNG'
