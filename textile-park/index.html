@@ -238,6 +238,8 @@ footer a{text-decoration:underline;text-underline-offset:.2em}
 /* audit fix: a soft fade behind the headline so the orbiting balls never fight the title */
 #park::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 82%,transparent) 26%,color-mix(in srgb,var(--ground) 30%,transparent) 44%,transparent 58%)}
 @media(max-width:760px){#park::after{background:linear-gradient(0deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 80%,transparent) 45%,transparent 75%)}}
+/* first screen: on phones the park gets its own band above the title, so no ball sits under the type */
+@media(max-width:760px){#park{justify-content:flex-start;padding-top:66px}#park #heroCanvas{position:relative;inset:auto;flex:none;height:min(52svh,480px);width:100%}#park::after{inset:auto 0 auto 0;top:calc(66px + min(52svh,480px) - 48px);height:48px;background:linear-gradient(0deg,var(--ground),transparent)}#park .wrap{margin-top:6px}}
 </style>
 <style id="tl-mobile">@media(max-width:560px){h1{text-shadow:0 0 2px var(--ground,#F2EEE6),0 0 14px var(--ground,#F2EEE6),0 0 28px var(--ground,#F2EEE6)}}</style>
 <meta name="tl-mood" content="../img/mood/loop/textilepark.mp4|Play, held in tension.|Mood · membrane park||../img/mood/textilepark.webp">
@@ -641,7 +643,7 @@ function makeViewer(canvas, opts={}){
   if(!FINE){ ctl.enableRotate=false; canvas.style.touchAction='pan-y'; }
   const hemi=new THREE.HemisphereLight(0xffffff,0x202020,1.6); scene.add(hemi); const dl=new THREE.DirectionalLight(0xffffff,1.6); dl.position.set(6,-8,12); scene.add(dl);
   const v={r,scene,cam,ctl,canvas,hemi,visible:false,tick:opts.tick||null};
-  const ro=new ResizeObserver(()=>{ const w=canvas.clientWidth||300, h=canvas.clientHeight||300; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }); ro.observe(canvas);
+  const ro=new ResizeObserver(()=>{ const w=canvas.clientWidth||300, h=canvas.clientHeight||300; r.setSize(w,h,false); cam.aspect=w/h; const sh=opts.shift?opts.shift(w,h):null; if(sh) cam.setViewOffset(w,h,-sh[0]*w,-sh[1]*h,w,h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }); ro.observe(canvas);
   const io=new IntersectionObserver(es=>{ for(const e of es) v.visible=e.isIntersecting; }); io.observe(canvas);
   VIEWERS.push(v); return v;
 }
@@ -652,7 +654,8 @@ const frameMatW=new THREE.MeshStandardMaterial({color:new THREE.Color(TH.ink),ro
 const gridMat=new THREE.LineBasicMaterial({color:new THREE.Color(TH.line)});
 const padMat=new THREE.MeshBasicMaterial({color:new THREE.Color(TH.line)});
 const themeGrid=g=>{ g.material.dispose(); g.material=gridMat; return g; };
-const hero=makeViewer($('heroCanvas'),{cam:[-1,-35,16],target:[-11,-3,0.4],fov:34,zoom:false});
+const hero=makeViewer($('heroCanvas'),{cam:[-1,-35,16],target:[-11,-3,0.4],fov:34,zoom:false,shift:(w)=>w>760?[0.2,0]:[0,0.14]});
+if(matchMedia('(max-width:760px)').matches){ hero.cam.position.lerp(hero.ctl.target,0.42); hero.ctl.update(); } /* phones: the park band is narrow, so the camera moves in and the balls read large */
 hero.ctl.autoRotate=!reduce; hero.ctl.autoRotateSpeed=0.28; hero.ctl.enablePan=false;
 { const gh=themeGrid(new THREE.GridHelper(140,140)); gh.rotation.x=Math.PI/2; gh.position.z=-0.01; hero.scene.add(gh);
   const lane=new THREE.Mesh(new THREE.PlaneGeometry(44,0.35),new THREE.MeshBasicMaterial({color:COL.hot})); lane.position.set(0,0,0.005); hero.scene.add(lane);
