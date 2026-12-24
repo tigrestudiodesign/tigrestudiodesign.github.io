@@ -51,3 +51,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
 - Player at 1440: the 16:9 player is ~720 px tall, so its native control bar can land on the fold. Put a centred PLAY FILM button on the poster
   (`.tfplay`, see `tg-3/index.html`) and `data-tl-off` on the film's `<figure>`: the shared reveal layer's clip-path wipe otherwise blocks clicks
   on the player for ~1 s as it scrolls in.
+- `rt01_explode.py`: RT-01, the 119 CAD parts from `rt-01/data` (the page's own viewer files) with the materials and studio of `tools/rt01_render.py`.
+  The speaker opens on the page's exploded-view axes while it rises so the hatch latches clear the floor; camera eases from the hero view back to the
+  exploded view, framed so the product stays clear of the head_top headline. 48 frames at 1280 x 720, 10 spp: ~30 s a frame on 2 CPUs.
+  RT-01's player starts without native controls (they appear on play) and the PLAY FILM button sits bottom-left, so neither covers the product.

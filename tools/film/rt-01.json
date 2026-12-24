@@ -1,0 +1,153 @@
+{
+ "project": "rt-01",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL PROTOTYPE · RENDERED FROM THE RT-01 CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · RT-01",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CONSUMER ELECTRONICS · PRODUCT DESIGN · CMF",
+   "head": "RT-01 TERMINAL",
+   "sub": "119 CAD PARTS · 7 PRINT PLATES · 3 COLOURWAYS",
+   "line": "R T zero one. A speaker with a face that follows the music.",
+   "cap": "RT-01. A speaker with a face that follows the music."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-01/img/night.webp",
+   "move": "in",
+   "head": "SEALED CANS, NO CHARACTER",
+   "sub": "64 SMALL LIGHTS BEHIND THE FACE",
+   "bullets": [
+    "Most small speakers are sealed cans",
+    "No character, nothing to repair",
+    "RT-01 shows how it works and lets you in"
+   ],
+   "line": "Most small speakers are sealed cans with nothing to repair. This one lets you in."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A DESK COMPANION YOU CAN CARRY.",
+   "hot_last": true,
+   "sub": "SHOP-BOUGHT ELECTRONICS IN A PRINTED SHELL · ONE PERSON CAN MAKE ONE",
+   "line": "A desk companion you can carry: shop-bought parts in a printed shell, so one person can make one."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-01/img/open.webp",
+   "move": "in",
+   "head": "ONE TUBE, TWO CHEEKS",
+   "sub": "FOUR SCREWS AND THE RIGHT CHEEK COMES OFF",
+   "bullets": [
+    "Everything bolts to one open tube",
+    "The body prints in three big pieces",
+    "It opens from either side"
+   ],
+   "line": "One tube, two cheeks. The body prints in three big pieces and opens from either side."
+  },
+  {
+   "label": "04 · 119 PARTS",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/rtf/fr/x_*.png",
+   "head": "119 PARTS, FOUR WAYS OUT",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD MODEL",
+   "line": "A hundred and nineteen parts. The cheeks go sideways, the face forward, sound out the back, power down.",
+   "cap": "119 parts. The cheeks go sideways, the face forward, sound out the back, power down.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3
+  },
+  {
+   "label": "05 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-01/img/plates.webp",
+   "move": "in",
+   "head": "SEVEN PLATES, NO SOLDER",
+   "sub": "41 PRINTED PIECES ON A 256 MM BED",
+   "bullets": [
+    "About 745 g of PLA and 245 g of PETG",
+    "Bought boards, joined by plugs and lever connectors",
+    "47 build steps, shown as 13 moves"
+   ],
+   "line": "Forty-one printed pieces on seven plates, and no soldering: bought boards join with plugs and lever connectors.",
+   "cap": "41 printed pieces on seven plates, and no soldering: bought boards join with plugs and lever connectors."
+  },
+  {
+   "label": "06 · CHECKS",
+   "theme": "dark",
+   "layout": "type",
+   "head": "EVERY CHECK CHANGED IT.",
+   "hot_last": true,
+   "sub": "SAFETY REVIEW TWO: 8 OHM SPEAKERS · TWO FUSES · A HEAT-TOUGHER FACE",
+   "line": "A safety review found loud music could pull about three amps through a two amp switch. So, eight ohm speakers and two fuses.",
+   "cap": "A safety review found loud music could pull about 3 A through a 2 A switch. So, 8 ohm speakers and two fuses."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "rt-01/img/trio.webp",
+   "move": "in",
+   "head": "THREE MOODS, ONE ORANGE",
+   "sub": "INK · PAPER · SIGNAL · COLOUR STUDIES",
+   "bullets": [
+    "One accent for what you touch",
+    "Handle, set knob, one key, the latches",
+    "In Signal the rule flips"
+   ],
+   "line": "Ink, Paper and Signal. One orange marks what you touch."
+  },
+  {
+   "label": "08 · TO MARKET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-01/img/macro.webp",
+   "move": "in",
+   "head": "FROM DESK TO SHELF",
+   "sub": "A PROPOSAL · A TEST LAB CONFIRMS THE FINAL LIST",
+   "bullets": [
+    "53 screws, to a target of 12",
+    "Five boards become one",
+    "Moulded shell; FCC, Bluetooth and UL to plan for"
+   ],
+   "line": "For a shop: fifty-three screws to a target of twelve, five boards to one, a moulded shell. A proposal.",
+   "cap": "For a shop: 53 screws to a target of 12, five boards to one, a moulded shell. A proposal."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "rt-01/img/back.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "A DIGITAL PROTOTYPE · NEXT: A REAL FIT TEST",
+   "bullets": [
+    "Nothing printed, wired or measured",
+    "1.8 A worst case is an estimate",
+    "Current gets measured first"
+   ],
+   "line": "Nothing is printed, wired or measured yet. Next is a real fit test."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "RT-01",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "R T zero one. A digital prototype, not built yet.",
+   "cap": "RT-01. A digital prototype, not built yet."
+  }
+ ]
+}
