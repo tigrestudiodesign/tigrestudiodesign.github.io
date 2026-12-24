@@ -49,43 +49,57 @@
   })();
 
   /* ---------- the project story: order of the portfolio ---------- */
+  /* same order as the homepage; the sixth field is the hiring view (/hire/#…) this work belongs to */
   var P = [
-    ['/talus/', 'TALUS HP-01', 'Women’s wet-rock trail runner', 'talus/img/og_lab.jpg', 'Footwear'],
-    ['/talus/techpack/', 'TALUS · TECH PACK', 'Factory-ready package for HP-01', 'talus/techpack/img/og.jpg', 'Footwear'],
-    ['/talus/hp02/', 'TALUS HP-02', 'Second concept, same lab', 'talus/hp02/img/og.jpg', 'Footwear'],
-    ['/talus/hp03/', 'TALUS HP-03', 'Final concept', 'talus/hp03/img/og.jpg', 'Footwear'],
-    ['/ohm/', 'OHM-01', 'Zero Resistance · puffer high-top', 'ohm/img/r11/range.webp', 'Footwear · CMF'],
-    ['/pantera/', 'PANTERA', 'A basketball pattern engineered in code', 'pantera/img/og-card.jpg', 'Pattern engineering'],
-    ['/lab/', 'PATTERN + TOOLING LAB', 'How a shoe gets built, part by part', 'pantera/img/og-card.jpg', 'Tooling'],
-    ['/brosrob/', 'BROSROB V1', 'Three wardrobes for a home robot', 'brosrob/img/og.jpg', 'Soft goods · CMF'],
-    ['/brosrob/v2/', 'BROSROB V2', 'Stands up', 'brosrob/img/og.jpg', 'Soft goods · CMF'],
-    ['/robot-perforation/', 'ROBOT PERFORATION', 'A perforated mark for every unit', 'robot-perforation/img/rp__og.jpg?v=6', 'Brand · CMF'],
-    ['/robot-perforation/soft/', 'HOME SOFT', 'Soft-contact CMF for the same robot', 'robot-perforation/img/rp__soft_og.jpg?v=12', 'CMF'],
-    ['/robot-perforation/system/', 'UNIT SYSTEM', 'A design system for a robot fleet', 'robot-perforation/img/rp__ds_og.jpg?v=5', 'Design system'],
-    ['/rt-03/', 'RT-03 HOME CONTROL', 'Turn it down', 'rt-03/img/og.jpg', 'Product'],
-    ['/rt-02/', 'RT-02 ROBOT ARM', 'Teach it by hand', 'rt-02/img/og.jpg', 'Product · Robotics'],
-    ['/rt-01/', 'RT-01 TERMINAL', 'A speaker with a face', 'rt-01/img/og.jpg', 'Product'],
-    ['/tg-3/', 'TG-3 GRIPPER', 'Hands for a humanoid', 'tg-3/img/og.jpg', 'Product'],
-    ['/city-shells/', 'CITY SHELLS', '12 cities, one roof', 'city-shells/img/og.jpg', 'Computational'],
-    ['/textile-park/', 'TEXTILE SPACE BALL PARK', 'Play structures from one frame', 'textile-park/img/og.jpg', 'Computational'],
-    ['/attractor-systems/', 'ATTRACTOR SYSTEMS', 'Distance as a design input', 'attractor-systems/img/halftone.webp', 'Computational'],
-    ['/found-forms/', 'FOUND FORMS', 'The solver finds the shape', 'found-forms/img/growth.webp', 'Computational'],
-    ['/twisted-lamp/', 'TWISTED RIBBED LAMP', '96 ribs, one twist', 'twisted-lamp/img/og.jpg', 'Product'],
-    ['/trama/', 'TRAMA', 'No foam. Just weave.', 'trama/img/og.jpg', 'Product · Textile'],
-    ['/node-kit/', 'NODE KIT', 'Clip-on modular bike parts', 'node-kit/img/og.jpg', 'Product'],
-    ['/node-lab/', 'NODE LAB', 'Every bike frame has a hidden pressure point', 'node-lab/img/og.jpg', 'Computational'],
-    ['/maccrystal/', 'MACCRYSTAL', 'Crystallon V3 lattices, ported to Mac', 'maccrystal/img/og.jpg', 'Computational tooling'],
-    ['/enchufa/', 'ENCHUFA', 'Plug in a shape', 'enchufa/img/og.jpg', 'Product · Game'],
-    ['/wired/', 'WIRED', 'A Grasshopper you can hold', 'wired/img/og.jpg', 'Game · Teaching'],
-    ['/brick/', 'BRICK BY BRICK', 'Grasshopper, one LEGO brick at a time', 'brick/img/og.jpg', 'Teaching'],
-    ['/synth/', 'SY-5000', '5,000 sounds on your phone', 'tl/thumbs/synth.jpg', 'Interaction'],
-    ['/system/', 'TIGRE SYSTEM V3', 'The design system behind all of it', 'tl/thumbs/system.jpg', 'Design system'],
-    ['/cad-to-ai/', 'CAD TO AI IMAGERY', '7 Rhino renders through Midjourney', 'tl/thumbs/cad-to-ai.jpg', 'AI exploration'],
-    ['/class-to-ai/', 'CLASS FILES TO AI', '35 Cademy builds through Midjourney', 'tl/thumbs/class-to-ai.jpg', 'AI exploration'],
-    ['/irbis-kontext/', 'IRBIS × KONTEXT', 'One render, eight material stories', 'tl/thumbs/irbis-kontext.jpg', 'AI exploration · CMF'],
-    ['/play/', 'BUILT FOR PLAY', 'I think through making', 'tl/thumbs/play.jpg', 'About']
+    ['/irbis/', 'IRBIS TR-01', 'A trainer from pattern to mold', 'tl/thumbs/p/irbis.webp', 'Footwear', 'fw'],
+    ['/hilo/', 'HILO FB-01', 'A football boot from one thread', 'tl/thumbs/p/hilo.webp', 'Footwear · Computational', 'fw'],
+    ['/pantera/', 'PANTERA', 'A basketball boot, pattern first', 'tl/thumbs/p/pantera.webp', 'Footwear · Pattern', 'fw'],
+    ['/jv-pattern-study/', 'JV PATTERN STUDY', 'Three uppers, last to cut parts', 'tl/thumbs/p/jv.webp', 'Footwear · Pattern', 'fw'],
+    ['/trama/', 'TRAMA', 'No foam. Just weave.', 'tl/thumbs/p/trama.webp', 'Product · Textile', 'md'],
+    ['/tg-01/', 'TG-01 UPPER', 'A home robot dressed like a shoe', 'tl/thumbs/p/tg-01.webp', 'Robotics · Soft goods', 'sg'],
+    ['/tg-3/', 'TG-3 GRIPPER', 'Hands for a humanoid', 'tl/thumbs/p/tg-3.webp', 'Robotics · Product', 'sg'],
+    ['/rt-03/', 'RT-03 HOME CONTROL', 'Turn it down', 'tl/thumbs/p/rt-03.webp', 'Product', 'md'],
+    ['/rt-02/', 'RT-02 ROBOT ARM', 'Teach it by hand', 'tl/thumbs/p/rt-02.webp', 'Product · Robotics', 'md'],
+    ['/rt-01/', 'RT-01 TERMINAL', 'A speaker with a face', 'tl/thumbs/p/rt-01.webp', 'Product', 'md'],
+    ['/enchufa/', 'ENCHUFA', 'Plug in a shape', 'tl/thumbs/p/enchufa.webp', 'Product · Game', 'md'],
+    ['/attractor-systems/', 'ATTRACTOR S-01', 'Distance as a design input', 'tl/thumbs/p/attractor.webp', 'Product · Computational', 'cd'],
+    ['/soft-systems/evo/', 'SOFT SYSTEMS EVO', 'An armrest shaped by its load', 'tl/thumbs/p/soft-evo.webp', 'Automotive · Computational', 'cd'],
+    ['/soft-systems/', 'SOFT SYSTEMS', 'Nine printable materials, one system', 'tl/thumbs/p/soft-systems.webp', 'Soft goods · 3D printing', 'sg'],
+    ['/brosrob/', 'BROSROB V1', 'Three wardrobes for a home robot', 'tl/thumbs/p/brosrob.webp', 'Soft goods · CMF', 'sg'],
+    ['/lattice-textiles/', 'LATTICE TEXTILES', 'Eight materials, three colourways', 'tl/thumbs/p/lattice.webp', 'CMF', 'md'],
+    ['/texture-lab/', 'TEXTURE LAB', 'Eight recipes, render and flat file', 'tl/thumbs/p/texture-lab.webp', 'CMF · Computational', 'cd'],
+    ['/cabina-01/', 'CABINA 01', 'One cabin, eight computed materials', 'tl/thumbs/p/cabina.webp', 'CMF · Automotive', 'md'],
+    ['/node-lab/', 'NODE LAB', 'Every bike frame has a hidden pressure point', 'tl/thumbs/p/node-lab.webp', 'Computational', 'cd'],
+    ['/pinta-01/', 'LA PINTA', 'A Colombian look, pattern to 3D', 'tl/thumbs/p/pinta.webp', 'Apparel · Pattern', 'sg'],
+    ['/jk-harrington/', 'JK-02 HARRINGTON', 'A men’s jacket, body to 3D', 'tl/thumbs/p/jk.webp', 'Apparel · Pattern', 'sg'],
+    ['/ohm/', 'OHM-01', 'Zero Resistance · puffer high-top', 'tl/thumbs/p/ohm.webp', 'Footwear · CMF', 'fw'],
+    ['/city-shells/', 'CITY SHELLS', '12 cities, one roof', 'tl/thumbs/p/city-shells.webp', 'Computational', 'cd'],
+    ['/vuelta/', 'VUELTA', 'A lounge chair from two coils of cord', 'tl/thumbs/p/vuelta.webp', 'Furniture · Textile', 'md'],
+    ['/node-kit/', 'NODE KIT', 'Clip-on modular bike parts', 'tl/thumbs/p/node-kit.webp', 'Product', 'md'],
+    ['/textile-park/', 'TEXTILE SPACE BALL PARK', 'Play structures from one frame', 'tl/thumbs/p/textile-park.webp', 'Computational', 'cd'],
+    ['/found-forms/', 'FOUND FORMS', 'The solver finds the shape', 'tl/thumbs/p/found-forms.webp', 'Computational', 'cd'],
+    ['/twisted-lamp/', 'TWISTED RIBBED LAMP', '96 ribs, one twist', 'tl/thumbs/p/twisted-lamp.webp', 'Product', 'cd'],
+    ['/maccrystal/', 'MACCRYSTAL', 'Crystallon V3 lattices, ported to Mac', 'tl/thumbs/p/maccrystal.webp', 'Computational tooling', 'cd'],
+    ['/wired/', 'WIRED', 'A Grasshopper you can hold', 'tl/thumbs/p/wired.webp', 'Game · Teaching', 'md'],
+    ['/brick/', 'BRICK BY BRICK', 'Grasshopper, one LEGO brick at a time', 'tl/thumbs/p/brick.webp', 'Teaching', 'cd'],
+    ['/lab/', 'PATTERN + TOOLING LAB', 'How a shoe gets built, part by part', 'pantera/img/og-card.jpg', 'Tooling', 'fw'],
+    ['/brosrob/v2/', 'BROSROB V2', 'Stands up', 'brosrob/img/og.jpg', 'Soft goods · CMF', 'sg'],
+    ['/robot-perforation/', 'ROBOT PERFORATION', 'A perforated mark for every unit', 'robot-perforation/img/rp__og.jpg?v=6', 'Brand · CMF', 'md'],
+    ['/robot-perforation/soft/', 'HOME SOFT', 'Soft-contact CMF for the same robot', 'robot-perforation/img/rp__soft_og.jpg?v=12', 'CMF', 'sg'],
+    ['/robot-perforation/system/', 'UNIT SYSTEM', 'A design system for a robot fleet', 'robot-perforation/img/rp__ds_og.jpg?v=5', 'Design system', 'md'],
+    ['/synth/', 'SY-5000', '5,000 sounds on your phone', 'tl/thumbs/synth.jpg', 'Interaction', 'md'],
+    ['/system/', 'TIGRE SYSTEM V3', 'The design system behind all of it', 'tl/thumbs/system.jpg', 'Design system', 'md'],
+    ['/cad-to-ai/', 'CAD TO AI IMAGERY', '7 Rhino renders through Midjourney', 'tl/thumbs/cad-to-ai.jpg', 'AI exploration', 'md'],
+    ['/class-to-ai/', 'CLASS FILES TO AI', '35 Cademy builds through Midjourney', 'tl/thumbs/class-to-ai.jpg', 'AI exploration', 'md'],
+    ['/irbis-kontext/', 'IRBIS × KONTEXT', 'One render, eight material stories', 'tl/thumbs/irbis-kontext.jpg', 'AI exploration · CMF', 'md'],
+    ['/play/', 'BUILT FOR PLAY', 'I think through making', 'tl/thumbs/play.jpg', 'About', 'md'],
+    ['/talus/', 'TALUS HP-01', 'Women’s wet-rock trail runner', 'tl/thumbs/p/talus.webp', 'Footwear', 'fw'],
+    ['/talus/techpack/', 'TALUS · TECH PACK', 'Factory-ready package for HP-01', 'talus/techpack/img/og.jpg', 'Footwear', 'fw'],
+    ['/talus/hp02/', 'TALUS HP-02', 'Second concept, same lab', 'talus/hp02/img/og.jpg', 'Footwear', 'fw'],
+    ['/talus/hp03/', 'TALUS HP-03', 'Final concept', 'talus/hp03/img/og.jpg', 'Footwear', 'fw']
   ];
-  var idx = -1; P.forEach(function (p, i) { if (path === p[0] || path.slice(-p[0].length) === p[0]) idx = i; });
+  var idx = -1; P.forEach(function (p, i) { if ((path === p[0] || path.slice(-p[0].length) === p[0]) && (idx < 0 || p[0].length > P[idx][0].length)) idx = i; });
+  var LITE = d.currentScript && d.currentScript.hasAttribute('data-lite');/* rail, index and prefetch only: the page keeps its own motion */
 
   /* ---------- styles ---------- */
   var css = [
@@ -132,12 +146,17 @@
     '.tl-film video{display:block;width:100%;height:auto;aspect-ratio:16/9}',
     '.tl-film button{margin-left:12px;font:700 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;background:rgba(11,11,12,.8);color:#F2EEE6;border:1px solid rgba(242,238,230,.6);padding:8px 10px;border-radius:3px;cursor:pointer}',
     '.tl-film button:hover{background:var(--tl-acc-src);color:#0B0B0C;border-color:transparent}',
+    '.tl-hire{position:relative;z-index:5;background:#FF5A1F;color:#0B0B0C;font-family:Inter,ui-sans-serif,system-ui,sans-serif;padding:clamp(28px,4vw,52px) clamp(20px,5vw,72px);flex:0 0 100%;grid-column:1/-1;width:100%;box-sizing:border-box}',
+    '.tl-hire *{box-sizing:border-box}.tl-hw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}',
+    '.tl-hk{margin:0;font:700 12px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;color:#0B0B0C}.tl-ht{margin:10px 0 10px;font:900 clamp(30px,4vw,58px)/.95 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;color:#0B0B0C;text-wrap:balance}.tl-hs{margin:0;font-size:17px;line-height:1.45;font-weight:500;max-width:46ch;color:#0B0B0C}',
+    '.tl-hb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.tl-hire .tl-hb a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 12px;border:2px solid #0B0B0C;font:700 12.5px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;color:#0B0B0C;text-decoration:none;transition:background .2s,color .2s}.tl-hire .tl-hb a.p{grid-column:1/-1;background:#0B0B0C;color:#F2EEE6;min-height:56px;font-size:14px}.tl-hire .tl-hb a:hover{background:#0B0B0C;color:#F2EEE6}.tl-hire .tl-hb a.p:hover{background:#F2EEE6;color:#0B0B0C}.tl-hire a:focus-visible{outline:3px solid #0B0B0C;outline-offset:3px}',
+    '@media(max-width:860px){.tl-hw{grid-template-columns:1fr}}@media(max-width:480px){.tl-hb{grid-template-columns:1fr 1fr}.tl-hb a:last-child{grid-column:1/-1}}@media print{.tl-hire{display:none!important}}',
     /* story rail */
     '.tl-rail{position:relative;z-index:5;background:#0B0B0C;color:#F2EEE6;font-family:Inter,ui-sans-serif,system-ui,sans-serif;padding:56px clamp(20px,5vw,72px) 40px;margin-top:0;border-top:1px solid #2A2A2C;overflow:hidden}',
     '.tl-rail *{box-sizing:border-box}',
     'body>.tl-rail{flex:0 0 100%;width:100%;grid-column:1/-1;align-self:stretch}',
     '.tl-rail .tl-k{font:500 11px/1.2 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#A8A39A}',
-    '.tl-rail .tl-k b{color:var(--tl-acc);font-weight:700}',
+    '.tl-rail .tl-k b{color:var(--tl-acc);font-weight:700;display:inline;font-size:inherit}',
     '.tl-rail .tl-row{display:grid;grid-template-columns:1fr 1.5fr;align-items:start!important;gap:clamp(16px,3vw,40px);margin-top:18px;align-items:stretch}',
     '@media(max-width:760px){.tl-rail .tl-row{grid-template-columns:1fr}}',
     '.tl-rail a{color:inherit;text-decoration:none}',
@@ -256,7 +275,7 @@
 
     /* ---------- story rail (next / previous project) ---------- */
     if (idx >= 0 && !d.querySelector('.tl-rail') && !/\/synth\//.test(path) && !d.querySelector('[data-tl-norail]')) {
-      var nx = P[(idx + 1) % P.length], pv = P[(idx - 1 + P.length) % P.length];
+      var MAIN = 31, nx = P[idx === MAIN - 1 ? 0 : (idx + 1) % P.length], pv = P[idx === 0 ? MAIN - 1 : idx - 1];/* the 31 main projects loop; extras follow after them */
       var rail = d.createElement('nav'); rail.className = 'tl-rail'; rail.setAttribute('aria-label', 'More projects');
       var dots = P.map(function (p, i) { return '<a href="' + BASE + p[0].slice(1) + '" title="' + p[1] + '"' + (i === idx ? ' aria-current="page"' : '') + '><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + p[1] + '</span></a>'; }).join('');
       function card(p, cls, label) {
@@ -268,7 +287,14 @@
         '<div class="tl-dots">' + dots + '</div>' +
         '<div class="tl-row">' + card(pv, 'tl-prev', 'PREVIOUS') + card(nx, 'tl-next', 'NEXT PROJECT') + '</div>' +
         '<div class="tl-foot"><a href="' + BASE + '">← ALL WORK</a><a href="#" class="tl-foot-ix">INDEX · ALL ' + String(P.length).padStart(2, '0') + ' PROJECTS</a><a href="' + BASE + 'hire/">HIRE HENRY</a><a href="' + BASE + 'system/">TIGRE SYSTEM</a><a href="https://wa.me/19712170821?text=Hi%20Henry%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20with%20Tigre%20Studio." target="_blank" rel="noopener">WHATSAPP</a><a href="' + BASE + 'contact/">CONTACT →</a></div>';
-      body.appendChild(rail);
+      /* hiring strip: the same offer at the end of every project, matched to the work just seen */
+      var H = { fw: ['FOOTWEAR', 'Footwear-Development', 'Development'], sg: ['SOFT GOODS', 'Soft-Goods', 'Development'], md: ['PRODUCT, CMF + GRAPHICS', 'Multidisciplinary-Design', 'Product-CMF'], cd: ['COMPUTATIONAL DESIGN', 'Computational-Design', 'Product-CMF'] }[P[idx][5]];
+      var hs = d.createElement('section'); hs.className = 'tl-hire'; hs.setAttribute('aria-label', 'Hire Henry Ortega');
+      hs.innerHTML = '<div class="tl-hw"><div><p class="tl-hk">HIRING FOR ' + H[0] + '?</p><p class="tl-ht">HENRY ORTEGA MADE THIS.</p><p class="tl-hs">16.5 years at Nike, from concept to the factory floor. Available now, in Portland or relocating.</p></div>' +
+        '<div class="tl-hb"><a class="p" href="' + BASE + 'hire/#' + P[idx][5] + '">SEE HIS WORK IN 60 SECONDS →</a><a href="mailto:ortegatohenry@gmail.com?subject=' + encodeURIComponent('Role for Henry Ortega · saw ' + P[idx][1]) + '">EMAIL HENRY</a><a href="' + BASE + 'downloads/Henry-Ortega-Resume-' + H[1] + '.pdf" download>RÉSUMÉ ↓</a><a href="' + BASE + 'downloads/Henry-Ortega-Portfolio-' + H[2] + '.pdf" download>PORTFOLIO PDF ↓</a></div></div>';
+      if (!/\/robot-perforation\//.test(path)) body.appendChild(hs); body.appendChild(rail);
+      if ('IntersectionObserver' in W) { var onEnd = {}; var eo = new IntersectionObserver(function (es) { es.forEach(function (e) { onEnd[e.target.className] = e.isIntersecting; }); var n = d.querySelector('.tdn'); if (n) n.style.visibility = Object.keys(onEnd).some(function (k) { return onEnd[k]; }) ? 'hidden' : ''; }); [hs, rail].forEach(function (e) { if (e.isConnected) eo.observe(e); }); }/* the floating role note steps aside for the strip */
+      d.querySelectorAll('.tsk').forEach(function (e) { e.style.display = 'none'; });/* the older kit pager says the same thing */
     }
 
 
@@ -421,7 +447,7 @@
       setTimeout(rest, 1200);
     }
 
-    if (RM || !('IntersectionObserver' in W)) return;
+    if (LITE || RM || !('IntersectionObserver' in W)) return;
 
     /* ---------- hero title rise ---------- */
     var h1e = d.querySelector('h1');

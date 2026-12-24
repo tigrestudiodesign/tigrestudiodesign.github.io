@@ -1268,4 +1268,5 @@ $('gsz').addEventListener('input',e=>{cur=+e.target.value;draw()});$('gpart').ad
 fetch('graded.json').then(r=>r.json()).then(d=>{D=d;const sel=$('gpart');sel.innerHTML='<option value="STD">STANDARD (shell)</option>'+Object.entries(d.parts).map(([c,p])=>`<option value="${c}">${c} · ${p.name}</option>`).join('');setGender('M')}).catch(()=>{$('gro').textContent='Could not load the graded data.'});
 }</script>
 <script src="/hire/devnote.js" data-lane="fw" data-look="Three uppers with rounded cut parts, US men’s 9|13-sheet tech packs and a full men’s and women’s grade|A material and skive spec for every part" defer></script>
+<script src="/tl/layer.js?v=27" data-lite defer></script>
 </body></html>
