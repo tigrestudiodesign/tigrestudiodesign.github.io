@@ -658,7 +658,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
    <a class="btn" href="../downloads/Henry-Ortega-Resume-Soft-Goods.pdf" download>Résumé · soft goods</a>
    <a class="btn" href="../downloads/Henry-Ortega-Resume-Multidisciplinary-Design.pdf" download>Résumé · product + graphics</a>
    <a class="btn" href="../downloads/Henry-Ortega-Resume-Computational-Design.pdf" download>Résumé · computational</a>
-   <a class="btn" href="../downloads/Henry-Ortega-Portfolio-Footwear.pdf" download>Portfolio · footwear</a><a class="btn" href="../downloads/Henry-Ortega-Portfolio-Product-CMF.pdf" download>Portfolio · product + CMF</a>
+   <a class="btn" href="../downloads/Henry-Ortega-Portfolio-Footwear.pdf" download>Portfolio · footwear</a><a class="btn" href="../downloads/Henry-Ortega-Portfolio-Soft-Goods.pdf" download>Portfolio · soft goods</a><a class="btn" href="../downloads/Henry-Ortega-Portfolio-Product-CMF.pdf" download>Portfolio · product + CMF</a>
   </div>
   <div id="send"><div data-tcontact style="margin-top:28px"></div></div>
   <p class="fine">Henry Mauricio Ortega · Tigre Studio · Portland, OR · English / Español</p>
@@ -689,7 +689,7 @@ function setLens(id,scroll){const d=L[id];if(!d)return;
  document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===id));
  $('#role').textContent=d.role;$('#pitch').textContent=d.pitch;
  $('#stats').innerHTML=d.stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
- $('#cv').href=d.cv;$('#pf').href='../downloads/Henry-Ortega-Portfolio-'+({fw:'Footwear',sg:'Development'}[id]||'Product-CMF')+'.pdf';
+ $('#cv').href=d.cv;$('#pf').href='../downloads/Henry-Ortega-Portfolio-'+({fw:'Footwear',sg:'Soft-Goods'}[id]||'Product-CMF')+'.pdf';
  [['#heroImg','#heroCap'],['#heroImg2','#heroCap2'],['#heroImg3','#heroCap3']].forEach((p,i)=>{const im=$(p[0]);im.src=d.fig[i][0];im.alt=d.fig[i][1];$(p[1]).innerHTML=d.fig[i][2]});
  if(scroll){const t=$(d.go);if(t)t.scrollIntoView({behavior:'smooth'})}
 }
