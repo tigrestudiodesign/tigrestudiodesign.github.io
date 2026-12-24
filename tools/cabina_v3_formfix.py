@@ -202,11 +202,22 @@ split_panel('BINNACLE', 1, gap=1.0, depth=4.0, new='BINNACLE_BEZEL')
 # ------------------------------------------------------------------ 2c. dash end caps: same plug, undercut reveal, no ring
 YE = M.YE; pe = M.ip_profile(YE); ce = pe.mean(0); q_ = pe
 d_ = np.roll(q_, -1, 0) - np.roll(q_, 1, 0); nin = unit(np.c_[-d_[:, 1], d_[:, 0]]); nin *= np.sign(((ce - q_) * nin).sum(1))[:, None]
+# Dec 2026 · end-cap corner softened: the plain inward offset of the dash profile folds over itself in the pocket
+# under the brow (rear-top corner, x -271 z 752: a 0.25 mm radius point). Offset exactly (shapely buffer) and open
+# with a 6 mm radius, so every convex corner of the cap outline is filleted at R6 and nothing else moves.
+from shapely.geometry import Polygon
+from geom import resample as _rs
+_q0 = q_[np.argmax(q_[:, 0])]
+def end_ring(off, r=6.0, n=220):
+    poly = Polygon(q_).buffer(-(off + r), join_style=1, quad_segs=24).buffer(r, join_style=1, quad_segs=24)
+    c = np.array(poly.exterior.coords)[:-1]
+    if Polygon(c).exterior.is_ccw != Polygon(q_).exterior.is_ccw: c = c[::-1]
+    c = _rs(c, 2000); c = np.roll(c, -np.argmin(np.linalg.norm(c - _q0, axis=1)), 0)
+    return _rs(c, n)
 for tag, sg in (('', 1), ('_P', -1)):
     del P['DASH_END_TRIM' + tag]; secs = []
     for off, y in ((27.6, YE - 6), (27.6, YE + 1.3), (26, YE + 1.7), (26, YE + 2.2), (27.5, YE + 4.2), (31, YE + 5)):
-        k_ = q_ + nin * off
-        for _ in range(14): k_ = (np.roll(k_, 1, 0) + 2 * k_ + np.roll(k_, -1, 0)) / 4
+        k_ = end_ring(off)
         secs.append(np.c_[k_[:, 0], np.full(len(k_), sg * y), k_[:, 1]])
     m, uv, _ = loft(secs); orient_out(m); M.add('DASH_END' + tag, m.vertices, m.faces, np.asarray(m.vertices)[:, [0, 2]] / 100, 'DASH_GRAIN', 50)
 
@@ -214,10 +225,12 @@ print('formfix: parts', len(P))
 
 # ------------------------------------------------------------------ render through Henry's shot4
 import shot4, scene3
+R2 = os.environ.get('CAB_R2', '1') == '1'                 # round 2 finish for the gloss-black parts
 _mat = scene3.materials
 def materials(cw):
     m = _mat(cw); c = scene3.CW[cw]
     m['TRIM_SATIN'] = scene3.mat('TRIM_SATIN', c['metal'], .40, 1, aniso=.6)     # brushed, clear anodised, satin (40-60 GU target)
+    if R2: m['GLOSS'] = scene3.mat('GLOSS', (.006, .006, .007), .06, coat=1, coatr=.02)   # round 2: piano black, as the 85 GU+ target
     return m
 shot4.materials = materials
 DD, RF, DS = shot4.DD + ('DOOR_INSERT$',), shot4.RF, shot4.DS
@@ -230,13 +243,49 @@ shot4.V.update({
 })
 _render = shot4.render
 def render(path, *a):
-    if 'f_door' in path:                                    # the insert sits low under the dash: one soft fill from the cabin side
+    if 'f_door' in path:                                    # f_door, f_door2: the insert sits low under the dash: one soft fill from the cabin side
         shot4.area((-.75, -.15, .95), (-.35, -.72, .38), .6, .6, 45)
     _render(path, *a)
 shot4.render = render
+
+# ------------------------------------------------------------------ round 2 lighting for the hero ('key2')
+# large soft key through the windscreen side, a broad weak fill from the camera side, a thin rim behind the screen pod,
+# a low rim along the passenger side for the console edges, and one softbox placed at the mirror angle of the gloss
+# console top so it shows a single clean rectangle there. Khronos PBR Neutral keeps highlights from clipping.
+from mathutils import Vector
+KEY2 = dict(key=340, fill=85, rim=70, crim=45, box=8)
+def lights_key2(a):
+    A = shot4.area; c = Vector((-.5, 0, .6))
+    A((1.5, .45, 2.35), (-.45, 0, .55), 2.8, 1.8, KEY2['key'], (1, .97, .93))             # key, front-top (windscreen side)
+    A((-2.7, 2.7, 1.7), (-.5, .1, .6), 3.0, 3.0, KEY2['fill'], (.95, .97, 1))              # fill, camera side
+    A((.55, -1.35, 1.55), (-.13, -.07, .95), .16, 1.6, KEY2['rim'])                        # rim behind the screen pod
+    A((-.75, -1.7, .95), (-.6, 0, .55), .14, 1.8, KEY2['crim'], (.95, .97, 1))             # low rim, console edges
+    A((-.02, -1.25, 1.15), (-.6, 0, .55), .5, .18, KEY2['box'])                            # softbox seen in the gloss top
+    # black flag behind that softbox, seen only in glossy reflections (no camera, shadow or bounce), so the gloss
+    # console reflects one clean rectangle on black instead of the whole bright sweep
+    me = bpy.data.meshes.new('FLAG'); me.from_pydata([(-.8, -.45, 0), (.8, -.45, 0), (.8, .45, 0), (-.8, .45, 0)], [], [(0, 1, 2, 3)])
+    fm = bpy.data.materials.new('FLAG'); fm.use_nodes = True; fp = fm.node_tree.nodes['Principled BSDF']
+    fp.inputs['Base Color'].default_value = (.003, .003, .003, 1); fp.inputs['Roughness'].default_value = 1; me.materials.append(fm)
+    o = bpy.data.objects.new('FLAG', me); bpy.context.collection.objects.link(o)
+    loc = Vector((.03, -1.36, 1.2)); o.location = loc; o.rotation_euler = (Vector((-.6, 0, .55)) - loc).to_track_quat('Z', 'Y').to_euler()
+    o.visible_camera = False; o.visible_shadow = False; o.visible_diffuse = False; o.visible_transmission = False; o.visible_volume_scatter = False
+def go2(cw, views, w, h, spp, nt, out):
+    os.makedirs(out, exist_ok=True)
+    for k in views:
+        l, t, f, fs, fo, hide, li = shot4.V[k]
+        if li != 'key2': shot4.go(cw, [k], w, h, spp, nt, out); continue
+        shot4.reset(); m = materials(cw); shot4.build(m, hide); a = math.atan2(t[1] - l[1], t[0] - l[0]); gl = shot4.CW[cw]['glow']
+        shot4.cam(l, t, f, fs, fo)
+        for y in (.37, -.37): shot4.area((-.02, y, .40), (-.25, y, 0), .5, .06, 1.3, gl)
+        shot4.sweep(shot4.studio(shot4.CW[cw]['bg'], k=.6), a); lights_key2(a)
+        bpy.context.scene.view_settings.exposure = 0; render(f'{out}/{cw}_{k}.png', w, h, spp, nt)
+import bpy
+shot4.V['seats'] = shot4.V['seats'][:5] + (shot4.V['seats'][5] + ('DOOR_INSERT$',),) + shot4.V['seats'][6:]   # the new insert part goes with its door
+shot4.V['hero2'] = shot4.V['hero'][:6] + ('key2',)
+shot4.V['f_door2'] = ((120, -230, 330), (-430, -728, 400), 30, 8, (-300, -728, 400), RF + ('SEAT',), 'studio')
 
 if __name__ == '__main__':
     a = sys.argv; cw, views = a[1], a[2].split(',')
     w, h, spp = (int(a[3]), int(a[4]), int(a[5])) if len(a) > 5 else (1600, 900, 64)
     out = a[6] if len(a) > 6 else 'v3/form'
-    shot4.go(cw, views, w, h, spp, .03, out)
+    go2(cw, views, w, h, spp, .03, out)
