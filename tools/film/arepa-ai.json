@@ -1,0 +1,144 @@
+{
+ "project": "arepa-ai",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "BUILT IN BLENDER FROM THE PRINT FILES · NOTHING PRINTED YET · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · AREPA.AI",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "BRAND STRATEGY + IDENTITY · PACKAGING · 3D",
+   "head": "AREPA.AI",
+   "sub": "46-PAGE BRAND BOOK · 400+ FILES · ONE INK ON FOOD",
+   "line": "Arepa A I. A Colombian arepa counter on Southeast Division Street, Portland.",
+   "cap": "Arepa.AI. A Colombian arepa counter on SE Division St, Portland."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "PORTLAND'S LUNCH CROWD.",
+   "hot_last": true,
+   "sub": "AND ITS LATIN AMERICAN COMMUNITY",
+   "line": "For Portland's lunch crowd and its Latin American community."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/ar__still_plancha.webp",
+   "move": "in",
+   "head": "EVERYTHING IS GENERATED NOW",
+   "sub": "A FEED FULL OF TECH LAUNCHES",
+   "bullets": [
+    "AI is the one joke the brand allows",
+    "It earns attention in the feed",
+    "Then the product answers it"
+   ],
+   "line": "Everything is generated now. The name earns attention in a feed full of tech launches. Then the product answers it."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/ar__still_bag.webp",
+   "move": "in",
+   "head": "FOOD GETS ONE INK",
+   "sub": "CARIBE ON KRAFT · THE SEAL CLOSES EVERYTHING",
+   "bullets": [
+    "Caribe on kraft, one ink, on the food",
+    "A round seal closes the bag",
+    "Colour for the cup, the door, the sign"
+   ],
+   "line": "So food gets one ink: Caribe blue on kraft. A round seal closes the bag. Full colour is kept for the cup, the door and the sign."
+  },
+  {
+   "label": "04 · PACKED TO GO",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/arf/fr/p_*.png",
+   "head": "PACKED TO GO",
+   "sub": "RENDERED FOR THE FILM FROM THE MODEL",
+   "line": "Bag, seal, a twelve ounce cup and the arepas, modelled at real size and dressed with the print files.",
+   "cap": "Bag, seal, a 12 oz cup and the arepas, modelled at real size and dressed with the print files.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.5,
+   "move": "none"
+  },
+  {
+   "label": "05 · MAKE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/ar__pack_exploded.webp",
+   "move": "in",
+   "head": "HOW IT WOULD BE MADE",
+   "sub": "PLAN, NOT A PRINT RUN",
+   "bullets": [
+    "Bag: one-ink flexo, then converted",
+    "Seal: kiss-cut to 70 mm, on at pickup",
+    "Cup and lid: bought in, wrap printed"
+   ],
+   "line": "The bag is printed flat in one ink, then converted. The seal is kiss-cut to seventy millimetres and goes on at pickup. Cup and lid are bought in.",
+   "cap": "The bag is printed flat in one ink, then converted. The seal is kiss-cut to 70 mm and goes on at pickup. Cup and lid are bought in."
+  },
+  {
+   "label": "06 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/ar__real_cup.webp",
+   "move": "in",
+   "head": "60 / 25 / 10 / 5",
+   "sub": "GLOSS VALUES ARE DESIGN TARGETS",
+   "bullets": [
+    "Kraft bag: matte, 5 GU or less",
+    "Seal: satin, 20 to 30 GU",
+    "Caribe lid: gloss, 50 to 60 GU"
+   ],
+   "line": "One palette, one split: sixty ground, twenty-five Caribe, ten yellow, five red. A matte bag, a satin seal, a gloss lid, all targets.",
+   "cap": "One palette, one split: 60 ground, 25 Caribe, 10 Maíz, 5 Ají. A matte bag, a satin seal, a gloss lid, all targets."
+  },
+  {
+   "label": "07 · THE SHOP",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/ar__still_store.webp",
+   "move": "in",
+   "head": "A PLANCHA YOU CAN WATCH",
+   "sub": "SE DIVISION ST · PORTLAND, OR",
+   "bullets": [
+    "900 sq ft corner, plancha in the window",
+    "About six minutes, order to pickup",
+    "Pop-up, then a truck, then the flagship"
+   ],
+   "line": "The shop is a corner unit with the plancha facing the window. About six minutes from order to pickup."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/ar__pack_seal.webp",
+   "move": "in",
+   "head": "RENDERED, NOT PRINTED",
+   "sub": "TESTS PLANNED, NOT RUN",
+   "bullets": [
+    "Print files, models and renders exist",
+    "Nothing printed, quoted or tested",
+    "Ink, grease and hot-cup tests planned"
+   ],
+   "line": "Not proven yet: nothing has been printed, quoted or tested. The ink, grease and hot cup tests are planned, not run."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "AREPA.AI",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Arepa A I. A concept brand, not printed or tested yet.",
+   "cap": "Arepa.AI. A concept brand, not printed or tested yet."
+  }
+ ]
+}

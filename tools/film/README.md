@@ -167,3 +167,9 @@ Keep the mp4 under 12 MB (CRF 21-24).
   sy5000_cad_render.py is exec'd with SHOT=exploded (its exploded light set throughout); the stack starts assembled and sitting on the cove, rises to the
   page's exploded-view lifts while the camera eases from the hero 3/4 to the exploded view (lens 40, shift_x -0.07 to -0.12, shift_y 0.05 to 0.085 keep it
   right of and below the head_top headline). 48 frames, 10 spp: ~18 s a frame. SY-5000 lives in full/index.html: files `img/sy__film.*`, `.bc-film` + `bcFilm()`.
+- `arepa_pack_film.py`: AREPA.AI (full/#arepa-ai), the hero still-life from `tools/arepa_still_render.py` (its model part is exec'd, as in
+  `tools/arepa_pack_views.py`): the two arepas drop onto the slab, the cup's lid drops 70 mm onto the rim and the seal comes in from 110 mm and
+  closes the fold, while the camera swings from camera-left to camera-right (ends off the hero angle). The brand fonts are not in the repo, so the
+  print art (`bag_ink.png`, `seal.png`, `cup_wrap.png`) was cut from the page's `img/ar__still_art.webp` sheet (bag panel 122,192-718,1307 to
+  1500 x 2800 with blue -> ink mask; seal centre 1099,450 r 262; wrap 841,801-2139,1211 to 4096 x 1300). `shift_x -0.14, shift_y 0.08` keep the
+  products clear of the head_top headline at every frame. 48 frames, 10 spp: ~50 s a frame. Files `img/ar__film.*`, block reuses `.bc-film` and `bcFilm()`.
