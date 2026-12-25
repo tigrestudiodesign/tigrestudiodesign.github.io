@@ -1,0 +1,156 @@
+{
+ "project": "twisted-lamp",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "RENDERED FROM THE GRASSHOPPER MODEL · NOT PRINTED OR TESTED · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · TWISTED LAMP",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "PARAMETRIC LIGHTING · RHINO + GRASSHOPPER",
+   "head": "TWISTED LAMP",
+   "sub": "96 RIBS · 120 DEGREE TWIST · 1.6 MM WALL",
+   "line": "The Twisted Ribbed Lamp: ninety-six ribs, one twist, and a one point six millimetre wall.",
+   "cap": "The Twisted Ribbed Lamp: 96 ribs, one twist, and a 1.6 mm wall."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A CLIENT, NOT A CAD USER.",
+   "hot_last": true,
+   "sub": "THEIR OWN TABLE LAMP, SIZED AND PRINTED AT HOME",
+   "line": "For a client, not a CAD user, who wants their own table lamp, printed at home."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/room_macro.webp",
+   "move": "in",
+   "head": "TWIST BREAKS THE RIBS",
+   "sub": "IT ALSO HAD TO PRINT AND SIT WITHOUT GLUE",
+   "bullets": [
+    "Twisted, the fins smeared into bands",
+    "Capped, the shade was a vase",
+    "It had to print and sit without glue"
+   ],
+   "line": "The problem: twisted, the fins smeared into bands. Capped, the shade was a vase."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/form-rib.webp",
+   "move": "in",
+   "head": "RIBS RIDE THE TWIST",
+   "sub": "TWO SKINS · AN OPEN WALL",
+   "bullets": [
+    "The points turn with the twist",
+    "Every fin is one column of points",
+    "3.6 mm at a fin, 1.6 mm in a valley"
+   ],
+   "line": "The fix: the points turn with the twist, and two skins make an open wall, one point six millimetres in the valleys.",
+   "cap": "The fix: the points turn with the twist, and two skins make an open wall, 1.6 mm in the valleys."
+  },
+  {
+   "label": "04 · LIGHT",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/room_evening.webp",
+   "move": "in",
+   "head": "THE RIBS DRAW THEMSELVES",
+   "sub": "RAY TRACED FROM THE SAME GEOMETRY",
+   "bullets": [
+    "Thin valleys let the light through",
+    "Solid fins hold it back",
+    "Opal 2700 K puck: no hot spot (target)"
+   ],
+   "line": "Switched on, the thin valleys glow and the solid fins stay dark."
+  },
+  {
+   "label": "05 · DROP IT HOME",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/tlf/fr/x_*.png",
+   "head": "DROP IT HOME",
+   "sub": "RENDERED FOR THE FILM FROM THE MODEL",
+   "line": "The shade drops into a groove cut to its own footprint. No screws, no glue. Then the LED comes on.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.4
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/form-seat.webp",
+   "move": "in",
+   "head": "PRINTS, DROPS IN, NO GLUE",
+   "sub": "NO SUPPORTS · NO TOOLS",
+   "bullets": [
+    "Shade: PLA, 4 perimeters make the wall",
+    "Base: turned walnut or wood-fill PLA",
+    "LED puck and cord bought in"
+   ],
+   "line": "The shade prints in PLA with no supports. The base is turned walnut, or printed. The LED and cord are bought in."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/room_day.webp",
+   "move": "in",
+   "head": "A LIGHT SHADE ON A HEAVY FOOT",
+   "sub": "DESIGN TARGETS",
+   "bullets": [
+    "Shade: translucent, matte, 10 GU or less",
+    "Walnut: hard-wax oil, 10 to 15 GU",
+    "Cord: ink-black textile braid"
+   ],
+   "line": "Finishes are design targets: a matte shade on a heavy walnut foot."
+  },
+  {
+   "label": "08 · HANDOVER",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/engine.webp",
+   "move": "in",
+   "head": "THE LAMP, NOT THE RECIPE",
+   "sub": "19 SLIDERS · LOCKED ENGINE · 10-PAGE GUIDE",
+   "bullets": [
+    "19 sliders, seven presets",
+    "A password-locked engine",
+    "A guide from file to plugged-in LED"
+   ],
+   "line": "The client gets the lamp, not the recipe: nineteen sliders, a locked engine and a ten-page guide.",
+   "cap": "The client gets the lamp, not the recipe: 19 sliders, a locked engine and a 10-page guide."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "twisted-lamp/img/form-elev-lit.webp",
+   "move": "in",
+   "head": "RENDERED, NOT YET PRINTED",
+   "sub": "TEST PLAN: PLANNED, NOT RUN",
+   "bullets": [
+    "Every picture is a render from the model",
+    "Fit, light, heat and colour tests planned",
+    "Nothing measured on a printed sample"
+   ],
+   "line": "Not proven yet: these are renders. Fit, light, heat and colour tests are planned, not run."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "TWISTED LAMP",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "The Twisted Ribbed Lamp. A digital study, not printed or tested yet."
+  }
+ ]
+}

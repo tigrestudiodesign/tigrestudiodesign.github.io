@@ -139,3 +139,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   cyclorama, floor scaled x12), the four accessory groups (acc_bottle/pod/basket/rack) sliding onto their clips one after another while the camera eases in.
   60 frames, 10 spp: ~13 s a frame. NODE KIT already has `img/film.*` (the tl-film loop), so the narrated film is `img/film_story.*`. Never use the page's
   Vizcom studies (vz_*) in a film.
+- `twisted_lamp_drop.py`: TWISTED RIBBED LAMP, step 5 of the page's 'How a lamp grows': the shade (lamp-data.json, preset ORIGINAL) drops 130 mm into the
+  groove of its turned base, then the LED puck and two warm points inside the shade fade up while the studio dims. The head of `tools/twisted_lamp_form_views.py`
+  is exec'd (SHOT=hero, no render); its three studio lights are re-placed outside the 16:9 swing (with `visible_camera = False` the key softbox still blocked
+  the view when it sat between camera and lamp), the cove is widened 6x in x. 48 frames, 10 spp: ~25 s a frame. Poster at 0.97 (lit).
+  The page already had `img/film.*` (the silent loop in its tl-film meta): the meta is gone, the loop sits in a fold-out, the narrated film is `img/film_story.*`.
