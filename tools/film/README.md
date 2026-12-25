@@ -126,3 +126,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
 - `cs_lamp_turn.py`: CITY SHELLS, the hero Milan pendant built by `tools/cityshells_hero_lamp.py` (run up to its camera; needs scipy under python3.11),
   turned 70° on its cord under a fixed camera slightly below the shade (lens 36 for 16:9). 48 frames, 16 spp: ~29 s a frame. CITY SHELLS already has
   `img/film.*` (the silent loop named in its tl-film meta), so the narrated film is `img/film_story.*`; the block uses the page's --bg/--fg/--mut/--line.
+- `wired_wire_up.py`: WIRED, the definition for a can on the mat from the 3D Builds design 'WIRED game kit' (artifact f5bc8625; old kernel pieces needed:
+  `--built built.json --fine`, then `tools/film/wired_built_placements.py built.json EXPORT_DIR` writes placements.json + one STL per shape for
+  `tools/wired_cad_render.py`, whose head is exec'd). The six cords and their plugs hang 75 mm up and drop one wire at a time into their sockets while the
+  camera swings from a high front view to a low 3/4. 48 frames, 10 spp: ~30 s a frame. Poster at 0.97 (all six wired). Captions: cues longer than
+  ~84 characters are split in time and wrapped to 44 characters so nothing clips at 390.

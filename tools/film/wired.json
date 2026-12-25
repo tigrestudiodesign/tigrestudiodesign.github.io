@@ -1,0 +1,143 @@
+{
+ "project": "wired",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "PRODUCT EXERCISE · RENDERED FROM THE WIRED CAD MODEL · NOT BUILT YET · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · WIRED",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "BOARD GAME · PRODUCT DESIGN · LEARNING",
+   "head": "WIRED",
+   "sub": "A GRASSHOPPER YOU CAN HOLD · 2-4 PLAYERS · 20-40 MIN · 14+",
+   "line": "Wired. A tabletop game that teaches Grasshopper, the visual coding tool inside Rhino.",
+   "cap": "WIRED. A tabletop game that teaches Grasshopper,\nthe visual coding tool inside Rhino."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A WALL OF ICONS.",
+   "hot_last": true,
+   "sub": "NOTHING TELLS YOU WHY A WIRE TURNED RED",
+   "line": "Grasshopper is hard to start: a wall of icons, and nothing tells you why a wire turned red.",
+   "cap": "Grasshopper is hard to start: a wall of icons,\nand nothing tells you why a wire turned red."
+  },
+  {
+   "label": "02 · THE IDEA",
+   "theme": "light",
+   "layout": "full",
+   "img": "wired/img/cad_hero_studio.webp",
+   "move": "in",
+   "head": "TAKE THE SCREEN AWAY",
+   "sub": "MAPLE TILES ARE THE COMPONENTS · MAGNETIC CORDS ARE THE WIRES",
+   "line": "Wired takes the screen away. Maple tiles are the components, and magnetic cords are the wires.",
+   "cap": "WIRED takes the screen away. Maple tiles are the components,\nand magnetic cords are the wires.",
+   "head_top": true
+  },
+  {
+   "label": "03 · WIRE IT UP",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/wcad/frames/f*.png",
+   "head": "A POINT, A RADIUS, A HEIGHT",
+   "sub": "THE DEFINITION FOR A CAN · RENDERED FOR THE FILM FROM THE CAD MODEL",
+   "line": "The definition for a can. A point and a radius make a circle, a height pushes it up, and each cord clicks into the socket that fits its data.",
+   "cap": "The definition for a can. A point and a radius make a circle, a height pushes it up,\nand each cord clicks into the socket that fits its data.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.4
+  },
+  {
+   "label": "04 · THE JACKS",
+   "theme": "light",
+   "layout": "right",
+   "img": "wired/img/cad_form_jack.webp",
+   "move": "in",
+   "head": "THE JACK IS THE KEY",
+   "sub": "FOUR DATA TYPES · FOUR SHAPES · FOUR COLOURS",
+   "bullets": [
+    "Number: round, 14.5 mm",
+    "Point: square, 11.5 mm",
+    "Curve: triangle · Surface: hex",
+    "0.4 mm play around each plug"
+   ],
+   "line": "On screen, a wrong wire just turns red. On the table, it won't fit.",
+   "cap": "On screen, a wrong wire just turns red.\nOn the table, it won't fit."
+  },
+  {
+   "label": "05 · HOW IT IS MADE",
+   "theme": "light",
+   "layout": "right",
+   "img": "wired/img/cad_form_section.webp",
+   "move": "in",
+   "head": "A MAGNET SEALED INSIDE",
+   "sub": "SECTION THROUGH TWO SOCKETS · FROM THE CAD",
+   "bullets": [
+    "6 x 3 mm magnet under each socket",
+    "Sealed under a cap: fully enclosed",
+    "Maple CNC-routed, sockets SLS nylon",
+    "Pilot plan: 50 sets, estimated"
+   ],
+   "line": "Under each socket, a six millimetre magnet is sealed in under a cap. Every process is an estimate for a fifty-set pilot.",
+   "cap": "Under each socket, a 6 mm magnet is sealed in under a cap.\nEvery process is an estimate for a 50-set pilot."
+  },
+  {
+   "label": "06 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "wired/img/cad_tile.webp",
+   "move": "in",
+   "head": "COLOUR MEANS DATA",
+   "sub": "OILED MAPLE · DYED NYLON · SILICONE · KNURLED ALUMINIUM",
+   "bullets": [
+    "Cord, tips and socket share one colour",
+    "Tiles stay bare maple, 10-20 GU",
+    "The dial is the only cold metal part",
+    "Black box: gloss only on the name"
+   ],
+   "line": "Colour means data. A cord, its tips and its socket share one colour, so the only colour on the table is the data.",
+   "cap": "Colour means data. A cord, its tips and its socket share one colour,\nso the only colour on the table is the data."
+  },
+  {
+   "label": "07 · WHAT THE CAD FOUND",
+   "theme": "light",
+   "layout": "full",
+   "img": "wired/img/cad_form_tray.webp",
+   "move": "in",
+   "head": "18 TILES, NOT 60",
+   "sub": "THE KIT IN ITS TRAY · RENDERED FROM THE CAD",
+   "line": "The CAD found a problem: the tray holds eighteen tiles, not sixty. That question became version two, Enchufa.",
+   "cap": "The CAD found a problem: the tray holds 18 tiles, not 60.\nThat question became version two, ENCHUFA.",
+   "head_top": true
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "wired/img/cad_kit.webp",
+   "move": "in",
+   "head": "NOT BUILT YET",
+   "sub": "TODAY: A PAPER KIT AND CAD RENDERS",
+   "bullets": [
+    "No part made, measured or tested",
+    "Magnet pull-out not tested",
+    "First test: can a wrong plug be forced?"
+   ],
+   "line": "Nothing has been built or tested. Wired is a paper kit and CAD renders today. First test: can a wrong plug be forced?",
+   "cap": "Nothing has been built or tested. WIRED is a paper kit and CAD renders today.\nFirst test: can a wrong plug be forced?"
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "WIRED",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Wired. A concept, not built or tested yet.",
+   "cap": "WIRED. A concept, not built or tested yet."
+  }
+ ]
+}
