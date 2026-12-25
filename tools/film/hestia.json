@@ -1,0 +1,138 @@
+{
+ "project": "hestia",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "CONCEPT STUDY · RENDERED FROM THE BLENDER MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · HESTIA",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CMF · SOFT GOODS · ROBOTICS",
+   "head": "HESTIA",
+   "sub": "A HOME HUMANOID IN A WARM KNIT SKIN · ~1.75 M",
+   "line": "Hestia. An industrial biped, dressed for the living room."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "BUILT FOR THE WAREHOUSE.",
+   "hot_last": true,
+   "sub": "HARD SHELLS · EXPOSED ACTUATORS · MATTE BLACK",
+   "line": "Humanoids are built for the warehouse: hard shells, exposed actuators, matte black. What does one need to wear to live with a family?"
+  },
+  {
+   "label": "02 · RULES",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/hs__zones.webp",
+   "move": "in",
+   "head": "THREE RULES IT CANNOT BREAK",
+   "sub": "A SOFT SKIN THAT STILL LETS THE ROBOT WORK",
+   "bullets": [
+    "Never block the airflow",
+    "Never bind a joint",
+    "Never cover a sensor"
+   ],
+   "line": "A soft skin must never block its airflow, bind its joints or cover its sensors."
+  },
+  {
+   "label": "03 · THE SKIN",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/hef/fs/x_*.png",
+   "head": "A WASHABLE KNIT COVER",
+   "sub": "THE BLENDER MODEL · RENDERED FOR THE FILM",
+   "line": "The decision: a washable knit cover. Knit panels snap onto a moulded shell over an air gap of spacer mesh.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.95,
+   "hold": 0.2,
+   "grad_left": [
+    0.5,
+    0.64
+   ]
+  },
+  {
+   "label": "04 · JOINTS",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/hs__flex.webp",
+   "move": "in",
+   "head": "RIB PLEATS AT THE JOINTS",
+   "sub": "FIRST-PASS SIZING, HAND CALCULATIONS",
+   "bullets": [
+    "142 mm of extra sleeve at the knee",
+    "Stays under a 30 % strain limit",
+    "Slate-moss rib on every joint"
+   ],
+   "line": "Rib pleats let every joint move: a hundred and forty-two millimetres of extra sleeve at the knee.",
+   "cap": "Rib pleats let every joint move: 142 mm of extra sleeve at the knee."
+  },
+  {
+   "label": "05 · AIR",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/hs__thermal.webp",
+   "move": "in",
+   "head": "10 L/S OF COOLING AIR",
+   "sub": "VENTS BEHIND SPACER MESH",
+   "bullets": [
+    "Bound vent panels over the flank inlets",
+    "Spacer mesh keeps the air gap open",
+    "Sized by hand, a fan test planned"
+   ],
+   "line": "Bound vent panels over spacer mesh keep ten litres a second of cooling air moving.",
+   "cap": "Bound vent panels over spacer mesh keep 10 L/s of cooling air moving."
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/hs4__assembly.webp",
+   "move": "in",
+   "head": "TEN PARTS, ONE AXIS",
+   "sub": "FRAME · SHELL · MESH · SLEEVES · SKIN · VENTS · HARDWARE",
+   "bullets": [
+    "Knit panels from a flatbed, snap tape sewn on",
+    "PC/ABS shell, snap posts moulded in",
+    "Reverse the order to wash"
+   ],
+   "line": "Ten parts in one assembly order. Reverse it, and the knit comes off to be washed."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/hs__board.webp",
+   "move": "in",
+   "head": "ONE HOT COLOUR",
+   "sub": "WARM MINIMALIST · REAL YARN GEOMETRY",
+   "bullets": [
+    "Oatmeal, birch and slate-moss from upholstery",
+    "Terracotta only where you hold",
+    "Champagne where you lift"
+   ],
+   "line": "Living-room neutrals from upholstery. Terracotta appears only where a person is invited to hold."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "type",
+   "head": "NOTHING KNITTED YET.",
+   "hot_last": true,
+   "sub": "A CONCEPT · NOTHING MOULDED OR TESTED · THE NUMBERS ARE HAND CALCULATIONS",
+   "line": "Not proven yet: nothing is knitted, moulded or tested, and the numbers are hand calculations."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "HESTIA",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Hestia. A concept, not built yet."
+  }
+ ]
+}

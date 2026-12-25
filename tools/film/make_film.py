@@ -194,6 +194,9 @@ def frame(n):
                 for yy in range(H):
                     v = (H * 0.55 - yy) / (H * 0.55) if sc.get('head_top') else (yy - H * 0.45) / (H * 0.55)
                     gd.line((0, yy, W, yy), fill=int(200 * max(0, v)))
+                if sc.get('grad_left'):  # keep the type scrim off a product framed right of centre: fade it out from grad_left[0] to [1] (fractions of W)
+                    x0, x1 = sc['grad_left']; hx = np.clip((x1 * W - np.arange(W)) / max(1, (x1 - x0) * W), 0, 1)
+                    g = Image.fromarray((np.asarray(g, np.float32) * hx[None, :]).astype(np.uint8))
                 im.paste(Image.new('RGB', (W, H), INK), (0, 0), g); fg = PAPER; dark = True
         else:
             bx, by = int(W * 0.37), 75

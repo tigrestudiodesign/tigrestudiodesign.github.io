@@ -180,3 +180,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   to a low front-left 3/4. `FX=.5 SY0=.11 SY1=.10 SX0=-.09 SX1=-.06`, 48 frames, 10 spp: ~26 s a frame. Poster at 0.97 (assembled). Files `img/kp__film.*`.
   On this film the PLAY pill sits bottom-right at desktop (`.kpf`): the site-wide bottom-left pill covered it at 1440. `make_film.py` now shrinks long
   title/end heads to fit 1280 px ('PARAMETRIC KEYPAD' ran off the frame at 132 px).
+- `grad_left: [0.5, 0.64]` on a `full` scene fades the headline scrim out between those fractions of the width, so a product framed right of
+  centre (camera lens shift, never a post shift) keeps its true colour under a `head_top` headline.
+- `hestia_orbit.py`: HESTIA from `tools/hestia_render.py` (SHOT=hero model, materials and lights), camera orbiting the dock on the hero's 58 mm lens
+  from 1.62 x the hero distance, lens shift -0.27 so the figure sits right, sweep scaled 2 x 1.4 x 1.6 and turning with the camera, world fill 0.2.
+  Keep the arc small (-18 degrees over 48 frames): at -40 make_film's neighbour blend doubled the edges. 24 spp: ~50 s a frame on 2 CPUs.
