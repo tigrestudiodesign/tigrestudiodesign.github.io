@@ -104,3 +104,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   face plate as black glass). Camera orbit from the front-left 3/4 to the front, `cam.shift_x=-0.2` keeps the robot right of the head_top headline.
   `FAZ=-130 FARC=45 FN=48 FR=3.7 FSY=0.07 FSX=-0.2 FEL=7 FSPP=10`: ~22 s a frame. Composite with `irbis_comp.py`. The old silent loop (`img/film.*`,
   formerly the tl-film meta) sits in a fold-out; the narrated film is `img/film_story.*`.
+- `lt07_lattice_film.py`: LATTICE TEXTILES, recipe 07 LATTICE GRADIENTE from Henry's Texture Lab model `TIGRE_LAB_07_LATTICE_GRADIENTE_CMF.glb` (Drive, 9.6 MB),
+  which holds the sample in SIGNAL, GLACIER and OXIDE side by side: the script stacks them on one spot and steps the colourway at 1/3 and 2/3 while
+  the camera slides low from the support end to the flex end (62 mm, f/11, one long warm key strip, one cool strip behind). Light power is scaled by
+  the sample size squared (the sample is 18 cm long). 48 frames, 10 spp: ~21 s a frame. The glb is not the exact mesh of the page's r07 renders, so the
+  narration over it says only what the page says ("struts thin out from support to flex") and gives no strut count.

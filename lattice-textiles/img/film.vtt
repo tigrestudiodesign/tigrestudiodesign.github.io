@@ -1,0 +1,60 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.540 line:82%
+Lattice Textiles. Eight materials,
+three colourways, all code.
+
+2
+00:00:06.140 --> 00:00:10.108 line:82%
+It is for CMF and product teams
+in footwear and car interiors.
+
+3
+00:00:11.708 --> 00:00:18.727 line:82%
+A mood board does not scale. Each new
+colourway, hole density or strut grade
+means redrawing every sample by hand.
+
+4
+00:00:20.327 --> 00:00:27.025 line:82%
+So each material is written as a
+Grasshopper rule, and every colour gets a
+role, so one palette recolours all eight.
+
+5
+00:00:28.625 --> 00:00:35.921 line:82%
+Three colourways for three markets:
+SIGNAL for motorsport, GLACIER for EV
+interiors, OXIDE for premium and heritage.
+
+6
+00:00:37.521 --> 00:00:43.665 line:82%
+The graded lattice: struts thick
+at the support, thinning out toward the
+flex end. One camera, three colourways.
+
+7
+00:00:45.465 --> 00:00:53.572 line:82%
+Every recipe ends in a file a factory can
+use: an SVG for the laser, yarn curves for
+the knit programmer, a height map or a mesh.
+
+8
+00:00:55.172 --> 00:01:02.681 line:82%
+24 tileable material sets, every yarn
+and strut modelled, path traced in
+Blender Cycles. No image generation.
+
+9
+00:01:04.281 --> 00:01:12.516 line:82%
+Not proven yet: there is no
+physical sample, machine trial or
+test result. First test: compress a
+graded and a uniform lattice block.
+
+10
+00:01:14.116 --> 00:01:17.316 line:82%
+Lattice Textiles. Digital
+samples, not made yet.
+

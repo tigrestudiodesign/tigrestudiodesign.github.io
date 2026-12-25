@@ -1,0 +1,143 @@
+{
+ "project": "lattice-textiles",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL SAMPLES · RENDERED FROM THE GRASSHOPPER RECIPES · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · LATTICE TEXTILES",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "COMPUTED CMF · COLOUR, MATERIAL, FINISH",
+   "head": "LATTICE TEXTILES",
+   "sub": "8 MATERIALS · 3 COLOURWAYS · ALL CODE",
+   "line": "Lattice Textiles. Eight materials, three colourways, all code."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FOR CMF AND PRODUCT TEAMS.",
+   "hot_last": true,
+   "sub": "FOOTWEAR AND CAR INTERIORS · KNIT UPPERS · MIDSOLES · SEAT INSERTS · DOOR PANELS",
+   "line": "It is for C M F and product teams in footwear and car interiors.",
+   "cap": "It is for CMF and product teams in footwear and car interiors."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "lattice-textiles/img/up_board.webp",
+   "move": "in",
+   "head": "A MOOD BOARD DOES NOT SCALE",
+   "sub": "EVERY CHANGE MEANS REDRAWING BY HAND",
+   "bullets": [
+    "A new colourway",
+    "A new hole density",
+    "A new strut grade"
+   ],
+   "line": "A mood board does not scale. Each new colourway, hole density or strut grade means redrawing every sample by hand."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "lattice-textiles/img/up_02.webp",
+   "move": "in",
+   "head": "EVERY MATERIAL IS A RULE",
+   "sub": "ONE GRASSHOPPER RULE PER MATERIAL",
+   "bullets": [
+    "Every colour gets a role",
+    "Primary, accent, base, deep",
+    "One palette recolours all eight"
+   ],
+   "line": "So each material is written as a Grasshopper rule, and every colour gets a role, so one palette recolours all eight."
+  },
+  {
+   "label": "04 · COLOURWAYS",
+   "theme": "light",
+   "layout": "right",
+   "img": "lattice-textiles/img/r06.webp",
+   "move": "in",
+   "head": "THREE COLOURWAYS, THREE MARKETS",
+   "sub": "THE SAME MATERIALS, RECOLOURED BY RULE",
+   "bullets": [
+    "SIGNAL · performance and motorsport",
+    "GLACIER · EV interior",
+    "OXIDE · premium and heritage"
+   ],
+   "line": "Three colourways for three markets: Signal for motorsport, Glacier for E V interiors, Oxide for premium and heritage.",
+   "cap": "Three colourways for three markets: SIGNAL for motorsport, GLACIER for EV interiors, OXIDE for premium and heritage."
+  },
+  {
+   "label": "05 · LATTICE GRADIENTE",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/ltf/fr/x_*.png",
+   "head": "STRUTS GRADED BY LOAD",
+   "sub": "07 LATTICE GRADIENTE · RENDERED FOR THE FILM",
+   "line": "The graded lattice: struts thick at the support, thinning out toward the flex end. One camera, three colourways.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.2
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "lattice-textiles/img/r01.webp",
+   "move": "in",
+   "head": "A FILE A FACTORY CAN USE",
+   "sub": "ONE EXPORT PER PROCESS",
+   "bullets": [
+    "SVG for the laser",
+    "Yarn curves for the knit programmer",
+    "Height map or mesh for the mould or printer"
+   ],
+   "line": "Every recipe ends in a file a factory can use: an S V G for the laser, yarn curves for the knit programmer, a height map or a mesh.",
+   "cap": "Every recipe ends in a file a factory can use: an SVG for the laser, yarn curves for the knit programmer, a height map or a mesh."
+  },
+  {
+   "label": "07 · RENDER",
+   "theme": "dark",
+   "layout": "right",
+   "img": "lattice-textiles/img/up_08.webp",
+   "move": "in",
+   "head": "24 PBR SETS",
+   "sub": "TILEABLE · 2048 PX · BLENDER CYCLES",
+   "bullets": [
+    "Every yarn, strut and hole is modelled",
+    "Base colour, normal, height, roughness",
+    "Path traced, no image generation"
+   ],
+   "line": "Twenty-four tileable material sets, every yarn and strut modelled, path traced in Blender Cycles. No image generation.",
+   "cap": "24 tileable material sets, every yarn and strut modelled, path traced in Blender Cycles. No image generation."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "lattice-textiles/img/up_07.webp",
+   "move": "in",
+   "head": "NO PHYSICAL SAMPLE YET",
+   "sub": "GAUGES AND TOLERANCES ARE TARGETS",
+   "bullets": [
+    "No physical sample, machine trial or test result",
+    "First test: a graded and a uniform lattice block",
+    "Compress both"
+   ],
+   "line": "Not proven yet: there is no physical sample, machine trial or test result. First test: compress a graded and a uniform lattice block."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "LATTICE TEXTILES",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Lattice Textiles. Digital samples, not made yet.",
+   "cap": "Lattice Textiles. Digital samples, not made yet."
+  }
+ ]
+}
