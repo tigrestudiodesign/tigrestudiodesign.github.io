@@ -1,0 +1,119 @@
+{
+ "project": "found-forms",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "COMPUTATIONAL DESIGN · RHINO GEOMETRY AND BLENDER · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · FOUND FORMS",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "COMPUTATIONAL DESIGN · CMF STUDIES",
+   "head": "FOUND FORMS",
+   "sub": "8 OBJECTS · 5 DEFINITIONS · 0 HAND-DRAWN CURVES",
+   "line": "Found Forms. The solver finds the shape. C M F finishes it.",
+   "cap": "Found Forms. The solver finds the shape. CMF finishes it."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "SOLVER FORMS END AS A SCREENSHOT.",
+   "hot_last": true,
+   "sub": "CAN A SHAPE NOBODY DREW END WITH A MATERIAL, A FINISH AND A WAY TO BE MADE?",
+   "line": "Solver forms usually end as a screenshot. Can a shape nobody drew end with a material, a finish and a way to be made?"
+  },
+  {
+   "label": "02 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "found-forms/img/pre_growth.webp",
+   "move": "in",
+   "head": "THE SOLVER FINDS THE SHAPE",
+   "sub": "KANGAROO · FIELDS · ANEMONE LOOPS",
+   "bullets": [
+    "Each solve stopped by eye",
+    "Then a CMF spec",
+    "And a route to make it"
+   ],
+   "line": "Kangaroo, fields and Anemone loops find the form. Each solve is stopped by eye, then given a material, a finish and a way to be made."
+  },
+  {
+   "label": "03 · SHELLS",
+   "theme": "light",
+   "layout": "right",
+   "img": "found-forms/img/pre_shells.webp",
+   "move": "in",
+   "head": "ONE MESH, THREE FINISHES",
+   "sub": "SLIP-CAST STONEWARE",
+   "bullets": [
+    "Raw mesh, Quad Remesh, Catmull-Clark",
+    "Matte glaze, high gloss, satin",
+    "Same form, three surface qualities"
+   ],
+   "line": "Three shells from one relaxed mesh: raw, remeshed and subdivided, slip cast in stoneware with three glazes."
+  },
+  {
+   "label": "04 · RIPPLE",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/fff/fr/x_*.png",
+   "head": "ONE DROP, THEN TWO",
+   "sub": "05 RIPPLE PLATE · THE PAGE'S RULE · RENDERED FOR THE FILM",
+   "line": "No physics, just a field: every point moves by a wave of its distance to a drop. Add a second drop, and the waves interfere.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.2
+  },
+  {
+   "label": "05 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "found-forms/img/pre_ripple.webp",
+   "move": "in",
+   "head": "A MILLED MOULD, THEN RESIN",
+   "sub": "TOLERANCES ARE TARGETS",
+   "bullets": [
+    "CNC-mill the mould with a ball-nose cutter",
+    "Pour translucent PU resin",
+    "Wave height ±0.3 mm, a target"
+   ],
+   "line": "The plate would be cast in translucent resin from a C N C milled mould, the wave height held to point three of a millimetre: a target.",
+   "cap": "The plate would be cast in translucent resin from a CNC-milled mould, the wave height held to ±0.3 mm: a target."
+  },
+  {
+   "label": "06 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "found-forms/img/pre_spheres.webp",
+   "move": "in",
+   "head": "TWELVE MATERIALS",
+   "sub": "EVERY OBJECT HAS A FINISH AND A PROCESS",
+   "bullets": [
+    "Cast acrylic, anodised aluminium",
+    "Stoneware, glass beads, brass rods",
+    "Tigre orange on an edge or a lip"
+   ],
+   "line": "Twelve materials across eight objects, from glass beads to brass rods, each with a finish and a way to be made."
+  },
+  {
+   "label": "07 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "type",
+   "head": "NOTHING MADE YET.",
+   "hot_last": true,
+   "sub": "GRASSHOPPER FILES, RHINO GEOMETRY AND RENDERS · TOLERANCES ARE TARGETS",
+   "line": "Not proven yet: nothing here has been made. First test: mill a hundred millimetre patch and check the wave troughs for facets."
+  },
+  {
+   "label": "08 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "FOUND FORMS",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Found Forms. Shapes found by a solver, not made yet."
+  }
+ ]
+}

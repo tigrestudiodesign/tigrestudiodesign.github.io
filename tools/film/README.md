@@ -144,3 +144,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   is exec'd (SHOT=hero, no render); its three studio lights are re-placed outside the 16:9 swing (with `visible_camera = False` the key softbox still blocked
   the view when it sat between camera and lamp), the cove is widened 6x in x. 48 frames, 10 spp: ~25 s a frame. Poster at 0.97 (lit).
   The page already had `img/film.*` (the silent loop in its tl-film meta): the meta is gone, the loop sits in a fold-out, the narrated film is `img/film_story.*`.
+- `ff_ripple_film.py`: FOUND FORMS, 05 RIPPLE PLATE built in Blender from the page's own ripple rule (`found-forms/live.js`, the field the live demo runs:
+  cosine of distance faded by 1 - d/1.45), morphing from ONE DROP to TWO DROPS while it turns; resin material, studio cove. ~45 s a frame (transmission).
+  The page's main renders are Vizcom passes: films use only the Rhino viewport captures (`pre_*`) and new Blender shots. Files `img/film_story.*`.
+  Known weak spot: the rule ripples right out to the rim, so the plate reads as a soft sheet; a flat rim band would make it read as a moulded plate.
