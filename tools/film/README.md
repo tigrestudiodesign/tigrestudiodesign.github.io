@@ -161,3 +161,9 @@ Keep the mp4 under 12 MB (CRF 21-24).
   curve object; rounds appear cuff to cuff in white yarn, then the page's strain ramp (knRamp) fades in. `DIST=46 KEY=.45 SHY=-.01`, 48 frames, 10 spp: ~33 s a frame.
   The page's strain node renders (`kn__n_strain_*`) are RGBA with junk in the transparent pixels: flatten them on ink before using them in a film.
   The page lives in full/index.html: files `img/kn__film.*`, block reuses `.bc-film` and the global `bcFilm()`. Never use the Up Close Vizcom passes (kn__05/07/08/09).
+- `sy5000_explode.py`: TIGRE SY-5000 HW-01, the 84 CAD parts from the 3D Builds design 'SY-5000 synth hardware' (artifact 20101b4d; the CLI now asks
+  for the v3 kernel pieces: `--built built.json --fine`). built.json -> one STL per part file + placement.json (offset_mm) for `tools/sy5000_cad_render.py`:
+  bodies with the same shape but a different part file (key / key_c) must keep their own STL, or the C keys take the paper material. The head of
+  sy5000_cad_render.py is exec'd with SHOT=exploded (its exploded light set throughout); the stack starts assembled and sitting on the cove, rises to the
+  page's exploded-view lifts while the camera eases from the hero 3/4 to the exploded view (lens 40, shift_x -0.07 to -0.12, shift_y 0.05 to 0.085 keep it
+  right of and below the head_top headline). 48 frames, 10 spp: ~18 s a frame. SY-5000 lives in full/index.html: files `img/sy__film.*`, `.bc-film` + `bcFilm()`.
