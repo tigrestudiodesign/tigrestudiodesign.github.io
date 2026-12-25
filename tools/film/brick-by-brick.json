@@ -1,0 +1,112 @@
+{
+ "project": "brick-by-brick",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN CONCEPT · RENDERED FROM THE CAD PART · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · JELLY BRICK",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "BRICK BY BRICK · FROM COURSE TO PRODUCT",
+   "head": "JELLY BRICK",
+   "sub": "6 SIZES · 1 RULE · P = 32 MM",
+   "line": "The Jelly Brick: from a Grasshopper course to a product."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A SOFT BRICK FOR THE DESK.",
+   "hot_last": true,
+   "sub": "FOR GRASSHOPPER LEARNERS AND STUDIO DESKS",
+   "line": "For Grasshopper learners and studio desks: a soft brick to hold while you read a definition."
+  },
+  {
+   "label": "02 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "brick/img/jb-family.webp",
+   "move": "in",
+   "head": "ONE RULE, SIX SIZES",
+   "sub": "PITCH P = 32 MM · A BASE PLATE TOO",
+   "bullets": [
+    "Length = n × P − 0.4",
+    "Body 24 mm, a nub adds 4.8 mm",
+    "3.2 mm wall, open underneath"
+   ],
+   "line": "The course only draws its bricks, so its drawing rule became six moulded bricks and a base plate, every size set by one rule."
+  },
+  {
+   "label": "03 · THE CLICK",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/jbf/fr/x_*.png",
+   "head": "SQUARE IN SQUARE",
+   "sub": "TWO 2 × 2 BRICKS · RENDERED FOR THE FILM",
+   "line": "The clutch is my own: square nubs press into square sockets, and the soft rubber grips by squeeze.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.2
+  },
+  {
+   "label": "04 · THE CLUTCH",
+   "theme": "light",
+   "layout": "right",
+   "img": "brick/img/jb-section.webp",
+   "move": "in",
+   "head": "THE CLUTCH, CUT",
+   "sub": "HALF-SECTION THROUGH TWO SEATED BRICKS",
+   "bullets": [
+    "Nub 16 mm, 3° draft",
+    "Socket 15.6 mm inside",
+    "0.2 mm of squeeze a side"
+   ],
+   "line": "Cut through two bricks: a sixteen millimetre nub in a fifteen point six socket, point two of squeeze a side.",
+   "cap": "Cut through two bricks: a 16 mm nub in a 15.6 mm socket, 0.2 mm of squeeze a side."
+  },
+  {
+   "label": "05 · MAKE",
+   "theme": "dark",
+   "layout": "type",
+   "head": "ONE SHOT OF SILICONE.",
+   "hot_last": true,
+   "sub": "LSR INJECTION MOULDING · SHORE 50A · STRAIGHT PULL · NO INSERTS",
+   "line": "Each brick is one shot of translucent liquid silicone: straight pull, no inserts, so nothing can come loose."
+  },
+  {
+   "label": "06 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "brick/img/jb-hero.webp",
+   "move": "in",
+   "head": "COLOUR = JOB",
+   "sub": "ONE GLOSS SKIN · ONE MATTE GREY PLATE",
+   "bullets": [
+    "Each size takes its course colour",
+    "Size backs colour up for colour-blind eyes",
+    "Only the base plate is grey and matte"
+   ],
+   "line": "Each size takes the colour its job has in the course, and size backs it up for colour-blind eyes."
+  },
+  {
+   "label": "07 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "type",
+   "head": "NOTHING MOULDED YET.",
+   "hot_last": true,
+   "sub": "NO SAMPLES · NO GRIP TEST · NO TOOL QUOTE · TARGETS AND ESTIMATES",
+   "line": "Not proven yet: no samples, no grip test and no tool quote. First test: the pull-apart force of one nub."
+  },
+  {
+   "label": "08 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "JELLY BRICK",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "The Jelly Brick. A design concept, not moulded yet."
+  }
+ ]
+}

@@ -163,6 +163,7 @@ function home(){
   <a class="jbh" href="#product"><img src="${ROOT}img/jb-hero.webp" width="1600" height="1000" alt="${lang==='es'?'La pieza de gomita: seis tamaños de silicona translúcida sobre su placa base, tetones cuadrados. Render de los sólidos CAD.':'The jelly brick: six translucent silicone sizes on their base plate, square nubs. Rendered from the CAD solids.'}" fetchpriority="high" decoding="async"><span class="mono">${lang==='es'?'FIG JB-01 · LA PIEZA DE GOMITA · CONCEPTO CAD →':'FIG JB-01 · THE JELLY BRICK · CAD CONCEPT →'}</span></a>
   <button class="chip reset" id="reset">↺ ${esc(u.reset)}</button></section>
  ${caseRow()}
+ ${filmSec()}
  ${prodSec()}
  <section class="ribbon" aria-hidden="true"><div class="rows">${rows}</div></section>
  <section class="dither"><canvas id="dz"></canvas><div class="in"><h2>${(lang==='es'?['UNA REGLA.','MIL MODELOS.']:['ONE RULE.','ENDLESS BUILDS.']).map(t=>`<span>${t}</span>`).join('<br>')}</h2><p>${esc(u.manifesto)}</p></div></section>
@@ -172,6 +173,18 @@ function home(){
 }
 
 /* ---------- the case in 60 seconds ---------- */
+/* ---------- the narrated film (home, under the case row) ---------- */
+function filmSec(){const es=lang==='es';
+ return `<style>${FILMCSS}</style><section class="tfilm" id="film" aria-labelledby="tfilm-h"><div class="tfw">
+ <div class="tfk mono"><span><b id="tfilm-h">THE FILM</b> · JELLY BRICK IN 63 SECONDS</span><span>NARRATED FILM · SYNTHETIC VOICE · RENDERED FROM THE MODEL</span></div>
+ <figure data-tl-off><video playsinline preload="none" poster="${ROOT}img/film.webp" width="1280" height="720" aria-label="JELLY BRICK, a 63-second narrated film: a soft brick for Grasshopper learners, one rule for six sizes, two bricks clicking together, the clutch cut in half, one shot of silicone, colour by job and what is not proven yet">
+  <source src="${ROOT}img/film.mp4" type="video/mp4"><track kind="captions" src="${ROOT}img/film.vtt" srclang="en" label="English" default></video><button type="button" class="tfplay" aria-label="Play the 63-second JELLY BRICK film with sound"><i aria-hidden="true"></i>PLAY FILM · 1:03</button></figure>
+ <p class="tfn mono">${es?'Narración en inglés con subtítulos · ':''}Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · every other picture is a render from this page; the shot of two 2 × 2 jelly bricks clicking together was rendered for this film in Blender Cycles from the bricks the clutch section is built from (the CAD part's numbers), with the section render's materials and light.</p>
+</div></section>`}
+function filmWire(){const f=document.querySelector('.tfilm figure');if(!f)return;const v=f.querySelector('video'),b=f.querySelector('.tfplay');
+ b.addEventListener('click',()=>{v.controls=true;v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+ v.addEventListener('play',()=>{b.hidden=true;v.controls=true});v.addEventListener('ended',()=>{b.hidden=false})}
+const FILMCSS=`.tfilm{background:var(--ground);color:var(--ink);padding:clamp(22px,4vw,56px) clamp(16px,5vw,72px);border-bottom:1px solid var(--line)}.tfilm .tfw{max-width:1280px;margin:0 auto}.tfilm .tfk{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}.tfilm .tfk b{color:var(--hot-ink)}.tfilm figure{position:relative;margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}.tfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9}.tfilm .tfn{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0;max-width:90ch}.tfilm .mono{font-family:"JetBrains Mono",ui-monospace,monospace}.tfilm .tfplay{position:absolute;left:clamp(10px,2.5vw,32px);bottom:clamp(10px,2.5vw,32px);display:flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;border:0;border-radius:999px;background:#FF5A1F;color:#0B0B0C;font:700 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}.tfilm .tfplay:hover,.tfilm .tfplay:focus-visible{background:#F2EEE6;outline:2px solid #FF5A1F;outline-offset:3px}.tfilm .tfplay i{display:block;width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}.tfilm .tfplay[hidden]{display:none}.tfilm video::cue{font-size:clamp(15px,2vw,26px);line-height:1.3}@media(max-width:600px){.tfilm .tfplay{gap:8px;padding:10px 14px 10px 10px;font-size:11px;letter-spacing:.08em}.tfilm .tfplay i{border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}`;
 function caseRow(){const es=lang==='es';
  const c=es?[['QUIÉN','DISEÑADORES GRÁFICOS','Gente que abre Grasshopper por primera vez y ve cajas grises, puertos y ninguna pista.'],['PROBLEMA','EL PRIMER DÍA ASUSTA','Entradas, salidas y árboles de datos llegan juntos, en un idioma de ingeniería.'],['DECISIÓN','CAMBIAR CAJAS POR PIEZAS','Cada componente va junto a la pieza que funciona igual. El curso también se arma con las manos: un ladrillo propio, con su ajuste, color y proceso.'],['RESULTADO','2 VOLÚMENES, 2 IDIOMAS','Gratis y sin registro. El ladrillo es un concepto en CAD: todavía no se ha moldeado.']]
  :[['WHO','GRAPHIC DESIGNERS','People who open Grasshopper for the first time and see grey boxes, ports and no clue where to start.'],['PROBLEM','DAY ONE IS SCARY','Inputs, outputs and data trees all arrive at once, in engineering language.'],['DECISION','SWAP BOXES FOR BRICKS','Each component sits beside the brick that works the same way. The idea gets an object too: my own brick, with its fit, colour and process.'],['RESULT','2 VOLUMES, 2 LANGUAGES','Free, no sign-up. The brick is a CAD concept: it has not been moulded yet.']];
@@ -569,7 +582,7 @@ function mount(){
  document.title=PAGE==='home'?`${U().series} · Tigre Studio`:`VOL. ${D.vols.find(v=>v.slug===PAGE.replace('v','vol-')).n} · ${L(D.vols.find(v=>v.slug===PAGE.replace('v','vol-')).t)} · ${U().series}`;
  $('#lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('bb-lang',lang)}catch(e){}const y=scrollY;mount();scrollTo(0,y)};
  $('#theme').onclick=()=>{setTheme(curTheme()==='dark'?'light':'dark');if(PAGE==='home'){}};
- if(PAGE==='home'){playground();dither();tickets();if(matchMedia('(min-width:901px)').matches)$$('[data-dopen]').forEach(d=>d.open=true)}
+ if(PAGE==='home'){playground();dither();tickets();filmWire();if(matchMedia('(min-width:901px)').matches)$$('[data-dopen]').forEach(d=>d.open=true)}
  if(PAGE==='v01'){['fr','fh'].forEach(i=>$('#'+i).addEventListener('input',drawV01));drawV01()}
  if(PAGE==='v02'){drawMatch();drawTrays();
   $$('#mm button').forEach(b=>b.onclick=()=>{if(b.dataset.m!=null){mMode=+b.dataset.m;$$('#mm [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{mFull=b.dataset.b==='1';$$('#mm [data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b))}drawMatch()});

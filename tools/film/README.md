@@ -131,3 +131,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   `tools/wired_cad_render.py`, whose head is exec'd). The six cords and their plugs hang 75 mm up and drop one wire at a time into their sockets while the
   camera swings from a high front view to a low 3/4. 48 frames, 10 spp: ~30 s a frame. Poster at 0.97 (all six wired). Captions: cues longer than
   ~84 characters are split in time and wrapped to 44 characters so nothing clips at 390.
+- `jb_click_film.py`: BRICK BY BRICK (route brick/), the JELLY BRICK: two whole 2 x 2 bricks built by the page's own `tools/jellybrick_section.py`
+  (CAD part numbers; its brick(), materials, cove and lights are exec'd), the orange one seating onto the cyan one at the script's SEAT while the camera swings 22°.
+  Subsurface jelly: ~49 s a frame at 12 spp, 48 frames. The page is built by brick/brick.js templates, so the film block is `filmSec()` (after the case row)
+  and its player is wired by `filmWire()` in mount(); files are brick/img/film.*.
