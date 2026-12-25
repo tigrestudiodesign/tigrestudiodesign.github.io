@@ -99,3 +99,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   with the hero script `tools/ss01_drape_render.py` (floor scaled x40 for the 16:9 lens; `LENS=30 LOOKZ=.8`): ~20 s a frame. It is a new run, so the
   final drape differs a little from the hero picture: say so in the note. The page's transparent step renders were flattened onto ink/paper first
   (`/tmp/ssimg/*.png`), because the film loader drops alpha. Soft Systems is dark by default: the FILM block's CSS is flipped (light via data-theme=light).
+- `brosrob_orbit.py`: BROSROB, the Chapter 02 robot from `BrosRob_V2.3dm` (Drive, 'BrosRob - Soft-Shell Home Humanoid', 5.7 MB; 251 named meshes) dressed
+  in the PERFORMANCE KNIT story of Henry's `cmf_stories.json` (`BrosRob_CMF_pipeline.zip`, same folder; zones by object name as in his apply_cmf.py,
+  face plate as black glass). Camera orbit from the front-left 3/4 to the front, `cam.shift_x=-0.2` keeps the robot right of the head_top headline.
+  `FAZ=-130 FARC=45 FN=48 FR=3.7 FSY=0.07 FSX=-0.2 FEL=7 FSPP=10`: ~22 s a frame. Composite with `irbis_comp.py`. The old silent loop (`img/film.*`,
+  formerly the tl-film meta) sits in a fold-out; the narrated film is `img/film_story.*`.

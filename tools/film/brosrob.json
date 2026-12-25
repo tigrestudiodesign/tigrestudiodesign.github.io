@@ -1,0 +1,156 @@
+{
+ "project": "brosrob",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN PROPOSAL · RENDERED FROM THE BROSROB RHINO MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · BROSROB",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "ROBOTICS CMF · SOFT GOODS · 2026",
+   "head": "BROSROB",
+   "sub": "1 RHINO MODEL · 15 ZONES · 3 WARDROBES",
+   "line": "Bros Rob. A soft-shell home helper, dressed three ways.",
+   "cap": "BROSROB. A soft-shell home helper, dressed three ways."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "HOME ROBOTS SHIP AS HARD WHITE PLASTIC.",
+   "hot_last": true,
+   "sub": "HOMES ARE MADE OF FABRIC, WOOD AND RUBBER BOOTS BY THE DOOR",
+   "line": "Home robots ship as hard white plastic. Homes are made of fabric, wood, and rubber boots by the door."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "light",
+   "layout": "right",
+   "img": "brosrob/img/knit_01_hero_3q.webp",
+   "move": "in",
+   "head": "ONE ROBOT, THREE HOMES",
+   "sub": "SAME CHASSIS · A DIFFERENT ROOM EACH TIME",
+   "bullets": [
+    "Gym, studio, a family that runs",
+    "Living room, bedroom, quiet homes",
+    "Garden, garage, workshop"
+   ],
+   "line": "One robot, three homes: a family that runs, a quiet living room, and a garden or workshop."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": [
+    "brosrob/img/knit_01_hero_3q.webp",
+    "brosrob/img/home_01_hero_3q.webp",
+    "brosrob/img/utility_01_hero_3q.webp"
+   ],
+   "head": "SAME MODEL, SAME CAMERAS",
+   "sub": "15 MATERIAL ZONES SWAPPED BY ONE SCRIPT",
+   "bullets": [
+    "Performance Knit: running-shoe build",
+    "Warm Home: bouclé, felt and cork",
+    "Utility Outdoor: 500D Cordura"
+   ],
+   "line": "Same Rhino model, same cameras. One script swaps fifteen material zones: running shoe, sofa, workwear.",
+   "cap": "Same Rhino model, same cameras. One script swaps 15 material zones: running shoe, sofa, workwear."
+  },
+  {
+   "label": "04 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": [
+    "brosrob/img/sw_knit_knit_3a3d42.webp",
+    "brosrob/img/sw_home_boucle_d9cdb8.webp",
+    "brosrob/img/sw_utility_cordura_6e7752.webp"
+   ],
+   "head": "THE CLOTH, UP CLOSE",
+   "sub": "10 SURFACE MAPS · GLOSS AS GU TARGETS",
+   "bullets": [
+    "Jacquard knit, graphite heather",
+    "Bouclé upholstery, oatmeal",
+    "500D Cordura nylon, olive"
+   ],
+   "line": "Every textile zone got a surface map made for this project, path-traced as a folded sample under a grazing light."
+  },
+  {
+   "label": "05 · CHAPTER 02",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/br/fr/orbit_*_c.png",
+   "head": "THEN IT STOOD UP",
+   "sub": "CHAPTER 02 · RENDERED FOR THE FILM FROM THE RHINO MODEL",
+   "line": "Then it stood up. Chapter two takes the same wardrobes onto legs, with articulated hands and treaded feet.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "brosrob/img/make_exploded.webp",
+   "move": "in",
+   "head": "NINE COVERS, ONE HARD CORE",
+   "sub": "PROCESSES FOR A 500-UNIT PILOT ARE ESTIMATES",
+   "bullets": [
+    "Torso knit to shape in one piece",
+    "Joint discs: TPU film on spacer",
+    "Feet built like a shoe sole"
+   ],
+   "line": "Nine soft panels over a hard core. Each one is a footwear or apparel part, with a process and a way to fix it on."
+  },
+  {
+   "label": "07 · DECISION",
+   "theme": "dark",
+   "layout": "type",
+   "head": "EVERY COVER COMES OFF. WASH IT OR SWAP IT.",
+   "hot_last": true,
+   "sub": "ZIPS, HOOK-AND-LOOP AND PRESS-FIT RINGS · ATTACHMENTS ARE PROPOSALS",
+   "line": "Every cover comes off, so it can be washed, or swapped for another story."
+  },
+  {
+   "label": "08 · PROCESS",
+   "theme": "dark",
+   "layout": "right",
+   "img": "brosrob/img/proc_soft.webp",
+   "move": "in",
+   "head": "FROM SHELL TO WARDROBE",
+   "sub": "RHINO PYTHON ASSIGNS · BLENDER CYCLES RENDERS",
+   "bullets": [
+    "A hard-shell humanoid first",
+    "Then soft covers and a camera face",
+    "Then a wheeled base, then dressed"
+   ],
+   "line": "It started as a hard-shell humanoid. It went soft, grew a camera face, rolled on wheels, and then got dressed."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "brosrob/img/knit_06_macro.webp",
+   "move": "in",
+   "head": "NOTHING SEWN OR TESTED YET",
+   "sub": "TEST FIRST: FLEX · HEAT · HOLD · WASH",
+   "bullets": [
+    "Knit bending over elbows and knees",
+    "Heat from the actuators under the covers",
+    "Zips and rings holding; shrink in the wash"
+   ],
+   "line": "Nothing here has been sewn or tested yet. First tests: flex, heat, hold, and wash."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "BROSROB",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Bros Rob. A design proposal from the Rhino model, not sewn yet.",
+   "cap": "BROSROB. A design proposal from the Rhino model, not sewn yet."
+  }
+ ]
+}
