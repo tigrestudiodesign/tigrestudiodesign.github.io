@@ -1,0 +1,129 @@
+{
+ "project": "node-kit",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN EXERCISE · RENDERED FROM THE PARAMETRIC MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · NODE KIT",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CLIP-ON MODULAR BIKE · DESIGN EXERCISE",
+   "head": "NODE KIT",
+   "sub": "5 FRAME STYLES · 1 CLIP · 4 ACCESSORIES",
+   "line": "Node Kit. A clip-on modular bike."
+  },
+  {
+   "label": "01 · IDEA",
+   "theme": "dark",
+   "layout": "type",
+   "head": "EVERY JOINT IS A CLIP POINT.",
+   "hot_last": true,
+   "sub": "BRING YOUR OWN BOTTLE, LUNCH BOX AND BASKET",
+   "line": "It takes Node Lab further: what if a bike's joints were also its handles? Every joint becomes a clip point."
+  },
+  {
+   "label": "02 · FRAMES",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-kit/img/r_side_frame.webp",
+   "move": "in",
+   "head": "ONLY JOINTS THAT PASSED",
+   "sub": "FIVE FRAME STYLES FROM NODE LAB",
+   "bullets": [
+    "Each style rebuilds the tubes and joints",
+    "Around the same geometry",
+    "Paint every part in the builder"
+   ],
+   "line": "Five frame styles, and only joints that passed Node Lab made the cut."
+  },
+  {
+   "label": "03 · CLICK ON",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/nkf/fr/x_*.png",
+   "head": "CLICK ON, CLICK OFF",
+   "sub": "FOUR ACCESSORIES, ONE CLIP · RENDERED FOR THE FILM",
+   "line": "Bottle, snack pod, basket and rack. Every accessory ends in the same clip shoe: slide, click, pin.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.2
+  },
+  {
+   "label": "04 · THE CLIP",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-kit/img/r_clip_clip.webp",
+   "move": "in",
+   "head": "ONE INTERFACE, NC-40",
+   "sub": "TWO LOCKS ON EVERY ACCESSORY",
+   "bullets": [
+    "40 mm stainless dovetail rail, brazed to the joint",
+    "2 mm TPU damper, glass-filled nylon shoe",
+    "Spring latch, then a 6 mm tethered pin"
+   ],
+   "line": "One interface for everything: a stainless dovetail rail, a soft damper, a nylon shoe, and two locks, so a pothole can never shake anything loose."
+  },
+  {
+   "label": "05 · LOADS",
+   "theme": "dark",
+   "layout": "type",
+   "head": "DOES IT HOLD?",
+   "hot_last": true,
+   "sub": "100 KG RIDER · 3 G POTHOLE · 18.5 KG CARRIED · FIRST-PASS BEAM MODEL",
+   "line": "A hundred kilo rider hits a pothole at three g with the full kit on: the worst tube uses thirty-seven percent, the worst clip six.",
+   "cap": "A 100 kg rider hits a pothole at 3 g with the full kit on: the worst tube uses 37%, the worst clip 6%."
+  },
+  {
+   "label": "06 · RIDES",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-kit/img/r_hero_market.webp",
+   "move": "in",
+   "head": "ONE FRAME, EVERY DAY",
+   "sub": "TAP A RIDE IN THE BUILDER",
+   "bullets": [
+    "School run",
+    "Weekend trail",
+    "Market day: 16 kg of groceries"
+   ],
+   "line": "One frame for every day: the school run, a weekend trail, or sixteen kilos of groceries on market day.",
+   "cap": "One frame for every day: the school run, a weekend trail, or 16 kg of groceries on market day."
+  },
+  {
+   "label": "07 · ELEMENTS",
+   "theme": "dark",
+   "layout": "right",
+   "img": "node-kit/img/r_way_night.webp",
+   "move": "in",
+   "head": "LIVES OUTSIDE",
+   "sub": "RAIN · SUN · MUD · SALT · COLD",
+   "bullets": [
+    "316 stainless rails and pins never rust",
+    "UV-stabilised nylon shoe with a drain slot",
+    "No mixed metals touch"
+   ],
+   "line": "It lives outside: stainless rails and pins, a U V stabilised shoe that drains, and no mixed metals touching.",
+   "cap": "It lives outside: stainless rails and pins, a UV-stabilised shoe that drains, and no mixed metals touching."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A DESIGN EXERCISE.",
+   "hot_last": true,
+   "sub": "HAND CALCS AND A BEAM MODEL · NOT A PRODUCT FOR SALE · NEXT: KARAMBA3D",
+   "line": "Not proven yet: hand calculations and a first-pass beam model only. Next, rebuild it in Karamba with the Node Lab definition."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "NODE KIT",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Node Kit. A design exercise, not a product for sale."
+  }
+ ]
+}

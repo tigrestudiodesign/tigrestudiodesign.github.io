@@ -135,3 +135,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   (CAD part numbers; its brick(), materials, cove and lights are exec'd), the orange one seating onto the cyan one at the script's SEAT while the camera swings 22°.
   Subsurface jelly: ~49 s a frame at 12 spp, 48 frames. The page is built by brick/brick.js templates, so the film block is `filmSec()` (after the case row)
   and its player is wired by `filmWire()` in mount(); files are brick/img/film.*.
+- `nk_clip_film.py`: NODE KIT, the page's model `node-kit/data/nodekit.glb` set up by `tools/nodekit_way_render.py` (run up to its camera; 'Bone · Hot' on the dark
+  cyclorama, floor scaled x12), the four accessory groups (acc_bottle/pod/basket/rack) sliding onto their clips one after another while the camera eases in.
+  60 frames, 10 spp: ~13 s a frame. NODE KIT already has `img/film.*` (the tl-film loop), so the narrated film is `img/film_story.*`. Never use the page's
+  Vizcom studies (vz_*) in a film.
