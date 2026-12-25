@@ -1,0 +1,144 @@
+{
+ "project": "textile-park",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "COMPUTED IN GRASSHOPPER · RENDERED IN CYCLES · NOTHING BUILT · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · TEXTILE PARK",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "PLAY STRUCTURES · GRASSHOPPER · KANGAROO · KARAMBA3D",
+   "head": "TEXTILE PARK",
+   "sub": "10 BALLS · ONE 4 M FRAME · 182 GENOMES",
+   "line": "Textile Space Ball Park: ten play structures for kids, one steel frame."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "PLAY STRUCTURE MAKERS.",
+   "hot_last": true,
+   "sub": "MANY PLAY STRUCTURES, NO NEW STEEL FRAME EACH TIME",
+   "line": "For a park or playground maker who wants many play structures without designing a new steel frame each time."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "textile-park/img/park_ball.webp",
+   "move": "in",
+   "head": "THE TEXTILE CHANGES EVERYTHING",
+   "sub": "FOR CHILDREN IT CANNOT BE A GUESS",
+   "bullets": [
+    "Holes change how far a deck sags",
+    "and how much the cloth stretches",
+    "and what the steel has to carry"
+   ],
+   "line": "The holes change how far a deck sags and how much the cloth stretches. For children, that cannot be a guess."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "textile-park/img/park_day.webp",
+   "move": "in",
+   "head": "FIX THE FRAME, VARY THE CLOTH",
+   "sub": "SAME 4 M FRAME · SAME LOADS",
+   "bullets": [
+    "One steel frame under all ten balls",
+    "Only the holes and panels change",
+    "Each ball is one line of numbers"
+   ],
+   "line": "So the frame is fixed. Same four metre frame, same loads. Only the holes and the panels change.",
+   "cap": "So the frame is fixed. Same 4 m frame, same loads. Only the holes and the panels change."
+  },
+  {
+   "label": "04 · CHECKED",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/tpf/an08N.webp",
+   "move": "in",
+   "head": "EVERY NUMBER FROM THE MODEL",
+   "sub": "KANGAROO · KARAMBA3D · GALAPAGOS",
+   "bullets": [
+    "Kangaroo: sag and stretch",
+    "Karamba3D: forces in the steel",
+    "Galapagos: 182 genomes searched"
+   ],
+   "line": "Kangaroo checks sag and stretch. Karamba3D checks the steel. Galapagos searched one hundred and eighty-two genomes for the trampoline deck.",
+   "cap": "Kangaroo checks sag and stretch. Karamba3D checks the steel. Galapagos searched 182 genomes for the trampoline deck.",
+   "note": "capture of the page 05 Analyse viewer, ball 08, axial diagram"
+  },
+  {
+   "label": "05 · GOES TOGETHER",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/tpf/fr/x_*.png",
+   "head": "ONE AXIS",
+   "sub": "RENDERED FOR THE FILM FROM THE MODEL",
+   "line": "Ball zero eight goes together on one axis: the deck laces into the middle ring, the canopy onto the top ring.",
+   "cap": "Ball 08 goes together on one axis: the deck laces into the middle ring, the canopy onto the top ring.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.6
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "textile-park/img/exploded_08.webp",
+   "move": "in",
+   "head": "CUT, WELDED, LACED",
+   "sub": "TOLERANCES ARE TARGETS",
+   "bullets": [
+    "Holes laser-cut from the model outlines",
+    "40 tubes, 17 nodes welded in a jig",
+    "Panels laced to the frame"
+   ],
+   "line": "The holes are laser-cut from the model's outlines. The frame's forty tubes are welded in a jig, and each panel is laced on.",
+   "cap": "The holes are laser-cut from the model's outlines. The frame's 40 tubes are welded in a jig, and each panel is laced on."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": "textile-park/img/studio_07.webp",
+   "move": "in",
+   "head": "ONE WHITE FRAME, A COLOUR PER BALL",
+   "sub": "DESIGN TARGETS",
+   "bullets": [
+    "Frame: satin powder coat, 30-40 GU",
+    "Textile: matte PVC-coated polyester",
+    "Rubber ring repeats the ball colour"
+   ],
+   "line": "One white frame on every ball and one colour per ball, repeated on its rubber ring. The finishes are targets."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/tpf/sw08.webp",
+   "move": "in",
+   "head": "COMPUTED, NOT BUILT",
+   "sub": "NUMBERS FROM THE GRASSHOPPER MODEL",
+   "bullets": [
+    "No fabric sample, no cut prototype",
+    "No test with children",
+    "Materials and tolerances are targets"
+   ],
+   "line": "Not proven yet: no fabric sample, no prototype, no test with children. The materials are targets.",
+   "note": "capture of the page 02 Build swatch, ball 08 preset"
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "TEXTILE PARK",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Textile Space Ball Park. Computed and rendered, nothing built yet."
+  }
+ ]
+}

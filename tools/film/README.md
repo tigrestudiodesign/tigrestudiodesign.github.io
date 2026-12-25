@@ -148,3 +148,10 @@ Keep the mp4 under 12 MB (CRF 21-24).
   cosine of distance faded by 1 - d/1.45), morphing from ONE DROP to TWO DROPS while it turns; resin material, studio cove. ~45 s a frame (transmission).
   The page's main renders are Vizcom passes: films use only the Rhino viewport captures (`pre_*`) and new Blender shots. Files `img/film_story.*`.
   Known weak spot: the rule ripples right out to the rim, so the plate reads as a soft sheet; a flat rim band would make it read as a moulded plate.
+- `tp_assemble.py`: TEXTILE PARK, Space Ball 08 (lookout deck) going together: the head of `tools/textile_park_exploded.py` is exec'd with a shorter explode
+  (LIFT 1.0, deck -1.6, canopy +1.3) for the 16:9 frame, then run in reverse: the frame settles on the floor, the deck rises into the middle ring, the canopy
+  drops onto the top ring, while the camera eases in from high (9.8 m) so the canopy reads as a panel, not an edge. Lacing guides hidden, lights hidden from
+  camera, cove widened 3x in x. `park.json` = frame + balls from the page's #park-data. 48 frames, 10 spp: ~35 s a frame. Poster at 0.97 (assembled).
+  Scene 04 and 08 use captures of the page's own Analyse viewer (ball 08, axial) and Build swatch (ball 08 preset). The page's Analyse viewer labels
+  utilization in % (1.51 %, "far stronger than needed") while the case and make plan read 1.51 as over the limit: the film makes no steel-utilization claim.
+- `vtt_wrap.py`: splits make_film.py cues over 84 characters in time (sentence breaks first) and wraps them to two lines of 44 with `line:82%`.
