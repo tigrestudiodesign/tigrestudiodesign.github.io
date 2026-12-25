@@ -109,3 +109,7 @@ Keep the mp4 under 12 MB (CRF 21-24).
   the camera slides low from the support end to the flex end (62 mm, f/11, one long warm key strip, one cool strip behind). Light power is scaled by
   the sample size squared (the sample is 18 cm long). 48 frames, 10 spp: ~21 s a frame. The glb is not the exact mesh of the page's r07 renders, so the
   narration over it says only what the page says ("struts thin out from support to flex") and gives no strut count.
+- `tl01_perf_film.py`: TEXTURE LAB, recipe 01 CAMPO PERFORADO, the domed nappa seat panel from Henry's `TIGRE_LAB_01_CAMPO_PERFORADO.3dm` (Drive, 5.9 MB, read with
+  rhino3dm: one panel mesh with 657 holes, the backing, 94 stitch segments). Camera eases from a high 3/4 to a low raking view along the seam while the
+  key strip swings round. Light power scales with the panel size squared; the floor is 400x the panel so the horizon falls away. 48 frames, 10 spp: ~20 s a frame.
+  The poster is taken early in the scene (`poster_at` 0.08), where the high 3/4 shows the whole panel.

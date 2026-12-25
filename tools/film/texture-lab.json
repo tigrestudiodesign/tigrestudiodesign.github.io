@@ -1,0 +1,136 @@
+{
+ "project": "texture-lab",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL RECIPES · RENDERED FROM THE GRASSHOPPER DEFINITIONS · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · TEXTURE LAB",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "COMPUTATIONAL CMF · TEXTILES · TEXTURES",
+   "head": "TEXTURE LAB",
+   "sub": "8 RECIPES · 86 GRASSHOPPER STEPS · RENDERS AND FLAT FILES",
+   "line": "Texture Lab. Eight texture recipes for seats, door trims and shoes."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FOR COLOUR AND TRIM, CMF AND FOOTWEAR.",
+   "hot_last": true,
+   "sub": "DESIGNERS WHO NEED A TEXTURE ON A REAL PART",
+   "line": "It is for colour and trim, C M F and footwear designers who need a texture on a real part.",
+   "cap": "For colour and trim, CMF and footwear designers who need a texture on a real part."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A FLAT SWATCH IGNORES THE PART.",
+   "sub": "HOLES RUN INTO STITCH LINES · CELLS IGNORE THE FOOT · THE FILE GETS REDRAWN",
+   "line": "A flat swatch ignores the part: holes run into stitch lines, and the file gets redrawn for the laser or the knit machine.",
+   "hot_last": true
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "texture-lab/img/weave_hero_dark.webp",
+   "move": "in",
+   "head": "ONE CHAIN, TWO OUTPUTS",
+   "sub": "DRIVEN BY THE PART'S OWN INPUTS",
+   "bullets": [
+    "Stitch curves, a pressure map, loads, a CSV",
+    "A render on the curved part",
+    "A flat file from the same definition"
+   ],
+   "line": "So each texture is one Grasshopper chain, driven by the part itself. It exports the render and the flat file from the same definition."
+  },
+  {
+   "label": "04 · CAMPO PERFORADO",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/tlf/fr/x_*.png",
+   "head": "HOLES CLOSE AT THE STITCH",
+   "sub": "RECIPE 01 · RENDERED FOR THE FILM",
+   "line": "Recipe one: six hundred and fifty-seven holes on a hex grid. An image sets their size, and they close up near the two stitch lines.",
+   "cap": "Recipe 01: 657 holes on a hex grid. An image sets their size, and they close up near the two stitch lines.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.08,
+   "hold": 0.2
+  },
+  {
+   "label": "05 · FLAT FILE",
+   "theme": "light",
+   "layout": "right",
+   "img": "texture-lab/img/perf_flat_light.webp",
+   "move": "in",
+   "head": "THE SAME HOLES, FLAT",
+   "sub": "PERF_LASER.SVG · STRAIGHT TO THE LASER",
+   "bullets": [
+    "Hole Ø 0.7 to 3.5 mm",
+    "Hex pitch 5.2 mm",
+    "Nappa 1.4 mm"
+   ],
+   "line": "The same definition writes the flat laser file, with holes from point seven to three and a half millimetres.",
+   "cap": "The same definition writes the flat laser file, with holes from 0.7 to 3.5 mm."
+  },
+  {
+   "label": "06 · CELLS AND RIBS",
+   "theme": "dark",
+   "layout": "right",
+   "img": "texture-lab/img/voronoi_hero_dark.webp",
+   "move": "in",
+   "head": "TEXTURE THAT FOLLOWS THE PART",
+   "sub": "RECIPES 04 AND 06",
+   "bullets": [
+    "Cells firm up under pressure",
+    "Ribs follow load paths",
+    "Move a curve and the pattern updates"
+   ],
+   "line": "Other recipes do the same: cells firm up under pressure, ribs follow the load paths."
+  },
+  {
+   "label": "07 · DATA",
+   "theme": "dark",
+   "layout": "right",
+   "img": "texture-lab/img/data_hero_dark.webp",
+   "move": "in",
+   "head": "A LAP INTO A TEXTILE",
+   "sub": "RECIPE 08 · THE LAP DATA IS INVENTED",
+   "bullets": [
+    "240 samples into 61 wefts",
+    "A colour per weft",
+    "Ribs lift where the brakes go on"
+   ],
+   "line": "Recipe eight turns a lap into a textile: two hundred and forty samples into sixty-one wefts. The lap data is invented.",
+   "cap": "Recipe 08 turns a lap into a textile: 240 samples into 61 wefts. The lap data is invented."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "texture-lab/img/lattice_hero_dark.webp",
+   "move": "in",
+   "head": "NOTHING CUT OR KNITTED YET",
+   "sub": "TARGETS, NOT RESULTS",
+   "bullets": [
+    "Nothing lasered, knitted, printed or moulded",
+    "No gauge or tolerance measured",
+    "First test: a laser coupon"
+   ],
+   "line": "Not proven yet: nothing has been lasered, knitted, printed or moulded. First test: a laser coupon, the cheapest and fastest."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "TEXTURE LAB",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Texture Lab. Eight recipes, nothing made yet."
+  }
+ ]
+}
