@@ -1,0 +1,163 @@
+{
+ "project": "parametric-keypad",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "RHINO 9 · GRASSHOPPER 2 · CAD CONCEPT · NOTHING BUILT YET · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · PARAMETRIC KEYPAD",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "COMPUTATIONAL DESIGN · CAD · CMF",
+   "head": "PARAMETRIC KEYPAD",
+   "sub": "4 LAUNCHER KEYS · 1 KNOB · 65 CAD PARTS",
+   "line": "Parametric Keypad. A four-key desk pad with a generated case texture.",
+   "cap": "Parametric Keypad. A four-key desk pad with a generated case texture."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A DESK LAUNCHER PAD.",
+   "hot_last": true,
+   "sub": "FOR SOMEONE AT A COMPUTER",
+   "line": "For someone at a computer: four launcher keys, and one knob for volume, scroll and zoom.",
+   "cap": "For someone at a computer: four launcher keys (CTRL+ALT+1 to 4), and one knob for volume, scroll and zoom."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kp__edges.webp",
+   "move": "in",
+   "head": "TEXTURE THAT CAN CHANGE LATE",
+   "sub": "WITHOUT REBUILDING A SINGLE PART",
+   "bullets": [
+    "No part rebuilt for a new texture",
+    "Key pockets, knob and USB-C stay clean",
+    "Grooves wrap every edge"
+   ],
+   "line": "The texture had to change late, without rebuilding a part, and keep the pockets and port clean."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/kp__gh.webp",
+   "move": "in",
+   "head": "GROW IT FROM FIVE SLIDERS",
+   "sub": "GRASSHOPPER 2 · ONE SOLID BOOLEAN",
+   "bullets": [
+    "About 100 to 120 Voronoi cells",
+    "Cut as grooves into the Rhino solid",
+    "About 15 s per slider change"
+   ],
+   "line": "So five Grasshopper sliders grow about a hundred Voronoi cells, cut as grooves into the Rhino solid.",
+   "cap": "So five Grasshopper 2 sliders grow about 100 Voronoi cells, cut as grooves into the Rhino solid."
+  },
+  {
+   "label": "04 · CAD",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/claude-0/-home-claude-tigrestudiodesign-github-io/21796734-fbeb-5416-90e7-5482a83058eb/scratchpad/kp/frm/x_*.png",
+   "head": "65 PARTS, ONE AXIS",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD PARTS",
+   "line": "Sixty-five C A D parts on one axis, from the feet up to the knob.",
+   "cap": "65 CAD parts on one axis, from the feet up to the knob.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.6,
+   "move": "none"
+  },
+  {
+   "label": "05 · THE FIX",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/kp__form_section2.webp",
+   "move": "in",
+   "head": "THE KEYS COULD NOT MOVE",
+   "sub": "SECTION THROUGH KEYS 03, 04 AND POWER",
+   "bullets": [
+    "First model: 0.5 mm under the keys",
+    "A switch needs 4 mm",
+    "Pocket floor went 3.8 mm deeper"
+   ],
+   "line": "The first model left half a millimetre under the keys. A switch needs four, so the pockets went deeper.",
+   "cap": "The first model left 0.5 mm under the keys. A switch needs 4 mm, so the pockets went 3.8 mm deeper."
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/kp__form_under.webp",
+   "move": "in",
+   "head": "HOW IT WOULD BE MADE",
+   "sub": "PROCESSES ARE ESTIMATES, NOT QUOTES",
+   "bullets": [
+    "500 units: CNC case, printed keys",
+    "20,000: die-cast case, moulded keys",
+    "Four screws hide under the feet"
+   ],
+   "line": "At five hundred units: a machined case and printed keys. At twenty thousand: die-cast and moulded.",
+   "cap": "At 500 units: a machined case and printed keys. At 20,000: die-cast and moulded."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/kp__cad_hero2.webp",
+   "move": "in",
+   "head": "ONE HOT ACCENT",
+   "sub": "SIGNAL COLORWAY · GLOSS VALUES ARE TARGETS",
+   "bullets": [
+    "Warm white powder coat, 8 GU",
+    "PBT keys 15 GU, knob 35 GU",
+    "Glacier, Graphite and Sand too"
+   ],
+   "line": "One hot accent, the orange power key, on a matte warm white case with a black knurled knob.",
+   "cap": "One hot accent, the orange power key, on a matte warm white case with a black knurled knob."
+  },
+  {
+   "label": "08 · BEHAVIOUR",
+   "theme": "light",
+   "layout": "right",
+   "img": "img/kp__el-states.webp",
+   "move": "in",
+   "head": "BEHAVIOUR, SIMULATED",
+   "sub": "TINKERCAD CIRCUITS · ARDUINO UNO STAND-IN",
+   "bullets": [
+    "Sleep, wake and launch",
+    "Three knob modes",
+    "A standard keyboard, no driver"
+   ],
+   "line": "The behaviour already runs in Tinkercad: sleep, wake, launch and three knob modes."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kp__night.webp",
+   "move": "in",
+   "head": "A DIGITAL STUDY",
+   "sub": "NOTHING BUILT YET · KICAD IS NEXT",
+   "bullets": [
+    "No fit or switch-feel samples",
+    "No finish samples",
+    "No real USB board yet"
+   ],
+   "line": "Not proven yet: nothing is built. No samples, and no real U S B board.",
+   "cap": "Not proven yet: nothing is built. No samples, and no real USB board."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "PARAMETRIC KEYPAD",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Parametric Keypad. A digital study, nothing built yet.",
+   "cap": "Parametric Keypad. A digital study, nothing built yet."
+  }
+ ]
+}

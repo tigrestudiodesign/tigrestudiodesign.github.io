@@ -1,0 +1,76 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.244 line:82%
+Parametric Keypad. A four-key desk pad with
+a generated case texture.
+
+2
+00:00:06.844 --> 00:00:08.059 line:82%
+For someone at a computer:
+
+3
+00:00:08.059 --> 00:00:11.751 line:82%
+four launcher keys (CTRL+ALT+1 to 4), and
+one knob for volume, scroll and zoom.
+
+4
+00:00:13.351 --> 00:00:16.378 line:82%
+The texture had to change late, without
+rebuilding a part,
+
+5
+00:00:16.378 --> 00:00:18.257 line:82%
+and keep the pockets and port clean.
+
+6
+00:00:19.857 --> 00:00:23.593 line:82%
+So five Grasshopper 2 sliders grow about 100
+Voronoi cells,
+
+7
+00:00:23.593 --> 00:00:25.873 line:82%
+cut as grooves into the Rhino solid.
+
+8
+00:00:27.473 --> 00:00:31.548 line:82%
+65 CAD parts on one axis, from the feet up
+to the knob.
+
+9
+00:00:33.748 --> 00:00:36.303 line:82%
+The first model left 0.5 mm under the keys.
+
+10
+00:00:36.303 --> 00:00:39.572 line:82%
+A switch needs 4 mm, so the pockets
+went 3.8 mm deeper.
+
+11
+00:00:41.172 --> 00:00:47.209 line:82%
+At 500 units: a machined case and printed
+keys. At 20,000: die-cast and moulded.
+
+12
+00:00:48.809 --> 00:00:50.905 line:82%
+One hot accent, the orange power key,
+
+13
+00:00:50.905 --> 00:00:53.908 line:82%
+on a matte warm white case with a black
+knurled knob.
+
+14
+00:00:55.508 --> 00:01:00.223 line:82%
+The behaviour already runs in Tinkercad:
+sleep, wake, launch and three knob modes.
+
+15
+00:01:01.823 --> 00:01:06.452 line:82%
+Not proven yet: nothing is built. No
+samples, and no real USB board.
+
+16
+00:01:08.052 --> 00:01:11.657 line:82%
+Parametric Keypad. A digital study, nothing
+built yet.

@@ -173,3 +173,10 @@ Keep the mp4 under 12 MB (CRF 21-24).
   print art (`bag_ink.png`, `seal.png`, `cup_wrap.png`) was cut from the page's `img/ar__still_art.webp` sheet (bag panel 122,192-718,1307 to
   1500 x 2800 with blue -> ink mask; seal centre 1099,450 r 262; wrap 841,801-2139,1211 to 4096 x 1300). `shift_x -0.14, shift_y 0.08` keep the
   products clear of the head_top headline at every frame. 48 frames, 10 spp: ~50 s a frame. Files `img/ar__film.*`, block reuses `.bc-film` and `bcFilm()`.
+- `kp_assemble.py`: PARAMETRIC KEYPAD (full/#parametric-keypad), the 65 CAD parts from the 3D Builds design 'Teclado paramétrico' (artifact 382d8949; old kernel
+  pieces + scripts.txt + solver piece-1..2 needed: `--built built.json --fine`, then `tools/film/kp_built_parts.py built.json CAD_DIR` writes parts.json with
+  origins and copy-indexed names). The head of `tools/kp_hero_light.py` is exec'd (hero materials, cove and product lights); the parts settle down the page's
+  exploded-view axis onto the feet (lifts offset so the feet stay on the floor, x0.5, upper layers land last) while the camera eases from a high wide view
+  to a low front-left 3/4. `FX=.5 SY0=.11 SY1=.10 SX0=-.09 SX1=-.06`, 48 frames, 10 spp: ~26 s a frame. Poster at 0.97 (assembled). Files `img/kp__film.*`.
+  On this film the PLAY pill sits bottom-right at desktop (`.kpf`): the site-wide bottom-left pill covered it at 1440. `make_film.py` now shrinks long
+  title/end heads to fit 1280 px ('PARAMETRIC KEYPAD' ran off the frame at 132 px).

@@ -213,12 +213,16 @@ def frame(n):
     if lay == 'title':
         spectrum(im, H // 2 + 120)
         td.text((40, 230), sc.get('kicker', ''), font=F(MONO, 16), fill=col(HOT))
-        td.text((36, 262), sc['head'], font=F(HEAD, 132), fill=col(fg))
+        hs = 132
+        while hs > 72 and td.textlength(sc['head'], font=F(HEAD, hs)) > W - 80: hs -= 4   # long names shrink to fit the 1280 frame
+        td.text((36, 262 + (132 - hs) * .6), sc['head'], font=F(HEAD, hs), fill=col(fg))
         if sc.get('sub'):
             td.text((40, 420), sc['sub'], font=F(MONOB, 18), fill=col(dim))
     elif lay == 'end':
         spectrum(im, H - 80)
-        hw = td.textlength(sc['head'], font=F(HEAD, 120)); td.text(((W - hw) / 2, 250), sc['head'], font=F(HEAD, 120), fill=col(fg))
+        hs = 120
+        while hs > 72 and td.textlength(sc['head'], font=F(HEAD, hs)) > W - 120: hs -= 4
+        hw = td.textlength(sc['head'], font=F(HEAD, hs)); td.text(((W - hw) / 2, 250 + (120 - hs) * .6), sc['head'], font=F(HEAD, hs), fill=col(fg))
         sw = td.textlength(sc.get('sub', ''), font=F(MONOB, 16)); td.text(((W - sw) / 2, 400), sc.get('sub', ''), font=F(MONOB, 16), fill=col(dim))
     elif lay == 'type':
         lines = wrap(td, sc['head'], F(HEAD, 76), W - 200); y0 = H / 2 - len(lines) * 42
