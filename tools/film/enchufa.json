@@ -1,0 +1,130 @@
+{
+ "project": "enchufa",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN EXERCISE · RENDERED FROM THE ENCHUFA CAD MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · ENCHUFA",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "TABLE GAME · PRODUCT DESIGN · CAMPAIGN",
+   "head": "PLUG IN A SHAPE",
+   "sub": "ENCHUFA · 24 TILES · 18 CORDS · 24 CARDS",
+   "line": "Enchufa. Spanish for plug it in. A table game about building shapes, with wooden tiles and cords.",
+   "cap": "ENCHUFA. Spanish for plug it in. A table game about building shapes, with wooden tiles and cords."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A WALL OF ICONS.",
+   "hot_last": true,
+   "sub": "WHEN A WIRE TURNS RED, NOBODY TELLS YOU WHY",
+   "line": "Visual programming opens on a wall of icons. When a wire turns red, nobody tells you why."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "light",
+   "layout": "full",
+   "img": "/tmp/enf/table_web.png",
+   "move": "none",
+   "head": "HANDS, NOT A MANUAL",
+   "sub": "THE TWISTED TOWER CARD, WIRED UP · RENDERED FROM THE CAD MODEL",
+   "line": "It's for design students and curious people from fourteen up, who learn better with their hands than with a manual.",
+   "cap": "For design students and curious people from 14 up, who learn better with their hands than with a manual.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.9
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "type",
+   "head": "60 TILES BECAME 24.",
+   "hot_last": true,
+   "sub": "CUT EVERYTHING THAT DIDN'T SURVIVE THE LAUNCH QUESTION",
+   "line": "The first version couldn't be sold. Sixty tiles became twenty-four, and all twelve challenges still work.",
+   "cap": "The first version couldn't be sold. 60 tiles became 24, and all 12 challenges still work."
+  },
+  {
+   "label": "04 · THE WHEEL",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/enf/frs/x_*.png",
+   "head": "THE PLYWOOD WHEEL",
+   "sub": "RENDERED FOR THE FILM FROM THE CAD MODEL",
+   "line": "The dial became a wheel, cut from the same plywood. Its edge sticks out three millimetres for your thumb.",
+   "cap": "The dial became a wheel, cut from the same plywood. Its edge sticks out 3 mm for your thumb.",
+   "head_top": true,
+   "hold": 0.3
+  },
+  {
+   "label": "05 · THE SOCKET",
+   "theme": "light",
+   "layout": "right",
+   "img": "enchufa/img/stack.webp",
+   "move": "in",
+   "head": "THE SOCKET BECAME A HOLE",
+   "sub": "THE TOP OF EVERY PLUG HAS THE SAME HOLE, SO PLUGS STACK",
+   "bullets": [
+    "A hole through the top two layers",
+    "A soft plug grips it",
+    "No magnets, no metal"
+   ],
+   "line": "The socket became a hole, and a soft plug grips it. No magnets, no metal."
+  },
+  {
+   "label": "06 · KIT",
+   "theme": "light",
+   "layout": "full",
+   "img": "enchufa/img/kit.webp",
+   "move": "in",
+   "head": "EVERYTHING FITS",
+   "sub": "ONE TRAY · THE BOX GOT 57% SMALLER",
+   "line": "All twenty-four tiles, eighteen cords and twenty-four cards fit in one tray.",
+   "cap": "All 24 tiles, 18 cords and 24 cards fit in one tray.",
+   "head_top": true
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "light",
+   "layout": "right",
+   "img": "enchufa/img/macro.webp",
+   "move": "in",
+   "head": "THE EDGE IS THE DECORATION",
+   "sub": "BIRCH PLYWOOD · PRINTED INK · SOFT CORDS",
+   "bullets": [
+    "Birch plywood, three 3 mm layers",
+    "Printed ink",
+    "Soft cords moulded in one shot"
+   ],
+   "line": "Birch plywood, printed ink, and soft cords moulded in one shot. The plywood edge is the only decoration."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "enchufa/img/slider.webp",
+   "move": "in",
+   "head": "NOT PLAYED YET",
+   "sub": "DIGITAL PROTOTYPE · NEVER LAUNCHED",
+   "bullets": [
+    "Nobody has played it yet",
+    "Do soft plugs still grip after hundreds of uses?",
+    "Next: ten games with a printed paper kit"
+   ],
+   "line": "Nobody has played it yet. Next: ten games with a printed paper kit."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "ENCHUFA",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Enchufa. A design exercise, not built or played yet.",
+   "cap": "ENCHUFA. A design exercise, not built or played yet."
+  }
+ ]
+}

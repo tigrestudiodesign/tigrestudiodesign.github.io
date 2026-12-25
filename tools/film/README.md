@@ -88,3 +88,9 @@ Keep the mp4 under 12 MB (CRF 21-24).
   `LZ=1.8 FLENS=54 FN=48`: ~25 s a frame at 10 spp on 2 CPUs. Poster at 0.97. make_film.py writes one-line cues: wrap them to ~40 characters and add
   `line:82%` before copying film.vtt. Seeking in a local check needs a server that answers Range requests (python's http.server does not).
   The FILM section sits directly under the hero (before the facts strip): a checker rejected it below the WHO/PROBLEM block.
+- `enchufa_slider.py`: ENCHUFA, the slider tile going together (three birch layers, dowel pin, number wheel) from the 3D Builds design 'ENCHUFA game kit'
+  (artifact 4d8debfe; old v2 kernel pieces needed: `--built built.json --fine`). The head of `tools/enchufa_render.py` is exec'd with SHOT=slider; only the
+  explode distance (1.25 x the page's offsets down to 0), the wheel angle and the camera move, ending on the wheel side so the 3 mm knurl shows. 48 frames,
+  10 spp: ~20 s a frame. Frames shifted 240 px right (left strip mirrored) so the head_top headline clears the exploded stack.
+  `enchufa_table.py` renders the poster still: all eleven tiles of the Twisted tower card wired up (no box or lid: the lid art PNGs are not in the repo).
+  ENCHUFA has no tl/layer.js; the film block carries its own CSS and sits between the hero and the facts strip.
