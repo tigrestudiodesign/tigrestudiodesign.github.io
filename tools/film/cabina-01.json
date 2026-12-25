@@ -1,0 +1,154 @@
+{
+ "project": "cabina-01",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL STUDY · RENDERED FROM THE CABINA 01 MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · CABINA 01",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CONCEPT EV INTERIOR · CMF · 2026",
+   "head": "CABINA 01",
+   "sub": "142 NAMED PARTS · 8 COMPUTED MATERIALS · 3 COLOURWAYS",
+   "line": "Cabina zero one. One cabin, eight computed materials, three colourways.",
+   "cap": "CABINA 01. One cabin, eight computed materials, three colourways."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "dark",
+   "layout": "type",
+   "head": "8 MATERIALS, 1 CAR",
+   "hot_last": true,
+   "sub": "A NEW COLOURWAY CAN'T MEAN NEW MOULDS",
+   "line": "A cabin is eight materials from different suppliers. A new colourway can't mean new moulds."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "light",
+   "layout": "right",
+   "img": "cabina-01/img/r6_signal.webp",
+   "move": "in",
+   "head": "THREE BUYERS",
+   "sub": "DRIVERS OF A CROSSOVER-HEIGHT ELECTRIC CAR",
+   "bullets": [
+    "SIGNAL: the driver's car",
+    "GLACIER: the calm commuter",
+    "OXIDE: the long-distance car"
+   ],
+   "line": "Three buyers: the driver's car, the calm commuter, and the long-distance car."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "type",
+   "head": "COLOUR MARKS WHAT YOU TOUCH.",
+   "hot_last": true,
+   "sub": "DARK SURFACES CARRY THE REST",
+   "line": "Colour marks what a hand or an eye lands on. Dark surfaces carry the rest."
+  },
+  {
+   "label": "04 · PACKAGE",
+   "theme": "light",
+   "layout": "right",
+   "img": "cabina-01/img/package_side.webp",
+   "move": "left",
+   "head": "FORM FOLLOWS THE OCCUPANT",
+   "sub": "SAE J1100-STYLE REFERENCE POINTS",
+   "bullets": [
+    "H-point 340 mm up, 830 mm back",
+    "Wheel centre at 685 mm",
+    "6.2 deg down-vision over the cluster"
+   ],
+   "line": "Form follows the occupant. The driver is placed first."
+  },
+  {
+   "label": "05 · CMF MAP",
+   "theme": "light",
+   "layout": "right",
+   "img": "cabina-01/img/cmf_map.webp",
+   "move": "in",
+   "head": "EVERY MATERIAL HAS A JOB",
+   "sub": "8 TEXTURE LAB MATERIALS MAPPED TO PARTS",
+   "bullets": [
+    "Perforation where you sit",
+    "Knit where you lean",
+    "Relief where sound or grip passes"
+   ],
+   "line": "Each material does a job: perforation where you sit, knit where you lean, relief where sound or grip passes."
+  },
+  {
+   "label": "06 · COLOURWAYS",
+   "theme": "dark",
+   "layout": "full",
+   "img": [
+    "cabina-01/img/r6_signal.webp",
+    "cabina-01/img/r6_glacier.webp",
+    "cabina-01/img/r6_oxide.webp"
+   ],
+   "caps": [
+    "SIGNAL",
+    "GLACIER",
+    "OXIDE"
+   ],
+   "move": "none",
+   "head": "SAME TOOLS, THREE CARS",
+   "sub": "ONLY COLOUR AND FINISH CHANGE",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.15,
+   "line": "Every mould, grain tool and knit program is shared. Only colour and finish change."
+  },
+  {
+   "label": "07 · MAKE",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/cx/cx_*.png",
+   "head": "TAKEN APART",
+   "sub": "12 PART NUMBERS · 18 PIECES · RENDERED FOR THE FILM",
+   "head_top": true,
+   "hold": 0.4,
+   "line": "The centre console, pulled apart on one axis: twelve part numbers, eighteen pieces, eight hard tools by my estimate."
+  },
+  {
+   "label": "08 · MAKE",
+   "theme": "light",
+   "layout": "right",
+   "img": "cabina-01/img/make_inner.webp",
+   "move": "in",
+   "head": "UNDER THE SHOW SURFACE",
+   "sub": "MODELLED ON THE BODY AS A PROPOSAL",
+   "bullets": [
+    "PP-T20 body, one textured tool",
+    "2.5 mm wall, ribs, screw bosses",
+    "3 deg draft on grained walls"
+   ],
+   "line": "Underneath: one wall thickness, ribs, screw bosses and cup wells, modelled as a proposal."
+  },
+  {
+   "label": "09 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "cabina-01/img/f_console.webp",
+   "move": "in",
+   "head": "NOTHING BUILT YET",
+   "sub": "CONCEPT TARGETS · NEXT: PHYSICAL SAMPLES",
+   "bullets": [
+    "Nothing built, sampled or tested",
+    "Tool counts are estimates, not quotes",
+    "Next: leather, knit and a grain plaque"
+   ],
+   "line": "A digital study. Nothing is built, sampled or tested yet, and the tool counts are estimates."
+  },
+  {
+   "label": "10 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "CABINA 01",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Cabina zero one. A digital study, not sampled yet.",
+   "cap": "CABINA 01. A digital study, not sampled yet."
+  }
+ ]
+}

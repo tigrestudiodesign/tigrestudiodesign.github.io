@@ -118,3 +118,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   analysis supports stay out of frame. 48 frames, 10 spp: ~30 s a frame. NODE LAB styles the film block with the page's own CSS variables
   (--ground, --ink, --muted, --line, --hot-ink), and hides the page's floating mini viewer while the film is on screen (it covered the player's controls).
   `nl_row_film.py` (all ten joints in a row) is a draft that was not used: the viewer models carry badges and metallic default materials.
+- `cabina_console_explode.py`: CABINA 01, the centre console from the fixed v3_C model (Henry's scripts from Drive `v3_C_1_scripts_ui_drawings.zip` + `v3_C_4_tex.zip`
+  unzipped to `/home/claude/cab`, then `tools/cabina_v3_tex.py`; python3.11 needs bpy 4.2, trimesh, shapely, mapbox_earcut, pillow). Same twelve part
+  numbers, offsets, SIGNAL materials and studio as `tools/cabina_v3_exploded.py` (the page's exploded view in 08); the console starts assembled and the
+  parts move apart while the camera eases back and sinks the stack in frame (`shift_y`), so the head_top headline stays clear. 48 frames, 10 spp: ~25 s a frame.
+  The poster is the SIGNAL cabin scene (the whole product). Keep the MAKE headline short ("TAKEN APART"): a long one touched the lifted lid at 1440.
