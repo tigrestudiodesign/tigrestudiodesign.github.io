@@ -44,6 +44,14 @@ const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(2.5,4,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-1.6,right:1.6,top:1.6,bottom:-1.6,near:.5,far:12});scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xffffff,0x444036,.45));
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+/* floor, lit like a product shot: the cast shadow fades out around the bike (no long tail across the copy), a soft contact shadow sits under the bike and each tyre, and a thin rim from behind separates the dark tyres from a dark stage */
+ground.material.onBeforeCompile=sh=>{sh.vertexShader='varying vec2 vGP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n\tvGP=position.xy;');
+ sh.fragmentShader='varying vec2 vGP;\n'+sh.fragmentShader.replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );','float fd=length(vec2((vGP.x-.09)/1.15,vGP.y/.6));\n\tgl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) * ( 1.0 - smoothstep( .78, 1.2, fd ) ) );')};
+const blobTex=(()=>{const c=D.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.45,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const blob=(x,z,w,d)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,toneMapped:false,opacity:.3}));m.rotation.x=-Math.PI/2;m.position.set(x,.0015,z);m.renderOrder=1;scene.add(m);return m};
+const floorBody=blob(.09,0,2.1,.62),floorTyres=[blob(-.415,0,.3,.085),blob(.6,0,.3,.085)];
+const rim=new THREE.DirectionalLight(0xffffff,.9);rim.position.set(-2.2,1.7,-2.8);scene.add(rim);
+sun.position.set(.5,5,1.3);
 const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);  /* Z-up model into Y-up scene */
 
 /* ---------- materials ---------- */
@@ -244,6 +252,11 @@ D.querySelectorAll('[data-way]').forEach(b=>b.addEventListener('click',()=>{S.co
 
 /* light scenes */
 const fill=scene.children.find(o=>o.isHemisphereLight),lamp=new THREE.PointLight(0xffa040,0,3);lamp.position.set(.75,.95,.05);scene.add(lamp);
-const SC2={studio:{s:[0xffffff,1.6],h:.45,e:1,p:[2.5,4,2.5],g:.22,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
-D.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc,c=SC2[k];sun.color.set(c.s[0]);sun.intensity=c.s[1];fill.intensity=c.h;r.toneMappingExposure=c.e;sun.position.set(...c.p);ground.material.opacity=c.g;lamp.intensity=c.l;
+const SC2={studio:{s:[0xffffff,1.6],h:.45,e:1,p:[.5,5,1.3],g:.24,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
+/* floor strength per light and theme: on the dark studio stage a 22% black shadow disappears, so it runs darker there and the rim comes up */
+let curSc='studio';const darkUI=()=>{const t=D.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&!matchMedia('(prefers-color-scheme: light)').matches)};
+const FLOOR={studio:[[.24,.26,.5,.9],[.62,.6,.9,1.5]],golden:[[.3,.32,.55,.7],[.3,.32,.55,.7]],night:[[.35,.5,.8,1.3],[.35,.5,.8,1.3]]};
+const floorTone=()=>{const [g,b,t,rm]=FLOOR[curSc][darkUI()?1:0];ground.material.opacity=g;floorBody.material.opacity=b;floorTyres.forEach(m=>m.material.opacity=t);rim.intensity=rm};
+floorTone();new MutationObserver(floorTone).observe(D.documentElement,{attributes:true,attributeFilter:['data-theme']});try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',floorTone)}catch(e){}
+D.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc,c=SC2[k];sun.color.set(c.s[0]);sun.intensity=c.s[1];fill.intensity=c.h;r.toneMappingExposure=c.e;sun.position.set(...c.p);curSc=k;floorTone();lamp.intensity=c.l;
  stage.classList.toggle('golden',k==='golden');stage.classList.toggle('night',k==='night');D.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
