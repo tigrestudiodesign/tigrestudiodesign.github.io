@@ -25,7 +25,12 @@ bpy.ops.import_scene.gltf(filepath='node-kit/data/nodekit.glb')
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = W, H
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+import os
+if os.environ.get('NK_VIEW') == 'Standard':   # CMF sheet: brand hex read true (AgX bleaches orange)
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+    sc.view_settings.exposure = float(os.environ.get('NK_EXP', '0'))
+else:
+    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 
 # material -> configurator part (roughness tuned per material)
 MAP = {'Frame · Bone': ('frame', .32), 'Lug · Graphite': ('joint', .35), 'Shoe · PA12-GF yellow': ('clip', .55),
@@ -40,9 +45,26 @@ for mt in bpy.data.materials:
         for l in list(p.inputs['Base Color'].links): mt.node_tree.links.remove(l)
         p.inputs['Base Color'].default_value = lin(WC[part]); p.inputs['Roughness'].default_value = r
         if part in ('frame', 'joint'): p.inputs['Coat Weight'].default_value = .6; p.inputs['Coat Roughness'].default_value = .08
+    if mt.name == 'Snack pod':                # builder rule: pod follows the clip colour, yellow when clips are black
+        for l in list(p.inputs['Base Color'].links): mt.node_tree.links.remove(l)
+        p.inputs['Base Color'].default_value = lin('#F2C14E' if WC['clip'].upper() == '#0B0B0C' else WC['clip'])
     if mt.name == 'Tyre':
         for l in list(p.inputs['Base Color'].links): mt.node_tree.links.remove(l)
         p.inputs['Base Color'].default_value = lin('#141414'); p.inputs['Roughness'].default_value = .8
+
+# tyre wall band (the builder draws it as a thin torus inside the tyre: WR-.03, r .006, colour 'wall')
+if os.environ.get('NK_WALL') == '1':
+    mw = bpy.data.materials.new('wall'); mw.use_nodes = True
+    pw = mw.node_tree.nodes['Principled BSDF']; pw.inputs['Base Color'].default_value = lin(WC['wall']); pw.inputs['Roughness'].default_value = .75
+    for t in [o for o in bpy.data.objects if o.name.startswith('wheel_') and o.name.endswith('_tyre')]:
+        ps = [t.matrix_world @ Vector(c) for c in t.bound_box]
+        lo_ = Vector(map(min, *ps)); hi_ = Vector(map(max, *ps)); dim = hi_ - lo_; c = (lo_ + hi_) / 2
+        thin = min(range(3), key=lambda i: dim[i]); WRr = max(dim) / 2
+        rot = {0: (0, math.pi / 2, 0), 1: (math.pi / 2, 0, 0), 2: (0, 0, 0)}[thin]
+        for sgn in (-1, 1):
+            off = Vector((0, 0, 0)); off[thin] = sgn * .0105
+            bpy.ops.mesh.primitive_torus_add(major_radius=WRr - .027, minor_radius=.0075, major_segments=160, minor_segments=24, location=c + off, rotation=rot)
+            bpy.context.active_object.data.materials.append(mw); bpy.ops.object.shade_smooth()
 
 objs = [o for o in bpy.data.objects if o.type == 'MESH']
 lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
@@ -61,7 +83,7 @@ mf = bpy.data.materials.new('floor'); mf.use_nodes = True
 pf = mf.node_tree.nodes['Principled BSDF']; pf.inputs['Base Color'].default_value = bg; pf.inputs['Roughness'].default_value = .38
 fl.data.materials.append(mf)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-w.node_tree.nodes['Background'].inputs[0].default_value = bg; w.node_tree.nodes['Background'].inputs[1].default_value = .35
+w.node_tree.nodes['Background'].inputs[0].default_value = bg; w.node_tree.nodes['Background'].inputs[1].default_value = float(os.environ.get('NK_WORLD', '.35'))
 
 L = max(size.x, size.y)
 def area(name, e, s, loc, col=(1, 1, 1)):
@@ -72,12 +94,12 @@ def area(name, e, s, loc, col=(1, 1, 1)):
 # long axis of the bike
 ax = Vector((1, 0, 0)) if size.x >= size.y else Vector((0, 1, 0))
 side = Vector((0, 1, 0)) if size.x >= size.y else Vector((1, 0, 0))
-area('key', 900, 2.2, ctr + side * -2.4 + ax * 1.2 + Vector((0, 0, 2.2)), (1, .96, .9))
+area('key', float(os.environ.get('NK_KEY', '900')), 2.2, ctr + side * -2.4 + ax * 1.2 + Vector((0, 0, 2.2)), (1, .96, .9))
 area('fill', 220, 3.0, ctr + side * -2.0 + ax * -2.2 + Vector((0, 0, .9)), (.9, .95, 1))
-area('rim', 520, 1.2, ctr + side * 2.4 + ax * -1.4 + Vector((0, 0, 1.9)), (1, .55, .3) if BG == 'dark' else (1, 1, 1))
+area('rim', 520, 1.2, ctr + side * 2.4 + ax * -1.4 + Vector((0, 0, 1.9)), (1, .55, .3) if BG == 'dark' and os.environ.get('NK_VIEW') != 'Standard' else (1, 1, 1))
 area('top', 300, 3.0, ctr + Vector((0, 0, 3.0)))
 
-cam = bpy.data.cameras.new('c'); cam.lens = 58
+cam = bpy.data.cameras.new('c'); cam.lens = float(os.environ.get('NK_LENS', '58'))
 co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 co.location = ctr + side * -3.55 + ax * 1.35 + Vector((0, 0, .32))
 tgt = ctr + Vector((0, 0, .02))
