@@ -177,7 +177,7 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 <body>
 <header class="bar" id="bar">
  <a class="brand" href="../#/work" aria-label="Tigre Studio, all work"><i></i><span>TIGRE</span><small>/ NODE KIT</small></a>
- <nav class="nav" aria-label="Sections"><a href="#build"><b>01</b><span>Build</span></a><a href="#idea"><b>02</b><span>Idea</span></a><a href="#clip"><b>03</b><span>Clip</span></a><a href="#loads"><b>04</b><span>Loads</span></a><a href="#rides"><b>05</b><span>Rides</span></a><a href="#study"><b>06</b><span>CMF</span></a><a href="#elements"><b>07</b><span>Elements</span></a><a href="../node-lab/"><b>↗</b><span>Node Lab</span></a></nav>
+ <nav class="nav" aria-label="Sections"><a href="#build"><b>01</b><span>Build</span></a><a href="#idea"><b>02</b><span>Idea</span></a><a href="#clip"><b>03</b><span>Clip</span></a><a href="#loads"><b>04</b><span>Loads</span></a><a href="#rides"><b>05</b><span>Rides</span></a><a href="#study"><b>06</b><span>CMF</span></a><a href="#elements"><b>07</b><span>Elements</span></a><a href="#make"><b>08</b><span>Make</span></a><a href="../node-lab/"><b>↗</b><span>Node Lab</span></a></nav>
  <button class="knurl" id="theme" type="button" aria-label="Switch theme"></button>
 </header>
 <main>
@@ -313,6 +313,63 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
 <section id="elements" class="band" aria-labelledby="h-el"><div class="wrap">
  <div class="sh"><p class="num">07 / Elements</p><div><h2 id="h-el" data-split>Lives outside</h2><p class="lead rv">Rain, sun, mud, salt and cold. Every part drains instead of holding water, and <b>no mixed metals touch</b>.</p></div></div>
  <div class="mat rv"><div><b>Rain</b><p>Drain slot in every shoe. 316 stainless rails and pins never rust.</p></div><div><b>Sun</b><p>UV-stabilised PA12 shoe; the orange tab keeps its colour.</p></div><div><b>Mud</b><p>Open dovetail sheds grit. Hose it off. No tiny exposed springs.</p></div><div><b>Salt</b><p>500 h salt-spray target. Painted 4130 lugs, stainless hardware.</p></div><div><b>Cold</b><p>TPU damper stays soft at −20 °C; latch and pin work in gloves.</p></div><div><b>Shock</b><p>3 g pothole on every clip, and two locks on every accessory.</p></div></div>
+</div></section>
+
+<style id="nk-make">
+.nkm-flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.nkm-flow li{background:var(--ground);padding:16px 16px 18px;min-width:0}
+.nkm-flow li b{font:400 38px/1 var(--disp);color:var(--hot-ink)}
+.nkm-flow li h3{font-size:22px;margin-top:8px;text-transform:uppercase}
+.nkm-flow li p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.42}
+.nkm-flow li em{display:block;font:700 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-style:normal;margin-top:10px}
+.nkm-sub{font:400 clamp(26px,2.6vw,36px)/1 var(--disp);text-transform:uppercase;margin:44px 0 0}
+.nkm-tol{margin-top:14px;overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+.nkm-tol table{min-width:760px;font-size:14px}
+.nkm-tol th,.nkm-tol td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.nkm-tol thead th{border-bottom:1px solid var(--line)}
+.nkm-tol tbody th{font:400 18px/1.05 var(--disp);text-transform:uppercase}
+.nkm-tol tbody tr:last-child>*{border-bottom:0}
+.nkm-tol .v{font:700 14px/1.2 var(--mono);white-space:nowrap}
+.nkm-tag{display:inline-block;margin-left:6px;padding:2px 6px;border:1px solid var(--hot-ink);color:var(--hot-ink);font:700 9.5px/1.2 var(--mono);letter-spacing:.1em;vertical-align:2px}
+.nkm-tol .why{color:var(--muted)}
+.nkm-tests{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nkm-tests li{border-top:3px solid var(--hot);padding-top:12px;min-width:0}
+.nkm-tests b{font:400 24px/1 var(--disp);text-transform:uppercase;display:block}
+.nkm-tests p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.42}
+.nkm-tests .pm{color:var(--ink)}
+.nkm-tests .nr{display:block;margin-top:8px;font:700 10.5px/1.3 var(--mono);letter-spacing:.1em;color:var(--hot-ink)}
+.nkm-note{margin-top:22px;max-width:96ch}
+@media(max-width:900px){.nkm-flow,.nkm-tests{grid-template-columns:minmax(0,1fr)}.nkm-flow li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;padding:12px 14px}.nkm-flow li b{grid-row:1/4;font-size:30px}.nkm-flow li h3{margin-top:0;font-size:19px}}
+@media(max-width:760px){.nkm-tol{overflow:visible}.nkm-tol table{min-width:0;font-size:13.5px}.nkm-tol thead{display:none}.nkm-tol tbody tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 12px;border-bottom:1px solid var(--line)}.nkm-tol tbody tr:last-child{border-bottom:0}.nkm-tol tbody th,.nkm-tol tbody td{border:0;padding:2px 0}.nkm-tol tbody td.why{padding-top:4px}}
+</style>
+<section id="make" class="band" aria-labelledby="h-make"><div class="wrap">
+ <div class="sh"><p class="num">08 / Make</p><div><h2 id="h-make" data-split>How it gets built</h2><p class="lead rv">Six steps from a cut tube to a bottle clicked on. <b>One shoe fits every accessory</b>, so the whole kit needs one moulding tool. Processes are picked for a first run of about 500 kits, an assumption, not a quote.</p></div></div>
+ <ol class="nkm-flow rv" aria-label="Build steps">
+  <li><b>01</b><h3>Cut + mitre</h3><p>Thin 4130 steel tubes cut and mitred to the frame style chosen in the builder.</p><em>Tubes · 4130 steel · saw + mitre</em></li>
+  <li><b>02</b><h3>Braze the frame</h3><p>Tubes silver-brazed into the cast lugs in a frame jig, the same joints that passed Node Lab.</p><em>Lugs · cast 4130 · silver braze</em></li>
+  <li><b>03</b><h3>Braze the rails</h3><p>Four machined 40 mm dovetail rails brazed to the lugs in a second jig that sets where each one sits.</p><em>Rails · 316 stainless · machined + brazed</em></li>
+  <li><b>04</b><h3>Paint + clear</h3><p>Frame and lugs painted in the colourway, then the 85 GU clear. Rails masked, then bead blasted to 20 GU.</p><em>Frame · paint + clear coat</em></li>
+  <li><b>05</b><h3>Mould the shoe</h3><p>The shoe moulded in colour with its drain slot; the orange tab moulded onto the stainless spring latch.</p><em>Shoe · PA12-GF30 · injection moulded</em></li>
+  <li><b>06</b><h3>Fit the clip</h3><p>TPU pad laid in the shoe, tethered pin fitted, accessory fixed to the shoe. Slide on the rail, click, pin.</p><em>Damper · TPU 2 mm · pin · 316, turned</em></li>
+ </ol>
+ <h3 class="nkm-sub">NC-40 tolerances</h3>
+ <div class="nkm-tol rv"><table><thead><tr><th>Feature</th><th>Target</th><th>Why</th></tr></thead><tbody>
+  <tr><th>Rail on the lug</th><td class="v">±0.5 mm · ±1°<span class="nkm-tag">TARGET</span></td><td class="why">Set by the braze jig, so an accessory moved between bikes lines up the same way.</td></tr>
+  <tr><th>Dovetail profile</th><td class="v">±0.05 mm<span class="nkm-tag">TARGET</span></td><td class="why">Machined, not bent: every shoe has to fit every rail.</td></tr>
+  <tr><th>Shoe slot on the rail</th><td class="v">0.2 mm per flank<span class="nkm-tag">TARGET</span></td><td class="why">Slides on by hand, also with grit in it; the pad, not the slot, takes up the gap.</td></tr>
+  <tr><th>Damper preload</th><td class="v">2.0 to 1.7 mm<span class="nkm-tag">TARGET</span></td><td class="why">The TPU pad is squeezed when the latch clicks, so the shoe sits under load and cannot rattle.</td></tr>
+  <tr><th>Pin in its bore</th><td class="v">Ø6.0 in Ø6.2 mm<span class="nkm-tag">TARGET</span></td><td class="why">Goes in with gloves on; the pin is the second lock, not a press fit.</td></tr>
+  <tr><th>Latch over the stop</th><td class="v">1.5 mm min.<span class="nkm-tag">TARGET</span></td><td class="why">Enough overlap that a pothole cannot lift it off before the pin takes over.</td></tr>
+ </tbody></table></div>
+ <h3 class="nkm-sub">First tests</h3>
+ <ul class="nkm-tests rv">
+  <li><b>Pull-off</b><p>Basket clip pulled along and across the rail at three times its 3 g load (177 N, so about 530 N) for one minute. <span class="pm">Pass: no slip, no crack in the shoe.</span></p><span class="nr">NOT RUN YET</span></li>
+  <li><b>Rattle + pin</b><p>Two hours of road-buzz vibration with the full kit on. <span class="pm">Pass: no rattle, pin still home, latch still clicked.</span></p><span class="nr">NOT RUN YET</span></li>
+  <li><b>Salt</b><p>The page's 500 h salt-spray target, on a brazed rail on a painted lug. <span class="pm">Pass: no red rust at the braze.</span></p><span class="nr">NOT RUN YET</span></li>
+  <li><b>Cold + gloves</b><p>50 on and off cycles at −20 °C in winter gloves. <span class="pm">Pass: latch and pin work every time, pad still soft.</span></p><span class="nr">NOT RUN YET</span></li>
+  <li><b>Sun</b><p>500 h of xenon light on a shoe and its orange tab. <span class="pm">Pass: tab colour shift ΔE 3 or less, no chalking.</span></p><span class="nr">NOT RUN YET</span></li>
+ </ul>
+ <p class="mono muted nkm-note">Nothing on this page has been built, moulded or tested. The loads above are hand calcs and a first-pass beam model; tolerances, pass marks and the 500-kit run are design targets and assumptions.</p>
  <p class="mono muted" style="margin-top:40px">A design exercise by Tigre Studio, co-designed with my daughter. Not a product for sale.</p>
  <a class="back" href="../#/work">&larr; All work</a>
 </div></section>
