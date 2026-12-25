@@ -113,3 +113,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   rhino3dm: one panel mesh with 657 holes, the backing, 94 stitch segments). Camera eases from a high 3/4 to a low raking view along the seam while the
   key strip swings round. Light power scales with the panel size squared; the floor is 400x the panel so the horizon falls away. 48 frames, 10 spp: ~20 s a frame.
   The poster is taken early in the scene (`poster_at` 0.08), where the high 3/4 shows the whole panel.
+- `nl_v01_orbit.py`: NODE LAB, V01 CROMO LUG (the champion per gram) from the page's viewer model `node-lab/models/V01.glb`, re-finished from the page's
+  CMF row (satin lug, gloss green enamel tubes, gloss-black seat tube), the viewer's PASS badge faces deleted, orbited 44° close at 85 mm so the white
+  analysis supports stay out of frame. 48 frames, 10 spp: ~30 s a frame. NODE LAB styles the film block with the page's own CSS variables
+  (--ground, --ink, --muted, --line, --hot-ink), and hides the page's floating mini viewer while the film is on screen (it covered the player's controls).
+  `nl_row_film.py` (all ten joints in a row) is a draft that was not used: the viewer models carry badges and metallic default materials.

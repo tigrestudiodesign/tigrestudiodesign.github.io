@@ -1,0 +1,142 @@
+{
+ "project": "node-lab",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DESIGN STUDY · RENDERED FROM THE GRASSHOPPER + KARAMBA3D MODEL · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · NODE LAB",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "STRUCTURAL STUDY · MATERIAL AND PROCESS",
+   "head": "NODE LAB",
+   "sub": "10 JOINTS · 3 LOAD CASES · 30 ANALYSES",
+   "line": "Node Lab. Ten bike joints, one rider, one pothole."
+  },
+  {
+   "label": "01 · PROBLEM",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-lab/img/V03_hero.webp",
+   "move": "in",
+   "head": "THE JOINT UNDER YOUR SADDLE",
+   "sub": "100 KG RIDER · 3 G POTHOLE · 2,940 N",
+   "bullets": [
+    "Every frame has a hidden pressure point",
+    "A pothole: about 300 kg for a split second",
+    "All of it through one small joint"
+   ],
+   "line": "Every bike frame has a hidden pressure point: the joint under the saddle. In a pothole, about three hundred kilos go through it.",
+   "cap": "Every bike frame has a hidden pressure point: the joint under the saddle. In a pothole, about 300 kg go through it."
+  },
+  {
+   "label": "02 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "A PART THAT CARRIES A PERSON.",
+   "hot_last": true,
+   "sub": "CHOOSING MATERIAL, PROCESS AND FINISH, WITH THE NUMBERS BEHIND THE CHOICE",
+   "line": "The question is how to choose material, process and finish for a part that carries a person, with the numbers behind it."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-lab/img/V05_util.webp",
+   "move": "in",
+   "head": "ONE FILE, TEN JOINTS",
+   "sub": "KARAMBA3D · 30 ANALYSES",
+   "bullets": [
+    "One Grasshopper definition, ten settings",
+    "Tubes, supports and loads never change",
+    "So only the joint is compared"
+   ],
+   "line": "One Grasshopper file with ten settings. Tubes, supports and loads never change, so only the joint is compared."
+  },
+  {
+   "label": "04 · THE TEN",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-lab/img/compare.webp",
+   "move": "in",
+   "head": "FIFTY YEARS OF JOINTS",
+   "sub": "9 MATERIALS · 10 PROCESSES",
+   "bullets": [
+    "Brazed steel from the 1970s",
+    "Printed titanium, bamboo, ash, carbon",
+    "Folded steel"
+   ],
+   "line": "Steel from the nineteen-seventies, printed titanium, bamboo, wood, carbon and folded steel.",
+   "cap": "Steel from the 1970s, printed titanium, bamboo, wood, carbon and folded steel."
+  },
+  {
+   "label": "05 · THE CHAMPION",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/nlf/fr/x_*.png",
+   "head": "OLD CRAFT WINS",
+   "sub": "V01 CROMO LUG · 125 G · RENDERED FOR THE FILM",
+   "line": "Per gram, the winner is a brazed steel lug from the seventies: a hundred and twenty-five grams, four and a half times as stiff per gram as printed titanium.",
+   "cap": "Per gram, the winner is a 1970s brazed steel lug: 125 g, 4.5 times as stiff per gram as printed titanium.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.2
+  },
+  {
+   "label": "06 · HEAVY",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-lab/img/V10_hero.webp",
+   "move": "in",
+   "head": "HEAVY ISN'T SAFE",
+   "sub": "V10 HEX ORIGAMI · PEAK 86% OF STRENGTH",
+   "bullets": [
+    "965 g of folded steel",
+    "The stiffest joint of the ten",
+    "And the closest to breaking"
+   ],
+   "line": "And heavy isn't safe: the nine hundred and sixty-five gram folded steel joint is the stiffest, and the closest to breaking.",
+   "cap": "And heavy isn't safe: the 965 g folded steel joint is the stiffest, and the closest to breaking."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": "node-lab/img/V09_hero.webp",
+   "move": "in",
+   "head": "THE FINISH SHOWS THE PROCESS",
+   "sub": "FINISH VALUES ARE TARGETS",
+   "bullets": [
+    "The joint keeps its raw process finish",
+    "Name the process from the surface",
+    "Colour lives on the tubes"
+   ],
+   "line": "Each joint keeps its raw process finish, so you can name the process from the surface. Colour lives on the tubes."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "light",
+   "layout": "right",
+   "img": "node-lab/img/shell_V08_vm.webp",
+   "move": "in",
+   "head": "A DESIGN STUDY, NOT A FRAME TEST",
+   "sub": "NO PHYSICAL SAMPLES SHOWN",
+   "bullets": [
+    "Quick beam model, checked with shells on 3 joints",
+    "The shells bent up to 25% less",
+    "Not a certified frame test"
+   ],
+   "line": "Not proven yet: this is a design study, not a certified frame test, and no physical samples are shown."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "NODE LAB",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Node Lab. A design study, not a frame test."
+  }
+ ]
+}

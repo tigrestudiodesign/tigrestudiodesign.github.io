@@ -1,0 +1,59 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.836 line:82%
+Node Lab. Ten bike joints,
+one rider, one pothole.
+
+2
+00:00:05.436 --> 00:00:12.711 line:82%
+Every bike frame has a hidden pressure
+point: the joint under the saddle. In
+a pothole, about 300 kg go through it.
+
+3
+00:00:14.311 --> 00:00:20.732 line:82%
+The question is how to choose material,
+process and finish for a part that carries
+a person, with the numbers behind it.
+
+4
+00:00:22.332 --> 00:00:29.073 line:82%
+One Grasshopper file with ten settings.
+Tubes, supports and loads never
+change, so only the joint is compared.
+
+5
+00:00:30.673 --> 00:00:36.028 line:82%
+Steel from the 1970s, printed titanium,
+bamboo, wood, carbon and folded steel.
+
+6
+00:00:37.628 --> 00:00:46.801 line:82%
+Per gram, the winner is a 1970s
+brazed steel lug: 125 g, 4.5 times as
+stiff per gram as printed titanium.
+
+7
+00:00:48.601 --> 00:00:55.961 line:82%
+And heavy isn't safe: the 965 g
+folded steel joint is the stiffest,
+and the closest to breaking.
+
+8
+00:00:57.561 --> 00:01:04.196 line:82%
+Each joint keeps its raw process
+finish, so you can name the process from
+the surface. Colour lives on the tubes.
+
+9
+00:01:05.796 --> 00:01:12.175 line:82%
+Not proven yet: this is a design
+study, not a certified frame test,
+and no physical samples are shown.
+
+10
+00:01:13.775 --> 00:01:16.569 line:82%
+Node Lab. A design
+study, not a frame test.
+
