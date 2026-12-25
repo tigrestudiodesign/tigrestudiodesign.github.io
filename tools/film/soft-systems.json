@@ -1,0 +1,163 @@
+{
+ "project": "soft-systems",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "DIGITAL FILES AND RENDERS · FROM THE GRASSHOPPER DEFINITIONS · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · SOFT SYSTEMS",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "COMPUTATIONAL CMF · 3D PRINTING",
+   "head": "SOFT SYSTEMS",
+   "sub": "9 PRINTABLE MATERIALS · 3 FAMILIES · 15 GRASSHOPPER DEFINITIONS",
+   "line": "Soft Systems. Nine printable materials from one Grasshopper logic."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "FOR TEAMS THAT MAKE SOFT PRODUCTS.",
+   "hot_last": true,
+   "sub": "FOOTWEAR · ROBOTICS · CAR INTERIORS",
+   "line": "For teams that make soft products: shoes, robots, car interiors."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "light",
+   "layout": "right",
+   "img": "soft-systems/img/ss01-b_mesh_studio.webp",
+   "move": "in",
+   "head": "A MOOD BOARD DOES NOT PRINT",
+   "sub": "YOU FIND OUT AT THE PRINTER",
+   "bullets": [
+    "A 0.4 mm nozzle",
+    "A 45° overhang",
+    "A 256 mm bed"
+   ],
+   "line": "A texture picked by eye says nothing about the printer. You find out when it prints."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "light",
+   "layout": "right",
+   "img": "soft-systems/img/ss01_board.webp",
+   "move": "in",
+   "head": "WRITE THE MATERIAL AS A RULE",
+   "sub": "ONE GRASSHOPPER DEFINITION PER MATERIAL",
+   "bullets": [
+    "It draws the material",
+    "Checks it against the printer",
+    "Writes its property card and exports the file"
+   ],
+   "line": "So each material is a rule: one definition draws it, checks it and exports the file."
+  },
+  {
+   "label": "04 · THREE FAMILIES",
+   "theme": "light",
+   "layout": "right",
+   "img": "soft-systems/img/three_families.webp",
+   "move": "in",
+   "head": "SKIN · MESH · CORE",
+   "sub": "THREE JOBS A SOFT PRODUCT NEEDS",
+   "bullets": [
+    "A fabric that moves",
+    "A skin that grips",
+    "A core that cushions"
+   ],
+   "line": "Three families: a fabric that moves, a skin that grips, a core that cushions."
+  },
+  {
+   "label": "05 · MESH",
+   "theme": "light",
+   "layout": "full",
+   "frames": "/tmp/ssf/fr/x_*.png",
+   "head": "PRINTS FLAT, COMES OFF MOVING",
+   "sub": "RIGID-BODY SIMULATION · RENDERED FOR THE FILM",
+   "line": "The mesh prints flat, already linked: twenty-five rings, forty staples. On a dome in simulation it drapes, and no part bends.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.3,
+   "cap": "The mesh prints flat, already linked: 25 rings, 40 staples. On a dome in simulation it drapes, and no part bends."
+  },
+  {
+   "label": "06 · SKIN",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/ssimg/ss02-a_skin_voronoi.png",
+   "move": "in",
+   "head": "GRIP PRINTED ON TULLE",
+   "sub": "THE PRINTER PAUSES AT 0.4 MM",
+   "bullets": [
+    "The tulle goes on, the islands lock it in",
+    "Islands close up for grip",
+    "And open up to bend: gap 1.0 to 3.0 mm"
+   ],
+   "line": "The skin prints onto tulle: closed islands for grip, open ones to bend."
+  },
+  {
+   "label": "07 · CORE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/ssimg/ss03-a_core_lattice.png",
+   "move": "in",
+   "head": "DATA IN, CUSHION OUT",
+   "sub": "STRUTS 0.41 TO 1.32 MM · TPU 95A",
+   "bullets": [
+    "A pressure map drives the cushion",
+    "Thick and firm where an elbow presses",
+    "Thin and soft where nothing does"
+   ],
+   "line": "The core reads a pressure map: firm where an elbow presses, soft elsewhere."
+  },
+  {
+   "label": "08 · APPLICATIONS",
+   "theme": "dark",
+   "layout": "right",
+   "img": "/tmp/ssimg/app-c_s05_fit_to_tray.png",
+   "move": "in",
+   "head": "THREE PARTS, THREE MATERIALS",
+   "sub": "THE SAME DEFINITIONS ON REAL PRODUCTS",
+   "bullets": [
+    "A shoe quarter: grip where the laces pull",
+    "A robot shoulder cap: 62% of link play used",
+    "A car armrest insert: 100.3 g of TPU"
+   ],
+   "line": "The same files on a shoe quarter, a robot shoulder and a car armrest."
+  },
+  {
+   "label": "09 · CMF",
+   "theme": "dark",
+   "layout": "type",
+   "head": "ORANGE DOES THE JOB.",
+   "hot_last": true,
+   "sub": "GRAPHITE HOLDS IT · PLA, TPU 95A AND POLYESTER TULLE · TARGETS, NOT MEASURED",
+   "line": "Orange on every part that does the job. Graphite on what holds it."
+  },
+  {
+   "label": "10 · NOT PROVEN YET",
+   "theme": "light",
+   "layout": "right",
+   "img": "/tmp/ssimg/ss01_s06_print_check.png",
+   "move": "in",
+   "head": "CHECKED IN THE FILE",
+   "sub": "DIGITAL FILES AND RENDERS",
+   "bullets": [
+    "Every check passes in the file",
+    "Mass and print time are estimates",
+    "Colour and gloss not measured on a print"
+   ],
+   "line": "Not proven yet: the checks pass in the file, mass and time are estimates, and colour is not measured on a print."
+  },
+  {
+   "label": "11 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "SOFT SYSTEMS",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Soft Systems. Print-ready files, not yet measured on a print."
+  }
+ ]
+}

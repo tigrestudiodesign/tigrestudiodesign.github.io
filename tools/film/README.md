@@ -94,3 +94,8 @@ Keep the mp4 under 12 MB (CRF 21-24).
   10 spp: ~20 s a frame. Frames shifted 240 px right (left strip mirrored) so the head_top headline clears the exploded stack.
   `enchufa_table.py` renders the poster still: all eleven tiles of the Twisted tower card wired up (no box or lid: the lid art PNGs are not in the repo).
   ENCHUFA has no tl/layer.js; the film block carries its own CSS and sits between the hero and the facts strip.
+- `ss01_drape_film.py` + `ss01_drape_film_render.py`: SOFT SYSTEMS, the SS01-B mesh (25 rings + 40 staples from `soft-systems/files/steps/SS01_MESH_STEPS.zip`,
+  `tools/ss01_parts.py` -> parts.json) dropped on the 56 mm dome with the hero's Bullet set-up, poses saved at 48 moments (`2.8 1.6 1`, ~9 s), then rendered
+  with the hero script `tools/ss01_drape_render.py` (floor scaled x40 for the 16:9 lens; `LENS=30 LOOKZ=.8`): ~20 s a frame. It is a new run, so the
+  final drape differs a little from the hero picture: say so in the note. The page's transparent step renders were flattened onto ink/paper first
+  (`/tmp/ssimg/*.png`), because the film loader drops alpha. Soft Systems is dark by default: the FILM block's CSS is flipped (light via data-theme=light).
