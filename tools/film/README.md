@@ -123,3 +123,6 @@ Keep the mp4 under 12 MB (CRF 21-24).
   numbers, offsets, SIGNAL materials and studio as `tools/cabina_v3_exploded.py` (the page's exploded view in 08); the console starts assembled and the
   parts move apart while the camera eases back and sinks the stack in frame (`shift_y`), so the head_top headline stays clear. 48 frames, 10 spp: ~25 s a frame.
   The poster is the SIGNAL cabin scene (the whole product). Keep the MAKE headline short ("TAKEN APART"): a long one touched the lifted lid at 1440.
+- `cs_lamp_turn.py`: CITY SHELLS, the hero Milan pendant built by `tools/cityshells_hero_lamp.py` (run up to its camera; needs scipy under python3.11),
+  turned 70° on its cord under a fixed camera slightly below the shade (lens 36 for 16:9). 48 frames, 16 spp: ~29 s a frame. CITY SHELLS already has
+  `img/film.*` (the silent loop named in its tl-film meta), so the narrated film is `img/film_story.*`; the block uses the page's --bg/--fg/--mut/--line.

@@ -1,0 +1,142 @@
+{
+ "project": "city-shells",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "ROOF ANALYSED IN KARAMBA3D · LAMP A DESIGN CONCEPT · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · CITY SHELLS",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "STRUCTURE · LIGHTING · PRODUCT FAMILY",
+   "head": "CITY SHELLS",
+   "sub": "12 CITIES · ONE ROOF · ONE LAMP",
+   "line": "City Shells. Twelve cities, one roof, one lamp."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "ONE LAMP PER CITY.",
+   "hot_last": true,
+   "sub": "FOR A LIGHTING BRAND · A TARGET CUSTOMER, NOT A CLIENT",
+   "line": "It is made for a lighting brand selling one lamp per city: a target customer, not a client."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "city-shells/img/rcp_milan.webp",
+   "move": "in",
+   "head": "A CITY MAP IS JUST PRINTED ON",
+   "sub": "CAN THE STREETS DO THE STRUCTURAL WORK?",
+   "bullets": [
+    "Usually the map is decoration",
+    "Here the streets become ribs",
+    "Each network analysed as a real structure"
+   ],
+   "line": "A city map is usually just printed on. The question: can a city's streets do the structural work instead?"
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "city-shells/img/shell.webp",
+   "move": "in",
+   "head": "LET THE ANALYSIS PICK THE SHAPE",
+   "sub": "KARAMBA3D + GALAPAGOS · 169 SHELLS",
+   "bullets": [
+    "A 10 × 10 m concrete roof on eight supports",
+    "The lightest shell that still passes",
+    "3.3 times less concrete than a flat plate"
+   ],
+   "line": "So the analysis picks the shape: the lightest of a hundred and sixty-nine shells, with three point three times less concrete than a flat plate.",
+   "cap": "So the analysis picks the shape: the lightest of 169 shells, with 3.3 times less concrete than a flat plate."
+  },
+  {
+   "label": "04 · TWELVE CITIES",
+   "theme": "dark",
+   "layout": "right",
+   "img": "city-shells/img/under_tokyo.webp",
+   "move": "in",
+   "head": "12 STREET NETWORKS AS RIBS",
+   "sub": "FOUR CONTINENTS · SCHEMATIC MAPS",
+   "bullets": [
+    "São Paulo lightest, 16.68 t",
+    "New York heaviest, 19.47 t",
+    "Ring-radial cities work their ribs hardest"
+   ],
+   "line": "Twelve street networks were tested as its ribs. São Paulo is the lightest, New York the heaviest.",
+   "cap": "Twelve street networks were tested as its ribs. São Paulo is the lightest, New York the heaviest."
+  },
+  {
+   "label": "05 · THE LAMP",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/csf/fr/x_*.png",
+   "head": "FROM ROOF TO LAMP",
+   "sub": "MILAN · 1 : 25 · RENDERED FOR THE FILM",
+   "line": "The same shell at one to twenty-five becomes a forty centimetre pendant, with Milan's streets as the ribs underneath.",
+   "cap": "The same shell at 1:25 becomes a 40 cm pendant, with Milan's streets as the ribs underneath.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.2
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "city-shells/img/lamps.webp",
+   "move": "in",
+   "head": "ONE PRINT PER CITY",
+   "sub": "ONLY THE STREET RIBS CHANGE",
+   "bullets": [
+    "2 mm frosted resin shade",
+    "12 mm ribs printed with the shade",
+    "Dimmable LED disc, 2200 to 4000 K"
+   ],
+   "line": "One S L A print per city, straight from the analysis model. Only the street ribs change.",
+   "cap": "One SLA print per city, straight from the analysis model. Only the street ribs change."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": "city-shells/img/lamp_tokyo.webp",
+   "move": "in",
+   "head": "THREE COLOURS FOR EVERY CITY",
+   "sub": "DESIGN TARGETS",
+   "bullets": [
+    "Warm frost for everything that glows",
+    "Orange for the city",
+    "Natural aluminium for what you touch"
+   ],
+   "line": "Three colours for every city: warm frost for what glows, orange for the city, aluminium for what you touch."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "city-shells/img/nervi_below.webp",
+   "move": "in",
+   "head": "ROOF ANALYSED, LAMP NOT BUILT",
+   "sub": "MATERIALS AND LIGHT ARE A PROPOSAL",
+   "bullets": [
+    "The roof is analysed in software",
+    "The lamp is a design concept",
+    "Nothing built or tested"
+   ],
+   "line": "Not proven yet: the roof is analysed in software, and the lamp is a design concept. Nothing is built or tested."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "CITY SHELLS",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "City Shells. A design concept, not built yet."
+  }
+ ]
+}
