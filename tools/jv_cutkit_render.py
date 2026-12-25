@@ -72,7 +72,7 @@ sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.render.film_transparent = False
 sc.view_settings.view_transform = 'Standard'
 sc.view_settings.look = 'None'
-sc.view_settings.exposure = 0.0
+sc.view_settings.exposure = float(os.environ.get('JV_EXP', 0.0))
 sc.cycles.max_bounces = 8
 
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
@@ -176,6 +176,10 @@ LIFT = 34.0
 LAY = {'01': (0, 0, 0), '25F': (303, 4, 0), '25': (300, 0, LIFT), '29R': (308, 168, 0), '29': (305, 165, LIFT * .8),
        '11R': (492, 140, 0), '02L': (305, 290, 0), '02': (304, 289, LIFT * .8), '26': (482, 285, 0), '11': (10, 318, 0),
        '15': (155, 330, 0), '09R': (315, 404, 0), '09': (311, 400, LIFT * .7), '37': (432, 388, 0), '35': (492, 398, 0)}
+# macro only: JV_MOVE='11:dx,dy,dz' (mm) slides one part, e.g. an overlay laid across the vamp to compare finishes
+for mv in filter(None, os.environ.get('JV_MOVE', '').split(';')):
+    k, v = mv.split(':'); ddx, ddy, ddz = map(float, v.split(','))
+    LAY[k] = (LAY[k][0] + ddx, LAY[k][1] + ddy, LAY[k][2] + ddz)
 shift = {}
 parts = {}
 for nm, pts in zip(names, outlines):
@@ -250,6 +254,10 @@ cm = nt.nodes.new('ShaderNodeCombineColor'); nt.links.new(mr.outputs[0], cm.inpu
 nt.links.new(cm.outputs[0], mul.inputs[7])
 nt.links.new(mul.outputs[2], bsdf.inputs['Base Color'])
 matob.data.materials.append(mm)
+if os.environ.get('JV_TGT'):
+    # macro: a darker mat so the #0B0B0C parts read black against it, and less sheen on the matte microfibre
+    mr.inputs['To Min'].default_value = float(os.environ.get('JV_MATK', 1.0)); mr.inputs['To Max'].default_value = float(os.environ.get('JV_MATK', 1.0))
+    M['micro'].node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = float(os.environ.get('JV_MSPEC', 0.25))
 
 # labels: part numbers in paper ink on the mat or on the part they sit on
 fnt = bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf') if __import__('os').path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf') else None
@@ -285,7 +293,14 @@ cam = bpy.data.cameras.new('cam'); cam.lens = LENS; cam.sensor_width = 36
 camob = bpy.data.objects.new('cam', cam); sc.collection.objects.link(camob); sc.camera = camob
 elev = math.radians(ELEV); dist = DIST  # low camera: the part walls and the gap under each lifted layer show
 tgt = (cxm, cym + 0.035, 0.006)
-camob.location = (tgt[0] + 0.0, tgt[1] - dist * math.cos(elev), tgt[2] + dist * math.sin(elev))
+# macro mode (b94): JV_TGT='x,y' in metres in the picture layout (top view: x right, y down is negative),
+# with JV_ELEV/JV_DIST/JV_LENS for the close camera and JV_AZ (deg) to swing it round the target
+MACRO = os.environ.get('JV_TGT')
+if MACRO:
+    tx, ty = map(float, MACRO.split(','))
+    tgt = (tx, ty, 0.001)
+AZ = math.radians(float(os.environ.get('JV_AZ', 0)))
+camob.location = (tgt[0] + dist * math.cos(elev) * math.sin(AZ), tgt[1] - dist * math.cos(elev) * math.cos(AZ), tgt[2] + dist * math.sin(elev))
 d = camob.location.copy(); import mathutils
 dirv = mathutils.Vector(tgt) - d
 camob.rotation_euler = dirv.to_track_quat('-Z', 'Y').to_euler()
@@ -302,15 +317,42 @@ def area(name, loc, size, power, color=(1, 1, 1), look=tgt, shape='RECTANGLE', s
 # product-photo light: one large soft key low from the left (long readable shadows off every gauge),
 # a fill about a tenth of it from camera right, and a back rim linked to the parts only so it draws
 # their far edges without washing the mat
-area('key', (cxm - 1.7, cym + 0.55, 1.15), 1.3, KEY, color=(1.0, 0.97, 0.92), sy=0.8)
-area('fill', (cxm + 1.6, cym - 1.3, 0.9), 1.4, KEY * 0.09)
-rim = area('rim', (cxm + 0.55, cym + 1.25, 0.32), 0.7, RIM, color=(1.0, 0.98, 0.95), sy=0.2)
+if MACRO:
+    # macro: the same three lights, scaled in to the close target so the key rakes low across the grain
+    # and the leather's soft gloss shows against the matte microfibre
+    lx, ly = tgt[0], tgt[1]
+    # a satin coat, not a lacquer: 12 GU leather spreads the softbox into a wide soft band
+    M['leather'].node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.22
+    for nd in M['leather'].node_tree.nodes:  # deeper pebble so the grain reads at page size
+        if nd.type == 'BUMP':
+            nd.inputs['Strength'].default_value = float(os.environ.get('JV_GRAIN', 0.18))
+    area('key', (lx - 0.85, ly + 0.30, 0.42), 0.6, KEY * float(os.environ.get('JV_MKEY', 0.22)), color=(1.0, 0.97, 0.92), look=tgt, sy=0.35)
+    area('fill', (lx + 0.7, ly - 0.6, 0.45), 0.7, KEY * 0.024, look=tgt)
+    rim = area('rim', (lx + 0.25, ly + 0.55, 0.16), 0.35, RIM * 0.3, color=(1.0, 0.98, 0.95), look=tgt, sy=0.12)
+else:
+    area('key', (cxm - 1.7, cym + 0.55, 1.15), 1.3, KEY, color=(1.0, 0.97, 0.92), sy=0.8)
+    area('fill', (cxm + 1.6, cym - 1.3, 0.9), 1.4, KEY * 0.09)
+    rim = area('rim', (cxm + 0.55, cym + 1.25, 0.32), 0.7, RIM, color=(1.0, 0.98, 0.95), sy=0.2)
 pc = bpy.data.collections.new('parts')
 for o in list(sc.collection.objects):
     # leather is left out: the low rim put a pink sheen on its coat and broke the EMBER orange
     if o.type in ('MESH', 'FONT') and o is not matob and not (o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'leather'):
         pc.objects.link(o)
 rim.light_linking.receiver_collection = pc
+if MACRO:
+    # a broad softbox behind the target, placed for this camera's reflection and linked to the parts
+    # (leather included): the 12 GU leather picks up a soft sheen, the 6 GU microfibre stays matte
+    pc2 = bpy.data.collections.new('parts_all')
+    for o in list(sc.collection.objects):
+        if o.type == 'MESH' and o is not matob and not (o.data.materials and o.data.materials[0].name == 'logo'):
+            pc2.objects.link(o)
+    for o in list(pc.objects):  # the T keeps its chip colour: no rim on it in the macro
+        if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'logo':
+            pc.objects.unlink(o)
+    cl = mathutils.Vector(camob.location); t3 = mathutils.Vector(tgt)
+    refl = t3 + mathutils.Vector((-(cl.x - t3.x), -(cl.y - t3.y), cl.z - t3.z)).normalized() * 0.9
+    sb = area('sheen', tuple(refl), float(os.environ.get('JV_SBW', 0.7)), KEY * float(os.environ.get('JV_SHEEN', 0.05)), color=(1.0, 0.98, 0.95), look=tgt, sy=0.07)
+    sb.light_linking.receiver_collection = pc2
 
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = 'PNG'
