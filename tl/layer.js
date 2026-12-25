@@ -91,6 +91,7 @@
     ['/system/', 'TIGRE SYSTEM V3', 'The design system behind all of it', 'tl/thumbs/system.jpg', 'Design system', 'md'],
     ['/cad-to-ai/', 'CAD TO AI IMAGERY', '7 Rhino renders through Midjourney', 'tl/thumbs/cad-to-ai.jpg', 'AI exploration', 'md'],
     ['/class-to-ai/', 'CLASS FILES TO AI', '35 Cademy builds through Midjourney', 'tl/thumbs/class-to-ai.jpg', 'AI exploration', 'md'],
+    ['/mosh/', 'I MELTED MY OWN BRAND', 'Brand self-study: 24 tests, four kept', 'tl/thumbs/mosh.webp', 'Brand · Identity', 'md'],
     ['/irbis-kontext/', 'IRBIS × KONTEXT', 'One render, eight material stories', 'tl/thumbs/irbis-kontext.jpg', 'AI exploration · CMF', 'md'],
     ['/play/', 'BUILT FOR PLAY', 'I think through making', 'tl/thumbs/play.jpg', 'About', 'md'],
     ['/talus/', 'TALUS HP-01', 'Women’s wet-rock trail runner', 'tl/thumbs/p/talus.webp', 'Footwear', 'fw'],

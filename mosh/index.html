@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="../ts/ts-fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>I MELTED MY OWN BRAND · A brand self-study · Henry Ortega · Tigre Studio</title>
+<meta name="description" content="Henry Ortega puts the Tigre Studio brand under stress: logo, stripe, wordmark, palette, two products and a 3D T, distorted in Mosh-Pro. Eight originals, 24 tests, four kept, and the rules that came out of it.">
+<link rel="canonical" href="//tigrestudio.co/mosh/">
+<meta property="og:type" content="website"><meta property="og:title" content="I MELTED MY OWN BRAND · Tigre Studio">
+<meta property="og:description" content="Eight originals, 24 tests, four kept. A brand self-study.">
+<meta property="og:image" content="https://tigrestudio.co/mosh/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tigrestudio.co/mosh/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cpath d='M4 9c8-4 16 4 24 0M4 16c8-4 16 4 24 0M4 23c8-4 16 4 24 0' stroke='%23FF3D00' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--ground:#F2EEE6;--ink:#0B0B0C;--muted:#4F4B45;--line:#CFC8BB;--hot:#FF5A1F;--card:#FBF8F2;--grid:rgba(11,11,12,.05);--disp:Anton,Impact,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--grid:rgba(242,238,230,.045);color-scheme:dark}}
+:root[data-theme=dark]{--ground:#0B0B0C;--ink:#F2EEE6;--muted:#A8A39A;--line:#2A2A2C;--card:#141416;--grid:rgba(242,238,230,.045);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;min-height:100vh;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.005em;margin:0;line-height:.92;text-wrap:balance}
+.code{font:700 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.code b{color:var(--hot);margin-right:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.04em}
+.brand svg{width:22px;height:26px;fill:var(--hot)}.brand small{font:700 11px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.nav{display:flex;gap:18px;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--muted);padding:12px 0}.nav a:hover{color:var(--hot)}
+.knurl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);cursor:pointer;background:repeating-conic-gradient(var(--ink) 0 4deg,transparent 4deg 10deg);opacity:.8;flex:none}
+@media (max-width:720px){.nav{display:none}}
+</style>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Tigre Studio, home"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H20.75A3.25 3.25 0 0 1 24 3.25V7H15.75V28H8.25V7H0Z"/></svg><span>TIGRE</span><small>/ MOSH</small></a>
+  <nav class="nav" aria-label="Sections"><a href="#compare">Compare</a><a href="#object">Object</a><a href="#tests">24 tests</a><a href="#kept">Kept</a><a href="#rules">Rules</a></nav>
+  <button class="knurl" id="theme" type="button" aria-label="Switch light or dark"></button>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#0B0B0C;color:#F2EEE6;padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.stripes{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;opacity:.28}
+.hero .k{font:700 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#A8A39A;margin:0 0 18px}
+.hero .k b{color:var(--hot)}
+.hero h1{font-size:clamp(52px,9.5vw,128px);margin:0 0 22px}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--hot)}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:48ch;margin:0;color:#E4DFD6}
+.lead b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #F2EEE6}
+.stats div{padding:14px 12px 0 0}
+.stats b{display:block;font:400 clamp(32px,3.4vw,50px)/1 var(--disp)}
+.stats b.h{color:var(--hot)}
+.stats span{font:700 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#A8A39A}
+.spectrum{display:block;height:6px;background:linear-gradient(90deg,#3A2BFF,#00B3FF,#00D68F,#FFC400,#FF5A1F,#FFC400,#00D68F,#00B3FF,#3A2BFF)}
+@media (max-width:900px){.hero .row{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:12px}}
+</style>
+<main id="main">
+<section class="hero">
+  <img class="stripes" data-field src="../img/stripe-hero.webp" alt="" aria-hidden="true">
+  <div class="wrap hg">
+    <div>
+      <p class="k"><b>●</b> Brand · self-study · Dec 2026</p>
+      <h1>I MELTED MY OWN <em>BRAND</em></h1>
+      <p class="lead">How far can a brand bend before it breaks? I took <b>eight real pieces of Tigre Studio</b> and distorted each one in Mosh-Pro. Then I did the part that counts: deciding what stays.</p>
+      <div class="stats"><div><b>8</b><span>Originals</span></div><div><b>24</b><span>Tests</span></div><div><b class="h">4</b><span>Kept</span></div></div>
+    </div>
+    <figure class="loop"><video data-loop muted loop playsinline preload="metadata" poster="img/t3d-melt.webp" width="1080" height="1350" aria-label="A chrome and orange 3D letter T on a ribbed base, melting and re-forming"><source src="img/t3d-loop.mp4" type="video/mp4"></video><button class="pp" type="button">Pause</button></figure>
+  </div>
+</section>
+<span class="spectrum" aria-hidden="true"></span>
+
+<section class="sec" id="compare"><div class="wrap">
+  <div class="sh"><h2>Before and after</h2><span class="code"><b>01</b>Drag the line · pick a piece · pick an effect</span></div>
+  <div class="cmp">
+    <div class="stage" id="stage" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img id="bf" src="img/stripe-original.webp" alt="" width="1080" height="1350"><img class="after" id="af" src="img/stripe-melt.webp" alt="" width="1080" height="1350"><span class="handle" aria-hidden="true"></span><span class="tag l">Original</span><span class="tag r" id="tr">Melt</span></div>
+    <div class="side"><p class="code"><b>PIECE</b></p><div class="chips" id="pcs"></div><p class="code"><b>EFFECT</b></p><div class="chips" id="efs"></div><div class="note" aria-live="polite"><span class="vd" id="vd"></span><h3 id="nt"></h3><p id="np"></p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="object"><div class="wrap">
+  <div class="sh"><h2>Built first. Then broken.</h2><span class="code"><b>02</b>The T as a solid</span></div>
+  <div class="two"><figure><img src="img/t3d-original.webp" width="1080" height="1350" loading="lazy" alt="3D letter T with tiger claw grooves cut into its face, chrome on a round orange base with ribs"><figcaption class="code">Modelled and rendered</figcaption></figure><figure><img src="img/t3d-smear.webp" width="1080" height="1350" loading="lazy" alt="The same 3D T with its stem and base sliced and pulled sideways"><figcaption class="code">Smear</figcaption></figure>
+  <div class="tx"><p>A flat logo only gives an effect an outline to push around. So the T became a CAD solid first: 24 mm deep, with claw marks cut 5 mm into the face, standing on a 92 mm base with 60 grip ribs.</p><p>Rendered under spectrum light in Blender, it has edges, reflections and shadows. Now the distortion has something to chew on.</p><dl><div><dt>Depth</dt><dd>24 mm</dd></div><div><dt>Claw cuts</dt><dd>5 mm</dd></div><div><dt>Base</dt><dd>Ø 92 mm</dd></div><div><dt>Grip ribs</dt><dd>60</dd></div></dl></div></div>
+</div></section>
+
+<section class="sec" id="tests"><div class="wrap">
+  <div class="sh"><h2>24 tests</h2><span class="flt" role="group" aria-label="Filter tests"><button type="button" data-f="all" aria-pressed="true">All 24</button><button type="button" data-f="k" aria-pressed="false">Kept 4</button><button type="button" data-f="c" aria-pressed="false">Cut 20</button></span></div>
+  <ol class="grid" id="grid"></ol>
+</div></section>
+
+<section class="sec" id="kept"><div class="wrap">
+  <div class="sh"><h2>Four with a job</h2><span class="code"><b>04</b>Now in the brand system</span></div>
+  <div class="jobs">
+    <article><img src="img/stripe-melt.webp" width="1080" height="1350" loading="lazy" alt="Tiger stripes in blue, red and amber with torn edges"><h3>Pattern</h3><p>The original curves were too polite. Melt gave them torn, animal edges. Use: section openers, packaging, covers.</p></article>
+    <article><img src="img/irbis-lino.webp" width="1080" height="1350" loading="lazy" alt="IRBIS trainer as a black and white linocut print"><h3>One-colour print</h3><p>A full render becomes one ink. Use: shoe box, tee, stamp. See it on <a href="../irbis/#print">IRBIS</a>.</p></article>
+    <article><img src="img/t3d-melt.webp" width="1080" height="1350" loading="lazy" alt="Melted 3D T on an orange base"><h3>Cover + motion</h3><p>Four seconds, and the loop closes. Use: openers, social covers, link previews.</p></article>
+    <article><img src="img/field-melt.webp" width="1080" height="1350" loading="lazy" alt="Rows of melted 3D Ts in orange and white"><h3>Texture</h3><p>One T, repeated and tilted. It reads as texture first and as a logo second. Use: full-width bands.</p></article>
+  </div>
+</div></section>
+
+<section class="sec" id="rules"><div class="wrap">
+  <div class="sh"><h2>The effect is cheap. The edit is the design.</h2><span class="code"><b>05</b>Rules</span></div>
+  <ol class="rules"><li><b>01</b><h3>Keep the master clean</h3><p>Distorted Ts are graphics, never the logo. The true T still signs the page.</p></li><li><b>02</b><h3>If you can't read the name, it's decoration</h3><p>Slices on the wordmark looked great and said nothing. Cut.</p></li><li><b>03</b><h3>An effect needs a job</h3><p>Pattern, print, cover or texture. No job, no place in the system.</p></li><li><b>04</b><h3>One per layout, no type on top</h3><p>Loud images get quiet neighbours.</p></li></ol>
+  <p class="end"><a class="btn hot" href="../downloads/Tigre-Studio-I-Melted-My-Own-Brand.pdf" download>Carousel, PDF · 1.8 MB ↓</a><a class="btn" href="../contact/">Talk about a brand project →</a></p>
+  <p class="code cr">Originals, 3D model and renders: Tigre Studio · distortion: Mosh-Pro, default settings per effect</p>
+</div></section>
+<div class="mband" role="img" aria-label="Rows of melted 3D letter Ts in orange and white"></div>
+</main>
+<style>
+.hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(56px,8.6vw,122px)}.hero .stats{margin-top:32px;max-width:460px}
+.loop{margin:0;position:relative;overflow:hidden}.loop video{transform:scale(1.1);display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#0B0B0C}
+.pp{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;background:#0B0B0C;color:#F2EEE6;border:1px solid #F2EEE6;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.sec{padding:clamp(48px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin:0 0 28px}.sh h2{font-size:clamp(36px,5vw,72px);max-width:18ch}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.stage{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize;background:#0B0B0C;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.stage .after{clip-path:inset(0 0 0 var(--x,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--hot);transform:translateX(-1px)}.handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--hot);color:#0B0B0C;display:grid;place-items:center;font:700 20px/1 var(--mono)}
+.tag{position:absolute;top:12px;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;background:#0B0B0C;color:#F2EEE6;pointer-events:none}.tag.l{left:12px}.tag.r{right:12px;background:var(--hot);color:#0B0B0C}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 26px}.chips button,.flt button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:700 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}.chips button[aria-pressed=true],.flt button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}.flt{display:flex;flex-wrap:wrap;gap:8px}
+.note{border-top:1px solid var(--line);padding-top:20px}.note h3{font-size:clamp(28px,3vw,42px);margin:12px 0 8px}.note p{margin:0;font-size:18px;max-width:40ch}
+.vd{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border:1px solid currentColor}.vd.k{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+.two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px,2.4vw,32px);align-items:start}.two figure,.grid figure{margin:0}.two img,.jobs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.two figcaption{padding-top:10px}.two .tx p{margin:0 0 16px;font-size:17px}.two dl{margin:24px 0 0;border-top:1px solid var(--line)}.two dl div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font:700 12px var(--mono);text-transform:uppercase}.two dd{margin:0}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px}.grid li[hidden]{display:none}.grid button{all:unset;cursor:pointer;display:block;width:100%}.grid button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}.grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.grid .cut img{filter:grayscale(1);opacity:.62;transition:.25s}.grid .cut button:hover img,.grid .cut button:focus-visible img{filter:none;opacity:1}.grid .kp img{outline:3px solid var(--hot)}.grid span{display:block;font:700 11px/1.45 var(--mono);text-transform:uppercase;margin-top:9px}.grid small{display:block;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--muted)}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}.jobs h3{font-size:clamp(24px,2.3vw,34px);margin:16px 0 8px}.jobs p{margin:0;font-size:16px}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}.rules li{display:grid;grid-template-columns:44px 1fr;padding:22px 0;border-bottom:1px solid var(--line)}.rules b{font:700 13px/2 var(--mono);color:var(--hot);grid-row:span 2}.rules h3{font-size:clamp(24px,2.4vw,34px)}.rules p{margin:8px 0 0;font-size:17px}
+.end{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 18px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border:1px solid var(--ink);text-decoration:none;font:700 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}.btn.hot{background:var(--hot);border-color:var(--hot);color:#0B0B0C}
+.mband{height:clamp(220px,34vw,520px);background:#0B0B0C url(img/band-field.webp) center/cover}
+footer{padding:22px clamp(16px,4vw,48px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.hg,.cmp{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:1fr 1fr}.two .tx{grid-column:1/-1}.jobs{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:1fr}.hero .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+<footer><span>TIGRE STUDIO · HENRY ORTEGA</span><a href="../contact/">CONTACT →</a></footer>
+<script>
+{const R=document.documentElement,tb=document.getElementById('theme');const eff=()=>R.dataset.theme==='light'||R.dataset.theme==='dark'?R.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+tb.addEventListener('click',()=>{R.dataset.theme=eff()==='dark'?'light':'dark';try{localStorage.setItem('tigre-theme',R.dataset.theme)}catch(e){}})}
+{const E={melt:'Melt',slices:'Slices',lino:'LinoCut',mesh:'Luma Mesh',smear:'Smear',dots:'Dot Matrix'};
+const V=[['stripe','Stripe',{melt:[1,'Better than the original. It finally looks like a tiger.'],slices:[0,'Strong, but it reads as a broken file.'],lino:[0,'Loses the spectrum, and the spectrum is the point.']}],
+['t3d','3D T',{melt:[1,'The cover. Odd, physical and still a T.'],smear:[0,'Clever split, but the base steals the show.'],lino:[0,'The crossbar disappears into the black.']}],
+['field','T field',{melt:[1,'Texture first, logo second.'],slices:[0,'Too noisy to sit beside anything.'],lino:[0,'Close. The orange was doing the work.']}],
+['irbis','IRBIS',{lino:[1,'A whole render in one ink. Ready for a box.'],melt:[0,'Fun, but it hides the engineering.'],slices:[0,'The shoe looks damaged, not fast.']}],
+['mark','Mark',{melt:[0,'Still a T. Good graphic, never a logo.'],slices:[0,'Still a T. Reads as a glitch.'],mesh:[0,'Too shy. You can hardly see it.']}],
+['word','Wordmark',{melt:[0,'Readable, but it turns into a horror poster.'],slices:[0,"Can't read the name. Out."],mesh:[0,'Only the edges change.']}],
+['palette','Palette',{melt:[0,'Pretty, but a palette has to be exact.'],slices:[0,'Hardly touches flat colour.'],mesh:[0,'Adds nothing.']}],
+['speaker','Speaker',{melt:[0,'A melted knob is a funny idea, once.'],smear:[0,'Looks like a mistake.'],dots:[0,'The grille idea was already in the product.']}]];
+const $=s=>document.getElementById(s),st=$('stage');let p=0,e='melt';const bt=(v,t,on)=>`<button type="button" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+const draw=()=>{const v=V[p],n=v[2][e];$('pcs').innerHTML=V.map((q,i)=>bt(i,q[1],i===p)).join('');$('efs').innerHTML=Object.keys(v[2]).map(k=>bt(k,E[k],k===e)).join('');$('bf').src=`img/${v[0]}-original.webp`;$('bf').alt=v[1]+', original';$('af').src=`img/${v[0]}-${e}.webp`;$('af').alt=v[1]+', '+E[e];$('tr').textContent=E[e];$('vd').textContent=n[0]?'Kept':'Cut';$('vd').className='vd '+(n[0]?'k':'');$('nt').textContent=v[1]+' × '+E[e];$('np').textContent=n[1]};
+const pick=(id,f)=>$(id).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.v;f(k);draw();$(id).querySelector(`[data-v="${k}"]`).focus()});
+pick('pcs',k=>{p=+k;if(!V[p][2][e])e=Object.keys(V[p][2])[0]});pick('efs',k=>e=k);
+const X=n=>{n=Math.max(0,Math.min(100,n));st.style.setProperty('--x',n+'%');st.setAttribute('aria-valuenow',Math.round(n))};let d=0;const at=ev=>{const r=st.getBoundingClientRect();X((ev.clientX-r.left)/r.width*100)};
+st.addEventListener('pointerdown',ev=>{d=1;st.setPointerCapture(ev.pointerId);at(ev)});st.addEventListener('pointermove',ev=>d&&at(ev));['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>d=0));
+st.addEventListener('keydown',ev=>{const n=+st.getAttribute('aria-valuenow');if(ev.key==='ArrowLeft'){X(n-5);ev.preventDefault()}if(ev.key==='ArrowRight'){X(n+5);ev.preventDefault()}});
+$('grid').innerHTML=V.flatMap((v,i)=>Object.entries(v[2]).map(([k,n])=>`<li class="${n[0]?'kp':'cut'}"><button type="button" data-p="${i}" data-e="${k}"><img src="img/${v[0]}-${k}.webp" width="1080" height="1350" loading="lazy" alt="${v[1]}, ${E[k]}"><span>${v[1]} × ${E[k]}</span><small>${n[1]}</small></button></li>`)).join('');
+$('grid').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;p=+b.dataset.p;e=b.dataset.e;draw();$('compare').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(q=>q.setAttribute('aria-pressed',q===b));document.querySelectorAll('#grid li').forEach(l=>l.hidden=b.dataset.f!=='all'&&(b.dataset.f==='k')!==l.classList.contains('kp'))});
+X(50);draw()}
+</script>
+<script src="loop.js" defer></script>
+<script src="../system/tigre-field.js"></script>
+<script src="/tl/layer.js?v=30" defer></script>
+</body>
+</html>
