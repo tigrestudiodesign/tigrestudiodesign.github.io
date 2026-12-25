@@ -155,3 +155,9 @@ Keep the mp4 under 12 MB (CRF 21-24).
   Scene 04 and 08 use captures of the page's own Analyse viewer (ball 08, axial) and Build swatch (ball 08 preset). The page's Analyse viewer labels
   utilization in % (1.51 %, "far stronger than needed") while the case and make plan read 1.51 as over the limit: the film makes no steel-utilization claim.
 - `vtt_wrap.py`: splits make_film.py cues over 84 characters in time (sentence breaks first) and wraps them to two lines of 44 with `line:82%`.
+- `kn_xjoint_film.py`: KNIT NODES, the rib 1x1 sleeves knitted in the round onto the X-joint, rebuilt in Blender from the page's published rules (loop equation,
+  rib rule, KB row for rib: 20 st/round, 125 % stretch, 78 % of capacity, 84 rounds; rods at 60 degrees, radius 1, 0.45 either side, after Henry's knit_render.py).
+  Henry's Rhino master (`Computational_Couture_Knit_Nodes.3dm`, 104 MB) is over the Drive limit, so this is a new build: say so in the note. Each round is one
+  curve object; rounds appear cuff to cuff in white yarn, then the page's strain ramp (knRamp) fades in. `DIST=46 KEY=.45 SHY=-.01`, 48 frames, 10 spp: ~33 s a frame.
+  The page's strain node renders (`kn__n_strain_*`) are RGBA with junk in the transparent pixels: flatten them on ink before using them in a film.
+  The page lives in full/index.html: files `img/kn__film.*`, block reuses `.bc-film` and the global `bcFilm()`. Never use the Up Close Vizcom passes (kn__05/07/08/09).

@@ -1,0 +1,145 @@
+{
+ "project": "knit-nodes",
+ "repo": "/home/claude/tigrestudiodesign.github.io",
+ "footer": "RHINO 9 + PYTHON · RENDERED IN CYCLES · NOTHING KNITTED YET · SYNTHETIC VOICE",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "label": "00 · KNIT NODES",
+   "theme": "dark",
+   "layout": "title",
+   "kicker": "CMF · COMPUTATIONAL TEXTILES · RHINO 9 + PYTHON",
+   "head": "KNIT NODES",
+   "sub": "10 KNITS · 692 ROUNDS · 1 LOOP EQUATION",
+   "line": "Knit Nodes. Ten knit structures, one robotic joint."
+  },
+  {
+   "label": "01 · WHO",
+   "theme": "dark",
+   "layout": "type",
+   "head": "KNIT ON A MOVING PART.",
+   "hot_last": true,
+   "sub": "A JOINT THAT BENDS AND SWELLS · HERE A ROBOTIC X-JOINT, LATER HESTIA",
+   "line": "For a designer choosing a knit for a joint that bends and swells."
+  },
+  {
+   "label": "02 · PROBLEM",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kn__lib_lace.webp",
+   "move": "in",
+   "head": "A FLAT SWATCH HIDES IT",
+   "sub": "SAME YARN, DIFFERENT LOOPS",
+   "bullets": [
+    "Same yarn, very different stretch",
+    "It only shows on a real form",
+    "A swatch lies flat and still"
+   ],
+   "line": "Same yarn, different loops, very different stretch. It only shows on a real form."
+  },
+  {
+   "label": "03 · DECISION",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kn__01_hero.webp",
+   "move": "in",
+   "head": "ONE LOOP, TEN RULES, ONE JOINT",
+   "sub": "0 HAND-DRAWN STITCHES",
+   "bullets": [
+    "One loop equation for every stitch",
+    "Ten stitch rules on row and column",
+    "All ten on the same X-joint"
+   ],
+   "line": "So every stitch comes from one loop equation: ten rules, all knitted in the round on the same joint."
+  },
+  {
+   "label": "04 · IN THE ROUND",
+   "theme": "dark",
+   "layout": "full",
+   "frames": "/tmp/knf/fr/x_*.png",
+   "head": "IN THE ROUND",
+   "sub": "RIB 1X1 · RENDERED FOR THE FILM FROM THE PAGE'S RULES",
+   "line": "Rib one by one, twenty stitches a round. The count is fixed, so the loops open up over the node. Colour shows the stretch.",
+   "cap": "Rib 1×1, 20 stitches a round. The count is fixed, so the loops open up over the node. Colour shows the stretch.",
+   "head_top": true,
+   "poster": true,
+   "poster_at": 0.97,
+   "hold": 0.6,
+   "move": "none"
+  },
+  {
+   "label": "05 · BEHAVIOUR",
+   "theme": "dark",
+   "layout": "right",
+   "img": [
+    "/tmp/knf/rib1.png",
+    "/tmp/knf/cable.png"
+   ],
+   "move": "in",
+   "head": "RIB 78%, CABLE 214%",
+   "sub": "SHARE OF STRETCH CAPACITY USED AT THE NODE",
+   "bullets": [
+    "Ribs hug the node at about 80%",
+    "Jersey and chevron sit at 105%",
+    "Cable, seed and slip brace the joint"
+   ],
+   "line": "Rib uses seventy-eight percent of its stretch capacity. Cable uses two hundred and fourteen: it braces the joint.",
+   "cap": "Rib uses 78% of its stretch capacity. Cable uses 214%: it braces the joint.",
+   "note": "page strain renders flattened onto ink (alpha dropped)"
+  },
+  {
+   "label": "06 · MAKE",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kn__12_wire.webp",
+   "move": "in",
+   "head": "HOW A SLEEVE WOULD BE MADE",
+   "sub": "PLAN, NOT A BUILD · TOLERANCES ARE TARGETS",
+   "bullets": [
+    "Print the X-joint form",
+    "Knit two tubes on a V-bed machine",
+    "Link the crotch, finish the cuffs"
+   ],
+   "line": "The plan: print the joint, knit two tubes on a V-bed machine, link the crotch, finish the cuffs."
+  },
+  {
+   "label": "07 · CMF",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kn__11_clay.webp",
+   "move": "in",
+   "head": "STRUCTURE IS A MATERIAL CHOICE",
+   "sub": "COLOUR THAT CARRIES DATA",
+   "bullets": [
+    "Yarn: matte white, two-ply",
+    "Struts: satin grey",
+    "Strain ramp: blue relaxed, red overstretched"
+   ],
+   "line": "Matte white yarn, satin grey struts, and a strain ramp that turns stretch into a colour a team can read."
+  },
+  {
+   "label": "08 · NOT PROVEN YET",
+   "theme": "dark",
+   "layout": "right",
+   "img": "img/kn__lib_cable.webp",
+   "move": "in",
+   "head": "A DIGITAL STUDY",
+   "sub": "VALUES ARE RULE-OF-THUMB, NOT LAB DATA",
+   "bullets": [
+    "No knitted sample",
+    "No stretch test",
+    "Tests are planned, not run"
+   ],
+   "line": "Not proven yet: the values are rule-of-thumb, not lab data. No knitted sample, no stretch test."
+  },
+  {
+   "label": "09 · TIGRE STUDIO",
+   "theme": "dark",
+   "layout": "end",
+   "head": "KNIT NODES",
+   "sub": "HENRY ORTEGA · TIGRE STUDIO · TIGRESTUDIO.CO",
+   "line": "Knit Nodes. Scripted and rendered, nothing knitted or tested yet."
+  }
+ ]
+}
