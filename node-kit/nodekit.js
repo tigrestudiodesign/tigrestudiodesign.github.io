@@ -216,7 +216,7 @@ $('tPop').addEventListener('click',e=>{popT=popT?0:1;e.currentTarget.textContent
 $('tRand').addEventListener('click',()=>{const pick=a=>a[Math.floor(Math.random()*a.length)];S.style=pick(Object.keys(STYLES));for(const [k] of PARTS)S.col[k]=pick(PAL[k]);S.kit=KIT.map(k=>k[0]).filter(()=>Math.random()>.4);rebuild();save();toast('NEW BUILD: '+STYLES[S.style].name.toUpperCase())});
 
 /* ---------- loop ---------- */
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?44:32;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(stage);size();
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const wide=innerWidth>980&&w/h>=1;cam.fov=w/h<1?44:wide?34.5:32;/* desktop: slide the bike right of the title block */if(wide)cam.setViewOffset(w,h,-Math.round(w*.095),0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()};new ResizeObserver(size).observe(stage);size();
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(stage);
 rebuild();$('loading').remove();
 /* assembly intro: frame drops onto its wheels, then each clip-on snaps in */
