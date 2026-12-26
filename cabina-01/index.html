@@ -116,6 +116,26 @@ main .mut,main .dt figcaption,main .g2 figcaption{opacity:1}main .mono{color:#a3
 @media(max-width:900px){.mk-t tr{padding:10px 0}.mk-t td[data-l]::before{display:inline;margin-right:6px}.mk-t td{font-size:13px;line-height:1.4}.mk-t td small{display:inline;margin-left:6px}}
 @media(max-width:600px){.mkd{width:8px;height:8px;margin:-4px 0 0 -4px}.mkd::after{width:18px}.mkd span{width:18px;height:18px;left:-24px;top:-24px;font-size:8.5px}.mkr span{left:14px}}
 .mk-k1{grid-template-columns:1fr!important}.mk-k1>div{max-width:none}.mk-h3{margin-top:22px!important}.mk-k1 ul{columns:2;column-gap:36px}@media(max-width:900px){.mk-k1 ul{columns:1}.mk{margin-top:18px}.mk-k{margin-top:18px}.mk-h3{margin-top:16px!important}}
+.asm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:22px;align-items:start}
+.asm-b{border:1px solid var(--line);padding:20px;min-width:0}
+.asm-k{font:400 11px/1.3 var(--mono);letter-spacing:.1em;color:var(--hot);margin:0 0 12px}
+html[data-theme=light] .asm-k{color:#AD3409}
+.asm-o{margin:0;padding:0;list-style:none;counter-reset:asm}
+.asm-o li{counter-increment:asm;position:relative;padding:0 0 10px 34px;font-size:14.5px;line-height:1.45;font-weight:500}
+.asm-o li::before{content:counter(asm,decimal-leading-zero);position:absolute;left:0;top:1px;font:700 12px/1.4 var(--mono);color:var(--hot)}
+html[data-theme=light] .asm-o li::before{color:#AD3409}
+.asm-o b{font-weight:800}
+.asm-w{display:inline-block;font-size:10px;letter-spacing:.1em;border:1px solid var(--line);padding:1px 5px;margin-right:7px;vertical-align:1px;opacity:.8}
+.asm-c{border-color:var(--hot)}
+.asm-t{width:100%;border-collapse:collapse;font-size:14px}
+.asm-t th{text-align:left;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7;padding:0 8px 10px 0;border-bottom:1px solid var(--line)}
+.asm-t td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.asm-t td:nth-child(n+2),.asm-t th:nth-child(n+2){text-align:right;white-space:nowrap;padding-left:10px}
+.asm-t small{display:block;font-size:12.5px;opacity:.75;font-weight:500;margin-top:2px}
+.asm-s td{font-weight:800;border-bottom-width:2px}.asm-tot td{color:var(--hot);border-bottom:0}html[data-theme=light] .asm-tot td{color:#AD3409}
+.asm-d{font-size:14.5px;line-height:1.45;margin:14px 0 0;font-weight:500}
+.asm-n{font-size:11px;line-height:1.5;letter-spacing:.04em;opacity:.75;margin:12px 0 0}
+@media (max-width:860px){.asm{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}.asm-b{padding:14px}.asm-o li{font-size:13.5px;line-height:1.4;padding:0 0 4px 26px}.asm-t td{padding:5px 6px 5px 0}.asm-t small{font-size:12px}.asm-n{margin-top:8px}#assembly{margin-top:22px}.asm-l{display:none}.asm-b .asm-k{margin-bottom:8px}.asm+.mk-k{margin-top:10px}.asm-d{font-size:13.5px}}
 .mkw{margin-bottom:34px!important}.mkw>.pf-cap{position:absolute;left:0;right:0;top:100%;margin-top:8px}
 .mk-n{font-size:12.5px;line-height:1.5;opacity:.75;font-weight:500}.mkd span{color:#0b0b0c!important;font-weight:700}
 .mk-nx{margin:0;font-weight:500;font-size:15.5px;line-height:1.5}
@@ -249,6 +269,33 @@ main .fd-tag{display:block;color:var(--hot);font-size:11.5px;letter-spacing:.12e
  <div class="mk mi"><div class="mapw mkw"><button class="shot" type="button" data-full="img/make_inner.webp" aria-label="Enlarge: Console body, part 01, turned upside down on a grey sweep: the open underside shows the 2.5 mm wall, nine transverse ribs and a spine rib, four screw bosses with gussets, six clip towers on the side walls and two cup wells"><img src="img/make_inner.webp" width="2400" height="1500" alt="Console body, part 01, turned upside down on a grey sweep: the open underside shows the 2.5 mm wall, nine transverse ribs and a spine rib, four screw bosses with gussets, six clip towers on the side walls and two cup wells" loading="lazy"></button><a class="dot mkd mkr" href="#mia" style="left:25.73%;top:40.74%" aria-label="A Wall and open underside: go to row"><span class="mono">A</span></a><a class="dot mkd" href="#mib" style="left:31.20%;top:18.55%" aria-label="B Transverse ribs: go to row"><span class="mono">B</span></a><a class="dot mkd mkr" href="#mic" style="left:46.61%;top:45.02%" aria-label="C Screw bosses: go to row"><span class="mono">C</span></a><a class="dot mkd mkr" href="#mid" style="left:66.55%;top:41.23%" aria-label="D Clip towers: go to row"><span class="mono">D</span></a><a class="dot mkd" href="#mie" style="left:45.90%;top:33.96%" aria-label="E Cup wells: go to row"><span class="mono">E</span></a><a class="dot mkd" href="#mif" style="left:25.56%;top:34.36%" aria-label="F Spine rib: go to row"><span class="mono">F</span></a><span class="pf-cap mono">Part 01 upside down · proposal modelled on the Rhino body · Cycles</span></div>
  <div class="tw"><table class="cmft spec-t mk-t"><thead><tr><th>#</th><th>Feature · size</th><th>Rule (target)</th><th>Why</th></tr></thead><tbody><tr id="mia"><td class="mono">A</td><td><b>Wall + open underside</b><small class="mono">2.5 mm nominal · rim 14 mm above the lowest skin</small></td><td data-l="Rule (target)">One wall thickness everywhere; the core comes in from below, so the grained show side stays one clean cavity</td><td data-l="Why">Even cooling and no sink marks on the grain</td></tr><tr id="mib"><td class="mono">B</td><td><b>Transverse ribs</b><small class="mono">9 × 1.5 mm, 7.5 mm tall, 70 mm pitch</small></td><td data-l="Rule (target)">Rib root 60% of the wall, height 3 × wall, end square 12 mm short of the rim; 0.5° draft and R0.5 root fillet still to add</td><td data-l="Why">Stops the 894 mm body twisting or drumming under an elbow</td></tr><tr id="mic"><td class="mono">C</td><td><b>Screw bosses</b><small class="mono">4 × Ø 12 mm, Ø 4.2 mm pilot, 40 mm tall · 160 × 110 mm pattern</small></td><td data-l="Rule (target)">Rule of thumb for thread-forming screws in PP: pilot 0.7 d, boss 2 d, engagement 2 d; two 1.5 mm gussets each</td><td data-l="Why">Four 6 mm thread-forming screws come up through the stem’s top flange (part 10)</td></tr><tr id="mid"><td class="mono">D</td><td><b>Clip towers</b><small class="mono">6 × 14 × 14 × 16 mm, 8 × 5 mm window</small></td><td data-l="Rule (target)">Stand off the side wall, so no sink shows on the show side; 3 per side, as part 03 is held</td><td data-l="Why">The side trims push in and pull out for service</td></tr><tr id="mie"><td class="mono">E</td><td><b>Cup wells</b><small class="mono">2 × ID 76 mm, 90 mm deep, 2.5 mm wall</small></td><td data-l="Rule (target)">Moulded in the body; the liners (part 05) lie loose inside, the rings (04) snap to the rim</td><td data-l="Why">One tool makes the pocket, no extra part</td></tr><tr id="mif"><td class="mono">F</td><td><b>Spine rib</b><small class="mono">1.5 × 7.5 mm, 560 mm long, on the centreline</small></td><td data-l="Rule (target)">Ties the ribs into a grid and stops at the cup wells</td><td data-l="Why">Carries the lid hinge load into the whole body</td></tr></tbody></table>
  <p class="spec-n mk-n">Proposal, modelled for this page with exact booleans on the body loft. Not modelled yet: draft on ribs and bosses, fillets, gate positions, the stem flange and the two climate-pod bosses. Nothing here has been moulded, measured or tested.</p></div></div>
+ <h3 class="mi-h" id="assembly">ASSEMBLY ORDER · COST PER CONSOLE</h3>
+ <p class="lede mi-l asm-l">How the twelve parts go together and what one console costs. All numbers are estimates, not quotes.</p>
+ <div class="asm">
+ <div class="asm-b"><p class="asm-k mono">BUILD ORDER · 8 STEPS · ABOUT 12 MIN</p><ol class="asm-o">
+ <li><span class="asm-w mono">BENCH 2:00</span><b>Strips 03 into body 01.</b> Clips, 3 per side, 2 in front; 1.0 mm gap.</li>
+ <li><span class="asm-w mono">BENCH 1:00</span><b>Gloss top 12.</b> Snap hooks; gap 1.0 mm, flush ± 0.3 mm on a gauge.</li>
+ <li><span class="asm-w mono">BENCH 1:30</span><b>Cup rings 04, liners 05.</b> 3 snap tabs per ring, flush ± 0.3 mm; liners loose.</li>
+ <li><span class="asm-w mono">BENCH 1:30</span><b>Dial 06, light ring 07.</b> Ring heat-staked to the dial module; dial splined on, circlip.</li>
+ <li><span class="asm-w mono">BENCH 1:30</span><b>Pod 08, knobs 09.</b> 2 screws from below, 0.5 mm reveal; knobs pressed on.</li>
+ <li><span class="asm-w mono">BENCH 1:30</span><b>Lid 02.</b> 2 × M5 hinge (5&nbsp;Nm), damper; 3.0 ± 0.5 mm gap set with a spacer.</li>
+ <li><span class="asm-w asm-c mono">IN CAR 1:30</span><b>Foot 11, stem 10.</b> Foot to floor-pan weld nuts, stem to foot: 4 × M8 each (25&nbsp;Nm).</li>
+ <li><span class="asm-w asm-c mono">IN CAR 1:30</span><b>Body 01 onto stem 10.</b> 4 × 6 mm thread-forming screws into bosses C (3&nbsp;Nm, stop at seat). Plug in dial 06, pod 08; check gap, flush at 8 points.</li>
+ </ol><p class="mono asm-n">Step times in min:sec, about 9 min bench and 3 in car (estimates). Torques are starting targets for the first parts.</p></div>
+ <div class="asm-b"><p class="asm-k mono">COST PER CONSOLE · ESTIMATE · USD</p><table class="asm-t"><thead><tr><th>Parts</th><th>Piece</th><th>Tooling</th></tr></thead><tbody>
+ <tr><td><b>01 · 08 · 12</b><small>Moulded body, pod, top</small></td><td class="mono">23–34</td><td class="mono">450–670k</td></tr>
+ <tr><td><b>02</b><small>Foam and leather lid</small></td><td class="mono">22–35</td><td class="mono">60–90k</td></tr>
+ <tr><td><b>03 · 04 · 06 · 09</b><small>Aluminium trim, dial, knobs</small></td><td class="mono">41–67</td><td class="mono">8–15k</td></tr>
+ <tr><td><b>05 · 07</b><small>Liners, light ring</small></td><td class="mono">1–3</td><td class="mono">35–55k</td></tr>
+ <tr><td><b>10 · 11</b><small>Steel stem, foot</small></td><td class="mono">15–23</td><td class="mono">30–48k</td></tr>
+ <tr class="asm-s"><td><b>Parts per console</b></td><td class="mono">102–162</td><td class="mono">—</td></tr>
+ <tr class="asm-s"><td><b>Tooling total</b></td><td class="mono">—</td><td class="mono">583–878k</td></tr>
+ <tr class="asm-s"><td><b>Tooling per console</b></td><td class="mono">4–6</td><td class="mono">—</td></tr>
+ <tr class="asm-s asm-tot"><td><b>ALL-IN PER CONSOLE</b></td><td class="mono">106–168</td><td class="mono">estimate</td></tr>
+ </tbody></table>
+ <p class="asm-d"><b>What it tells me:</b> aluminium is about 40% of piece cost. First saving to study: die-cast knobs and rings.</p>
+ <p class="mono asm-n">Assumes 50,000 a year for 3 years: tooling ÷ 150,000 consoles, rounded up to the dollar. Excludes encoders, LED board, harness, labour, freight, margin. Not supplier quotes.</p></div>
+ </div>
  <div class="kp mk-k mk-k1"><div><h3>WHAT I WOULD TEST FIRST</h3><ul><li>Lid: 10,000 open-close cycles, then re-measure the 3.0 mm gap.</li><li>Squeak and rattle: trims and lid on a shaker, aluminium against grained PP.</li><li>Grain: first tool trial, no scuffing on ejection at 3° draft.</li><li>Cup rings: push-out force with a full 1 litre bottle dropped in.</li><li>Light ring: even glow, no hot spots over the LEDs.</li></ul><h3 class="mk-h3">WHAT COMES NEXT FOR THE WHOLE CABIN</h3><p class="mk-nx">This is a digital study. Before any of it could be signed off it needs physical samples: a leather and knit set per colourway, one grain plaque, one bronze master, and a check of all of them side by side in daylight.</p><p class="mono spec-n" style="margin-top:14px">None of the parts or tests above has been built, quoted or run.</p></div></div>
 </div></section>
 
