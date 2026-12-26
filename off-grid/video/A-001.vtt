@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.710
+Let's start with a box table.
+
+2
+00:00:02.740 --> 00:00:06.872
+Five boxes and a few numbers, and every part knows where the others are.
+
+3
+00:00:06.902 --> 00:00:09.612
+Change one number and the whole table follows.
+
+4
+00:00:11.242 --> 00:00:12.814
+Six sliders first.
+
+5
+00:00:12.844 --> 00:00:15.623
+Length, depth and height are the outside of the table.
+
+6
+00:00:15.653 --> 00:00:17.579
+Top is how thick the board is.
+
+7
+00:00:17.609 --> 00:00:19.698
+Leg is the size of each leg.
+
+8
+00:00:19.728 --> 00:00:22.757
+Leg inset is how far the legs sit in from the edge.
+
+9
+00:00:23.837 --> 00:00:26.244
+First we need the middle of the table top.
+
+10
+00:00:26.274 --> 00:00:29.214
+That's the height, minus half the thickness of the board.
+
+11
+00:00:29.844 --> 00:00:32.299
+Construct Point puts that number in Z.
+
+12
+00:00:32.329 --> 00:00:35.317
+X and Y stay at zero, so the table is centred.
+
+13
+00:00:35.947 --> 00:00:38.486
+Center Box measures from the middle outwards.
+
+14
+00:00:38.516 --> 00:00:41.920
+So we give it half the length, half the depth and half the thickness.
+
+15
+00:00:41.950 --> 00:00:43.135
+There's the top.
+
+16
+00:00:44.215 --> 00:00:46.535
+Now the most useful number in this file.
+
+17
+00:00:46.565 --> 00:00:48.830
+Height minus top gives the leg height.
+
+18
+00:00:48.860 --> 00:00:50.639
+You never have to type it.
+
+19
+00:00:51.719 --> 00:00:54.647
+To place the legs, start with how much to take off.
+
+20
+00:00:54.677 --> 00:00:57.031
+Two times the inset, plus one leg.
+
+21
+00:00:57.661 --> 00:01:01.242
+Subtract that from the length and the depth, and cut each one in half.
+
+22
+00:01:01.272 --> 00:01:03.632
+The two ranges go into a Rectangle.
+
+23
+00:01:03.662 --> 00:01:05.704
+The legs will stand on its corners.
+
+24
+00:01:06.761 --> 00:01:09.818
+Discontinuity finds the sharp points of a curve.
+
+25
+00:01:09.848 --> 00:01:12.727
+On a rectangle, that's exactly the four corners.
+
+26
+00:01:13.807 --> 00:01:18.729
+Move the four corners up by half the leg height, so each point sits in the middle of a leg.
+
+27
+00:01:19.359 --> 00:01:21.926
+One Center Box, four points, four legs.
+
+28
+00:01:21.956 --> 00:01:24.438
+If you had six points you'd get six legs.
+
+29
+00:01:25.518 --> 00:01:26.979
+Last step, the colour.
+
+30
+00:01:27.009 --> 00:01:30.501
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+31
+00:01:30.531 --> 00:01:34.238
+Hide the preview of everything else, so you only see the finished piece.
+
+32
+00:01:34.868 --> 00:01:36.636
+Pull the length and the height.
+
+33
+00:01:36.666 --> 00:01:38.836
+The legs stay under the top on their own.
+
+34
+00:01:39.466 --> 00:01:41.669
+Now push the inset all the way in.
+
+35
+00:01:41.699 --> 00:01:43.718
+They still land in the right place.
+
+36
+00:01:44.348 --> 00:01:45.878
+That's the key idea.
+
+37
+00:01:45.908 --> 00:01:49.908
+Tie the parts together with numbers, and one change updates everything.
+
+38
+00:01:49.938 --> 00:01:52.140
+Never type the leg height by hand.
+
+39
+00:01:52.170 --> 00:01:55.016
+The finished definition is on the Tigre archive.

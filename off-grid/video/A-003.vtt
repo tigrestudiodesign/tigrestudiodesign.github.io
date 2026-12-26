@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.326
+Three round tables that slide under each other.
+
+2
+00:00:03.356 --> 00:00:06.656
+They look like three designs, but there's only one definition.
+
+3
+00:00:06.686 --> 00:00:08.892
+Each table just gets a different number.
+
+4
+00:00:10.522 --> 00:00:11.847
+Five sliders.
+
+5
+00:00:11.877 --> 00:00:19.256
+The small radius, how much each table grows, the height of the tallest one, how much each table steps down, and the number of legs.
+
+6
+00:00:20.336 --> 00:00:22.630
+We number the tables zero, one and two.
+
+7
+00:00:22.660 --> 00:00:27.238
+Power raises the growth to that number, and we multiply by the small radius.
+
+8
+00:00:27.268 --> 00:00:30.746
+So the first table stays as it is, and the others get wider.
+
+9
+00:00:31.826 --> 00:00:33.651
+The heights work the same way.
+
+10
+00:00:33.681 --> 00:00:37.110
+Table number times the step, taken away from the tall height.
+
+11
+00:00:37.140 --> 00:00:39.913
+Wider tables are lower, so they fit underneath.
+
+12
+00:00:40.993 --> 00:00:42.966
+The top starts as a side view.
+
+13
+00:00:42.996 --> 00:00:45.662
+Six points draw half a plate with a soft edge.
+
+14
+00:00:45.692 --> 00:00:50.159
+We graft the radii, so each table gets its own branch, and its own profile.
+
+15
+00:00:50.789 --> 00:00:54.228
+Revolution turns each profile around a vertical line.
+
+16
+00:00:54.258 --> 00:00:56.593
+Three tops, all in the same spot for now.
+
+17
+00:00:57.223 --> 00:01:00.360
+A small formula works out where each table should stand.
+
+18
+00:01:00.390 --> 00:01:02.727
+Move sends each top to its own place.
+
+19
+00:01:05.123 --> 00:01:09.250
+List Item picks them one at a time, so each top can have its own colour.
+
+20
+00:01:11.073 --> 00:01:14.227
+For the legs, divide a full circle by the number of legs.
+
+21
+00:01:14.257 --> 00:01:16.606
+Series gives one angle for each leg.
+
+22
+00:01:17.236 --> 00:01:20.687
+The top of each leg sits at sixty-two percent of the radius.
+
+23
+00:01:25.136 --> 00:01:27.343
+The foot sits at eighty-eight percent.
+
+24
+00:01:27.373 --> 00:01:30.019
+That small difference is what makes the legs splay.
+
+25
+00:01:30.736 --> 00:01:32.742
+A Line joins the two points.
+
+26
+00:01:32.772 --> 00:01:37.259
+Pipe Variable makes it thirteen at the top and eight at the floor, so the legs taper.
+
+27
+00:01:38.339 --> 00:01:43.420
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+28
+00:01:45.488 --> 00:01:46.915
+Set grow to one.
+
+29
+00:01:46.945 --> 00:01:49.601
+Three equal tables, and they no longer nest.
+
+30
+00:01:49.631 --> 00:01:51.063
+Then make it bigger.
+
+31
+00:01:51.693 --> 00:01:54.638
+Change the legs, and all three tables change together.
+
+32
+00:01:55.268 --> 00:01:58.306
+A family is one rule with a different number each time.
+
+33
+00:01:58.336 --> 00:02:00.400
+So don't make three definitions.
+
+34
+00:02:00.430 --> 00:02:02.376
+Make one, and feed it a list.
+
+35
+00:02:02.406 --> 00:02:05.252
+The finished definition is on the Tigre archive.

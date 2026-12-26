@@ -1,0 +1,237 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.471
+This is a drilled block.
+
+2
+00:00:02.501 --> 00:00:06.435
+One solid, forty-nine holes, and every hole has its own size.
+
+3
+00:00:06.465 --> 00:00:11.495
+We'll build it in Grasshopper, one component at a time, so open Rhino and follow along.
+
+4
+00:00:13.125 --> 00:00:15.206
+Start with five number sliders.
+
+5
+00:00:15.236 --> 00:00:17.220
+Side is the width of the block.
+
+6
+00:00:17.250 --> 00:00:19.140
+Thickness is how tall it is.
+
+7
+00:00:19.170 --> 00:00:21.153
+Holes each way sets the grid.
+
+8
+00:00:21.183 --> 00:00:23.756
+The last two are the smallest and the biggest hole.
+
+9
+00:00:24.836 --> 00:00:26.191
+First, the block.
+
+10
+00:00:26.221 --> 00:00:27.540
+Add a Division.
+
+11
+00:00:27.570 --> 00:00:30.278
+Side goes into A, and you type a two into B.
+
+12
+00:00:30.308 --> 00:00:32.082
+Now we have half the width.
+
+13
+00:00:32.712 --> 00:00:35.811
+Add a Negative, and we also have minus half the width.
+
+14
+00:00:36.441 --> 00:00:41.574
+Construct Domain turns those two numbers into a range, from minus half to plus half.
+
+15
+00:00:41.604 --> 00:00:43.865
+That keeps the block centred on zero.
+
+16
+00:00:44.495 --> 00:00:47.792
+Plug that same range into X and Y of a Rectangle.
+
+17
+00:00:47.822 --> 00:00:49.768
+There's the outline of the block.
+
+18
+00:00:50.848 --> 00:00:52.156
+Next, the grid.
+
+19
+00:00:52.186 --> 00:00:54.280
+We need one number for every hole.
+
+20
+00:00:54.310 --> 00:00:56.946
+So multiply holes each way by itself.
+
+21
+00:00:56.976 --> 00:00:59.319
+Seven times seven is forty-nine.
+
+22
+00:00:59.949 --> 00:01:02.437
+Add a Series and connect that to its count.
+
+23
+00:01:02.467 --> 00:01:05.965
+It gives us the numbers zero to forty-eight, one for each hole.
+
+24
+00:01:06.595 --> 00:01:10.033
+Now two Expressions turn each number into a place on the grid.
+
+25
+00:01:10.063 --> 00:01:13.336
+The first one divides and rounds down, so it gives the row.
+
+26
+00:01:13.366 --> 00:01:16.381
+The second one gives what's left over, and that's the column.
+
+27
+00:01:17.011 --> 00:01:20.067
+Two more Expressions move each hole to the middle of its cell.
+
+28
+00:01:20.097 --> 00:01:23.421
+Now every hole has a U and a V, between zero and one.
+
+29
+00:01:24.051 --> 00:01:27.972
+Take away a half to centre the grid, then multiply by the side.
+
+30
+00:01:28.002 --> 00:01:30.621
+The point nine leaves a margin around the edge.
+
+31
+00:01:31.251 --> 00:01:33.316
+Construct Point puts them together.
+
+32
+00:01:33.346 --> 00:01:35.624
+Forty-nine centres, one per cell.
+
+33
+00:01:36.704 --> 00:01:38.568
+This is the interesting part.
+
+34
+00:01:38.598 --> 00:01:42.517
+This Expression measures how far each hole is from one spot on the block.
+
+35
+00:01:42.547 --> 00:01:44.937
+Close to the spot, the answer is near one.
+
+36
+00:01:44.967 --> 00:01:47.190
+Far away, it drops towards zero.
+
+37
+00:01:47.820 --> 00:01:50.617
+Then we use that number to mix the two hole sizes.
+
+38
+00:01:50.647 --> 00:01:52.704
+Near the spot, we get the big hole.
+
+39
+00:01:52.734 --> 00:01:54.394
+Far away, the small one.
+
+40
+00:01:54.424 --> 00:01:56.837
+The last part stops the holes from touching.
+
+41
+00:01:57.917 --> 00:01:59.137
+Time to cut.
+
+42
+00:01:59.167 --> 00:02:02.392
+Add a Circle, with the hole centres and the hole radius.
+
+43
+00:02:03.022 --> 00:02:04.260
+Now a Merge.
+
+44
+00:02:04.290 --> 00:02:06.968
+The rectangle goes in first, then the circles.
+
+45
+00:02:06.998 --> 00:02:11.487
+Right-click both inputs and choose Flatten, so everything lands in one list.
+
+46
+00:02:12.117 --> 00:02:15.924
+Boundary Surfaces reads that list as one outline with holes in it.
+
+47
+00:02:15.954 --> 00:02:18.567
+So it makes a single flat face, already cut.
+
+48
+00:02:19.197 --> 00:02:22.326
+Finally, a Unit Z set to the thickness, and Extrude.
+
+49
+00:02:22.356 --> 00:02:26.209
+The flat face becomes a solid block, and there was no slow boolean.
+
+50
+00:02:27.289 --> 00:02:32.371
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+51
+00:02:33.001 --> 00:02:34.397
+Now play with it.
+
+52
+00:02:34.427 --> 00:02:37.541
+More holes each way, and the grid fills up by itself.
+
+53
+00:02:38.171 --> 00:02:42.255
+Make the big hole the same size as the small one, and the block goes dull.
+
+54
+00:02:42.285 --> 00:02:45.129
+The change in size is what makes it interesting.
+
+55
+00:02:45.759 --> 00:02:47.704
+So remember the key idea.
+
+56
+00:02:47.734 --> 00:02:49.754
+Many cutters, one operation.
+
+57
+00:02:49.784 --> 00:02:51.812
+Don't cut the holes one by one.
+
+58
+00:02:51.842 --> 00:02:54.027
+Join them first, then cut once.
+
+59
+00:02:54.057 --> 00:02:56.903
+The finished definition is on the Tigre archive.

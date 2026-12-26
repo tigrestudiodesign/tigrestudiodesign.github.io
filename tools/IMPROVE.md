@@ -55,3 +55,6 @@ GitHub Pages publishes at most 1 GB. To stay under it, big download files (Tigre
 - `off-grid/downloads.js` lists the moved archive files; `off-grid/app.js` links those to the branch and everything else to `files/`. A NEW big file: commit it to the `downloads` branch (same path), add its name to `downloads.js`, and keep it off `main`.
 - `404.html` sends old `off-grid/files/...` and `soft-systems/.../files/...` download addresses to the branch copy.
 - Run `python3 tools/size_report.py` before every push; it must say "All within budget."
+
+## Tutorial videos live on the `videos` branch (Dec 26 2026)
+The Tigre 3D Archive tutorials (`A-001.mp4` ...) are served from the repository's `videos` branch, the same way as `downloads`, so they don't count toward the 1 GB site. Never delete or rewrite that branch. Posters and captions are on `main` in `off-grid/video/`; `off-grid/videos.js` lists the finished films and their chapters. `off-grid/app.js` plays them (and loads the file whole if a browser refuses to stream it).
