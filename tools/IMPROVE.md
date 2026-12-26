@@ -47,3 +47,11 @@ Before any push that changes a page:
 2. `python3 tools/gate.py "<route>" ["<route>" ...] --out DIR` must print `GATE: PASS`. It opens the live version and the new one side by side at 1440 and 390 and fails on a missing restore point, deleted files, lost text or images, new JS errors, failed requests, broken images or sideways scroll. It also saves before/after screenshots for the visual check.
 3. When a shared file changes (`system/`, `mood/`, shared CSS or JS), pass every page that uses it: one attribute name used by two scripts broke the SY-5000 picker for six days with no error anywhere.
 4. To undo a release: `git revert` the commit and push. Never reset or force-push main, never squash its history.
+
+## Large downloads live on the `downloads` branch (Dec 26 2026, Henry: "lo que sea mejor para guardar espacio")
+GitHub Pages publishes at most 1 GB. To stay under it, big download files (Tigre 3D Archive step-sheet PDFs, Rhino .3dm and zips in `off-grid/files/`; the SOFT SYSTEMS books, print sheets and step/app zips in `soft-systems/**/files/`) were taken off `main` and are served from the repository's `downloads` branch:
+`https://raw.githubusercontent.com/tigrestudiodesign/tigrestudiodesign.github.io/downloads/<same path>`.
+- Never delete or rewrite the `downloads` branch: the pages link to it. Masters of the same files are also in Henry's Google Drive.
+- `off-grid/downloads.js` lists the moved archive files; `off-grid/app.js` links those to the branch and everything else to `files/`. A NEW big file: commit it to the `downloads` branch (same path), add its name to `downloads.js`, and keep it off `main`.
+- `404.html` sends old `off-grid/files/...` and `soft-systems/.../files/...` download addresses to the branch copy.
+- Run `python3 tools/size_report.py` before every push; it must say "All within budget."
