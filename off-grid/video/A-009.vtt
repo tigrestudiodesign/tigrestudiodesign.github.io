@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.391
+A room inside a hill.
+
+2
+00:00:02.421 --> 00:00:04.318
+The hill is only what's left.
+
+3
+00:00:04.348 --> 00:00:09.669
+The design is the empty part: a perfect cube, a tunnel to walk in, and two shafts of light.
+
+4
+00:00:11.299 --> 00:00:13.274
+Five sliders, all in metres.
+
+5
+00:00:13.304 --> 00:00:17.343
+The room, the height and the radius of the hill, the tunnel and the light shafts.
+
+6
+00:00:18.423 --> 00:00:20.192
+The hill is made of rings.
+
+7
+00:00:20.222 --> 00:00:23.157
+Range goes from one at the ground to zero at the top.
+
+8
+00:00:23.187 --> 00:00:25.805
+Series gives sixty-four angles for each ring.
+
+9
+00:00:26.435 --> 00:00:29.562
+The first Expression makes each ring smaller as it goes up.
+
+10
+00:00:29.592 --> 00:00:33.134
+Two small sine waves make it uneven, so it looks like land.
+
+11
+00:00:33.164 --> 00:00:35.010
+The second one gives the height.
+
+12
+00:00:35.640 --> 00:00:38.366
+Interpolate draws a smooth ring at each level.
+
+13
+00:00:38.396 --> 00:00:41.729
+Graft the range, so every level stays in its own branch.
+
+14
+00:00:42.359 --> 00:00:44.189
+Loft the rings and cap them.
+
+15
+00:00:44.219 --> 00:00:45.411
+That's our hill.
+
+16
+00:00:48.309 --> 00:00:50.718
+The floor of the room is fourteen metres up.
+
+17
+00:00:50.748 --> 00:00:53.402
+So its centre is fourteen, plus half the room.
+
+18
+00:00:54.032 --> 00:00:57.248
+One Center Box, the same size in every direction.
+
+19
+00:00:57.278 --> 00:00:59.115
+It has to be a perfect cube.
+
+20
+00:01:00.195 --> 00:01:02.042
+The tunnel is another box.
+
+21
+00:01:02.072 --> 00:01:05.523
+It starts well outside the hill and runs all the way to the room.
+
+22
+00:01:09.245 --> 00:01:11.398
+The shafts need to reach the surface.
+
+23
+00:01:11.428 --> 00:01:16.136
+So we use the hill formula again to find how high the ground is above each shaft.
+
+24
+00:01:16.766 --> 00:01:20.162
+Then two boxes go from the ceiling of the room up to that height.
+
+25
+00:01:26.266 --> 00:01:28.113
+A thin disc for the ground.
+
+26
+00:01:28.143 --> 00:01:31.963
+And we show the hill as glass, so you can see the empty space inside.
+
+27
+00:01:31.993 --> 00:01:35.474
+If you want to build it, join the voids and subtract them from the hill.
+
+28
+00:01:36.554 --> 00:01:41.636
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+29
+00:01:45.354 --> 00:01:49.286
+Make the room as big as it goes, and check it still fits inside the hill.
+
+30
+00:01:49.916 --> 00:01:52.101
+Now a lower hill, and a wider one.
+
+31
+00:01:52.731 --> 00:01:54.704
+The design is the empty part.
+
+32
+00:01:54.734 --> 00:01:56.395
+So don't model the walls.
+
+33
+00:01:56.424 --> 00:01:58.558
+Model the void, and subtract it.
+
+34
+00:01:58.588 --> 00:02:01.434
+The finished definition is on the Tigre archive.

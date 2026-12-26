@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.915
+A stadium.
+
+2
+00:00:01.945 --> 00:00:06.185
+Two tiers of seats, swept around a pitch, with a ring roof on slim columns.
+
+3
+00:00:06.215 --> 00:00:09.358
+It's big, but it's really one oval and one set of steps.
+
+4
+00:00:10.988 --> 00:00:12.244
+Six sliders.
+
+5
+00:00:12.274 --> 00:00:17.766
+The pitch length and width, the rows in each tier, the slope, how deep the roof is, and the number of columns.
+
+6
+00:00:18.846 --> 00:00:20.913
+The pitch is a thin green box.
+
+7
+00:00:20.943 --> 00:00:23.655
+Every other size in the stadium grows from it.
+
+8
+00:00:24.735 --> 00:00:26.033
+Now the oval.
+
+9
+00:00:26.063 --> 00:00:31.521
+We make ninety-six angles around a circle, and two Expressions turn them into a soft rectangle.
+
+10
+00:00:31.551 --> 00:00:33.696
+This curve is called a superellipse.
+
+11
+00:00:34.326 --> 00:00:38.676
+The pitch size, plus eight metres, plus an offset, gives us the real oval.
+
+12
+00:00:38.706 --> 00:00:42.315
+We graft the offset list, so each offset makes its own curve.
+
+13
+00:00:44.526 --> 00:00:49.573
+Loft joins the four curves, and a second Loft closes the last one back to the first.
+
+14
+00:00:50.203 --> 00:00:52.749
+Brep Join turns them into one closed piece.
+
+15
+00:00:52.779 --> 00:00:54.628
+That's the ground around the pitch.
+
+16
+00:00:55.708 --> 00:00:56.953
+Now the steps.
+
+17
+00:00:56.983 --> 00:01:00.394
+Each row goes back by one tread and up by one rise.
+
+18
+00:01:00.424 --> 00:01:02.353
+The slope decides how high.
+
+19
+00:01:02.983 --> 00:01:05.882
+Weave mixes two lists, one from each, in turns.
+
+20
+00:01:05.912 --> 00:01:07.379
+Out, up, out, up.
+
+21
+00:01:07.409 --> 00:01:08.869
+That's a staircase.
+
+22
+00:01:09.733 --> 00:01:13.716
+Two Merges add the back and the underside, so the profile is closed.
+
+23
+00:01:16.933 --> 00:01:18.512
+Here's the clever part.
+
+24
+00:01:18.542 --> 00:01:21.440
+We feed the staircase into the same oval formula.
+
+25
+00:01:21.470 --> 00:01:24.800
+Every point of the profile becomes one ring around the pitch.
+
+26
+00:01:25.430 --> 00:01:27.817
+Loft the rings, close the shape, join it.
+
+27
+00:01:27.847 --> 00:01:29.353
+That's the lower tier.
+
+28
+00:01:33.330 --> 00:01:38.010
+The upper tier uses the same steps, but we add some height and some distance first.
+
+29
+00:01:43.530 --> 00:01:45.468
+Loft, close and join again.
+
+30
+00:01:50.730 --> 00:01:53.372
+The roof sits six metres above the last row.
+
+31
+00:01:54.280 --> 00:01:58.686
+Four offsets give us four more ovals, and two of them reach in over the seats.
+
+32
+00:02:09.680 --> 00:02:11.824
+The same recipe closes the ring.
+
+33
+00:02:18.030 --> 00:02:22.346
+For the columns, we pick angles around the oval and place a point just outside.
+
+34
+00:02:23.080 --> 00:02:25.978
+One Cylinder on each point, as tall as the roof.
+
+35
+00:02:29.130 --> 00:02:31.282
+To finish, give each part its colour.
+
+36
+00:02:31.312 --> 00:02:33.782
+That's a Colour Swatch and a Custom Preview.
+
+37
+00:02:33.812 --> 00:02:35.932
+Then turn off all the other previews.
+
+38
+00:02:39.580 --> 00:02:41.222
+Make the slope steeper.
+
+39
+00:02:41.252 --> 00:02:44.544
+The last row comes closer to the pitch, but it's a hard climb.
+
+40
+00:02:45.174 --> 00:02:46.518
+Add more rows.
+
+41
+00:02:46.548 --> 00:02:48.510
+The roof goes up by itself.
+
+42
+00:02:49.140 --> 00:02:52.240
+One step profile and one oval make a whole bowl.
+
+43
+00:02:52.270 --> 00:02:56.224
+Just keep the same number of points on every curve, or the seats will twist.
+
+44
+00:02:56.254 --> 00:02:59.100
+The finished definition is on the Tigre archive.
