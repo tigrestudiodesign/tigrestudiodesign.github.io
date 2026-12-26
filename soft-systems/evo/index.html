@@ -173,6 +173,42 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
 .efplay i{display:block;width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
 .efplay[hidden]{display:none}
 @media(max-width:600px){.efplay{gap:8px;padding:10px 14px 10px 10px;font-size:11px;letter-spacing:.08em}.efplay i{border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}
+
+.ecmf{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.ecmf-h h3{font:900 clamp(30px,3.4vw,48px)/.95 var(--disp);margin:6px 0 0;letter-spacing:-.01em}
+.ecmf-k{color:var(--hot);font-size:11px;letter-spacing:.12em;margin:0}
+.ecmf-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.ecmf-l p{margin:0;font-size:15px;line-height:1.45;opacity:.9}.ecmf-l b{color:var(--hot);display:block;font:400 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.ect{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+.ect th{font:400 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--mute);padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+.ect td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ect td small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.ect td b{font-weight:700}.ect td[data-l^=Finish] b{white-space:nowrap}
+.ecn{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--hot);color:#0b0b0c;font:700 11px/20px var(--mono);margin-right:8px}
+.ecz{display:grid;grid-template-columns:22px auto;column-gap:8px;align-items:center}
+.ecz i{grid-row:span 2;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.ecz b{font:600 12px/1.2 var(--mono)}.ecz span{font:400 10.5px/1.3 var(--mono);color:var(--mute);white-space:nowrap}
+.ect .ecw{color:#b9b9be;max-width:30ch}
+.ecmf-n{font-size:10.5px;letter-spacing:.05em;color:var(--mute);max-width:110ch;margin:0}
+html[data-theme=light] .ect th,html[data-theme=light] .ect td{border-color:#d6d2ca}
+html[data-theme=light] .ect th,html[data-theme=light] .ect td small,html[data-theme=light] .ecz span,html[data-theme=light] .ecmf-n{color:#5c5c62}
+html[data-theme=light] .ect .ecw{color:#3e3e43}
+html[data-theme=light] .ecmf-k,html[data-theme=light] .ecmf-l b{color:#AD3409}
+html[data-theme=light] .ecz i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@media(max-width:1100px){.ecmf-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ecmf-l{grid-template-columns:minmax(0,1fr);gap:14px}
+ .ect thead{display:none}.ect,.ect tbody,.ect tr{display:block}
+ .ect tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+ html[data-theme=light] .ect tr{border-color:#d6d2ca}
+ .ect td{border:0;padding:0}
+ .ect td[data-l=Zone],.ect td[data-l=Why]{grid-column:1/-1}
+ .ect td[data-l^=Material]{grid-column:1/3}
+ .ect td[data-l=SIGNAL]::before,.ect td[data-l=OXIDE]::before,.ect td[data-l=GLACIER]::before,.ect td[data-l^=Material]::before,.ect td[data-l^=Finish]::before{content:attr(data-l);display:block;font:400 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+ html[data-theme=light] .ect td::before{color:#5c5c62!important}
+ .ecz{grid-template-columns:18px minmax(0,1fr);column-gap:6px}.ecz i{width:18px;height:18px}.ecz b{font-size:11px}.ecz span{font-size:9.5px;white-space:normal}
+ .ect .ecw{max-width:none}
+ .ect td[data-l^=Material] small{display:none}.ect td[data-l=Zone] small{display:inline;margin-left:6px}
+ .ect tr{gap:8px 10px;padding:14px 0}.ecmf-l p{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -416,6 +452,18 @@ html[data-theme=light] .cmp td,html[data-theme=light] .cmp th{border-color:#d6d2
  <div class="r-two">
   <figure><button class="shot stu" type="button" data-full="img/e8_studio_edge.webp" aria-label="Enlarge: Close-up of the GLACIER armrest from the hand end"><img src="img/e8_studio_edge.webp" alt="Close-up of the GLACIER armrest from the hand end: open cool-grey lattice, thin struts, base skin visible underneath" width="1600" height="1000" loading="lazy"></button><figcaption class="mono">GLACIER · the hand end, where the struts are thinnest</figcaption></figure>
   <figure><button class="shot stu" type="button" data-full="img/e8_studio_family.webp" aria-label="Enlarge: The three colourways side by side from above"><img src="img/e8_studio_family.webp" alt="The three colourways side by side from above: GLACIER, SIGNAL and OXIDE, each with the same pressure shape" width="1920" height="1080" loading="lazy"></button><figcaption class="mono">Same file, three materials: GLACIER, SIGNAL, OXIDE</figcaption></figure>
+ </div>
+
+ <div class="ecmf" id="cmf">
+  <div class="ecmf-h"><p class="mono ecmf-k">E8 · CMF PER ZONE</p><h3>ONE FILE, FOUR FILAMENTS</h3></div>
+  <div class="ecmf-l">
+   <p><b>What changes</b>Only the four filament colours. The lattice, every strut size and the print file are the same in all three colourways.</p>
+   <p><b>What stays</b>One material. Firmness comes from strut size, not from a harder grade, so one TPU 95A grade prints every zone. The colour shows the pressure map: brightest at the elbow, quiet at the edges, darkest at the base.</p>
+   <p><b>Why three</b>SIGNAL puts the Tigre orange on graphite for a dark cabin; OXIDE is a warm version for brown and tan trims; GLACIER is the cool, light version for grey cabins.</p>
+   <p><b>Watch first</b>GLACIER's near-white elbow zone will show skin oil and dirt first. That is the first wear test.</p>
+  </div>
+  <div class="ecmf-s"><table class="ect"><thead><tr><th>Zone</th><th>Material · process</th><th>Finish, 60°</th><th>SIGNAL</th><th>OXIDE</th><th>GLACIER</th><th>Why</th></tr></thead><tbody><tr><td data-l="Zone"><span class="ecn">1</span><b>FIRM</b><small>Elbow peak · the thickest struts</small></td><td data-l="Material · process">TPU 95A struts, FDM<small>0.4 mm nozzle · 0.2 mm layers</small></td><td data-l="Finish, 60°">Satin-matte · <b>10 GU ±3</b><small>as printed, no coating · TARGET</small></td><td data-l="SIGNAL"><span class="ecz"><i style="background:#FFB62E"></i><b>#FFB62E</b><span>L&nbsp;79 · a&nbsp;16 · b&nbsp;73</span></span></td><td data-l="OXIDE"><span class="ecz"><i style="background:#E8933A"></i><b>#E8933A</b><span>L&nbsp;68 · a&nbsp;25 · b&nbsp;58</span></span></td><td data-l="GLACIER"><span class="ecz"><i style="background:#F1F6F9"></i><b>#F1F6F9</b><span>L&nbsp;97 · a&nbsp;-1 · b&nbsp;-2</span></span></td><td data-l="Why" class="ecw">The brightest colour sits where the elbow presses hardest, so the pressure map reads without a legend.</td></tr><tr><td data-l="Zone"><span class="ecn">2</span><b>MID</b><small>Forearm path · struts getting thicker</small></td><td data-l="Material · process">TPU 95A struts, FDM<small>same filament grade, colour only</small></td><td data-l="Finish, 60°">Satin-matte · <b>10 GU ±3</b><small>as printed · TARGET</small></td><td data-l="SIGNAL"><span class="ecz"><i style="background:#FF4A12"></i><b>#FF4A12</b><span>L&nbsp;58 · a&nbsp;66 · b&nbsp;65</span></span></td><td data-l="OXIDE"><span class="ecz"><i style="background:#BE1E33"></i><b>#BE1E33</b><span>L&nbsp;41 · a&nbsp;61 · b&nbsp;31</span></span></td><td data-l="GLACIER"><span class="ecz"><i style="background:#5FC0EE"></i><b>#5FC0EE</b><span>L&nbsp;74 · a&nbsp;-15 · b&nbsp;-31</span></span></td><td data-l="Why" class="ecw">Leads the eye from the hand end to the elbow along the line the forearm rests on.</td></tr><tr><td data-l="Zone"><span class="ecn">3</span><b>SOFT</b><small>Edges and hand end · the thinnest struts</small></td><td data-l="Material · process">TPU 95A struts, FDM<small>same filament grade, colour only</small></td><td data-l="Finish, 60°">Satin-matte · <b>10 GU ±3</b><small>as printed · TARGET</small></td><td data-l="SIGNAL"><span class="ecz"><i style="background:#54575E"></i><b>#54575E</b><span>L&nbsp;37 · a&nbsp;0 · b&nbsp;-4</span></span></td><td data-l="OXIDE"><span class="ecz"><i style="background:#5E5450"></i><b>#5E5450</b><span>L&nbsp;37 · a&nbsp;3 · b&nbsp;4</span></span></td><td data-l="GLACIER"><span class="ecz"><i style="background:#7C8893"></i><b>#7C8893</b><span>L&nbsp;56 · a&nbsp;-2 · b&nbsp;-7</span></span></td><td data-l="Why" class="ecw">A quiet grey where nothing presses; it also hides dust in the open edge cells, the hardest to clean.</td></tr><tr><td data-l="Zone"><span class="ecn">4</span><b>SKIN</b><small>Base plate · 0.8 mm, under the lattice</small></td><td data-l="Material · process">TPU 95A plate, FDM<small>first layers, on a textured bed</small></td><td data-l="Finish, 60°">Matte · <b>4 GU ±2</b><small>bed texture on the underside · TARGET</small></td><td data-l="SIGNAL"><span class="ecz"><i style="background:#1B1C1F"></i><b>#1B1C1F</b><span>L&nbsp;10 · a&nbsp;0 · b&nbsp;-2</span></span></td><td data-l="OXIDE"><span class="ecz"><i style="background:#1F1A19"></i><b>#1F1A19</b><span>L&nbsp;10 · a&nbsp;2 · b&nbsp;2</span></span></td><td data-l="GLACIER"><span class="ecz"><i style="background:#2B3238"></i><b>#2B3238</b><span>L&nbsp;20 · a&nbsp;-1 · b&nbsp;-5</span></span></td><td data-l="Why" class="ecw">The darkest colour, so the lattice reads above it and the base disappears into the door card.</td></tr></tbody></table></div>
+  <p class="mono ecmf-n">Colour route, proposed and not tried: a multi-tool FDM printer with the same TPU 95A in four colours, each strut printed in the colour of its zone. Colours are the render values (sRGB hex, CIELAB D65). Gloss numbers and a colour match of ΔE00 ≤ 2.0 between print lots are design targets, not measurements: nothing has been printed, sampled or measured yet.</p>
  </div>
  <details class="tpf" style="margin-top:14px"><summary><span class="mono tpf-k">E8 · FIRST PASS</span><span class="tpf-t">THE STAGER RENDERS</span><span class="mono tpf-m">Substance 3D Stager · where the three colourways were chosen</span><i aria-hidden="true">+</i></summary><div class="tp">
  <div class="r-big"><button class="shot dark" type="button" data-full="img/e8_signal_detail.webp"><img src="img/e8_signal_detail.webp" alt="E8 RENDER: SIGNAL colourway close-up, Tigre orange on graphite" width="1600" height="1179" loading="lazy"></button></div>
