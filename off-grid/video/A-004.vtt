@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.669
+A chair in three parts: seat, back and frame.
+
+2
+00:00:03.699 --> 00:00:06.154
+All of it comes from one drawing of the side.
+
+3
+00:00:06.184 --> 00:00:08.787
+Change that drawing, and the whole chair follows.
+
+4
+00:00:10.417 --> 00:00:11.673
+Six sliders.
+
+5
+00:00:11.703 --> 00:00:14.214
+Width, depth and seat height set the size.
+
+6
+00:00:14.244 --> 00:00:17.351
+Back height, back angle and the number of slats set the back.
+
+7
+00:00:18.431 --> 00:00:20.078
+The angle comes first.
+
+8
+00:00:20.108 --> 00:00:25.313
+The tangent of the back angle tells us how far the post moves back for every millimetre it goes up.
+
+9
+00:00:25.343 --> 00:00:27.385
+We'll use this number again and again.
+
+10
+00:00:28.015 --> 00:00:30.034
+Now we draw the side with points.
+
+11
+00:00:30.064 --> 00:00:31.914
+This one is the front foot.
+
+12
+00:00:31.944 --> 00:00:34.513
+Then the back foot, and the top of the back leg.
+
+13
+00:00:37.065 --> 00:00:40.985
+The back post starts just below the seat, and it ends at the full height.
+
+14
+00:00:41.015 --> 00:00:42.778
+That's where the lean comes in.
+
+15
+00:00:44.965 --> 00:00:47.555
+Two more points give us the rail under the seat.
+
+16
+00:00:47.585 --> 00:00:50.123
+That's the whole side view, in seven points.
+
+17
+00:00:53.315 --> 00:00:57.074
+A chair has two sides, so we make a minus one and a plus one.
+
+18
+00:00:57.104 --> 00:01:00.028
+Times half the width, that gives us a left and a right.
+
+19
+00:01:00.658 --> 00:01:03.515
+The front leg is straight, so a Center Box will do.
+
+20
+00:01:03.545 --> 00:01:05.775
+Then Move copies it to both sides.
+
+21
+00:01:08.558 --> 00:01:11.982
+The back leg leans, so its box needs a plane that leans too.
+
+22
+00:01:12.012 --> 00:01:15.519
+Two Cross Products give us that plane from the direction of the leg.
+
+23
+00:01:17.608 --> 00:01:21.201
+The back post uses the same recipe with its own two points.
+
+24
+00:01:26.658 --> 00:01:28.671
+And the rail does it one more time.
+
+25
+00:01:28.701 --> 00:01:31.912
+Once you know this trick, you can put a box along any line.
+
+26
+00:01:36.158 --> 00:01:38.106
+The seat is one flat board.
+
+27
+00:01:38.136 --> 00:01:42.114
+A Center Box, eighteen millimetres thick, with its top at the seat height.
+
+28
+00:01:44.058 --> 00:01:45.800
+Series counts the slats.
+
+29
+00:01:46.430 --> 00:01:48.907
+Each slat gets a height, in equal steps.
+
+30
+00:01:48.937 --> 00:01:51.776
+Then the lean pushes it back, so it follows the post.
+
+31
+00:01:51.806 --> 00:01:53.356
+These are the centres.
+
+32
+00:01:54.436 --> 00:01:56.516
+One Center Box makes them all.
+
+33
+00:01:56.546 --> 00:02:00.040
+They're a little narrower than the chair, so they fit between the posts.
+
+34
+00:02:00.670 --> 00:02:04.264
+Split List separates the top slat, so it can have its own colour.
+
+35
+00:02:05.344 --> 00:02:06.805
+Last step, the colour.
+
+36
+00:02:06.835 --> 00:02:10.328
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+37
+00:02:10.358 --> 00:02:14.064
+Hide the preview of everything else, so you only see the finished piece.
+
+38
+00:02:14.694 --> 00:02:17.375
+Back angle zero, and you have a dining chair.
+
+39
+00:02:17.405 --> 00:02:19.598
+Twenty-five, and it's a lounge chair.
+
+40
+00:02:20.228 --> 00:02:21.889
+Now change the slats.
+
+41
+00:02:21.919 --> 00:02:23.695
+They stay between the posts.
+
+42
+00:02:24.325 --> 00:02:27.983
+The back angle moves the slats, the posts and the frame together.
+
+43
+00:02:28.013 --> 00:02:31.439
+If you fix the slats at one depth, they'll come away from the post.
+
+44
+00:02:31.469 --> 00:02:34.315
+The finished definition is on the Tigre archive.

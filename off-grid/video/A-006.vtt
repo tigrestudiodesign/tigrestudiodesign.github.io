@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.343
+A hanging fireplace.
+
+2
+00:00:02.373 --> 00:00:08.687
+It looks like a complicated shell, but it's one profile, turned around an axis, with part of the turn left out.
+
+3
+00:00:10.317 --> 00:00:11.573
+Six sliders.
+
+4
+00:00:11.603 --> 00:00:18.567
+The radius and height of the shell, the size and length of the flue, how wide the opening is, and how far it hangs off the floor.
+
+5
+00:00:19.647 --> 00:00:21.981
+We cut the profile into three pieces.
+
+6
+00:00:22.011 --> 00:00:24.237
+The bowl, the open part and the hood.
+
+7
+00:00:24.267 --> 00:00:26.793
+Range splits the bottom quarter into steps.
+
+8
+00:00:27.423 --> 00:00:29.887
+Two more Ranges cover the middle and the top.
+
+9
+00:00:31.423 --> 00:00:33.883
+This long Expression is the shape itself.
+
+10
+00:00:33.913 --> 00:00:36.597
+It's round below, and then it narrows up to the flue.
+
+11
+00:00:36.627 --> 00:00:39.247
+The second one turns each step into a height.
+
+12
+00:00:39.877 --> 00:00:42.556
+The middle piece uses the same two formulas.
+
+13
+00:00:43.877 --> 00:00:45.336
+And so does the hood.
+
+14
+00:00:45.366 --> 00:00:49.298
+We also draw a vertical line, which is the axis we'll turn around.
+
+15
+00:00:50.378 --> 00:00:51.996
+A shell needs thickness.
+
+16
+00:00:52.026 --> 00:00:57.190
+So we take fourteen millimetres off the radius, reverse the list, and join it to the first one.
+
+17
+00:00:57.220 --> 00:01:00.535
+The curve goes up the outside and comes back down the inside.
+
+18
+00:01:01.165 --> 00:01:02.874
+The same again for the middle.
+
+19
+00:01:10.215 --> 00:01:11.406
+And for the hood.
+
+20
+00:01:11.436 --> 00:01:13.603
+Now we have three closed outlines.
+
+21
+00:01:19.715 --> 00:01:22.288
+Revolution turns the bowl all the way round.
+
+22
+00:01:22.318 --> 00:01:25.263
+This part has to hold the fire, so it stays closed.
+
+23
+00:01:26.343 --> 00:01:30.797
+For the opening, turn the angle into radians and take it away from the full circle.
+
+24
+00:01:30.827 --> 00:01:33.916
+Construct Domain holds the start and the end of the turn.
+
+25
+00:01:34.546 --> 00:01:38.761
+Plug that into the Revolution, and the middle stops where the opening begins.
+
+26
+00:01:38.791 --> 00:01:40.869
+Cap Holes closes both ends.
+
+27
+00:01:41.499 --> 00:01:43.592
+The hood goes all the way round again.
+
+28
+00:01:44.672 --> 00:01:46.442
+The flue is a thin tube.
+
+29
+00:01:46.472 --> 00:01:49.590
+Four points make a small rectangle, and we turn that too.
+
+30
+00:01:56.922 --> 00:02:00.620
+The ceiling plate is the same idea, only wider and flatter.
+
+31
+00:02:10.522 --> 00:02:12.357
+On the floor, a round hearth.
+
+32
+00:02:12.387 --> 00:02:14.163
+Just a Cylinder with caps.
+
+33
+00:02:16.022 --> 00:02:20.020
+And three logs, turned to different angles, so it looks like somebody uses it.
+
+34
+00:02:28.272 --> 00:02:33.354
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+35
+00:02:37.072 --> 00:02:39.805
+Open it up to one hundred and sixty degrees.
+
+36
+00:02:39.835 --> 00:02:42.123
+There's not much shell left to hold the hood.
+
+37
+00:02:42.753 --> 00:02:44.321
+Now change the shape.
+
+38
+00:02:44.351 --> 00:02:46.387
+Wider, then higher off the floor.
+
+39
+00:02:47.017 --> 00:02:50.697
+Turn a profile round an axis, then leave out part of the turn.
+
+40
+00:02:50.727 --> 00:02:52.876
+And don't open it all the way down.
+
+41
+00:02:52.905 --> 00:02:55.242
+The lower quarter has to hold the fire.
+
+42
+00:02:55.272 --> 00:02:58.119
+The finished definition is on the Tigre archive.

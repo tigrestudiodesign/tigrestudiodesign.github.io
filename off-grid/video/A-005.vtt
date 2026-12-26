@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.025
+A box drum.
+
+2
+00:00:02.055 --> 00:00:05.026
+It's a plywood box you sit on and play with your hands.
+
+3
+00:00:05.056 --> 00:00:07.862
+Six panels, a round sound hole and four feet.
+
+4
+00:00:09.492 --> 00:00:10.817
+Five sliders.
+
+5
+00:00:10.847 --> 00:00:15.631
+Width, depth and height of the drum, the thickness of the board, and the size of the sound hole.
+
+6
+00:00:16.711 --> 00:00:18.697
+Start with the centre of the drum.
+
+7
+00:00:18.727 --> 00:00:21.849
+It's half the height, plus eighteen millimetres for the feet.
+
+8
+00:00:21.879 --> 00:00:24.399
+Every panel is placed from this one point.
+
+9
+00:00:25.479 --> 00:00:26.914
+The sides first.
+
+10
+00:00:26.944 --> 00:00:29.929
+Minus one and plus one give us left and right.
+
+11
+00:00:29.959 --> 00:00:33.671
+Move the centre to each side, and make a box as thin as the board.
+
+12
+00:00:35.229 --> 00:00:38.177
+The top and bottom work the same way, but up and down.
+
+13
+00:00:38.207 --> 00:00:41.365
+They're two boards narrower, so they fit between the sides.
+
+14
+00:00:45.429 --> 00:00:46.798
+And the back panel.
+
+15
+00:00:46.828 --> 00:00:49.096
+It's only half as thick as the others.
+
+16
+00:00:53.779 --> 00:00:56.350
+The front is the instrument, so it gets a hole.
+
+17
+00:00:56.380 --> 00:00:59.951
+Draw the panel as a Rectangle, standing up on an XZ Plane.
+
+18
+00:01:04.229 --> 00:01:08.524
+The sound hole is a Circle on the same kind of plane, a little above the middle.
+
+19
+00:01:09.829 --> 00:01:12.345
+Put both curves into Boundary Surfaces.
+
+20
+00:01:12.375 --> 00:01:14.424
+Hold Shift to add the second wire.
+
+21
+00:01:14.454 --> 00:01:18.016
+The hole is part of the outline, so there's nothing to cut later.
+
+22
+00:01:18.646 --> 00:01:20.553
+Extrude it by half a board.
+
+23
+00:01:20.583 --> 00:01:22.672
+A thinner front gives you more sound.
+
+24
+00:01:24.596 --> 00:01:26.700
+Four feet, one near each corner.
+
+25
+00:01:26.730 --> 00:01:28.921
+A Cylinder, closed with Cap Holes.
+
+26
+00:01:33.196 --> 00:01:36.357
+The screws are six very short lines with a pipe around them.
+
+27
+00:01:36.387 --> 00:01:38.840
+Small details like this make it look real.
+
+28
+00:01:42.746 --> 00:01:44.899
+To finish, give each part its colour.
+
+29
+00:01:44.929 --> 00:01:47.399
+That's a Colour Swatch and a Custom Preview.
+
+30
+00:01:47.429 --> 00:01:49.548
+Then turn off all the other previews.
+
+31
+00:01:50.178 --> 00:01:52.715
+Halve the board thickness and look at the joints.
+
+32
+00:01:52.745 --> 00:01:54.173
+Then make it thick.
+
+33
+00:01:54.803 --> 00:01:57.415
+Open up the sound hole, and make the drum taller.
+
+34
+00:01:58.045 --> 00:02:01.014
+The front is the instrument, so it's thinner than the rest.
+
+35
+00:02:01.044 --> 00:02:03.983
+And remember, cut the hole in the flat outline first.
+
+36
+00:02:04.013 --> 00:02:06.037
+It's faster, and it never fails.
+
+37
+00:02:06.067 --> 00:02:08.914
+The finished definition is on the Tigre archive.

@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.078
+A block sofa.
+
+2
+00:00:02.108 --> 00:00:06.403
+Soft blocks on a low base, and the number of seats decides how long it is.
+
+3
+00:00:06.433 --> 00:00:08.764
+The trick here is how to make a soft block.
+
+4
+00:00:10.394 --> 00:00:11.718
+Five sliders.
+
+5
+00:00:11.748 --> 00:00:15.662
+The number of seats, the width of each one, the depth, the back height, and softness.
+
+6
+00:00:15.692 --> 00:00:18.064
+Softness is the radius of every edge.
+
+7
+00:00:19.144 --> 00:00:22.117
+Seats times seat width gives the length of the sofa.
+
+8
+00:00:22.747 --> 00:00:26.772
+Then we count the seats and spread them out evenly, with the middle one at zero.
+
+9
+00:00:27.852 --> 00:00:30.219
+We make one block for each kind of cushion.
+
+10
+00:00:30.249 --> 00:00:31.994
+First, a safety check.
+
+11
+00:00:32.024 --> 00:00:36.393
+This Expression makes sure the softness is never more than half of the smallest side.
+
+12
+00:00:37.023 --> 00:00:38.527
+Now the soft edge.
+
+13
+00:00:38.557 --> 00:00:44.233
+Sine and cosine give us points along a quarter circle, once for the bottom edge and once for the top.
+
+14
+00:00:44.263 --> 00:00:46.180
+Merge puts them in one list.
+
+15
+00:00:46.210 --> 00:00:47.617
+These are the heights.
+
+16
+00:00:48.247 --> 00:00:51.453
+At every height we draw a Rectangle with round corners.
+
+17
+00:00:51.483 --> 00:00:55.479
+Near the edges it's a little smaller, and that's what makes the block soft.
+
+18
+00:00:59.147 --> 00:01:03.262
+Loft them together, straight from one to the next, and close it with Cap Holes.
+
+19
+00:01:03.292 --> 00:01:04.874
+There's the seat cushion.
+
+20
+00:01:05.504 --> 00:01:07.977
+The back cushion uses the same recipe.
+
+21
+00:01:08.007 --> 00:01:09.849
+Only the size changes.
+
+22
+00:01:09.879 --> 00:01:13.710
+It's a long chain, but you can copy the first one and change two numbers.
+
+23
+00:01:22.704 --> 00:01:24.567
+And one more time for the arm.
+
+24
+00:01:39.454 --> 00:01:42.810
+Now copy the seat to every place we worked out in step one.
+
+25
+00:01:42.840 --> 00:01:44.677
+Three seats, three cushions.
+
+26
+00:01:45.757 --> 00:01:49.051
+The backs use the same places, further back and higher up.
+
+27
+00:01:52.057 --> 00:01:53.921
+The arms close both ends.
+
+28
+00:01:53.951 --> 00:01:56.770
+Minus one, plus one, times half the sofa.
+
+29
+00:01:57.657 --> 00:02:00.659
+Split List picks out the last back, so it can be orange.
+
+30
+00:02:02.107 --> 00:02:03.657
+Last, a low base.
+
+31
+00:02:03.687 --> 00:02:06.832
+It's set back from the edge, so the sofa seems to float.
+
+32
+00:02:08.857 --> 00:02:10.318
+Last step, the colour.
+
+33
+00:02:10.348 --> 00:02:13.840
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+34
+00:02:13.870 --> 00:02:17.577
+Hide the preview of everything else, so you only see the finished piece.
+
+35
+00:02:18.207 --> 00:02:19.767
+One seat, or five.
+
+36
+00:02:19.797 --> 00:02:21.642
+The arms move out on their own.
+
+37
+00:02:22.272 --> 00:02:24.516
+Softness at five is a hard bench.
+
+38
+00:02:24.546 --> 00:02:26.730
+At ninety, it looks like marshmallow.
+
+39
+00:02:27.360 --> 00:02:31.850
+Real softness comes from big round edges, not from complicated curves.
+
+40
+00:02:31.880 --> 00:02:35.748
+Just keep the radius under half of the smallest side, or it fails.
+
+41
+00:02:35.778 --> 00:02:38.624
+The finished definition is on the Tigre archive.
