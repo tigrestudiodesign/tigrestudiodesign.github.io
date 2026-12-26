@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.087
+A soft frame.
+
+2
+00:00:02.117 --> 00:00:04.789
+It's square, but every edge melts into the next one.
+
+3
+00:00:04.819 --> 00:00:07.445
+This is the kind of form people make with SubD.
+
+4
+00:00:07.475 --> 00:00:09.047
+We'll do it with numbers.
+
+5
+00:00:10.677 --> 00:00:11.934
+Six sliders.
+
+6
+00:00:11.964 --> 00:00:13.801
+Width, height, border and depth.
+
+7
+00:00:13.831 --> 00:00:18.886
+Then squareness, which goes from a ring to a rectangle, and swell, which makes the corners fatter.
+
+8
+00:00:19.966 --> 00:00:23.964
+First, half the width and half the height, measured to the middle of the border.
+
+9
+00:00:24.594 --> 00:00:26.889
+Forty-eight angles go around the frame.
+
+10
+00:00:26.919 --> 00:00:29.533
+The squareness changes the power in the formula.
+
+11
+00:00:29.563 --> 00:00:31.159
+At two it's an oval.
+
+12
+00:00:31.189 --> 00:00:34.001
+Higher than that, it gets closer to a rectangle.
+
+13
+00:00:34.631 --> 00:00:37.534
+These three find which way is outwards at each point.
+
+14
+00:00:37.564 --> 00:00:40.499
+We need it so the section always faces the right way.
+
+15
+00:00:41.579 --> 00:00:44.077
+The section is the same idea, but small.
+
+16
+00:00:44.107 --> 00:00:47.428
+Twenty-four angles, and a soft block instead of a circle.
+
+17
+00:00:48.508 --> 00:00:51.251
+Swell is one cosine wave with four peaks.
+
+18
+00:00:51.281 --> 00:00:53.099
+One peak for every corner.
+
+19
+00:00:53.729 --> 00:00:55.405
+Now we combine it all.
+
+20
+00:00:55.435 --> 00:00:59.710
+The centre, plus the outward direction, times the section, times the swell.
+
+21
+00:00:59.740 --> 00:01:03.115
+Graft the centre, and each point gets its own section curve.
+
+22
+00:01:04.195 --> 00:01:07.201
+Loft goes through all the sections and closes the ring.
+
+23
+00:01:07.231 --> 00:01:10.256
+Turn on Closed in the Loft Options, so there's no seam.
+
+24
+00:01:11.336 --> 00:01:16.418
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+25
+00:01:17.048 --> 00:01:18.753
+Squareness two is a ring.
+
+26
+00:01:18.783 --> 00:01:20.535
+Eight is a picture frame.
+
+27
+00:01:21.165 --> 00:01:22.418
+Now the swell.
+
+28
+00:01:22.448 --> 00:01:24.366
+Zero is even all around.
+
+29
+00:01:24.396 --> 00:01:25.665
+Then push it up.
+
+30
+00:01:26.295 --> 00:01:29.853
+In SubD, you model a rough cage and the software melts it.
+
+31
+00:01:29.883 --> 00:01:34.443
+Start with the fewest faces that hold the shape, and add more only when you need them.
+
+32
+00:01:34.473 --> 00:01:37.320
+The finished definition is on the Tigre archive.

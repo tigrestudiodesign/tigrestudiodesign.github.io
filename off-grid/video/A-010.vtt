@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.115
+A steel channel.
+
+2
+00:00:02.145 --> 00:00:05.170
+This is a C-shaped bar you can buy from any supplier.
+
+3
+00:00:05.200 --> 00:00:09.166
+We'll draw the real thing, with the round inside corners, and then we'll weigh it.
+
+4
+00:00:10.796 --> 00:00:12.052
+Six sliders.
+
+5
+00:00:12.082 --> 00:00:17.695
+The depth, the width of the flange, how thick the web and the flanges are, the root radius, and the length.
+
+6
+00:00:18.775 --> 00:00:22.288
+We write the outline as two lists, one for X and one for Z.
+
+7
+00:00:22.318 --> 00:00:23.941
+First the X values.
+
+8
+00:00:23.971 --> 00:00:26.013
+The lower flange, then the upper one.
+
+9
+00:00:26.643 --> 00:00:28.219
+Then the Z values.
+
+10
+00:00:28.249 --> 00:00:30.356
+Same order, same number of points.
+
+11
+00:00:30.386 --> 00:00:33.253
+If the two lists don't match, the outline goes wrong.
+
+12
+00:00:34.333 --> 00:00:37.624
+Real steel has a round corner where the web meets the flange.
+
+13
+00:00:37.654 --> 00:00:41.994
+Range gives nine steps, and two Expressions turn them into a quarter circle.
+
+14
+00:00:42.024 --> 00:00:43.520
+One for each corner.
+
+15
+00:00:44.150 --> 00:00:46.975
+The same for Z, with sine instead of cosine.
+
+16
+00:00:48.150 --> 00:00:51.670
+Merge puts the corners in the middle of the list, in the right order.
+
+17
+00:00:51.700 --> 00:00:53.945
+PolyLine draws it, and we close it.
+
+18
+00:00:53.975 --> 00:00:55.226
+There's the C.
+
+19
+00:00:56.500 --> 00:00:58.863
+Boundary Surfaces fills the outline.
+
+20
+00:00:59.493 --> 00:01:01.500
+Then Extrude gives it a length.
+
+21
+00:01:01.530 --> 00:01:02.911
+One straight bar.
+
+22
+00:01:03.991 --> 00:01:05.393
+And now the weight.
+
+23
+00:01:05.423 --> 00:01:07.322
+Area measures the outline.
+
+24
+00:01:07.352 --> 00:01:15.514
+Times the density of steel, that's seven thousand eight hundred and fifty kilos per cubic metre, and the Panel shows the kilos in every metre.
+
+25
+00:01:16.594 --> 00:01:18.055
+Last step, the colour.
+
+26
+00:01:18.085 --> 00:01:21.577
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+27
+00:01:21.607 --> 00:01:25.314
+Hide the preview of everything else, so you only see the finished piece.
+
+28
+00:01:25.944 --> 00:01:27.996
+Double the thickness of the flange.
+
+29
+00:01:28.026 --> 00:01:30.274
+Read the weight at the bottom of the panel.
+
+30
+00:01:30.904 --> 00:01:33.658
+Now a deeper section, and a bigger root radius.
+
+31
+00:01:34.288 --> 00:01:37.115
+Standard steel is one outline and one length.
+
+32
+00:01:37.145 --> 00:01:39.348
+Don't leave the inside corners sharp.
+
+33
+00:01:39.378 --> 00:01:42.804
+Real rolled steel has a radius there, and it adds weight.
+
+34
+00:01:42.834 --> 00:01:45.680
+The finished definition is on the Tigre archive.

@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.978
+A bath duck.
+
+2
+00:00:02.008 --> 00:00:04.720
+It's a body, a head, a beak and a flick of tail.
+
+3
+00:00:04.750 --> 00:00:08.424
+It's fun, and it's very good practice for soft shapes that meet cleanly.
+
+4
+00:00:10.054 --> 00:00:11.378
+Five sliders.
+
+5
+00:00:11.408 --> 00:00:14.555
+The body length and width, the head, the beak, and the tail lift.
+
+6
+00:00:14.585 --> 00:00:16.262
+Remember that last one.
+
+7
+00:00:17.342 --> 00:00:20.619
+Range walks from the tail to the chest in twenty-four steps.
+
+8
+00:00:21.249 --> 00:00:24.007
+This Expression lifts only the first few steps.
+
+9
+00:00:24.037 --> 00:00:27.514
+It's strong at the tail, and it fades out before it gets to the middle.
+
+10
+00:00:28.594 --> 00:00:29.806
+Now the body.
+
+11
+00:00:29.836 --> 00:00:34.971
+One Expression says how fat each section is, and the other says where it goes along the length.
+
+12
+00:00:35.601 --> 00:00:37.571
+For each step we draw an oval.
+
+13
+00:00:37.601 --> 00:00:39.962
+The tail lift is added to its height.
+
+14
+00:00:42.351 --> 00:00:44.524
+Loft the ovals and close the ends.
+
+15
+00:00:44.554 --> 00:00:45.746
+We have a body.
+
+16
+00:00:48.301 --> 00:00:51.151
+The head is a Sphere, over the front third of the body.
+
+17
+00:00:53.901 --> 00:00:56.064
+The beak is made of small ovals.
+
+18
+00:00:56.094 --> 00:00:58.504
+They get flatter and narrower towards the tip.
+
+19
+00:01:00.201 --> 00:01:02.204
+Interpolate, loft and cap.
+
+20
+00:01:02.234 --> 00:01:04.890
+It's the same recipe as the body, just smaller.
+
+21
+00:01:07.401 --> 00:01:09.387
+Two small spheres for the eyes.
+
+22
+00:01:09.417 --> 00:01:12.402
+Minus one and plus one put them on both sides.
+
+23
+00:01:16.001 --> 00:01:18.047
+The wing is another soft shape.
+
+24
+00:01:18.077 --> 00:01:19.624
+We only model one.
+
+25
+00:01:26.001 --> 00:01:27.953
+Then Mirror gives us the other one.
+
+26
+00:01:27.983 --> 00:01:30.346
+Always build one side, and mirror it.
+
+27
+00:01:31.426 --> 00:01:32.887
+Last step, the colour.
+
+28
+00:01:32.917 --> 00:01:36.410
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+29
+00:01:36.440 --> 00:01:40.146
+Hide the preview of everything else, so you only see the finished piece.
+
+30
+00:01:40.776 --> 00:01:42.506
+Lift the tail to forty.
+
+31
+00:01:42.536 --> 00:01:44.270
+Now the duck looks proud.
+
+32
+00:01:44.900 --> 00:01:46.948
+Big head, small head, long beak.
+
+33
+00:01:47.578 --> 00:01:49.337
+Block the big shapes first.
+
+34
+00:01:49.367 --> 00:01:51.391
+The beak and the wings come last.
+
+35
+00:01:51.421 --> 00:01:55.824
+And don't join the head and the body too early, while you're still changing the sizes.
+
+36
+00:01:55.854 --> 00:01:58.700
+The finished definition is on the Tigre archive.
