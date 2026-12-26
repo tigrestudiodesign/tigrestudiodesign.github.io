@@ -1804,6 +1804,11 @@ a:focus-visible{outline-color:var(--or)}
 .knx-pp{display:none}.knx-h3{font-family:var(--head);text-transform:uppercase;font-size:22px;margin:48px 0 8px}
 .knx-ts{list-style:none;margin:8px 0 0;padding:0}.knx-ts li{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:16px;padding:10px 0;border-top:1px solid rgba(242,238,230,.22);font-size:15px}
 .knx-ts b{text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.06em}.knx-ts i{font:400 12px/1.4 var(--mono);font-style:normal;color:#FF5A1F;text-align:right}
+.knc{margin-top:48px}.knc-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;border-top:2px solid currentColor;padding-top:12px}.knc-h h3{font-family:var(--head);text-transform:uppercase;font-size:22px;margin:0}.knc-h span{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--or-ink)}
+.knc-f>summary{list-style:none;cursor:pointer}.knc-f>summary::-webkit-details-marker{display:none}.knc-f>summary h3::after{content:" +";color:var(--or-ink)}.knc-f[open]>summary h3::after{content:" –"}.knc-t{margin-top:10px}.knc-t th[scope=row]{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em;white-space:nowrap}.knc-t td{font-size:13px}.knc-t td.knc-why{max-width:34ch}.knc-t .spc-chip{margin:0;flex-wrap:wrap;gap:2px 8px;white-space:normal}.knc-t .spc-chip small{flex-basis:100%}.knc-t .knc-z{font:700 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}.knc-t .knc-n{font:400 11px/1.4 var(--mono);opacity:.7;display:block;margin-top:3px}
+.knc-cw{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:1px;margin-top:14px;background:color-mix(in srgb,currentColor 18%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent)}.knc-cw>div{background:var(--white);padding:14px 16px;min-width:0}.knc-cw p{margin:0;font-size:14px;line-height:1.5}.knc-cw b.k{display:block;font:700 11px/1.3 var(--mono);letter-spacing:.1em;color:var(--or-ink);margin-bottom:8px}.knc-cw h4{font-family:var(--head);text-transform:uppercase;font-size:18px;margin:0 0 10px}.knc-sw{display:flex;height:56px;margin-bottom:10px;outline:1px solid color-mix(in srgb,currentColor 35%,transparent);outline-offset:-1px}.knc-sw i+i{border-left:1px solid color-mix(in srgb,currentColor 25%,transparent)}.knc-sw i{display:block}.knc-cw .spc-chip{display:flex;margin:4px 0}.knc-cw small.r{display:block;font:400 11px/1.45 var(--mono);opacity:.75;margin-top:6px}
+.knc-hon{font:400 12px/1.5 var(--mono);margin:14px 0 0;padding:10px 12px;border:1px solid var(--or-ink);max-width:92ch}.knc-hon b{color:var(--or-ink);margin-right:8px}
+@media(max-width:899px){.knc-t thead{display:none}.knc-t,.knc-t tbody,.knc-t tr,.knc-t td,.knc-t tbody th{display:block;width:auto}.tbl-wrap table.knc-t{min-width:0;width:100%}.knc-t tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.knc-t tbody th,.knc-t td.knc-why{grid-column:1/-1}.knc-t td{min-width:0;overflow-wrap:anywhere}.knc-t .glm{min-width:0}.knc-t td,.knc-t tbody th{border:0!important;padding:3px 0}.knc-t td[data-l]::before{content:attr(data-l);display:block;font:700 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-top:6px}.knc-t td.knc-why{max-width:none}.knc-t th[scope=row]{font-size:14px}.knc-cw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){.knx-as{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:899px){.knx-pr{grid-template-columns:minmax(0,1fr)}.knx-tw{display:none}.knx-pp{display:block;margin-top:20px;border-top:2px solid currentColor}
  .knx-pp details{border-bottom:1px solid rgba(242,238,230,.22)}.knx-pp summary{cursor:pointer;padding:12px 0;display:grid;gap:2px;list-style:none}.knx-pp summary::-webkit-details-marker{display:none}
@@ -3905,6 +3910,7 @@ const knBars=()=>{const max=230,rows=KL.slice().sort((a,b)=>KB[a[0]][2]-KB[b[0]]
   <li class="kn-axis" aria-hidden="true"><i></i><i></i><span style="height:14px"><span style="position:absolute;left:var(--full);transform:translateX(-50%)">100% = fully extended</span></span></li></ul>`};
 function mountKN(){
  const g=document.getElementById('knNodes'); if(g){const bs=[...document.querySelectorAll('.kn-tog button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));g.classList.toggle('is-mat',b.dataset.v==='mat')}))}
+ const kj=document.getElementById('kncJob'); if(kj&&matchMedia('(max-width:899px)').matches)kj.open=false;
  const B=document.getElementById('knBars'); if(B){const go=()=>B.querySelectorAll('.kn-track').forEach(t=>{t.querySelector('b').style.width=t.querySelector('b').dataset.w;t.querySelector('span').style.left='min('+t.querySelector('span').dataset.l+', calc(100% - 52px))'});
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go()}},{threshold:.3});io.observe(B)}else go()}
 }
@@ -3930,6 +3936,37 @@ const KNX={parts:[
  ['Cuffs','Same yarn','Finish the last rounds as the shared cuff, fit over the strut ends','Cuff holds the strut with no slip under hand pull']],
  steps:[['Form','Print the X-joint'],['Swatch','Knit the 10 × 12 swatch for each stitch'],['Gauge','Measure, update stitch width in the model'],['Knit','Two tubes per knit, counts from the model'],['Dress','Sleeve A on strut A, sleeve B on strut B'],['Join','Link the crotch, finish cuffs'],['Map','Grid-mark rounds, photograph on the joint']],
  tests:[['Swatch stretch','Pull each swatch to its limit, compare with the rated value (rib 125%, lace 152%)','within ±10%'],['Ranking','Does rib stay most compliant and cable stiffest on the real joint?','same order'],['Recovery','Release after 10 stretches, measure the relaxed tube','back within 5%'],['Strain map','Grid-marked rounds on the joint against the colour map','same hot zone']]};
+/* knit-nodes · CMF spec (proposal: design targets, nothing knitted) */
+const KNC={parts:[
+ ['Sleeve yarn','Nylon 6.6 two-ply, core-spun on elastane','Tubular knit on a V-bed, 12 to 20 st/round, steam-set on the form','3','#F0EEE8','Matte white keeps every loop shadow readable; nylon wears well at a joint and the elastane core carries the recovery target (back within 5%).'],
+ ['X-joint form','PA12 nylon, laser-sintered','Print from the model, bead-sand, satin grey primer','25','#96989E','A satin mid-grey sits behind white yarn without glare, so the yarn, not the part, is what you read.'],
+ ['Crotch join','Same yarn','Linked seam where the model trims the inner yarn','3','#F0EEE8','Same colour and gloss as the sleeves, so the two tubes read as one X-shaped garment.'],
+ ['Cuffs','Same yarn','Last rounds knitted as rib 1×1, fitted over the strut ends','3','#F0EEE8','Rib draws in (78% of capacity at the node), so the cuff grips with no elastic or glue.'],
+ ['Swatch · coral','Same yarn, piece-dyed','10 × 12 swatch, dyed after knitting','3','#D6564A','A warm mid-value colour shows legs, heads and eyelets at once, so swatches can be judged side by side.'],
+ ['Swatch · slate','Same yarn, piece-dyed','10 × 12 swatch, dyed after knitting','3','#5A5A64','The dark ground for the same stitches: raised wales catch light, purls fall away.']],
+ job:[['rib1','Joints that bend: hip, knee, ankle, elbow, shoulder','Fine vertical ribs, closed','Most compliant on the node: densest closed knit under the 85% line, 84 rounds a sleeve.'],
+  ['rib2','Cuffs and secondary flex','Deeper ribs, bolder grip','Nearly as compliant as 1×1 with deeper channels for a firmer hand.'],
+  ['stockinette','Low-strain covers: torso','Smooth V face','Lowest bulk and the smoothest face where the part barely moves.'],
+  ['chevron','Graphic cover panels','Smooth face, zigzag stripe','Same structure and numbers as jersey: the pattern is colour, not behaviour.'],
+  ['garter','Flat edges and trims','Horizontal ridges, springy','Lies flat and stretches lengthwise; no curl at an edge.'],
+  ['seed','Grip zones: forearm','Pebbled all over','Lies flat with no curl, a surface for silicone dots; it braces (192%).'],
+  ['tuck','Padded cells over contact points','Honeycomb cells, raised','Held loops build height: cushion where a part touches the world.'],
+  ['lace','Vents and sensor windows','Open eyelets','Only structure that opens holes as it stretches: air, light and sound pass.'],
+  ['slip','Braced covers: shin','Floats on the face, firm','Floats cannot stretch (182%), so the cover holds its shape.'],
+  ['cable','Braces that must not drape','Raised diagonal cables','Stiffest in the set (214%): it pulls the sleeve slim and supports.']],
+ ways:[['PAPER','#F0EEE8','#96989E',null,'White yarn on the satin grey form. Structure is the only pattern; the default for judging fit and stretch.'],
+  ['SLATE','#5A5A64','#96989E','#D6564A','Slate yarn on the same form, coral only on the cuff rounds: one accent, at the edge a hand finds first.']]};
+const kncCase=()=>{const nm=Object.fromEntries(KL.map(k=>[k[0],k[1]]));
+ return `<div class="knc"><div class="knc-h"><h3>CMF Spec · Per Part</h3><span>Proposal · design targets · nothing knitted yet</span></div>
+ <div class="tbl-wrap"><table class="tbl knc-t"><thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">Process (plan)</th><th scope="col">Gloss · 60° TARGET</th><th scope="col">Colour · CIELAB (D65)</th><th scope="col">Why</th></tr></thead>
+ <tbody>${KNC.parts.map(([a,b,c,g,h,w])=>`<tr><th scope="row">${a}</th><td data-l="Material">${b}</td><td data-l="Process (plan)">${c}</td><td data-l="Gloss · 60° target">${glMini(g)}</td><td data-l="Colour · CIELAB">${cmfChip(h)}</td><td data-l="Why" class="knc-why">${w}</td></tr>`).join('')}</tbody></table></div>
+ <details class="knc-f" id="kncJob" open><summary class="knc-h" style="margin-top:40px"><h3>Knit By Job</h3><span>Zone / hand / reason, from this page's behaviour numbers · 10 knits</span></summary>
+ <div class="tbl-wrap"><table class="tbl knc-t"><thead><tr><th scope="col">Knit</th><th scope="col">Becomes · typical zone</th><th scope="col">Hand + texture target</th><th scope="col">Why</th></tr></thead>
+ <tbody>${KNC.job.map(([id,z,t,w])=>`<tr><th scope="row">${nm[id]}<span class="knc-n">${knStat(id).replace(/<\/?b>/g,'')}</span></th><td data-l="Becomes" class="knc-z">${z}</td><td data-l="Hand + texture">${t}</td><td data-l="Why" class="knc-why">${w}</td></tr>`).join('')}</tbody></table></div></details>
+ <div class="knc-h" style="margin-top:40px"><h3>Colourway Logic</h3><span>Two proposed colourways · not rendered</span></div>
+ <div class="knc-cw"><div><b class="k">RULE</b><p>The strain ramp is analysis and stays on screen: blue to red never goes on a product. A product sleeve is one yarn colour, so the stitch structure makes the pattern, and any accent sits only at the cuff.</p></div>
+ ${KNC.ways.map(([n,y,f,a,r])=>`<div><b class="k">${n}</b><div class="knc-sw" aria-hidden="true"><i style="flex:5;background:${y}"></i><i style="flex:2;background:${f}"></i>${a?`<i style="flex:1;background:${a}"></i>`:''}</div>${cmfChip(y)}${cmfChip(f)}${a?cmfChip(a):''}<small class="r">${r}</small></div>`).join('')}</div>
+ <p class="knc-hon"><b>HONEST</b>Materials, processes and gloss numbers are my proposed spec and design targets. Nothing on this page has been knitted, dyed, printed or measured; the zone list follows the knit rules used by HESTIA, the home humanoid this study dresses.</p></div>`};
 const knxMake=()=>`<section class="band dark section knx-mk"><div class="wrap"><h2 class="sh-title" style="font-size:32px">How A Sleeve Would Be Made</h2><p class="sh-sub">Parts / Process / Order / TARGET tolerances / Planned tests</p>
  <p class="knx-hon"><b>PLAN, NOT A BUILD</b> The script, the counts and the renders are real. Processes are my plan, every tolerance is a TARGET and every test is planned. Behaviour values are rule-of-thumb, not lab data: these tests are how I would check them.</p>
  <ol class="knx-as" aria-label="Making order">${KNX.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
@@ -3994,6 +4031,7 @@ function knPage(){
   <div><small>Colour</small><h3>Colour That Carries Data</h3><p>A strain ramp turns an invisible property into a readable finish map, the same way I used colour in factory documentation.</p></div>
   <div><small>Process</small><h3>A Library, Not One-Offs</h3><p>Ten constructions from one rule table means any new stitch, gauge or yarn is a parameter change, ready for fast CMF exploration.</p></div></div>
   <ul class="bc-cmf" style="margin-top:48px">${KN.mats.map(([h,l])=>`<li><i style="background:${h}"></i><b>${esc(l)}</b><code>${h}</code></li>`).join('')}</ul>
+  ${kncCase()}
  </div></section>
 
  <section class="band alt section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Fun Facts</h2><p class="sh-sub">Things you might miss on first look</p>
