@@ -222,6 +222,15 @@ details.fold{margin-top:22px;border:1px solid var(--line)}details.fold>summary{c
 @media(max-width:900px){.tfirst{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.mk thead{display:none}.mk,.mk tr,.mk td{display:block;width:auto}.mk tbody{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;overscroll-behavior-x:contain}.mk tr{flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line);padding:10px 12px;background:var(--card)}.mkswipe{display:block!important}.mk td{border:0;padding:3px 0}.mk td.n{font-size:26px}.mk td[data-h]::before{content:attr(data-h);display:block;font:700 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.tfirst{grid-template-columns:1fr}}
 </style>
+<style>@media(min-width:801px){.hero{align-items:start}.hero .htext{padding-top:clamp(0px,2svh,24px)}}
+.cs60{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px;max-width:560px}
+.cs60>div{background:var(--ground);padding:11px 14px 12px}
+.cs60 .k{display:block;font:700 10px/1.4 var(--mono);letter-spacing:.12em;color:var(--hot-ink)}
+.cs60 h3{font-size:19px;line-height:1;margin:5px 0 5px}
+.cs60 p{font-size:14px;line-height:1.4;margin:0}
+.cs60 .tg{display:inline-block;margin-top:8px;padding:3px 7px;border:1px solid var(--line);font:700 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}
+@media(max-width:800px){.hero .cs60{order:6;max-width:none;grid-template-columns:1fr;margin-top:14px}.cs60>div{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:12px}.cs60 .k{grid-row:1/3;padding-top:3px}.cs60 .tg{grid-column:2;justify-self:start}}
+@media(max-width:560px){.cs60>div{grid-template-columns:74px minmax(0,1fr);column-gap:10px}}</style>
 <meta name="tl-mood" content="../img/mood/loop/brosrob.mp4|Soft skin for hard machines.|Mood · robot textile||../img/mood/brosrob.webp">
 </head>
 <body>
@@ -243,6 +252,12 @@ details.fold{margin-top:22px;border:1px solid var(--line)}details.fold>summary{c
   <p class="cap">A soft-shell home helper on a wheeled base, dressed three ways. Same Rhino model, same cameras, <b>15 material zones swapped by one script.</b> Pick a story.</p>
   <div class="chips" id="heroChips" role="group" aria-label="Material story"></div>
   <div class="read mono" id="heroRead" aria-live="polite"></div>
+  <div class="cs60" data-tl-off role="list" aria-label="The case in 60 seconds">
+   <div role="listitem"><span class="k">WHO</span><h3>THREE KINDS OF HOME</h3><p>A family that runs, a quiet living room, a garden and garage. One home helper for all three.</p></div>
+   <div role="listitem"><span class="k">PROBLEM</span><h3>HARD WHITE PLASTIC</h3><p>Home robots ship as hard white plastic. Homes are made of fabric, wood and rubber boots by the door.</p></div>
+   <div role="listitem"><span class="k">DECISION</span><h3>DRESS IT, KEEP THE CHASSIS</h3><p>One body, one 15-zone map. Each zone gets a cover built like a running shoe, a sofa or workwear, and every cover comes off to wash or swap.</p></div>
+   <div role="listitem"><span class="k">RESULT</span><h3>THREE WARDROBES, ONE MODEL</h3><p>15 zones swapped by one script, 33 Cycles renders, nine removable panels with a process each for a 500-unit pilot (estimate).</p><span class="tg">DESIGN PROPOSAL · NOTHING SEWN OR TESTED YET</span></div>
+  </div>
  </div>
  <div class="stage" id="heroStage"><img src="img/knit_01_hero_3q.webp" alt="BrosRob on its wheeled base in Performance Knit, three-quarter view" data-s="KNIT" class=on width="1600" height="2000"><img src="img/home_01_hero_3q.webp" alt="BrosRob on its wheeled base in Warm Home, three-quarter view" data-s="HOME" width="1600" height="2000" loading=lazy><img src="img/utility_01_hero_3q.webp" alt="BrosRob on its wheeled base in Utility Outdoor, three-quarter view" data-s="UTILITY" width="1600" height="2000" loading=lazy><span class="mono tag" id="heroTag"></span></div>
 </section>

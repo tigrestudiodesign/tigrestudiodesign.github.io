@@ -3842,5 +3842,6 @@
   "files": [
    "cabina-01/index.html"
   ]
- }
+ },
+{"date": "2026-12-26", "project": "brosrob", "change": "BROSROB: the case in 60 seconds, in the hero. A compact WHO / PROBLEM / DECISION / RESULT block sits under the colourway read-out (first screen at 1440, under the read-out at 390), written from sentences already on the page, with a DESIGN PROPOSAL · NOTHING SEWN OR TESTED YET tag. The hero render now aligns to the top so it stays whole at 1440. Nothing removed.", "files": ["brosrob/index.html"]}
 ]
