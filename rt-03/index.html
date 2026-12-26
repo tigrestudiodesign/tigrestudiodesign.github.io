@@ -14,6 +14,71 @@
 <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
 <script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* RT-03 CMF block, same pattern as trama/ */
+.tcmf{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tcmf-k{font:500 11px/1.3 var(--mono);letter-spacing:.14em;color:var(--hot-ink);margin:0}
+.tcmf-h h3{font-size:clamp(30px,3.4vw,54px);margin:6px 0 0}
+.tcmf-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tcmf-l p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.tcmf-l b{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink);margin-bottom:6px}
+.tct{font-size:14px;line-height:1.35}
+.tct thead th{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+.tct tbody th{font:700 13px/1.25 var(--mono);letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
+.tct tbody th small,.tct td small{display:block;font:400 11.5px/1.35 var(--body);letter-spacing:0;white-space:normal;color:var(--muted);margin-top:4px}
+.tct td small{font:500 10px/1.3 var(--mono);letter-spacing:.12em;color:var(--hot-ink)}
+.tct td{color:var(--muted)}.tct td b{white-space:nowrap}
+.tcn{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:var(--hot);color:#0B0B0C;font:700 10.5px/20px var(--mono);text-align:center;margin-right:8px;letter-spacing:0}
+.tcz{display:grid;grid-template-columns:22px auto;column-gap:8px;align-items:center}
+.tcz i{grid-row:span 2;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.45)}
+.tcz b{font:600 12px/1.2 var(--mono);color:var(--ink)}.tcz span{font:400 10.5px/1.3 var(--mono);color:var(--muted);white-space:nowrap}
+.tct .tcw{max-width:30ch}
+.tcmf-n{font:400 11px/1.5 var(--mono);letter-spacing:.03em;color:var(--muted);max-width:110ch;margin:0}
+@media(max-width:1100px){.tcmf-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .tcmf-l{gap:14px 16px}.tcmf-l p{font-size:13.5px}
+ .tct thead{display:none}.tct,.tct tbody,.tct tr{display:block}
+ .tct tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .tct th,.tct td{border:0;padding:0}
+ .tct tbody th{grid-column:1/-1;white-space:normal}.tct tbody th small{display:inline;margin:0 0 0 6px}
+ .tct td[data-l^=Material]{grid-column:1/3}
+ .tct td[data-l=Why]{grid-column:1/-1;font-size:13px}
+ .tct td::before{content:attr(data-l);display:block;font:500 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+ .tct td[data-l=Why]::before{display:none}
+ .tcz{grid-template-columns:18px minmax(0,1fr);column-gap:6px}.tcz i{width:18px;height:18px}.tcz b{font-size:11px}.tcz span{font-size:9.5px;white-space:normal}
+ .tct .tcw{max-width:none}}
+.tct .tca{vertical-align:middle}.tct .tca .tcz{display:inline-grid;vertical-align:middle}.tct .tca small{display:inline-block;margin:0 0 0 14px;vertical-align:middle;color:var(--muted)}
+@media(max-width:760px){
+ .tct td.tca{grid-column:1/-1}.tct td.tca::before{display:none}.tct .tca small{margin-left:10px}
+ .tct td[data-l^=Material],.tct td[data-l^=Finish]{font-size:13.5px}
+ .tct td[data-l^=Finish] small{display:inline;margin-left:6px}
+ .tct tr{padding:12px 0;gap:6px 10px}}
+.tct{table-layout:fixed}
+.tct thead th:nth-child(1){width:17%}.tct thead th:nth-child(2){width:15%}.tct thead th:nth-child(3){width:13%}.tct thead th:nth-child(4),.tct thead th:nth-child(5),.tct thead th:nth-child(6){width:11%}.tct thead th:nth-child(7){width:22%}
+.tcz span{white-space:normal}.tct .tca{vertical-align:top}.tct .tcw{max-width:none}
+.tct tbody th{white-space:normal}
+.tcd{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tcd summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:14px 0;cursor:pointer;list-style:none}
+.tcd summary::-webkit-details-marker{display:none}
+.tcd-k{font:700 11px/1.3 var(--mono);letter-spacing:.12em;color:var(--hot-ink)}
+.tcd-t{font:900 clamp(18px,1.6vw,24px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.02em;color:var(--ink)}
+.tcd-m{font:400 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.tcd[open] .tcd-k{opacity:.6}.tcd summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.tcs{border-top:0}
+@media(max-width:760px){.tct tbody th small{display:none}.tcmf-l p{font-size:13px;line-height:1.4}.tcmf-l{gap:12px 14px}.tct td[data-l=Why]{font-size:12.5px;line-height:1.4}.tct td[data-l^=Finish] b{white-space:normal}}
+@media(max-width:760px){
+ .tct tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 0}
+ .tct td[data-l^=Material]{grid-column:1/-1;font-size:13px;line-height:1.35;color:var(--ink)}
+ .tct td[data-l^=Finish]{grid-column:1/-1;font-size:13px;line-height:1.35;margin-top:-4px}
+ .tct td[data-l^=Material]::before,.tct td[data-l^=Finish]::before{display:none}
+ .tct td[data-l^=Finish] small{display:inline;margin-left:6px}
+ .tct td[data-l=INK]::before,.tct td[data-l=PAPER]::before,.tct td[data-l=SIGNAL]::before{font-size:9px;margin-bottom:2px}
+ .tcz span{font-size:10px;line-height:1.25}
+ .tcmf-l p{font-size:12.5px;line-height:1.38}.tcmf-l b{margin-bottom:3px}
+ .tcmf{gap:14px}}
+@media(max-width:760px){.tcz{grid-template-columns:14px minmax(0,1fr);column-gap:5px}.tcz i{width:14px;height:14px}.tcz span{font-size:10px;white-space:nowrap}.tcd-m{display:none}.tcd summary{padding:12px 0}.tct td[data-l=Why]{margin-top:2px}}
+
+#cmf .tcd .stk{margin-top:6px}#cmf .tcd>.note{margin:10px 0 16px}
+</style>
 </head>
 <body>
 <header class="bar">
@@ -125,8 +190,29 @@
 <section id="cmf" class="band"><div class="wrap">
  <div class="sh"><h2>Two orange parts</h2><p>Same rule as the rest of the family. The two orange parts are the ones you reach for without looking: the ring, and the key that ends the day.</p></div>
  <figure class="fig"><img class="tr" src="img/trio.webp" width="2000" height="860" loading="lazy" alt="Three RT-03 decks side by side in near-black, warm white and orange"><figcaption><b>Ink, Paper, Signal.</b> Colour studies. Paper is the lead.</figcaption></figure>
- <div class="tw" style="margin-top:clamp(32px,4vw,56px)"><table class="tbl stk"><thead><tr><th>Part</th><th>Colour</th><th>Prototype</th><th>In production</th><th>Why change</th></tr></thead><tbody id="ct"></tbody></table></div>
- <p class="note" style="margin-top:14px">The production column is a proposal. A toolmaker and a supplier would confirm it.</p>
+ <div class="tcmf">
+  <div class="tcmf-h"><p class="tcmf-k">COLOUR · MATERIAL · FINISH</p><h3>SAME PARTS, THREE CHARACTERS</h3></div>
+  <div class="tcmf-l">
+   <p><b>What changes</b>Three colour roles only: body, frame and the two orange parts.</p>
+   <p><b>What stays</b>Every part, mould and process. Screen, bezel, feet and screws are the same in all three.</p>
+   <p><b>Why three</b>PAPER is the lead, for a light room. INK for a dark shelf. SIGNAL flips it: orange body, white ring.</p>
+   <p><b>Watch first</b>The orange ring is metal and the orange key is plastic. They must match: ΔE00 ≤ 2.0.</p>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="CMF per part: what changes"><table class="tbl tct"><thead><tr><th>Part</th><th>Material · process</th><th>Finish, 60°</th><th>INK</th><th>PAPER</th><th>SIGNAL</th><th>Why</th></tr></thead><tbody>
+<tr><th data-l="Part"><span class="tcn">01</span>BODY AND SCENE KEYS<small>Shell plus seven keys</small></th><td data-l="Material · process">ABS, injection moulded</td><td data-l="Finish, 60°">Mould texture VDI 27 · <b>≤ 4 GU</b><small>TARGET</small></td><td data-l="INK"><span class="tcz"><i style="background:#1E1F23"></i><b>#1E1F23</b><span>L&nbsp;12 a&nbsp;1 b&nbsp;-3</span></span></td><td data-l="PAPER"><span class="tcz"><i style="background:#F1EDE3"></i><b>#F1EDE3</b><span>L&nbsp;94 a&nbsp;0 b&nbsp;5</span></span></td><td data-l="SIGNAL"><span class="tcz"><i style="background:#FF5A1F"></i><b>#FF5A1F</b><span>L&nbsp;60 a&nbsp;60 b&nbsp;63</span></span></td><td data-l="Why" class="tcw">The biggest surface is the colourway. A fine matte grain hides fingerprints and small scratches.</td></tr>
+<tr><th data-l="Part"><span class="tcn">02</span>FRAME PARTS<small>Side cheeks, key tray, floor, knobs</small></th><td data-l="Material · process">PA6-GF30, moulded in colour; knobs 6061, turned and knurled, painted</td><td data-l="Finish, 60°">Texture VDI 30; knobs satin paint · <b>≤ 3 GU · knobs 15 GU ±5</b><small>TARGET</small></td><td data-l="INK"><span class="tcz"><i style="background:#4A4D54"></i><b>#4A4D54</b><span>L&nbsp;33 a&nbsp;0 b&nbsp;-5</span></span></td><td data-l="PAPER"><span class="tcz"><i style="background:#3A3D42"></i><b>#3A3D42</b><span>L&nbsp;26 a&nbsp;0 b&nbsp;-4</span></span></td><td data-l="SIGNAL"><span class="tcz"><i style="background:#17181B"></i><b>#17181B</b><span>L&nbsp;8 a&nbsp;0 b&nbsp;-2</span></span></td><td data-l="Why" class="tcw">Always darker than the body, so the outline reads as one piece and the knobs sit in shadow.</td></tr>
+<tr><th data-l="Part"><span class="tcn">03</span>BIG RING<small>The dimmer around the screen</small></th><td data-l="Material · process">6061-T6, machined</td><td data-l="Finish, 60°">INK and PAPER: bead-blast, Type II anodise. SIGNAL: satin powder coat · <b>20 GU ±5</b><small>TARGET</small></td><td data-l="INK"><span class="tcz"><i style="background:#FF5A1F"></i><b>#FF5A1F</b><span>L&nbsp;60 a&nbsp;60 b&nbsp;63</span></span></td><td data-l="PAPER"><span class="tcz"><i style="background:#FF5A1F"></i><b>#FF5A1F</b><span>L&nbsp;60 a&nbsp;60 b&nbsp;63</span></span></td><td data-l="SIGNAL"><span class="tcz"><i style="background:#F2EEE6"></i><b>#F2EEE6</b><span>L&nbsp;94 a&nbsp;0 b&nbsp;4</span></span></td><td data-l="Why" class="tcw">The part you touch every day. Anodising can’t make white, so SIGNAL’s ring is coated instead.</td></tr>
+<tr><th data-l="Part"><span class="tcn">04</span>ALL OFF KEY<small>One key, far right</small></th><td data-l="Material · process">ABS, two-shot moulded</td><td data-l="Finish, 60°">Mould texture VDI 27 · <b>≤ 4 GU</b><small>TARGET</small></td><td data-l="INK"><span class="tcz"><i style="background:#FF5A1F"></i><b>#FF5A1F</b><span>L&nbsp;60 a&nbsp;60 b&nbsp;63</span></span></td><td data-l="PAPER"><span class="tcz"><i style="background:#FF5A1F"></i><b>#FF5A1F</b><span>L&nbsp;60 a&nbsp;60 b&nbsp;63</span></span></td><td data-l="SIGNAL"><span class="tcz"><i style="background:#F2EEE6"></i><b>#F2EEE6</b><span>L&nbsp;94 a&nbsp;0 b&nbsp;4</span></span></td><td data-l="Why" class="tcw">Always the same colour as the ring: the two parts you reach for without looking.</td></tr>
+</tbody></table></div>
+  <details class="tcd"><summary><span class="tcd-k">+ 3 ROWS</span><span class="tcd-t">SAME IN ALL THREE</span><span class="tcd-m">Screen glass · bezel · feet and screws</span></summary><div class="tw" tabindex="0" role="region" aria-label="CMF per part: what stays"><table class="tbl tct tcs"><thead><tr><th>Part</th><th>Material · process</th><th>Finish, 60°</th><th>INK</th><th>PAPER</th><th>SIGNAL</th><th>Why</th></tr></thead><tbody>
+<tr><th data-l="Part"><span class="tcn">05</span>SCREEN GLASS<small>Round screen, bought</small></th><td data-l="Material · process">Strengthened glass, bonded</td><td data-l="Finish, 60°">Anti-glare etch · <b>80 GU ±10</b><small>TARGET</small></td><td data-l="All three" colspan="3" class="tca"><span class="tcz"><i style="background:#17181B"></i><b>#17181B</b><span>L&nbsp;8 a&nbsp;0 b&nbsp;-2</span></span><small>SAME IN ALL THREE</small></td><td data-l="Why" class="tcw">Black in all three, so the eyes on the screen are the only light.</td></tr>
+<tr><th data-l="Part"><span class="tcn">06</span>DIAL BEZEL<small>Comes with the screen</small></th><td data-l="Material · process">Steel, bought</td><td data-l="Finish, 60°"><b>As supplied</b><small>BOUGHT</small></td><td data-l="All three" colspan="3" class="tca"><span class="tcz"><i style="background:#B9BEC5"></i><b>#B9BEC5</b><span>L&nbsp;77 a&nbsp;0 b&nbsp;-4</span></span><small>SAME IN ALL THREE</small></td><td data-l="Why" class="tcw">A bought part. Left as it comes, so no extra finishing step.</td></tr>
+<tr><th data-l="Part"><span class="tcn">07</span>FEET AND SCREWS<small>6 feet, 29 screws</small></th><td data-l="Material · process">Rubber feet and steel screws, bought</td><td data-l="Finish, 60°"><b>As supplied</b><small>BOUGHT</small></td><td data-l="All three" colspan="3" class="tca"><span class="tcz"><i style="background:#1B1C1F"></i><b>#1B1C1F</b><span>L&nbsp;10 a&nbsp;0 b&nbsp;-2</span></span><small>SAME IN ALL THREE</small></td><td data-l="Why" class="tcw">Out of sight under the floor. One set for every colourway.</td></tr>
+</tbody></table></div></details>
+  <details class="tcd"><summary><span class="tcd-k">+ 5 ROWS</span><span class="tcd-t">PROTOTYPE TO PRODUCTION</span><span class="tcd-m">What the printed prototype uses, and what would change</span></summary><div class="tw"><table class="tbl stk"><thead><tr><th>Part</th><th>Colour</th><th>Prototype</th><th>In production</th><th>Why change</th></tr></thead><tbody id="ct"></tbody></table></div>
+  <p class="note" style="margin-top:14px">The production column is a proposal. A toolmaker and a supplier would confirm it.</p></details>
+  <p class="tcmf-n">Colours are the ones in the CAD renders and the prototype table (sRGB hex, CIELAB D65). Processes are a proposal. Gloss values and the ΔE00 ≤ 2.0 ring-to-key match are design targets, not measurements: nothing has been moulded, machined or sampled yet.</p>
+ </div>
 </div></section>
 
 
