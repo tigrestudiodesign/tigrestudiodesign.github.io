@@ -4005,5 +4005,6 @@
    "tools/ff_export.js",
    "tools/ff_table_render.py"
   ]
- }
+ },
+  {"date": "2026-12-27", "project": "lattice-textiles", "change": "New FORMED, NOT FLAT section: the 01 Campo Perforado panel, backing and seams from the Rhino master wrapped onto a modelled car headrest front (curved two ways, welt, graphite surround) and rendered in Blender Cycles, with numbered call-outs and a note on what is modelled and untested.", "files": ["lattice-textiles/index.html", "lattice-textiles/img/formed_headrest.webp", "lattice-textiles/img/formed_headrest_phone.webp", "tools/lattice_campo_formed.py"]}
 ]
