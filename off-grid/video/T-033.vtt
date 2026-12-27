@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.181
+A cone canopy.
+
+2
+00:00:02.211 --> 00:00:04.698
+It's fabric, pulled up to a ring on a mast.
+
+3
+00:00:04.728 --> 00:00:06.959
+The edge has scallops between the ties.
+
+4
+00:00:08.589 --> 00:00:09.846
+Six sliders.
+
+5
+00:00:09.876 --> 00:00:14.300
+The radius, the peak, the height of the edge, the tie points, the scallop, and the tension.
+
+6
+00:00:15.380 --> 00:00:16.832
+Go around the circle.
+
+7
+00:00:20.430 --> 00:00:24.637
+This number is zero at each tie, and one in the middle between two ties.
+
+8
+00:00:25.267 --> 00:00:27.520
+So the edge comes in between the ties.
+
+9
+00:00:27.550 --> 00:00:28.875
+That's the scallop.
+
+10
+00:00:29.955 --> 00:00:32.319
+From the edge to the top, in twenty steps.
+
+11
+00:00:32.949 --> 00:00:35.883
+The height goes up slowly, and then fast near the ring.
+
+12
+00:00:35.913 --> 00:00:37.666
+The tension controls it.
+
+13
+00:00:38.746 --> 00:00:41.732
+Each ring gets smaller, until it reaches the mast.
+
+14
+00:00:42.362 --> 00:00:43.940
+Turn that into points.
+
+15
+00:00:47.862 --> 00:00:49.772
+Interpolate draws the rings.
+
+16
+00:00:51.862 --> 00:00:53.596
+Loft, and there's the skin.
+
+17
+00:00:55.862 --> 00:00:58.161
+One more, three centimetres below.
+
+18
+00:01:03.762 --> 00:01:05.714
+Close both edges and join.
+
+19
+00:01:05.744 --> 00:01:07.571
+Now the fabric is a solid.
+
+20
+00:01:15.112 --> 00:01:16.719
+A steel ring at the top.
+
+21
+00:01:20.162 --> 00:01:21.356
+Four spokes.
+
+22
+00:01:26.912 --> 00:01:28.066
+And the mast.
+
+23
+00:01:32.962 --> 00:01:34.715
+One angle for each tie.
+
+24
+00:01:36.512 --> 00:01:38.619
+Poles, a bit outside of the edge.
+
+25
+00:01:45.612 --> 00:01:47.522
+Cables go down to the ground.
+
+26
+00:01:52.362 --> 00:01:54.339
+And short ties hold the fabric.
+
+27
+00:01:59.562 --> 00:02:04.643
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+28
+00:02:06.712 --> 00:02:08.714
+Tension one is a straight cone.
+
+29
+00:02:08.744 --> 00:02:10.360
+Four is a sharp pull.
+
+30
+00:02:10.990 --> 00:02:13.185
+Now more ties, and a deeper scallop.
+
+31
+00:02:13.815 --> 00:02:17.030
+Fabric wants to curve in two opposite ways at the same time.
+
+32
+00:02:17.060 --> 00:02:18.755
+That's what keeps it tight.
+
+33
+00:02:18.785 --> 00:02:21.967
+And a straight edge flaps in the wind, so give it a scallop.
+
+34
+00:02:21.997 --> 00:02:24.843
+The finished definition is on the Tigre archive.

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.996
+A truss roof.
+
+2
+00:00:02.026 --> 00:00:05.924
+Timber trusses between two walls, and long beams that tie them together.
+
+3
+00:00:07.554 --> 00:00:08.878
+Five sliders.
+
+4
+00:00:08.908 --> 00:00:13.347
+The span, the length, the pitch, the distance between trusses, and the panels per side.
+
+5
+00:00:14.427 --> 00:00:16.077
+The pitch gives the rise.
+
+6
+00:00:16.107 --> 00:00:18.820
+Half the span, times the tangent of the angle.
+
+7
+00:00:19.451 --> 00:00:21.789
+The bottom tie goes from wall to wall.
+
+8
+00:00:26.201 --> 00:00:29.187
+To turn a line into a beam, we need a frame at its end.
+
+9
+00:00:29.217 --> 00:00:31.253
+Two Cross Products give us that.
+
+10
+00:00:31.883 --> 00:00:33.824
+Domain Box, and we have a beam.
+
+11
+00:00:35.883 --> 00:00:38.169
+The two rafters are made the same way.
+
+12
+00:00:48.133 --> 00:00:50.445
+Divide each side in equal panels.
+
+13
+00:00:50.475 --> 00:00:52.858
+Zero is the middle, and one is the wall.
+
+14
+00:00:53.938 --> 00:00:55.660
+How long is each post?
+
+15
+00:00:55.690 --> 00:00:57.622
+The closer to the middle, the longer.
+
+16
+00:00:58.252 --> 00:00:59.932
+Center Box makes them.
+
+17
+00:01:05.002 --> 00:01:08.926
+A diagonal goes from the bottom of one panel to the top of the next one.
+
+18
+00:01:15.902 --> 00:01:17.627
+The same beam trick again.
+
+19
+00:01:17.657 --> 00:01:18.988
+That's one truss.
+
+20
+00:01:24.252 --> 00:01:26.689
+Merge all the parts, and now it's one thing.
+
+21
+00:01:27.319 --> 00:01:29.261
+How many bays fit in the length?
+
+22
+00:01:31.319 --> 00:01:33.246
+Here's where each truss goes.
+
+23
+00:01:36.819 --> 00:01:38.678
+Move copies the whole truss.
+
+24
+00:01:38.708 --> 00:01:40.920
+One is orange, and the rest are wood.
+
+25
+00:01:46.319 --> 00:01:47.562
+The two walls.
+
+26
+00:01:53.769 --> 00:01:56.451
+The purlins sit right on the joints of the truss.
+
+27
+00:01:59.369 --> 00:02:01.330
+And they go along the whole building.
+
+28
+00:02:07.719 --> 00:02:09.180
+Last step, the colour.
+
+29
+00:02:09.210 --> 00:02:12.703
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+30
+00:02:12.733 --> 00:02:16.439
+Hide the preview of everything else, so you only see the finished piece.
+
+31
+00:02:17.069 --> 00:02:19.570
+Raise the pitch, and look at the post in the middle.
+
+32
+00:02:20.200 --> 00:02:22.408
+Now a bigger span, with more panels.
+
+33
+00:02:23.038 --> 00:02:25.163
+Draw one truss well, and copy it.
+
+34
+00:02:25.193 --> 00:02:29.231
+And always put the purlins on the joints, because that's where the truss is strong.
+
+35
+00:02:29.261 --> 00:02:32.107
+The finished definition is on the Tigre archive.
