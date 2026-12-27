@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.282
+Ceramic baguettes.
+
+2
+00:00:02.312 --> 00:00:04.211
+Clay tubes on steel rods.
+
+3
+00:00:04.241 --> 00:00:08.283
+The pattern swells across the wall, like something is pushing from behind.
+
+4
+00:00:09.913 --> 00:00:11.237
+Five sliders.
+
+5
+00:00:11.267 --> 00:00:15.473
+The width, the height, how many tubes, how strong the swell is, and the waves.
+
+6
+00:00:16.553 --> 00:00:19.248
+The height divided by the tubes gives the gap.
+
+7
+00:00:19.878 --> 00:00:22.511
+And each tube gets a number from zero to one.
+
+8
+00:00:24.328 --> 00:00:26.119
+Forty steps along the wall.
+
+9
+00:00:26.749 --> 00:00:28.590
+The wave runs along the wall.
+
+10
+00:00:28.620 --> 00:00:32.128
+But every tube starts it a bit later, so the swell moves up.
+
+11
+00:00:33.208 --> 00:00:36.002
+X goes along, and Y is pushed out by the swell.
+
+12
+00:00:36.758 --> 00:00:39.570
+Interpolate draws the centre line of each tube.
+
+13
+00:00:42.708 --> 00:00:43.659
+Pipe them.
+
+14
+00:00:43.689 --> 00:00:46.639
+The radius is a share of the gap, so they never touch.
+
+15
+00:00:47.269 --> 00:00:48.672
+One goes orange.
+
+16
+00:00:53.319 --> 00:00:56.184
+A steel rod about every seventy centimetres.
+
+17
+00:00:56.814 --> 00:00:59.306
+Center Box, and they're behind the tubes.
+
+18
+00:01:06.314 --> 00:01:08.467
+To finish, give each part its colour.
+
+19
+00:01:08.497 --> 00:01:10.966
+That's a Colour Swatch and a Custom Preview.
+
+20
+00:01:10.996 --> 00:01:13.116
+Then turn off all the other previews.
+
+21
+00:01:13.746 --> 00:01:16.034
+Half a wave gives you one big belly.
+
+22
+00:01:16.064 --> 00:01:17.130
+Then three.
+
+23
+00:01:17.760 --> 00:01:19.889
+Now more tubes, closer together.
+
+24
+00:01:20.519 --> 00:01:23.365
+It's one wave, with a different start for every tube.
+
+25
+00:01:23.395 --> 00:01:26.135
+Use enough points, or you'll see kinks in the clay.
+
+26
+00:01:26.165 --> 00:01:29.011
+The finished definition is on the Tigre archive.

@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.273
+A bent cell screen.
+
+2
+00:00:02.303 --> 00:00:07.664
+The cells are round and soft, small at the bottom and large at the top, and the whole sheet is curved.
+
+3
+00:00:09.294 --> 00:00:10.675
+Seven sliders.
+
+4
+00:00:10.705 --> 00:00:14.791
+The length, the height, the cells, the opening, the bend, the grading, and the shuffle.
+
+5
+00:00:15.871 --> 00:00:17.507
+Start with a flat sheet.
+
+6
+00:00:18.137 --> 00:00:19.444
+Random points.
+
+7
+00:00:23.737 --> 00:00:25.826
+Voronoi, and one cell for each.
+
+8
+00:00:26.456 --> 00:00:29.488
+Move each point to the centre of its cell, three times.
+
+9
+00:00:29.518 --> 00:00:30.891
+Now they're even.
+
+10
+00:00:33.656 --> 00:00:35.038
+Here's the grading.
+
+11
+00:00:35.068 --> 00:00:37.486
+A power pulls the points down to the floor.
+
+12
+00:00:38.116 --> 00:00:41.396
+So there are a lot of them at the bottom, and only a few at the top.
+
+13
+00:00:42.476 --> 00:00:44.173
+Make the final cells.
+
+14
+00:00:44.803 --> 00:00:46.161
+Find the corners.
+
+15
+00:00:46.191 --> 00:00:49.158
+Then a small script draws a soft hole inside each one.
+
+16
+00:00:50.753 --> 00:00:52.330
+Now we bend the sheet.
+
+17
+00:00:52.360 --> 00:00:55.236
+First the angle, and then the radius of that circle.
+
+18
+00:00:55.866 --> 00:00:57.516
+X becomes an angle.
+
+19
+00:00:59.866 --> 00:01:02.277
+And the angle gives us the new X and Y.
+
+20
+00:01:03.866 --> 00:01:05.511
+We do it four times.
+
+21
+00:01:05.541 --> 00:01:08.455
+The front and the back, for the outside and for the hole.
+
+22
+00:01:19.716 --> 00:01:21.627
+Four outlines for each cell.
+
+23
+00:01:24.866 --> 00:01:26.398
+Merge them in order.
+
+24
+00:01:27.366 --> 00:01:29.183
+Loft goes through all of them.
+
+25
+00:01:31.366 --> 00:01:33.339
+Close the last side, and join.
+
+26
+00:01:33.369 --> 00:01:35.110
+Sixty millimetres deep.
+
+27
+00:01:36.966 --> 00:01:38.490
+And one is orange.
+
+28
+00:01:42.916 --> 00:01:44.377
+Last step, the colour.
+
+29
+00:01:44.407 --> 00:01:47.899
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+30
+00:01:47.929 --> 00:01:51.636
+Hide the preview of everything else, so you only see the finished piece.
+
+31
+00:01:52.266 --> 00:01:53.887
+Take the grading to one.
+
+32
+00:01:53.917 --> 00:01:55.372
+The cells are even.
+
+33
+00:01:55.402 --> 00:01:56.469
+Then three.
+
+34
+00:01:57.099 --> 00:01:59.163
+Now flat, and then a half circle.
+
+35
+00:01:59.793 --> 00:02:02.154
+Do the pattern flat, and bend it at the end.
+
+36
+00:02:02.184 --> 00:02:04.607
+It's a lot easier than working on the curve.
+
+37
+00:02:04.637 --> 00:02:07.483
+The finished definition is on the Tigre archive.
