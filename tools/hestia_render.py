@@ -1,6 +1,6 @@
 """HESTIA - soft-textile domestic humanoid (original design, Agility-class proportions). Tigre Studio 2026.
 usage: python3 hestia.py <shot> <out.png> [res_x] [res_y] [spp]
-shots: hero, back, living, knee, hand, exploded, exploded2, assembly, zones
+shots: hero, heroH (Dec 27 2026: PNEUMA-type five-finger hands, one arm raised, bound seams), handH, back, living, knee, hand, exploded, exploded2, assembly, zones
 """
 import sys, math, os
 import numpy as np
@@ -336,6 +336,55 @@ def vent_panel(o, tprof, side, z0=0.99, L=0.46, expo=2.6, rib=(0.075, 0.035), li
 
 # ---------------------------------------------------------------- the robot
 POSE = 'carry' if SHOT == 'living' else 'stand'
+HANDS = SHOT in ('heroH', 'handH') or os.environ.get('HANDS') == 'knit'
+
+if HANDS:
+    M['oat2q'] = knit_mat('finger knit', P['oat2'], P['oat'], bump=0.12); M['sole'] = plain('sole rubber', '#2B2C2A', 0.7)
+
+def rot(v, ax, a):
+    v = np.array(v, float); ax = np.array(ax, float); ax /= np.linalg.norm(ax)
+    return v * math.cos(a) + np.cross(ax, v) * math.sin(a) + ax * np.dot(ax, v) * (1 - math.cos(a))
+
+def knit_hand(tag, w, d, pn, side, curl=0.9, spread=0.05):
+    """five-finger soft hand after PNEUMA (tools/pneuma_model.py): quilted knit fingers that bend along their
+    whole length, a rib band at each knuckle, terracotta grip print on the palm side.
+    w wrist, d finger direction, pn palm normal (points out of the palm), side: unit vector to the thumb side."""
+    w, d, pn, side = [np.array(v, float) for v in (w, d, pn, side)]
+    pn = pn - d * np.dot(pn, d); pn /= np.linalg.norm(pn); side = side - d * np.dot(side, d) - pn * np.dot(side, pn); side /= np.linalg.norm(side)
+    out = []; W0 = .043; Lp = .092
+    pal = lambda c, n: 'terra' if (np.dot(n, pn) > .72 and .012 < np.dot(c - w, d) < Lp - .010 and abs(np.dot(c - w, side)) < W0 * .74) else None
+    out.append(tube('palm' + tag, [w - d * .006, w + d * Lp * .5, w + d * Lp], lambda t: ((.034 + .009 * min(1, t / .55)) * rounded(t, .16, .62), .0175 * rounded(t, .16, .7)),
+                    [(0, 1, 'oat', False)], ring=72, n=90, ref=tuple(side), expo=2.9, rule=pal))
+    ax = np.cross(d, pn)                                   # turning about ax takes d towards the palm
+    F = [(.030, .078, .0098, .85), (.0103, .088, .0102, .95), (-.0098, .083, .0100, 1.05), (-.0292, .067, .0090, 1.2)]
+    for i, (u, L, rad, k) in enumerate(F):
+        d0 = rot(d, pn, -spread * (1.5 - i) * np.sign(np.dot(np.cross(pn, d), side)) * -1)
+        base = w + d * (Lp - .010 - .004 * abs(i - 1.3)) + side * u + pn * .001
+        pts = [base]; m = 8
+        for j in range(m):
+            a = curl * k * ((j + .5) / m) ** .85
+            pts.append(pts[-1] + rot(d0, ax, a) * (L + .010) / m)
+        q = lambda t, rad=rad: (rad * (1 - .10 * t) * rounded(t, .10, .55), rad * .94 * (1 - .10 * t) * rounded(t, .10, .55))
+        pts_ = np.array(pts)
+        def grip(c, n, pts_=pts_, d0=d0, k=k):
+            j = int(np.argmin(np.linalg.norm(pts_ - c, axis=1)))
+            if j < 3: return None
+            a = curl * k * (min(j, m - 1) / m) ** .85
+            return 'terra' if np.dot(n, rot(pn, ax, a)) > .5 else None
+        out.append(tube('fin%s%d' % (tag, i), pts, q, [(0, .20, 'moss', True), (.20, 1, 'oat2q', True)], ring=40, n=200, ref=tuple(side), rib=(.0098, .13), expo=2.2, rule=grip))
+    # thumb: leaves the side of the palm near the wrist and leans over it
+    t0 = w + d * .026 + side * .028 + pn * .004; td = d * .62 + side * .62 + pn * .30; td /= np.linalg.norm(td); tax = np.cross(td, d * .8 + pn * .5)
+    pts = [t0]
+    for j in range(7): pts.append(pts[-1] + rot(td, tax, .75 * (j / 7)) * .0098)
+    out.append(tube('thumb' + tag, pts, lambda t: .0118 * (1 - .08 * t) * rounded(t, .13, .6), [(0, .24, 'moss', True), (.24, 1, 'oat2q', True)], ring=40, n=120, ref=tuple(pn), rib=(.0098, .12),
+                    rule=lambda c, n: 'terra' if (np.dot(n, pn) > .55 and np.dot(c - t0, td) > .03) else None))
+    return out
+
+def bind(tag, ctrl, prof, t, mat='champ', r=.0030, n=200, grow=.002, up=(1, 0, 0)):
+    """a bound seam: a thin ring that follows the sleeve at path position t"""
+    path = catmull(ctrl, n); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]); i = int(np.argmin(abs(L / L[-1] - t)))
+    tg = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]
+    return torus('bind' + tag, path[i], tg, prof(t) + grow, r, mat, n=96, m=14)
 def robot(off=(0, 0, 0), explode=0.0):
     o = np.array(off, float); parts = []
     # torso: wide soft superellipse, vents on the flanks, terracotta sternum tab
@@ -402,23 +451,32 @@ def robot(off=(0, 0, 0), explode=0.0):
         prof = lambda t: lerpk(t, [(0, 0.05), (0.06, 0.054), (0.11, 0.08), (0.3, 0.074), (0.44, 0.06), (0.5, 0.058), (0.56, 0.06), (0.66, 0.063), (0.8, 0.05), (0.92, 0.038), (1, 0.034)]) * rounded(t, 0.03, 0.6)
         zones = [(0, 0.06, 'moss', False), (0.06, 0.13, 'moss', True), (0.13, 0.42, 'oat', False), (0.42, 0.56, 'moss', True), (0.56, 0.9, 'birch', False), (0.9, 1, 'moss', True)]
         parts.append(tube('leg%d' % sgn, ctrl, prof, zones, ring=40, n=200, rib=(0.0115, 0.13)))
+        if HANDS:
+            for tb in (.42, .56, .9): parts.append(bind('l%d%s' % (sgn, tb), ctrl, prof, tb))
         # foot: soft rounded pad, champagne heel tab
         f0 = o + e + (x * 1.03, 0.06, 0.04); f1 = o + e + (x * 1.03, -0.17, 0.04)
         parts.append(tube('foot%d' % sgn, [f0, (f0 + f1) / 2, f1], lambda t: (0.052 * rounded(t, 0.25, 0.4), 0.04 * rounded(t, 0.2, 0.5)),
                           [(0, 1, 'moss', False)], ring=40, n=40, ref=(1, 0, 0), expo=2.4,
                           rule=lambda c, n: 'champ' if (n[1] > 0.7 and c[2] > 0.03) else None))
+        if HANDS:   # a dark grip sole with a visible parting line
+            parts.append(tube('sole%d' % sgn, [f0 + (0, .004, -.028), (f0 + f1) / 2 + (0, 0, -.028), f1 + (0, -.004, -.028)], lambda t: (0.0545 * rounded(t, 0.25, 0.4), 0.0115 * rounded(t, 0.06, 0.6)),
+                              [(0, 1, 'sole', False)], ring=64, n=60, ref=(1, 0, 0), expo=3.4))
     # arms
     for sgn in (-1, 1):
-        x = 0.235 * sgn; e = np.array((sgn * explode * 1.6, 0, 0))
-        if POSE == 'carry':
+        x = 0.235 * sgn; e = np.array((sgn * explode * 1.6, 0, 0)); PZ = POSE
+        if SHOT in ('heroH', 'handH') and sgn == 1:      # near arm raised, palm up: an offer of help
+            PZ = 'offer'
+            ctrl = [o + e + (x * 0.8, 0.0, 1.38), o + e + (x, 0.0, 1.33), o + e + (x * 1.12, 0.03, 1.13), o + e + (x * 1.10, -0.115, 1.055), o + e + (x * 1.04, -0.245, 1.085)]
+        elif POSE == 'carry':
             ctrl = [o + e + (x * 0.8, 0.0, 1.38), o + e + (x, 0.0, 1.33), o + e + (x * 1.08, 0.02, 1.12), o + e + (x * 0.82, -0.2, 1.08), o + e + (x * 0.7, -0.32, 1.075)]
         else:
             ctrl = [o + e + (x * 0.8, 0.0, 1.38), o + e + (x, 0.0, 1.33), o + e + (x * 1.1, 0.025, 1.08), o + e + (x * 1.08, -0.06, 0.88), o + e + (x * 1.06, -0.08, 0.83)]
         prof = lambda t: lerpk(t, [(0, 0.062), (0.15, 0.06), (0.4, 0.05), (0.5, 0.048), (0.75, 0.044), (1, 0.038)]) * rounded(t, 0.03, 0.6)
         zones = [(0, 0.2, 'moss', True), (0.2, 0.43, 'oat', False), (0.43, 0.58, 'moss', True), (0.58, 0.64, 'oat', False), (0.64, 0.92, 'terra', False), (0.92, 0.96, 'oat', False), (0.96, 1, 'champ', False)]
-        def arule(c, n, sgn=sgn, o=o):
+        def arule(c, n, sgn=sgn, o=o, PZ=PZ):
             # forearm grip zone: the inner and under side of the forearm is terracotta silicone knit
             z = c[2] - o[2]
+            if PZ == 'offer': return 'terra' if (c[1] - o[1] < -0.075 and c[1] - o[1] > -0.225 and n[2] < 0.35) else None
             if POSE == 'carry':
                 if z < 1.11 and c[1] - o[1] < -0.06 and n[2] < 0.3: return 'terra'
             elif 0.86 < z < 1.02 and (n[0] * -sgn > 0.2 or n[1] < -0.5): return 'terra'
@@ -431,6 +489,13 @@ def robot(off=(0, 0, 0), explode=0.0):
         w = np.array(ctrl[-1], float); d = np.array(ctrl[-1], float) - np.array(ctrl[-2], float); d /= np.linalg.norm(d)
         h1 = w + d * 0.15
         side = np.array((1, 0, 0)) if POSE == 'stand' else np.array((0, 0, 1))
+        if HANDS:
+            for tb, mk in ((.2, 'champ'), (.43, 'champ'), (.58, 'champ')): parts.append(bind('a%d%s' % (sgn, tb), ctrl, prof, tb, mk))
+            parts.append(torus('cuff%d' % sgn, w - d * .010, d, .0345, .0036, 'champ', n=96))
+            if PZ == 'offer': parts += knit_hand('%d' % sgn, w - d * .004, d + np.array((-.18, 0, -.02)), (.62, -.1, .78), (sgn, 0, -.3), curl=.55, spread=.13)
+            elif PZ == 'carry': parts += knit_hand('%d' % sgn, w + d * .004, d, (0, 0, 1), (sgn, 0, 0), curl=.35, spread=.06)
+            else: parts += knit_hand('%d' % sgn, w + d * .004, d, (-sgn, .12, 0), (0, -1, 0), curl=1.0, spread=.03)
+            continue
         parts.append(tube('hand%d' % sgn, [w - d * 0.01, w + d * 0.07, h1], lambda t: (0.047 * rounded(t, 0.25, 0.5), 0.022 * rounded(t, 0.2, 0.5)),
                           [(0, 1, 'champ', False)], ring=40, n=40, ref=tuple(side if POSE == 'stand' else (1, 0, 0)), expo=2.4,
                           rule=lambda c, n, sgn=sgn: 'terra' if ((POSE == 'stand' and n[0] * -sgn > 0.45) or (POSE == 'carry' and n[2] > 0.5)) else None))
@@ -481,6 +546,38 @@ sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; 
 sc.cycles.max_bounces = 6; sc.render.resolution_x = RX; sc.render.resolution_y = RY; sc.render.film_transparent = False
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = -0.35; sc.view_settings.look = 'AgX - Medium High Contrast' if SHOT != 'zones' else 'None'
 if SHOT == 'zones': sc.view_settings.view_transform = 'Standard'
+
+if SHOT in ('heroH', 'handH'):
+    # grip print as real dots in space: the planar dot pattern stretches on the palm and the raised forearm
+    gm, gnt, gb = node_mat('grip dots'); tc = gnt.nodes.new('ShaderNodeTexCoord'); vo = gnt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 230; vo.inputs['Randomness'].default_value = .25
+    gnt.links.new(tc.outputs['Object'], vo.inputs['Vector']); rp = gnt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .30; rp.color_ramp.elements[1].position = .40
+    rp.color_ramp.elements[0].color = hexc('#C2623F'); rp.color_ramp.elements[1].color = hexc('#A9502F'); gnt.links.new(vo.outputs['Distance'], rp.inputs['Fac']); gnt.links.new(rp.outputs['Color'], gb.inputs['Base Color'])
+    gb.inputs['Roughness'].default_value = .62; gb.inputs['Sheen Weight'].default_value = .25; bp_ = gnt.nodes.new('ShaderNodeBump'); bp_.invert = True; bp_.inputs['Strength'].default_value = .45; bp_.inputs['Distance'].default_value = .0006
+    gnt.links.new(rp.outputs['Color'], bp_.inputs['Height']); gnt.links.new(bp_.outputs['Normal'], gb.inputs['Normal']); M['terra'] = gm
+    _parts = robot(off=(0, 0, .031))      # stands on the dock: the feet used to sink 30 mm into it
+    hd = [ob for ob in _parts if ob.name.startswith(('head', 'visor', 'Sphere'))]
+    piv = Vector((0, 0, 1.561)); from mathutils import Matrix
+    R_ = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(float(os.environ.get('TURN', '20'))), 4, 'Z') @ Matrix.Rotation(math.radians(5), 4, 'X') @ Matrix.Translation(-piv)
+    bpy.context.view_layer.update()
+    for ob in hd: ob.matrix_world = R_ @ ob.matrix_world
+    BG = os.environ.get('BG', '#8E4A33'); cyc(BG); world('#E9D8C8', float(os.environ.get('AMB', '.10')))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.42, depth=0.03, vertices=160, location=(0, -0.04, 0.015)); dk = bpy.context.object
+    dk.data.materials.append(plain('dock oak', '#A9794C', 0.42, coat=0.25)); bv = dk.modifiers.new('b', 'BEVEL'); bv.width = 0.006; bv.segments = 5; bpy.ops.object.shade_smooth()
+    torus('dock_ring', (0, -0.04, 0.031), (0, 0, 1), 0.36, 0.005, 'champ', n=160)
+    KEY = float(os.environ.get('KEY', '1'))
+    area('key', (-2.2, -2.3, 2.5), (0.1, -.1, 1.0), 1.5, 430 * KEY, '#FFF1E0')
+    area('fill', (3.2, -2.0, 1.2), (0, 0, 1.0), 2.8, 40 * KEY, '#FFDCC8')
+    rc = bpy.data.collections.new('robot'); sc.collection.children.link(rc)
+    for ob in _parts: rc.objects.link(ob)
+    for nm, lo, pw, cl in (('rimR', (1.5, 1.7, 1.7), 520, '#FFE3C6'), ('rimL', (-1.6, 1.4, 1.9), 240, '#F3F5FF')):
+        rl = area(nm, lo, (0.05, 0, 1.0), 0.3, pw * KEY, cl, sy=2.4); rl.light_linking.receiver_collection = rc
+    area('wall', (0.2, 0.6, 3.6), (0.3, 2.6, 1.6), 1.6, 150 * KEY, '#FFD9BF')
+    for mn in ('oatmeal knit', 'birch knit'):
+        for nd in bpy.data.materials[mn].node_tree.nodes:
+            if nd.type == 'BUMP': nd.inputs['Strength'].default_value = 0.10 if SHOT == 'heroH' else .3
+    if SHOT == 'heroH': cam((1.95, -3.55, 1.25), (0.02, -.04, 0.915), 70)
+    else:
+        c_ = cam((0.98, -1.05, 1.45), (0.215, -0.30, 1.12), 92); c_.data.dof.use_dof = True; c_.data.dof.focus_distance = (Vector((0.98, -1.05, 1.45)) - Vector((0.235, -0.33, 1.13))).length; c_.data.dof.aperture_fstop = 5.6
 
 if SHOT in ('hero', 'back', 'knee', 'hand', 'zones'):
     _parts = robot()
