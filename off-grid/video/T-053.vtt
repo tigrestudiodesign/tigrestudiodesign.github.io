@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.240
+A footprint tower.
+
+2
+00:00:02.270 --> 00:00:06.281
+You draw one outline, and the floors, the core and the columns come from it.
+
+3
+00:00:07.911 --> 00:00:09.235
+Five sliders.
+
+4
+00:00:09.265 --> 00:00:12.782
+The width, the depth, the corner cut, the floors, and the column grid.
+
+5
+00:00:13.862 --> 00:00:15.813
+The cut is a share of the depth.
+
+6
+00:00:16.443 --> 00:00:17.628
+Six points.
+
+7
+00:00:17.659 --> 00:00:20.294
+A rectangle, with two opposite corners cut.
+
+8
+00:00:28.693 --> 00:00:30.738
+This is the outline of the plot.
+
+9
+00:00:32.243 --> 00:00:34.695
+One slab, thirty-five centimetres.
+
+10
+00:00:36.243 --> 00:00:38.188
+Now copy it to every level.
+
+11
+00:00:42.993 --> 00:00:44.637
+The roof goes orange.
+
+12
+00:00:48.943 --> 00:00:50.852
+The core is a box in the middle.
+
+13
+00:00:50.882 --> 00:00:52.846
+That's for the lifts and the stairs.
+
+14
+00:00:58.943 --> 00:01:02.310
+For the columns, take the outline and make it one metre smaller.
+
+15
+00:01:04.093 --> 00:01:06.067
+Make a grid, bigger than the building.
+
+16
+00:01:15.893 --> 00:01:18.822
+Point In Curve tells us which columns are inside.
+
+17
+00:01:19.893 --> 00:01:22.296
+We also remove the ones that hit the core.
+
+18
+00:01:22.926 --> 00:01:24.274
+Only these stay.
+
+19
+00:01:25.426 --> 00:01:27.123
+And they go all the way up.
+
+20
+00:01:32.626 --> 00:01:33.921
+One last thing.
+
+21
+00:01:33.951 --> 00:01:35.781
+Area measures one floor.
+
+22
+00:01:36.411 --> 00:01:40.972
+Multiply it by the number of floors, and the panel shows all the area you have.
+
+23
+00:01:42.052 --> 00:01:44.205
+To finish, give each part its colour.
+
+24
+00:01:44.235 --> 00:01:46.705
+That's a Colour Swatch and a Custom Preview.
+
+25
+00:01:46.735 --> 00:01:48.854
+Then turn off all the other previews.
+
+26
+00:01:49.484 --> 00:01:50.766
+Cut the corners.
+
+27
+00:01:50.796 --> 00:01:52.701
+Some of the columns disappear.
+
+28
+00:01:53.331 --> 00:01:54.686
+Now more floors.
+
+29
+00:01:55.316 --> 00:01:58.852
+Start with the outline of the plot, and everything else repeats it.
+
+30
+00:01:58.882 --> 00:02:02.027
+When you cut the corners, check that no column is outside.
+
+31
+00:02:02.057 --> 00:02:04.903
+The finished definition is on the Tigre archive.

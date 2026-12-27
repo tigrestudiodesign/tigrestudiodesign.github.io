@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.978
+City blocks.
+
+2
+00:00:02.008 --> 00:00:06.082
+Every plot gets a courtyard, two slabs, a tower or a small cluster.
+
+3
+00:00:06.112 --> 00:00:08.315
+Shuffle it, and you have a new neighbourhood.
+
+4
+00:00:09.945 --> 00:00:11.202
+Six sliders.
+
+5
+00:00:11.232 --> 00:00:15.395
+Plots across, plots deep, the size of a plot, the street, the height, and the shuffle.
+
+6
+00:00:16.475 --> 00:00:18.604
+One step is a plot plus a street.
+
+7
+00:00:19.234 --> 00:00:21.607
+Number them, and find the row and the column.
+
+8
+00:00:24.834 --> 00:00:27.049
+The streets are one big flat box.
+
+9
+00:00:31.584 --> 00:00:33.206
+And the plots sit on top.
+
+10
+00:00:39.934 --> 00:00:42.095
+This small script is the lottery.
+
+11
+00:00:42.125 --> 00:00:45.824
+Each plot gets a number from zero to three, and that's its type.
+
+12
+00:00:46.904 --> 00:00:48.250
+Four questions.
+
+13
+00:00:48.280 --> 00:00:51.179
+Is it a courtyard, a slab, a tower, or a cluster?
+
+14
+00:00:52.054 --> 00:00:54.608
+Cull Pattern puts each plot in its own list.
+
+15
+00:00:57.654 --> 00:01:00.116
+And each type has its own range of heights.
+
+16
+00:01:00.146 --> 00:01:01.936
+Always in whole floors.
+
+17
+00:01:16.204 --> 00:01:18.431
+The courtyard is four thin buildings.
+
+18
+00:01:18.461 --> 00:01:19.789
+Front and back.
+
+19
+00:01:32.054 --> 00:01:33.391
+Left and right.
+
+20
+00:01:48.354 --> 00:01:50.878
+The slabs are two long ones, with different heights.
+
+21
+00:02:03.754 --> 00:02:05.711
+The tower has a podium below.
+
+22
+00:02:14.654 --> 00:02:15.990
+And then it goes up.
+
+23
+00:02:28.254 --> 00:02:31.969
+The cluster is four small houses, each one with its own height.
+
+24
+00:02:45.904 --> 00:02:47.365
+Last step, the colour.
+
+25
+00:02:47.395 --> 00:02:50.887
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+26
+00:02:50.917 --> 00:02:54.624
+Hide the preview of everything else, so you only see the finished piece.
+
+27
+00:02:58.004 --> 00:02:59.728
+Shuffle it, a few times.
+
+28
+00:03:00.358 --> 00:03:02.207
+Now a bigger town, and higher.
+
+29
+00:03:02.837 --> 00:03:06.037
+One rule picks a type for each plot, and a town appears.
+
+30
+00:03:06.067 --> 00:03:09.522
+Use one random list for the type, and another one for the height.
+
+31
+00:03:09.552 --> 00:03:12.398
+The finished definition is on the Tigre archive.

@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.017
+A solar roof.
+
+2
+00:00:02.047 --> 00:00:06.830
+It finds the right gap between the rows, so the panels don't shade each other in winter.
+
+3
+00:00:08.460 --> 00:00:09.784
+Five sliders.
+
+4
+00:00:09.814 --> 00:00:13.787
+The width and the length of the roof, the tilt, the latitude, and the free edge.
+
+5
+00:00:14.867 --> 00:00:17.918
+Where is the sun at noon, on the shortest day of the year?
+
+6
+00:00:17.948 --> 00:00:21.523
+Ninety, minus your latitude, minus twenty-three point four.
+
+7
+00:00:22.603 --> 00:00:24.707
+This is the tilt, in radians.
+
+8
+00:00:25.337 --> 00:00:27.426
+And one panel seen from the side.
+
+9
+00:00:27.456 --> 00:00:30.866
+One point seven metres long, and four centimetres thick.
+
+10
+00:00:31.946 --> 00:00:33.082
+Now the gap.
+
+11
+00:00:33.112 --> 00:00:36.921
+The panel casts a shadow, and its length depends on that low sun.
+
+12
+00:00:36.951 --> 00:00:39.271
+The next row starts where the shadow ends.
+
+13
+00:00:40.351 --> 00:00:42.199
+How many panels fit in a row?
+
+14
+00:00:42.829 --> 00:00:44.250
+And how many rows?
+
+15
+00:00:45.329 --> 00:00:46.383
+The building.
+
+16
+00:00:50.829 --> 00:00:52.427
+An edge around the roof.
+
+17
+00:01:01.729 --> 00:01:03.354
+The place of each panel.
+
+18
+00:01:09.629 --> 00:01:11.210
+Draw them from the side.
+
+19
+00:01:15.129 --> 00:01:16.742
+And extrude them across.
+
+20
+00:01:19.129 --> 00:01:20.447
+One is orange.
+
+21
+00:01:23.579 --> 00:01:26.095
+The legs go under the high side of each row.
+
+22
+00:01:27.129 --> 00:01:28.548
+Three for each one.
+
+23
+00:01:37.779 --> 00:01:39.932
+To finish, give each part its colour.
+
+24
+00:01:39.962 --> 00:01:42.431
+That's a Colour Swatch and a Custom Preview.
+
+25
+00:01:42.461 --> 00:01:44.581
+Then turn off all the other previews.
+
+26
+00:01:46.579 --> 00:01:47.907
+Go north.
+
+27
+00:01:47.937 --> 00:01:50.484
+The sun gets lower, and the rows spread out.
+
+28
+00:01:51.114 --> 00:01:52.707
+Now change the tilt.
+
+29
+00:01:53.337 --> 00:01:55.377
+The lowest sun decides the gap.
+
+30
+00:01:55.407 --> 00:01:59.278
+If you use the summer sun, the rows will shade each other in December.
+
+31
+00:01:59.308 --> 00:02:02.154
+The finished definition is on the Tigre archive.

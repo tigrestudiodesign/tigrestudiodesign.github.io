@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.967
+Plot massing.
+
+2
+00:00:01.997 --> 00:00:06.905
+You give it a plot and a floor area ratio, and it calculates the podium and the tower.
+
+3
+00:00:08.535 --> 00:00:09.792
+Six sliders.
+
+4
+00:00:09.822 --> 00:00:17.183
+The width and the depth of the plot, the ratio, the floors of the podium, how much the podium covers, and how much the tower covers.
+
+5
+00:00:18.263 --> 00:00:19.866
+The area of the plot.
+
+6
+00:00:20.496 --> 00:00:21.641
+Here it is.
+
+7
+00:00:25.996 --> 00:00:30.064
+Multiply it by the ratio, and that's all the floor you're allowed to build.
+
+8
+00:00:31.145 --> 00:00:32.825
+The podium goes first.
+
+9
+00:00:32.855 --> 00:00:35.339
+This checks that it doesn't use more than you have.
+
+10
+00:00:35.969 --> 00:00:39.535
+The square root turns a share of the area into a share of each side.
+
+11
+00:00:40.165 --> 00:00:41.643
+And stack the floors.
+
+12
+00:00:49.665 --> 00:00:51.535
+What's left goes to the tower.
+
+13
+00:00:51.565 --> 00:00:54.370
+Divide it by one tower floor, and round down.
+
+14
+00:00:55.450 --> 00:00:57.689
+Push the tower to one end of the podium.
+
+15
+00:00:58.319 --> 00:01:00.920
+One box for each floor, so you can count them.
+
+16
+00:01:08.519 --> 00:01:10.303
+And the last one is orange.
+
+17
+00:01:14.469 --> 00:01:19.551
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+18
+00:01:21.619 --> 00:01:23.740
+Same ratio, but a thinner tower.
+
+19
+00:01:23.770 --> 00:01:25.262
+So it has to go up.
+
+20
+00:01:25.892 --> 00:01:27.574
+Now ask for more area.
+
+21
+00:01:28.204 --> 00:01:31.942
+Floor area ratio is all your floors, divided by the plot.
+
+22
+00:01:31.972 --> 00:01:35.420
+And don't forget to take the podium away before you size the tower.
+
+23
+00:01:35.450 --> 00:01:38.296
+The finished definition is on the Tigre archive.
