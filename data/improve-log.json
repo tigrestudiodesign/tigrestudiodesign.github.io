@@ -4179,5 +4179,16 @@
   "files": [
    "lattice-textiles/index.html"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "LATTICE TEXTILES",
+  "change": "FORMED, NOT FLAT: the headrest re-rendered from the same model and camera in product light (soft key from the front right, rim from behind, darker graded studio wall, contact shadows at the posts); the even-light render kept in a fold-out.",
+  "files": [
+   "lattice-textiles/index.html",
+   "lattice-textiles/img/formed_headrest_v3.webp",
+   "lattice-textiles/img/formed_headrest_v3_phone.webp",
+   "tools/lattice_campo_formed_v2.py"
+  ]
  }
 ]

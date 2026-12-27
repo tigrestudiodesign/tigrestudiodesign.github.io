@@ -189,15 +189,18 @@ for k in range(n2-1): faces.append((k, k+1, n2+k+1, n2+k))
 mesh.from_pydata(verts, [], faces); mesh.update(); cove = bpy.data.objects.new('cove', mesh); sc.collection.objects.link(cove)
 for p in mesh.polygons: p.use_smooth = True
 cove.data.materials.append(mat('floor', os.environ.get('FLOOR', '#CFCAC0'), .9))
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin('#D8D3CA'); w.node_tree.nodes['Background'].inputs[1].default_value = float(os.environ.get('WORLD', .25))
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin(os.environ.get('WORLDC', '#D8D3CA')); w.node_tree.nodes['Background'].inputs[1].default_value = float(os.environ.get('WORLD', .25))
 ctr = mathutils.Vector((0, 0, ZC*S*.86)); Lm = .3
 def area(name, sx, sy, p, loc, col='#FFFFFF', look=None):
     l = bpy.data.lights.new(name, 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.visible_camera = False
     o.location = loc; o.rotation_euler = ((look or ctr) - mathutils.Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
-area('key', .9, .6, float(os.environ.get('KEY', 260)), (-.75, -.55, .75), '#FFF3E4')
-area('rim', .9, .25, float(os.environ.get('RIM', 160)), (.55, .45, .55), '#DDE8FF')
-area('fill', .8, .8, float(os.environ.get('FILL', 40)), (.8, -.7, .25))
+KLOOK = mathutils.Vector(tuple(float(x) for x in os.environ.get('KLOOK', '0,0,0').split(','))) if os.environ.get('KLOOK') else None
+area('key', float(os.environ.get('KSX', .9)), float(os.environ.get('KSY', .6)), float(os.environ.get('KEY', 260)), tuple(float(x) for x in os.environ.get('KPOS', '-.75,-.55,.75').split(',')), '#FFF3E4', KLOOK).data.spread = math.radians(float(os.environ.get('KSPREAD', 180)))
+area('rim', float(os.environ.get('RSX', .9)), .25, float(os.environ.get('RIM', 160)), tuple(float(x) for x in os.environ.get('RPOS', '.55,.45,.55').split(',')), '#DDE8FF').data.spread = math.radians(float(os.environ.get('RSPREAD', 180)))
+area('fill', .8, .8, float(os.environ.get('FILL', 40)), tuple(float(x) for x in os.environ.get('FPOS', '.8,-.7,.25').split(',')))
+if float(os.environ.get('WALL', 0)) > 0:   # soft glow on the cove wall behind the product, light hidden from camera
+    area('wall', 1.2, .8, float(os.environ.get('WALL', 0)), tuple(float(x) for x in os.environ.get('WPOS', '-.2,.3,1.0').split(',')), '#E8ECF2', mathutils.Vector(tuple(float(x) for x in os.environ.get('WLOOK', '-.3,1.6,.55').split(','))))
 area('top', .6, .2, float(os.environ.get('TOP', 60)), (0, -.15, .9))
 cam = bpy.data.cameras.new('c'); co_ = bpy.data.objects.new('c', cam); sc.collection.objects.link(co_); sc.camera = co_
 cam.lens = float(os.environ.get('LENS', 85)); cam.clip_start = .001
