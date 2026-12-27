@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.246
+A curved arcade.
+
+2
+00:00:02.276 --> 00:00:04.923
+Arches along a bend, with a walkway behind them.
+
+3
+00:00:04.953 --> 00:00:07.827
+And one slider takes them from round to pointed.
+
+4
+00:00:09.457 --> 00:00:10.713
+Six sliders.
+
+5
+00:00:10.743 --> 00:00:14.729
+The arches, the bay, the height, the point, the bend, and the depth of the wall.
+
+6
+00:00:15.809 --> 00:00:19.020
+The total length is the number of arches, times one bay.
+
+7
+00:00:19.650 --> 00:00:21.749
+And here's the centre of each arch.
+
+8
+00:00:24.100 --> 00:00:26.251
+Twenty-three points around the opening.
+
+9
+00:00:26.281 --> 00:00:27.732
+Zero is the top.
+
+10
+00:00:28.362 --> 00:00:32.218
+A pointed arch is only two arcs, with their centres moved apart.
+
+11
+00:00:32.248 --> 00:00:34.167
+This is the angle on each arc.
+
+12
+00:00:34.797 --> 00:00:36.083
+So we get X.
+
+13
+00:00:40.297 --> 00:00:42.196
+The height where the arc starts.
+
+14
+00:00:42.826 --> 00:00:43.830
+And Z.
+
+15
+00:00:47.276 --> 00:00:49.357
+Now the outside edge of the wall.
+
+16
+00:00:49.387 --> 00:00:52.094
+We make one point for every point of the opening.
+
+17
+00:00:52.124 --> 00:00:53.614
+That way they match.
+
+18
+00:00:54.694 --> 00:00:56.601
+The bend gives us a radius.
+
+19
+00:00:58.244 --> 00:00:59.793
+Number all the points.
+
+20
+00:00:59.823 --> 00:01:02.175
+Eight arches, twenty-three points each.
+
+21
+00:01:03.744 --> 00:01:06.008
+Put them in a long flat line first.
+
+22
+00:01:11.644 --> 00:01:13.279
+And then bend that line.
+
+23
+00:01:13.309 --> 00:01:14.966
+X turns into an angle.
+
+24
+00:01:17.144 --> 00:01:19.838
+Four points make one small section of the wall.
+
+25
+00:01:37.044 --> 00:01:39.341
+Group them again, one list for each arch.
+
+26
+00:01:39.971 --> 00:01:42.349
+And Loft goes from one foot to the other.
+
+27
+00:01:43.971 --> 00:01:45.562
+One arch is orange.
+
+28
+00:01:51.171 --> 00:01:53.122
+The roof follows the same bend.
+
+29
+00:01:53.152 --> 00:01:55.549
+Go along the front, and come back behind.
+
+30
+00:02:03.421 --> 00:02:05.148
+Close it and extrude it.
+
+31
+00:02:07.421 --> 00:02:09.910
+The walkway is the same thing, on the floor.
+
+32
+00:02:21.921 --> 00:02:23.215
+And the back wall.
+
+33
+00:02:36.871 --> 00:02:41.953
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+34
+00:02:44.021 --> 00:02:46.137
+A round arch, and then a sharp one.
+
+35
+00:02:46.767 --> 00:02:49.053
+Now straight, and then almost a circle.
+
+36
+00:02:49.683 --> 00:02:52.257
+Draw everything flat, and bend it at the end.
+
+37
+00:02:52.287 --> 00:02:54.807
+It's a lot easier than bending a finished wall.
+
+38
+00:02:54.837 --> 00:02:57.683
+The finished definition is on the Tigre archive.
