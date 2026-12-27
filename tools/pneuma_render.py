@@ -2,7 +2,7 @@
 Every finger is built from the bend model in tools/pneuma_model.py (data/pneuma.json):
 constant curvature, woven layer on the palm side, power-mesh knit over a TPU bladder.
 usage: python3 tools/pneuma_render.py <shot> <out.png> [res_x] [res_y] [spp]
-shots: hero, top, top_open, sequence, exploded
+shots: hero, heroC (Dec 27 2026: clay studio shared with HESTIA, quilted knit, slate-moss mug), top, top_open, sequence, exploded
 """
 import sys, math, os, json
 import numpy as np
@@ -17,7 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOD = json.load(open(f'{ROOT}/data/pneuma.json'))
 K, EMAX = MOD['k'], MOD['eps_max']
 # hero close-up: the bound side seam is drawn a little wider and prouder so it reads as a bevelled edge at 1920 px
-BIND, BEAD, GATHER = (0.13, 0.0013, 0.00013) if SHOT == 'hero' else (0.09, 0.0009, 0.00025)
+BIND, BEAD, GATHER = (0.13, 0.0013, 0.00013) if SHOT == 'hero' else (0.12, 0.0011, 0.0) if SHOT == 'heroC' else (0.09, 0.0009, 0.00025)
+QUILT = 0.00062 if SHOT == 'heroC' else 0.0   # stitched courses across the knit pocket: they stay visible under pressure
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -145,6 +146,7 @@ def finger(name, L, w, h, kap, origin, t0, n0, wdir, p_kpa=0, ns=150, nphi=56, r
     eps = kap * h
     gather = GATHER * max(0.0, 1 - eps / EMAX)
     verts, uvs = [], []
+    if SHOT == 'heroC': ns, nphi = 360, 88
     S = np.linspace(0, L, ns)
     phis = np.linspace(0, 2 * np.pi, nphi, endpoint=False)
     for s in S:
@@ -166,6 +168,7 @@ def finger(name, L, w, h, kap, origin, t0, n0, wdir, p_kpa=0, ns=150, nphi=56, r
             if part == 'bladder': y *= 0.88
             if sn >= 0:
                 v = ab + (hs - ab) * abs(sn) ** (2 / 2.2) * (0.86 if part == 'bladder' else 1.0)
+                if part != 'bladder': v += QUILT * (2 * abs(math.sin(math.pi * s / 0.0088)) ** .7 - 1) * abs(sn) ** 1.2
                 if part != 'bladder': v += gather * math.sin(2 * math.pi * s / 0.0055) * abs(sn) ** 2
             else:
                 v = ab - ab * abs(sn) ** (2 / 7.0)
@@ -384,6 +387,28 @@ if SHOT == 'hero':
     hero_stage(product, [bpy.data.objects[n] for n in ('palm', 'wrist')])
     c = cam((0.21, -0.40, 0.2), (-0.01, -0.005, 0.058), 62, fstop=11)
     c.data.dof.focus_distance = (Vector((0.21, -0.40, 0.2)) - Vector((0.0, -0.042, 0.06))).length   # focus on the front of the fingers
+if SHOT == 'heroC':
+    M['ceramic'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = hexc('#2F3A33')
+    M['ceramic'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .16
+    before = set(bpy.data.objects); VIEW = os.environ.get('VIEW', 'front')      # front | top | open
+    if VIEW == 'open':
+        hand(20, wrap=False)
+        for ob in set(bpy.data.objects) - before: ob.location.x -= 0.03
+    else: hand(MOD['p_hold'], wrap=True)
+    mug()
+    product = [o for o in set(bpy.data.objects) - before if o.type == 'MESH']
+    paper_sweep(os.environ.get('BG', '#8E4A33'), s=1.0)
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
+    sc.view_settings.exposure = -.25; sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .08
+    K_ = float(os.environ.get('KEY', '1.15'))
+    area('key', (-.34, -.52, .50), (0, -.02, .06), .22, 8.5 * K_, '#FFF1E0', sy=.18)
+    area('fill', (.60, -.45, .22), (0, 0, .06), .5, 1.3 * K_, '#FFDCC8')
+    for nm, lo, pw, cl in (('rimT', (.05, .34, .40), 5, '#FFE6C8'), ('rimR', (.42, .28, .16), 4, '#FFE3C6'), ('rimL', (-.34, .30, .24), 3.2, '#F3F5FF')):
+        link_to(area(nm, lo, (0, 0, .06), .07, pw * K_, cl, sy=.34), product, 'lk_' + nm)
+    area('wall', (.1, .1, .9), (.1, .65, .3), .4, 4 * K_, '#FFD9BF')
+    c = cam((.20, -.42, .235), (-.022, -.004, .052), 58, fstop=9)
+    c.data.dof.focus_distance = (Vector((.20, -.42, .235)) - Vector((0, -.045, .06))).length
+    if VIEW != 'front': cam((0.06, -0.2, 0.43), (-0.03, 0.0, 0.05), 50, fstop=8)
 if SHOT == 'top':
     hand(MOD['p_hold'], wrap=True); mug(); launch_stage()
     cam((0.06, -0.2, 0.43), (-0.03, 0.0, 0.05), 50, fstop=8)

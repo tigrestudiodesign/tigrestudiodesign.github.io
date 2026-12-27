@@ -4228,5 +4228,17 @@
    "img/hs6__living.webp",
    "tools/hestia_render.py"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "pneuma",
+  "change": "PNEUMA: main image and both pressure views re-rendered in the clay studio HESTIA stands in: stitched courses across each finger, dark green mug, softer light, no banding. Same hand and bend model; the stitching is labelled as a render choice. Earlier pictures in a fold-out.",
+  "files": [
+   "full/index.html",
+   "img/pn2__hero.webp",
+   "img/pn2__top.webp",
+   "img/pn2__open.webp",
+   "tools/pneuma_render.py"
+  ]
  }
 ]
