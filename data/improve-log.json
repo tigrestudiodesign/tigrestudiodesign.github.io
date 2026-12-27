@@ -1283,7 +1283,7 @@
  },
  {
   "date": "2026-12-16",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "New UP CLOSE section: a sample table with six materials in three colourways and three macro renders in Blender Cycles from the recipe meshes, a note on how the images are made, new home images.",
   "files": [
    "lattice-textiles/index.html",
@@ -1908,7 +1908,7 @@
  },
  {
   "date": "2026-12-23",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "Lattice Textiles: the case in 60 seconds under the hero, and a make section after the recipes with process per material, labelled gauge targets, a test-first list and what is untested.",
   "files": [
    "lattice-textiles/index.html"
@@ -3390,7 +3390,7 @@
  },
  {
   "date": "2026-12-25",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "LATTICE TEXTILES: a 78-second narrated film after the case in 60 seconds (synthetic voice, English captions): who it is for, why a mood board does not scale, every material as a rule, three colourways for three markets, a new Blender Cycles shot of the 07 graded lattice stepping through SIGNAL, GLACIER and OXIDE from one camera, the file each process needs, the PBR sets and what is not proven yet. Starts with a PLAY FILM button.",
   "files": [
    "lattice-textiles/index.html",
@@ -3891,7 +3891,7 @@
  },
  {
   "date": "2026-12-26",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "LATTICE TEXTILES: new FORM UP CLOSE section under the film. 07 LATTICE GRADIENTE rebuilt from the Rhino master as one filleted solid: a graded Cycles view (2.34 to 0.97 mm struts, call-outs measured from the model, fillets sized to the thickest strut at each node, grade colour blended through the nodes) and a macro of node, strut, foot and skin edge.",
   "files": [
    "lattice-textiles/index.html",
@@ -3905,7 +3905,7 @@
  },
  {
   "date": "2026-12-26",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "LATTICE TEXTILES: every colourway card now names that material's own substrate, process and a gloss target at 60 degrees (labelled TARGET), inside a finish family per colourway (satin, matte soft-touch, semi-gloss). The earlier one-line-per-colourway wording moved into a labelled fold-out under the colourway band.",
   "files": [
    "lattice-textiles/index.html"
@@ -3950,7 +3950,7 @@
  },
  {
   "date": "2026-12-27",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "HOW EACH MATERIAL WOULD BE MADE gained FIG M.1: Campo perforado taken apart, the nappa panel, spacer backing and stitch thread from the Rhino file lifted on one axis in Blender Cycles, a process per layer and an estimated cost per panel at a stated volume.",
   "files": [
    "lattice-textiles/index.html",
@@ -3969,7 +3969,7 @@
  },
  {
   "date": "2026-12-26",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "On phones and tablets the material board render now opens the page, edge to edge, before the title (a square crop of the same Cycles render; tap for the full board). Desktop unchanged.",
   "files": [
    "lattice-textiles/index.html",
@@ -4064,7 +4064,7 @@
  },
  {
   "date": "2026-12-27",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "New FORMED, NOT FLAT section: the 01 Campo Perforado panel, backing and seams from the Rhino master wrapped onto a modelled car headrest front (curved two ways, welt, graphite surround) and rendered in Blender Cycles, with numbered call-outs and a note on what is modelled and untested.",
   "files": [
    "lattice-textiles/index.html",
@@ -4162,7 +4162,7 @@
  },
  {
   "date": "2026-12-27",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "Lattice Textiles, FORMED, NOT FLAT: the headrest around the 01 Campo Perforado panel is rebuilt with flat sides, a D-shaped side profile, a piped part line to a separate back cover and guide sleeves on the posts, and the seat-back top gets its own profile and a piped boxing seam; re-rendered in Cycles with call-outs 5 and 6. The first render sits in the EARLIER VERSION fold-out.",
   "files": [
    "lattice-textiles/index.html",
@@ -4174,7 +4174,7 @@
  },
  {
   "date": "2026-12-27",
-  "project": "lattice-textiles",
+  "project": "LATTICE TEXTILES",
   "change": "Lattice Textiles: THE CASE IN 60 SECONDS (who, problem, decision, result) moved up into the hero so it sits on the first screen at desktop, with the four stats beside the title and the intro paragraph just below; on phones it follows the title under the samples. In-page links (such as 'What I would test first') now land on their section while images above them load.",
   "files": [
    "lattice-textiles/index.html"
@@ -4189,6 +4189,19 @@
    "lattice-textiles/img/formed_headrest_v3.webp",
    "lattice-textiles/img/formed_headrest_v3_phone.webp",
    "tools/lattice_campo_formed_v2.py"
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "LATTICE TEXTILES",
+  "change": "06 Estructura como grafico: the three cuff colourways re-rendered in Blender Cycles from the Rhino mesh in product light (key from the front right, rim, dark graded sweep, contact shadows), with a three-quarter card render per colourway; the even-light renders moved into a labelled EARLIER VERSION fold-out.",
+  "files": [
+   "lattice-textiles/index.html",
+   "lattice-textiles/img/r06_v2.webp",
+   "lattice-textiles/img/r06_v2_signal.webp",
+   "lattice-textiles/img/r06_v2_glacier.webp",
+   "lattice-textiles/img/r06_v2_oxide.webp",
+   "tools/lattice_estructura_light.py"
   ]
  }
 ]
