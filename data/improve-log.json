@@ -3992,5 +3992,18 @@
 {"date": "2026-12-27", "project": "sy-5000", "change": "SY-5000: the four colourways, the HW-01 opener and the two touch-layer close-ups are now rendered in Blender Cycles from the same 84 CAD parts as the hero and the exploded view, one camera and studio for every colourway. The earlier Blender renders moved into the BEFORE CAD fold-out with labels.", "files": ["full/index.html", "img/sy__cad_cw_paper.webp", "img/sy__cad_cw_ink.webp", "img/sy__cad_cw_tigre.webp", "img/sy__cad_cw_sage.webp", "img/sy__cad_macro_paper.webp", "img/sy__cad_macro_tigre.webp", "tools/sy5000_cad_cw.py"]},
   {"date": "2026-12-26", "project": "knit-nodes", "change": "KNIT NODES: the two proposed colourways, PAPER and SLATE, now rendered on a rebuilt joint. New section ONE JOINT, TWO SLEEVES after the case: both sleeves from the same camera, a close-up of the linked seam and one of the coral cuff. A solid form fills the bulge under the knit, the two sleeves blend into each other and the strut ends have a chamfer, groove and bore. New Blender build from the page's own rules. The earlier white sleeve stays in a fold-out.", "files": ["full/index.html", "img/kn__cw_*.webp", "tools/kn_colourways.py"]},
   {"date": "2026-12-26", "project": "arepa-ai", "change": "AREPA.AI: the arepas are rebuilt as food: uneven hand-pressed rims, plancha char on the high spots, one torn open on melted queso, crumbs on the counter. New hero, clay pass, plancha and bag renders, plus a close-up of the product. The bag print is typeset again at full resolution. The film still shows the first arepas and the page says so.", "files": ["full/index.html", "index.html", "img/ar__still_*.webp", "tools/arepa_food.py", "tools/arepa_still_render.py"]},
-  {"date": "2026-12-26", "project": "site", "change": "Small fixes: Tuned Air says the role once in the opening paragraph; a BASECAMP header in capitals; the ENCHUFA fold-out no longer says TAP TO OPEN when it is open.", "files": ["full/index.html", "enchufa/index.html"]}
+  {"date": "2026-12-26", "project": "site", "change": "Small fixes: Tuned Air says the role once in the opening paragraph; a BASECAMP header in capitals; the ENCHUFA fold-out no longer says TAP TO OPEN when it is open.", "files": ["full/index.html", "enchufa/index.html"]},
+ {
+  "date": "2026-12-26",
+  "project": "found-forms",
+  "change": "FOUND FORMS: seven of the eight objects on one table at one scale, with a 300 mm ruler and an espresso cup, as the first image; new section AT REAL SIZE with a low close view and a target size for each object. Blender render from the page live rules, labelled as such. The coral pair image stays in its own chapter.",
+  "files": [
+   "found-forms/index.html",
+   "found-forms/case.css",
+   "found-forms/img/table.webp",
+   "found-forms/img/table_low.webp",
+   "tools/ff_export.js",
+   "tools/ff_table_render.py"
+  ]
+ }
 ]
