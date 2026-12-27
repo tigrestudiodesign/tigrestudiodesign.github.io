@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.115
+An easy ramp.
+
+2
+00:00:02.145 --> 00:00:07.114
+It works out how long the ramp has to be, and it adds a flat landing before you get tired.
+
+3
+00:00:08.744 --> 00:00:10.018
+Four sliders.
+
+4
+00:00:10.048 --> 00:00:14.071
+The total rise, the slope, the width, and how much each run can climb.
+
+5
+00:00:15.151 --> 00:00:16.385
+How many runs?
+
+6
+00:00:16.415 --> 00:00:18.955
+Divide the rise by the limit, and round up.
+
+7
+00:00:19.585 --> 00:00:21.645
+Then each run climbs the same.
+
+8
+00:00:22.725 --> 00:00:25.744
+One in twelve means twelve along for every one up.
+
+9
+00:00:25.774 --> 00:00:27.160
+So multiply.
+
+10
+00:00:28.240 --> 00:00:29.640
+Number the corners.
+
+11
+00:00:29.670 --> 00:00:31.997
+A landing, a run, a landing, a run.
+
+12
+00:00:33.290 --> 00:00:35.156
+Every second corner goes up.
+
+13
+00:00:35.186 --> 00:00:36.761
+The others stay flat.
+
+14
+00:00:36.791 --> 00:00:39.098
+So these two lists draw the whole side.
+
+15
+00:00:40.178 --> 00:00:42.590
+Add two points at the bottom, to close it.
+
+16
+00:00:43.728 --> 00:00:45.303
+The side of the ramp.
+
+17
+00:00:49.228 --> 00:00:51.369
+Fill it and extrude it by the width.
+
+18
+00:00:54.728 --> 00:00:56.028
+Now the rails.
+
+19
+00:00:56.058 --> 00:00:57.329
+One on top.
+
+20
+00:01:10.128 --> 00:01:11.192
+One lower.
+
+21
+00:01:18.028 --> 00:01:20.574
+And posts, about every metre and twenty.
+
+22
+00:01:27.578 --> 00:01:29.039
+Last step, the colour.
+
+23
+00:01:29.069 --> 00:01:32.562
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+24
+00:01:32.592 --> 00:01:36.298
+Hide the preview of everything else, so you only see the finished piece.
+
+25
+00:01:36.928 --> 00:01:39.294
+Climb more, and another landing appears.
+
+26
+00:01:39.924 --> 00:01:41.550
+Now a softer slope.
+
+27
+00:01:41.580 --> 00:01:43.002
+It gets very long.
+
+28
+00:01:43.632 --> 00:01:47.703
+Multiply the rise by the slope, and don't forget to add the landings.
+
+29
+00:01:47.733 --> 00:01:49.795
+And always check your local code.
+
+30
+00:01:49.825 --> 00:01:52.671
+The finished definition is on the Tigre archive.

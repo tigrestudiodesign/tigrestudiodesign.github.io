@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.331
+A pyramid facade.
+
+2
+00:00:02.361 --> 00:00:04.883
+The points of the panels grow toward the corner.
+
+3
+00:00:04.913 --> 00:00:07.456
+So the wall gets sharper when you walk past it.
+
+4
+00:00:09.086 --> 00:00:10.410
+Five sliders.
+
+5
+00:00:10.440 --> 00:00:14.521
+The width, the depth, the height, the size of a panel, and how big the points are.
+
+6
+00:00:15.601 --> 00:00:17.001
+First, the building.
+
+7
+00:00:17.031 --> 00:00:18.236
+Just a box.
+
+8
+00:00:23.501 --> 00:00:25.011
+It has four sides.
+
+9
+00:00:25.041 --> 00:00:26.981
+Two are wide and two are short.
+
+10
+00:00:27.611 --> 00:00:29.153
+How many panels fit?
+
+11
+00:00:29.183 --> 00:00:32.914
+We calculate it from the size, so the panels stay almost square.
+
+12
+00:00:33.544 --> 00:00:35.520
+Number them, side by side.
+
+13
+00:00:37.544 --> 00:00:39.669
+And here's where each panel starts.
+
+14
+00:00:39.699 --> 00:00:42.267
+The first three metres are for the ground floor.
+
+15
+00:00:45.894 --> 00:00:48.170
+How close is each panel to the corner?
+
+16
+00:00:48.200 --> 00:00:50.720
+Zero is far, and one is right next to it.
+
+17
+00:00:51.350 --> 00:00:53.376
+That becomes the height of the point.
+
+18
+00:00:54.456 --> 00:00:56.237
+We draw everything flat.
+
+19
+00:00:56.267 --> 00:00:59.210
+Then four small rules send each panel to its side.
+
+20
+00:01:01.906 --> 00:01:02.786
+A base.
+
+21
+00:01:07.506 --> 00:01:09.498
+A second square, a bit in front.
+
+22
+00:01:13.106 --> 00:01:14.566
+Loft them for the edge.
+
+23
+00:01:18.606 --> 00:01:20.756
+And Extrude Point goes to the peak.
+
+24
+00:01:27.656 --> 00:01:29.137
+Join each panel.
+
+25
+00:01:33.156 --> 00:01:34.558
+One goes orange.
+
+26
+00:01:42.656 --> 00:01:44.117
+Last step, the colour.
+
+27
+00:01:44.147 --> 00:01:47.639
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+28
+00:01:47.669 --> 00:01:51.376
+Hide the preview of everything else, so you only see the finished piece.
+
+29
+00:01:52.006 --> 00:01:54.081
+Take the points almost to zero.
+
+30
+00:01:54.111 --> 00:01:55.323
+That's the grid.
+
+31
+00:01:55.353 --> 00:01:56.849
+Then all the way out.
+
+32
+00:01:57.479 --> 00:01:58.932
+Now bigger panels.
+
+33
+00:01:59.562 --> 00:02:04.730
+Make something grow toward the corner, and the corner becomes the most important part of the building.
+
+34
+00:02:04.760 --> 00:02:07.606
+The finished definition is on the Tigre archive.

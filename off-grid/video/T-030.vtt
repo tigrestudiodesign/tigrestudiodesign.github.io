@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.120
+A comfort stair.
+
+2
+00:00:02.150 --> 00:00:05.514
+It turns the height of a floor into even steps, with a landing.
+
+3
+00:00:05.544 --> 00:00:08.786
+The rule is, two risers plus one tread is one stride.
+
+4
+00:00:10.416 --> 00:00:11.690
+Four sliders.
+
+5
+00:00:11.720 --> 00:00:15.892
+The floor to floor height, the width, the highest riser you accept, and the stride.
+
+6
+00:00:16.972 --> 00:00:20.116
+Divide the height by the maximum riser, and round up.
+
+7
+00:00:20.746 --> 00:00:22.295
+This is the real one.
+
+8
+00:00:22.325 --> 00:00:24.511
+It's always a bit lower than the maximum.
+
+9
+00:00:25.141 --> 00:00:26.915
+The landing goes in the middle.
+
+10
+00:00:28.091 --> 00:00:29.270
+Now the tread.
+
+11
+00:00:29.300 --> 00:00:31.362
+The stride, minus two risers.
+
+12
+00:00:31.392 --> 00:00:34.106
+If the riser gets lower, the tread gets longer.
+
+13
+00:00:35.186 --> 00:00:36.561
+Two lists of X.
+
+14
+00:00:36.591 --> 00:00:39.297
+Where each riser is, and where its tread ends.
+
+15
+00:00:39.327 --> 00:00:41.897
+The landing is as long as the stair is wide.
+
+16
+00:00:42.527 --> 00:00:44.597
+Weave takes one from each list.
+
+17
+00:00:44.627 --> 00:00:46.293
+Up, along, up, along.
+
+18
+00:00:46.323 --> 00:00:47.781
+That's the profile.
+
+19
+00:00:48.411 --> 00:00:50.924
+And we keep the place and the height of the landing.
+
+20
+00:00:50.954 --> 00:00:52.426
+We need them later.
+
+21
+00:00:54.461 --> 00:00:56.827
+Add the points below, for the sloped side.
+
+22
+00:01:03.111 --> 00:01:04.711
+One closed outline.
+
+23
+00:01:08.611 --> 00:01:10.530
+Fill it, and extrude it across.
+
+24
+00:01:14.561 --> 00:01:16.490
+A wooden tread on every step.
+
+25
+00:01:24.311 --> 00:01:25.995
+The landing is orange.
+
+26
+00:01:28.311 --> 00:01:30.014
+Posts, on both sides.
+
+27
+00:01:37.411 --> 00:01:40.925
+And the handrail follows them, ninety-three centimetres above.
+
+28
+00:01:45.761 --> 00:01:50.842
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+29
+00:01:52.911 --> 00:01:54.559
+Make the riser lower.
+
+30
+00:01:54.589 --> 00:01:56.214
+The stair gets longer.
+
+31
+00:01:56.844 --> 00:01:58.345
+Now a higher floor.
+
+32
+00:01:58.975 --> 00:02:01.682
+Two risers and one tread should be one stride.
+
+33
+00:02:01.712 --> 00:02:06.375
+And you need one tread less than risers, because the last step is the floor above.
+
+34
+00:02:06.405 --> 00:02:08.399
+Always check your local code.
+
+35
+00:02:08.429 --> 00:02:11.275
+The finished definition is on the Tigre archive.

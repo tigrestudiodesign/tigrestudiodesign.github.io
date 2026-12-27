@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.192
+A spiral stair.
+
+2
+00:00:02.222 --> 00:00:06.142
+The treads are wedges around one post, and a handrail follows them up.
+
+3
+00:00:07.772 --> 00:00:09.046
+Four sliders.
+
+4
+00:00:09.076 --> 00:00:13.198
+The floor to floor height, the radius, the total turn, and the ideal riser.
+
+5
+00:00:14.278 --> 00:00:17.442
+Divide the height by the ideal riser, and round up.
+
+6
+00:00:17.472 --> 00:00:18.588
+Always up.
+
+7
+00:00:19.218 --> 00:00:21.330
+Then divide the height by that number.
+
+8
+00:00:21.360 --> 00:00:23.131
+This is the real riser.
+
+9
+00:00:24.211 --> 00:00:26.636
+Share the total turn between all the steps.
+
+10
+00:00:27.266 --> 00:00:29.310
+And every step knows its angle.
+
+11
+00:00:30.390 --> 00:00:31.962
+One tread is a wedge.
+
+12
+00:00:31.992 --> 00:00:33.766
+This is the outside arc.
+
+13
+00:00:33.796 --> 00:00:36.751
+It's a bit longer than one step, so the treads overlap.
+
+14
+00:00:37.381 --> 00:00:39.174
+And two points at the post.
+
+15
+00:00:42.881 --> 00:00:44.962
+This is how high each one goes.
+
+16
+00:00:45.592 --> 00:00:48.003
+Merge the points of the arc and the post.
+
+17
+00:00:50.042 --> 00:00:51.065
+Close them.
+
+18
+00:00:51.095 --> 00:00:52.577
+Sixteen wedges.
+
+19
+00:00:55.092 --> 00:00:56.731
+Fill them, and extrude.
+
+20
+00:00:59.092 --> 00:01:00.409
+One is orange.
+
+21
+00:01:05.042 --> 00:01:06.546
+The post in the middle.
+
+22
+00:01:10.192 --> 00:01:12.112
+One baluster on each tread.
+
+23
+00:01:20.392 --> 00:01:21.510
+Thin ones.
+
+24
+00:01:22.892 --> 00:01:26.439
+The rail joins their tops, with extra points so it stays smooth.
+
+25
+00:01:31.992 --> 00:01:33.205
+And Pipe it.
+
+26
+00:01:34.942 --> 00:01:37.095
+To finish, give each part its colour.
+
+27
+00:01:37.125 --> 00:01:39.594
+That's a Colour Swatch and a Custom Preview.
+
+28
+00:01:39.624 --> 00:01:41.744
+Then turn off all the other previews.
+
+29
+00:01:42.374 --> 00:01:43.673
+A higher floor.
+
+30
+00:01:43.703 --> 00:01:45.846
+The stair adds steps by itself.
+
+31
+00:01:46.476 --> 00:01:48.024
+Now change the turn.
+
+32
+00:01:48.654 --> 00:01:50.793
+The number of steps comes from the height.
+
+33
+00:01:50.823 --> 00:01:52.179
+Always round up.
+
+34
+00:01:52.209 --> 00:01:54.750
+If you round down, every step is too high.
+
+35
+00:01:54.780 --> 00:01:57.626
+The finished definition is on the Tigre archive.
