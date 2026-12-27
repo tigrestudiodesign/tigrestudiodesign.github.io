@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.171
+A polygon stack.
+
+2
+00:00:02.201 --> 00:00:06.458
+We write one function that draws a polygon, and then we call it again and again.
+
+3
+00:00:06.488 --> 00:00:09.338
+Each time it's a bit smaller, and a bit more turned.
+
+4
+00:00:10.968 --> 00:00:12.349
+Seven sliders.
+
+5
+00:00:12.379 --> 00:00:16.766
+The sides, the radius, the layers, the layer height, the turn, the shrink, and the wall.
+
+6
+00:00:17.846 --> 00:00:19.268
+Here's the function.
+
+7
+00:00:19.298 --> 00:00:23.379
+You give it the number of sides and a radius, and it gives you a closed line.
+
+8
+00:00:23.409 --> 00:00:25.684
+We test it once, to see that it works.
+
+9
+00:00:26.764 --> 00:00:29.819
+If you save it as a file, any other script can use it.
+
+10
+00:00:29.849 --> 00:00:31.493
+This Panel tells you how.
+
+11
+00:00:31.523 --> 00:00:33.074
+That's called a module.
+
+12
+00:00:34.154 --> 00:00:37.194
+Every layer needs its own radius and its own angle.
+
+13
+00:00:37.224 --> 00:00:40.558
+The radius is multiplied by the shrink, again and again.
+
+14
+00:00:40.588 --> 00:00:42.420
+And the angle just adds up.
+
+15
+00:00:43.500 --> 00:00:44.687
+Now the loop.
+
+16
+00:00:44.717 --> 00:00:47.209
+For each layer, it calls the function twice.
+
+17
+00:00:47.239 --> 00:00:49.892
+Once for the outside, and once for the inside.
+
+18
+00:00:50.972 --> 00:00:54.156
+Put each pair of lines together, one pair in each branch.
+
+19
+00:00:54.786 --> 00:00:57.275
+Boundary Surfaces makes a ring out of them.
+
+20
+00:00:57.905 --> 00:00:59.775
+And Extrude gives it a height.
+
+21
+00:01:03.405 --> 00:01:05.153
+One in six is orange.
+
+22
+00:01:07.855 --> 00:01:10.008
+To finish, give each part its colour.
+
+23
+00:01:10.038 --> 00:01:12.507
+That's a Colour Swatch and a Custom Preview.
+
+24
+00:01:12.537 --> 00:01:14.657
+Then turn off all the other previews.
+
+25
+00:01:15.287 --> 00:01:17.402
+Six sides, with a turn of thirty.
+
+26
+00:01:17.432 --> 00:01:19.564
+Every second layer lines up again.
+
+27
+00:01:20.194 --> 00:01:22.645
+Now a triangle, and then almost a circle.
+
+28
+00:01:23.275 --> 00:01:26.594
+Write it once as a function, and call it as often as you like.
+
+29
+00:01:26.624 --> 00:01:31.125
+If you copy the same code for every layer, you'll have to fix it in every layer too.
+
+30
+00:01:31.155 --> 00:01:34.001
+The finished definition is on the Tigre archive.

@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.043
+Packed spheres.
+
+2
+00:00:02.073 --> 00:00:04.150
+Drop a random sphere in a box.
+
+3
+00:00:04.180 --> 00:00:06.195
+If it touches nothing, keep it.
+
+4
+00:00:06.225 --> 00:00:08.605
+If it does, throw it away and try again.
+
+5
+00:00:08.635 --> 00:00:10.850
+A few lines of code fill the box.
+
+6
+00:00:12.480 --> 00:00:13.804
+Five sliders.
+
+7
+00:00:13.834 --> 00:00:18.195
+The box, the number of tries, the smallest sphere, the largest sphere, and the seed.
+
+8
+00:00:19.275 --> 00:00:20.679
+First, the tries.
+
+9
+00:00:20.709 --> 00:00:23.687
+For each one, the script prepares three random numbers.
+
+10
+00:00:23.717 --> 00:00:26.290
+The same seed always gives the same result.
+
+11
+00:00:27.370 --> 00:00:30.649
+Those three numbers become a point somewhere inside the box.
+
+12
+00:00:30.679 --> 00:00:34.516
+We leave a little space at the walls, so even the smallest sphere fits.
+
+13
+00:00:35.596 --> 00:00:38.185
+Now each point asks how much room it has.
+
+14
+00:00:38.215 --> 00:00:41.665
+It measures to the walls and to every sphere that's already there.
+
+15
+00:00:41.695 --> 00:00:46.256
+The answer is the biggest radius that fits, up to the largest one we allow.
+
+16
+00:00:47.336 --> 00:00:49.803
+If that radius is too small, it's out.
+
+17
+00:00:49.833 --> 00:00:51.682
+If it's big enough, we keep it.
+
+18
+00:00:51.712 --> 00:00:53.573
+Around half of them survive.
+
+19
+00:00:54.653 --> 00:00:57.242
+Move the points into place, and draw the spheres.
+
+20
+00:01:00.953 --> 00:01:03.501
+The edges of the box, so you can see the limit.
+
+21
+00:01:08.853 --> 00:01:09.987
+And the colours.
+
+22
+00:01:10.017 --> 00:01:11.811
+The biggest ones are orange.
+
+23
+00:01:18.353 --> 00:01:19.814
+Last step, the colour.
+
+24
+00:01:19.844 --> 00:01:23.337
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+25
+00:01:23.367 --> 00:01:27.073
+Hide the preview of everything else, so you only see the finished piece.
+
+26
+00:01:27.703 --> 00:01:29.089
+Double the tries.
+
+27
+00:01:29.119 --> 00:01:31.127
+Fewer and fewer new ones fit.
+
+28
+00:01:31.757 --> 00:01:33.920
+Now bigger spheres, and a new seed.
+
+29
+00:01:34.550 --> 00:01:36.892
+Try, check, keep it or throw it away.
+
+30
+00:01:36.922 --> 00:01:39.878
+But check against all the spheres, not only the last one.
+
+31
+00:01:39.908 --> 00:01:42.754
+The finished definition is on the Tigre archive.

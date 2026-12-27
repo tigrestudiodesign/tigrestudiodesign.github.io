@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.133
+Vector arrows.
+
+2
+00:00:02.163 --> 00:00:05.196
+A vector is a direction and a length, and nothing else.
+
+3
+00:00:05.226 --> 00:00:09.116
+We'll draw a hundred and forty-four of them, all turning around a centre.
+
+4
+00:00:10.746 --> 00:00:12.071
+Five sliders.
+
+5
+00:00:12.101 --> 00:00:15.502
+The arrows each way, the spacing, the length, the turn, and the lift.
+
+6
+00:00:16.582 --> 00:00:18.506
+A small script makes the grid.
+
+7
+00:00:18.536 --> 00:00:20.279
+One point for each arrow.
+
+8
+00:00:20.309 --> 00:00:21.973
+This is where it starts.
+
+9
+00:00:22.603 --> 00:00:24.023
+And a plate below.
+
+10
+00:00:28.553 --> 00:00:32.415
+To point away from the centre, take the point and subtract the centre.
+
+11
+00:00:32.445 --> 00:00:33.999
+Then make it length one.
+
+12
+00:00:34.029 --> 00:00:36.446
+That's a clean direction, with no size.
+
+13
+00:00:37.526 --> 00:00:40.680
+Now turn every direction around the vertical axis.
+
+14
+00:00:40.710 --> 00:00:43.571
+At ninety degrees, they all go around in a circle.
+
+15
+00:00:44.651 --> 00:00:46.740
+Then we lift them, and more near the middle.
+
+16
+00:00:46.770 --> 00:00:48.848
+It starts to look like a tornado.
+
+17
+00:00:49.928 --> 00:00:52.607
+A direction has no length, so we give it one.
+
+18
+00:00:52.637 --> 00:00:54.491
+A bit shorter near the centre.
+
+19
+00:00:55.121 --> 00:00:57.656
+The tip is the start point, plus the arrow.
+
+20
+00:00:57.686 --> 00:00:59.682
+And the neck is a bit before that.
+
+21
+00:01:01.871 --> 00:01:03.669
+A thin pipe for the shaft.
+
+22
+00:01:07.371 --> 00:01:09.351
+And Pipe Variable for the head.
+
+23
+00:01:09.381 --> 00:01:11.844
+Wide at the neck, and almost nothing at the tip.
+
+24
+00:01:12.971 --> 00:01:15.990
+The colour shows how close each arrow is to the centre.
+
+25
+00:01:44.121 --> 00:01:49.202
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+26
+00:01:56.221 --> 00:01:58.151
+Turn at zero, they point out.
+
+27
+00:01:58.181 --> 00:01:59.728
+At ninety, they spin.
+
+28
+00:01:59.758 --> 00:02:02.133
+At one hundred and eighty, they point in.
+
+29
+00:02:02.763 --> 00:02:03.994
+Now lift them.
+
+30
+00:02:04.624 --> 00:02:07.004
+A vector is a direction and a length.
+
+31
+00:02:07.034 --> 00:02:08.820
+It has no place of its own.
+
+32
+00:02:08.850 --> 00:02:11.566
+So to draw one, you always need a start point.
+
+33
+00:02:11.596 --> 00:02:14.442
+The finished definition is on the Tigre archive.

@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.627
+A slide with a lattice sole.
+
+2
+00:00:02.657 --> 00:00:05.539
+It's soft under the arch, and firm at the heel and the ball.
+
+3
+00:00:05.569 --> 00:00:08.894
+That's where your foot pushes, so that's where we put the material.
+
+4
+00:00:10.524 --> 00:00:11.780
+Six sliders.
+
+5
+00:00:11.810 --> 00:00:15.972
+The length, the width, the sole height, the size of a cell, the strut, and the strap.
+
+6
+00:00:17.052 --> 00:00:18.550
+How many cells fit?
+
+7
+00:00:18.580 --> 00:00:21.323
+We round the numbers, so we only get whole cells.
+
+8
+00:00:21.353 --> 00:00:23.075
+Along, across and up.
+
+9
+00:00:23.705 --> 00:00:26.077
+Then we number them, in three directions.
+
+10
+00:00:31.605 --> 00:00:35.171
+Each corner gets a place along the foot, from the heel to the toe.
+
+11
+00:00:37.105 --> 00:00:39.121
+And so does the middle of each cell.
+
+12
+00:00:47.755 --> 00:00:50.276
+The width of the foot changes along the way.
+
+13
+00:00:50.306 --> 00:00:53.185
+Nine numbers, and a script that joins them smoothly.
+
+14
+00:00:53.815 --> 00:00:56.376
+We read it for the corners and for the centres.
+
+15
+00:00:57.006 --> 00:00:59.458
+We also need the outline, for the skins.
+
+16
+00:00:59.488 --> 00:01:03.280
+It goes from heel to toe on one side, and comes back on the other.
+
+17
+00:01:06.506 --> 00:01:08.728
+Now the cells bend to fill the foot.
+
+18
+00:01:08.758 --> 00:01:12.308
+They get wider and narrower with it, and the heel is a bit thicker.
+
+19
+00:01:12.938 --> 00:01:14.894
+The centres follow the same rule.
+
+20
+00:01:18.988 --> 00:01:20.620
+This is the pressure map.
+
+21
+00:01:20.650 --> 00:01:23.354
+Two hills, one under the heel and one under the ball.
+
+22
+00:01:23.384 --> 00:01:25.981
+In between there's the arch, and it's almost zero.
+
+23
+00:01:27.061 --> 00:01:29.183
+The strut size follows the pressure.
+
+24
+00:01:29.813 --> 00:01:31.848
+Join the centres and the corners.
+
+25
+00:01:32.478 --> 00:01:35.799
+Over two thousand struts, each one with its own size.
+
+26
+00:01:36.429 --> 00:01:38.173
+Orange is where it's firm.
+
+27
+00:01:42.379 --> 00:01:44.994
+A thin skin goes below, so you can walk on it.
+
+28
+00:01:47.529 --> 00:01:49.151
+And another one on top.
+
+29
+00:01:54.279 --> 00:01:56.991
+The strap is a surface that goes over your foot.
+
+30
+00:01:57.021 --> 00:01:59.626
+It follows the same width, so it always fits.
+
+31
+00:02:07.879 --> 00:02:10.237
+We thicken it, like we did with the shells.
+
+32
+00:02:21.929 --> 00:02:27.011
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+33
+00:02:27.641 --> 00:02:29.460
+Bigger cells feel softer.
+
+34
+00:02:29.490 --> 00:02:30.876
+Then small ones.
+
+35
+00:02:31.506 --> 00:02:33.480
+A narrow strap, and a wide one.
+
+36
+00:02:34.110 --> 00:02:36.306
+Put the material where the foot pushes.
+
+37
+00:02:36.336 --> 00:02:38.290
+And check the size of your nozzle.
+
+38
+00:02:38.320 --> 00:02:41.286
+If the struts are thinner than that, they vanish in the print.
+
+39
+00:02:41.316 --> 00:02:44.162
+The finished definition is on the Tigre archive.

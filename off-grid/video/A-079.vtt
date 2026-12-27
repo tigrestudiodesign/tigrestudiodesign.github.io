@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.105
+An offset shell.
+
+2
+00:00:02.135 --> 00:00:05.437
+We push a surface along its own normals to give it a thickness.
+
+3
+00:00:05.467 --> 00:00:09.336
+And we cut it open, so you can see that the wall is the same everywhere.
+
+4
+00:00:10.966 --> 00:00:12.291
+Five sliders.
+
+5
+00:00:12.321 --> 00:00:15.827
+The radius, the wall, the number of bumps, their size, and the cut.
+
+6
+00:00:16.907 --> 00:00:19.714
+The shell is a ball that doesn't go all the way round.
+
+7
+00:00:19.744 --> 00:00:23.162
+This script gives the angles, and it stops where the cut begins.
+
+8
+00:00:24.242 --> 00:00:27.202
+The next script walks over the ball and places the points.
+
+9
+00:00:27.232 --> 00:00:29.461
+The bumps move each point in or out.
+
+10
+00:00:30.091 --> 00:00:32.859
+Surface From Points makes one smooth surface.
+
+11
+00:00:33.939 --> 00:00:37.912
+Divide Surface gives us points on it, and the normal at every point.
+
+12
+00:00:38.542 --> 00:00:40.838
+The normal is the direction straight out.
+
+13
+00:00:40.868 --> 00:00:43.323
+Unit Vector makes them all the same length.
+
+14
+00:00:44.403 --> 00:00:47.898
+Move every point out by half the wall, and build a surface.
+
+15
+00:00:47.928 --> 00:00:49.367
+That's the outside.
+
+16
+00:00:49.997 --> 00:00:51.991
+Move them in by the other half.
+
+17
+00:00:52.021 --> 00:00:53.471
+That's the inside.
+
+18
+00:00:56.047 --> 00:00:59.585
+Take the edges of both, and close the gap with a Ruled Surface.
+
+19
+00:01:01.097 --> 00:01:02.279
+Join it all.
+
+20
+00:01:02.309 --> 00:01:04.148
+Now it's one solid shell.
+
+21
+00:01:05.097 --> 00:01:07.281
+There's a ball inside, for the scale.
+
+22
+00:01:10.697 --> 00:01:12.265
+And a stand to hold it.
+
+23
+00:01:20.247 --> 00:01:21.708
+Last step, the colour.
+
+24
+00:01:21.738 --> 00:01:25.231
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+25
+00:01:25.261 --> 00:01:28.967
+Hide the preview of everything else, so you only see the finished piece.
+
+26
+00:01:29.597 --> 00:01:31.517
+A thick wall, with big bumps.
+
+27
+00:01:31.547 --> 00:01:34.415
+The inside starts to look different from the outside.
+
+28
+00:01:35.045 --> 00:01:36.919
+Now close it, and open it.
+
+29
+00:01:37.548 --> 00:01:40.283
+Thickness goes square to the surface, not straight up.
+
+30
+00:01:40.313 --> 00:01:44.658
+And if the wall is thicker than your tightest curve, the surface will cross itself.
+
+31
+00:01:44.688 --> 00:01:47.534
+The finished definition is on the Tigre archive.

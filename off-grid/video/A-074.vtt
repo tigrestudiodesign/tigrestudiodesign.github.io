@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.145
+A wave function.
+
+2
+00:00:02.175 --> 00:00:04.023
+This is our first one in code.
+
+3
+00:00:04.053 --> 00:00:05.923
+A function is like a machine.
+
+4
+00:00:05.953 --> 00:00:08.720
+X and Y go in, and one height comes out.
+
+5
+00:00:08.750 --> 00:00:11.159
+A thousand small blocks draw the answer.
+
+6
+00:00:12.789 --> 00:00:14.113
+Five sliders.
+
+7
+00:00:14.143 --> 00:00:18.099
+The side, the number of steps, the height, the waves across, and the waves along.
+
+8
+00:00:19.179 --> 00:00:22.282
+A Python script with two loops, one inside the other.
+
+9
+00:00:22.312 --> 00:00:24.676
+For every X, it goes through every Y.
+
+10
+00:00:24.706 --> 00:00:26.851
+So it visits each place on the grid.
+
+11
+00:00:27.931 --> 00:00:29.441
+And here's the function.
+
+12
+00:00:29.471 --> 00:00:33.765
+It takes the place, and it returns the sine of X plus the cosine of Y.
+
+13
+00:00:33.795 --> 00:00:36.842
+You write it once, and then you call it nine hundred times.
+
+14
+00:00:37.922 --> 00:00:40.247
+The answers go from minus one to one.
+
+15
+00:00:40.277 --> 00:00:44.069
+So we move them to zero and one, and then we multiply by the height.
+
+16
+00:00:45.149 --> 00:00:49.017
+The last script draws one block at each place, as tall as the answer.
+
+17
+00:00:50.097 --> 00:00:52.740
+For the colour, we cut the height into six bands.
+
+18
+00:00:53.370 --> 00:00:56.597
+And the chain of Dispatches sends each block to its colour.
+
+19
+00:00:56.627 --> 00:00:58.672
+Blue is low, and orange is high.
+
+20
+00:01:08.320 --> 00:01:10.473
+To finish, give each part its colour.
+
+21
+00:01:10.503 --> 00:01:12.973
+That's a Colour Swatch and a Custom Preview.
+
+22
+00:01:13.003 --> 00:01:15.122
+Then turn off all the other previews.
+
+23
+00:01:18.770 --> 00:01:20.964
+Make both wave counts the same.
+
+24
+00:01:20.994 --> 00:01:22.620
+Then make them different.
+
+25
+00:01:23.250 --> 00:01:25.170
+Now more steps, and more height.
+
+26
+00:01:25.800 --> 00:01:27.536
+A function is a machine.
+
+27
+00:01:27.566 --> 00:01:30.138
+X and Y go in, one height comes out.
+
+28
+00:01:30.168 --> 00:01:33.190
+And remember that code wants radians, not degrees.
+
+29
+00:01:33.220 --> 00:01:35.354
+That's the mistake everybody makes.
+
+30
+00:01:35.384 --> 00:01:38.230
+The finished definition is on the Tigre archive.

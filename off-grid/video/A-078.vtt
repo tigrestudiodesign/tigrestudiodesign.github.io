@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.164
+A stepped terrain.
+
+2
+00:00:02.194 --> 00:00:05.365
+The loop keeps adding a layer while there's still ground above it.
+
+3
+00:00:05.395 --> 00:00:06.665
+Then it stops.
+
+4
+00:00:06.695 --> 00:00:08.619
+You don't have to tell it how many.
+
+5
+00:00:10.249 --> 00:00:11.574
+Five sliders.
+
+6
+00:00:11.604 --> 00:00:14.425
+The side, the height, the layer, the grid, and the seed.
+
+7
+00:00:15.505 --> 00:00:19.933
+The ground is a few waves added together, one height for each place in the grid.
+
+8
+00:00:19.963 --> 00:00:22.962
+The seed moves the waves, so you get a new landscape.
+
+9
+00:00:24.042 --> 00:00:25.846
+Those heights can be anything.
+
+10
+00:00:25.876 --> 00:00:28.241
+Bounds finds the lowest and the highest.
+
+11
+00:00:28.871 --> 00:00:31.595
+Remap Numbers brings them between zero and one.
+
+12
+00:00:32.225 --> 00:00:34.598
+And then we multiply by the real height.
+
+13
+00:00:35.678 --> 00:00:37.205
+This is a while loop.
+
+14
+00:00:37.235 --> 00:00:40.810
+It says, while the ground is higher than this layer, add one and go up.
+
+15
+00:00:40.840 --> 00:00:43.000
+Every place stops at a different time.
+
+16
+00:00:44.080 --> 00:00:45.454
+Then we build it.
+
+17
+00:00:45.484 --> 00:00:49.928
+Each place gets a block, exactly as many layers high as the loop counted.
+
+18
+00:00:51.008 --> 00:00:52.659
+The colours follow the height.
+
+19
+00:00:52.689 --> 00:00:55.972
+Water at the bottom, then grass, sand, rock, and the peak.
+
+20
+00:01:02.808 --> 00:01:07.890
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+21
+00:01:11.608 --> 00:01:12.820
+Thinner layers.
+
+22
+00:01:12.850 --> 00:01:15.063
+The loop makes more of them by itself.
+
+23
+00:01:15.693 --> 00:01:17.347
+Now a new landscape.
+
+24
+00:01:17.977 --> 00:01:22.188
+A while loop runs until something is true, so you don't need the count first.
+
+25
+00:01:22.218 --> 00:01:24.258
+But raise the height inside the loop.
+
+26
+00:01:24.287 --> 00:01:26.479
+If you forget that, it never ends.
+
+27
+00:01:26.509 --> 00:01:29.355
+The finished definition is on the Tigre archive.
