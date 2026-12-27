@@ -4252,5 +4252,18 @@
    "soft-systems/img/app-c_product.webp",
    "tools/soft_systems_apps_render.py"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "SOFT SYSTEMS EVO",
+  "change": "New FORM UP CLOSE block (E9): the elbow-end corner of the E9 armrest print file rebuilt as one filleted solid and rendered in Cycles with four numbered call-outs (strut diameters at the wall and centre line, proposed node fillet, plate and corner), plus a crown macro showing each strut blending into its node. Fillets labelled as proposed for the next print file.",
+  "files": [
+   "soft-systems/evo/index.html",
+   "soft-systems/evo/img/form_corner.webp",
+   "soft-systems/evo/img/form_crown.webp",
+   "tools/softevo_form_sdf.py",
+   "tools/softevo_form_render.py",
+   "tools/softevo_form_callouts.py"
+  ]
  }
 ]
