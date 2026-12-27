@@ -3958,5 +3958,13 @@
    "tools/lattice_campo_explode.py",
    "tools/lattice_campo_callouts.py"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "hire",
+  "change": "The hiring page now introduces Henry as a design technologist for footwear and soft goods: idea, computational tools, factory floor, explained clearly.",
+  "files": [
+   "hire/index.html"
+  ]
  }
 ]
