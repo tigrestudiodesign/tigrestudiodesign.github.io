@@ -3926,5 +3926,14 @@
   "files": [
    "controlmad/index.html"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "controlmad + off-grid",
+  "change": "The master's portfolio and the 3D archive now lead to each other: every portfolio unit from 1 to 4 lists its exercises in the archive, and every one of the 79 studies links back to its unit.",
+  "files": [
+   "controlmad/index.html",
+   "off-grid/app.js"
+  ]
  }
 ]
