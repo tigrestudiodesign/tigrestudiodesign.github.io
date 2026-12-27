@@ -54,6 +54,8 @@ GitHub Pages publishes at most 1 GB. To stay under it, big download files (Tigre
 - Never delete or rewrite the `downloads` branch: the pages link to it. Masters of the same files are also in Henry's Google Drive.
 - `off-grid/downloads.js` lists the moved archive files; `off-grid/app.js` links those to the branch and everything else to `files/`. A NEW big file: commit it to the `downloads` branch (same path), add its name to `downloads.js`, and keep it off `main`.
 - `404.html` sends old `off-grid/files/...` and `soft-systems/.../files/...` download addresses to the branch copy.
+- Also moved (Dec 26 2026): `robot-perforation/UNIT-1024-*.pdf|zip` and the 2:30 film `soft-systems/evo/media/soft_systems_film.mp4`.
+- RULE: a new download over 5 MB, or a film over 8 MB, goes to the `downloads` branch, never to `main`. A film there needs the `error` fallback used in `soft-systems/evo/index.html` (#longcut). Target for the site: under 900 MB.
 - Run `python3 tools/size_report.py` before every push; it must say "All within budget."
 
 ## Tutorial videos live on the `videos` branch (Dec 26 2026)

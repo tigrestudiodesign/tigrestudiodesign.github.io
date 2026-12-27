@@ -3935,5 +3935,17 @@
    "controlmad/index.html",
    "off-grid/app.js"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "site size",
+  "change": "48 MB of large files moved off the published site to the downloads branch, links kept: the UNIT 1024 guidelines PDF and asset kit, and the 2:30 SOFT SYSTEMS film. That film now says about 4 mm instead of 4 mm or less (the measured value is 4.05).",
+  "files": [
+   "robot-perforation/index.html",
+   "robot-perforation/system/index.html",
+   "soft-systems/evo/index.html",
+   "404.html",
+   "tools/IMPROVE.md"
+  ]
  }
 ]
