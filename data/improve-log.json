@@ -3902,5 +3902,13 @@
    "tools/lt07_sdf_render.py",
    "tools/lt07_callouts.py"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "lattice-textiles",
+  "change": "LATTICE TEXTILES: every colourway card now names that material's own substrate, process and a gloss target at 60 degrees (labelled TARGET), inside a finish family per colourway (satin, matte soft-touch, semi-gloss). The earlier one-line-per-colourway wording moved into a labelled fold-out under the colourway band.",
+  "files": [
+   "lattice-textiles/index.html"
+  ]
  }
 ]
