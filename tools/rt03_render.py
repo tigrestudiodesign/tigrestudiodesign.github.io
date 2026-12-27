@@ -1,5 +1,5 @@
 """TIGRE RT-03 · renders from the CAD solids (Dec 2026). Tigre Studio. Same studio as rt01_render.py, plus posed joints (rig in model.json).
-usage: python3.11 tools/rt03_render.py <hero|macro|night|under|back|exploded|trio|plates> <out.png> [W H spp]"""
+usage: python3.11 tools/rt03_render.py <hero|hero2|macro|night|under|back|exploded|trio|plates> <out.png> [W H spp]"""
 import sys, os, json, gzip, math
 import bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
@@ -76,6 +76,12 @@ FOOT = 0; EXPO = 0
 def studio(k=1, key=420, fill=70, rim=180, side=1, look=(0, 0, .8)):
     soft((-4.6*k*side, -4.2*k, 6.2*k), look, 4*k, 3*k, key*k*k, '#FFF6EA'); soft((6*k*side, -3.5*k, 2.4*k), look, 4*k, 4*k, fill*k*k, '#EAF1FF'); soft((1*k*side, 5*k, 5.5*k), look, 5*k, 1.4*k, rim*k*k)
 P = dict(ring=22)
+if SHOT == 'hero2':   # Dec 27 relight: same pose and camera as 'hero'; darker cove, stronger key from the left, weak fill, rim, low world
+    E = lambda k, v: float(os.environ.get(k, v))
+    product(yaw=math.radians(-20), pose=P, look=-1); cove(os.environ.get('COVE', '#9E978A'), 4); world(os.environ.get('WORLD', '#BDB7AB'), E('AMB', .18))
+    L = (0, 0, .5)   # key: smaller box low on the left so it rakes across the front and top; fill cut back; rim from behind
+    soft((-E('KX', 2.8), -E('KY', 1.8), E('KZ', 1.9)), L, E('KS', .9), E('KS', .9), E('KEY', 150), '#FFF6EA'); soft((6, -5, 2), L, 3, 3, E('FILL', 12), '#EAF1FF')
+    soft((1, 5, 5.5), L, 5, 1.4, E('RIM', 260)); aim((-.5, -8.2, 3.56), (-.5, 0, .755), 79)
 if SHOT == 'hero':
     product(yaw=math.radians(-20), pose=P, look=-1); cove('#D6D0C4', 4); world('#E4E0D6', .5); studio(1, key=330, fill=80, rim=150, look=(0, 0, .5)); aim((-.5, -8.2, 3.56), (-.5, 0, .755), 79)
 elif SHOT == 'macro':
