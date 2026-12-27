@@ -4009,5 +4009,17 @@
   {"date": "2026-12-27", "project": "lattice-textiles", "change": "New FORMED, NOT FLAT section: the 01 Campo Perforado panel, backing and seams from the Rhino master wrapped onto a modelled car headrest front (curved two ways, welt, graphite surround) and rendered in Blender Cycles, with numbered call-outs and a note on what is modelled and untested.", "files": ["lattice-textiles/index.html", "lattice-textiles/img/formed_headrest.webp", "lattice-textiles/img/formed_headrest_phone.webp", "tools/lattice_campo_formed.py"]},
   {"date": "2026-12-26", "project": "small-fixes", "change": "JK HARRINGTON: the CMF table is one card per part on a phone instead of scrolling sideways. JV PATTERN STUDY: the decision in one plain sentence. OHM-01: closed phone tolerance rows say TARGET, orange label readable in light mode. TEXTURE LAB: the lap data file says it is invented beside the link.", "files": ["jk-harrington/index.html", "jv-pattern-study/index.html", "ohm/index.html", "texture-lab/index.html"]},
 {"date": "2026-12-27", "project": "parametric-keypad", "change": "Parametric Keypad: the Glacier, Graphite and Sand colourways are now rendered in Blender Cycles from the 65 CAD parts with the hero's camera and lights, with a colourway spec per part (process, colour, finish, gloss target) and a reason for each colourway. The first colourway strip moved into a BEFORE CAD fold-out.", "files": ["full/index.html", "img/kp__cad_cw_glacier.webp", "img/kp__cad_cw_graphite.webp", "img/kp__cad_cw_sand.webp", "tools/kp_cad_cw.py"]},
-  {"date": "2026-12-26", "project": "city-shells", "change": "CITY SHELLS: the Milan pendant hangs over a dinner table as the first image, so its size reads at once; Blender render from the lamp geometry, labelled. The earlier hero moved into the fold-out as FIG 5.0.", "files": ["city-shells/index.html", "city-shells/img/hero_table_milan.webp"]}
+  {"date": "2026-12-26", "project": "city-shells", "change": "CITY SHELLS: the Milan pendant hangs over a dinner table as the first image, so its size reads at once; Blender render from the lamp geometry, labelled. The earlier hero moved into the fold-out as FIG 5.0.", "files": ["city-shells/index.html", "city-shells/img/hero_table_milan.webp"]},
+ {
+  "date": "2026-12-27",
+  "project": "small-fixes-2",
+  "change": "SOUND BUTTON: it was cream on cream on the light pages, now ink with cream text everywhere. PENNY LOAFER: the slow zoom that cut the right heel is off. TRENZA: a numbered exploded view opens HOW IT WOULD BE MADE. ATTRACTOR S-01: film controls only appear after PLAY, so they no longer cover the film image on a phone.",
+  "files": [
+   "full/index.html",
+   "index.html",
+   "system/tigre-sound.js",
+   "attractor-systems/index.html",
+   "img/tz__make_parts.webp"
+  ]
+ }
 ]

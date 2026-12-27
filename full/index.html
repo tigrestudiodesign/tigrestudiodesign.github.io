@@ -4983,6 +4983,7 @@ const TZX={
 .tzx-f figcaption{width:min(100%,calc((100svh - 190px)*2));margin:0 auto;color:#A9A59C;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}.tzx-f figcaption b{color:#FF5A1F;margin-right:6px}
 .tzx-b{padding-block:6px 40px}.tzx-b .meta{margin-top:0}
 .tzx-hon{font:400 12px/1.5 var(--mono);max-width:90ch;margin:20px 0 0;padding:10px 12px;border:1px solid var(--accent-text,#AD3409)}.tzx-hon b{color:var(--accent-text,#AD3409);margin-right:8px}
+.tzx-xp{margin:24px 0 0}.tzx-xp>div{position:relative;max-width:1100px}.tzx-xp img{display:block;width:100%;height:auto}.tzx-xp span{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0B0B0C;white-space:nowrap}.tzx-xp b{background:#FF5A1F;color:#0B0B0C;padding:4px 6px}.tzx-xp figcaption{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:10px}@media(max-width:600px){.tzx-xp span{font-size:10px;gap:5px}.tzx-xp b{padding:3px 4px}}
 .tzx-as{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
 .tzx-as li{background:var(--white);padding:12px 12px 14px;min-width:0}.tzx-as b{font:700 11px var(--mono);color:var(--accent-text,#AD3409)}.tzx-as h3{font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}.tzx-as p{margin:0;font-size:13px;line-height:1.35}
 .tzx-tb th[scope=row]{white-space:nowrap}.tzx-tb td,.tzx-tb th{padding-right:14px;vertical-align:top}.tzx-tb .t{color:var(--accent-text,#AD3409);font-family:var(--mono);font-size:12px}
@@ -5022,6 +5023,7 @@ const TZX={
 };
 const tzxMake=()=>`<section class="band light section tzx-mk"><div class="wrap"><h2 class="sh-title" style="font-size:32px">How It Would Be Made</h2><p class="sh-sub">Process per part / Assembly order / TARGET tolerances / Planned tests</p>
  <p class="tzx-hon"><b>PLAN, NOT A SAMPLE</b> The Rhino last, the pattern art, the CMF spec and the renders exist. No sample has been made: nothing braided, moulded or stitched. Every tolerance is a TARGET and every test is planned.</p>
+ <figure class="tzx-xp"><div><img src="../img/tz__make_parts.webp" width="1100" height="800" loading="lazy" decoding="async" alt="The Manta edition alpargata taken apart in assembly order, top to bottom: faja strap, gold piping, woven leather and painted manta upper, cotton lining, braided fique sole unit with rubber outsole"><span style="left:65.7%;top:16.9%"><b>1</b>Faja strap</span><span style="left:64.7%;top:26.5%"><b>2</b>Gold piping</span><span style="left:64.8%;top:46.2%"><b>3</b>Upper</span><span style="left:63.5%;top:60.2%"><b>4</b>Lining</span><span style="left:63.7%;top:79.4%"><b>5</b>Sole unit</span></div><figcaption>Parts in the order they stack: the sole unit is built first, the strap goes on last. Blender Cycles render from the Rhino last.</figcaption></figure>
  <ol class="tzx-as" aria-label="Assembly order">${TZX.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
  <div class="tzx-tw"><table class="tbl tzx-tb"><thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">Process (plan)</th><th scope="col">TARGET tolerance</th></tr></thead>
  <tbody>${TZX.parts.map(([a,b,c,d])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td class="t">${d}</td></tr>`).join('')}</tbody></table></div>
@@ -5105,7 +5107,7 @@ const CS={
   hf:(p,hero,label,facts)=>`<style>
 .lfx-hf .wrap{padding-block:2px 30px}.lfx-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;margin:0 0 14px}
 .lfx-top .num{margin:0 0 8px}.lfx-top h1{font-size:clamp(44px,5.2vw,84px);margin:0;line-height:.92}.lfx-top .meta{font-size:19px;border:0;padding:0 0 4px;max-width:48ch;text-align:right}
-.lfx-f{margin:0}.lfx-m{aspect-ratio:2.25/1}.lfx-m img{object-position:50% 56%}
+.lfx-f{margin:0}.lfx-m{aspect-ratio:2.25/1}.lfx-m img.heroimg{animation:none;scale:none;translate:none;object-position:50% 56%}
 .lfx-f figcaption{color:#A9A59C;font:500 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}.lfx-f figcaption b{color:#FF5A1F;margin-right:6px}
 .lfx-b{padding-block:6px 30px}.lfx-fd>summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);font:700 12px/1.3 var(--mono);letter-spacing:.08em;color:#FF5A1F}.lfx-fd[open]>summary{margin-bottom:18px}.lfx-fd .note{margin-top:0}
 @media(max-width:760px){.lfx-top{gap:4px}.lfx-top h1{font-size:min(52px,12.5vw)}.lfx-top .meta{text-align:left;font-size:16px}.lfx-f{margin-inline:-16px}.lfx-m{aspect-ratio:1.3/1;border-radius:0}.lfx-m img{object-position:50% 52%}.lfx-f figcaption{padding:10px 16px 0}
@@ -6943,7 +6945,7 @@ window.addEventListener('hashchange',function(){setTimeout(tag,60);setTimeout(ta
 <script src="../system/clay-wipe.js" defer></script>
 <script src="../system/voronoi-shell.js" defer></script>
 <script src="../system/tigre-field.js" defer></script>
-<script src="../system/tigre-sound.js?v=2" defer></script>
+<script src="../system/tigre-sound.js?v=3" defer></script>
 <script src="/tl/layer.js?v=30" defer></script>
 <script src="../contact/contact.js?v=3" defer></script>
 </body></html>
