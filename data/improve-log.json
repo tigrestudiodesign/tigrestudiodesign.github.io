@@ -3966,5 +3966,14 @@
   "files": [
    "hire/index.html"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "lattice-textiles",
+  "change": "On phones and tablets the material board render now opens the page, edge to edge, before the title (a square crop of the same Cycles render; tap for the full board). Desktop unchanged.",
+  "files": [
+   "lattice-textiles/index.html",
+   "lattice-textiles/img/up_board_phone.webp"
+  ]
  }
 ]
