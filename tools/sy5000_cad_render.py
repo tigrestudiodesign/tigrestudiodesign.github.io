@@ -32,6 +32,12 @@ MATS = dict(lid=SHELL, tray=INK, key_frame=mat('frame', '#1A1A1D', .55, grain=.0
   knob=mat('k blue', '#2F5BFF', .16, coat=.6), knob_vib=mat('k green', '#1FA35C', .16, coat=.6), knob_dec=mat('k white', '#F4F1EA', .18, coat=.5), knob_tmp=mat('k orange', '#FF5A1F', .16, coat=.6),
   pointer_light=mat('pl', '#F4F1EA', .4), pointer_dark=mat('pd', '#0B0B0C', .4), foot=mat('foot', '#1C1C1F', .8), lid_screw=mat('steel', '#A9ADB3', .3, 1), insert=mat('insert', '#D9B45A', .3, 1),
   uno_screw=mat('steel2', '#A9ADB3', .3, 1), board_screw=mat('steel3', '#A9ADB3', .3, 1))
+# WAY=paper|ink|tigre|sage (Dec 2026): the page's four colourways (SY_CW in full/index.html) on these same CAD parts
+WAY = os.environ.get('WAY', '')
+if WAY:
+    sh, tr, sp, ke, kc, lg = dict(paper=('#F2EEE6', '#0B0B0C', '#FF5A1F', '#E4DED2', '#FF5A1F', '#0B0B0C'), ink=('#1B1B1E', '#0B0B0C', '#FF5A1F', '#2B2B2F', '#FF5A1F', '#F2EEE6'),
+        tigre=('#FF5A1F', '#0B0B0C', '#F2EEE6', '#F2EEE6', '#0B0B0C', '#0B0B0C'), sage=('#7F8C78', '#26292A', '#FF5A1F', '#E4DED2', '#FF5A1F', '#0B0B0C'))[WAY]
+    MATS.update(lid=mat('lid way', sh, .55, spec=.25, grain=.08), tray=mat('tray way', tr, .5, grain=.08), gasket=mat('split way', sp, .6), key=mat('keys way', ke, .5, grain=.05), key_c=mat('keyc way', kc, .5, grain=.05), legends=mat('legend way', lg, .7))
 # exploded: one vertical axis, lift per body in mm
 def lift(b):
     if SHOT != 'exploded': return 0
@@ -42,11 +48,11 @@ def lift(b):
     return 0
 cache = {}; parts = []
 for e in json.load(open(os.path.join(SRC, 'placement.json')))['bodies']:
-    s = os.path.basename(e['stl'])[:-4]
+    s = e['stl']; stem = e.get('stem') or os.path.basename(s)[:-4]
     if s not in cache:
         bpy.ops.wm.stl_import(filepath=os.path.join(SRC, e['stl'])); o = bpy.context.object; me = o.data
         bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bm.to_mesh(me); bm.free()
-        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(28)); me.materials.clear(); me.materials.append(MATS[s]); cache[s] = me; bpy.data.objects.remove(o)
+        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(28)); me.materials.clear(); me.materials.append(MATS[stem]); cache[s] = me; bpy.data.objects.remove(o)
     o = bpy.data.objects.new(e['body'], cache[s]); bpy.context.collection.objects.link(o); o.scale = (MM,)*3
     x, y, z = e['offset_mm']; o.location = (x*MM, y*MM, (z+lift(e['body']))*MM); parts.append(o)
 bpy.context.view_layer.update()
@@ -78,7 +84,7 @@ cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.contex
 def aim(loc, look, lens, f=None):
     co.location = loc; d = Vector(look)-Vector(loc); co.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); cam.lens = lens
     if f: cam.dof.use_dof = True; cam.dof.focus_distance = d.length; cam.dof.aperture_fstop = f
-if SHOT == 'hero': aim((.20, -.30, .215), (.002, -.004, .008), 66, 16)
+if SHOT == 'hero': aim((.20, -.30, .215), (.002, -.004, .008), float(os.environ.get('LENS', 66)), 16)
 if SHOT == 'macro': aim((.165, -.155, .095), (.052, -.01, .018), 85, 14)
 if SHOT == 'exploded': aim((.40, -.66, .43), (0, 0, .079), 80)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6

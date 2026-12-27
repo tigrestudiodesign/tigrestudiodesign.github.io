@@ -34,6 +34,12 @@ M = dict(caja=mat('case', '#E4E1DA', .62, spec=.25, grain=.15), placa=DARK, base
   perilla=mat('knob', '#1B1C1F', .14, 0, spec=.5), punto=ORANGE, usb=mat('shell', '#B9BDC3', .28, 1), usb_lengueta=EPOXY, conector_usb=mat('cream', '#EFE9D8', .5), controlador=EPOXY, memoria=EPOXY,
   regulador=EPOXY, cristal=STEEL, pasivo=mat('ceramic', '#C8B48A', .5), separador=BRASS, tornillo=STEEL, pata=mat('rubber', '#2A2B2E', .85))
 M['conector_placa'] = M['conector_usb']
+# WAY=glacier|graphite|sand (Dec 2026): the page's other three colourways on the same CAD parts, camera and light; hexes from KP_WAYS in full/index.html
+WAY = os.environ.get('WAY', '')
+if WAY and not CLAY:
+    ca, ke, po, rough, metal, leg, kn = dict(glacier=('#AEB2B8', '#1FA6D6', '#8FE0BD', .36, .85, '#0C2B38', '#1B1C1F'), graphite=('#3A3C40', '#FF5A1F', '#F2EFE8', .46, .45, '#2A1208', '#1B1C1F'), sand=('#D8CBB3', '#1F3A6B', '#E8B04A', .38, .55, '#E9E2D2', '#1B1C1F'))[WAY]
+    M['caja'] = mat('case way', ca, rough, metal, grain=.12); M['tecla'] = mat('keys way', ke, .36, spec=.45, grain=.06); M['tecla_encendido'] = mat('power way', po, .44, spec=.3, grain=.06)
+    INK.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = lin(leg); M['punto'] = mat('dot way', po, .36, spec=.45); M['vastago'] = M['punto']
 def pick(b):
     k = max((k for k in M if b.startswith(k)), key=len); return M[k]
 # one vertical axis, lift per part in mm

@@ -10,8 +10,10 @@ Geometry, all from city-shells/data/<slug>.json (cm on the 10 x 10 m roof, scale
 No analysis mesh is rendered directly, so no polyline facets reach the image.
 
 usage: python3.11 tools/cityshells_hero_lamp.py <out.png> [slug W H spp]
+       TABLE=1 hangs the same lamp about 60 cm over a 110 cm round table, laid for two, so its size reads (Dec 2026 hero)
 """
-import sys, json, math
+import sys, json, math, os
+TABLE = os.environ.get('TABLE') == '1'
 import numpy as np
 from scipy.interpolate import RBFInterpolator
 import bpy
@@ -325,10 +327,11 @@ led = cyl('led', 0.024, 0.003, M_LED, (0, 0, crown - 0.0025))
 for o in (shade, ribs, hub, cap, collar, led):
     o.parent = root
 
-LAMP_Z = 1.78
+LAMP_Z = 1.32 if TABLE else 1.78
 root.location = (0, 0, LAMP_Z)
 root.rotation_euler = (0, 0, math.radians(-28))
 CEIL = 2.65
+TT = .74
 top = LAMP_Z + crown + SHADE_T + 0.026
 cord = cyl('cord', 0.0016, CEIL - top, M_CORD, (0, 0, (CEIL + top) / 2), verts=16)
 canopy = cyl('canopy', 0.05, 0.022, M_ALU, (0, 0, CEIL - 0.011), bevel=0.003)
@@ -378,6 +381,44 @@ co = bpy.data.objects.new('cam', cam); bpy.context.collection.objects.link(co); 
 co.location = (0.06, -0.78, 1.12)
 aim(co, (0.0, 0.0, LAMP_Z + 0.075))
 cam.dof.use_dof = True; cam.dof.focus_distance = (Vector(tgt) - co.location).length; cam.dof.aperture_fstop = 8.0
+
+if TABLE:
+    from mathutils import noise as NZ
+    import random; random.seed(3)
+    def bumpy(name, c1, c2, rough, scale, dist, stretch=(1, 1, 1), bump=.25):
+        m, nt, out = new_mat(name); p = nt.nodes.new('ShaderNodeBsdfPrincipled'); p.inputs['Roughness'].default_value = rough; nt.links.new(p.outputs[0], out.inputs[0])
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = stretch; n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = 9; n.inputs['Distortion'].default_value = dist
+        r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .34; r.color_ramp.elements[1].position = .68; r.color_ramp.elements[0].color = (*c1, 1); r.color_ramp.elements[1].color = (*c2, 1)
+        b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = bump; b.inputs['Distance'].default_value = .001
+        nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], n.inputs['Vector']); nt.links.new(n.outputs['Fac'], r.inputs[0]); nt.links.new(r.outputs[0], p.inputs['Base Color']); nt.links.new(n.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs[0], p.inputs['Normal']); return m
+    OAK = bumpy('oak', (.20, .098, .042), (.42, .235, .115), .42, 5, .6, (1.2, 16, 16)); WALL = bumpy('plaster', (.27, .225, .185), (.33, .28, .235), .9, 3, .2, bump=.12); CH = principled('china', (.78, .75, .70), .28, coat=.4); INK = principled('stoneware', (.035, .04, .05), .5)
+    PEEL = bumpy('peel', (.80, .19, .012), (.92, .27, .02), .36, 220, 0, bump=.5); LEAF = principled('leaf', (.03, .09, .02), .5); COF = principled('coffee', (.03, .012, .005), .08); LINEN = bumpy('linen', (.45, .40, .33), (.60, .54, .45), .95, 500, 0, bump=.6)
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and o.data.materials and o.data.materials[0] is M_ROOM: o.data.materials.clear(); o.data.materials.append(WALL)
+        if o.type == 'MESH' and o.name.startswith('Plane') and abs(o.location.y - 4) < .01: o.location.y = 1.5
+    top_ = cyl('table', .55, .028, OAK, (0, 0, TT - .014), verts=192, bevel=.006); cyl('leg', .045, TT - .03, INK, (0, 0, (TT - .03) / 2)); cyl('foot', .24, .012, INK, (0, 0, .006), verts=96, bevel=.003)
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); bpy.context.object.data.materials.append(principled('floor', (.09, .07, .055), .6))
+    def lathe(P, mat, loc, seg=96):
+        V = [(r * math.cos(2 * math.pi * i / seg), r * math.sin(2 * math.pi * i / seg), z) for r, z in P for i in range(seg)]; F = [(j * seg + i, j * seg + (i + 1) % seg, (j + 1) * seg + (i + 1) % seg, (j + 1) * seg + i) for j in range(len(P) - 1) for i in range(seg)]
+        F += [tuple(range(seg - 1, -1, -1)), tuple((len(P) - 1) * seg + i for i in range(seg))]; o = mesh('l', V, F, mat); o.data.set_sharp_from_angle(angle=math.radians(45)); o.location = loc; return o
+    plate = [(.05, 0), (.055, .003), (.10, .008), (.128, .017), (.130, .0195), (.127, .020), (.098, .012), (.05, .007), (.004, .0065)]
+    cup = [(.018, 0), (.021, .004), (.032, .024), (.036, .052), (.0365, .058), (.0345, .058), (.030, .024), (.016, .007)]
+    bowl = [(.045, 0), (.048, .006), (.10, .040), (.126, .078), (.1275, .082), (.1245, .082), (.096, .044), (.03, .012)]
+    for x, y in ((-.27, -.20), (.27, .22)): lathe(plate, CH, (x, y, TT))
+    for x, y in ((-.07, -.34), (.09, .36)):
+        lathe([(.03, 0), (.055, .004), (.068, .011), (.066, .012), (.03, .006)], CH, (x, y, TT)); lathe(cup, CH, (x, y, TT + .007)); cyl('cof', .0335, .002, COF, (x, y, TT + .052))
+        bpy.ops.mesh.primitive_torus_add(major_radius=.014, minor_radius=.0035, location=(x + .046, y, TT + .038), rotation=(math.pi / 2, 0, 0)); bpy.ops.object.shade_smooth(); bpy.context.object.data.materials.append(CH)
+    lathe(bowl, INK, (.17, -.10, TT))
+    for x, y, z, r in ((.125, -.12, .052, .036), (.205, -.125, .054, .037), (.170, -.045, .053, .036), (.168, -.10, .104, .035)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=r, location=(x, y, TT + z), rotation=(random.random(), random.random(), 0)); o = bpy.context.object; o.scale = (1, 1, .88); bpy.ops.object.shade_smooth(); o.data.materials.append(PEEL)
+    cyl('stem', .0035, .006, LEAF, (.168, -.10, TT + .136), verts=12)
+    # knife on a folded napkin beside the near plate
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-.445, -.185, TT + .003)); o = bpy.context.object; o.scale = (.075, .20, .006); o.rotation_euler.z = math.radians(8); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); b = o.modifiers.new('b', 'BEVEL'); b.width = .0028; b.segments = 3; o.data.materials.append(LINEN)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-.445, -.185, TT + .0075)); o = bpy.context.object; o.scale = (.014, .19, .002); o.rotation_euler.z = math.radians(8); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); b = o.modifiers.new('b', 'BEVEL'); b.width = .0009; b.segments = 2; o.data.materials.append(M_ALU)
+    L.energy = 11; P.energy = 2.2; K.energy = 26; ko.location = (-1.7, -1.1, 1.75); aim(ko, (0, 0, LAMP_Z)); R.energy = 16; ro.location = (1.1, 1.2, 1.7); aim(ro, (0, 0, LAMP_Z)); F.energy = 6; fo.location = (.8, -1.9, 1.3); aim(fo, (0, 0, TT))
+    e.inputs[1].default_value = 7
+    cam.lens = 50; co.location = (.10, -1.50, .925); aim(co, (.01, 0, 1.085)); cam.dof.focus_distance = 1.50; cam.dof.aperture_fstop = 8
+    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXP', .6))
 
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = 'PNG'

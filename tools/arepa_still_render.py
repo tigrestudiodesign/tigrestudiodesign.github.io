@@ -122,6 +122,19 @@ def link(o, m):
     o.data.materials.clear(); o.data.materials.append(m); return o
 
 
+def paper(o, lift=0.):
+    """soft creases and a slight belly on the front: about 1 mm, only on the front face so the dimensions hold"""
+    from mathutils import noise as NZ
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=90 if lift else 60, use_grid_fill=True)
+    for v in bm.verts:
+        w = o.matrix_world @ v.co
+        if w.y < -.044:
+            e = max(0, 1 - (abs(w.x) / .075) ** 6) * max(0, min(1, w.z / .02)) * max(0, min(1, (.235 - w.z) / .03))
+            q = Vector((w.x * 9, w.z * 14 + w.x * 7, 3.1)); r1 = abs(NZ.noise(q)); r2 = abs(NZ.noise(q * 2.3 + Vector((4, 2, 0))))
+            d = e * (.0016 * math.exp(-((w.z - .07) / .07) ** 2) + .0014 * (.35 - r1) + .0006 * (.3 - r2)); v.co.y -= d + lift
+    bm.to_mesh(o.data); bm.free(); o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); o.data.set_sharp_from_angle(angle=math.radians(35))
+
+
 # ---------- bag: 15 x 9 x 26 cm, folded top (two folds) closed by the seal
 def bag(loc, rotz):
     BW, BD, BH = .15, .09, .26
@@ -129,7 +142,7 @@ def bag(loc, rotz):
     bpy.ops.mesh.primitive_cube_add(location=(0, 0, BH / 2)); body = bpy.context.object; body.scale = (BW / 2, BD / 2, BH / 2)
     bpy.ops.object.transform_apply(scale=True)
     bv = body.modifiers.new('b', 'BEVEL'); bv.width = .0025; bv.segments = 3
-    link(body, M_KRAFT); parts.append(body)
+    link(body, M_KRAFT); parts.append(body); paper(body)
     # gusset crease: a shallow vertical groove on each side
     for sx in (-1, 1):
         bpy.ops.mesh.primitive_cube_add(location=(sx * BW / 2, 0, BH * .5)); g = bpy.context.object; g.scale = (.0008, .002, BH * .49)
@@ -137,7 +150,7 @@ def bag(loc, rotz):
     # front print decal (UV = panel)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -BD / 2 - .0003, BH / 2), rotation=(math.radians(90), 0, 0))
     dec = bpy.context.object; dec.scale = (BW * .985, BH * .985, 1); bpy.ops.object.transform_apply(scale=True)
-    link(dec, M_KRAFT_INK); parts.append(dec)
+    link(dec, M_KRAFT_INK); parts.append(dec); paper(dec, .0004)
     # folded top: two flaps folded toward the front
     for i, (dz, th) in enumerate(((.0, .0035), (-.034, .0035))):
         bpy.ops.mesh.primitive_cube_add(location=(0, -BD / 2 - .003 - i * .0035, BH + dz - .017)); f = bpy.context.object
@@ -201,7 +214,7 @@ def setdress():
     bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0)); fl = bpy.context.object
     m, nt, b = newmat('plaster')
     n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 6; n.inputs['Detail'].default_value = 12
-    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = lin('#D6D0C6'); ramp.color_ramp.elements[1].color = lin('#E4DED4')
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = lin('#CFCBC6'); ramp.color_ramp.elements[1].color = lin('#DBD8D3')
     nt.links.new(n.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .92
     bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .08; nt.links.new(n.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     fl.data.materials.append(m)
@@ -209,7 +222,7 @@ def setdress():
     # stone slab
     bpy.ops.mesh.primitive_cube_add(location=(0, .02, .012)); s = bpy.context.object; s.scale = (.5, .22, .012)
     bv = s.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 3
-    m2, nt2, b2 = newmat('stone'); n2 = nt2.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 30; n2.inputs['Detail'].default_value = 14
+    m2, nt2, b2 = newmat('stone'); n2 = nt2.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 95; n2.inputs['Detail'].default_value = 14
     r2 = nt2.nodes.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].color = lin('#26221F'); r2.color_ramp.elements[1].color = lin('#3B3530')
     nt2.links.new(n2.outputs['Fac'], r2.inputs['Fac']); nt2.links.new(r2.outputs['Color'], b2.inputs['Base Color']); b2.inputs['Roughness'].default_value = .38
     s.data.materials.append(m2)
@@ -236,17 +249,16 @@ if SHOT == 'plancha':
     bv = g.modifiers.new('b', 'BEVEL'); bv.width = .003; bv.segments = 3; bpy.ops.object.shade_smooth(); link(g, iron)
     bpy.ops.mesh.primitive_torus_add(major_radius=.2, minor_radius=.006, major_segments=160, minor_segments=20, location=(-.03, .02, T + .013)); bpy.ops.object.shade_smooth(); link(bpy.context.object, iron)
     G = T + .012
-    arepa((-.11, .08, G), (0, 0, .3)); arepa((.02, .10, G), (0, 0, 2.1))
-    # the opened one: bottom half, molten queso, top half leaning on it
-    bot = arepa((-.04, -.04, G), (0, 0, .8)); bot.scale = (1, 1, .55)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=.052, depth=.007, location=(-.04, -.04, G + .0095)); q = bpy.context.object
-    d = q.modifiers.new('d', 'DISPLACE'); tx = bpy.data.textures.new('melt', 'CLOUDS'); tx.noise_scale = .015; d.texture = tx; d.strength = .005
-    sb = q.modifiers.new('s', 'SUBSURF'); sb.levels = 2; sb.render_levels = 2; q.modifiers.move(1, 0)
-    bpy.ops.object.shade_smooth(); link(q, plain('melted queso', '#F2DFA8', .35, sss=.5))
-    top = arepa((.03, -.06, G + .012), (math.radians(-14), math.radians(6), .5)); top.scale = (1, 1, .55)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import arepa_food as AF
+    st = float(os.environ.get('STEP', .00045)); r3 = math.radians
+    a = AF.arepa(11, step=st); a.location = (-.115, .075, G); a.rotation_euler = (0, 0, .3)
+    a = AF.arepa(31, step=st); a.location = (.022, .112, G); a.rotation_euler = (0, 0, 2.1)
+    a = AF.arepa(47, step=st); a.location = (-.075, -.055, G); a.rotation_euler = (0, 0, 1.1)
+    a = AF.arepa(23, torn=True, step=st); a.location = (.037, -.066, G + .004); a.rotation_euler = (r3(2), r3(5), r3(-58))
+    AF.crumbs(5, [(.05, -.105, .014, 20), (-.02, -.12, .02, 10)], G, AF.fmat('crumb', .8, .1))
     # board with queso fresco cubes and a bowl of masa
-    wood, ntw, bw = newmat('wood'); wv = ntw.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 2.5; wv.inputs['Distortion'].default_value = 14; wv.inputs['Detail'].default_value = 8
-    rw = ntw.nodes.new('ShaderNodeValToRGB'); rw.color_ramp.elements[0].color = lin('#6B4426'); rw.color_ramp.elements[1].color = lin('#9A6A40')
+    wood, ntw, bw = newmat('wood'); wv = ntw.nodes.new('ShaderNodeTexWave'); wv.bands_direction = 'X'; wv.inputs['Scale'].default_value = 9; wv.inputs['Distortion'].default_value = 5; wv.inputs['Detail Scale'].default_value = .8; wv.inputs['Detail'].default_value = 8
+    rw = ntw.nodes.new('ShaderNodeValToRGB'); rw.color_ramp.elements[0].color = lin('#80552F'); rw.color_ramp.elements[1].color = lin('#9A6A40')
     ntw.links.new(wv.outputs['Fac'], rw.inputs['Fac']); ntw.links.new(rw.outputs['Color'], bw.inputs['Base Color']); bw.inputs['Roughness'].default_value = .6
     bpy.ops.mesh.primitive_cube_add(location=(.25, .02, T + .009)); bd = bpy.context.object; bd.scale = (.09, .15, .009); bv = bd.modifiers.new('b', 'BEVEL'); bv.width = .003; bv.segments = 3; link(bd, wood)
     for k in range(9):
@@ -264,13 +276,19 @@ if SHOT == 'plancha':
 else:
     bag((-.07, .07, T), -14)
     cup((.115, -.005, T), 105)
-    arepa((-.005, -.095, T), (0, 0, .4), cut=False)
-    arepa((.035, -.115, T + .016), (math.radians(4), math.radians(-3), 1.2))
+    # Dec 2026: real arepas (tools/arepa_food.py): one whole, one torn open on its queso, leaning on it
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import arepa_food as AF
+    cl = M_CLAY if CLAY else None; st = float(os.environ.get('STEP', .00045))
+    a1 = AF.arepa(11, step=st, clay=cl); a1.location = (-.045, -.098, T); a1.rotation_euler = (0, 0, 2.0)
+    a2 = AF.arepa(23, torn=True, step=st, clay=cl); a2.location = (.030, -.128, T + .0115); a2.rotation_euler = (math.radians(3), math.radians(13), math.radians(-52))
+    if SHOT != 'hero0':
+        a3 = AF.arepa(31, step=st, clay=cl); a3.location = (.022, -.070, T); a3.rotation_euler = (0, 0, .6)
+        AF.crumbs(5, [(.055, -.165, .016, 34), (-.02, -.165, .02, 14), (.085, -.12, .014, 12)], T, cl or AF.fmat('crumb', .8, .1))
 
 # window light: big soft key from front-left, warm; cool fill; hard little rim for the kraft edge
-area('key', (-.75, -.55, .7), (0, 0, .1), 1.1, 40, '#FFF6EC', sy=.7)
+area('key', (-.85, -.30, .62), (0, 0, .08), .55, 34, '#FFF9F0', sy=.45)
 area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, 9, '#EEF2FF')
-area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFD2A0')
+area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFE8D0')
 area('top', (0, 0, 1.2), (0, 0, 0), 1.0, 6)
 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
@@ -281,7 +299,7 @@ elif SHOT == 'bag':
 elif SHOT == 'plancha':
     cam.lens = 42; co.location = (.17, -.56, .40); tgt = Vector((.06, .0, .03)); fs = 5.6
 elif SHOT == 'arepa':
-    cam.lens = 90; co.location = (.05, -.42, .2); tgt = Vector((.02, -.1, .03)); fs = 5
+    cam.lens = 85; co.location = (.12, -.45, .16); tgt = Vector((.004, -.1, .034)); fs = 8
 else:
     cam.lens = 100; co.location = (.2, -.5, .14); tgt = Vector((.11, 0, .08)); fs = 3.2
 co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
@@ -289,7 +307,7 @@ cam.dof.use_dof = True; cam.dof.focus_distance = (tgt - co.location).length; cam
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = W, H
-sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = -0.55
+sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('EXP', -.62))
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
 bpy.ops.render.render(write_still=True)
 print('DONE', OUT)
