@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.999
+Neighbour's sun.
+
+2
+00:00:02.029 --> 00:00:04.093
+A new building goes up to the south.
+
+3
+00:00:04.123 --> 00:00:06.929
+How many hours of sun does each window still have?
+
+4
+00:00:08.559 --> 00:00:09.815
+Six sliders.
+
+5
+00:00:09.845 --> 00:00:14.419
+The height of the new building, the gap, its width, the latitude, the season, and the floors.
+
+6
+00:00:15.499 --> 00:00:17.531
+The new building, as two corners.
+
+7
+00:00:24.099 --> 00:00:25.231
+There it is.
+
+8
+00:00:25.261 --> 00:00:26.858
+It stands to the south.
+
+9
+00:00:31.999 --> 00:00:33.496
+This is your building.
+
+10
+00:00:38.749 --> 00:00:39.956
+And the ground.
+
+11
+00:00:45.949 --> 00:00:47.397
+Number the windows.
+
+12
+00:00:51.099 --> 00:00:52.874
+One test point for each.
+
+13
+00:00:57.049 --> 00:00:59.130
+One moment every fifteen minutes.
+
+14
+00:00:59.160 --> 00:01:00.360
+The whole day.
+
+15
+00:01:00.990 --> 00:01:02.934
+The latitude and the season.
+
+16
+00:01:04.990 --> 00:01:08.421
+With those, three Expressions give us the direction of the sun.
+
+17
+00:01:10.490 --> 00:01:14.010
+Keep only the ones when the sun is up, and in front of the building.
+
+18
+00:01:16.440 --> 00:01:18.912
+Now ask every window, at every moment.
+
+19
+00:01:18.942 --> 00:01:20.372
+Can you see the sun?
+
+20
+00:01:20.402 --> 00:01:22.459
+The script counts all the answers.
+
+21
+00:01:23.539 --> 00:01:24.664
+The windows.
+
+22
+00:01:27.089 --> 00:01:29.909
+Turn the hours into a number, from zero to five.
+
+23
+00:01:30.539 --> 00:01:32.621
+Blue ones lose almost everything.
+
+24
+00:01:38.439 --> 00:01:40.309
+Orange ones keep the most.
+
+25
+00:01:46.789 --> 00:01:48.250
+Last step, the colour.
+
+26
+00:01:48.280 --> 00:01:51.773
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+27
+00:01:51.803 --> 00:01:55.509
+Hide the preview of everything else, so you only see the finished piece.
+
+28
+00:02:00.539 --> 00:02:03.090
+Make the new building higher, and bring it closer.
+
+29
+00:02:03.720 --> 00:02:05.577
+Now winter, and then summer.
+
+30
+00:02:06.207 --> 00:02:09.238
+Every fifteen minutes, ask each window one question.
+
+31
+00:02:09.268 --> 00:02:10.698
+Can you see the sun?
+
+32
+00:02:10.728 --> 00:02:14.583
+And don't only test noon, because the morning and the evening count too.
+
+33
+00:02:14.613 --> 00:02:18.118
+It's a study, so for a real project, check your local rules.
+
+34
+00:02:18.148 --> 00:02:20.994
+The finished definition is on the Tigre archive.

@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.251
+Sky from a window.
+
+2
+00:00:02.281 --> 00:00:07.806
+Every window gets a colour, and it tells you how much sky it can see over the buildings across the street.
+
+3
+00:00:09.436 --> 00:00:10.761
+Five sliders.
+
+4
+00:00:10.791 --> 00:00:14.405
+The street, the left block, the middle block, the right block, and the floors.
+
+5
+00:00:15.485 --> 00:00:17.371
+Three blocks across the street.
+
+6
+00:00:17.401 --> 00:00:19.684
+We only need two corners for each one.
+
+7
+00:00:21.785 --> 00:00:22.935
+Here they are.
+
+8
+00:00:30.835 --> 00:00:32.692
+The one in the middle is orange.
+
+9
+00:00:34.835 --> 00:00:36.332
+This is your building.
+
+10
+00:00:41.585 --> 00:00:42.772
+And the street.
+
+11
+00:00:52.235 --> 00:00:54.773
+Number the windows, by column and by floor.
+
+12
+00:00:57.385 --> 00:01:00.883
+One test point for each window, just in front of the glass.
+
+13
+00:01:03.335 --> 00:01:04.607
+Now the rays.
+
+14
+00:01:04.637 --> 00:01:05.753
+Eight heights.
+
+15
+00:01:08.385 --> 00:01:11.107
+And eighteen directions, over half a circle.
+
+16
+00:01:12.385 --> 00:01:15.535
+That's a hundred and forty-four rays, for half of the sky.
+
+17
+00:01:18.435 --> 00:01:20.395
+A small script tests them all.
+
+18
+00:01:20.425 --> 00:01:22.758
+If a ray hits a block, it doesn't count.
+
+19
+00:01:22.788 --> 00:01:24.907
+If it reaches the sky, it does.
+
+20
+00:01:25.987 --> 00:01:27.543
+Here are the windows.
+
+21
+00:01:29.537 --> 00:01:33.624
+Take the share of free rays and turn it into a number, from zero to five.
+
+22
+00:01:34.254 --> 00:01:35.562
+Zero is blue.
+
+23
+00:01:35.592 --> 00:01:37.324
+It almost sees no sky.
+
+24
+00:01:42.154 --> 00:01:43.744
+And five is orange.
+
+25
+00:01:43.773 --> 00:01:45.192
+It sees the most.
+
+26
+00:01:50.504 --> 00:01:55.586
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+27
+00:02:07.554 --> 00:02:10.470
+Raise the block in the middle, and look at the lower windows.
+
+28
+00:02:11.100 --> 00:02:13.387
+Now a narrow street, and then a wide one.
+
+29
+00:02:14.017 --> 00:02:17.180
+Send the rays out, and count the ones that reach the sky.
+
+30
+00:02:17.210 --> 00:02:20.968
+Only use the upper half, because the ones that go down never see it.
+
+31
+00:02:20.998 --> 00:02:23.844
+The finished definition is on the Tigre archive.
