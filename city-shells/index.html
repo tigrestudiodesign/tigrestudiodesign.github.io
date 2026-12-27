@@ -209,7 +209,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 /* how the lamp works */
 .howl{margin-top:24px}
-.howl-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:10px}
+.howl-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:10px}
 .howl-svg{width:100%;height:auto;display:block}
 .hw-l{transform:translateY(calc(var(--d) * -14px));transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d) * 80ms)}
 .howl.in .hw-l{transform:none}
@@ -226,6 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:900px){.howl-g{grid-template-columns:1fr}}.howl-sc{min-width:0}@media(max-width:700px){.howl-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}.howl-sc>svg{min-width:620px}}
 @media(prefers-reduced-motion:reduce){.hw-glow,.hw-shade,.hw-beam{animation:none}.hw-l{transition:none}}
 
+.howl .lfold .howl-sc{max-width:720px}.hx{margin:0;min-width:0}.hx-i{position:relative;border:1px solid var(--line);background:#0b0b0c}.hx-i img{display:block;width:100%;height:auto}.hx-n{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font:700 10.5px JB;letter-spacing:.1em;color:#F4F1E9;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}.hx-n b{display:inline-block;background:#FF5A1F;color:#0B0B0C;padding:3px 6px;border-radius:2px;font-weight:700}.hx figcaption{font:400 10.5px/1.5 JB;letter-spacing:.08em;color:var(--mut);margin-top:8px}.hx figcaption b{color:var(--hot)}.hx-key{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px;line-height:1.4}.hx-key b{display:inline-block;min-width:44px;font:700 11px JB;color:var(--hot);letter-spacing:.08em}@media(max-width:600px){.hx-n{font-size:0;gap:0}.hx-n b{padding:2px 4px;font-size:9px}.hx-key{grid-template-columns:1fr}}
 /* lamp close-ups */
 .lx-close{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070708}
 .lx-tabs{position:absolute;right:12px;top:12px;display:flex;gap:4px;z-index:2}
@@ -469,6 +470,14 @@ nav .wrap{flex-wrap:nowrap}
   <div class="lgal" id="lgal"><span class="tag">12 LAMPS · CLOSE-UPS · CLICK ONE</span><div class="lgal-g" id="lgalG"></div></div>
   <div class="howl box" id="howl"><span class="tag">HOW THE LAMP WORKS · EXPLODED</span>
    <div class="howl-g">
+   <figure class="hx" data-tl-off data-td-off><div class="hx-i"><img src="img/lamp_exploded_milan.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Exploded view of the Milan city lamp on one vertical axis, rendered from the lamp model: ceiling canopy, cord, aluminium cap, the frosted shade with Milan's orange street ribs printed on its underside, the aluminium collar ring under the crown, and the LED disc at the bottom."><span class="hx-n" style="left:60.4%;top:14.6%"><b>05</b>CANOPY</span><span class="hx-n" style="left:52.3%;top:26.5%"><b>04</b>CORD</span><span class="hx-n" style="left:56.4%;top:38.9%"><b>03</b>CAP</span><span class="hx-n" style="left:5%;top:43%"><b>01+02</b>SHADE + RIBS</span><span class="hx-n" style="left:58.1%;top:72.7%"><b>03</b>COLLAR</span><span class="hx-n" style="left:56.9%;top:85.0%"><b>06</b>LED</span></div><figcaption><b>FIG 5.3</b> EXPLODED ON ONE AXIS · same lamp model as the hero, Blender Cycles; rib run-out at the shade edge eased for this close view · screws, gland and thermal pad not modelled · design concept, nothing built</figcaption><ol class="hx-key"><li><b>05</b>Canopy · spun aluminium, two screws to the ceiling box</li><li><b>04</b>Cord · bought, strain-relief gland at each end</li><li><b>03</b>Cap over the crown, collar under it: they clamp the shade, no glue</li><li><b>01+02</b>Shade + street ribs · one SLA print, ribs masked and sprayed</li><li><b>06</b>LED disc Ø48 · screwed to the collar, under the crown</li></ol></figure>
+   <ol class="howl-steps">
+    <li><b>01 · LIGHT</b><span>The LED sits under the crown, where the shell is highest, so the light has room to spread.</span></li>
+    <li><b>02 · GLOW</b><span>The 2 mm shade diffuses it evenly: the same thinness that makes the roof light makes the lamp glow.</span></li>
+    <li><b>03 · READ THE CITY</b><span>The ribs block a little light. From across the room the city reads as lines through the glow; from below you see the ribs lit.</span></li>
+   </ol>
+   </div>
+   <details class="lfold"><summary>EARLIER SCHEMATIC <span>· the side-view diagram this render replaced · light paths</span></summary><div class="lfold-b">
    <div class="howl-sc"><svg viewBox="0 0 900 520" class="howl-svg" role="img" aria-label="Exploded side view of the city lamp: ceiling canopy and cord, aluminium cap, LED disc, the 2 mm frosted shade, and the 12 mm city ribs printed on its underside. Light spreads down and out through the shade.">
     <defs><linearGradient id="hwbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC58A" stop-opacity="0"/></linearGradient>
     <radialGradient id="hwled" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#FFC58A" stop-opacity="0"/></radialGradient></defs>
@@ -488,12 +497,7 @@ nav .wrap{flex-wrap:nowrap}
      <text x="450" y="505" text-anchor="middle" class="sm">LIGHT SPREADS DOWN AND OUT THROUGH THE SHADE</text>
     </g>
    </svg></div>
-   <ol class="howl-steps">
-    <li><b>01 · LIGHT</b><span>The LED sits under the crown, where the shell is highest, so the light has room to spread.</span></li>
-    <li><b>02 · GLOW</b><span>The 2 mm shade diffuses it evenly: the same thinness that makes the roof light makes the lamp glow.</span></li>
-    <li><b>03 · READ THE CITY</b><span>The ribs block a little light. From across the room the city reads as lines through the glow; from below you see the ribs lit.</span></li>
-   </ol>
-   </div>
+   </div></details>
   </div>
 
   <div class="box lcm" id="lampcmf"><span class="tag">LAMP CMF + HOW IT IS MADE · DESIGN TARGETS</span>

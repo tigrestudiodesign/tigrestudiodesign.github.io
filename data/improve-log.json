@@ -4203,5 +4203,15 @@
    "lattice-textiles/img/r06_v2_oxide.webp",
    "tools/lattice_estructura_light.py"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "CITY SHELLS",
+  "change": "HOW THE LAMP WORKS: the Milan lamp exploded on one axis, rendered in Blender Cycles from the hero's lamp model (canopy, cord, cap, shade with its street ribs, collar, LED disc), with part numbers that match the CMF and make tables; the earlier side-view schematic kept in a fold-out.",
+  "files": [
+   "city-shells/index.html",
+   "city-shells/img/lamp_exploded_milan.webp",
+   "tools/cityshells_lamp_exploded.py"
+  ]
  }
 ]
