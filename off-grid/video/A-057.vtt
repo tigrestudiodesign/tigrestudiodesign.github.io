@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.173
+A branching loop.
+
+2
+00:00:02.203 --> 00:00:03.768
+There's only one rule.
+
+3
+00:00:03.798 --> 00:00:06.635
+Draw a line, turn, make it shorter, and draw again.
+
+4
+00:00:06.665 --> 00:00:09.061
+Repeat it a few times, and you have a tree.
+
+5
+00:00:10.691 --> 00:00:11.947
+Six sliders.
+
+6
+00:00:11.977 --> 00:00:18.320
+The rounds, how many branches at each split, the angle, how much it shrinks, the length of the first line, and the turn.
+
+7
+00:00:19.400 --> 00:00:22.200
+A round plate, so the tree has somewhere to stand.
+
+8
+00:00:25.000 --> 00:00:26.784
+This number is the rounds.
+
+9
+00:00:26.814 --> 00:00:29.236
+It says how many times the rule repeats.
+
+10
+00:00:30.316 --> 00:00:31.842
+And this is the loop.
+
+11
+00:00:31.872 --> 00:00:34.524
+The end of one round is the start of the next one.
+
+12
+00:00:34.554 --> 00:00:37.368
+Each line splits, turns, and gets a bit shorter.
+
+13
+00:00:37.398 --> 00:00:39.071
+A script runs it here.
+
+14
+00:00:39.101 --> 00:00:42.502
+If you like components better, Anemone can do the same.
+
+15
+00:00:43.582 --> 00:00:46.238
+The script also counts the rounds that are left.
+
+16
+00:00:46.268 --> 00:00:48.137
+If there are none, it's a tip.
+
+17
+00:00:48.167 --> 00:00:49.884
+Dispatch takes them out.
+
+18
+00:00:50.964 --> 00:00:53.141
+Every line has a start and an end.
+
+19
+00:00:53.771 --> 00:00:57.109
+Pipe Variable makes it thicker at the start and thinner at the end.
+
+20
+00:00:57.139 --> 00:00:58.912
+That's why it looks like it grew.
+
+21
+00:00:59.992 --> 00:01:01.909
+A small ball on every tip.
+
+22
+00:01:03.542 --> 00:01:05.739
+Then we split the branches by round.
+
+23
+00:01:05.769 --> 00:01:08.189
+Wood near the ground, and orange at the top.
+
+24
+00:01:11.892 --> 00:01:16.973
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+25
+00:01:19.042 --> 00:01:20.659
+Start with four rounds.
+
+26
+00:01:20.689 --> 00:01:22.507
+Then add them one by one.
+
+27
+00:01:23.137 --> 00:01:25.236
+Now change the angle, and the turn.
+
+28
+00:01:25.866 --> 00:01:28.459
+The end of one round is the start of the next.
+
+29
+00:01:28.489 --> 00:01:31.418
+Be careful with the numbers, because lines multiply.
+
+30
+00:01:31.448 --> 00:01:34.544
+Three splits and seven rounds is more than a thousand.
+
+31
+00:01:34.574 --> 00:01:37.420
+The finished definition is on the Tigre archive.

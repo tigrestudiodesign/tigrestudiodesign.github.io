@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.065
+An air cushion.
+
+2
+00:00:02.095 --> 00:00:04.526
+Two sheets, closed at the edge and pumped up.
+
+3
+00:00:04.556 --> 00:00:07.851
+The sides pull in on their own, and that's what makes it look real.
+
+4
+00:00:09.481 --> 00:00:10.806
+Five sliders.
+
+5
+00:00:10.836 --> 00:00:14.301
+The width, the depth, the pressure, the number of cushions, and the pinch.
+
+6
+00:00:15.381 --> 00:00:17.380
+One sheet is a grid of points.
+
+7
+00:00:17.410 --> 00:00:21.918
+This time U and V go from minus one to one, so zero is right in the middle.
+
+8
+00:00:22.548 --> 00:00:24.746
+And each cushion gets its own place.
+
+9
+00:00:30.898 --> 00:00:32.096
+Now the air.
+
+10
+00:00:32.126 --> 00:00:34.908
+The height is zero at the edge and biggest in the middle.
+
+11
+00:00:34.938 --> 00:00:38.875
+The last part of the formula adds small wrinkles, only near the edge.
+
+12
+00:00:39.955 --> 00:00:41.811
+Real cloth doesn't stretch.
+
+13
+00:00:41.841 --> 00:00:44.446
+When the middle goes up, the sides have to come in.
+
+14
+00:00:44.476 --> 00:00:48.697
+So we pull the middle of each side towards the centre, and more pressure pulls more.
+
+15
+00:00:49.777 --> 00:00:53.430
+Put the points together, and Surface From Points makes the top sheet.
+
+16
+00:00:54.827 --> 00:00:57.411
+The bottom sheet is the same one, going down.
+
+17
+00:00:57.441 --> 00:01:00.020
+In Kangaroo, you'd let the pressure do this for you.
+
+18
+00:01:01.100 --> 00:01:04.943
+Both sheets share the same edge, so Brep Join sews them together.
+
+19
+00:01:04.973 --> 00:01:06.384
+Now it's closed.
+
+20
+00:01:07.014 --> 00:01:09.397
+Every other cushion gets the second colour.
+
+21
+00:01:11.464 --> 00:01:15.352
+For the piping, take the edges of the sheet and join them into one curve.
+
+22
+00:01:15.982 --> 00:01:17.926
+And a thin pipe along the seam.
+
+23
+00:01:17.956 --> 00:01:19.119
+It looks sewn.
+
+24
+00:01:20.199 --> 00:01:21.660
+Last step, the colour.
+
+25
+00:01:21.690 --> 00:01:25.183
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+26
+00:01:25.213 --> 00:01:28.920
+Hide the preview of everything else, so you only see the finished piece.
+
+27
+00:01:29.550 --> 00:01:32.207
+Raise the pressure, and watch the sides pull in.
+
+28
+00:01:32.837 --> 00:01:35.119
+Now no pinch at all, and then a lot.
+
+29
+00:01:35.749 --> 00:01:37.744
+Air pushes the same everywhere.
+
+30
+00:01:37.774 --> 00:01:39.829
+The cut of the cloth makes the shape.
+
+31
+00:01:39.859 --> 00:01:41.657
+So don't fix the whole edge.
+
+32
+00:01:41.687 --> 00:01:43.660
+If it can't move, it can't pinch.
+
+33
+00:01:43.690 --> 00:01:46.536
+The finished definition is on the Tigre archive.

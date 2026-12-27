@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.135
+Hang a chain and it finds its own curve.
+
+2
+00:00:03.165 --> 00:00:05.320
+Turn it upside down, and it stands.
+
+3
+00:00:05.350 --> 00:00:08.380
+Architects have used this idea for a very long time.
+
+4
+00:00:08.410 --> 00:00:09.885
+We'll do it with a net.
+
+5
+00:00:11.515 --> 00:00:12.840
+Five sliders.
+
+6
+00:00:12.870 --> 00:00:17.700
+The side, the load, how many points are fixed, the slack in the net, and the size of the ribs.
+
+7
+00:00:18.780 --> 00:00:20.848
+This script is the simulation.
+
+8
+00:00:20.878 --> 00:00:25.096
+Every edge of the net is a small spring, and every knot carries a load.
+
+9
+00:00:25.126 --> 00:00:28.820
+It takes two hundred and sixty small steps, until it calms down.
+
+10
+00:00:28.850 --> 00:00:31.303
+In Kangaroo, the Bouncy Solver does this.
+
+11
+00:00:31.333 --> 00:00:34.980
+We push the load upwards, so the shell comes out already standing.
+
+12
+00:00:36.060 --> 00:00:38.797
+The script gives us the knots, from zero to one.
+
+13
+00:00:38.827 --> 00:00:40.838
+We scale them to the real size.
+
+14
+00:00:42.810 --> 00:00:45.424
+The script also says which knots are fixed.
+
+15
+00:00:45.454 --> 00:00:47.530
+Cull Pattern keeps only those.
+
+16
+00:00:48.160 --> 00:00:49.770
+Each one gets a foot.
+
+17
+00:00:49.800 --> 00:00:52.893
+We turn one profile, and copy it to every fixed knot.
+
+18
+00:00:58.810 --> 00:01:00.914
+Every edge has a start and an end.
+
+19
+00:01:00.944 --> 00:01:04.037
+List Item finds both knots, and Line joins them.
+
+20
+00:01:05.117 --> 00:01:06.721
+A pipe on every edge.
+
+21
+00:01:06.751 --> 00:01:08.401
+Now you can see the ribs.
+
+22
+00:01:09.031 --> 00:01:11.326
+Then some panels, like on a chess board.
+
+23
+00:01:11.356 --> 00:01:14.043
+Row plus column, and we keep the even ones.
+
+24
+00:01:14.673 --> 00:01:17.367
+List Item takes the four corners of each square.
+
+25
+00:01:22.573 --> 00:01:25.223
+We need the direction straight out, for the thickness.
+
+26
+00:01:31.623 --> 00:01:34.803
+Make them a bit smaller, give them a thickness, and close them.
+
+27
+00:01:34.833 --> 00:01:37.483
+That's the same recipe as the diamond skin.
+
+28
+00:01:46.573 --> 00:01:51.654
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+29
+00:01:52.284 --> 00:01:54.405
+Four fixed points, and then twelve.
+
+30
+00:01:54.435 --> 00:01:56.265
+Look how much lower it stands.
+
+31
+00:01:56.895 --> 00:01:59.143
+Now a loose net, and a heavy load.
+
+32
+00:01:59.773 --> 00:02:01.567
+Hang it, freeze it, flip it.
+
+33
+00:02:01.597 --> 00:02:04.600
+The net only pulled, so now the shell only pushes.
+
+34
+00:02:04.630 --> 00:02:07.346
+And if your load already points up, skip the flip.
+
+35
+00:02:07.376 --> 00:02:10.222
+The finished definition is on the Tigre archive.

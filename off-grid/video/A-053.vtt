@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.201
+Points from a table.
+
+2
+00:00:02.231 --> 00:00:05.323
+You have rows of numbers in a file, and you want to see them.
+
+3
+00:00:05.353 --> 00:00:09.434
+Here every row becomes a pin, and the orange ones are above the line.
+
+4
+00:00:11.064 --> 00:00:12.388
+Five sliders.
+
+5
+00:00:12.418 --> 00:00:17.476
+The number of rows, the side of the board, the scale for the heights, the line, and which file we read.
+
+6
+00:00:18.556 --> 00:00:21.819
+This script makes a table for us, two numbers in each row.
+
+7
+00:00:21.849 --> 00:00:24.329
+For your own data, use Read File here.
+
+8
+00:00:25.409 --> 00:00:27.521
+The first two columns give the place.
+
+9
+00:00:27.551 --> 00:00:29.929
+But random points sit too close together.
+
+10
+00:00:29.959 --> 00:00:31.885
+So we make a Voronoi around them.
+
+11
+00:00:32.515 --> 00:00:34.878
+And we move each point to the middle of its cell.
+
+12
+00:00:34.908 --> 00:00:37.183
+We do it twice, and now they have room.
+
+13
+00:00:38.465 --> 00:00:41.020
+The third column is the value we want to show.
+
+14
+00:00:41.050 --> 00:00:42.869
+It goes from zero to one.
+
+15
+00:00:43.499 --> 00:00:45.548
+And these are the feet of the pins.
+
+16
+00:00:49.549 --> 00:00:51.993
+The value, times the scale, gives the height.
+
+17
+00:00:52.623 --> 00:00:55.672
+Move the point up, draw a Line and give it a thin pipe.
+
+18
+00:00:58.223 --> 00:00:59.696
+A base for the pins.
+
+19
+00:01:05.423 --> 00:01:08.558
+A ball on every pin, so you can see it from far away.
+
+20
+00:01:09.188 --> 00:01:11.891
+Larger Than compares each value with the line.
+
+21
+00:01:11.921 --> 00:01:14.659
+Dispatch sends the high ones to the orange group.
+
+22
+00:01:15.739 --> 00:01:17.892
+To finish, give each part its colour.
+
+23
+00:01:17.922 --> 00:01:20.391
+That's a Colour Swatch and a Custom Preview.
+
+24
+00:01:20.421 --> 00:01:22.541
+Then turn off all the other previews.
+
+25
+00:01:23.171 --> 00:01:24.578
+Slide the line up.
+
+26
+00:01:24.608 --> 00:01:26.412
+Count how many stay orange.
+
+27
+00:01:27.042 --> 00:01:28.716
+Now make the heights bigger.
+
+28
+00:01:29.345 --> 00:01:31.724
+Any table with numbers can become a model.
+
+29
+00:01:31.754 --> 00:01:34.677
+If nothing shows up, your numbers may still be text.
+
+30
+00:01:34.707 --> 00:01:36.187
+Convert them first.
+
+31
+00:01:36.217 --> 00:01:39.063
+The finished definition is on the Tigre archive.
