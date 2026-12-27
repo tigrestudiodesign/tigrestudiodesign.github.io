@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.144
+A turning bridge.
+
+2
+00:00:02.174 --> 00:00:06.219
+Square frames rotate a little at every step, but the floor stays flat.
+
+3
+00:00:06.249 --> 00:00:09.897
+It looks complicated, and it's one of the easiest ones to build.
+
+4
+00:00:11.527 --> 00:00:12.851
+Five sliders.
+
+5
+00:00:12.881 --> 00:00:18.324
+The length, the size of the frame, the number of frames, the total twist, and how thick each frame is.
+
+6
+00:00:19.404 --> 00:00:22.573
+The middle of the tunnel is four metres up, plus half a frame.
+
+7
+00:00:23.203 --> 00:00:24.995
+Series counts the frames.
+
+8
+00:00:25.025 --> 00:00:29.146
+Then we give each one a number from zero to one, and a place along the bridge.
+
+9
+00:00:30.226 --> 00:00:32.584
+A square is just four points on a circle.
+
+10
+00:00:32.614 --> 00:00:35.395
+So we need the distance from the centre to the corner.
+
+11
+00:00:35.425 --> 00:00:38.474
+One for the outside, and a smaller one for the inside.
+
+12
+00:00:39.554 --> 00:00:40.878
+Here's the turn.
+
+13
+00:00:40.908 --> 00:00:45.356
+Each frame starts at forty-five degrees, and adds a bit of the total twist.
+
+14
+00:00:45.386 --> 00:00:47.283
+The first frame adds nothing.
+
+15
+00:00:47.313 --> 00:00:49.209
+The last one adds all of it.
+
+16
+00:00:49.839 --> 00:00:54.229
+Cosine and sine place the four corners, and PolyLine closes the square.
+
+17
+00:00:55.439 --> 00:00:59.465
+The inside square uses the same angles, so they always turn together.
+
+18
+00:01:01.039 --> 00:01:03.482
+Merge keeps each pair in its own branch.
+
+19
+00:01:04.562 --> 00:01:07.983
+Boundary Surfaces reads two squares as one frame with a hole.
+
+20
+00:01:08.613 --> 00:01:09.864
+Extrude it.
+
+21
+00:01:09.894 --> 00:01:11.731
+All the frames, in one go.
+
+22
+00:01:12.613 --> 00:01:14.711
+Every seventh frame goes orange.
+
+23
+00:01:17.063 --> 00:01:18.827
+Now we join the corners.
+
+24
+00:01:18.857 --> 00:01:23.215
+Same angle formula, but this time each corner runs along the whole bridge.
+
+25
+00:01:23.845 --> 00:01:26.892
+Interpolate draws one smooth line for each corner.
+
+26
+00:01:31.745 --> 00:01:32.806
+And a pipe.
+
+27
+00:01:32.836 --> 00:01:35.124
+These four tubes hold the frames together.
+
+28
+00:01:36.204 --> 00:01:38.135
+The deck is one flat box.
+
+29
+00:01:38.165 --> 00:01:43.612
+It sits low, and it's narrow enough to pass through every frame, even the ones that stand on a corner.
+
+30
+00:01:44.804 --> 00:01:46.744
+Two landings, one at each end.
+
+31
+00:01:54.304 --> 00:01:59.386
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+32
+00:02:03.104 --> 00:02:05.293
+Ninety degrees already looks finished.
+
+33
+00:02:05.323 --> 00:02:07.630
+Do you really need three hundred and sixty?
+
+34
+00:02:08.260 --> 00:02:10.486
+Now try fewer frames, and then more.
+
+35
+00:02:11.116 --> 00:02:14.535
+Turn each frame a bit more than the last, and keep the floor straight.
+
+36
+00:02:14.565 --> 00:02:16.658
+Just be careful with a tight twist.
+
+37
+00:02:16.688 --> 00:02:19.569
+The frames will cut into the space where people walk.
+
+38
+00:02:19.599 --> 00:02:22.445
+The finished definition is on the Tigre archive.

@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.251
+An attractor field.
+
+2
+00:00:02.281 --> 00:00:06.447
+Four hundred posts, and each one measures how far it is from two points.
+
+3
+00:00:06.477 --> 00:00:09.130
+The closer it is, the taller and thinner it gets.
+
+4
+00:00:10.760 --> 00:00:12.016
+Six sliders.
+
+5
+00:00:12.046 --> 00:00:16.834
+The posts each way, the spacing, the height, the reach, and the position of the point that moves.
+
+6
+00:00:17.914 --> 00:00:20.552
+Posts times posts, and one number for each.
+
+7
+00:00:21.464 --> 00:00:22.744
+Row and column.
+
+8
+00:00:25.464 --> 00:00:27.994
+Then a U and a V between zero and one.
+
+9
+00:00:29.464 --> 00:00:32.773
+Multiply by the spacing, and every post has a place.
+
+10
+00:00:35.414 --> 00:00:37.452
+The attractor is only a point.
+
+11
+00:00:37.482 --> 00:00:39.531
+This one moves with the sliders.
+
+12
+00:00:40.161 --> 00:00:42.207
+The second one stays where it is.
+
+13
+00:00:42.237 --> 00:00:44.634
+Right-click the Point and set it by hand.
+
+14
+00:00:45.714 --> 00:00:48.686
+Distance measures from every post to each attractor.
+
+15
+00:00:48.716 --> 00:00:50.209
+Two lists of numbers.
+
+16
+00:00:50.864 --> 00:00:52.830
+Minimum keeps the shorter one.
+
+17
+00:00:52.860 --> 00:00:55.943
+So each post only listens to the point that's closest.
+
+18
+00:00:57.023 --> 00:00:59.204
+A raw distance isn't very useful.
+
+19
+00:00:59.234 --> 00:01:01.211
+This curve turns it into a pull.
+
+20
+00:01:01.241 --> 00:01:04.163
+One when you're close, and zero when you're past the reach.
+
+21
+00:01:04.793 --> 00:01:08.611
+The height is a small minimum, plus the height slider times the pull.
+
+22
+00:01:09.241 --> 00:01:11.210
+And the radius does the opposite.
+
+23
+00:01:11.240 --> 00:01:12.918
+More pull, thinner post.
+
+24
+00:01:13.998 --> 00:01:17.788
+One Cylinder on each point, with its own height and its own radius.
+
+25
+00:01:18.418 --> 00:01:22.324
+We split them into three groups by their pull, so the colour shows it too.
+
+26
+00:01:24.018 --> 00:01:25.859
+And a base to hold everything.
+
+27
+00:01:31.218 --> 00:01:36.299
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+28
+00:01:38.368 --> 00:01:40.904
+Move the point across, and the hill follows it.
+
+29
+00:01:41.534 --> 00:01:43.868
+Now shorten the reach, then make it long.
+
+30
+00:01:44.498 --> 00:01:46.267
+Distance in, size out.
+
+31
+00:01:46.297 --> 00:01:48.233
+Every attractor works like that.
+
+32
+00:01:48.263 --> 00:01:50.354
+Just don't skip the step in the middle.
+
+33
+00:01:50.384 --> 00:01:52.969
+Raw distances give you heights you can't use.
+
+34
+00:01:52.999 --> 00:01:55.846
+The finished definition is on the Tigre archive.

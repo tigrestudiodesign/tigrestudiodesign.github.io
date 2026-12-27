@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.313
+Blocks on a surface.
+
+2
+00:00:02.343 --> 00:00:05.475
+You design one small block, and the surface repeats it.
+
+3
+00:00:05.505 --> 00:00:08.026
+Each copy stretches to fit its own patch.
+
+4
+00:00:09.656 --> 00:00:10.980
+Five sliders.
+
+5
+00:00:11.010 --> 00:00:16.430
+The side of the sheet, how much it bends, the number of patches, the block height, and the opening in the middle.
+
+6
+00:00:17.510 --> 00:00:19.930
+Patches times patches gives the total.
+
+7
+00:00:19.960 --> 00:00:21.460
+Series numbers them.
+
+8
+00:00:22.090 --> 00:00:24.931
+Then the row and the column, the same way as always.
+
+9
+00:00:24.961 --> 00:00:27.445
+Divide and round down, and keep what's left.
+
+10
+00:00:28.525 --> 00:00:30.358
+Each patch has four corners.
+
+11
+00:00:30.388 --> 00:00:35.093
+So we add zero or one to the row and the column, and divide by the number of patches.
+
+12
+00:00:35.723 --> 00:00:38.251
+The surface is a flat sheet with soft hills.
+
+13
+00:00:38.281 --> 00:00:40.549
+Two waves, one in each direction.
+
+14
+00:00:40.579 --> 00:00:42.941
+Now we have four points for every patch.
+
+15
+00:00:44.021 --> 00:00:46.386
+Average gives us the middle of each patch.
+
+16
+00:00:47.016 --> 00:00:49.648
+The two diagonals tell us which way is out.
+
+17
+00:00:49.678 --> 00:00:51.853
+Cross Product turns them into the normal.
+
+18
+00:00:56.066 --> 00:00:58.203
+Multiply that by the block height.
+
+19
+00:00:58.233 --> 00:01:00.932
+This arrow is the height of the box for each patch.
+
+20
+00:01:02.012 --> 00:01:03.246
+Now the block.
+
+21
+00:01:03.276 --> 00:01:06.633
+The shoulder is a size somewhere between the edge and the opening.
+
+22
+00:01:07.263 --> 00:01:10.819
+We use five outlines, and each one is the same patch, scaled.
+
+23
+00:01:10.848 --> 00:01:12.573
+The first one is the base.
+
+24
+00:01:13.203 --> 00:01:16.495
+The second one is the same size, but a third of the way up.
+
+25
+00:01:18.703 --> 00:01:21.387
+The third one is the shoulder, at the full height.
+
+26
+00:01:24.203 --> 00:01:27.148
+The fourth one is the hole, also at the full height.
+
+27
+00:01:29.703 --> 00:01:32.775
+And the last one is the hole again, back down at the base.
+
+28
+00:01:33.855 --> 00:01:36.393
+Close all five outlines with PolyLine.
+
+29
+00:01:40.155 --> 00:01:44.222
+Merge puts them in order, from the outside, over the top, and down through the hole.
+
+30
+00:01:44.852 --> 00:01:46.551
+Loft follows that order.
+
+31
+00:01:46.581 --> 00:01:49.870
+A second Loft joins the last outline back to the first.
+
+32
+00:01:50.500 --> 00:01:53.117
+Join them, and you have a hundred solid blocks.
+
+33
+00:01:54.500 --> 00:01:56.149
+Some of them go orange.
+
+34
+00:02:00.450 --> 00:02:02.603
+To finish, give each part its colour.
+
+35
+00:02:02.633 --> 00:02:05.102
+That's a Colour Swatch and a Custom Preview.
+
+36
+00:02:05.132 --> 00:02:07.252
+Then turn off all the other previews.
+
+37
+00:02:07.882 --> 00:02:10.677
+No bend, and you can see the plain grid of blocks.
+
+38
+00:02:10.707 --> 00:02:11.905
+Then bend it.
+
+39
+00:02:12.535 --> 00:02:14.586
+Open the holes, then close them.
+
+40
+00:02:15.216 --> 00:02:18.083
+Design one block, and let the surface repeat it.
+
+41
+00:02:18.113 --> 00:02:23.135
+If your patches have very different sizes, the blocks will stretch, so try to keep them even.
+
+42
+00:02:23.165 --> 00:02:26.011
+The finished definition is on the Tigre archive.

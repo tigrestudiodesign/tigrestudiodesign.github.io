@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.174
+A coil footbridge.
+
+2
+00:00:02.204 --> 00:00:06.423
+Two tubes wind around a straight deck, and the coil gets bigger in the middle.
+
+3
+00:00:06.453 --> 00:00:08.577
+All you need is sine and cosine.
+
+4
+00:00:10.207 --> 00:00:11.531
+Five sliders.
+
+5
+00:00:11.561 --> 00:00:17.192
+The length, the big radius in the middle, the small radius at the ends, the number of turns, and the tube.
+
+6
+00:00:18.272 --> 00:00:21.653
+We need twenty points for every turn, so the coil looks round.
+
+7
+00:00:21.683 --> 00:00:25.308
+Multiply that by the turns, and Range gives us all the steps.
+
+8
+00:00:26.388 --> 00:00:28.530
+The radius changes along the way.
+
+9
+00:00:28.560 --> 00:00:31.122
+It's small at both ends and big in the middle.
+
+10
+00:00:31.152 --> 00:00:32.873
+One cosine does that.
+
+11
+00:00:33.503 --> 00:00:36.558
+The centre of the coil sits high enough to clear the ground.
+
+12
+00:00:37.638 --> 00:00:39.632
+X just moves along the bridge.
+
+13
+00:00:40.262 --> 00:00:43.269
+Cosine goes into Y, and sine goes into Z.
+
+14
+00:00:43.299 --> 00:00:44.609
+That's a circle.
+
+15
+00:00:44.639 --> 00:00:47.495
+But X keeps moving, so the circle becomes a coil.
+
+16
+00:00:48.125 --> 00:00:50.953
+The second coil is the same formula, plus pi.
+
+17
+00:00:50.983 --> 00:00:53.380
+That means it starts half a turn later.
+
+18
+00:00:54.460 --> 00:00:57.948
+Draw a smooth curve through each list, and give each one a pipe.
+
+19
+00:00:57.978 --> 00:00:59.616
+There are your two tubes.
+
+20
+00:01:00.696 --> 00:01:03.149
+Eight straight rails hold the coils together.
+
+21
+00:01:03.179 --> 00:01:05.519
+Series gives one angle for each rail.
+
+22
+00:01:06.149 --> 00:01:10.235
+They follow the same radius, so they always touch the inside of the coil.
+
+23
+00:01:15.249 --> 00:01:17.626
+The deck has to fit through the smallest ring.
+
+24
+00:01:17.656 --> 00:01:20.392
+That's why we use the smaller of the two radii.
+
+25
+00:01:25.899 --> 00:01:27.360
+Last step, the colour.
+
+26
+00:01:27.390 --> 00:01:30.882
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+27
+00:01:30.912 --> 00:01:34.619
+Hide the preview of everything else, so you only see the finished piece.
+
+28
+00:01:35.249 --> 00:01:37.247
+Make both radii the same.
+
+29
+00:01:37.277 --> 00:01:38.972
+Now it's a plain spring.
+
+30
+00:01:39.602 --> 00:01:41.875
+Bring back the belly, and add some turns.
+
+31
+00:01:42.505 --> 00:01:46.234
+Cosine for one direction, sine for the other, and you have a coil.
+
+32
+00:01:46.264 --> 00:01:49.848
+If yours looks like a polygon, you don't have enough points per turn.
+
+33
+00:01:49.878 --> 00:01:52.725
+The finished definition is on the Tigre archive.

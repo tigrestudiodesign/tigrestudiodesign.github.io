@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.008
+A sun tower.
+
+2
+00:00:02.038 --> 00:00:07.711
+We measure how much sun each panel gets in a whole day, and that number decides how deep its fin is.
+
+3
+00:00:07.741 --> 00:00:09.917
+Orange is where it hits the hardest.
+
+4
+00:00:11.547 --> 00:00:12.803
+Six sliders.
+
+5
+00:00:12.833 --> 00:00:18.277
+The height, the radius and the waist of the tower, the depth of the fins, the latitude, and the season.
+
+6
+00:00:19.357 --> 00:00:21.318
+The core is a stack of circles.
+
+7
+00:00:21.348 --> 00:00:25.756
+The waist slider makes them smaller in the middle, and each one also turns a little.
+
+8
+00:00:26.386 --> 00:00:28.004
+Loft them and cap them.
+
+9
+00:00:28.034 --> 00:00:30.028
+That's the inside of the tower.
+
+10
+00:00:34.736 --> 00:00:36.288
+The panels are a grid.
+
+11
+00:00:36.318 --> 00:00:38.581
+Twenty-eight around and twenty up.
+
+12
+00:00:38.611 --> 00:00:41.202
+The row and the column come from one long list.
+
+13
+00:00:41.832 --> 00:00:46.691
+Each panel gets four corners, on the same formula as the core, a little further out.
+
+14
+00:00:52.032 --> 00:00:54.425
+Average gives us the middle of each panel.
+
+15
+00:00:55.055 --> 00:00:57.817
+And the Cross Product tells us which way it faces.
+
+16
+00:00:57.847 --> 00:00:59.423
+We need that for the sun.
+
+17
+00:01:04.555 --> 00:01:05.737
+Now the sun.
+
+18
+00:01:05.767 --> 00:01:08.767
+Series makes one step for every half hour of the day.
+
+19
+00:01:09.397 --> 00:01:12.566
+The latitude and the season go from degrees to radians.
+
+20
+00:01:13.397 --> 00:01:17.362
+These three Expressions are the real formulas for the position of the sun.
+
+21
+00:01:17.392 --> 00:01:19.932
+Together they give an arrow that points at it.
+
+22
+00:01:20.562 --> 00:01:23.400
+If the sun is below the horizon, we don't want it.
+
+23
+00:01:23.430 --> 00:01:27.121
+Larger Than checks the height, and Cull Pattern removes the night.
+
+24
+00:01:28.201 --> 00:01:29.655
+Here's the measurement.
+
+25
+00:01:29.685 --> 00:01:33.683
+The Dot Product compares the way a panel faces with the way the sun shines.
+
+26
+00:01:33.713 --> 00:01:36.157
+If they face each other, it's close to one.
+
+27
+00:01:36.787 --> 00:01:40.460
+When it's negative, the sun is behind the panel, so we make it zero.
+
+28
+00:01:40.490 --> 00:01:42.968
+Then Mass Addition adds up the whole day.
+
+29
+00:01:43.598 --> 00:01:45.434
+Divide by the biggest score.
+
+30
+00:01:45.464 --> 00:01:48.297
+Now every panel has a number from zero to one.
+
+31
+00:01:49.548 --> 00:01:50.860
+First the glass.
+
+32
+00:01:50.890 --> 00:01:53.376
+A thin panel, a bit smaller than its patch.
+
+33
+00:02:02.698 --> 00:02:05.205
+The fin hangs from the top edge of each panel.
+
+34
+00:02:10.598 --> 00:02:12.533
+This Expression sets the depth.
+
+35
+00:02:12.563 --> 00:02:15.648
+A small minimum, plus the fin slider times the sun.
+
+36
+00:02:16.278 --> 00:02:19.918
+Two outlines, a Loft and two surfaces make each fin a solid.
+
+37
+00:02:28.078 --> 00:02:32.152
+Last, we split the fins into six groups, from the least sun to the most.
+
+38
+00:02:32.182 --> 00:02:35.728
+That's a chain of Dispatches, and each group gets its own colour.
+
+39
+00:02:43.928 --> 00:02:46.081
+To finish, give each part its colour.
+
+40
+00:02:46.111 --> 00:02:48.580
+That's a Colour Swatch and a Custom Preview.
+
+41
+00:02:48.610 --> 00:02:50.730
+Then turn off all the other previews.
+
+42
+00:02:57.678 --> 00:03:00.874
+Move the season from winter to summer, and watch the bands.
+
+43
+00:03:01.504 --> 00:03:04.199
+Now go to the equator, and then far north.
+
+44
+00:03:04.828 --> 00:03:07.694
+Measure the sun first, then let it size the fins.
+
+45
+00:03:07.724 --> 00:03:10.180
+And don't use only one position of the sun.
+
+46
+00:03:10.210 --> 00:03:11.780
+Add up the whole day.
+
+47
+00:03:11.810 --> 00:03:14.656
+The finished definition is on the Tigre archive.
