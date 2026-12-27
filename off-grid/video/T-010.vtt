@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.402
+A wave slat wall.
+
+2
+00:00:02.432 --> 00:00:07.386
+The wall is flat, but every slat is cut to a different depth, so it looks like it's moving.
+
+3
+00:00:09.016 --> 00:00:10.272
+Six sliders.
+
+4
+00:00:10.302 --> 00:00:15.105
+The width, the height, the spacing, how deep the wave is, how many waves, and the drift.
+
+5
+00:00:16.185 --> 00:00:19.435
+The width divided by the spacing gives the number of slats.
+
+6
+00:00:20.065 --> 00:00:21.964
+And here's where each one stands.
+
+7
+00:00:24.515 --> 00:00:26.968
+Thirty-three steps, from the floor to the top.
+
+8
+00:00:27.598 --> 00:00:29.026
+This is the wave.
+
+9
+00:00:29.056 --> 00:00:31.330
+It's a sine that depends on two things.
+
+10
+00:00:31.360 --> 00:00:33.609
+Which slat it is, and how high we are.
+
+11
+00:00:33.639 --> 00:00:35.441
+The height part is the drift.
+
+12
+00:00:35.471 --> 00:00:37.007
+It makes the wave lean.
+
+13
+00:00:38.087 --> 00:00:40.708
+The back of the slat is straight, against the wall.
+
+14
+00:00:41.338 --> 00:00:43.822
+Merge the wall, the wave and the wall again.
+
+15
+00:00:44.452 --> 00:00:45.844
+And close the shape.
+
+16
+00:00:45.874 --> 00:00:47.826
+One profile for each slat.
+
+17
+00:00:50.502 --> 00:00:51.468
+Fill them.
+
+18
+00:00:52.552 --> 00:00:55.295
+Extrude each one by twenty-six millimetres.
+
+19
+00:00:55.925 --> 00:00:57.662
+One slat goes orange.
+
+20
+00:01:01.525 --> 00:01:03.696
+And a wall behind, to hold them all.
+
+21
+00:01:08.725 --> 00:01:10.186
+Last step, the colour.
+
+22
+00:01:10.216 --> 00:01:13.708
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+23
+00:01:13.738 --> 00:01:17.445
+Hide the preview of everything else, so you only see the finished piece.
+
+24
+00:01:18.075 --> 00:01:19.653
+Set the drift to zero.
+
+25
+00:01:19.683 --> 00:01:21.298
+The wave stops leaning.
+
+26
+00:01:21.328 --> 00:01:22.777
+Now a lot of it.
+
+27
+00:01:23.407 --> 00:01:25.234
+Deeper, and with more waves.
+
+28
+00:01:25.864 --> 00:01:29.447
+You write one wave, and every slat reads a different part of it.
+
+29
+00:01:29.477 --> 00:01:32.950
+If they all read the same part, you only get a flat extrusion.
+
+30
+00:01:32.980 --> 00:01:35.826
+The finished definition is on the Tigre archive.

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.300
+Hex sound panels.
+
+2
+00:00:02.330 --> 00:00:06.096
+Felt hexagons with different depths, and the colour follows the depth.
+
+3
+00:00:07.726 --> 00:00:08.982
+Six sliders.
+
+4
+00:00:09.012 --> 00:00:13.475
+The size of a panel, the columns, the rows, the deepest panel, the gap, and the shuffle.
+
+5
+00:00:14.555 --> 00:00:16.182
+Number all the panels.
+
+6
+00:00:18.105 --> 00:00:20.317
+Find the row and the column of each one.
+
+7
+00:00:22.105 --> 00:00:23.460
+Then the centres.
+
+8
+00:00:23.490 --> 00:00:26.139
+Every other row moves half a panel to the side.
+
+9
+00:00:26.169 --> 00:00:27.969
+That's how hexagons fit.
+
+10
+00:00:29.049 --> 00:00:32.927
+Take half the gap away from the radius, and you have a clean joint.
+
+11
+00:00:34.007 --> 00:00:36.108
+One random number for each panel.
+
+12
+00:00:36.138 --> 00:00:37.996
+The shuffle changes them all.
+
+13
+00:00:38.626 --> 00:00:40.256
+This is the nice part.
+
+14
+00:00:40.286 --> 00:00:44.149
+Two thirds of the depth is a smooth wave, and one third is chance.
+
+15
+00:00:44.179 --> 00:00:46.242
+So it looks alive, but not messy.
+
+16
+00:00:47.322 --> 00:00:49.411
+Each pad has three hexagons.
+
+17
+00:00:49.441 --> 00:00:51.177
+The first one is on the wall.
+
+18
+00:00:53.622 --> 00:00:55.495
+This is the size of the bevel.
+
+19
+00:00:56.125 --> 00:00:58.603
+So the second one stops just before the front.
+
+20
+00:01:02.875 --> 00:01:05.463
+And the third one is smaller, at the very front.
+
+21
+00:01:10.775 --> 00:01:12.929
+Loft the three, with straight sides.
+
+22
+00:01:16.275 --> 00:01:17.461
+And cap them.
+
+23
+00:01:17.491 --> 00:01:19.140
+Every pad is a solid.
+
+24
+00:01:20.220 --> 00:01:22.425
+Now cut the depth into four bands.
+
+25
+00:01:22.455 --> 00:01:24.211
+Zero, one, two and three.
+
+26
+00:01:24.841 --> 00:01:27.280
+Dispatch takes out the deepest ones first.
+
+27
+00:01:28.841 --> 00:01:30.297
+Then the next band.
+
+28
+00:01:34.341 --> 00:01:35.683
+And the last two.
+
+29
+00:01:35.713 --> 00:01:37.449
+Four groups, four colours.
+
+30
+00:01:40.391 --> 00:01:45.473
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+31
+00:01:47.541 --> 00:01:50.083
+Change only the shuffle, until you like one.
+
+32
+00:01:50.713 --> 00:01:52.759
+Now more depth, and a wider gap.
+
+33
+00:01:53.389 --> 00:01:55.749
+Mix a smooth wave with a little chance.
+
+34
+00:01:55.779 --> 00:01:58.150
+If it's only chance, it looks like noise.
+
+35
+00:01:58.180 --> 00:02:01.026
+The finished definition is on the Tigre archive.

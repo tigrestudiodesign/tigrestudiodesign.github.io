@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.193
+A baffle ceiling.
+
+2
+00:00:02.223 --> 00:00:04.710
+These are felt blades that hang from the ceiling.
+
+3
+00:00:04.740 --> 00:00:07.992
+The lower edge ripples, like water when you drop a stone.
+
+4
+00:00:09.622 --> 00:00:10.946
+Five sliders.
+
+5
+00:00:10.976 --> 00:00:15.993
+The width and the length of the room, the spacing, how strong the ripple is, and how many ripples.
+
+6
+00:00:17.073 --> 00:00:20.365
+The width divided by the spacing gives the number of blades.
+
+7
+00:00:20.995 --> 00:00:22.884
+And their places across the room.
+
+8
+00:00:25.445 --> 00:00:27.694
+Walk along the room, in forty steps.
+
+9
+00:00:28.995 --> 00:00:32.766
+Now measure the distance from each point to one spot, near the middle.
+
+10
+00:00:32.796 --> 00:00:35.537
+Graft the blades, so each one gets its own list.
+
+11
+00:00:36.167 --> 00:00:38.800
+A cosine turns that distance into rings.
+
+12
+00:00:39.880 --> 00:00:42.284
+Take the ripple away from the ceiling height.
+
+13
+00:00:42.314 --> 00:00:43.782
+That's the lower edge.
+
+14
+00:00:44.862 --> 00:00:47.407
+Add two points at the top, to close the shape.
+
+15
+00:00:48.037 --> 00:00:50.007
+One outline for each blade.
+
+16
+00:00:55.937 --> 00:00:57.674
+Fill it, and extrude it.
+
+17
+00:00:57.704 --> 00:00:59.844
+Twenty-four millimetres of felt.
+
+18
+00:01:00.474 --> 00:01:02.135
+The middle one is orange.
+
+19
+00:01:06.424 --> 00:01:08.400
+Not every blade needs a wire.
+
+20
+00:01:08.430 --> 00:01:10.594
+This pattern keeps one of every three.
+
+21
+00:01:11.224 --> 00:01:13.892
+Two lines for each of those, up to the ceiling.
+
+22
+00:01:17.974 --> 00:01:19.385
+And a thin Pipe.
+
+23
+00:01:20.924 --> 00:01:23.077
+To finish, give each part its colour.
+
+24
+00:01:23.107 --> 00:01:25.576
+That's a Colour Swatch and a Custom Preview.
+
+25
+00:01:25.606 --> 00:01:27.726
+Then turn off all the other previews.
+
+26
+00:01:28.356 --> 00:01:29.948
+Half a ripple is calm.
+
+27
+00:01:29.978 --> 00:01:31.338
+Four is a lot.
+
+28
+00:01:31.968 --> 00:01:34.097
+Now with the blades closer together.
+
+29
+00:01:34.727 --> 00:01:38.422
+Distance to one point is a simple way to connect a lot of parts.
+
+30
+00:01:38.452 --> 00:01:41.081
+Measure it flat, in plan, and forget the height.
+
+31
+00:01:41.111 --> 00:01:43.957
+The finished definition is on the Tigre archive.

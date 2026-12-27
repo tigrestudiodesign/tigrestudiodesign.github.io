@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.167
+A fluted bar.
+
+2
+00:00:02.197 --> 00:00:06.812
+It has a curved front made of half rounds, a stone top, and a rail for your feet.
+
+3
+00:00:08.442 --> 00:00:09.766
+Five sliders.
+
+4
+00:00:09.796 --> 00:00:14.496
+The radius of the curve, the sweep, the height, the size of a flute, and the depth of the top.
+
+5
+00:00:15.576 --> 00:00:17.592
+First, the sweep in radians.
+
+6
+00:00:18.222 --> 00:00:20.232
+And where the curve starts and ends.
+
+7
+00:00:22.672 --> 00:00:24.190
+How many flutes fit?
+
+8
+00:00:24.220 --> 00:00:27.293
+Take the length of the arc, and divide it by one flute.
+
+9
+00:00:27.923 --> 00:00:29.916
+Now each flute has its angle.
+
+10
+00:00:32.373 --> 00:00:34.330
+One flute is a half circle.
+
+11
+00:00:34.360 --> 00:00:35.726
+Thirteen points.
+
+12
+00:00:36.356 --> 00:00:39.282
+Put that half circle on the arc, turned to face out.
+
+13
+00:00:41.956 --> 00:00:43.931
+One closed shape for each flute.
+
+14
+00:00:45.956 --> 00:00:47.846
+Fill them, and extrude them up.
+
+15
+00:00:52.006 --> 00:00:55.407
+The body behind is just a rectangle, seen from the side.
+
+16
+00:00:59.456 --> 00:01:02.284
+Revolution turns it, but only through the sweep.
+
+17
+00:01:02.314 --> 00:01:04.608
+Then Cap Holes closes both ends.
+
+18
+00:01:05.238 --> 00:01:07.220
+The stone top is the same thing.
+
+19
+00:01:07.250 --> 00:01:09.778
+It's wider, so it hangs over both sides.
+
+20
+00:01:16.588 --> 00:01:19.065
+For the foot rail, draw a bigger arc in front.
+
+21
+00:01:25.188 --> 00:01:26.400
+And Pipe it.
+
+22
+00:01:27.688 --> 00:01:30.571
+The brackets sit about every seventy centimetres.
+
+23
+00:01:33.288 --> 00:01:35.732
+Short lines, from the rail back to the front.
+
+24
+00:01:42.838 --> 00:01:47.919
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+25
+00:01:51.637 --> 00:01:52.992
+Open the sweep.
+
+26
+00:01:53.022 --> 00:01:55.464
+The number of flutes updates by itself.
+
+27
+00:01:56.094 --> 00:01:58.279
+Now change the size of the flute.
+
+28
+00:01:58.909 --> 00:02:03.455
+Space things by arc length, and every flute has the same width on any curve.
+
+29
+00:02:03.485 --> 00:02:07.384
+If you space them by angle, they stop touching when you change the radius.
+
+30
+00:02:07.414 --> 00:02:10.260
+The finished definition is on the Tigre archive.

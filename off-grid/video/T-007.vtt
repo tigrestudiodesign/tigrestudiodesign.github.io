@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.051
+A cubby shelf.
+
+2
+00:00:02.081 --> 00:00:05.841
+The shelves run all the way through, and the uprights stand between them.
+
+3
+00:00:05.871 --> 00:00:08.664
+One orange door marks the box you use the most.
+
+4
+00:00:10.294 --> 00:00:11.550
+Six sliders.
+
+5
+00:00:11.580 --> 00:00:16.099
+Columns, rows, the width of a box, its height, the depth, and the thickness of the board.
+
+6
+00:00:17.179 --> 00:00:18.533
+The total width.
+
+7
+00:00:18.563 --> 00:00:20.551
+All the boxes, plus the boards.
+
+8
+00:00:20.581 --> 00:00:23.065
+And there's always one more board than boxes.
+
+9
+00:00:24.145 --> 00:00:25.957
+One more shelf than rows.
+
+10
+00:00:27.695 --> 00:00:30.000
+Each one goes up by a box and a board.
+
+11
+00:00:30.030 --> 00:00:32.815
+It starts at sixty, because there's a plinth below.
+
+12
+00:00:33.895 --> 00:00:35.323
+Now the uprights.
+
+13
+00:00:35.353 --> 00:00:37.466
+We number all of them in one list.
+
+14
+00:00:38.945 --> 00:00:40.897
+Then find the row and the column.
+
+15
+00:00:40.927 --> 00:00:44.350
+Divide and round down for the row, and what's left is the column.
+
+16
+00:00:44.980 --> 00:00:47.382
+With that, every upright gets its place.
+
+17
+00:00:53.330 --> 00:00:55.335
+Center Box makes the shelves.
+
+18
+00:00:55.365 --> 00:00:57.287
+They're as long as the whole unit.
+
+19
+00:01:01.930 --> 00:01:03.862
+Another one makes the uprights.
+
+20
+00:01:03.892 --> 00:01:06.470
+They only fill the space between two shelves.
+
+21
+00:01:07.100 --> 00:01:08.235
+And the plinth.
+
+22
+00:01:14.300 --> 00:01:16.799
+Choose one box, by its column and its row.
+
+23
+00:01:17.850 --> 00:01:20.076
+The door is a thin box, right there.
+
+24
+00:01:29.200 --> 00:01:30.661
+Last step, the colour.
+
+25
+00:01:30.691 --> 00:01:34.184
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+26
+00:01:34.214 --> 00:01:37.921
+Hide the preview of everything else, so you only see the finished piece.
+
+27
+00:01:38.551 --> 00:01:40.272
+Add columns and rows.
+
+28
+00:01:40.902 --> 00:01:43.303
+Now bigger boxes, with fewer columns.
+
+29
+00:01:43.933 --> 00:01:46.989
+Before you draw a shelf, decide which boards run through.
+
+30
+00:01:47.019 --> 00:01:50.021
+And remember, there's always one more board than boxes.
+
+31
+00:01:50.051 --> 00:01:52.897
+The finished definition is on the Tigre archive.

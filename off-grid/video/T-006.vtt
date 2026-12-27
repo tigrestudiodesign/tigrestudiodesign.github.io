@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.110
+A slat rocker.
+
+2
+00:00:02.140 --> 00:00:05.437
+This one is longer, but there's only one important curve.
+
+3
+00:00:05.467 --> 00:00:07.879
+The seat, the back and all the slats follow it.
+
+4
+00:00:09.509 --> 00:00:10.766
+Six sliders.
+
+5
+00:00:10.796 --> 00:00:15.720
+The width, the seat height, the angle of the back, the radius of the rocker, the slat and the gap.
+
+6
+00:00:16.800 --> 00:00:20.710
+We walk along the side of the chair, one thousand and eighty millimetres.
+
+7
+00:00:21.340 --> 00:00:23.510
+These two Expressions draw the shape.
+
+8
+00:00:23.540 --> 00:00:26.852
+A flat seat, a soft bend, and a straight back that leans.
+
+9
+00:00:27.482 --> 00:00:29.429
+Interpolate joins the points.
+
+10
+00:00:29.459 --> 00:00:31.143
+This is the side line.
+
+11
+00:00:31.173 --> 00:00:32.857
+Everything comes from here.
+
+12
+00:00:33.937 --> 00:00:35.569
+The runner is an arc.
+
+13
+00:00:35.599 --> 00:00:37.122
+These are its angles.
+
+14
+00:00:37.752 --> 00:00:40.973
+Its lowest point touches the floor, right under the seat.
+
+15
+00:00:41.752 --> 00:00:42.961
+There's the runner.
+
+16
+00:00:46.202 --> 00:00:49.959
+To give the runner a thickness, we need a small frame at every point.
+
+17
+00:00:49.989 --> 00:00:53.311
+Cross Product finds the directions that are square to the curve.
+
+18
+00:00:53.941 --> 00:00:56.361
+Put a rectangle on each frame, and loft them.
+
+19
+00:00:59.441 --> 00:01:01.730
+Move makes two of them, left and right.
+
+20
+00:01:06.191 --> 00:01:08.860
+The rail is the same trick, on the side line.
+
+21
+00:01:11.791 --> 00:01:14.418
+Loft it, cap it, and move it to both sides.
+
+22
+00:01:17.390 --> 00:01:20.362
+The front legs are boxes, from the runner to the seat.
+
+23
+00:01:30.091 --> 00:01:31.523
+The back legs too.
+
+24
+00:01:31.553 --> 00:01:33.798
+They start exactly where the curve is.
+
+25
+00:01:45.491 --> 00:01:48.037
+And the arms go from the front legs to the back.
+
+26
+00:02:01.341 --> 00:02:02.663
+How many slats?
+
+27
+00:02:02.693 --> 00:02:05.333
+The length, divided by a slat plus a gap.
+
+28
+00:02:05.963 --> 00:02:08.152
+Give each one its place along the line.
+
+29
+00:02:09.963 --> 00:02:11.365
+And its direction.
+
+30
+00:02:11.395 --> 00:02:13.879
+A slat on the back has to lean with the back.
+
+31
+00:02:16.013 --> 00:02:19.458
+Draw four corners around each place, turned to that direction.
+
+32
+00:02:21.163 --> 00:02:23.456
+One small rectangle for each slat.
+
+33
+00:02:26.763 --> 00:02:28.749
+Then extrude it across the chair.
+
+34
+00:02:28.779 --> 00:02:31.165
+Twenty slats, and they all follow the curve.
+
+35
+00:02:32.713 --> 00:02:37.794
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+36
+00:02:38.424 --> 00:02:39.570
+Lean the back.
+
+37
+00:02:40.200 --> 00:02:42.703
+Now a smaller rocker, and wider slats.
+
+38
+00:02:43.333 --> 00:02:46.693
+One side curve drives the slats, the rails and the back.
+
+39
+00:02:46.723 --> 00:02:49.143
+Measure along the curve to place the slats.
+
+40
+00:02:49.173 --> 00:02:52.747
+If you measure in X, the ones on the back end up too far apart.
+
+41
+00:02:52.777 --> 00:02:55.623
+The finished definition is on the Tigre archive.
