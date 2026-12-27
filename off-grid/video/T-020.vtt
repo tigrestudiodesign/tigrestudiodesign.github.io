@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.128
+Fading holes.
+
+2
+00:00:02.158 --> 00:00:05.097
+Metal sheets with holes that open around one point.
+
+3
+00:00:05.127 --> 00:00:07.526
+Move that point, and the picture changes.
+
+4
+00:00:09.156 --> 00:00:10.537
+Seven sliders.
+
+5
+00:00:10.567 --> 00:00:16.694
+The panels, their width, the height, the distance between holes, the biggest hole, and the place of the point, across and up.
+
+6
+00:00:17.774 --> 00:00:20.522
+Put the sheets side by side, with a small joint.
+
+7
+00:00:21.324 --> 00:00:22.874
+Draw their outlines.
+
+8
+00:00:30.824 --> 00:00:33.034
+How many holes fit, across and up?
+
+9
+00:00:33.064 --> 00:00:34.590
+Always a whole number.
+
+10
+00:00:35.974 --> 00:00:37.259
+Number them all.
+
+11
+00:00:39.974 --> 00:00:41.853
+And find the centre of each hole.
+
+12
+00:00:48.324 --> 00:00:50.244
+This is the important point.
+
+13
+00:00:50.274 --> 00:00:52.555
+Two sliders move it over the whole wall.
+
+14
+00:00:53.924 --> 00:00:56.629
+Measure the distance from every hole to that point.
+
+15
+00:00:57.474 --> 00:00:59.647
+This is how far the effect goes.
+
+16
+00:01:01.474 --> 00:01:03.722
+Now the distance becomes a radius.
+
+17
+00:01:03.752 --> 00:01:05.695
+Close is big, far is small.
+
+18
+00:01:05.725 --> 00:01:08.373
+And there's a limit, so two holes never touch.
+
+19
+00:01:09.453 --> 00:01:10.848
+Draw the circles.
+
+20
+00:01:13.003 --> 00:01:15.175
+Merge each sheet with its own holes.
+
+21
+00:01:15.805 --> 00:01:18.148
+Boundary Surfaces cuts them all out.
+
+22
+00:01:18.778 --> 00:01:20.845
+Then four millimetres of thickness.
+
+23
+00:01:21.475 --> 00:01:23.136
+One sheet is orange.
+
+24
+00:01:25.475 --> 00:01:27.521
+And two rails hold them at the back.
+
+25
+00:01:33.825 --> 00:01:35.977
+To finish, give each part its colour.
+
+26
+00:01:36.007 --> 00:01:38.477
+That's a Colour Swatch and a Custom Preview.
+
+27
+00:01:38.507 --> 00:01:40.627
+Then turn off all the other previews.
+
+28
+00:01:41.256 --> 00:01:42.829
+Move the point across.
+
+29
+00:01:43.459 --> 00:01:45.199
+And now up and down.
+
+30
+00:01:45.829 --> 00:01:49.599
+A distance can become any size, as long as you put limits on it.
+
+31
+00:01:49.629 --> 00:01:53.471
+So before you cut, check that the biggest hole is smaller than the spacing.
+
+32
+00:01:53.501 --> 00:01:56.347
+The finished definition is on the Tigre archive.

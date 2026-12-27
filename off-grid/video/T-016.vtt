@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.199
+A tile floor, for a room with an L shape.
+
+2
+00:00:03.229 --> 00:00:06.610
+It starts in the middle, and it tells you which tiles need a cut.
+
+3
+00:00:08.240 --> 00:00:09.565
+Five sliders.
+
+4
+00:00:09.595 --> 00:00:13.882
+The width and the length of the room, the tile, the joint, and the corner we take out.
+
+5
+00:00:14.962 --> 00:00:16.612
+Where does the notch start?
+
+6
+00:00:16.642 --> 00:00:18.904
+That's what's left after the corner cut.
+
+7
+00:00:20.012 --> 00:00:22.149
+Six points, and the room is closed.
+
+8
+00:00:26.062 --> 00:00:28.325
+One step is a tile plus a joint.
+
+9
+00:00:28.955 --> 00:00:31.597
+How many do we need from the centre to each wall?
+
+10
+00:00:32.955 --> 00:00:34.240
+Number them all.
+
+11
+00:00:34.270 --> 00:00:35.884
+We make more than we need.
+
+12
+00:00:38.555 --> 00:00:40.674
+The grid starts in the middle of the room.
+
+13
+00:00:40.704 --> 00:00:42.977
+So the cuts are the same on both sides.
+
+14
+00:00:44.605 --> 00:00:46.729
+An L is just two rectangles.
+
+15
+00:00:46.759 --> 00:00:48.756
+We'll cut every tile with both.
+
+16
+00:00:49.386 --> 00:00:52.595
+The left and the bottom of each tile can't go past the room.
+
+17
+00:00:53.386 --> 00:00:55.501
+The right and the top can't either.
+
+18
+00:00:57.386 --> 00:00:59.935
+If something is left, the tile is inside.
+
+19
+00:01:03.336 --> 00:01:05.606
+Now measure the area of every piece.
+
+20
+00:01:06.236 --> 00:01:08.222
+Add the two parts of each tile.
+
+21
+00:01:08.852 --> 00:01:11.562
+If the area is the full tile, it's a whole one.
+
+22
+00:01:11.592 --> 00:01:13.277
+If not, it needs a cut.
+
+23
+00:01:13.907 --> 00:01:16.828
+Cull Pattern removes everything outside of the room.
+
+24
+00:01:17.908 --> 00:01:19.548
+A screed under the floor.
+
+25
+00:01:21.458 --> 00:01:23.148
+The centre of each piece.
+
+26
+00:01:28.208 --> 00:01:30.180
+Center Box makes the tiles.
+
+27
+00:01:30.210 --> 00:01:32.147
+Each one has its own size.
+
+28
+00:01:34.958 --> 00:01:36.669
+Whole tiles stay pale.
+
+29
+00:01:36.699 --> 00:01:38.462
+The cut ones go orange.
+
+30
+00:01:39.542 --> 00:01:41.003
+Last step, the colour.
+
+31
+00:01:41.033 --> 00:01:44.525
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+32
+00:01:44.555 --> 00:01:48.262
+Hide the preview of everything else, so you only see the finished piece.
+
+33
+00:01:48.892 --> 00:01:51.985
+Make the tile a bit bigger, and watch the orange ones.
+
+34
+00:01:52.615 --> 00:01:54.970
+Now a square room, with no corner cut.
+
+35
+00:01:55.600 --> 00:01:59.114
+Start from the centre, so the cuts are equal on both sides.
+
+36
+00:01:59.144 --> 00:02:02.401
+If you start in a corner, you get thin strips on the other wall.
+
+37
+00:02:02.431 --> 00:02:05.277
+The finished definition is on the Tigre archive.

@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.981
+Sun louvres.
+
+2
+00:00:02.011 --> 00:00:05.946
+The blades turn a little more at the top, because that's where the sun is stronger.
+
+3
+00:00:07.576 --> 00:00:08.901
+Five sliders.
+
+4
+00:00:08.931 --> 00:00:12.937
+The width, the height, the blade, the angle at the bottom, and the angle at the top.
+
+5
+00:00:14.017 --> 00:00:16.871
+The height, divided by a bit less than one blade.
+
+6
+00:00:16.901 --> 00:00:19.124
+That way they overlap when they close.
+
+7
+00:00:19.755 --> 00:00:23.575
+Give each blade a number from zero to one, from the bottom to the top.
+
+8
+00:00:24.655 --> 00:00:26.075
+And now the angle.
+
+9
+00:00:26.105 --> 00:00:29.321
+It goes from the low one to the high one, little by little.
+
+10
+00:00:30.401 --> 00:00:32.357
+One blade is a slim oval.
+
+11
+00:00:32.387 --> 00:00:33.628
+Twenty points.
+
+12
+00:00:35.451 --> 00:00:39.662
+Rotate those points around the centre of the blade, and lift them to their height.
+
+13
+00:00:40.292 --> 00:00:42.105
+One oval for each blade.
+
+14
+00:00:46.242 --> 00:00:47.208
+Fill them.
+
+15
+00:00:48.292 --> 00:00:50.311
+And extrude them across the window.
+
+16
+00:00:52.292 --> 00:00:53.695
+One goes orange.
+
+17
+00:00:58.242 --> 00:00:59.934
+Two rails at the sides.
+
+18
+00:01:07.992 --> 00:01:10.060
+Small arms hold them to the wall.
+
+19
+00:01:13.592 --> 00:01:14.498
+The glass.
+
+20
+00:01:21.492 --> 00:01:22.602
+And the wall.
+
+21
+00:01:22.632 --> 00:01:26.260
+Two rectangles, one inside the other, so there's a hole for the window.
+
+22
+00:01:35.542 --> 00:01:40.623
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+23
+00:01:44.342 --> 00:01:46.509
+Put both angles at forty-five.
+
+24
+00:01:46.539 --> 00:01:48.131
+Now they're all the same.
+
+25
+00:01:48.761 --> 00:01:51.368
+Then open at the bottom, and closed at the top.
+
+26
+00:01:51.998 --> 00:01:54.283
+Not every blade needs the same angle.
+
+27
+00:01:54.313 --> 00:01:56.190
+Give each height the one it needs.
+
+28
+00:01:56.220 --> 00:01:59.896
+And turn them around their centre, or they hit each other when they close.
+
+29
+00:01:59.926 --> 00:02:02.772
+The finished definition is on the Tigre archive.

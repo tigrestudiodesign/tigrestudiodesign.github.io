@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.309
+A sunflower ceiling.
+
+2
+00:00:02.339 --> 00:00:07.274
+A hundred and thirty paper shades, placed the same way a sunflower places its seeds.
+
+3
+00:00:08.904 --> 00:00:10.178
+Four sliders.
+
+4
+00:00:10.208 --> 00:00:14.070
+How many shades, the radius, the height of the dome, and the size of a shade.
+
+5
+00:00:15.150 --> 00:00:16.867
+One number for each shade.
+
+6
+00:00:16.897 --> 00:00:18.256
+That's all we need.
+
+7
+00:00:19.336 --> 00:00:23.701
+Each shade turns a hundred and thirty-seven and a half degrees from the last one.
+
+8
+00:00:23.731 --> 00:00:26.807
+That angle never lines up, so there are no empty rows.
+
+9
+00:00:27.887 --> 00:00:29.315
+Now push it out.
+
+10
+00:00:29.345 --> 00:00:31.413
+We use the square root of the number.
+
+11
+00:00:31.443 --> 00:00:33.736
+Without it, the middle gets too crowded.
+
+12
+00:00:34.366 --> 00:00:37.066
+The angle and the distance give us X and Y.
+
+13
+00:00:38.816 --> 00:00:40.932
+The shades near the edge hang higher.
+
+14
+00:00:40.962 --> 00:00:42.642
+Together they make a dome.
+
+15
+00:00:43.722 --> 00:00:46.012
+The outer shades are also a bit bigger.
+
+16
+00:00:46.642 --> 00:00:48.721
+Draw half of a shade, four points.
+
+17
+00:00:54.542 --> 00:00:56.345
+Revolution makes the cone.
+
+18
+00:00:58.542 --> 00:01:00.752
+Move sends each one to its place.
+
+19
+00:01:02.542 --> 00:01:04.681
+One of every thirteen goes orange.
+
+20
+00:01:06.542 --> 00:01:08.013
+A bulb inside.
+
+21
+00:01:13.292 --> 00:01:15.286
+A thin wire up to the ceiling.
+
+22
+00:01:21.192 --> 00:01:22.658
+And the ceiling plate.
+
+23
+00:01:27.142 --> 00:01:32.223
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+24
+00:01:34.292 --> 00:01:36.749
+Go from twenty to two hundred and sixty.
+
+25
+00:01:36.779 --> 00:01:38.174
+It's always even.
+
+26
+00:01:38.804 --> 00:01:41.056
+Now make it flat, and then a deep dome.
+
+27
+00:01:41.686 --> 00:01:48.623
+Turn by one hundred and thirty-seven point five degrees, go out with a square root, and the points always fill the circle.
+
+28
+00:01:48.653 --> 00:01:51.499
+The finished definition is on the Tigre archive.
