@@ -4126,5 +4126,6 @@
    "node-kit/img/r_clip_nc40.webp",
    "tools/nodekit_clip.py"
   ]
- }
+ },
+  {"date": "2026-12-27", "project": "textile-park", "change": "TEXTILE PARK: Ball 08 standing in a park with feet, hubs, weld rings and laced decks, and a close-up of the hem; proposals labelled, nothing built. Ball 07 studio image moved to the fold-out. CONTROLMAD: Unit 03 heading translated in the English version.", "files": ["textile-park/index.html", "textile-park/img/built_08.webp", "textile-park/img/built_hem.webp", "controlmad/index.html"]}
 ]
