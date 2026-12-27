@@ -214,6 +214,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
 <meta name="tl-mood" content="../img/mood/loop/tg3.mp4|Grip without crushing.|Mood · soft gripper||../img/mood/tg3.webp">
 <style id="tl-contrast2">:root:not([data-theme=dark]) .tp-tb .sn small{color:#FF7A45!important}</style>
 <style>/* small text readable in both themes (system V3.1) */html:not([data-theme=light]) body .tp-tb .sn small{color:#AD3409!important}html[data-theme=light] body .tp-tb .sn small{color:#FF7A45!important}</style>
+<style id="b135">
+/* b135: the case in 60 seconds sits inside the hero grid */
+.hg>.cs60{grid-area:s;margin-top:22px}
+.hg{grid-template-areas:"k" "h" "f" "s" "c" "d"}
+.hg .herofig.has60 figcaption{border-bottom:1px solid var(--line)}
+.hg>.cs60{border-top:1px solid var(--line)}
+@media(min-width:1000px){
+.hg{grid-template-areas:"k f" "h f" "c f" "s f" "d d";grid-template-rows:auto auto auto 1fr auto}
+.hg>.cs60{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;align-self:start}
+.hg>.cs60>div{padding:12px 16px 13px;gap:5px}
+.hg>.cs60 h3{font-size:clamp(19px,1.5vw,23px)}
+.hg>.cs60 p{font-size:13.5px;line-height:1.42}
+.hg>.facts{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px}
+}
+</style>
 </head>
 <body>
 <a href="#main" style="position:absolute;left:-999px">Skip to content</a>
@@ -230,12 +245,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}footer .wrap{display
  <figure class="fig herofig has60"><img src="img/hero_bevel.webp" width="1920" height="1440" alt="The TG-3 gripper rendered from its CAD parts, seen from the front left, hanging from a Ø38 mm test bar that runs out of the top of the frame: graphite split clamp adapter, knurled steel lock ring, amber quick-change plate, graphite body with a screwed side cover and an amber status light, amber clevises and all three four-bar fingers with black ribbed pads. The key light comes from the front right, so the front face with the status light is bright and the side cover is in shadow; the amber wall is brightest behind the gripper and falls off to dark at both edges" fetchpriority="high"><figcaption><b>FIG 0.1</b>TG-3 on a Ø 38 mm test bar, the robot's wrist size · new rounded-square wrist collar · rendered from the CAD parts · Blender Cycles</figcaption></figure>
  <p class="cap">An open humanoid model ended at a bare wrist. So it got hands: a three-finger industrial gripper designed from the flange up, sized to the robot, and dressed in three finishes.</p>
  <dl class="facts mono"><div><dt>Role</dt><dd>Gripper design, wrist interface, CMF, renders</dd></div><div><dt>Base robot</dt><dd>Asimov 1 · NVIDIA SimReady</dd></div><div><dt>Tools</dt><dd>Blender · Python · OpenUSD</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
- </div>
  <div class="cs60" role="list" aria-label="The case in 60 seconds">
   <div role="listitem"><span class="mono">WHO</span><h3>THE SERVICE TECHNICIAN</h3><p>A Tigre Studio concept for Asimov 1, an open humanoid model, used by whoever fits and swaps the hand. Every place it comes apart has to be easy to see.</p><a class="cs60-a" href="#problem">01 Problem &rarr;</a></div>
   <div role="listitem"><span class="mono">PROBLEM</span><h3>A BARE &Oslash; 38 MM WRIST</h3><p>The robot model ends in a plain wrist cylinder: no hand, no coupling. In its zero pose that wrist rests on the thigh.</p><a class="cs60-a" href="#problem">FIG 1.2 coupling &rarr;</a></div>
   <div role="listitem"><span class="mono">DECISION</span><h3>FINGERS THAT CLOSE FLAT</h3><p>Each finger is a parallelogram four-bar (32 mm links, pins 9 mm apart), so the pads stay upright as they close and one angle drives all three. Amber marks every interface.</p><a class="cs60-a" href="#gripper">02 Mechanism &rarr;</a></div>
   <div role="listitem"><span class="mono">RESULT</span><h3>91 CAD PARTS, NOTHING BUILT</h3><p>One model drives every render, the live 25-joint viewer, three finishes and a make plan for 1,000 and 20,000 units. Next: three tests before any tooling.</p><a class="cs60-a" href="#make">Make plan &rarr;</a><em>Digital study &middot; nothing built or tested</em></div>
+ </div>
  </div>
 </div></section>
 
