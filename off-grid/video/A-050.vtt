@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.099
+Random blocks.
+
+2
+00:00:02.129 --> 00:00:05.081
+A grid of blocks with random heights and random colours.
+
+3
+00:00:05.111 --> 00:00:09.923
+It looks like a small city, and it teaches you how to cut one long list into pieces.
+
+4
+00:00:11.553 --> 00:00:12.809
+Six sliders.
+
+5
+00:00:12.839 --> 00:00:17.937
+The columns, the rows, the block size, the tallest height, how many are orange, and the seed.
+
+6
+00:00:19.017 --> 00:00:20.764
+One number for each block.
+
+7
+00:00:22.567 --> 00:00:24.730
+The row and the column give us the place.
+
+8
+00:00:28.617 --> 00:00:30.737
+One random number for each block.
+
+9
+00:00:30.767 --> 00:00:34.744
+The script also makes a second list, and we'll use that one for the colours.
+
+10
+00:00:35.374 --> 00:00:36.871
+Here's a nice trick.
+
+11
+00:00:36.901 --> 00:00:39.163
+We multiply the number by itself.
+
+12
+00:00:39.193 --> 00:00:43.632
+Small numbers get much smaller, so most blocks stay low, and only a few are tall.
+
+13
+00:00:44.712 --> 00:00:46.588
+The heights are one long list.
+
+14
+00:00:46.618 --> 00:00:50.217
+Partition List cuts it into pieces, one for every column.
+
+15
+00:00:50.247 --> 00:00:51.877
+The numbers don't change.
+
+16
+00:00:51.907 --> 00:00:53.500
+They just get an address.
+
+17
+00:00:54.580 --> 00:00:56.431
+Center Box builds them all.
+
+18
+00:00:56.461 --> 00:00:58.916
+We leave a thin gap, so you can read each one.
+
+19
+00:01:01.330 --> 00:01:03.406
+For the colour, we use the second list.
+
+20
+00:01:03.436 --> 00:01:06.354
+If the number is under the share, the block goes orange.
+
+21
+00:01:06.384 --> 00:01:08.843
+The others split into three quiet colours.
+
+22
+00:01:10.430 --> 00:01:12.583
+To finish, give each part its colour.
+
+23
+00:01:12.613 --> 00:01:15.082
+That's a Colour Swatch and a Custom Preview.
+
+24
+00:01:15.112 --> 00:01:17.232
+Then turn off all the other previews.
+
+25
+00:01:17.862 --> 00:01:19.888
+Keep the seed and change the grid.
+
+26
+00:01:19.918 --> 00:01:21.647
+Watch how the numbers move.
+
+27
+00:01:22.277 --> 00:01:24.355
+Now a new seed, and more orange.
+
+28
+00:01:24.985 --> 00:01:28.114
+One long list, cut into rows, still knows its place.
+
+29
+00:01:28.144 --> 00:01:30.901
+And use a different seed for the height and for the colour.
+
+30
+00:01:30.931 --> 00:01:33.743
+If not, all the tall blocks end up in one colour.
+
+31
+00:01:33.773 --> 00:01:36.620
+The finished definition is on the Tigre archive.

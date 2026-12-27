@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.073
+A data tree.
+
+2
+00:00:02.103 --> 00:00:05.276
+This is the part of Grasshopper that confuses everybody.
+
+3
+00:00:05.306 --> 00:00:10.092
+So we'll build it as a real tree: a trunk, some branches, and the items at the end.
+
+4
+00:00:11.722 --> 00:00:13.047
+Five sliders.
+
+5
+00:00:13.077 --> 00:00:17.756
+The branches, the branches on each branch, the items at the end, the height, and the spread.
+
+6
+00:00:18.836 --> 00:00:20.829
+Everything starts with one path.
+
+7
+00:00:20.859 --> 00:00:23.058
+In Grasshopper, that's the path zero.
+
+8
+00:00:23.088 --> 00:00:25.961
+Here it's the trunk, and this point is where it splits.
+
+9
+00:00:26.591 --> 00:00:28.608
+A small foot, so it can stand.
+
+10
+00:00:34.941 --> 00:00:36.914
+Now one path becomes many.
+
+11
+00:00:36.944 --> 00:00:38.805
+Series counts the branches.
+
+12
+00:00:38.835 --> 00:00:40.713
+Zero, one, two, three, four.
+
+13
+00:00:41.343 --> 00:00:43.740
+Each one goes out in its own direction.
+
+14
+00:00:43.770 --> 00:00:45.869
+These are the ends of the branches.
+
+15
+00:00:48.543 --> 00:00:50.259
+Every branch splits again.
+
+16
+00:00:50.289 --> 00:00:52.884
+We count all the small branches in one list.
+
+17
+00:00:53.514 --> 00:00:55.737
+But each one needs to know its parent.
+
+18
+00:00:55.767 --> 00:00:59.724
+Divide its number and round down, and you get the branch it belongs to.
+
+19
+00:00:59.754 --> 00:01:02.715
+That's exactly what the first number in a path tells you.
+
+20
+00:01:03.345 --> 00:01:05.159
+Then its angle, and its end.
+
+21
+00:01:10.545 --> 00:01:13.531
+At the end of each path, there's a short list of items.
+
+22
+00:01:13.561 --> 00:01:15.957
+The numbering starts at zero every time.
+
+23
+00:01:16.587 --> 00:01:19.722
+Graft the angles, so each small branch keeps its own list.
+
+24
+00:01:19.752 --> 00:01:21.167
+Look at the output.
+
+25
+00:01:21.197 --> 00:01:23.581
+Sixty items, in fifteen branches.
+
+26
+00:01:24.211 --> 00:01:27.965
+We also need the point just before each one, so we can draw a line.
+
+27
+00:01:31.411 --> 00:01:32.788
+Now we draw it.
+
+28
+00:01:32.818 --> 00:01:34.649
+The trunk is the thickest.
+
+29
+00:01:35.279 --> 00:01:36.875
+The branches are thinner.
+
+30
+00:01:39.279 --> 00:01:41.483
+And the small branches are thinner again.
+
+31
+00:01:41.513 --> 00:01:44.015
+List Item finds the parent of each one.
+
+32
+00:01:44.779 --> 00:01:46.846
+Tiny twigs join the items.
+
+33
+00:01:48.779 --> 00:01:51.201
+Balls at every fork, and at every item.
+
+34
+00:01:54.829 --> 00:01:57.394
+To see what a path really means, we pick one.
+
+35
+00:01:57.424 --> 00:01:58.825
+Branch number one.
+
+36
+00:01:58.855 --> 00:02:01.116
+We take everything that belongs to it.
+
+37
+00:02:02.279 --> 00:02:03.727
+Its items too.
+
+38
+00:02:03.757 --> 00:02:05.627
+That's why the address matters.
+
+39
+00:02:05.657 --> 00:02:07.452
+You can always find them again.
+
+40
+00:02:09.479 --> 00:02:10.940
+Last step, the colour.
+
+41
+00:02:10.970 --> 00:02:14.462
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+42
+00:02:14.492 --> 00:02:18.199
+Hide the preview of everything else, so you only see the finished piece.
+
+43
+00:02:19.929 --> 00:02:21.198
+Add items.
+
+44
+00:02:21.228 --> 00:02:25.146
+The number of items grows, but the number of branches stays the same.
+
+45
+00:02:25.776 --> 00:02:27.323
+Now add branches.
+
+46
+00:02:27.953 --> 00:02:29.782
+A path is only an address.
+
+47
+00:02:29.812 --> 00:02:32.485
+Two, one means branch two, small branch one.
+
+48
+00:02:32.515 --> 00:02:35.506
+So don't flatten everything when two lists don't match.
+
+49
+00:02:35.536 --> 00:02:37.357
+You'd lose all the addresses.
+
+50
+00:02:37.387 --> 00:02:40.233
+The finished definition is on the Tigre archive.

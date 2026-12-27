@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.195
+A pair of gears.
+
+2
+00:00:02.225 --> 00:00:05.018
+Two gears mesh when their teeth are the same size.
+
+3
+00:00:05.048 --> 00:00:06.578
+That's the only rule.
+
+4
+00:00:06.608 --> 00:00:10.409
+Change the number of teeth, and the centres move by the right amount.
+
+5
+00:00:12.039 --> 00:00:13.364
+Five sliders.
+
+6
+00:00:13.394 --> 00:00:18.904
+The teeth on the small gear and on the large one, the tooth size, the thickness, and one that turns them.
+
+7
+00:00:19.984 --> 00:00:24.422
+Put both numbers of teeth in one list, so we can work on the two gears together.
+
+8
+00:00:25.052 --> 00:00:27.726
+Teeth times tooth size gives the diameter.
+
+9
+00:00:27.756 --> 00:00:29.931
+Half of that is the pitch radius.
+
+10
+00:00:29.961 --> 00:00:31.633
+It's where the gears touch.
+
+11
+00:00:32.713 --> 00:00:36.278
+Add both radii, and you know how far apart the centres are.
+
+12
+00:00:36.308 --> 00:00:38.065
+You never have to guess it.
+
+13
+00:00:38.695 --> 00:00:41.720
+One gear goes to the left, and the other one to the right.
+
+14
+00:00:43.145 --> 00:00:46.962
+When the small gear turns, the large one goes the other way, and slower.
+
+15
+00:00:46.992 --> 00:00:49.496
+The ratio of the teeth tells us how much.
+
+16
+00:00:49.526 --> 00:00:53.468
+It also starts half a tooth later, so the teeth fall into the gaps.
+
+17
+00:00:54.098 --> 00:00:55.904
+Both turns in one list.
+
+18
+00:00:58.548 --> 00:00:59.753
+Now a tooth.
+
+19
+00:00:59.783 --> 00:01:01.478
+It's only six points.
+
+20
+00:01:01.508 --> 00:01:05.173
+One list says how far around, and the other says how far out.
+
+21
+00:01:05.203 --> 00:01:07.150
+Root, side, tip, side, root.
+
+22
+00:01:07.780 --> 00:01:10.660
+List Item pulls out the numbers for the small gear.
+
+23
+00:01:10.690 --> 00:01:12.796
+Teeth, radius, centre and turn.
+
+24
+00:01:13.426 --> 00:01:15.464
+And the same four for the large one.
+
+25
+00:01:19.476 --> 00:01:21.428
+Repeat the tooth around the gear.
+
+26
+00:01:21.458 --> 00:01:23.444
+Every point gets its own angle.
+
+27
+00:01:25.776 --> 00:01:27.898
+And its own distance from the centre.
+
+28
+00:01:31.276 --> 00:01:33.140
+Cosine and sine place them.
+
+29
+00:01:33.170 --> 00:01:35.409
+One closed line, for the whole gear.
+
+30
+00:01:36.876 --> 00:01:40.065
+The large gear is the same chain, with its own numbers.
+
+31
+00:01:49.126 --> 00:01:50.712
+A hole for the axle.
+
+32
+00:01:54.176 --> 00:01:56.387
+And six round holes to make it lighter.
+
+33
+00:02:03.226 --> 00:02:05.398
+But a small gear has no room for them.
+
+34
+00:02:05.428 --> 00:02:09.838
+Larger Than checks the size, and Cull Pattern removes them if they don't fit.
+
+35
+00:02:10.468 --> 00:02:13.672
+Put all the curves in one Boundary Surface, and extrude it.
+
+36
+00:02:16.068 --> 00:02:17.960
+The large gear does the same.
+
+37
+00:02:17.990 --> 00:02:20.540
+This one is big enough, so it keeps its holes.
+
+38
+00:02:31.468 --> 00:02:33.345
+Then an axle for each gear.
+
+39
+00:02:41.468 --> 00:02:44.623
+And a strap that holds the two centres at the right distance.
+
+40
+00:02:58.218 --> 00:03:00.371
+To finish, give each part its colour.
+
+41
+00:03:00.401 --> 00:03:02.870
+That's a Colour Swatch and a Custom Preview.
+
+42
+00:03:02.900 --> 00:03:05.020
+Then turn off all the other previews.
+
+43
+00:03:05.650 --> 00:03:07.074
+Turn the small gear.
+
+44
+00:03:07.104 --> 00:03:09.296
+The big one goes slower, the other way.
+
+45
+00:03:09.926 --> 00:03:12.410
+Now change the teeth, and look at the centres.
+
+46
+00:03:13.040 --> 00:03:15.833
+Two gears mesh when their teeth are the same size.
+
+47
+00:03:15.863 --> 00:03:17.881
+That size is called the module.
+
+48
+00:03:17.911 --> 00:03:20.051
+So don't move the centres by eye.
+
+49
+00:03:20.081 --> 00:03:22.819
+It's half the sum of the teeth, times the module.
+
+50
+00:03:22.849 --> 00:03:25.695
+The finished definition is on the Tigre archive.

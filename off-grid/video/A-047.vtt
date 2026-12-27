@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.670
+Lines between two curves.
+
+2
+00:00:02.700 --> 00:00:06.556
+One is straight and one is wavy, and we draw every step in between.
+
+3
+00:00:06.586 --> 00:00:09.082
+Each line is a small mix of both ends.
+
+4
+00:00:10.712 --> 00:00:11.968
+Six sliders.
+
+5
+00:00:11.998 --> 00:00:17.163
+The length, the depth, the number of steps, the height of the wave, how many waves, and the size of the bar.
+
+6
+00:00:18.243 --> 00:00:20.911
+Range walks along the curve in sixty steps.
+
+7
+00:00:21.541 --> 00:00:25.689
+The first Expression is the full wave, and it calms down at both ends.
+
+8
+00:00:25.719 --> 00:00:28.119
+The second one is the place along the length.
+
+9
+00:00:28.149 --> 00:00:30.398
+The straight curve doesn't need a formula.
+
+10
+00:00:30.428 --> 00:00:31.785
+It's just zero.
+
+11
+00:00:32.865 --> 00:00:35.540
+Now give each line a number, from zero to one.
+
+12
+00:00:35.570 --> 00:00:38.621
+Zero is the straight one, and one is the full wave.
+
+13
+00:00:39.251 --> 00:00:42.460
+The same number also decides how far back it stands.
+
+14
+00:00:43.090 --> 00:00:44.594
+And this is the mix.
+
+15
+00:00:44.624 --> 00:00:46.442
+The wave times that number.
+
+16
+00:00:46.472 --> 00:00:48.789
+Graft it, and each line gets its own.
+
+17
+00:00:48.819 --> 00:00:50.498
+Interpolate draws them.
+
+18
+00:00:51.578 --> 00:00:55.463
+To turn a line into a bar, we need to know which way is up from the curve.
+
+19
+00:00:55.493 --> 00:00:58.082
+Divide it, and cross its direction with Y.
+
+20
+00:00:58.712 --> 00:01:02.240
+Move the points a little up and a little down, and draw both curves.
+
+21
+00:01:08.912 --> 00:01:10.405
+Loft between them.
+
+22
+00:01:12.912 --> 00:01:15.624
+Then extrude the strip, and every bar is solid.
+
+23
+00:01:16.912 --> 00:01:19.181
+The first and the last one go orange.
+
+24
+00:01:19.211 --> 00:01:21.618
+Those are the two curves we started with.
+
+25
+00:01:22.698 --> 00:01:24.862
+A panel at each end holds them all.
+
+26
+00:01:32.898 --> 00:01:35.050
+To finish, give each part its colour.
+
+27
+00:01:35.080 --> 00:01:37.550
+That's a Colour Swatch and a Custom Preview.
+
+28
+00:01:37.580 --> 00:01:39.700
+Then turn off all the other previews.
+
+29
+00:01:40.330 --> 00:01:42.322
+Four steps, and you see lines.
+
+30
+00:01:42.352 --> 00:01:44.321
+Fifty, and you see a surface.
+
+31
+00:01:44.951 --> 00:01:46.747
+Now more waves, and higher.
+
+32
+00:01:47.377 --> 00:01:50.175
+Every line between two curves is a mix of both.
+
+33
+00:01:50.205 --> 00:01:53.976
+But draw both curves in the same direction, or the lines will cross.
+
+34
+00:01:54.006 --> 00:01:56.852
+The finished definition is on the Tigre archive.

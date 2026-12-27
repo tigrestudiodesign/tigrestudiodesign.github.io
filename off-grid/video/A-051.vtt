@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.969
+A pipe run.
+
+2
+00:00:01.999 --> 00:00:04.233
+It starts as six points in a list.
+
+3
+00:00:04.263 --> 00:00:07.402
+Then a line, then round corners, and the pipe comes last.
+
+4
+00:00:07.432 --> 00:00:09.934
+It's the same for any pipe, handle or rail.
+
+5
+00:00:11.564 --> 00:00:12.888
+Five sliders.
+
+6
+00:00:12.918 --> 00:00:18.227
+How far it runs, how high it climbs, the size of the pipe, the bend, and how many pipes you want.
+
+7
+00:00:19.307 --> 00:00:21.241
+We write the path as two lists.
+
+8
+00:00:21.271 --> 00:00:23.239
+One for X and one for Z.
+
+9
+00:00:23.269 --> 00:00:25.452
+Up, across, up, across and down.
+
+10
+00:00:26.082 --> 00:00:28.147
+Construct Point puts them together.
+
+11
+00:00:28.177 --> 00:00:29.426
+Six corners.
+
+12
+00:00:30.506 --> 00:00:32.665
+PolyLine joins them, in order.
+
+13
+00:00:32.695 --> 00:00:34.734
+Right now all the corners are sharp.
+
+14
+00:00:35.814 --> 00:00:37.940
+Before we round them, a safety check.
+
+15
+00:00:37.970 --> 00:00:40.712
+The bend can never be bigger than the space we have.
+
+16
+00:00:41.342 --> 00:00:44.071
+Fillet puts the same radius on every corner.
+
+17
+00:00:44.101 --> 00:00:46.569
+Now it looks like something you could really bend.
+
+18
+00:00:47.649 --> 00:00:48.994
+And now the pipe.
+
+19
+00:00:49.024 --> 00:00:50.741
+It comes last, always.
+
+20
+00:00:51.821 --> 00:00:56.241
+To repeat it, Series counts the pipes, and we space them by their own size.
+
+21
+00:00:56.871 --> 00:00:59.396
+Move copies the finished pipe to each place.
+
+22
+00:01:00.026 --> 00:01:01.704
+One of them goes orange.
+
+23
+00:01:04.476 --> 00:01:06.218
+Each pipe has two ends.
+
+24
+00:01:06.248 --> 00:01:09.448
+We take the points and copy them, like we did with the pipes.
+
+25
+00:01:10.078 --> 00:01:11.796
+A flat disc on each one.
+
+26
+00:01:11.826 --> 00:01:13.184
+That's the flange.
+
+27
+00:01:15.578 --> 00:01:17.408
+And six bolts around it.
+
+28
+00:01:17.438 --> 00:01:19.980
+Six angles, one small cylinder for each.
+
+29
+00:01:26.228 --> 00:01:31.309
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+30
+00:01:33.378 --> 00:01:36.065
+Ask for a bend that's too big, with a small climb.
+
+31
+00:01:36.095 --> 00:01:38.339
+It gets limited, and it doesn't break.
+
+32
+00:01:38.969 --> 00:01:40.673
+Now more pipes, and thicker.
+
+33
+00:01:41.303 --> 00:01:43.284
+The list of points is the design.
+
+34
+00:01:43.314 --> 00:01:45.045
+The pipe is only its skin.
+
+35
+00:01:45.075 --> 00:01:47.724
+And always round the path first, then pipe it.
+
+36
+00:01:47.754 --> 00:01:49.219
+Never the other way.
+
+37
+00:01:49.249 --> 00:01:52.095
+The finished definition is on the Tigre archive.

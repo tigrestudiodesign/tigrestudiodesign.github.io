@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.256
+Sorted boxes.
+
+2
+00:00:02.286 --> 00:00:04.077
+The same boxes, twice.
+
+3
+00:00:04.107 --> 00:00:06.129
+At the back, in the order they came.
+
+4
+00:00:06.159 --> 00:00:08.149
+At the front, from short to tall.
+
+5
+00:00:08.179 --> 00:00:10.762
+This one is about lists, and it's worth your time.
+
+6
+00:00:12.392 --> 00:00:13.716
+Five sliders.
+
+7
+00:00:13.746 --> 00:00:18.086
+The number of boxes, the shortest and the tallest, the size of a box, and the seed.
+
+8
+00:00:19.166 --> 00:00:22.334
+Random numbers from zero to one, turned into heights.
+
+9
+00:00:22.364 --> 00:00:24.634
+They go from the shortest to the tallest.
+
+10
+00:00:25.714 --> 00:00:28.713
+Number the boxes, and give each one a place in the row.
+
+11
+00:00:29.343 --> 00:00:31.398
+Center Box makes the back row.
+
+12
+00:00:31.428 --> 00:00:33.127
+Nothing is sorted yet.
+
+13
+00:00:36.543 --> 00:00:37.889
+Now Sort List.
+
+14
+00:00:37.919 --> 00:00:39.515
+The heights go into K.
+
+15
+00:00:39.545 --> 00:00:41.351
+That's the key it sorts by.
+
+16
+00:00:41.381 --> 00:00:45.039
+The box numbers go into A, and they travel along with their heights.
+
+17
+00:00:45.069 --> 00:00:47.343
+So we always know which box is which.
+
+18
+00:00:48.423 --> 00:00:50.758
+The front row uses the sorted heights.
+
+19
+00:00:50.788 --> 00:00:53.466
+Same places, same boxes, now in order.
+
+20
+00:00:54.723 --> 00:00:58.781
+Then we split them into six groups by height, and each group gets a colour.
+
+21
+00:00:58.811 --> 00:01:00.684
+That's a chain of Dispatches.
+
+22
+00:01:11.473 --> 00:01:13.616
+This part shows what the sort did.
+
+23
+00:01:13.646 --> 00:01:16.840
+A line goes from the old place of each box to the new one.
+
+24
+00:01:18.923 --> 00:01:20.952
+A thin pipe, so you can see it.
+
+25
+00:01:21.582 --> 00:01:23.371
+And a base for both rows.
+
+26
+00:01:28.782 --> 00:01:33.863
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+27
+00:01:42.532 --> 00:01:43.874
+Pick a new seed.
+
+28
+00:01:43.904 --> 00:01:46.845
+Follow one of the dark lines, from the back to the front.
+
+29
+00:01:47.475 --> 00:01:49.229
+More boxes, or fewer.
+
+30
+00:01:49.859 --> 00:01:52.723
+Sort the sizes, and carry the boxes along with them.
+
+31
+00:01:52.753 --> 00:01:56.312
+If you only sort the numbers, they no longer belong to the right box.
+
+32
+00:01:56.342 --> 00:01:58.191
+That's what the A input is for.
+
+33
+00:01:58.221 --> 00:02:01.067
+The finished definition is on the Tigre archive.

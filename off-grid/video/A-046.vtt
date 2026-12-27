@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.269
+A cabinet handle.
+
+2
+00:00:02.299 --> 00:00:04.839
+It's a small thing, but you touch it every day.
+
+3
+00:00:04.869 --> 00:00:08.455
+One path, one section, and a little swell where your fingers go.
+
+4
+00:00:10.085 --> 00:00:11.409
+Five sliders.
+
+5
+00:00:11.439 --> 00:00:14.125
+The length, the reach, the bar, the belly, and the foot.
+
+6
+00:00:14.155 --> 00:00:16.237
+Reach is the space for your fingers.
+
+7
+00:00:17.317 --> 00:00:20.305
+We go around half a circle, in sixty-four steps.
+
+8
+00:00:20.935 --> 00:00:25.097
+These two formulas push the half circle out, so it looks more like a handle.
+
+9
+00:00:25.127 --> 00:00:26.750
+Up, across, and down.
+
+10
+00:00:26.780 --> 00:00:28.791
+The belly adds a bit more in the middle.
+
+11
+00:00:29.421 --> 00:00:30.806
+And that's the path.
+
+12
+00:00:32.371 --> 00:00:35.662
+To place a section, we need to know which way the path is going.
+
+13
+00:00:35.692 --> 00:00:39.819
+So for every point, we also find the one before it and the one after it.
+
+14
+00:00:42.121 --> 00:00:44.454
+The arrow between them is the direction.
+
+15
+00:00:45.084 --> 00:00:48.473
+Two Cross Products give us a plane that stands square to the path.
+
+16
+00:00:48.503 --> 00:00:50.010
+One for each point.
+
+17
+00:00:51.090 --> 00:00:53.018
+The radius swells in the middle.
+
+18
+00:00:53.048 --> 00:00:55.668
+It's twenty-five percent bigger where you hold it.
+
+19
+00:00:56.298 --> 00:00:58.321
+We use an Ellipse, not a circle.
+
+20
+00:00:58.351 --> 00:01:00.731
+A slight oval feels better in your hand.
+
+21
+00:01:02.248 --> 00:01:05.025
+Loft through all the sections, and cap both ends.
+
+22
+00:01:05.055 --> 00:01:06.406
+One clean piece.
+
+23
+00:01:07.748 --> 00:01:10.304
+The foot is a small profile, turned around.
+
+24
+00:01:16.348 --> 00:01:17.952
+Copy it to both ends.
+
+25
+00:01:17.982 --> 00:01:19.659
+That's where the screws go.
+
+26
+00:01:21.948 --> 00:01:24.494
+And a bit of drawer, so you can see it in place.
+
+27
+00:01:27.898 --> 00:01:29.359
+Last step, the colour.
+
+28
+00:01:29.389 --> 00:01:32.882
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+29
+00:01:32.912 --> 00:01:36.619
+Hide the preview of everything else, so you only see the finished piece.
+
+30
+00:01:37.249 --> 00:01:39.326
+Take the reach under twenty-five.
+
+31
+00:01:39.356 --> 00:01:41.007
+Would your fingers fit?
+
+32
+00:01:41.637 --> 00:01:43.170
+Now give it more belly.
+
+33
+00:01:43.800 --> 00:01:48.044
+A comfortable handle is a path, and a section that swells where you hold it.
+
+34
+00:01:48.073 --> 00:01:50.220
+And don't keep it perfectly round.
+
+35
+00:01:50.250 --> 00:01:52.136
+A slight oval feels better.
+
+36
+00:01:52.166 --> 00:01:55.012
+The finished definition is on the Tigre archive.

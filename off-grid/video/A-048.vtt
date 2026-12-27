@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.074
+Woven lists.
+
+2
+00:00:02.104 --> 00:00:06.197
+We have three lists of blocks, and a pattern decides which one comes next.
+
+3
+00:00:06.227 --> 00:00:08.147
+It's like putting beads on a string.
+
+4
+00:00:09.777 --> 00:00:11.034
+Six sliders.
+
+5
+00:00:11.064 --> 00:00:14.753
+The blocks in a row, the rows, the size of a block, and then the pattern.
+
+6
+00:00:14.783 --> 00:00:18.162
+How many from list A, how many from B, and how many from C.
+
+7
+00:00:19.242 --> 00:00:22.163
+Add the three numbers, and you have the length of the pattern.
+
+8
+00:00:22.193 --> 00:00:24.008
+After that, it starts again.
+
+9
+00:00:25.088 --> 00:00:26.836
+One shape for each list.
+
+10
+00:00:26.866 --> 00:00:28.460
+The first is a box.
+
+11
+00:00:32.538 --> 00:00:34.394
+The second is a cylinder.
+
+12
+00:00:38.138 --> 00:00:39.929
+And the third is a pyramid.
+
+13
+00:00:39.959 --> 00:00:42.368
+A square, pulled up to a point, and closed.
+
+14
+00:00:46.488 --> 00:00:50.283
+Number every place on the table, and find its row and its column.
+
+15
+00:00:51.638 --> 00:00:53.431
+Then give each one a position.
+
+16
+00:00:57.688 --> 00:00:59.122
+This is the pattern.
+
+17
+00:00:59.152 --> 00:01:03.640
+Add the row and the column, and keep what's left after dividing by its length.
+
+18
+00:01:03.670 --> 00:01:06.959
+The row is there, so every line starts one step later.
+
+19
+00:01:07.589 --> 00:01:10.427
+If that number is small, the place goes to list A.
+
+20
+00:01:10.457 --> 00:01:12.149
+Dispatch sends it there.
+
+21
+00:01:12.779 --> 00:01:15.705
+The rest gets split one more time, into B and C.
+
+22
+00:01:19.979 --> 00:01:22.817
+Move takes the box to all the places in list A.
+
+23
+00:01:23.529 --> 00:01:25.370
+The cylinder goes to list B.
+
+24
+00:01:27.529 --> 00:01:29.480
+And the pyramid goes to list C.
+
+25
+00:01:31.529 --> 00:01:33.056
+A base for all of them.
+
+26
+00:01:41.029 --> 00:01:46.110
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+27
+00:01:48.178 --> 00:01:49.820
+Set list B to zero.
+
+28
+00:01:49.850 --> 00:01:51.424
+The cylinders are gone.
+
+29
+00:01:52.054 --> 00:01:54.165
+Now change the rest of the pattern.
+
+30
+00:01:54.795 --> 00:01:59.334
+A pattern of zeros, ones and twos tells Grasshopper which list to take from next.
+
+31
+00:01:59.364 --> 00:02:00.900
+Check your counts, though.
+
+32
+00:02:00.930 --> 00:02:03.159
+When one list runs out, you get gaps.
+
+33
+00:02:03.189 --> 00:02:06.035
+The finished definition is on the Tigre archive.
