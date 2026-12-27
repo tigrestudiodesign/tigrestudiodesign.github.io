@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.983
+A lattice between two surfaces.
+
+2
+00:00:03.013 --> 00:00:05.582
+There's a quiet sheet below and a wave above.
+
+3
+00:00:05.612 --> 00:00:09.574
+We fill the space with one small cell, and every copy bends to fit.
+
+4
+00:00:11.204 --> 00:00:12.460
+Six sliders.
+
+5
+00:00:12.490 --> 00:00:16.101
+The side, the cells, the layers, the thickness, the wave, and the strut.
+
+6
+00:00:17.181 --> 00:00:19.536
+The cell is eight struts that meet in the middle.
+
+7
+00:00:19.566 --> 00:00:22.057
+So we only need the eight corners of a box.
+
+8
+00:00:22.087 --> 00:00:24.447
+Three short lists, with zeros and ones.
+
+9
+00:00:25.527 --> 00:00:28.007
+Now count the cells in three directions.
+
+10
+00:00:28.037 --> 00:00:30.610
+One long list, split into A, B and C.
+
+11
+00:00:32.977 --> 00:00:35.723
+Add the corners, and divide by the number of cells.
+
+12
+00:00:35.753 --> 00:00:39.723
+So every corner gets a place from zero to one, inside the space.
+
+13
+00:00:40.877 --> 00:00:42.862
+The same for the middle of each cell.
+
+14
+00:00:42.892 --> 00:00:44.586
+That's just plus a half.
+
+15
+00:00:49.227 --> 00:00:50.801
+Now two surfaces.
+
+16
+00:00:50.831 --> 00:00:54.271
+The one on top is a wave, and the one below hardly moves.
+
+17
+00:00:54.301 --> 00:00:56.612
+We ask for both heights at every corner.
+
+18
+00:00:57.242 --> 00:00:58.810
+And at every centre.
+
+19
+00:01:01.692 --> 00:01:03.074
+This is the key.
+
+20
+00:01:03.104 --> 00:01:06.239
+If Z is zero, the point sits on the bottom surface.
+
+21
+00:01:06.269 --> 00:01:08.294
+If it's one, it sits on the top.
+
+22
+00:01:08.324 --> 00:01:10.015
+In between, it slides.
+
+23
+00:01:10.645 --> 00:01:11.907
+All the corners.
+
+24
+00:01:16.145 --> 00:01:17.609
+And all the centres.
+
+25
+00:01:22.195 --> 00:01:24.421
+Join each centre with its eight corners.
+
+26
+00:01:24.451 --> 00:01:26.472
+Graft the centres, so they match.
+
+27
+00:01:27.102 --> 00:01:28.735
+A pipe on every line.
+
+28
+00:01:28.765 --> 00:01:30.502
+Over a thousand struts.
+
+29
+00:01:30.532 --> 00:01:33.306
+If you want one clean mesh to print, use Dendro.
+
+30
+00:01:33.936 --> 00:01:35.601
+A ball at each centre.
+
+31
+00:01:37.936 --> 00:01:39.699
+The top layer goes orange.
+
+32
+00:01:43.986 --> 00:01:45.446
+Last step, the colour.
+
+33
+00:01:45.476 --> 00:01:48.969
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+34
+00:01:48.999 --> 00:01:52.706
+Hide the preview of everything else, so you only see the finished piece.
+
+35
+00:01:53.336 --> 00:01:56.520
+Three layers with thin struts, then one layer with thick ones.
+
+36
+00:01:57.150 --> 00:01:58.606
+Now a bigger wave.
+
+37
+00:01:59.236 --> 00:02:01.315
+The lattice doesn't know about the shape.
+
+38
+00:02:01.345 --> 00:02:03.489
+It only fills the box you give it.
+
+39
+00:02:03.519 --> 00:02:07.505
+If your cells look squashed, change the number of layers to match the thickness.
+
+40
+00:02:07.535 --> 00:02:10.381
+The finished definition is on the Tigre archive.

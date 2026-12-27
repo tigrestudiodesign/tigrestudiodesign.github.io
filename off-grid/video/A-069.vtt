@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.267
+A warehouse rack.
+
+2
+00:00:02.297 --> 00:00:04.672
+Uprights, beams, braces and shelves.
+
+3
+00:00:04.702 --> 00:00:08.497
+Three counts and three sizes, and the definition knows the rest.
+
+4
+00:00:10.127 --> 00:00:11.451
+Five sliders.
+
+5
+00:00:11.481 --> 00:00:15.262
+The bays, the levels, the width of a bay, the depth, and the height of a level.
+
+6
+00:00:16.342 --> 00:00:20.047
+The height is the levels times the level height, plus a bit on top.
+
+7
+00:00:20.677 --> 00:00:22.406
+Here's something to remember.
+
+8
+00:00:22.436 --> 00:00:24.382
+Two bays need three frames.
+
+9
+00:00:24.412 --> 00:00:26.670
+So it's always one more frame than bays.
+
+10
+00:00:27.877 --> 00:00:31.269
+Each frame has two posts, one at the front and one at the back.
+
+11
+00:00:32.927 --> 00:00:34.986
+With a small foot under each one.
+
+12
+00:00:36.927 --> 00:00:38.573
+How many braces fit?
+
+13
+00:00:38.603 --> 00:00:40.953
+We round up, so they never get too long.
+
+14
+00:00:41.583 --> 00:00:42.966
+Now a zigzag.
+
+15
+00:00:42.996 --> 00:00:45.954
+Front, back, front, back, a little higher every time.
+
+16
+00:00:48.333 --> 00:00:52.777
+To draw it, take the list without its last point, and the list without its first one.
+
+17
+00:00:52.807 --> 00:00:54.871
+Join them, and you have every brace.
+
+18
+00:00:55.951 --> 00:00:58.054
+Each shelf has a bay and a level.
+
+19
+00:00:58.084 --> 00:01:00.357
+That gives us its centre and its height.
+
+20
+00:01:03.401 --> 00:01:06.050
+Then the beams, one at the front and one at the back.
+
+21
+00:01:09.451 --> 00:01:11.751
+A thin board on every pair of beams.
+
+22
+00:01:18.501 --> 00:01:20.398
+Now let's put something on it.
+
+23
+00:01:20.428 --> 00:01:24.015
+Two places on every shelf, with a random height for each box.
+
+24
+00:01:24.645 --> 00:01:27.589
+If the number is very low, we leave that place empty.
+
+25
+00:01:27.619 --> 00:01:29.524
+A full rack doesn't look real.
+
+26
+00:01:34.845 --> 00:01:36.436
+And there are the boxes.
+
+27
+00:01:43.195 --> 00:01:48.277
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+28
+00:01:53.645 --> 00:01:54.723
+Add a bay.
+
+29
+00:01:54.753 --> 00:01:56.725
+You only get one more frame.
+
+30
+00:01:57.355 --> 00:01:59.394
+More levels, a bit closer together.
+
+31
+00:02:00.024 --> 00:02:03.140
+Three counts and three sizes describe the whole rack.
+
+32
+00:02:03.170 --> 00:02:05.763
+And don't put two frames where two bays meet.
+
+33
+00:02:05.793 --> 00:02:06.996
+They share one.
+
+34
+00:02:07.026 --> 00:02:09.872
+The finished definition is on the Tigre archive.

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.115
+A lattice sphere.
+
+2
+00:00:02.145 --> 00:00:05.811
+A ball full of small cells, cut open so you can see inside.
+
+3
+00:00:05.841 --> 00:00:08.432
+The struts are thick at the skin and thin at the core.
+
+4
+00:00:10.062 --> 00:00:11.386
+Five sliders.
+
+5
+00:00:11.416 --> 00:00:15.940
+The radius, the cells across, the strut at the core, the strut at the skin, and the cut.
+
+6
+00:00:17.020 --> 00:00:20.868
+Divide the ball by the number of cells, and you know how big a cell is.
+
+7
+00:00:21.498 --> 00:00:23.510
+Count them in three directions.
+
+8
+00:00:29.398 --> 00:00:31.420
+This gives a full cube of cells.
+
+9
+00:00:31.450 --> 00:00:33.574
+Next, we carve the ball out of it.
+
+10
+00:00:35.448 --> 00:00:38.181
+Measure the distance from each cell to the centre.
+
+11
+00:00:38.211 --> 00:00:40.771
+If it's further than the radius, it's outside.
+
+12
+00:00:41.851 --> 00:00:44.262
+Then we cut the front off, so you can look in.
+
+13
+00:00:45.401 --> 00:00:49.086
+Cull Pattern keeps the good cells, and we keep their distances too.
+
+14
+00:00:49.116 --> 00:00:50.313
+We'll need them.
+
+15
+00:00:51.393 --> 00:00:53.424
+Each cell gets its eight corners.
+
+16
+00:01:01.143 --> 00:01:03.435
+Some of those corners stick out of the ball.
+
+17
+00:01:03.465 --> 00:01:07.025
+This Expression finds them, and says how much to pull them back.
+
+18
+00:01:07.655 --> 00:01:10.013
+So now they sit exactly on the skin.
+
+19
+00:01:13.255 --> 00:01:15.276
+And we do the same with the centres.
+
+20
+00:01:20.455 --> 00:01:21.883
+Now the best part.
+
+21
+00:01:21.913 --> 00:01:24.270
+The strut size depends on the distance.
+
+22
+00:01:24.300 --> 00:01:26.212
+Thin at the core, thick at the skin.
+
+23
+00:01:26.842 --> 00:01:28.878
+Join the centres and the corners.
+
+24
+00:01:29.508 --> 00:01:31.673
+And give every line its own pipe.
+
+25
+00:01:32.303 --> 00:01:33.969
+A ball at each centre.
+
+26
+00:01:36.303 --> 00:01:38.443
+The ones near the skin go orange.
+
+27
+00:01:42.353 --> 00:01:44.506
+To finish, give each part its colour.
+
+28
+00:01:44.536 --> 00:01:47.005
+That's a Colour Swatch and a Custom Preview.
+
+29
+00:01:47.035 --> 00:01:49.155
+Then turn off all the other previews.
+
+30
+00:01:49.785 --> 00:01:51.243
+Swap the sizes.
+
+31
+00:01:51.273 --> 00:01:53.245
+A thick core, and a thin skin.
+
+32
+00:01:53.875 --> 00:01:55.969
+Now open the cut, and close it.
+
+33
+00:01:56.599 --> 00:02:00.327
+Change the strut, not the cell, and one part can be soft and hard.
+
+34
+00:02:00.357 --> 00:02:03.902
+Just pull the outer points back to the sphere, so nothing sticks out.
+
+35
+00:02:03.932 --> 00:02:06.778
+The finished definition is on the Tigre archive.

@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.119
+A trail sole.
+
+2
+00:00:02.149 --> 00:00:03.958
+The lugs are little arrows.
+
+3
+00:00:03.988 --> 00:00:09.505
+They point one way under the heel and the other way under the toe, so you have grip going up and coming down.
+
+4
+00:00:11.135 --> 00:00:12.459
+Five sliders.
+
+5
+00:00:12.490 --> 00:00:16.169
+The length, the width, the space between the lugs, their height, and their width.
+
+6
+00:00:17.249 --> 00:00:19.032
+We go around the foot once.
+
+7
+00:00:19.062 --> 00:00:22.705
+Range walks from the heel to the toe, and another one walks back.
+
+8
+00:00:23.335 --> 00:00:25.576
+The script reads the width at each step.
+
+9
+00:00:28.835 --> 00:00:33.243
+Then X and Y, with a little swing to the side, because a foot isn't straight.
+
+10
+00:00:33.273 --> 00:00:34.918
+PolyLine closes it.
+
+11
+00:00:35.585 --> 00:00:37.273
+Fill it and extrude it.
+
+12
+00:00:37.303 --> 00:00:38.571
+That's the sole.
+
+13
+00:00:40.035 --> 00:00:41.533
+How many rows fit?
+
+14
+00:00:41.563 --> 00:00:45.166
+Length divided by spacing, and each row gets its place.
+
+15
+00:00:45.796 --> 00:00:47.942
+We check how wide the foot is there.
+
+16
+00:00:47.972 --> 00:00:50.187
+If it's too narrow, we skip that row.
+
+17
+00:00:51.396 --> 00:00:54.275
+And we keep a border, so no lug goes over the edge.
+
+18
+00:00:57.446 --> 00:01:00.045
+Wide rows get more lugs than narrow ones.
+
+19
+00:01:00.675 --> 00:01:03.010
+And each lug gets its place in the row.
+
+20
+00:01:10.175 --> 00:01:11.586
+Now the direction.
+
+21
+00:01:11.616 --> 00:01:15.658
+Under the heel it points one way, and further forward it points the other way.
+
+22
+00:01:15.688 --> 00:01:18.280
+It's one If, and that's what makes the sole work.
+
+23
+00:01:19.360 --> 00:01:21.402
+A chevron is only six points.
+
+24
+00:01:21.432 --> 00:01:24.649
+Two short lists give its shape, and the direction bends it.
+
+25
+00:01:25.279 --> 00:01:27.304
+Move copies it to every place.
+
+26
+00:01:31.329 --> 00:01:33.229
+Close the outline at the bottom.
+
+27
+00:01:33.859 --> 00:01:36.043
+Make a smaller copy, and move it up.
+
+28
+00:01:39.459 --> 00:01:41.459
+Loft between them and cap it.
+
+29
+00:01:41.489 --> 00:01:44.308
+The sides are sloped, so the rubber can leave the mould.
+
+30
+00:01:45.059 --> 00:01:47.147
+The heel and the ball go orange.
+
+31
+00:01:49.509 --> 00:01:50.970
+Last step, the colour.
+
+32
+00:01:51.000 --> 00:01:54.493
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+33
+00:01:54.523 --> 00:01:58.229
+Hide the preview of everything else, so you only see the finished piece.
+
+34
+00:01:58.859 --> 00:02:00.581
+Open the spacing for mud.
+
+35
+00:02:00.611 --> 00:02:02.230
+Then close it for rock.
+
+36
+00:02:02.860 --> 00:02:04.259
+Now higher lugs.
+
+37
+00:02:04.889 --> 00:02:10.089
+Lugs grip against the way you push, so the heel and the toe point in opposite directions.
+
+38
+00:02:10.119 --> 00:02:11.436
+And keep a border.
+
+39
+00:02:11.466 --> 00:02:13.477
+A lug on the edge will tear off.
+
+40
+00:02:13.507 --> 00:02:16.353
+The finished definition is on the Tigre archive.
