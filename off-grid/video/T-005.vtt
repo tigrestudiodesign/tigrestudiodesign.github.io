@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.165
+A pleated lamp.
+
+2
+00:00:02.195 --> 00:00:05.118
+If you fold a thin sheet back and forth, it gets stiff.
+
+3
+00:00:05.148 --> 00:00:07.751
+That's why paper lamps can stand on their own.
+
+4
+00:00:09.381 --> 00:00:10.638
+Six sliders.
+
+5
+00:00:10.668 --> 00:00:16.023
+The height of the shade, the bottom radius, the top radius, the pleats, how deep they are, and the belly.
+
+6
+00:00:17.103 --> 00:00:18.860
+Two points for each pleat.
+
+7
+00:00:20.653 --> 00:00:22.443
+Spread them around the circle.
+
+8
+00:00:23.153 --> 00:00:25.435
+One goes out and the next one goes in.
+
+9
+00:00:25.465 --> 00:00:26.874
+That's the zigzag.
+
+10
+00:00:27.954 --> 00:00:31.141
+The shade goes from the bottom radius to the top radius.
+
+11
+00:00:31.171 --> 00:00:33.397
+And the belly adds a little curve in the middle.
+
+12
+00:00:34.477 --> 00:00:37.538
+Put the zigzag on the profile, one ring at each height.
+
+13
+00:00:38.168 --> 00:00:40.143
+PolyLine, not Interpolate.
+
+14
+00:00:40.173 --> 00:00:42.174
+We want the folds to stay sharp.
+
+15
+00:00:44.918 --> 00:00:48.861
+The inside is the same ring, one point six millimetres smaller.
+
+16
+00:00:51.668 --> 00:00:53.869
+Loft both, and use the Straight option.
+
+17
+00:00:57.168 --> 00:00:59.383
+Close the bottom and the top edges.
+
+18
+00:01:06.268 --> 00:01:07.338
+And join.
+
+19
+00:01:07.368 --> 00:01:09.635
+The whole shade is one closed solid.
+
+20
+00:01:10.718 --> 00:01:12.783
+The bulb sits halfway up the shade.
+
+21
+00:01:13.413 --> 00:01:16.305
+The stem and the foot are one profile, turned around.
+
+22
+00:01:21.313 --> 00:01:22.645
+Here's the bulb.
+
+23
+00:01:26.813 --> 00:01:28.843
+Three thin arms hold the shade.
+
+24
+00:01:38.613 --> 00:01:40.216
+A rod goes up to them.
+
+25
+00:01:45.363 --> 00:01:47.329
+And a small collar where they meet.
+
+26
+00:01:56.013 --> 00:01:58.166
+To finish, give each part its colour.
+
+27
+00:01:58.196 --> 00:02:00.665
+That's a Colour Swatch and a Custom Preview.
+
+28
+00:02:00.695 --> 00:02:02.815
+Then turn off all the other previews.
+
+29
+00:02:04.813 --> 00:02:07.511
+Push the belly below zero, and you get a waist.
+
+30
+00:02:07.541 --> 00:02:08.911
+Then the other way.
+
+31
+00:02:09.541 --> 00:02:11.120
+Now play with the pleats.
+
+32
+00:02:11.750 --> 00:02:13.757
+Folds make a thin sheet stiff.
+
+33
+00:02:13.787 --> 00:02:18.712
+Always use an even number of points around, two for each pleat, or the last one breaks.
+
+34
+00:02:18.742 --> 00:02:21.588
+The finished definition is on the Tigre archive.

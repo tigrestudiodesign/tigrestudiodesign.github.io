@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.283
+A headphone stand.
+
+2
+00:00:02.313 --> 00:00:04.907
+It's nine flat boards on two steel rods.
+
+3
+00:00:04.937 --> 00:00:09.161
+Every board is a little different, so together they look like one soft shape.
+
+4
+00:00:10.791 --> 00:00:12.115
+Five sliders.
+
+5
+00:00:12.145 --> 00:00:17.016
+The height, the width of the saddle, the thickness of the board, the gap between boards, and the base.
+
+6
+00:00:18.096 --> 00:00:19.606
+How many boards fit?
+
+7
+00:00:19.636 --> 00:00:23.566
+Divide the saddle width by one board plus one gap, and round down.
+
+8
+00:00:24.196 --> 00:00:26.520
+Then give each board its place in X.
+
+9
+00:00:30.146 --> 00:00:32.038
+This is the important number.
+
+10
+00:00:32.068 --> 00:00:34.595
+It's one in the middle and zero at both ends.
+
+11
+00:00:35.225 --> 00:00:38.105
+Use it for the head, the stem, the top and the base.
+
+12
+00:00:38.135 --> 00:00:41.552
+So the middle board is the biggest, and the last ones are smaller.
+
+13
+00:00:42.632 --> 00:00:44.010
+Now the outline.
+
+14
+00:00:44.040 --> 00:00:46.026
+First, the heights up one side.
+
+15
+00:00:46.656 --> 00:00:49.581
+This long Expression gives the half width at each height.
+
+16
+00:00:49.611 --> 00:00:51.606
+Wide at the foot, thin at the stem.
+
+17
+00:00:52.236 --> 00:00:54.787
+The head is an arc, made with sine and cosine.
+
+18
+00:00:57.836 --> 00:01:00.911
+Merge the side, the head, and the other side in reverse.
+
+19
+00:01:00.941 --> 00:01:03.227
+That way the points go all the way round.
+
+20
+00:01:04.586 --> 00:01:06.999
+One closed PolyLine for every board.
+
+21
+00:01:07.029 --> 00:01:08.650
+All nine are different.
+
+22
+00:01:09.730 --> 00:01:11.177
+Fill the outlines.
+
+23
+00:01:11.807 --> 00:01:14.324
+And extrude them by the thickness of the board.
+
+24
+00:01:15.807 --> 00:01:17.773
+The one in the middle goes orange.
+
+25
+00:01:21.757 --> 00:01:23.919
+Two rods hold everything together.
+
+26
+00:01:23.949 --> 00:01:26.955
+One is low in the foot, and the other is up in the head.
+
+27
+00:01:27.585 --> 00:01:29.854
+Draw a Line at each level, and Pipe it.
+
+28
+00:01:35.935 --> 00:01:37.396
+Last step, the colour.
+
+29
+00:01:37.426 --> 00:01:40.918
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+30
+00:01:40.948 --> 00:01:44.655
+Hide the preview of everything else, so you only see the finished piece.
+
+31
+00:01:45.285 --> 00:01:46.885
+Close the gap to zero.
+
+32
+00:01:46.915 --> 00:01:48.620
+Then open it to six.
+
+33
+00:01:49.250 --> 00:01:51.670
+Now a wider saddle, with thicker boards.
+
+34
+00:01:52.300 --> 00:01:56.021
+A row of flat boards can look soft when each outline changes a little.
+
+35
+00:01:56.051 --> 00:01:58.879
+Don't loft them, or you can't cut them from a flat sheet.
+
+36
+00:01:58.909 --> 00:02:01.755
+The finished definition is on the Tigre archive.

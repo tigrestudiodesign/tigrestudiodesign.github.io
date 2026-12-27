@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.352
+A twisted rib lamp.
+
+2
+00:00:02.382 --> 00:00:05.868
+Plywood fins lean around a warm bulb, and two discs hold them.
+
+3
+00:00:07.498 --> 00:00:08.822
+Five sliders.
+
+4
+00:00:08.852 --> 00:00:13.445
+The height, the radius, how many fins, how much they lean, and the thickness of the board.
+
+5
+00:00:14.525 --> 00:00:16.221
+We draw one fin only.
+
+6
+00:00:16.251 --> 00:00:18.764
+Twenty-five steps, from the bottom to the top.
+
+7
+00:00:19.394 --> 00:00:21.573
+The outer edge bulges in the middle.
+
+8
+00:00:22.203 --> 00:00:25.117
+The inner edge follows it, a bit closer to the bulb.
+
+9
+00:00:26.653 --> 00:00:27.908
+Now the lean.
+
+10
+00:00:27.938 --> 00:00:30.023
+The angle changes with the height.
+
+11
+00:00:30.053 --> 00:00:32.603
+It goes back at the bottom and forward at the top.
+
+12
+00:00:33.683 --> 00:00:36.045
+At every height, the fin has four corners.
+
+13
+00:00:36.075 --> 00:00:38.091
+Two outside and two inside.
+
+14
+00:00:38.721 --> 00:00:42.428
+Rotate them by the lean, and push them half a board to each side.
+
+15
+00:00:44.221 --> 00:00:46.725
+That's one small rectangle at each height.
+
+16
+00:00:48.221 --> 00:00:49.241
+Loft them.
+
+17
+00:00:52.221 --> 00:00:53.748
+And cap both ends.
+
+18
+00:00:53.778 --> 00:00:55.169
+One solid fin.
+
+19
+00:00:56.249 --> 00:00:58.339
+Polar Array copies it around.
+
+20
+00:00:58.369 --> 00:01:00.316
+Same angle between all of them.
+
+21
+00:01:01.396 --> 00:01:03.795
+The bottom disc is a Cylinder with caps.
+
+22
+00:01:06.446 --> 00:01:10.598
+The top one is a small profile, turned around, so there's a hole in the middle.
+
+23
+00:01:16.446 --> 00:01:17.980
+A stem for the bulb.
+
+24
+00:01:22.046 --> 00:01:23.637
+And the bulb is a Sphere.
+
+25
+00:01:23.667 --> 00:01:25.900
+It sits at forty percent of the height.
+
+26
+00:01:27.996 --> 00:01:29.457
+Last step, the colour.
+
+27
+00:01:29.487 --> 00:01:32.979
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+28
+00:01:33.009 --> 00:01:36.716
+Hide the preview of everything else, so you only see the finished piece.
+
+29
+00:01:37.346 --> 00:01:38.914
+Set the lean to zero.
+
+30
+00:01:38.944 --> 00:01:40.446
+Then go to ninety.
+
+31
+00:01:41.076 --> 00:01:43.347
+More fins, and less light gets out.
+
+32
+00:01:43.977 --> 00:01:48.046
+Lean each fin by the same angle, and a simple ring becomes a twist.
+
+33
+00:01:48.076 --> 00:01:52.309
+Remember that these fins curve a little, so they're not completely flat parts.
+
+34
+00:01:52.339 --> 00:01:55.185
+The finished definition is on the Tigre archive.

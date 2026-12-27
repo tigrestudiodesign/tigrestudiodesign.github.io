@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.227
+A twisted vase.
+
+2
+00:00:02.257 --> 00:00:05.612
+It's one wavy ring, copied up and turned a little each time.
+
+3
+00:00:05.642 --> 00:00:08.953
+It comes out as one closed solid, ready for the printer.
+
+4
+00:00:10.583 --> 00:00:11.839
+Six sliders.
+
+5
+00:00:11.869 --> 00:00:16.058
+The height, the radius, the twist, how many lobes, how deep they are, and the wall.
+
+6
+00:00:17.138 --> 00:00:19.927
+Go around the circle in a hundred and forty steps.
+
+7
+00:00:20.557 --> 00:00:22.410
+The cosine makes the lobes.
+
+8
+00:00:22.440 --> 00:00:25.223
+It pushes the ring out and in, seven times.
+
+9
+00:00:26.303 --> 00:00:28.797
+Twenty-nine rings, from the floor to the top.
+
+10
+00:00:29.427 --> 00:00:30.668
+And their heights.
+
+11
+00:00:32.377 --> 00:00:35.333
+The profile says how wide the vase is at each height.
+
+12
+00:00:35.363 --> 00:00:38.190
+It opens in the belly and closes a bit at the top.
+
+13
+00:00:38.820 --> 00:00:40.747
+The twist grows with the height.
+
+14
+00:00:40.777 --> 00:00:43.429
+Zero at the floor, and the full turn at the top.
+
+15
+00:00:44.059 --> 00:00:46.003
+Add the lobes to the profile.
+
+16
+00:00:46.033 --> 00:00:49.093
+Graft the profile, so every ring gets all its points.
+
+17
+00:00:49.723 --> 00:00:51.758
+Then turn it into X and Y.
+
+18
+00:00:53.723 --> 00:00:55.633
+Interpolate draws the rings.
+
+19
+00:00:58.173 --> 00:01:00.590
+Loft the rings, and there's the outside skin.
+
+20
+00:01:01.723 --> 00:01:04.471
+The inside is the same thing, minus the wall.
+
+21
+00:01:08.473 --> 00:01:09.756
+Its own rings.
+
+22
+00:01:09.786 --> 00:01:11.589
+These go from the top down.
+
+23
+00:01:16.373 --> 00:01:17.642
+Loft them too.
+
+24
+00:01:18.873 --> 00:01:21.891
+A third loft closes the rim, between the two skins.
+
+25
+00:01:25.623 --> 00:01:27.299
+Then two flat floors.
+
+26
+00:01:27.329 --> 00:01:29.334
+One below and one inside.
+
+27
+00:01:31.223 --> 00:01:33.708
+Brep Join puts the five pieces together.
+
+28
+00:01:33.738 --> 00:01:35.003
+Closed Brep.
+
+29
+00:01:35.033 --> 00:01:36.858
+That's what your printer wants.
+
+30
+00:01:37.938 --> 00:01:40.091
+To finish, give each part its colour.
+
+31
+00:01:40.121 --> 00:01:42.590
+That's a Colour Swatch and a Custom Preview.
+
+32
+00:01:42.620 --> 00:01:44.740
+Then turn off all the other previews.
+
+33
+00:01:45.370 --> 00:01:47.062
+Take the twist to zero.
+
+34
+00:01:47.092 --> 00:01:48.786
+Those are the plain lobes.
+
+35
+00:01:48.816 --> 00:01:50.169
+Now all the way.
+
+36
+00:01:50.799 --> 00:01:52.206
+Change the lobes.
+
+37
+00:01:52.836 --> 00:01:56.563
+One closed curve, copied up and turned, is enough to make a vase.
+
+38
+00:01:56.593 --> 00:02:00.998
+Start every ring at the same point, or the loft adds a twist you didn't ask for.
+
+39
+00:02:01.028 --> 00:02:03.874
+The finished definition is on the Tigre archive.

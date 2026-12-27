@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.293
+A planter with ribs.
+
+2
+00:00:02.323 --> 00:00:05.856
+It has a real drain hole, and a saucer to catch the water.
+
+3
+00:00:07.486 --> 00:00:08.742
+Six sliders.
+
+4
+00:00:08.772 --> 00:00:13.581
+The height, the top radius, the base ratio, the number of ribs, their depth, and the drain hole.
+
+5
+00:00:14.661 --> 00:00:16.421
+Eight points for each rib.
+
+6
+00:00:16.451 --> 00:00:18.175
+That gives us all the angles.
+
+7
+00:00:19.711 --> 00:00:22.472
+The ribs come from the absolute value of a sine.
+
+8
+00:00:22.502 --> 00:00:25.048
+The valleys are sharp, and the ridges stay round.
+
+9
+00:00:26.128 --> 00:00:28.461
+The base is a share of the top radius.
+
+10
+00:00:28.491 --> 00:00:32.245
+The pot opens quickly at the bottom, and then goes up almost straight.
+
+11
+00:00:33.325 --> 00:00:35.839
+Add the ribs to the profile, ring by ring.
+
+12
+00:00:36.469 --> 00:00:38.351
+Turn that into X and Y.
+
+13
+00:00:40.469 --> 00:00:42.904
+Interpolate draws the outside rings.
+
+14
+00:00:45.969 --> 00:00:46.989
+Loft them.
+
+15
+00:00:49.969 --> 00:00:53.122
+The inside uses the same profile, without the ribs.
+
+16
+00:00:53.969 --> 00:00:55.847
+So plain circles are enough.
+
+17
+00:00:55.877 --> 00:00:57.561
+Four millimetres smaller.
+
+18
+00:00:59.569 --> 00:01:01.022
+Loft the inside.
+
+19
+00:01:02.519 --> 00:01:04.713
+Now two small circles for the drain.
+
+20
+00:01:04.743 --> 00:01:07.599
+One on the inside floor and one under the pot.
+
+21
+00:01:08.229 --> 00:01:10.999
+Close the rim, between the outside and the inside.
+
+22
+00:01:13.829 --> 00:01:16.645
+Each floor is a big ring with the drain cut out.
+
+23
+00:01:16.675 --> 00:01:19.950
+Boundary Surfaces makes the hole when you give it both curves.
+
+24
+00:01:24.029 --> 00:01:26.197
+A short loft joins the two holes.
+
+25
+00:01:28.029 --> 00:01:29.363
+Join everything.
+
+26
+00:01:29.393 --> 00:01:31.857
+It's one closed solid with a hole through it.
+
+27
+00:01:32.937 --> 00:01:35.206
+The saucer follows the base of the pot.
+
+28
+00:01:35.236 --> 00:01:36.855
+A bit wider, always.
+
+29
+00:01:37.485 --> 00:01:39.633
+Draw half of it as a PolyLine.
+
+30
+00:01:46.535 --> 00:01:48.569
+And Revolution turns it around.
+
+31
+00:01:50.985 --> 00:01:56.066
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+32
+00:01:56.696 --> 00:01:58.574
+Set the rib depth to zero.
+
+33
+00:01:58.604 --> 00:02:00.065
+That's the plain pot.
+
+34
+00:02:00.095 --> 00:02:01.525
+Then bring them back.
+
+35
+00:02:02.155 --> 00:02:04.199
+Now fewer ribs, and then a lot.
+
+36
+00:02:04.829 --> 00:02:07.641
+Ribs are just a sine with no negative side.
+
+37
+00:02:07.671 --> 00:02:10.472
+And don't forget the drain hole when you close the base.
+
+38
+00:02:10.502 --> 00:02:13.349
+The finished definition is on the Tigre archive.
