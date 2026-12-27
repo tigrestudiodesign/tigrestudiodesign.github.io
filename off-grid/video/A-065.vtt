@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.169
+A portal frame.
+
+2
+00:00:02.199 --> 00:00:04.308
+You see these in every warehouse.
+
+3
+00:00:04.338 --> 00:00:09.714
+Two columns and two rafters, and they get deeper at the corner, because that's where they work hardest.
+
+4
+00:00:11.344 --> 00:00:12.600
+Six sliders.
+
+5
+00:00:12.630 --> 00:00:16.498
+The span, the length, the eaves, the pitch, the number of frames, and the section.
+
+6
+00:00:16.528 --> 00:00:18.303
+That's how deep the steel is.
+
+7
+00:00:19.383 --> 00:00:21.157
+The pitch gives us the rise.
+
+8
+00:00:21.187 --> 00:00:23.900
+Half the span, times the tangent of the angle.
+
+9
+00:00:24.530 --> 00:00:26.990
+One frame is an outline with ten points.
+
+10
+00:00:27.020 --> 00:00:29.527
+These short lists say where each point goes.
+
+11
+00:00:29.557 --> 00:00:32.410
+Which side, how high, and how much section to add.
+
+12
+00:00:33.630 --> 00:00:35.275
+PolyLine closes it.
+
+13
+00:00:35.305 --> 00:00:36.598
+Look at the corner.
+
+14
+00:00:36.628 --> 00:00:38.765
+That's where the outline gets wider.
+
+15
+00:00:39.845 --> 00:00:41.219
+Fill the outline.
+
+16
+00:00:41.895 --> 00:00:43.874
+And give it twenty centimetres.
+
+17
+00:00:43.904 --> 00:00:45.396
+One solid frame.
+
+18
+00:00:46.476 --> 00:00:47.816
+Now repeat it.
+
+19
+00:00:47.846 --> 00:00:49.950
+Equal bays, all along the building.
+
+20
+00:00:50.580 --> 00:00:52.839
+Move copies the frame to each place.
+
+21
+00:00:54.580 --> 00:00:57.896
+The second frame is orange, so you can always read the shape.
+
+22
+00:00:59.030 --> 00:01:00.896
+The purlins go along the roof.
+
+23
+00:01:00.926 --> 00:01:03.417
+Six on each side, from the eaves to the ridge.
+
+24
+00:01:03.447 --> 00:01:05.429
+They sit on top of the frames.
+
+25
+00:01:06.059 --> 00:01:08.071
+One Center Box for all of them.
+
+26
+00:01:12.109 --> 00:01:13.814
+The cover is two sheets.
+
+27
+00:01:13.844 --> 00:01:17.744
+Four corners for each side, with an overhang at the front and at the back.
+
+28
+00:01:18.409 --> 00:01:20.385
+Close it, fill it, and make it thin.
+
+29
+00:01:24.459 --> 00:01:25.936
+And a useful number.
+
+30
+00:01:25.966 --> 00:01:31.845
+We add the two columns and the two rafters, and the Panel shows how many metres of steel are in one frame.
+
+31
+00:01:32.475 --> 00:01:34.170
+The ground goes at the end.
+
+32
+00:01:39.675 --> 00:01:41.828
+To finish, give each part its colour.
+
+33
+00:01:41.858 --> 00:01:44.327
+That's a Colour Swatch and a Custom Preview.
+
+34
+00:01:44.357 --> 00:01:46.477
+Then turn off all the other previews.
+
+35
+00:01:48.475 --> 00:01:50.102
+Take the pitch to zero.
+
+36
+00:01:50.132 --> 00:01:51.513
+It's a flat roof.
+
+37
+00:01:51.543 --> 00:01:53.047
+Look at the corner now.
+
+38
+00:01:53.677 --> 00:01:55.906
+Then a bigger section, and more frames.
+
+39
+00:01:56.536 --> 00:01:59.786
+The corner works the hardest, so give it the most material.
+
+40
+00:01:59.816 --> 00:02:02.323
+And if the corners are pinned, you need bracing.
+
+41
+00:02:02.353 --> 00:02:04.480
+If not, the whole thing falls over.
+
+42
+00:02:04.510 --> 00:02:07.356
+The finished definition is on the Tigre archive.

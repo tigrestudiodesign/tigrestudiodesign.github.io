@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.103
+A bike joint.
+
+2
+00:00:02.133 --> 00:00:04.170
+It's the part where the tubes meet.
+
+3
+00:00:04.200 --> 00:00:08.301
+It's thick in the middle, where the force is, and thin where each tube slides in.
+
+4
+00:00:09.931 --> 00:00:11.255
+Five sliders.
+
+5
+00:00:11.285 --> 00:00:15.582
+The number of tubes, the tube size, the length of the socket, the belly, and the lift.
+
+6
+00:00:16.662 --> 00:00:20.016
+Divide the circle, so every tube has its own direction.
+
+7
+00:00:20.646 --> 00:00:21.986
+Then we tilt them.
+
+8
+00:00:22.016 --> 00:00:23.810
+One up, one down, one up.
+
+9
+00:00:24.440 --> 00:00:26.960
+Unit Vector gives them all the same length.
+
+10
+00:00:26.990 --> 00:00:27.891
+One.
+
+11
+00:00:27.921 --> 00:00:29.833
+Now they're pure directions.
+
+12
+00:00:31.640 --> 00:00:34.640
+The socket is thick near the centre and thin at the lip.
+
+13
+00:00:34.670 --> 00:00:38.771
+This Expression goes from one size to the other, along a soft curve.
+
+14
+00:00:39.851 --> 00:00:42.502
+Walk along each direction in twelve steps.
+
+15
+00:00:42.532 --> 00:00:45.826
+Graft the directions, so each socket is its own branch.
+
+16
+00:00:46.456 --> 00:00:50.317
+At each step there's a plane that looks along the tube, and a circle on it.
+
+17
+00:00:52.506 --> 00:00:54.445
+Loft goes through the circles.
+
+18
+00:00:54.475 --> 00:00:56.528
+One socket for each direction.
+
+19
+00:00:57.158 --> 00:00:59.818
+And a ball in the middle, so they all melt together.
+
+20
+00:01:03.108 --> 00:01:05.843
+The real tubes start halfway inside the socket.
+
+21
+00:01:05.873 --> 00:01:07.384
+That's how you'd glue them.
+
+22
+00:01:13.558 --> 00:01:15.831
+A thin ring at each lip, to finish it.
+
+23
+00:01:24.208 --> 00:01:26.361
+To finish, give each part its colour.
+
+24
+00:01:26.391 --> 00:01:28.860
+That's a Colour Swatch and a Custom Preview.
+
+25
+00:01:28.890 --> 00:01:31.010
+Then turn off all the other previews.
+
+26
+00:01:31.640 --> 00:01:33.330
+Belly at one looks weak.
+
+27
+00:01:33.360 --> 00:01:35.479
+Close to two, and it looks like a knee.
+
+28
+00:01:36.109 --> 00:01:38.079
+Now more tubes, and more lift.
+
+29
+00:01:38.709 --> 00:01:42.009
+The joint does the hard work, so the tubes can stay simple.
+
+30
+00:01:42.039 --> 00:01:46.536
+If two tubes come in at a very sharp angle, the sockets will run into each other.
+
+31
+00:01:46.566 --> 00:01:49.413
+The finished definition is on the Tigre archive.

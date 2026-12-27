@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.213
+Carved by force.
+
+2
+00:00:02.243 --> 00:00:05.375
+We start with a full block and take away what does no work.
+
+3
+00:00:05.405 --> 00:00:07.452
+Then we check again, and we repeat.
+
+4
+00:00:07.482 --> 00:00:09.262
+What stays looks like bone.
+
+5
+00:00:10.892 --> 00:00:12.165
+Four sliders.
+
+6
+00:00:12.195 --> 00:00:16.025
+How much material we keep, the height of the load, the length and the depth.
+
+7
+00:00:17.105 --> 00:00:19.199
+The block is made of small squares.
+
+8
+00:00:19.229 --> 00:00:21.333
+Forty-two along, and twenty up.
+
+9
+00:00:21.963 --> 00:00:24.126
+Row and column give each one a place.
+
+10
+00:00:30.313 --> 00:00:32.261
+The left side is fixed to a wall.
+
+11
+00:00:32.291 --> 00:00:33.545
+The whole edge.
+
+12
+00:00:39.363 --> 00:00:41.764
+The slider says how high the load goes.
+
+13
+00:00:42.394 --> 00:00:44.110
+One arrow, at the free end.
+
+14
+00:00:44.140 --> 00:00:45.693
+That's the only load.
+
+15
+00:00:58.244 --> 00:00:59.661
+And now the carving.
+
+16
+00:00:59.691 --> 00:01:04.846
+This script calculates the block, looks for the squares that do almost nothing, and makes them lighter.
+
+17
+00:01:04.876 --> 00:01:07.078
+It repeats that twenty-six times.
+
+18
+00:01:07.108 --> 00:01:09.732
+In Karamba, the component is called BESO.
+
+19
+00:01:10.812 --> 00:01:14.600
+The script gives back one number for each square, from zero to one.
+
+20
+00:01:14.630 --> 00:01:16.867
+We keep the ones that are over a third.
+
+21
+00:01:17.497 --> 00:01:20.021
+The squares that work harder also get thicker.
+
+22
+00:01:20.651 --> 00:01:22.748
+Center Box builds what's left.
+
+23
+00:01:26.251 --> 00:01:27.513
+And we colour them.
+
+24
+00:01:27.543 --> 00:01:29.264
+Orange carries the most.
+
+25
+00:01:34.601 --> 00:01:39.682
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+26
+00:01:41.751 --> 00:01:44.286
+Keep eighty percent, then only a quarter.
+
+27
+00:01:44.316 --> 00:01:46.007
+See which bars survive.
+
+28
+00:01:46.637 --> 00:01:49.185
+Now move the load to the top, and to the bottom.
+
+29
+00:01:49.815 --> 00:01:53.036
+Keep removing what does no work, and check after every cut.
+
+30
+00:01:53.066 --> 00:01:54.994
+But don't trust the first result.
+
+31
+00:01:55.024 --> 00:01:57.425
+Real loads come from more than one side.
+
+32
+00:01:57.455 --> 00:02:00.302
+The finished definition is on the Tigre archive.

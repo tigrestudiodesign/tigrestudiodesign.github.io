@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.055
+A cloud roof.
+
+2
+00:00:02.085 --> 00:00:07.278
+It's one thin sheet that rolls like a landscape, and then it runs down into its own columns.
+
+3
+00:00:07.308 --> 00:00:09.577
+Roof and column are the same surface.
+
+4
+00:00:11.207 --> 00:00:12.463
+Six sliders.
+
+5
+00:00:12.493 --> 00:00:16.146
+The width, the length, the height, the roll, the number of columns, and the flare.
+
+6
+00:00:16.176 --> 00:00:18.531
+That's how wide each column opens.
+
+7
+00:00:19.611 --> 00:00:21.240
+A fine grid of points.
+
+8
+00:00:21.270 --> 00:00:23.558
+One long list, split into U and V.
+
+9
+00:00:24.661 --> 00:00:26.485
+Times the width and the length.
+
+10
+00:00:26.515 --> 00:00:28.296
+Everything is flat for now.
+
+11
+00:00:29.376 --> 00:00:31.590
+The columns start as random points.
+
+12
+00:00:31.620 --> 00:00:34.816
+Then we use a Voronoi, so they don't stand too close together.
+
+13
+00:00:38.026 --> 00:00:40.080
+Take the centres, and do it again.
+
+14
+00:00:40.110 --> 00:00:41.011
+Twice.
+
+15
+00:00:43.626 --> 00:00:47.944
+The centres of the last cells are our columns, pulled a little away from the edge.
+
+16
+00:00:50.826 --> 00:00:52.402
+The roof isn't flat.
+
+17
+00:00:52.432 --> 00:00:55.806
+A few slow waves move it up and down around the height we want.
+
+18
+00:00:56.436 --> 00:01:01.113
+We ask the same thing at each column, because they need to know how high the roof is there.
+
+19
+00:01:02.193 --> 00:01:04.603
+Now every column pulls the sheet down.
+
+20
+00:01:04.633 --> 00:01:07.418
+It's strong at the column, and it fades with the distance.
+
+21
+00:01:07.448 --> 00:01:09.122
+That's an attractor again.
+
+22
+00:01:09.752 --> 00:01:13.684
+Mass Addition adds up all the pulls, and we take them away from the roll.
+
+23
+00:01:14.314 --> 00:01:15.955
+The same for the columns.
+
+24
+00:01:20.264 --> 00:01:22.447
+Surface From Points makes the sheet.
+
+25
+00:01:23.814 --> 00:01:26.564
+Move the points out and in, and close the edges.
+
+26
+00:01:26.594 --> 00:01:28.790
+A roof, twenty centimetres thick.
+
+27
+00:01:37.414 --> 00:01:42.187
+Each column is a profile that opens at the top, up to the exact height of the roof.
+
+28
+00:01:45.314 --> 00:01:47.309
+Turn it, and move it to its place.
+
+29
+00:01:51.364 --> 00:01:52.991
+The ground goes below.
+
+30
+00:01:57.664 --> 00:02:00.837
+And a glass box, so you can feel the size of the space.
+
+31
+00:02:00.867 --> 00:02:02.538
+This is only the form.
+
+32
+00:02:02.568 --> 00:02:04.956
+Check it in Karamba before you trust it.
+
+33
+00:02:06.036 --> 00:02:07.497
+Last step, the colour.
+
+34
+00:02:07.527 --> 00:02:11.019
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+35
+00:02:11.049 --> 00:02:14.756
+Hide the preview of everything else, so you only see the finished piece.
+
+36
+00:02:15.386 --> 00:02:17.686
+Only three columns, with a wide flare.
+
+37
+00:02:17.716 --> 00:02:19.305
+It feels like a cave.
+
+38
+00:02:19.935 --> 00:02:21.619
+Now more roll, then none.
+
+39
+00:02:22.249 --> 00:02:25.383
+One surface can be the roof, the column and the landscape.
+
+40
+00:02:25.413 --> 00:02:26.947
+Just check the headroom.
+
+41
+00:02:26.977 --> 00:02:29.397
+The roll can come down lower than you think.
+
+42
+00:02:29.427 --> 00:02:32.273
+The finished definition is on the Tigre archive.

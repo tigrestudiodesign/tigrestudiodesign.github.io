@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.069
+A bike frame.
+
+2
+00:00:02.099 --> 00:00:03.985
+Two triangles and a fork.
+
+3
+00:00:04.015 --> 00:00:07.829
+We place the points first, and the tubes are only lines between them.
+
+4
+00:00:07.859 --> 00:00:10.251
+Change an angle, and the whole bike follows.
+
+5
+00:00:11.881 --> 00:00:13.138
+Six sliders.
+
+6
+00:00:13.168 --> 00:00:18.103
+The reach, the head angle, the seat tube, the rear centre, the wheel, and the size of the tubes.
+
+7
+00:00:19.183 --> 00:00:21.003
+Everything starts at the crank.
+
+8
+00:00:21.033 --> 00:00:23.943
+It's two hundred and ninety millimetres off the ground.
+
+9
+00:00:24.573 --> 00:00:26.567
+The rear axle is behind it.
+
+10
+00:00:26.597 --> 00:00:28.774
+Its height is the size of the wheel.
+
+11
+00:00:29.404 --> 00:00:31.578
+The reach gives us the head, in front.
+
+12
+00:00:33.404 --> 00:00:36.631
+And the seat tube gives us the seat, a little further back.
+
+13
+00:00:39.454 --> 00:00:40.903
+Now the head angle.
+
+14
+00:00:40.933 --> 00:00:43.467
+Cosine and sine turn it into a direction.
+
+15
+00:00:43.497 --> 00:00:45.469
+That's the line you steer around.
+
+16
+00:00:46.099 --> 00:00:49.154
+Go up along that line, and you get the top of the head tube.
+
+17
+00:00:50.099 --> 00:00:52.630
+Go down along it, and you get the front axle.
+
+18
+00:00:52.660 --> 00:00:54.869
+We never place that wheel by hand.
+
+19
+00:00:56.149 --> 00:00:57.719
+Now join the points.
+
+20
+00:00:57.749 --> 00:01:01.558
+The seat tube goes up from the crank, and the down tube goes to the head.
+
+21
+00:01:02.449 --> 00:01:06.367
+The top tube closes the triangle, and the short one is the head tube.
+
+22
+00:01:13.099 --> 00:01:15.168
+The stays have to go around the wheel.
+
+23
+00:01:15.198 --> 00:01:17.399
+So each one is a line with a bend.
+
+24
+00:01:17.429 --> 00:01:19.368
+Three points, moved to the side.
+
+25
+00:01:22.849 --> 00:01:24.560
+Draw one, and mirror it.
+
+26
+00:01:26.849 --> 00:01:29.991
+The seat stays do the same, from the seat to the axle.
+
+27
+00:01:35.949 --> 00:01:37.521
+And so does the fork.
+
+28
+00:01:47.299 --> 00:01:48.559
+Now the pipes.
+
+29
+00:01:48.589 --> 00:01:51.871
+The down tube is the thickest, because it works the hardest.
+
+30
+00:01:52.501 --> 00:01:54.172
+The others are a bit thinner.
+
+31
+00:01:54.202 --> 00:01:56.676
+Each one takes a share of the same slider.
+
+32
+00:02:03.401 --> 00:02:05.446
+A short tube across, for the crank.
+
+33
+00:02:10.151 --> 00:02:12.813
+And a crown, where the two sides of the fork meet.
+
+34
+00:02:20.601 --> 00:02:21.734
+Two wheels.
+
+35
+00:02:21.764 --> 00:02:23.847
+A circle and a pipe, for the tyre.
+
+36
+00:02:26.901 --> 00:02:28.477
+A thinner one for the rim.
+
+37
+00:02:32.401 --> 00:02:33.493
+And the hub.
+
+38
+00:02:38.001 --> 00:02:40.030
+Twenty-eight spokes in each wheel.
+
+39
+00:02:40.060 --> 00:02:43.769
+They cross from one side of the hub to the other, like the real ones.
+
+40
+00:02:51.151 --> 00:02:52.612
+Last step, the colour.
+
+41
+00:02:52.642 --> 00:02:56.134
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+42
+00:02:56.164 --> 00:02:59.871
+Hide the preview of everything else, so you only see the finished piece.
+
+43
+00:03:00.501 --> 00:03:02.388
+Make the head angle slacker.
+
+44
+00:03:02.418 --> 00:03:05.398
+The front wheel moves out, and the wheelbase gets longer.
+
+45
+00:03:06.028 --> 00:03:08.165
+Now change the reach, and the tubes.
+
+46
+00:03:08.795 --> 00:03:10.051
+Points first.
+
+47
+00:03:10.081 --> 00:03:12.273
+The tubes are only lines between them.
+
+48
+00:03:12.303 --> 00:03:14.659
+And don't place the front wheel by hand.
+
+49
+00:03:14.689 --> 00:03:16.941
+It comes from the head angle and the fork.
+
+50
+00:03:16.971 --> 00:03:19.818
+The finished definition is on the Tigre archive.

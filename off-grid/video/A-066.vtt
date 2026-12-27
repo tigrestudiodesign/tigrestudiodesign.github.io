@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.529
+A boot built like a bridge.
+
+2
+00:00:02.559 --> 00:00:07.422
+Long bars run along the foot, hoops go around it, and diagonals stop it from leaning.
+
+3
+00:00:07.452 --> 00:00:09.370
+A bridge, with a foot inside.
+
+4
+00:00:11.000 --> 00:00:12.256
+Six sliders.
+
+5
+00:00:12.286 --> 00:00:18.432
+The foot length, the foot width, the collar height, the sections along the foot, the bars around it, and the size of the bars.
+
+6
+00:00:19.512 --> 00:00:21.783
+We need a grid that wraps around the foot.
+
+7
+00:00:21.813 --> 00:00:24.010
+Sections along, and points around.
+
+8
+00:00:24.662 --> 00:00:28.511
+Each section gets a number, from zero at the heel to one at the toe.
+
+9
+00:00:30.612 --> 00:00:34.349
+The foot isn't straight, so we give the width at nine places along it.
+
+10
+00:00:34.379 --> 00:00:36.714
+This script joins them with a smooth line.
+
+11
+00:00:37.344 --> 00:00:39.420
+Half of that goes to each side.
+
+12
+00:00:40.500 --> 00:00:42.347
+The height works the same way.
+
+13
+00:00:42.377 --> 00:00:44.963
+High at the collar, and then it falls towards the toe.
+
+14
+00:00:44.993 --> 00:00:47.256
+Seven numbers, and one smooth line.
+
+15
+00:00:48.336 --> 00:00:50.603
+Now each section becomes an arch.
+
+16
+00:00:50.633 --> 00:00:54.075
+The angle goes from one side, over the top, to the other side.
+
+17
+00:00:54.705 --> 00:00:56.361
+Sine gives us the height.
+
+18
+00:00:57.205 --> 00:01:01.101
+The leg is narrower than the foot, so the arch gets thinner as it goes up.
+
+19
+00:01:01.731 --> 00:01:04.003
+Put it together, and we have all the joints.
+
+20
+00:01:04.033 --> 00:01:05.807
+You can already see the boot.
+
+21
+00:01:07.681 --> 00:01:08.957
+Now the bars.
+
+22
+00:01:08.987 --> 00:01:10.916
+Each one needs a start number.
+
+23
+00:01:10.946 --> 00:01:12.880
+First the hoops, around the foot.
+
+24
+00:01:16.281 --> 00:01:18.462
+Then the long bars, from heel to toe.
+
+25
+00:01:24.181 --> 00:01:26.375
+And one diagonal in every square.
+
+26
+00:01:30.931 --> 00:01:34.344
+We flip every other diagonal, so they don't all lean the same way.
+
+27
+00:01:35.424 --> 00:01:37.080
+Your foot has to go in.
+
+28
+00:01:37.109 --> 00:01:41.775
+This Expression finds the bars at the top of the collar, and Cull Pattern takes them out.
+
+29
+00:01:42.855 --> 00:01:46.481
+List Item finds both ends, and Line and Pipe do the rest.
+
+30
+00:01:46.511 --> 00:01:47.900
+These are the hoops.
+
+31
+00:01:49.155 --> 00:01:50.928
+The long bars, a bit thinner.
+
+32
+00:01:57.055 --> 00:01:59.014
+And the diagonals, thinner again.
+
+33
+00:02:06.105 --> 00:02:09.187
+The sole uses the same foot line, a little wider.
+
+34
+00:02:09.217 --> 00:02:10.906
+Fill it and extrude it.
+
+35
+00:02:19.255 --> 00:02:24.336
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+36
+00:02:24.966 --> 00:02:27.066
+Halve the sections, then double them.
+
+37
+00:02:27.095 --> 00:02:29.141
+Where does it start to look like a shoe?
+
+38
+00:02:29.771 --> 00:02:31.663
+A low collar, and a high one.
+
+39
+00:02:32.293 --> 00:02:34.654
+A boot is a bridge with a foot inside.
+
+40
+00:02:34.684 --> 00:02:37.309
+Keep the same number of points in every section.
+
+41
+00:02:37.339 --> 00:02:39.630
+If one is different, the bars will cross.
+
+42
+00:02:39.660 --> 00:02:42.506
+The finished definition is on the Tigre archive.
