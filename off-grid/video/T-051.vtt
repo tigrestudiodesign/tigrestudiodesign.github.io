@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.100
+Ripple paving.
+
+2
+00:00:02.130 --> 00:00:06.630
+There are rings of stone around a tree, and each ring has its own height, like water.
+
+3
+00:00:08.260 --> 00:00:09.534
+Four sliders.
+
+4
+00:00:09.564 --> 00:00:14.027
+The radius, the width of a ring, how strong the ripple is, and where the tree stands.
+
+5
+00:00:15.107 --> 00:00:17.596
+The tree can stand anywhere across the circle.
+
+6
+00:00:18.226 --> 00:00:19.195
+A trunk.
+
+7
+00:00:23.826 --> 00:00:25.743
+And three spheres for the leaves.
+
+8
+00:00:33.326 --> 00:00:36.119
+How many rings do we need, to reach the far side?
+
+9
+00:00:38.476 --> 00:00:40.218
+And the radius of each one.
+
+10
+00:00:42.926 --> 00:00:45.329
+The bigger the ring, the more stones it has.
+
+11
+00:00:45.359 --> 00:00:47.779
+So they're all more or less the same size.
+
+12
+00:00:48.409 --> 00:00:50.929
+Every other ring starts half a stone later.
+
+13
+00:00:50.959 --> 00:00:52.103
+Like bricks.
+
+14
+00:00:52.733 --> 00:00:56.928
+Each stone has six points, three on the outside and three on the inside.
+
+15
+00:01:02.933 --> 00:01:04.508
+Those are all the corners.
+
+16
+00:01:05.883 --> 00:01:09.495
+Now measure how far each corner is from the centre of the plaza.
+
+17
+00:01:10.125 --> 00:01:12.921
+If one corner is outside, the stone goes away.
+
+18
+00:01:15.625 --> 00:01:17.575
+And these are the ones we keep.
+
+19
+00:01:21.675 --> 00:01:24.793
+The height is a cosine that gets weaker as it goes out.
+
+20
+00:01:24.823 --> 00:01:26.196
+Just like a ripple.
+
+21
+00:01:27.276 --> 00:01:29.504
+Extrude every stone to its height.
+
+22
+00:01:32.326 --> 00:01:34.388
+A few on one ring go orange.
+
+23
+00:01:36.326 --> 00:01:38.803
+The others have two colours, one ring each.
+
+24
+00:01:41.926 --> 00:01:43.457
+And the grass around.
+
+25
+00:01:47.876 --> 00:01:52.958
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+26
+00:01:56.676 --> 00:01:57.917
+Move the tree.
+
+27
+00:01:57.947 --> 00:01:59.395
+The rings follow it.
+
+28
+00:02:00.025 --> 00:02:02.108
+Now flat, and then a strong ripple.
+
+29
+00:02:02.738 --> 00:02:05.939
+The rings follow the tree, and each one has its own height.
+
+30
+00:02:05.969 --> 00:02:08.392
+Cut the joints along the ring, not straight.
+
+31
+00:02:08.422 --> 00:02:11.268
+The finished definition is on the Tigre archive.

@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.197
+A twisting tower.
+
+2
+00:00:02.227 --> 00:00:05.958
+It's the same floor every time, turned a bit more, and a bit smaller.
+
+3
+00:00:07.588 --> 00:00:08.913
+Five sliders.
+
+4
+00:00:08.943 --> 00:00:12.418
+The floors, the width, the twist, the taper, and how many sides.
+
+5
+00:00:13.498 --> 00:00:15.897
+Go around the plate in forty-eight steps.
+
+6
+00:00:16.527 --> 00:00:19.301
+This formula draws a polygon with soft corners.
+
+7
+00:00:19.331 --> 00:00:21.611
+It's a mix of a polygon and a circle.
+
+8
+00:00:22.691 --> 00:00:25.319
+Every floor goes up three point eight metres.
+
+9
+00:00:28.191 --> 00:00:29.874
+Each floor shrinks a bit.
+
+10
+00:00:29.904 --> 00:00:32.015
+The top one is sixty-two percent.
+
+11
+00:00:32.645 --> 00:00:34.080
+And it turns a bit.
+
+12
+00:00:34.110 --> 00:00:35.882
+At the top, the whole twist.
+
+13
+00:00:36.512 --> 00:00:38.589
+Put both in the same Expression.
+
+14
+00:00:38.619 --> 00:00:41.530
+Graft the floors, so each one gets the full outline.
+
+15
+00:00:42.160 --> 00:00:43.713
+Forty-nine plates.
+
+16
+00:00:46.610 --> 00:00:49.613
+Fill them, and make them fifty-five centimetres thick.
+
+17
+00:00:50.243 --> 00:00:51.883
+One floor is orange.
+
+18
+00:00:56.293 --> 00:00:59.637
+The glass uses the same outline, but eight percent smaller.
+
+19
+00:01:02.593 --> 00:01:05.461
+The last plate is the roof, so it has no glass.
+
+20
+00:01:06.091 --> 00:01:08.117
+Extrude it from floor to floor.
+
+21
+00:01:10.541 --> 00:01:12.002
+Last step, the colour.
+
+22
+00:01:12.032 --> 00:01:15.524
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+23
+00:01:15.554 --> 00:01:19.261
+Hide the preview of everything else, so you only see the finished piece.
+
+24
+00:01:19.891 --> 00:01:21.931
+No twist at all, and then a lot.
+
+25
+00:01:22.561 --> 00:01:24.898
+Now with three sides, and then with six.
+
+26
+00:01:25.528 --> 00:01:28.221
+Turn around the centre, never around a corner.
+
+27
+00:01:28.251 --> 00:01:31.574
+And remember, in a real tower, the columns are the hard part.
+
+28
+00:01:31.604 --> 00:01:34.450
+The finished definition is on the Tigre archive.
