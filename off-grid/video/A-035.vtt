@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.188
+A ripple surface.
+
+2
+00:00:02.218 --> 00:00:05.319
+Two drops fall in the water, and their rings spread out.
+
+3
+00:00:05.349 --> 00:00:08.059
+Where they meet, they add up, or they cancel each other.
+
+4
+00:00:09.689 --> 00:00:11.013
+Five sliders.
+
+5
+00:00:11.043 --> 00:00:17.095
+The side of the sheet, the height of the wave, its length, how fast it fades, and the position of the second drop.
+
+6
+00:00:18.175 --> 00:00:19.701
+We need a fine grid.
+
+7
+00:00:19.731 --> 00:00:22.078
+Sixty-one points in each direction.
+
+8
+00:00:22.108 --> 00:00:24.594
+One long list, split into a U and a V.
+
+9
+00:00:25.224 --> 00:00:26.945
+The points are flat for now.
+
+10
+00:00:26.975 --> 00:00:28.519
+The drops will move them.
+
+11
+00:00:29.599 --> 00:00:31.675
+The first drop has a fixed place.
+
+12
+00:00:32.305 --> 00:00:34.442
+The second one moves with the slider.
+
+13
+00:00:34.472 --> 00:00:36.916
+At zero, it lands on top of the first one.
+
+14
+00:00:39.505 --> 00:00:41.848
+Measure from every point to each drop.
+
+15
+00:00:43.055 --> 00:00:44.251
+Then the wave.
+
+16
+00:00:44.281 --> 00:00:46.874
+A cosine goes up and down with the distance.
+
+17
+00:00:46.904 --> 00:00:50.155
+The second part of the formula makes it smaller as it travels.
+
+18
+00:00:51.235 --> 00:00:53.127
+And this is the whole idea.
+
+19
+00:00:53.157 --> 00:00:54.229
+One plus.
+
+20
+00:00:54.259 --> 00:00:56.137
+We add the two waves together.
+
+21
+00:00:56.767 --> 00:00:59.059
+That total is the height of each point.
+
+22
+00:01:02.817 --> 00:01:05.373
+Surface From Points makes one smooth skin.
+
+23
+00:01:06.003 --> 00:01:07.232
+We thicken it.
+
+24
+00:01:07.262 --> 00:01:10.287
+Move the points up along the normal, and build a surface.
+
+25
+00:01:12.753 --> 00:01:14.720
+Move them down, and build another.
+
+26
+00:01:18.353 --> 00:01:20.443
+Close the edges, and join it all.
+
+27
+00:01:25.103 --> 00:01:27.668
+And two small balls, just before they fall.
+
+28
+00:01:34.603 --> 00:01:36.756
+To finish, give each part its colour.
+
+29
+00:01:36.786 --> 00:01:39.255
+That's a Colour Swatch and a Custom Preview.
+
+30
+00:01:39.285 --> 00:01:41.405
+Then turn off all the other previews.
+
+31
+00:01:42.035 --> 00:01:44.115
+Put both drops in the same place.
+
+32
+00:01:44.145 --> 00:01:45.539
+The wave doubles.
+
+33
+00:01:46.169 --> 00:01:48.132
+Short waves, then long ones.
+
+34
+00:01:48.762 --> 00:01:50.557
+Two waves just add up.
+
+35
+00:01:50.587 --> 00:01:53.318
+Two peaks grow, and a peak and a valley cancel.
+
+36
+00:01:53.348 --> 00:01:56.697
+If the surface looks broken, you need more points than that.
+
+37
+00:01:56.727 --> 00:01:59.573
+The finished definition is on the Tigre archive.

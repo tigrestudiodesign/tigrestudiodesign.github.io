@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.933
+A landscape made of flat boards.
+
+2
+00:00:02.963 --> 00:00:06.739
+Two sets of ribs slide into each other, and they lock into a hill.
+
+3
+00:00:06.769 --> 00:00:09.203
+A laser can cut every single part.
+
+4
+00:00:10.833 --> 00:00:12.157
+Five sliders.
+
+5
+00:00:12.187 --> 00:00:16.740
+The side, the ribs each way, the height, the thickness of your board, and the shape of the hill.
+
+6
+00:00:17.820 --> 00:00:19.655
+We space the ribs evenly.
+
+7
+00:00:19.685 --> 00:00:22.022
+Both directions use the same list.
+
+8
+00:00:22.652 --> 00:00:24.257
+This is half a slot.
+
+9
+00:00:24.287 --> 00:00:28.310
+The full slot is ten percent wider than the board, so the parts slide in.
+
+10
+00:00:29.390 --> 00:00:31.855
+Every rib needs a slot at every crossing.
+
+11
+00:00:31.885 --> 00:00:33.950
+So we make four points for each one.
+
+12
+00:00:33.980 --> 00:00:36.095
+Down, across, across, and back.
+
+13
+00:00:36.125 --> 00:00:37.855
+This list gives their X.
+
+14
+00:00:38.485 --> 00:00:41.835
+And this one says which two of those four are up inside the slot.
+
+15
+00:00:42.465 --> 00:00:45.159
+The other set of ribs gets its slots from above.
+
+16
+00:00:45.189 --> 00:00:48.932
+It needs a few more points, because we also follow the hill between them.
+
+17
+00:00:53.115 --> 00:00:55.143
+This long Expression is the hill.
+
+18
+00:00:55.173 --> 00:00:57.139
+A few waves added together.
+
+19
+00:00:57.169 --> 00:00:59.960
+You give it an X and a Y, and it gives you a height.
+
+20
+00:01:00.590 --> 00:01:03.534
+We read it along each rib, in sixty small steps.
+
+21
+00:01:03.564 --> 00:01:05.012
+That's the top line.
+
+22
+00:01:06.090 --> 00:01:09.626
+Now we join the slots, the ends and the hill line in one list.
+
+23
+00:01:09.656 --> 00:01:12.191
+They have to go in order, all the way around.
+
+24
+00:01:12.821 --> 00:01:16.329
+For the other ribs, the slot goes from the top down to half the height.
+
+25
+00:01:23.271 --> 00:01:25.911
+Two more Merges put the second outline in order.
+
+26
+00:01:31.871 --> 00:01:34.622
+Close every PolyLine, and there are all the ribs.
+
+27
+00:01:34.652 --> 00:01:37.252
+Half a slot from below, and half from above.
+
+28
+00:01:41.371 --> 00:01:42.775
+A small counter.
+
+29
+00:01:42.805 --> 00:01:45.178
+Two sets of ribs, so it's twice the number.
+
+30
+00:01:45.208 --> 00:01:47.799
+The Panel shows how many parts you have to cut.
+
+31
+00:01:48.879 --> 00:01:51.340
+Give the first set the thickness of the board.
+
+32
+00:01:53.929 --> 00:01:56.491
+Then the second set, in the other direction.
+
+33
+00:01:59.429 --> 00:02:01.239
+And a few of them in orange.
+
+34
+00:02:03.879 --> 00:02:08.960
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+35
+00:02:09.590 --> 00:02:10.904
+Double the ribs.
+
+36
+00:02:10.934 --> 00:02:14.508
+The hill is smoother, but there are four times as many crossings.
+
+37
+00:02:15.138 --> 00:02:16.706
+Now change the shape.
+
+38
+00:02:17.336 --> 00:02:21.243
+Half a slot from above, half from below, and flat parts lock into a hill.
+
+39
+00:02:21.273 --> 00:02:23.132
+Always leave a bit of clearance.
+
+40
+00:02:23.162 --> 00:02:26.107
+If the slot is as wide as the board, it won't go in.
+
+41
+00:02:26.137 --> 00:02:28.983
+The finished definition is on the Tigre archive.

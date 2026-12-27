@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.779
+A brick wall that reads a picture.
+
+2
+00:00:02.809 --> 00:00:06.816
+The dark spots push the bricks out, and a tiger shows up in the shadows.
+
+3
+00:00:06.846 --> 00:00:10.227
+Nearly three thousand bricks, and the picture places them all.
+
+4
+00:00:11.857 --> 00:00:13.182
+Five sliders.
+
+5
+00:00:13.212 --> 00:00:18.397
+The width and height of the wall, the length of a brick, how far it pushes out, and how much it turns.
+
+6
+00:00:19.477 --> 00:00:22.118
+How many bricks fit across, and how many rows.
+
+7
+00:00:22.148 --> 00:00:25.301
+Floor always rounds down, so we never get half a brick.
+
+8
+00:00:25.931 --> 00:00:27.680
+One number for each brick.
+
+9
+00:00:29.931 --> 00:00:32.437
+The row and the column become a U and a V.
+
+10
+00:00:32.467 --> 00:00:35.969
+Every other row moves by half a brick, like in a real wall.
+
+11
+00:00:37.049 --> 00:00:39.156
+Now each brick reads the picture.
+
+12
+00:00:39.186 --> 00:00:43.359
+It gives its U and V, and it gets back one number, from zero to one.
+
+13
+00:00:43.389 --> 00:00:45.208
+This script draws the tiger.
+
+14
+00:00:45.238 --> 00:00:48.056
+For your own picture, use an Image Sampler here.
+
+15
+00:00:49.136 --> 00:00:51.145
+That number moves the brick forward.
+
+16
+00:00:51.175 --> 00:00:53.546
+The more it reads, the further it comes out.
+
+17
+00:00:54.186 --> 00:00:57.424
+X, Y and Z together give us the place of every brick.
+
+18
+00:00:58.504 --> 00:01:00.799
+To turn a brick, we need more than a point.
+
+19
+00:01:00.829 --> 00:01:02.104
+We need a plane.
+
+20
+00:01:02.734 --> 00:01:05.669
+The same number, times the angle, turns each plane.
+
+21
+00:01:07.184 --> 00:01:09.430
+And one Center Box does the rest.
+
+22
+00:01:09.460 --> 00:01:12.772
+It goes to every plane, already moved and already turned.
+
+23
+00:01:15.784 --> 00:01:20.048
+The ones that read more than a half go orange, so the tiger is easier to see.
+
+24
+00:01:20.678 --> 00:01:22.092
+Add some ground.
+
+25
+00:01:26.728 --> 00:01:31.809
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+26
+00:01:32.439 --> 00:01:33.828
+Push out at zero.
+
+27
+00:01:33.858 --> 00:01:36.556
+Now only the turn and the colour show the tiger.
+
+28
+00:01:37.186 --> 00:01:38.505
+Then a big turn.
+
+29
+00:01:39.135 --> 00:01:42.598
+A picture is only a table of numbers, and bricks can read it.
+
+30
+00:01:42.628 --> 00:01:44.119
+Choose a simple one.
+
+31
+00:01:44.149 --> 00:01:47.093
+If it has more detail than you have bricks, you'll lose it.
+
+32
+00:01:47.123 --> 00:01:49.970
+The finished definition is on the Tigre archive.

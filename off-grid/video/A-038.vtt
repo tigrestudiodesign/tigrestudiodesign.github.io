@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.846
+A box wrapped in metal strips.
+
+2
+00:00:02.876 --> 00:00:06.026
+They twist open only where the rooms behind need light.
+
+3
+00:00:06.056 --> 00:00:09.154
+So the strips are the wall and the window at the same time.
+
+4
+00:00:10.784 --> 00:00:12.108
+Five sliders.
+
+5
+00:00:12.138 --> 00:00:16.810
+The width and the height, the size of a strip, how much it twists, and the size of the windows.
+
+6
+00:00:17.890 --> 00:00:21.501
+Height divided by strip size tells us how many strips we need.
+
+7
+00:00:22.131 --> 00:00:24.512
+This Expression gives each one its level.
+
+8
+00:00:26.131 --> 00:00:29.701
+The rooms are a plain dark box, a bit smaller than the strips.
+
+9
+00:00:37.031 --> 00:00:39.332
+The sides and the back get flat strips.
+
+10
+00:00:39.362 --> 00:00:41.464
+They don't have to do anything special.
+
+11
+00:00:46.581 --> 00:00:48.365
+Three windows on the front.
+
+12
+00:00:48.395 --> 00:00:51.964
+We write their positions as two short lists, from zero to one.
+
+13
+00:00:51.994 --> 00:00:54.384
+If you want to move one, change its number.
+
+14
+00:00:56.581 --> 00:00:58.581
+Range walks along each strip.
+
+15
+00:00:59.211 --> 00:01:02.186
+For every step we ask how close it is to a window.
+
+16
+00:01:02.216 --> 00:01:04.946
+One right in front of it, and zero far away.
+
+17
+00:01:04.976 --> 00:01:07.583
+There are three windows, so we ask three times.
+
+18
+00:01:08.213 --> 00:01:10.400
+Maximum keeps the highest answer.
+
+19
+00:01:10.430 --> 00:01:12.580
+That's how much light this spot needs.
+
+20
+00:01:13.660 --> 00:01:16.412
+Light need, times the twist slider, gives an angle.
+
+21
+00:01:17.042 --> 00:01:21.211
+Now we draw the section of the strip at every step, and turn it by that angle.
+
+22
+00:01:21.241 --> 00:01:22.979
+Four points, very thin.
+
+23
+00:01:23.792 --> 00:01:25.390
+We close each section.
+
+24
+00:01:25.420 --> 00:01:29.090
+Trim Tree then puts them back in groups, one branch for each strip.
+
+25
+00:01:30.170 --> 00:01:33.002
+Loft goes along each strip and follows the twist.
+
+26
+00:01:33.720 --> 00:01:36.707
+Cap the ends, and you have seventy-five solid strips.
+
+27
+00:01:37.787 --> 00:01:39.939
+To finish, give each part its colour.
+
+28
+00:01:39.969 --> 00:01:42.439
+That's a Colour Swatch and a Custom Preview.
+
+29
+00:01:42.469 --> 00:01:44.589
+Then turn off all the other previews.
+
+30
+00:01:45.219 --> 00:01:47.442
+No twist, and the box is closed.
+
+31
+00:01:47.472 --> 00:01:50.223
+Find the lowest angle that still lets the light in.
+
+32
+00:01:50.853 --> 00:01:52.394
+Now bigger windows.
+
+33
+00:01:53.024 --> 00:01:55.627
+Only the angle changes, and that's enough.
+
+34
+00:01:55.657 --> 00:01:57.290
+Don't turn the whole strip.
+
+35
+00:01:57.320 --> 00:01:59.338
+It should only twist near the window.
+
+36
+00:01:59.368 --> 00:02:02.214
+The finished definition is on the Tigre archive.

@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.486
+A picture made of pegs.
+
+2
+00:00:02.516 --> 00:00:05.524
+The brightness of each spot becomes the size of a peg.
+
+3
+00:00:05.554 --> 00:00:07.621
+Up close you only see circles.
+
+4
+00:00:07.651 --> 00:00:09.587
+Step back, and there's the tiger.
+
+5
+00:00:11.217 --> 00:00:12.491
+Four sliders.
+
+6
+00:00:12.521 --> 00:00:16.330
+The side of the plate, the pegs each way, the height, and the smallest peg.
+
+7
+00:00:17.410 --> 00:00:20.306
+Divide the side by the pegs, and you have the spacing.
+
+8
+00:00:20.936 --> 00:00:25.327
+Number them all, find the row and the column, and turn those into a U and a V.
+
+9
+00:00:28.836 --> 00:00:31.750
+The picture hangs on a wall, so we use X and Z.
+
+10
+00:00:34.786 --> 00:00:37.368
+Every peg asks the picture for one number.
+
+11
+00:00:37.398 --> 00:00:39.165
+This script draws a tiger.
+
+12
+00:00:39.195 --> 00:00:42.287
+If you want your own photo, put an Image Sampler here.
+
+13
+00:00:43.367 --> 00:00:45.282
+The number becomes a radius.
+
+14
+00:00:45.312 --> 00:00:49.140
+It starts at the smallest peg, and it goes up until they almost touch.
+
+15
+00:00:50.220 --> 00:00:53.776
+The pegs come out of the wall, so each one needs an XZ Plane.
+
+16
+00:00:54.406 --> 00:00:56.387
+The height follows the same number.
+
+17
+00:00:56.417 --> 00:00:58.461
+Then a Cylinder and Cap Holes.
+
+18
+00:00:59.906 --> 00:01:02.417
+Big pegs one colour, small pegs another.
+
+19
+00:01:05.856 --> 00:01:08.999
+A dark plate goes behind, so the pegs stand out.
+
+20
+00:01:12.606 --> 00:01:14.067
+Last step, the colour.
+
+21
+00:01:14.097 --> 00:01:17.589
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+22
+00:01:17.619 --> 00:01:21.326
+Hide the preview of everything else, so you only see the finished piece.
+
+23
+00:01:21.956 --> 00:01:23.595
+Only sixteen pegs.
+
+24
+00:01:23.625 --> 00:01:25.333
+Can you still see the face?
+
+25
+00:01:25.963 --> 00:01:27.477
+Now make them taller.
+
+26
+00:01:28.107 --> 00:01:29.892
+Brightness becomes size.
+
+27
+00:01:29.922 --> 00:01:32.199
+It works for pegs, holes or dots.
+
+28
+00:01:32.229 --> 00:01:36.907
+If the face looks strange, you may have to flip the picture, because dark can mean big.
+
+29
+00:01:36.937 --> 00:01:39.783
+The finished definition is on the Tigre archive.

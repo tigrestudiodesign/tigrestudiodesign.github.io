@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.369
+Force field lines.
+
+2
+00:00:02.399 --> 00:00:06.590
+They flow from one charge to another, like iron dust around a magnet.
+
+3
+00:00:06.620 --> 00:00:09.540
+Each line asks the same question at every step.
+
+4
+00:00:09.570 --> 00:00:10.811
+Which way now?
+
+5
+00:00:12.441 --> 00:00:13.765
+Five sliders.
+
+6
+00:00:13.795 --> 00:00:20.756
+The lines for each charge, the size of the plate, the strength of the second charge, how high the lines rise, and how thick they are.
+
+7
+00:00:21.836 --> 00:00:23.606
+We place three charges.
+
+8
+00:00:23.636 --> 00:00:26.898
+Two short lists of numbers, times the size of the plate.
+
+9
+00:00:28.136 --> 00:00:30.135
+And one more list with their strength.
+
+10
+00:00:30.165 --> 00:00:32.253
+The second one comes from the slider.
+
+11
+00:00:32.283 --> 00:00:34.993
+It can be negative, and then it pulls the lines in.
+
+12
+00:00:36.073 --> 00:00:38.415
+Every charge pushes on every point.
+
+13
+00:00:38.445 --> 00:00:41.289
+The push is its strength, divided by the distance.
+
+14
+00:00:41.919 --> 00:00:44.035
+Mass Addition adds them all up.
+
+15
+00:00:44.665 --> 00:00:49.374
+Then this curve turns the total into a height, so the strongest places are the highest.
+
+16
+00:00:50.454 --> 00:00:53.348
+We start each line on a small ring around a charge.
+
+17
+00:00:53.378 --> 00:00:55.733
+This is how many lines each one gets.
+
+18
+00:00:56.813 --> 00:00:58.465
+This is the heart of it.
+
+19
+00:00:58.495 --> 00:01:03.033
+The script starts at the ring, asks the field for a direction, and takes a small step.
+
+20
+00:01:03.063 --> 00:01:04.607
+Then it asks again.
+
+21
+00:01:04.637 --> 00:01:07.800
+It stops at the edge, or when it reaches another charge.
+
+22
+00:01:08.880 --> 00:01:10.527
+Now we lift the lines.
+
+23
+00:01:10.557 --> 00:01:13.613
+We measure the field again, at every point along the way.
+
+24
+00:01:16.330 --> 00:01:18.714
+The points come back as one long list.
+
+25
+00:01:18.744 --> 00:01:21.428
+Unflatten Tree puts them back in their own lines.
+
+26
+00:01:22.058 --> 00:01:24.103
+Draw each line, and give it a pipe.
+
+27
+00:01:26.058 --> 00:01:29.290
+Dispatch splits them into two colours, by where they started.
+
+28
+00:01:29.920 --> 00:01:31.590
+A ball for each charge.
+
+29
+00:01:35.420 --> 00:01:36.840
+And a plate below.
+
+30
+00:01:41.370 --> 00:01:42.831
+Last step, the colour.
+
+31
+00:01:42.861 --> 00:01:46.354
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+32
+00:01:46.384 --> 00:01:50.091
+Hide the preview of everything else, so you only see the finished piece.
+
+33
+00:01:50.721 --> 00:01:52.891
+Make the second charge positive.
+
+34
+00:01:52.921 --> 00:01:55.201
+Now the lines push away from each other.
+
+35
+00:01:55.831 --> 00:01:57.604
+More lines, and more height.
+
+36
+00:01:58.234 --> 00:02:01.598
+Ask the field for a direction, take a small step, ask again.
+
+37
+00:02:01.628 --> 00:02:04.934
+If your steps are too long, the line will jump over the charge.
+
+38
+00:02:04.964 --> 00:02:07.810
+The finished definition is on the Tigre archive.

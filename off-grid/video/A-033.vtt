@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.274
+A wall of hexagons that reacts to the sun.
+
+2
+00:00:03.304 --> 00:00:05.102
+Where the sun hits, they close.
+
+3
+00:00:05.132 --> 00:00:06.762
+In the shade, they open.
+
+4
+00:00:06.792 --> 00:00:08.879
+Move the sun, and the wall answers.
+
+5
+00:00:10.509 --> 00:00:11.766
+Six sliders.
+
+6
+00:00:11.796 --> 00:00:17.492
+The width and height of the wall, the size of a hexagon, how much the wall bulges, and where the sun is.
+
+7
+00:00:18.572 --> 00:00:22.597
+The width of a hexagon is its radius times the square root of three.
+
+8
+00:00:23.227 --> 00:00:26.360
+Now we can count how many fit across and how many fit up.
+
+9
+00:00:28.727 --> 00:00:30.421
+One number for each cell.
+
+10
+00:00:32.727 --> 00:00:34.936
+Every other row moves by half a cell.
+
+11
+00:00:34.966 --> 00:00:37.022
+That's how hexagons fit together.
+
+12
+00:00:39.477 --> 00:00:42.839
+Six angles around each centre, and we have all the corners.
+
+13
+00:00:42.869 --> 00:00:44.590
+Everything is still flat.
+
+14
+00:00:46.677 --> 00:00:48.829
+The sun is only a point on the wall.
+
+15
+00:00:48.859 --> 00:00:50.850
+Two sliders, X and Y.
+
+16
+00:00:51.930 --> 00:00:54.060
+Measure from every cell to the sun.
+
+17
+00:00:57.080 --> 00:00:58.683
+Then the bell curve again.
+
+18
+00:00:58.713 --> 00:01:00.838
+One in the sun, zero in the shade.
+
+19
+00:01:01.918 --> 00:01:03.810
+The opening is the opposite.
+
+20
+00:01:03.840 --> 00:01:05.880
+A lot of sun gives a small hole.
+
+21
+00:01:05.910 --> 00:01:07.743
+A little sun gives a big one.
+
+22
+00:01:08.373 --> 00:01:12.209
+This small script draws the hole inside each cell, with soft corners.
+
+23
+00:01:13.289 --> 00:01:15.179
+So far the wall is flat.
+
+24
+00:01:15.209 --> 00:01:16.579
+Now we bend it.
+
+25
+00:01:16.609 --> 00:01:20.183
+We take each point apart, and work out how far it moves forward.
+
+26
+00:01:20.213 --> 00:01:22.953
+It's the most in the middle, and nothing at the edges.
+
+27
+00:01:22.983 --> 00:01:25.461
+Once for the back face, and once for the front.
+
+28
+00:01:26.091 --> 00:01:29.098
+Build the four outlines again, now on the curved wall.
+
+29
+00:01:29.128 --> 00:01:31.219
+Outside and hole, back and front.
+
+30
+00:01:38.791 --> 00:01:40.369
+Loft, close, join.
+
+31
+00:01:40.399 --> 00:01:42.489
+Each cell is one solid piece.
+
+32
+00:01:46.691 --> 00:01:48.968
+Two posts hold the wall at the sides.
+
+33
+00:01:54.591 --> 00:01:56.236
+And it needs some ground.
+
+34
+00:02:01.791 --> 00:02:04.752
+For the colour, we turn the sun number into six bands.
+
+35
+00:02:05.382 --> 00:02:07.962
+Then a chain of Dispatches splits the cells.
+
+36
+00:02:07.991 --> 00:02:10.270
+Blue is open and orange is closed.
+
+37
+00:02:20.332 --> 00:02:25.414
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+38
+00:02:34.082 --> 00:02:36.016
+Move the sun from left to right.
+
+39
+00:02:36.046 --> 00:02:38.064
+The closed part travels with it.
+
+40
+00:02:38.694 --> 00:02:40.948
+Bigger hexagons, and then a flat wall.
+
+41
+00:02:41.578 --> 00:02:44.122
+Read the sun, set one number, move the panel.
+
+42
+00:02:44.152 --> 00:02:45.837
+That's a reactive wall.
+
+43
+00:02:45.867 --> 00:02:48.060
+But never close the panels all the way.
+
+44
+00:02:48.090 --> 00:02:49.661
+People still want a view.
+
+45
+00:02:49.691 --> 00:02:52.537
+The finished definition is on the Tigre archive.

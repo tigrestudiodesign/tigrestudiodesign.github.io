@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.263
+A Voronoi plate.
+
+2
+00:00:02.293 --> 00:00:05.955
+You see this pattern on giraffes, in dry mud and in soap bubbles.
+
+3
+00:00:05.985 --> 00:00:07.466
+The rule is simple.
+
+4
+00:00:07.496 --> 00:00:10.077
+Every spot belongs to its nearest point.
+
+5
+00:00:11.707 --> 00:00:12.963
+Six sliders.
+
+6
+00:00:12.993 --> 00:00:16.858
+The width, the depth, the number of cells, the opening, the thickness, and the seed.
+
+7
+00:00:17.938 --> 00:00:20.202
+Scatter random points over the plate.
+
+8
+00:00:20.232 --> 00:00:24.657
+The script gives numbers from zero to one, and we multiply them by the size.
+
+9
+00:00:25.287 --> 00:00:27.135
+And a Rectangle for the edge.
+
+10
+00:00:28.237 --> 00:00:29.925
+Voronoi does the rest.
+
+11
+00:00:29.955 --> 00:00:31.970
+Give it the points and the boundary.
+
+12
+00:00:32.000 --> 00:00:34.922
+It draws a line halfway between each pair of neighbours.
+
+13
+00:00:36.002 --> 00:00:38.323
+Some cells are thin and some are huge.
+
+14
+00:00:38.353 --> 00:00:43.259
+To relax them, we find the centre of each cell, and use those centres as the new points.
+
+15
+00:00:43.889 --> 00:00:45.326
+Do it one more time.
+
+16
+00:00:45.356 --> 00:00:47.327
+Look at how even they are now.
+
+17
+00:00:48.407 --> 00:00:51.331
+Discontinuity gives us the corners of each cell.
+
+18
+00:00:51.961 --> 00:00:54.719
+This script shrinks each cell and rounds its corners.
+
+19
+00:00:54.749 --> 00:00:57.029
+The space that's left becomes the web.
+
+20
+00:00:57.659 --> 00:01:00.702
+We close every outline, and put it with its inner edge.
+
+21
+00:01:09.009 --> 00:01:10.457
+Fill the outlines.
+
+22
+00:01:11.087 --> 00:01:13.000
+Each cell gets its own height.
+
+23
+00:01:13.030 --> 00:01:16.110
+Another list of random numbers, but with a different seed.
+
+24
+00:01:16.740 --> 00:01:19.320
+Extrude them all, each one with its own arrow.
+
+25
+00:01:20.740 --> 00:01:22.623
+A few of them go orange.
+
+26
+00:01:26.690 --> 00:01:28.151
+Last step, the colour.
+
+27
+00:01:28.181 --> 00:01:31.674
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+28
+00:01:31.704 --> 00:01:35.410
+Hide the preview of everything else, so you only see the finished piece.
+
+29
+00:01:36.040 --> 00:01:38.282
+Open them up and you get a thin web.
+
+30
+00:01:38.312 --> 00:01:40.785
+Close them, and it's a wall with small holes.
+
+31
+00:01:41.415 --> 00:01:43.324
+More cells, and another seed.
+
+32
+00:01:43.954 --> 00:01:48.263
+Every spot belongs to its nearest point, and the borders draw themselves.
+
+33
+00:01:48.293 --> 00:01:50.239
+Don't use raw random points.
+
+34
+00:01:50.269 --> 00:01:53.576
+Relax them once or twice, and the cells look much better.
+
+35
+00:01:53.606 --> 00:01:56.452
+The finished definition is on the Tigre archive.

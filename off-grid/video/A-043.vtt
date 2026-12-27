@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.184
+A ring of arcs.
+
+2
+00:00:02.214 --> 00:00:06.006
+We draw one arc between two points, and repeat it around a circle.
+
+3
+00:00:06.036 --> 00:00:09.677
+Then every other one gets a different height, and that gives it rhythm.
+
+4
+00:00:11.307 --> 00:00:12.563
+Six sliders.
+
+5
+00:00:12.593 --> 00:00:17.746
+The number of arcs, the inside and outside radius, the tall arc, the short arc, and the pipe.
+
+6
+00:00:18.826 --> 00:00:20.328
+A quick check first.
+
+7
+00:00:20.358 --> 00:00:23.656
+The outside ring always has to be bigger than the inside one.
+
+8
+00:00:23.686 --> 00:00:25.646
+Maximum takes care of that.
+
+9
+00:00:26.276 --> 00:00:27.992
+Two circles, two pipes.
+
+10
+00:00:32.326 --> 00:00:34.062
+Series counts the arcs.
+
+11
+00:00:34.692 --> 00:00:38.399
+Divide a full turn by that number, and each arc has its angle.
+
+12
+00:00:39.479 --> 00:00:40.795
+Here's the rhythm.
+
+13
+00:00:40.825 --> 00:00:43.877
+This Expression asks if the number is even or odd.
+
+14
+00:00:43.907 --> 00:00:45.926
+Even is tall, and odd is short.
+
+15
+00:00:47.006 --> 00:00:48.320
+Now one arc.
+
+16
+00:00:48.350 --> 00:00:52.788
+It goes from the inside radius to the outside one, slowly at both ends.
+
+17
+00:00:53.418 --> 00:00:55.081
+Its height follows a sine.
+
+18
+00:00:55.111 --> 00:00:57.034
+Zero, up, and zero again.
+
+19
+00:00:57.064 --> 00:00:59.483
+Graft the heights, so each arc has its own.
+
+20
+00:01:00.113 --> 00:01:02.879
+Cosine and sine turn each arc to its angle.
+
+21
+00:01:02.909 --> 00:01:05.758
+A little extra in the middle gives them a soft curve.
+
+22
+00:01:06.388 --> 00:01:08.250
+Interpolate draws them all.
+
+23
+00:01:10.838 --> 00:01:13.171
+One Pipe component for the whole list.
+
+24
+00:01:13.801 --> 00:01:16.922
+Dispatch splits them, even and odd, for the two colours.
+
+25
+00:01:18.251 --> 00:01:19.712
+Last step, the colour.
+
+26
+00:01:19.742 --> 00:01:23.235
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+27
+00:01:23.265 --> 00:01:26.971
+Hide the preview of everything else, so you only see the finished piece.
+
+28
+00:01:27.601 --> 00:01:29.699
+Make both arcs the same height.
+
+29
+00:01:29.729 --> 00:01:31.156
+The rhythm is gone.
+
+30
+00:01:31.786 --> 00:01:33.801
+Now add more, and make them higher.
+
+31
+00:01:34.431 --> 00:01:37.801
+Make one, copy it round, then change every second one.
+
+32
+00:01:37.831 --> 00:01:39.859
+And copy the lines, not the pipes.
+
+33
+00:01:39.889 --> 00:01:42.334
+It's much faster to pipe them all at once.
+
+34
+00:01:42.364 --> 00:01:45.210
+The finished definition is on the Tigre archive.

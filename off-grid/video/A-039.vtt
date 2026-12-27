@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.775
+A roof made from loose points.
+
+2
+00:00:02.805 --> 00:00:06.282
+A clever rule joins them into triangles, and then we lift them.
+
+3
+00:00:06.312 --> 00:00:09.863
+Three points are always flat, so every panel is easy to make.
+
+4
+00:00:11.493 --> 00:00:12.749
+Six sliders.
+
+5
+00:00:12.779 --> 00:00:17.815
+The width, the length, the number of points, how high it rises, the size of the frame, and a seed.
+
+6
+00:00:18.895 --> 00:00:22.924
+This script drops points at random inside, and evenly along the border.
+
+7
+00:00:22.954 --> 00:00:24.454
+Then it joins them.
+
+8
+00:00:24.484 --> 00:00:28.607
+The rule is called Delaunay, and it always looks for the fairest triangles.
+
+9
+00:00:29.687 --> 00:00:32.200
+Here are the points, still flat on the ground.
+
+10
+00:00:33.280 --> 00:00:34.476
+Now the height.
+
+11
+00:00:34.506 --> 00:00:38.614
+A soft hill, high in the middle, and a little chance so it isn't too perfect.
+
+12
+00:00:39.244 --> 00:00:41.449
+Put it together, and the points go up.
+
+13
+00:00:46.444 --> 00:00:50.042
+The script also tells us which three points make each triangle.
+
+14
+00:00:50.072 --> 00:00:52.991
+List Item picks them, one corner at a time.
+
+15
+00:00:53.021 --> 00:00:56.270
+Graft the numbers, so each triangle gets its own branch.
+
+16
+00:00:56.900 --> 00:00:59.122
+Merge puts the three corners together.
+
+17
+00:00:59.752 --> 00:01:02.797
+Scale each triangle down a little, to leave a joint.
+
+18
+00:01:05.252 --> 00:01:08.163
+A Cross Product gives us the direction straight out.
+
+19
+00:01:15.452 --> 00:01:17.140
+Fill it and extrude it.
+
+20
+00:01:17.170 --> 00:01:19.179
+Seventy-seven flat panels.
+
+21
+00:01:19.809 --> 00:01:21.559
+Then we split them by colour.
+
+22
+00:01:28.159 --> 00:01:30.772
+The frame uses the edges of the same net.
+
+23
+00:01:30.802 --> 00:01:33.184
+One Line for each edge, and one pipe.
+
+24
+00:01:34.459 --> 00:01:39.514
+For the posts, we choose four spots, and Closest Point finds the nearest corner of the net.
+
+25
+00:01:42.359 --> 00:01:45.693
+Project drops it to the ground, and a pipe goes up to the roof.
+
+26
+00:01:48.409 --> 00:01:53.490
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+27
+00:01:55.559 --> 00:01:58.559
+Change the seed until no triangle looks too thin.
+
+28
+00:01:59.189 --> 00:02:00.945
+Fewer points, then many more.
+
+29
+00:02:01.575 --> 00:02:04.803
+Delaunay gives you the fairest triangles between loose points.
+
+30
+00:02:04.833 --> 00:02:08.432
+If you get thin ones at the edge, add more points along the border.
+
+31
+00:02:08.462 --> 00:02:11.309
+The finished definition is on the Tigre archive.
