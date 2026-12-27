@@ -4127,5 +4127,6 @@
    "tools/nodekit_clip.py"
   ]
  },
-  {"date": "2026-12-27", "project": "textile-park", "change": "TEXTILE PARK: Ball 08 standing in a park with feet, hubs, weld rings and laced decks, and a close-up of the hem; proposals labelled, nothing built. Ball 07 studio image moved to the fold-out. CONTROLMAD: Unit 03 heading translated in the English version.", "files": ["textile-park/index.html", "textile-park/img/built_08.webp", "textile-park/img/built_hem.webp", "controlmad/index.html"]}
+  {"date": "2026-12-27", "project": "textile-park", "change": "TEXTILE PARK: Ball 08 standing in a park with feet, hubs, weld rings and laced decks, and a close-up of the hem; proposals labelled, nothing built. Ball 07 studio image moved to the fold-out. CONTROLMAD: Unit 03 heading translated in the English version.", "files": ["textile-park/index.html", "textile-park/img/built_08.webp", "textile-park/img/built_hem.webp", "controlmad/index.html"]},
+{"date": "2026-12-27", "project": "parametric-keypad", "change": "Parametric Keypad: the first-screen hero and its phone crop are re-rendered from the 65 CAD parts with one key light from the left, a darker graded backdrop, a contact shadow, matte keycaps and a satin knob top. The earlier hero and phone crop sit in the EARLIER HERO fold-out.", "files": ["full/index.html", "img/kp__cad_hero3.webp", "img/kp__cad_phone3.webp", "tools/kp_cad_cw.py", "tools/image_map.json"]}
 ]

@@ -1,4 +1,4 @@
-"""PARAMETRIC KEYPAD · COLOURWAYS from the CAD solids (Dec 27 2026). Tigre Studio. WAY=glacier|graphite|sand.
+"""PARAMETRIC KEYPAD · COLOURWAYS from the CAD solids (Dec 27 2026). Tigre Studio. WAY=glacier|graphite|sand|signal (signal = the hero's launch colourway).
 Same parts, camera and lights as tools/kp_hero_light.py (the hero); only the case, keycap, power key and legend materials change.
 Same parts, materials and camera as keypad_cad_render.py 'hero'; new product-photography lighting: one large soft key from camera-left,
 weak fill, thin rim, a softbox that mirrors in the keycaps and knob, a gradient cove and a grounded contact shadow.
@@ -32,7 +32,8 @@ ORANGE = mat('orange', '#FF4D12', .36, spec=.45, grain=.06); INK = mat('legend',
 DARK = mat('anodise', '#24262A', .42, .65, grain=.1)
 CW = dict(glacier=dict(case=('#AEB2B8', .40, .85), keys='#1FA6D6', pwr='#8FE0BD', pr=.62, leg='#16181B'),
   graphite=dict(case=('#3A3C40', .42, .7), keys='#FF5A1F', pwr='#F2EFE8', pr=.46, leg='#16181B'),
-  sand=dict(case=('#D8CBB3', .40, .85), keys='#1F3A6B', pwr='#E8B04A', pr=.46, leg='#F2EEE6'))[os.environ.get('WAY', 'graphite')]
+  sand=dict(case=('#D8CBB3', .40, .85), keys='#1F3A6B', pwr='#E8B04A', pr=.46, leg='#F2EEE6'),
+  signal=dict(case=('#E4E1DA', .62, 0), keys='#F3F1EB', pwr='#FF4D12', pr=.46, leg='#26272A'))[os.environ.get('WAY', 'graphite')]
 INK = mat('legend', CW['leg'], .6)
 M = dict(caja=mat('case', CW['case'][0], CW['case'][1], CW['case'][2], spec=.4, grain=.12), placa=DARK, base=DARK, pcb=PCB, placa_usb=PCB, interruptor=mat('switch', '#1E1F22', .4), zocalo=mat('socket', '#2B2D31', .6),
   led=mat('led', '#F4F1E6', .3), vastago=ORANGE, tecla=mat('pbt', CW['keys'], .52, spec=.4, grain=.1), tecla_encendido=mat('pbt_power', CW['pwr'], CW['pr'], spec=.3, grain=.06), encoder=mat('zinc', '#8D9197', .4, 1), eje=BRASS,
@@ -87,7 +88,9 @@ GX, GY, GS = E('GX', -.02), E('GY', .07), E('GS', 6.0)
 mp.inputs['Location'].default_value = (-GX*GS, -GY*GS, 0); mp.inputs['Scale'].default_value = (GS, GS, GS*.6)   # centre behind-left of the product, falls off toward the frame edges
 nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], gd.inputs[0]); nt.links.new(gd.outputs['Color'], rp.inputs[0])
 rp.color_ramp.elements[0].color = lin(os.environ.get('COVE0', '#ADA391')); rp.color_ramp.elements[1].color = lin(os.environ.get('COVE1', '#EEE7DA'))
-nt.links.new(rp.outputs[0], bs.inputs['Base Color']); me.materials.append(cm)
+ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = E('AOD', .0); ao.samples = 16
+mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0 if E('AOD', 0) > 0 else 0.0
+nt.links.new(rp.outputs[0], mx.inputs[6]); nt.links.new(ao.outputs['AO'], mx.inputs[7]); nt.links.new(mx.outputs[2], bs.inputs['Base Color']); me.materials.append(cm)   # AOD>0: contact darkening under the product
 w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = lin('#B9B6B0'); bg.inputs[1].default_value = float(os.environ.get('AMB', .05)); sc.world = w
 prod = bpy.data.collections.new('product'); bpy.context.scene.collection.children.link(prod)
 for o in parts:
@@ -112,7 +115,7 @@ for o in parts:
 # knob: glossy top (35 GU target), rougher knurled side, switched by the surface normal
 km = M['perilla']; kt = km.node_tree; kb = kt.nodes['Principled BSDF']
 gn = kt.nodes.new('ShaderNodeNewGeometry'); sz = kt.nodes.new('ShaderNodeSeparateXYZ'); mr = kt.nodes.new('ShaderNodeMapRange')
-mr.inputs['From Min'].default_value = .55; mr.inputs['From Max'].default_value = .85; mr.inputs['To Min'].default_value = E('KSIDE', .42); mr.inputs['To Max'].default_value = .07
+mr.inputs['From Min'].default_value = .55; mr.inputs['From Max'].default_value = .85; mr.inputs['To Min'].default_value = E('KSIDE', .42); mr.inputs['To Max'].default_value = E('KTOP', .07)
 kt.links.new(gn.outputs['Normal'], sz.inputs[0]); kt.links.new(sz.outputs['Z'], mr.inputs['Value']); kt.links.new(mr.outputs['Result'], kb.inputs['Roughness'])
 def soft(loc, sx, sy, p, col='#FFFFFF', only=False, look=T, spread=None):
     l = bpy.data.lights.new('l', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]
