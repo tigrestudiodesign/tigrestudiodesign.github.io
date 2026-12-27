@@ -3911,5 +3911,20 @@
    "lattice-textiles/index.html"
   ]
  },
-{"date": "2026-12-26", "project": "node-kit", "change": "NODE KIT: a THE CASE IN 60 SECONDS block (WHO / PROBLEM / DECISION / RESULT) under the film, written from the page's own text, with a NOT PROVEN YET line.", "files": ["node-kit/index.html"]}
+ {
+  "date": "2026-12-26",
+  "project": "node-kit",
+  "change": "NODE KIT: a THE CASE IN 60 SECONDS block (WHO / PROBLEM / DECISION / RESULT) under the film, written from the page's own text, with a NOT PROVEN YET line.",
+  "files": [
+   "node-kit/index.html"
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "controlmad",
+  "change": "ControlMad portfolio: new WHAT IS NEXT section (Visualization, Part I presentation, the four Madrid units) in Spanish and English, Francisco and Abdul added to the credits, Python, ComfyUI and Substance 3D Stager added to the tools, and the opening line now says Part I.",
+  "files": [
+   "controlmad/index.html"
+  ]
+ }
 ]
