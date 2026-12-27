@@ -3947,5 +3947,16 @@
    "404.html",
    "tools/IMPROVE.md"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "lattice-textiles",
+  "change": "HOW EACH MATERIAL WOULD BE MADE gained FIG M.1: Campo perforado taken apart, the nappa panel, spacer backing and stitch thread from the Rhino file lifted on one axis in Blender Cycles, a process per layer and an estimated cost per panel at a stated volume.",
+  "files": [
+   "lattice-textiles/index.html",
+   "lattice-textiles/img/make_explode.webp",
+   "tools/lattice_campo_explode.py",
+   "tools/lattice_campo_callouts.py"
+  ]
  }
 ]
