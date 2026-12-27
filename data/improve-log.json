@@ -3986,5 +3986,6 @@
    "tools/tg3_hero_key.py",
    "tools/tg3_hero_tone.py"
   ]
- }
+ },
+  {"date": "2026-12-26", "project": "textile-park", "change": "Steel numbers corrected: utilization 1.51 is a percent of yield, not a ratio over 1.0. The case, material table, make plan and viewer now agree, and say which checks are still missing.", "files": ["textile-park/index.html"]}
 ]
