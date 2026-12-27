@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.261
+A garden pergola.
+
+2
+00:00:02.291 --> 00:00:06.869
+The posts and the rafters follow a curved path, close enough for plants to climb.
+
+3
+00:00:08.499 --> 00:00:09.755
+Six sliders.
+
+4
+00:00:09.785 --> 00:00:15.086
+The length, the width, the height, the distance between posts, the distance between rafters, and the curve.
+
+5
+00:00:16.166 --> 00:00:17.728
+The path is one S.
+
+6
+00:00:17.758 --> 00:00:19.972
+X goes along, and Y is a sine.
+
+7
+00:00:21.216 --> 00:00:22.347
+There it is.
+
+8
+00:00:25.216 --> 00:00:29.238
+These two numbers tell us which way is the side of the path, at every point.
+
+9
+00:00:29.268 --> 00:00:30.866
+We'll use them a lot.
+
+10
+00:00:31.946 --> 00:00:33.378
+Go to one side.
+
+11
+00:00:35.496 --> 00:00:36.955
+And to the other side.
+
+12
+00:00:39.496 --> 00:00:40.785
+Close the shape.
+
+13
+00:00:47.396 --> 00:00:49.313
+And give it eight centimetres.
+
+14
+00:00:49.343 --> 00:00:50.666
+That's the ground.
+
+15
+00:00:53.346 --> 00:00:54.905
+How many posts fit?
+
+16
+00:00:55.535 --> 00:00:58.590
+Put a pair at each place, one on each side of the path.
+
+17
+00:01:06.435 --> 00:01:09.429
+Rotate the planes, so the posts look along the path.
+
+18
+00:01:13.185 --> 00:01:14.982
+And Center Box makes them.
+
+19
+00:01:17.635 --> 00:01:19.433
+The beams follow the posts.
+
+20
+00:01:19.463 --> 00:01:21.881
+A thin strip, eight centimetres wide.
+
+21
+00:01:27.385 --> 00:01:28.671
+Two outlines.
+
+22
+00:01:31.385 --> 00:01:33.643
+And extrude them, on top of the posts.
+
+23
+00:01:35.835 --> 00:01:37.720
+The rafters are a lot closer.
+
+24
+00:01:38.350 --> 00:01:41.729
+Each one goes from side to side, and hangs over a bit.
+
+25
+00:01:47.450 --> 00:01:48.983
+That's its direction.
+
+26
+00:01:56.550 --> 00:01:58.464
+Domain Box makes the beam.
+
+27
+00:02:03.300 --> 00:02:04.824
+And one is orange.
+
+28
+00:02:09.350 --> 00:02:10.811
+Last step, the colour.
+
+29
+00:02:10.841 --> 00:02:14.334
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+30
+00:02:14.364 --> 00:02:18.070
+Hide the preview of everything else, so you only see the finished piece.
+
+31
+00:02:18.700 --> 00:02:20.364
+Bring the rafters close.
+
+32
+00:02:20.394 --> 00:02:21.735
+That's deep shade.
+
+33
+00:02:22.365 --> 00:02:24.684
+Now a straight path, and then a big curve.
+
+34
+00:02:25.314 --> 00:02:27.780
+It's one curve with two different spacings.
+
+35
+00:02:27.810 --> 00:02:30.643
+Far apart for the posts, and close for the rafters.
+
+36
+00:02:30.673 --> 00:02:33.322
+And turn each rafter so it's square to the path.
+
+37
+00:02:33.352 --> 00:02:36.199
+The finished definition is on the Tigre archive.
