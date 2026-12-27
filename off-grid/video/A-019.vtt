@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.144
+A cross window.
+
+2
+00:00:02.174 --> 00:00:04.312
+A frame, some bars and the glass.
+
+3
+00:00:04.342 --> 00:00:08.086
+The nice part is that the bars always find the right place by themselves.
+
+4
+00:00:09.716 --> 00:00:10.972
+Six sliders.
+
+5
+00:00:11.002 --> 00:00:14.543
+Width, height, the frame, the bars across, the bars up, and the depth.
+
+6
+00:00:15.623 --> 00:00:18.261
+The most useful numbers here are the opening.
+
+7
+00:00:18.291 --> 00:00:20.917
+That's the outside size, minus two frames.
+
+8
+00:00:20.947 --> 00:00:23.005
+Everything else is measured from it.
+
+9
+00:00:23.635 --> 00:00:26.077
+Draw two Rectangles on a standing plane.
+
+10
+00:00:26.107 --> 00:00:28.672
+One for the outside, and one for the opening.
+
+11
+00:00:40.835 --> 00:00:43.815
+Boundary Surfaces reads them as a frame with a hole.
+
+12
+00:00:44.445 --> 00:00:46.282
+And Extrude gives it depth.
+
+13
+00:00:48.895 --> 00:00:50.570
+Now we place the bars.
+
+14
+00:00:50.600 --> 00:00:53.045
+With one bar, the opening splits in two.
+
+15
+00:00:53.075 --> 00:00:55.214
+With three bars, it splits in four.
+
+16
+00:00:55.244 --> 00:00:58.580
+So we divide by the number of bars plus one, and count.
+
+17
+00:00:59.660 --> 00:01:01.962
+Center Box makes the upright bars.
+
+18
+00:01:01.992 --> 00:01:04.029
+They're half as wide as the frame.
+
+19
+00:01:08.260 --> 00:01:09.780
+And the bars across.
+
+20
+00:01:15.460 --> 00:01:18.002
+The glass is one thin sheet in the opening.
+
+21
+00:01:21.760 --> 00:01:23.358
+The sill goes below.
+
+22
+00:01:23.388 --> 00:01:27.383
+It's wider and deeper than the frame, so the rain falls away from the wall.
+
+23
+00:01:31.260 --> 00:01:32.721
+Last step, the colour.
+
+24
+00:01:32.751 --> 00:01:36.244
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+25
+00:01:36.274 --> 00:01:39.980
+Hide the preview of everything else, so you only see the finished piece.
+
+26
+00:01:40.610 --> 00:01:43.225
+Two across and three up, for a workshop window.
+
+27
+00:01:43.855 --> 00:01:45.765
+Change the width and the height.
+
+28
+00:01:45.795 --> 00:01:47.320
+The bars stay even.
+
+29
+00:01:47.950 --> 00:01:51.807
+Bars at equal shares of the opening always land in the right place.
+
+30
+00:01:51.837 --> 00:01:55.305
+Just measure from the glass opening, not from the outside edge.
+
+31
+00:01:55.335 --> 00:01:58.182
+The finished definition is on the Tigre archive.

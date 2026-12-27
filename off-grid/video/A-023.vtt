@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.094
+A facade made from only two curves.
+
+2
+00:00:03.124 --> 00:00:05.981
+There's one wave at the ground and another one at the roof.
+
+3
+00:00:06.011 --> 00:00:08.197
+The fins join them, point by point.
+
+4
+00:00:09.827 --> 00:00:11.083
+Six sliders.
+
+5
+00:00:11.113 --> 00:00:16.731
+The length and the height, the size of the ground wave and the roof wave, the number of fins, and the floors.
+
+6
+00:00:17.811 --> 00:00:20.921
+First we make one list of places, from zero to one.
+
+7
+00:00:20.951 --> 00:00:25.075
+Both curves will use this same list, so every fin has a partner above.
+
+8
+00:00:26.155 --> 00:00:27.955
+X walks along the length.
+
+9
+00:00:27.985 --> 00:00:30.383
+Y goes in and out with a sine wave.
+
+10
+00:00:31.013 --> 00:00:34.040
+Construct Point gives us the ground curve, as points.
+
+11
+00:00:35.120 --> 00:00:38.220
+The roof curve is a different wave, up at the full height.
+
+12
+00:00:38.250 --> 00:00:40.530
+Same number of points, in the same order.
+
+13
+00:00:41.610 --> 00:00:44.191
+Now draw a small Rectangle at each point.
+
+14
+00:00:44.221 --> 00:00:46.324
+One at the bottom and one at the top.
+
+15
+00:00:46.354 --> 00:00:49.137
+Graft the points, so each fin has its own branch.
+
+16
+00:00:49.767 --> 00:00:51.239
+Merge pairs them up.
+
+17
+00:00:51.269 --> 00:00:53.329
+Two rectangles in each branch.
+
+18
+00:00:53.959 --> 00:00:56.277
+Loft joins each pair, and we have a fin.
+
+19
+00:00:57.959 --> 00:00:58.911
+Cap them.
+
+20
+00:00:58.941 --> 00:01:02.655
+Then one fin out of every eight goes to a second list, for the orange.
+
+21
+00:01:03.909 --> 00:01:05.558
+The floors need levels.
+
+22
+00:01:05.588 --> 00:01:07.881
+Divide the height by the number of floors.
+
+23
+00:01:08.959 --> 00:01:14.069
+At each level we work out where the wave is, somewhere between the ground curve and the roof curve.
+
+24
+00:01:14.099 --> 00:01:16.319
+That draws the front edge of the floor.
+
+25
+00:01:16.349 --> 00:01:18.487
+Two more points close it at the back.
+
+26
+00:01:19.159 --> 00:01:21.307
+Fill each outline, and extrude it.
+
+27
+00:01:21.337 --> 00:01:22.702
+There are the slabs.
+
+28
+00:01:23.332 --> 00:01:26.652
+The glass follows the same surface, just behind the fins.
+
+29
+00:01:33.532 --> 00:01:36.516
+We give it a thickness, like we did with the loft study.
+
+30
+00:01:36.546 --> 00:01:39.490
+Move the points out, move them in, and join everything.
+
+31
+00:01:47.582 --> 00:01:49.735
+To finish, give each part its colour.
+
+32
+00:01:49.765 --> 00:01:52.234
+That's a Colour Swatch and a Custom Preview.
+
+33
+00:01:52.264 --> 00:01:54.384
+Then turn off all the other previews.
+
+34
+00:01:55.014 --> 00:01:56.867
+Set both waves to zero.
+
+35
+00:01:56.897 --> 00:01:58.191
+A plain box.
+
+36
+00:01:58.221 --> 00:02:01.462
+You can see how much of the design was in those two curves.
+
+37
+00:02:02.092 --> 00:02:03.525
+Now let them move.
+
+38
+00:02:04.155 --> 00:02:06.737
+The facade is the space between two curves.
+
+39
+00:02:06.767 --> 00:02:10.934
+Just use the same number of points above and below, or the fins will cross.
+
+40
+00:02:10.964 --> 00:02:13.810
+The finished definition is on the Tigre archive.

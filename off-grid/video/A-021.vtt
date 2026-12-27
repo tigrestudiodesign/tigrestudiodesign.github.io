@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.093
+A poured table.
+
+2
+00:00:02.123 --> 00:00:06.542
+The legs melt into the top, and you can't see where one stops and the other begins.
+
+3
+00:00:06.572 --> 00:00:08.515
+It's drawn as one soft skin.
+
+4
+00:00:10.145 --> 00:00:11.470
+Five sliders.
+
+5
+00:00:11.500 --> 00:00:15.048
+The radius, the height, the number of legs, the leg size, and melt.
+
+6
+00:00:15.078 --> 00:00:17.894
+Melt is how fast the leg opens into the top.
+
+7
+00:00:18.974 --> 00:00:20.947
+The top starts as a side view.
+
+8
+00:00:20.977 --> 00:00:24.347
+One list with the radius of the edge, and one with the heights.
+
+9
+00:00:26.424 --> 00:00:28.957
+Six points draw a plate with a soft edge.
+
+10
+00:00:30.424 --> 00:00:32.619
+Revolution turns it once around.
+
+11
+00:00:34.874 --> 00:00:39.778
+For the leg, Range goes from the floor to the top, and Series gives the angles around it.
+
+12
+00:00:40.408 --> 00:00:42.192
+This is the important one.
+
+13
+00:00:42.222 --> 00:00:45.984
+The leg radius grows slowly, and then very fast near the top.
+
+14
+00:00:46.014 --> 00:00:48.321
+The melt is the power in that formula.
+
+15
+00:00:48.951 --> 00:00:52.777
+Divide the circle by the number of legs, to know the angle between them.
+
+16
+00:00:53.857 --> 00:00:55.892
+Now one circle at every height.
+
+17
+00:00:55.922 --> 00:01:00.801
+The leg also leans, so each circle moves a little towards the centre as it goes up.
+
+18
+00:01:01.431 --> 00:01:03.357
+Loft the circles and cap them.
+
+19
+00:01:03.387 --> 00:01:05.769
+Look at how it opens, like something poured.
+
+20
+00:01:07.381 --> 00:01:09.993
+Polar Array copies the leg around the table.
+
+21
+00:01:10.023 --> 00:01:13.520
+In SubD, you'd bridge the faces, so it becomes one skin.
+
+22
+00:01:14.600 --> 00:01:19.681
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+23
+00:01:20.311 --> 00:01:21.636
+Raise the melt.
+
+24
+00:01:21.666 --> 00:01:23.793
+The curve gets shorter and tighter.
+
+25
+00:01:24.423 --> 00:01:26.117
+Three legs, then six.
+
+26
+00:01:26.747 --> 00:01:29.966
+Let the leg grow into the top, instead of stopping at it.
+
+27
+00:01:29.996 --> 00:01:32.514
+Don't hide a hard joint with a small fillet.
+
+28
+00:01:32.544 --> 00:01:34.474
+Make the flare part of the leg.
+
+29
+00:01:34.503 --> 00:01:37.350
+The finished definition is on the Tigre archive.

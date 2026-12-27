@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.269
+A pull-along train.
+
+2
+00:00:02.299 --> 00:00:06.358
+It's made of blocks, discs and rods, and they all line up at their centres.
+
+3
+00:00:06.388 --> 00:00:08.960
+A good first go at building with simple parts.
+
+4
+00:00:10.590 --> 00:00:11.915
+Five sliders.
+
+5
+00:00:11.945 --> 00:00:16.621
+The length and the width of the deck, the size of the wheels, the number of axles, and the chimney.
+
+6
+00:00:17.701 --> 00:00:19.281
+The deck comes first.
+
+7
+00:00:19.311 --> 00:00:22.027
+It's a flat box that sits just above the wheels.
+
+8
+00:00:22.057 --> 00:00:23.835
+Everything else stands on it.
+
+9
+00:00:25.601 --> 00:00:28.258
+The boiler is a Line with a thick Pipe around it.
+
+10
+00:00:28.288 --> 00:00:33.265
+The line starts and ends on the deck, a third of the width above it, so it stays in proportion.
+
+11
+00:00:35.351 --> 00:00:38.057
+The cab is a box at the back, centred on the deck.
+
+12
+00:00:44.451 --> 00:00:47.633
+And the roof is a thin box, a little bigger than the cab.
+
+13
+00:00:52.801 --> 00:00:55.181
+The chimney is another Line, standing up.
+
+14
+00:00:55.211 --> 00:00:58.381
+Pipe Variable gives it eight at the bottom and twelve at the top.
+
+15
+00:01:02.551 --> 00:01:04.405
+A small Sphere makes the bell.
+
+16
+00:01:08.601 --> 00:01:10.003
+Now the axles.
+
+17
+00:01:10.033 --> 00:01:15.030
+Series counts them, and this Expression spreads them evenly between both ends of the deck.
+
+18
+00:01:15.660 --> 00:01:19.008
+One Line across the deck for each axle, and a thin Pipe.
+
+19
+00:01:25.160 --> 00:01:27.357
+Before we make the wheels, a quick check.
+
+20
+00:01:27.387 --> 00:01:32.246
+If there are too many axles, this Expression makes the wheels smaller, so they never touch.
+
+21
+00:01:32.876 --> 00:01:36.077
+Minus one and plus one put the wheels on both sides.
+
+22
+00:01:36.106 --> 00:01:39.131
+Each wheel is just a very short line with a big pipe.
+
+23
+00:01:42.376 --> 00:01:44.529
+To finish, give each part its colour.
+
+24
+00:01:44.559 --> 00:01:47.028
+That's a Colour Swatch and a Custom Preview.
+
+25
+00:01:47.058 --> 00:01:49.178
+Then turn off all the other previews.
+
+26
+00:01:54.476 --> 00:01:56.482
+Four axles on a short body.
+
+27
+00:01:56.512 --> 00:01:58.052
+Watch the wheels shrink.
+
+28
+00:01:58.682 --> 00:02:00.723
+A long train with a tall chimney.
+
+29
+00:02:01.353 --> 00:02:05.036
+Snap to centres and ends, and the parts line up without measuring.
+
+30
+00:02:05.066 --> 00:02:06.821
+Don't move parts by eye.
+
+31
+00:02:06.851 --> 00:02:08.540
+Pick a point, and use it.
+
+32
+00:02:08.570 --> 00:02:11.416
+The finished definition is on the Tigre archive.

@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.511
+A loft is a skin pulled over a row of curves.
+
+2
+00:00:03.541 --> 00:00:08.691
+It's one of the most useful tools in Rhino, but it only works well if you feed it the right way.
+
+3
+00:00:08.721 --> 00:00:10.445
+So let's look inside one.
+
+4
+00:00:12.075 --> 00:00:13.400
+Five sliders.
+
+5
+00:00:13.430 --> 00:00:16.133
+The number of curves, then the length, width and height.
+
+6
+00:00:16.163 --> 00:00:17.793
+The last one is change.
+
+7
+00:00:17.823 --> 00:00:20.637
+It decides how different each curve is from its neighbour.
+
+8
+00:00:21.717 --> 00:00:24.966
+Range gives us one number per curve, from zero to one.
+
+9
+00:00:25.596 --> 00:00:29.922
+Times the length, minus half, and the curves are spread evenly along the ground.
+
+10
+00:00:31.002 --> 00:00:32.709
+Each arch needs points.
+
+11
+00:00:32.739 --> 00:00:35.943
+This Range walks from one foot to the other in forty steps.
+
+12
+00:00:36.573 --> 00:00:38.754
+Two Expressions place those points.
+
+13
+00:00:38.784 --> 00:00:43.099
+The change slider makes every arch a bit wider, taller or more to the side.
+
+14
+00:00:43.129 --> 00:00:46.506
+Graft the curve numbers, so each arch gets its own branch.
+
+15
+00:00:47.136 --> 00:00:49.234
+Interpolate draws the arches.
+
+16
+00:00:51.586 --> 00:00:53.795
+A loft follows the order of the list.
+
+17
+00:00:53.825 --> 00:00:56.047
+So we sort the curves from front to back.
+
+18
+00:00:56.077 --> 00:01:00.131
+Here they're already in order, but this saves you when they come from somewhere else.
+
+19
+00:01:01.211 --> 00:01:02.483
+Now the skin.
+
+20
+00:01:02.513 --> 00:01:06.632
+We make one long list of points, and turn each number into a U and a V.
+
+21
+00:01:06.662 --> 00:01:08.420
+U goes across the arch.
+
+22
+00:01:08.450 --> 00:01:10.416
+V goes from arch to arch.
+
+23
+00:01:11.046 --> 00:01:14.270
+The same formula as before puts every point on the skin.
+
+24
+00:01:14.300 --> 00:01:17.133
+That's why the curves and the surface always match.
+
+25
+00:01:18.213 --> 00:01:21.004
+Surface From Points builds one smooth surface.
+
+26
+00:01:21.034 --> 00:01:23.838
+Tell it how many points there are in the U direction.
+
+27
+00:01:24.468 --> 00:01:28.154
+To thicken it, divide the surface and take the normal at each point.
+
+28
+00:01:28.184 --> 00:01:30.480
+The normal is the direction straight out.
+
+29
+00:01:31.110 --> 00:01:33.798
+Unit Vector makes every normal the same length.
+
+30
+00:01:33.828 --> 00:01:37.325
+Multiply it, and move the points out by six centimetres.
+
+31
+00:01:37.955 --> 00:01:39.630
+Build a surface through them.
+
+32
+00:01:40.455 --> 00:01:42.555
+Then do the same again, but inwards.
+
+33
+00:01:46.055 --> 00:01:51.582
+Ruled Surface closes the edges, and Brep Join turns the six pieces into one solid shell.
+
+34
+00:01:52.805 --> 00:01:56.679
+A thin orange pipe on each curve, so you can see what drives the skin.
+
+35
+00:01:57.759 --> 00:01:59.220
+Last step, the colour.
+
+36
+00:01:59.250 --> 00:02:02.743
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+37
+00:02:02.773 --> 00:02:06.479
+Hide the preview of everything else, so you only see the finished piece.
+
+38
+00:02:07.109 --> 00:02:09.456
+Take the change to zero, then to one.
+
+39
+00:02:09.486 --> 00:02:12.327
+Same curves, same order, but a very different skin.
+
+40
+00:02:12.957 --> 00:02:15.455
+Now use only three curves, and then nine.
+
+41
+00:02:16.085 --> 00:02:19.810
+A loft only knows the curves you give it, in the order you give them.
+
+42
+00:02:19.840 --> 00:02:23.459
+If it twists, one of your curves is drawn in the opposite direction.
+
+43
+00:02:23.489 --> 00:02:24.686
+Flip it.
+
+44
+00:02:24.716 --> 00:02:27.562
+The finished definition is on the Tigre archive.
