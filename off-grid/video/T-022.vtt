@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.344
+A turning brick wall.
+
+2
+00:00:02.374 --> 00:00:04.964
+One end is solid and the other end is open.
+
+3
+00:00:04.994 --> 00:00:07.289
+Each brick turns a bit more than the last one.
+
+4
+00:00:08.919 --> 00:00:10.193
+Four sliders.
+
+5
+00:00:10.223 --> 00:00:14.177
+How many bricks long, how many courses, the biggest turn, and the wave.
+
+6
+00:00:15.257 --> 00:00:16.819
+Number all the bricks.
+
+7
+00:00:18.807 --> 00:00:21.141
+Find the course, and the place in that course.
+
+8
+00:00:22.807 --> 00:00:25.987
+Every other course moves half a brick, like a normal wall.
+
+9
+00:00:26.617 --> 00:00:28.312
+And two useful numbers.
+
+10
+00:00:28.342 --> 00:00:30.327
+How far along, and how high.
+
+11
+00:00:30.357 --> 00:00:32.044
+Both from zero to one.
+
+12
+00:00:33.124 --> 00:00:34.825
+This decides who moves.
+
+13
+00:00:34.855 --> 00:00:37.972
+Zero at the solid end and one at the open end.
+
+14
+00:00:38.002 --> 00:00:39.843
+In the middle, it grows slowly.
+
+15
+00:00:40.923 --> 00:00:43.249
+Slide each brick in or out, with a sine.
+
+16
+00:00:43.279 --> 00:00:45.447
+At the solid end, nothing happens.
+
+17
+00:00:46.077 --> 00:00:47.951
+These are the bricks, as points.
+
+18
+00:00:50.527 --> 00:00:52.655
+The same number controls the turn.
+
+19
+00:00:53.285 --> 00:00:56.872
+Put a plane at each point, and rotate it around its own centre.
+
+20
+00:00:57.952 --> 00:01:00.163
+One Center Box, on every plane.
+
+21
+00:01:00.193 --> 00:01:01.644
+It's a normal brick.
+
+22
+00:01:01.674 --> 00:01:03.475
+We never change its size.
+
+23
+00:01:04.105 --> 00:01:05.508
+One goes orange.
+
+24
+00:01:09.605 --> 00:01:10.973
+And a base below.
+
+25
+00:01:17.955 --> 00:01:19.416
+Last step, the colour.
+
+26
+00:01:19.446 --> 00:01:22.939
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+27
+00:01:22.969 --> 00:01:26.676
+Hide the preview of everything else, so you only see the finished piece.
+
+28
+00:01:27.306 --> 00:01:29.597
+Set the turn to zero, and then sixty.
+
+29
+00:01:30.227 --> 00:01:32.485
+Now a flat wall, and then a big wave.
+
+30
+00:01:33.115 --> 00:01:34.619
+The bricks stay whole.
+
+31
+00:01:34.649 --> 00:01:37.019
+Only their place and their turn change.
+
+32
+00:01:37.049 --> 00:01:40.001
+But check that every brick still sits on the ones below.
+
+33
+00:01:40.031 --> 00:01:42.878
+The finished definition is on the Tigre archive.

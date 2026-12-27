@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:01.989
+Hex cladding.
+
+2
+00:00:02.019 --> 00:00:05.402
+Folded metal hexagons with a peak that leans to the light.
+
+3
+00:00:07.032 --> 00:00:08.357
+Five sliders.
+
+4
+00:00:08.387 --> 00:00:12.584
+The size of a panel, the columns, the rows, how high the peak is, and the lean.
+
+5
+00:00:13.664 --> 00:00:16.261
+Number the panels, and find the row and the column.
+
+6
+00:00:18.814 --> 00:00:19.972
+The centres.
+
+7
+00:00:20.002 --> 00:00:22.061
+Every other row moves half a panel.
+
+8
+00:00:24.314 --> 00:00:26.508
+Six corners around each centre.
+
+9
+00:00:26.538 --> 00:00:29.236
+A tiny bit smaller, so you can see a joint.
+
+10
+00:00:30.316 --> 00:00:33.744
+The peak is higher in the middle of the wall, and lower at the edges.
+
+11
+00:00:33.774 --> 00:00:35.794
+That's two sines, multiplied.
+
+12
+00:00:36.874 --> 00:00:38.963
+Now slide the peak up or down.
+
+13
+00:00:38.993 --> 00:00:40.727
+We only move one point.
+
+14
+00:00:42.474 --> 00:00:44.216
+One hexagon at the back.
+
+15
+00:00:46.024 --> 00:00:47.314
+One in front.
+
+16
+00:00:50.024 --> 00:00:51.828
+Loft them, for the thin edge.
+
+17
+00:00:55.524 --> 00:00:58.317
+Extrude Point goes from the hexagon to the peak.
+
+18
+00:00:58.347 --> 00:00:59.987
+Six flat triangles.
+
+19
+00:01:00.617 --> 00:01:01.870
+Close the back.
+
+20
+00:01:03.117 --> 00:01:04.454
+And join it all.
+
+21
+00:01:07.117 --> 00:01:08.435
+One is orange.
+
+22
+00:01:12.617 --> 00:01:14.053
+And here's the wall.
+
+23
+00:01:23.067 --> 00:01:25.220
+To finish, give each part its colour.
+
+24
+00:01:25.250 --> 00:01:27.719
+That's a Colour Swatch and a Custom Preview.
+
+25
+00:01:27.749 --> 00:01:29.869
+Then turn off all the other previews.
+
+26
+00:01:30.499 --> 00:01:32.218
+Lean it down, and then up.
+
+27
+00:01:32.248 --> 00:01:33.669
+Look at the shadows.
+
+28
+00:01:34.299 --> 00:01:35.763
+Now a higher peak.
+
+29
+00:01:36.393 --> 00:01:39.631
+Move the peak, and the panel catches the light in a different way.
+
+30
+00:01:39.661 --> 00:01:41.706
+It's still the same number of folds.
+
+31
+00:01:41.736 --> 00:01:44.582
+The finished definition is on the Tigre archive.

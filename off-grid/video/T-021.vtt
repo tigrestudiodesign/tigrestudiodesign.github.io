@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.197
+Wave balconies.
+
+2
+00:00:02.227 --> 00:00:05.929
+Every floor is a different wave, and the ripple climbs up the building.
+
+3
+00:00:07.559 --> 00:00:08.816
+Six sliders.
+
+4
+00:00:08.846 --> 00:00:13.757
+The floors, the width, the balcony, how strong the wave is, how many waves, and the shift.
+
+5
+00:00:14.837 --> 00:00:17.295
+One level every three point two metres.
+
+6
+00:00:20.337 --> 00:00:23.557
+Now we walk along the front edge, in seventy-two steps.
+
+7
+00:00:24.637 --> 00:00:26.271
+This is the whole trick.
+
+8
+00:00:26.301 --> 00:00:28.638
+Multiply the floor number by the shift.
+
+9
+00:00:28.668 --> 00:00:31.330
+So every floor starts the wave a bit later.
+
+10
+00:00:32.410 --> 00:00:34.060
+The wave of each floor.
+
+11
+00:00:34.090 --> 00:00:36.268
+It pushes the balcony out and in.
+
+12
+00:00:36.898 --> 00:00:38.791
+The ground floor stays straight.
+
+13
+00:00:39.421 --> 00:00:41.324
+Add the two corners at the back.
+
+14
+00:00:43.421 --> 00:00:44.768
+And close the edge.
+
+15
+00:00:44.798 --> 00:00:46.826
+Thirteen slabs, all different.
+
+16
+00:00:51.321 --> 00:00:53.878
+Fill them, and give them thirty centimetres.
+
+17
+00:00:55.321 --> 00:00:57.004
+One floor goes orange.
+
+18
+00:01:00.921 --> 00:01:03.229
+The rooms are a simple box behind.
+
+19
+00:01:11.571 --> 00:01:13.897
+For the rails, use the same wave again.
+
+20
+00:01:16.721 --> 00:01:20.054
+Go along the edge, and come back a few centimetres behind.
+
+21
+00:01:22.321 --> 00:01:24.725
+That's a thin strip that follows each floor.
+
+22
+00:01:29.071 --> 00:01:30.322
+Extrude it.
+
+23
+00:01:30.352 --> 00:01:32.666
+A bit more than one metre, for the glass.
+
+24
+00:01:33.746 --> 00:01:38.827
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+25
+00:01:40.896 --> 00:01:42.474
+Set the shift to zero.
+
+26
+00:01:42.504 --> 00:01:44.007
+The waves line up.
+
+27
+00:01:44.037 --> 00:01:45.765
+Now bring it back, a lot.
+
+28
+00:01:46.395 --> 00:01:48.121
+More waves on each floor.
+
+29
+00:01:48.751 --> 00:01:51.608
+A small shift between floors makes the wave climb.
+
+30
+00:01:51.638 --> 00:01:53.765
+You don't need to change the whole plan.
+
+31
+00:01:53.795 --> 00:01:55.606
+Only the front edge moves.
+
+32
+00:01:55.636 --> 00:01:58.482
+The finished definition is on the Tigre archive.

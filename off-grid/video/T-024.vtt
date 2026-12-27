@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.353
+A diagrid tower.
+
+2
+00:00:02.383 --> 00:00:04.768
+The steel is one big net of diamonds.
+
+3
+00:00:04.798 --> 00:00:08.176
+It gets denser near the ground, because the load is bigger there.
+
+4
+00:00:09.806 --> 00:00:11.130
+Five sliders.
+
+5
+00:00:11.160 --> 00:00:14.820
+The height, the radius, the diamonds around, the rows, and the waist.
+
+6
+00:00:15.900 --> 00:00:17.254
+Number the rows.
+
+7
+00:00:19.450 --> 00:00:22.742
+The power makes the first rows short, and the last ones tall.
+
+8
+00:00:23.822 --> 00:00:25.990
+The radius changes with the height.
+
+9
+00:00:26.020 --> 00:00:28.308
+It gets smaller in the middle, like a waist.
+
+10
+00:00:29.388 --> 00:00:30.952
+Go around each row.
+
+11
+00:00:30.982 --> 00:00:33.585
+Every other row turns by half a diamond.
+
+12
+00:00:34.215 --> 00:00:35.714
+Those are the nodes.
+
+13
+00:00:35.744 --> 00:00:37.821
+A hundred and fifty-six points.
+
+14
+00:00:40.265 --> 00:00:42.243
+Every line starts at a node.
+
+15
+00:00:45.315 --> 00:00:47.473
+And goes up to one node on the right.
+
+16
+00:00:52.065 --> 00:00:53.961
+And to another one on the left.
+
+17
+00:00:56.065 --> 00:00:57.540
+Draw both lines.
+
+18
+00:01:00.065 --> 00:01:02.251
+The steel gets thinner as we go up.
+
+19
+00:01:02.881 --> 00:01:04.717
+Pipe them, and there's the net.
+
+20
+00:01:07.331 --> 00:01:09.348
+Join each node to its neighbour.
+
+21
+00:01:13.631 --> 00:01:15.417
+That's a ring on every row.
+
+22
+00:01:17.631 --> 00:01:19.236
+One ring goes orange.
+
+23
+00:01:24.381 --> 00:01:26.426
+The floors use the same waist.
+
+24
+00:01:31.131 --> 00:01:33.252
+One slab every four metres.
+
+25
+00:01:37.181 --> 00:01:42.262
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+26
+00:01:44.331 --> 00:01:46.639
+Pull the waist in, and then push it out.
+
+27
+00:01:47.269 --> 00:01:48.719
+Now more diamonds.
+
+28
+00:01:49.349 --> 00:01:53.013
+Spread the rows with a power, and the net is dense where the load is.
+
+29
+00:01:53.043 --> 00:01:55.721
+Each node needs two lines going up, not one.
+
+30
+00:01:55.751 --> 00:01:58.598
+The finished definition is on the Tigre archive.
