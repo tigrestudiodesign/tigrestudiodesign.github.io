@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.369
+A triangle cabin.
+
+2
+00:00:02.399 --> 00:00:07.120
+The roof comes all the way down to the ground, so the roof and the wall are the same part.
+
+3
+00:00:07.150 --> 00:00:09.068
+That's why it's so quick to build.
+
+4
+00:00:10.698 --> 00:00:12.606
+Five sliders, in metres.
+
+5
+00:00:12.636 --> 00:00:16.717
+The width, the height, the length, the number of frames, and the overhang at the front.
+
+6
+00:00:17.797 --> 00:00:19.715
+One frame is two rafters.
+
+7
+00:00:19.745 --> 00:00:22.594
+Each one goes from the edge of the floor up to the peak.
+
+8
+00:00:22.624 --> 00:00:25.346
+Vector Two Point gives us both directions.
+
+9
+00:00:27.547 --> 00:00:31.433
+To put a box along a sloping line, we need a plane that slopes with it.
+
+10
+00:00:31.463 --> 00:00:35.558
+Two Cross Products make that plane, and Domain Box makes the rafter.
+
+11
+00:00:36.188 --> 00:00:38.923
+The cross tie is the same recipe, but flat.
+
+12
+00:00:38.953 --> 00:00:41.070
+It holds the two rafters together.
+
+13
+00:00:47.538 --> 00:00:49.239
+Now we repeat the frame.
+
+14
+00:00:49.269 --> 00:00:53.667
+Series counts them, and the Expression spaces them evenly along the cabin.
+
+15
+00:00:54.297 --> 00:00:56.674
+Move copies the rafters and the ties.
+
+16
+00:00:56.704 --> 00:00:59.909
+Graft the vectors, so each frame stays in its own branch.
+
+17
+00:01:00.989 --> 00:01:03.343
+For the roof, we need the length of the slope.
+
+18
+00:01:03.373 --> 00:01:07.580
+It's a right triangle, so it's the square root of width squared plus height squared.
+
+19
+00:01:08.210 --> 00:01:10.709
+Four corners give us one side of the roof.
+
+20
+00:01:10.739 --> 00:01:13.190
+The front goes out further, by the overhang.
+
+21
+00:01:17.260 --> 00:01:19.109
+Fill it, and give it a thickness.
+
+22
+00:01:24.010 --> 00:01:25.985
+Then mirror it to the other side.
+
+23
+00:01:27.065 --> 00:01:29.296
+The front is a triangle of glass.
+
+24
+00:01:29.326 --> 00:01:32.960
+Three points, a closed PolyLine, a surface and a thin extrude.
+
+25
+00:01:35.715 --> 00:01:38.562
+The back wall is the same triangle, but in wood.
+
+26
+00:01:45.215 --> 00:01:49.333
+A floor, slightly longer than the cabin, so you get a small deck at the front.
+
+27
+00:01:53.815 --> 00:01:54.848
+And the door.
+
+28
+00:01:54.878 --> 00:01:56.609
+It's the one orange part.
+
+29
+00:01:59.865 --> 00:02:01.326
+Last step, the colour.
+
+30
+00:02:01.356 --> 00:02:04.848
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+31
+00:02:04.878 --> 00:02:08.585
+Hide the preview of everything else, so you only see the finished piece.
+
+32
+00:02:09.215 --> 00:02:11.329
+Make it wider without going higher.
+
+33
+00:02:11.359 --> 00:02:13.704
+Look how the space to stand gets smaller.
+
+34
+00:02:14.334 --> 00:02:16.485
+More frames, and a bigger overhang.
+
+35
+00:02:17.115 --> 00:02:19.172
+Roof and wall are the same part.
+
+36
+00:02:19.202 --> 00:02:20.755
+But don't forget headroom.
+
+37
+00:02:20.785 --> 00:02:23.004
+The edges are too low to stand in.
+
+38
+00:02:23.034 --> 00:02:25.881
+The finished definition is on the Tigre archive.

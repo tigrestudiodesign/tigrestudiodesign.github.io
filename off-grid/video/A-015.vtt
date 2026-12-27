@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.781
+Three blocks, side by side.
+
+2
+00:00:02.811 --> 00:00:05.453
+A smooth one, a faceted one and a soft one.
+
+3
+00:00:05.483 --> 00:00:09.764
+They're the three languages of three D modelling, and it helps to see them together.
+
+4
+00:00:11.394 --> 00:00:13.035
+Only three sliders.
+
+5
+00:00:13.065 --> 00:00:15.999
+The size, the number of mesh faces, and the softness.
+
+6
+00:00:17.079 --> 00:00:18.637
+First we line them up.
+
+7
+00:00:18.667 --> 00:00:21.140
+One point in the middle and one on the left.
+
+8
+00:00:21.170 --> 00:00:23.936
+The third one uses the same distance to the right.
+
+9
+00:00:25.016 --> 00:00:26.929
+The first is a NURBS Sphere.
+
+10
+00:00:26.959 --> 00:00:28.113
+It's exact.
+
+11
+00:00:28.143 --> 00:00:30.992
+You can zoom in as far as you like, and it stays smooth.
+
+12
+00:00:32.072 --> 00:00:33.915
+The second is a Mesh Sphere.
+
+13
+00:00:33.945 --> 00:00:37.722
+It's made of flat faces, and we use very few, so you can see them.
+
+14
+00:00:38.352 --> 00:00:41.960
+To draw its edges, we take the edge lines and check their ends.
+
+15
+00:00:41.990 --> 00:00:46.304
+Some lines at the poles are too short to use, and this Expression marks them.
+
+16
+00:00:46.934 --> 00:00:50.986
+Cull Pattern removes those, and Pipe turns the rest into thin tubes.
+
+17
+00:00:52.884 --> 00:00:55.044
+The third one starts as a formula.
+
+18
+00:00:55.074 --> 00:00:59.061
+It melts a cube towards a ball, a bit like SubD does with its cage.
+
+19
+00:00:59.691 --> 00:01:02.093
+Interpolate draws a ring at each level.
+
+20
+00:01:03.691 --> 00:01:05.528
+Then Loft and Cap Holes.
+
+21
+00:01:05.558 --> 00:01:06.817
+A soft cube.
+
+22
+00:01:09.641 --> 00:01:14.722
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+23
+00:01:16.791 --> 00:01:18.513
+Raise the mesh faces.
+
+24
+00:01:18.543 --> 00:01:21.922
+The middle one starts to look smooth, but it's still flat faces.
+
+25
+00:01:22.552 --> 00:01:23.854
+And the softness.
+
+26
+00:01:23.884 --> 00:01:26.142
+Close to a ball, then close to a cube.
+
+27
+00:01:26.772 --> 00:01:29.409
+Exact surface, flat faces, soft cage.
+
+28
+00:01:29.439 --> 00:01:31.816
+The same object, described three ways.
+
+29
+00:01:31.846 --> 00:01:35.047
+And if you send a coarse mesh to print, you'll see every face.
+
+30
+00:01:35.077 --> 00:01:37.923
+The finished definition is on the Tigre archive.

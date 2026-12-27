@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.310
+A bench for the sea front, cut into ribs.
+
+2
+00:00:03.340 --> 00:00:08.276
+A slow wave runs along it, so the seat turns into a lounger, and back into a seat.
+
+3
+00:00:09.906 --> 00:00:11.231
+Five sliders.
+
+4
+00:00:11.261 --> 00:00:16.754
+The length, the number of waves, how strong the wave is, the seat height, and the space between the ribs.
+
+5
+00:00:17.834 --> 00:00:21.790
+Length divided by rib spacing tells us how many spaces we need.
+
+6
+00:00:21.820 --> 00:00:23.629
+We round it to a whole number.
+
+7
+00:00:24.259 --> 00:00:26.693
+Add one, and Series numbers every rib.
+
+8
+00:00:28.259 --> 00:00:31.833
+This Expression spreads them along the bench, with the middle at zero.
+
+9
+00:00:32.913 --> 00:00:34.185
+Now the wave.
+
+10
+00:00:34.215 --> 00:00:37.293
+It's a sine, but we move it so it goes from zero to one.
+
+11
+00:00:37.323 --> 00:00:39.837
+Zero is a seat, and one is a lounger.
+
+12
+00:00:40.917 --> 00:00:43.045
+Each rib gets its own profile.
+
+13
+00:00:43.075 --> 00:00:47.203
+Near the front the height barely changes, because people still have to sit.
+
+14
+00:00:47.233 --> 00:00:49.713
+Towards the back it rises with the wave.
+
+15
+00:00:50.343 --> 00:00:54.224
+Merge adds the legs, so the outline goes down to the floor and back.
+
+16
+00:00:55.943 --> 00:00:58.152
+PolyLine closes each profile.
+
+17
+00:00:58.182 --> 00:01:00.953
+One hundred and one ribs, and all of them different.
+
+18
+00:01:03.143 --> 00:01:05.570
+Boundary Surfaces fills the profiles.
+
+19
+00:01:06.200 --> 00:01:08.547
+Extrude gives each rib its thickness.
+
+20
+00:01:08.577 --> 00:01:11.590
+It's a bit more than half the spacing, so you can see through.
+
+21
+00:01:12.220 --> 00:01:15.491
+Dispatch picks one rib out of every twelve for the orange.
+
+22
+00:01:16.670 --> 00:01:18.823
+To finish, give each part its colour.
+
+23
+00:01:18.853 --> 00:01:21.323
+That's a Colour Swatch and a Custom Preview.
+
+24
+00:01:21.353 --> 00:01:23.472
+Then turn off all the other previews.
+
+25
+00:01:24.102 --> 00:01:26.896
+Use a whole number of waves, and both ends match.
+
+26
+00:01:26.926 --> 00:01:28.372
+Then add a few more.
+
+27
+00:01:29.002 --> 00:01:30.456
+Take the wave out.
+
+28
+00:01:30.486 --> 00:01:31.823
+It's just a bench.
+
+29
+00:01:31.853 --> 00:01:33.259
+Now bring it back.
+
+30
+00:01:33.889 --> 00:01:37.955
+One changing profile, cut into ribs, turns a wave into a seat.
+
+31
+00:01:37.985 --> 00:01:40.179
+Just don't change the front too much.
+
+32
+00:01:40.209 --> 00:01:41.891
+People need to sit there.
+
+33
+00:01:41.921 --> 00:01:44.767
+The finished definition is on the Tigre archive.
