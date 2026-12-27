@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.039
+A curved shell.
+
+2
+00:00:02.069 --> 00:00:06.108
+It's thin, it's curved in two directions, and it stands on four corners.
+
+3
+00:00:06.138 --> 00:00:08.909
+The orange lines push, and the blue lines pull.
+
+4
+00:00:10.539 --> 00:00:11.864
+Five sliders.
+
+5
+00:00:11.894 --> 00:00:15.206
+The width, the length, the rise, the edge lift, and the bar size.
+
+6
+00:00:16.286 --> 00:00:18.347
+A small grid, nine by nine.
+
+7
+00:00:18.377 --> 00:00:20.736
+That's enough to see how the forces move.
+
+8
+00:00:21.366 --> 00:00:26.016
+Rows and columns become numbers from minus one to one, so zero is the middle.
+
+9
+00:00:27.096 --> 00:00:29.243
+The height is the interesting part.
+
+10
+00:00:29.273 --> 00:00:32.331
+It's high in the middle, and it comes down at the four corners.
+
+11
+00:00:32.361 --> 00:00:36.494
+The edge lift decides if the sides stay flat or open like arches.
+
+12
+00:00:37.124 --> 00:00:39.075
+Put X, Y and Z together.
+
+13
+00:00:39.105 --> 00:00:40.303
+There's the roof.
+
+14
+00:00:43.074 --> 00:00:44.238
+Now the net.
+
+15
+00:00:44.268 --> 00:00:47.662
+One set of bars goes in each direction, so we count them.
+
+16
+00:00:48.292 --> 00:00:50.439
+The third set is the diagonals.
+
+17
+00:00:50.469 --> 00:00:53.667
+This number flips them, so they always point to the corners.
+
+18
+00:00:54.297 --> 00:00:56.304
+Two lists again, start and end.
+
+19
+00:00:56.334 --> 00:00:59.552
+List Item finds the points, and Line draws the net.
+
+20
+00:01:11.947 --> 00:01:14.432
+It only touches the ground at four corners.
+
+21
+00:01:15.497 --> 00:01:17.107
+Each one gets a foot.
+
+22
+00:01:25.047 --> 00:01:28.109
+The load is its own weight, the same on every joint.
+
+23
+00:01:28.739 --> 00:01:31.119
+The solver gives us a number for each bar.
+
+24
+00:01:31.149 --> 00:01:34.170
+If you want a real skin, Karamba has Mesh to Shell.
+
+25
+00:01:35.250 --> 00:01:37.125
+Divide by the biggest force.
+
+26
+00:01:40.400 --> 00:01:42.738
+Thick where it works, and thin where it doesn't.
+
+27
+00:01:42.768 --> 00:01:45.205
+Look how the force runs down to the corners.
+
+28
+00:01:47.150 --> 00:01:49.069
+Orange pushes, blue pulls.
+
+29
+00:01:59.400 --> 00:02:01.553
+To finish, give each part its colour.
+
+30
+00:02:01.583 --> 00:02:04.052
+That's a Colour Swatch and a Custom Preview.
+
+31
+00:02:04.082 --> 00:02:06.202
+Then turn off all the other previews.
+
+32
+00:02:09.850 --> 00:02:12.519
+Lower the rise, and see which lines change colour.
+
+33
+00:02:13.149 --> 00:02:15.376
+Now close the sides, and open them.
+
+34
+00:02:16.006 --> 00:02:19.953
+Curve a thin roof two ways, and it carries by pushing along itself.
+
+35
+00:02:19.983 --> 00:02:23.905
+If it's too flat, it stops working like a shell, and it starts to bend.
+
+36
+00:02:23.935 --> 00:02:26.781
+The finished definition is on the Tigre archive.

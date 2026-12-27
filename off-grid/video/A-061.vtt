@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.088
+Crossed trusses.
+
+2
+00:00:02.118 --> 00:00:06.278
+Two sets of trusses go in both directions, and they share their joints.
+
+3
+00:00:06.308 --> 00:00:09.349
+So the load spreads both ways, and the roof can be thinner.
+
+4
+00:00:10.979 --> 00:00:12.303
+Five sliders.
+
+5
+00:00:12.333 --> 00:00:15.327
+The width, the length, the bays, the depth, and the bar size.
+
+6
+00:00:16.407 --> 00:00:19.286
+One grid of points below, and the same grid above.
+
+7
+00:00:19.316 --> 00:00:23.418
+Graft X and Y, so the bottom and the top of each joint stay together.
+
+8
+00:00:26.407 --> 00:00:28.758
+Now every bar in the first direction.
+
+9
+00:00:28.788 --> 00:00:31.405
+We count the bays, and find the row and the column.
+
+10
+00:00:32.035 --> 00:00:35.334
+These two Expressions find the joint where each bar begins.
+
+11
+00:00:35.364 --> 00:00:37.209
+One for X, one for Y.
+
+12
+00:00:37.839 --> 00:00:39.785
+This Merge has all the starts.
+
+13
+00:00:39.815 --> 00:00:42.911
+Chords, posts and diagonals, for both directions.
+
+14
+00:00:46.889 --> 00:00:49.571
+And this one has all the ends, in the same order.
+
+15
+00:01:00.939 --> 00:01:04.770
+The posts belong to both directions, but we only draw them once.
+
+16
+00:01:04.800 --> 00:01:07.699
+One hundred and forty-five bars, and no doubles.
+
+17
+00:01:08.779 --> 00:01:10.618
+Four corners hold the roof.
+
+18
+00:01:15.079 --> 00:01:18.194
+Project drops them to the ground, and we have four columns.
+
+19
+00:01:21.129 --> 00:01:23.468
+The load goes on the top joints only.
+
+20
+00:01:26.279 --> 00:01:28.748
+The solver finds the force in each bar.
+
+21
+00:01:28.778 --> 00:01:33.296
+It's the same one we used for the flat truss, but now it works in three directions.
+
+22
+00:01:34.376 --> 00:01:36.251
+Divide by the biggest force.
+
+23
+00:01:39.526 --> 00:01:41.001
+Size every bar.
+
+24
+00:01:46.276 --> 00:01:47.602
+Add the joints.
+
+25
+00:01:50.276 --> 00:01:52.292
+And colour them by push and pull.
+
+26
+00:02:02.526 --> 00:02:03.987
+Last step, the colour.
+
+27
+00:02:04.017 --> 00:02:07.509
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+28
+00:02:07.539 --> 00:02:11.246
+Hide the preview of everything else, so you only see the finished piece.
+
+29
+00:02:12.976 --> 00:02:14.782
+Make the roof long and thin.
+
+30
+00:02:14.812 --> 00:02:16.901
+The short direction takes over.
+
+31
+00:02:17.531 --> 00:02:19.309
+More bays, and less depth.
+
+32
+00:02:19.939 --> 00:02:23.769
+When both directions share the load, neither one has to be so deep.
+
+33
+00:02:23.799 --> 00:02:25.688
+But they have to share the joints.
+
+34
+00:02:25.718 --> 00:02:28.439
+If they only pass by each other, it doesn't work.
+
+35
+00:02:28.469 --> 00:02:31.316
+The finished definition is on the Tigre archive.

@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.345
+A beam under load.
+
+2
+00:00:02.375 --> 00:00:04.330
+You put weight on it, and it bends.
+
+3
+00:00:04.360 --> 00:00:07.269
+Here you can see how much, and where it works the hardest.
+
+4
+00:00:07.299 --> 00:00:09.867
+We do the maths ourselves, step by step.
+
+5
+00:00:11.497 --> 00:00:12.821
+Five sliders.
+
+6
+00:00:12.851 --> 00:00:16.078
+The span, the depth, the width, the load, and the cantilever.
+
+7
+00:00:16.108 --> 00:00:18.861
+That one moves the second support towards the middle.
+
+8
+00:00:19.941 --> 00:00:23.825
+We cut the beam into sixty small steps, and place a point at each one.
+
+9
+00:00:24.991 --> 00:00:26.929
+One Line is the whole beam.
+
+10
+00:00:26.959 --> 00:00:28.931
+That's how engineers draw it.
+
+11
+00:00:32.191 --> 00:00:34.055
+The first support is at the end.
+
+12
+00:00:34.085 --> 00:00:37.340
+The second one can move in, and we find the closest point.
+
+13
+00:00:37.970 --> 00:00:40.193
+A small triangle for each support.
+
+14
+00:00:47.070 --> 00:00:48.454
+And a pier below.
+
+15
+00:00:51.520 --> 00:00:53.812
+The load is even, all along the beam.
+
+16
+00:00:53.842 --> 00:00:58.403
+The two supports share it, and these two Expressions say how much each one takes.
+
+17
+00:00:58.433 --> 00:01:00.892
+If you slide a support, the share changes.
+
+18
+00:01:01.972 --> 00:01:04.028
+First the bending, at every step.
+
+19
+00:01:04.058 --> 00:01:06.624
+It's zero at the ends and biggest near the middle.
+
+20
+00:01:07.254 --> 00:01:09.959
+Now add those numbers up, one after the other.
+
+21
+00:01:09.989 --> 00:01:11.483
+That gives the slope.
+
+22
+00:01:12.113 --> 00:01:14.271
+Add them up again, and you have the sag.
+
+23
+00:01:14.301 --> 00:01:16.516
+Mass Addition does it both times.
+
+24
+00:01:17.146 --> 00:01:21.068
+We tilt the answer a little, so the beam really sits on both supports.
+
+25
+00:01:25.046 --> 00:01:28.551
+The real bend is only a few millimetres, so we make it bigger.
+
+26
+00:01:28.581 --> 00:01:30.392
+If not, you wouldn't see it.
+
+27
+00:01:30.422 --> 00:01:33.653
+In Karamba, Assemble and Analyze do all of this for you.
+
+28
+00:01:34.733 --> 00:01:37.200
+Sixty short pieces draw the bent beam.
+
+29
+00:01:48.783 --> 00:01:53.548
+Divide each bending value by the biggest one, and we know how hard each piece works.
+
+30
+00:01:57.833 --> 00:01:59.709
+Some arrows, to show the load.
+
+31
+00:02:14.133 --> 00:02:15.517
+And six colours.
+
+32
+00:02:15.547 --> 00:02:18.210
+Blue is resting, and orange is working hard.
+
+33
+00:02:29.983 --> 00:02:31.444
+Last step, the colour.
+
+34
+00:02:31.474 --> 00:02:34.967
+Each part goes into a Custom Preview with its own Colour Swatch.
+
+35
+00:02:34.997 --> 00:02:38.703
+Hide the preview of everything else, so you only see the finished piece.
+
+36
+00:02:43.733 --> 00:02:45.257
+Slide the support in.
+
+37
+00:02:45.287 --> 00:02:47.624
+There's a point where the middle bends the least.
+
+38
+00:02:48.254 --> 00:02:49.710
+Now make it deeper.
+
+39
+00:02:50.340 --> 00:02:51.802
+Depth beats width.
+
+40
+00:02:51.832 --> 00:02:55.238
+Make the beam twice as deep, and it bends eight times less.
+
+41
+00:02:55.268 --> 00:02:56.933
+So never lay it flat.
+
+42
+00:02:56.963 --> 00:02:59.180
+It's the same wood, but it's much weaker.
+
+43
+00:02:59.210 --> 00:03:02.056
+The finished definition is on the Tigre archive.

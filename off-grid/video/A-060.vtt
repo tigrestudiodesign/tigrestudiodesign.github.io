@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.051
+Four trusses.
+
+2
+00:00:02.081 --> 00:00:06.055
+The same span, the same load, and four ways to place the diagonals.
+
+3
+00:00:06.085 --> 00:00:08.014
+Which one needs the least steel?
+
+4
+00:00:08.044 --> 00:00:09.330
+Let's ask them.
+
+5
+00:00:10.960 --> 00:00:12.285
+Five sliders.
+
+6
+00:00:12.315 --> 00:00:16.737
+The span, the depth, the panels, the space between the trusses, and the bar size.
+
+7
+00:00:17.817 --> 00:00:19.763
+One script draws all four.
+
+8
+00:00:19.793 --> 00:00:22.088
+In the first, the diagonals lean in.
+
+9
+00:00:22.118 --> 00:00:24.037
+The second has no posts.
+
+10
+00:00:24.067 --> 00:00:27.414
+In the third they lean out, and the last one has a curved top.
+
+11
+00:00:27.444 --> 00:00:31.066
+The type goes in grafted, so each truss keeps its own branch.
+
+12
+00:00:32.146 --> 00:00:35.088
+Each type gets its own row, one behind the other.
+
+13
+00:00:36.168 --> 00:00:38.309
+The script works from zero to one.
+
+14
+00:00:38.339 --> 00:00:41.871
+We scale it to the real span and depth, and now we have the joints.
+
+15
+00:00:42.951 --> 00:00:45.349
+All four stand on the same two points.
+
+16
+00:00:46.501 --> 00:00:48.538
+And one solver works them all out.
+
+17
+00:00:48.568 --> 00:00:51.086
+It runs four times, once for each branch.
+
+18
+00:00:51.116 --> 00:00:53.326
+That's the good thing about data trees.
+
+19
+00:00:53.956 --> 00:00:56.099
+The supports, drawn as small pins.
+
+20
+00:01:03.506 --> 00:01:06.381
+Force, divided by the biggest one, for each truss.
+
+21
+00:01:08.656 --> 00:01:10.887
+Then the bars, sized by their force.
+
+22
+00:01:15.406 --> 00:01:17.023
+Now let's compare them.
+
+23
+00:01:17.053 --> 00:01:19.044
+We measure the length of every bar.
+
+24
+00:01:20.906 --> 00:01:23.100
+Force times length, all added up.
+
+25
+00:01:23.130 --> 00:01:25.530
+It's a fair guess of how much steel you need.
+
+26
+00:01:25.560 --> 00:01:28.793
+The Panel shows the four numbers, and the lowest one wins.
+
+27
+00:01:29.423 --> 00:01:31.317
+And the same colours as before.
+
+28
+00:01:31.347 --> 00:01:33.282
+Blue pulls, orange pushes.
+
+29
+00:01:41.673 --> 00:01:46.755
+For the colour, add a Colour Swatch and a Custom Preview, and turn off the preview of everything else.
+
+30
+00:01:52.123 --> 00:01:53.472
+Change the depth.
+
+31
+00:01:53.502 --> 00:01:55.368
+Does the same truss still win?
+
+32
+00:01:55.998 --> 00:01:57.646
+Now try more panels.
+
+33
+00:01:58.276 --> 00:02:01.361
+Flip a diagonal, and it changes from push to pull.
+
+34
+00:02:01.391 --> 00:02:04.410
+That matters, because long bars that push can buckle.
+
+35
+00:02:04.440 --> 00:02:08.003
+And only compare trusses with the same span and the same load.
+
+36
+00:02:08.033 --> 00:02:10.879
+The finished definition is on the Tigre archive.
