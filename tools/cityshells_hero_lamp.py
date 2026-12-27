@@ -10,6 +10,7 @@ Geometry, all from city-shells/data/<slug>.json (cm on the 10 x 10 m roof, scale
 No analysis mesh is rendered directly, so no polyline facets reach the image.
 
 usage: python3.11 tools/cityshells_hero_lamp.py <out.png> [slug W H spp]
+       CLOSE=1 (with TABLE=1) moves the camera nearer for the portrait first-screen hero (LENS, CX, CY, CZ, AZ override it)
        TABLE=1 hangs the same lamp about 60 cm over a 110 cm round table, laid for two, so its size reads (Dec 2026 hero)
 """
 import sys, json, math, os
@@ -418,6 +419,9 @@ if TABLE:
     L.energy = 11; P.energy = 2.2; K.energy = 26; ko.location = (-1.7, -1.1, 1.75); aim(ko, (0, 0, LAMP_Z)); R.energy = 16; ro.location = (1.1, 1.2, 1.7); aim(ro, (0, 0, LAMP_Z)); F.energy = 6; fo.location = (.8, -1.9, 1.3); aim(fo, (0, 0, TT))
     e.inputs[1].default_value = 7
     cam.lens = 50; co.location = (.10, -1.50, .925); aim(co, (.01, 0, 1.085)); cam.dof.focus_distance = 1.50; cam.dof.aperture_fstop = 8
+    if os.environ.get('CLOSE') == '1':  # b150 close hero: same scene, camera nearer so the lamp leads the frame (portrait)
+        cam.lens = float(os.environ.get('LENS', 50)); co.location = (float(os.environ.get('CX', .08)), float(os.environ.get('CY', -1.05)), float(os.environ.get('CZ', 1.0)))
+        aim(co, (.01, 0, float(os.environ.get('AZ', 1.06)))); cam.dof.focus_distance = (Vector((0, 0, LAMP_Z)) - co.location).length; cam.dof.aperture_fstop = 8
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXP', .6))
 
 sc.render.filepath = OUT

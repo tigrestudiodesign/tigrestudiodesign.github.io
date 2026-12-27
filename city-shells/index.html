@@ -257,12 +257,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .hmore summary::-webkit-details-marker{display:none}
 .hmore summary::before{content:"+";color:var(--hot);margin-right:10px}.hmore[open] summary::before{content:"−"}
 .hmore summary span{color:var(--mut);font-weight:400;letter-spacing:.08em}
-.hmore p.lead{margin:0;padding:0 14px;font-size:16px}.hmore .meta{margin:14px 0 0;padding:0 14px 14px}
+.hmore p.lead{margin:0;padding:0 14px;font-size:16px}.hmore .hold{margin:0 14px 14px;border:1px solid var(--line);max-width:420px}.hmore .hold img{display:block;width:100%;max-width:420px;height:auto}.hmore .hold figcaption{color:var(--mut);font:400 10.5px/1.5 JB;letter-spacing:.1em;padding:8px 10px}.hmore .hold b{color:var(--hot)}.hmore .meta{margin:14px 0 0;padding:0 14px 14px}
 @media(max-width:960px){.hgrid>.cs60{grid-area:auto}.hgrid>.hmore{grid-area:auto}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"k fig" "h fig" "lead fig" "meta fig";column-gap:44px;align-items:start}
 .hgrid>.k{grid-area:k}.hgrid>h1{grid-area:h;font-size:clamp(54px,6.6vw,108px)}.hgrid>.lead{grid-area:lead}.hgrid>.meta{grid-area:meta}
-.hlamp{grid-area:fig;margin:0;position:relative;border:1px solid var(--line);background:#050506;max-width:600px;justify-self:end;width:100%}
-.hlamp img{display:block;width:100%;height:auto;aspect-ratio:1}
+.hlamp{grid-area:fig;margin:0;position:relative;border:1px solid var(--line);background:#050506;max-width:540px;justify-self:end;width:100%}
+.hlamp img{display:block;width:100%;height:auto;aspect-ratio:4/5}
 .hlamp figcaption{border-top:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:11px;letter-spacing:.12em;line-height:1.55;padding:9px 12px;text-transform:uppercase}
 .hlamp figcaption b{color:var(--hot)}
 .hlamp figcaption a{color:var(--hot);text-decoration:none;font-weight:700;white-space:nowrap}
@@ -326,7 +326,7 @@ nav .wrap{flex-wrap:nowrap}
   <p class="k">Karamba3D · Doubly curved shell · Tigre Studio · Dec 2026</p>
   <h1 style="margin-top:14px">12 CITIES,<br><em>ONE</em> ROOF</h1>
   <figure class="hlamp">
-   <img src="img/hero_table_milan.webp" width="1800" height="1800" alt="Design concept: the Milan city lamp, 400 mm across, lit over a round oak table laid for two. The frosted shade is the analysed shell at 1 : 25; Milan's ring and radial streets run under it as orange ribs. A coffee cup, plates and a bowl of clementines show its size." fetchpriority="high" decoding="async">
+   <img src="img/hero_close_milan.webp" width="1440" height="1800" alt="Design concept: the Milan city lamp, 400 mm across, seen close from a chair at a round oak table. The frosted shade is the analysed shell at 1 : 25; Milan's canal ring and radial streets run under it as orange ribs around the lit LED. A coffee cup and a bowl of clementines below show its size." fetchpriority="high" decoding="async">
    <figcaption><b>DESIGN CONCEPT</b> · CITY LAMP, MILAN · 400 MM SHADE OVER A 110 CM TABLE · THE 10 M ROOF AT 1 : 25 · ORANGE RIBS = MILAN'S STREETS · BLENDER RENDER OF THE MODEL · <a href="#lamps">SEE 05 APPLIED →</a></figcaption>
   </figure>
   <div class="cs60" role="list" aria-label="The case in 60 seconds">
@@ -335,9 +335,10 @@ nav .wrap{flex-wrap:nowrap}
    <div role="listitem"><span class="sn">DECISION</span><h3>Let the analysis pick the shape</h3><p>Karamba3D + Galapagos found the lightest of 169 shells; 12 street networks were tested as its ribs; that shell is the shade at 1 : 25.</p></div>
    <div role="listitem"><span class="sn">RESULT</span><h3>One model, from roof to lamp</h3><p>12 city lamps, one shade, collar and LED; only the street ribs change. The shell uses 3.3× less concrete than a flat plate.</p><em>Roof: analysed in software · Lamp: design concept, nothing built or tested</em></div>
   </div>
-  <details class="hmore"><summary>THE ROOF STUDY IN ONE PARAGRAPH <span>· TOOLS USED</span></summary>
+  <details class="hmore"><summary>THE ROOF STUDY IN ONE PARAGRAPH <span>· TOOLS USED · EARLIER HERO</span></summary>
    <p class="lead">A 10 × 10 m concrete shell on eight supports. First the curvature that makes it light, then ribs where the forces flow, then a game: what if the ribs were a city's streets? Twelve street networks from four continents, each one analysed as a real structure.</p>
    <div class="meta"><span class="chip h">Rhino + Grasshopper</span><span class="chip">Karamba3D 3</span><span class="chip">Galapagos · 169 shells</span><span class="chip">Kangaroo2 · Human</span><span class="chip">Blender renders</span></div>
+   <figure class="hold"><img src="img/hero_table_milan.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="Earlier hero: the same Milan city lamp seen from further back, hanging over the whole round oak table laid for two."><figcaption><b>EARLIER HERO</b> · THE SAME LAMP AND TABLE FROM FURTHER BACK · BLENDER RENDER OF THE MODEL</figcaption></figure>
   </details>
   </div>
   <ol class="steps" aria-label="The three moves">
