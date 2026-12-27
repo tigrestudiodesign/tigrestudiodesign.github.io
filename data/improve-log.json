@@ -3975,5 +3975,16 @@
    "lattice-textiles/index.html",
    "lattice-textiles/img/up_board_phone.webp"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "project": "tg-3",
+  "change": "New first-screen hero for the TG-3 gripper: the sharp CAD edges on the body, clevises and finger pads are now rounded in the mesh, and it is relit with one clear key side, a soft wide rim and a graded amber wall (Blender Cycles from the 91 CAD parts). The previous hero moved into the Earlier renders fold-out with its label.",
+  "files": [
+   "tg-3/index.html",
+   "tg-3/img/hero_bevel.webp",
+   "tools/tg3_hero_key.py",
+   "tools/tg3_hero_tone.py"
+  ]
  }
 ]
