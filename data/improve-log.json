@@ -4240,5 +4240,17 @@
    "img/pn2__open.webp",
    "tools/pneuma_render.py"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "project": "soft-systems",
+  "change": "SOFT SYSTEMS: the three applications (shoe quarter, robot shoulder, car armrest) open with product renders made from the meshes in their own Rhino files, instead of viewport captures; one plain line under each says what orange and graphite mean. The step views stay in the techpack fold-outs.",
+  "files": [
+   "soft-systems/index.html",
+   "soft-systems/img/app-a_product.webp",
+   "soft-systems/img/app-b_product.webp",
+   "soft-systems/img/app-c_product.webp",
+   "tools/soft_systems_apps_render.py"
+  ]
  }
 ]
