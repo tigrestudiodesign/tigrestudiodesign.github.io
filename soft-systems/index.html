@@ -106,6 +106,28 @@ section[id]{scroll-margin-top:60px}
 .cs60 h3{font:900 clamp(17px,1.5vw,21px)/1.05 var(--disp);margin:0}
 .cs60 p{margin:0;font-size:14.5px;line-height:1.45;font-weight:500}
 .cs60 em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin-top:auto;padding-top:4px}
+.cs-run{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.cs-run li{border:1px solid var(--line);border-radius:3px;padding:5px 4px 4px;font:700 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-align:center;position:relative}
+.cs-run li b{display:block;font-size:9px;color:var(--hot);margin-bottom:3px;font-weight:700}
+.cs-run li+li:before{content:"";position:absolute;left:-5px;top:50%;width:5px;height:1px;background:var(--hot)}
+.cs60 p.cs-chk{font-size:10.5px;line-height:1.6;letter-spacing:.06em;font-weight:400;border-left:2px solid var(--hot);padding-left:8px;margin-top:2px}
+.cs-chk span{display:block;opacity:.65}.cs-chk b{color:var(--hot)}
+.cs-nine{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.cs-nine li{position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;background:#2A2826}
+.cs-nine img{display:block;width:100%;height:100%;object-fit:cover}
+.cs-nine span{position:absolute;left:3px;bottom:3px;font-size:8.5px;letter-spacing:.06em;background:rgba(11,11,12,.78);color:#F2EEE6;padding:1px 4px;border-radius:2px}
+.cs-np{font-size:11px;letter-spacing:.08em;color:var(--hot);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;line-height:1.5}
+.cs-np:hover{opacity:.8}
+#first-prints{scroll-margin-top:84px}
+html[data-theme=light] .chain.cs60 .cs-nine li span{color:#F2EEE6!important}
+html[data-theme=light] .chain.cs60 a.cs-np{color:#AD3409!important}
+html[data-theme=light] .chain.cs60 p.cs-chk{color:#3D3B37!important;border-color:#AD3409}
+html[data-theme=light] .chain.cs60 p.cs-chk b{color:#AD3409!important}
+html[data-theme=light] .chain.cs60 p.cs-chk span{color:#595959!important;opacity:1}
+html[data-theme=light] .cs-chk b,html[data-theme=light] .cs-run li b,html[data-theme=light] .cs-np{color:#B8320C}
+html[data-theme=light] .cs-run li+li:before,html[data-theme=light] .cs60 p.cs-chk{border-color:#B8320C}
+html[data-theme=light] .cs-run li+li:before{background:#B8320C}
+@media(max-width:900px){.cs-nine{max-width:420px}}
 html[data-theme=light] .cs60>div{background:var(--paper)}
 .ssgo{border:1px solid var(--line);border-top:0;background:var(--ink);padding:14px 18px 12px}
 .ssgo-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 0 10px}
@@ -257,8 +279,8 @@ html[data-theme=light] .ap-keys li{border-bottom-color:#d6d2ca}
  <div class="chain cs60" role="list" aria-label="The case in 60 seconds">
   <div role="listitem"><span class="mono">WHO</span><h3>TEAMS THAT MAKE SOFT PRODUCTS</h3><p>Footwear, robotics and car-interior teams who need a fabric that moves, a skin that grips and a core that cushions, and need it to print.</p></div>
   <div role="listitem"><span class="mono">PROBLEM</span><h3>A MOOD BOARD DOES NOT PRINT</h3><p>A texture picked by eye says nothing about a 0.4 mm nozzle, a 45&deg; overhang or a 256 mm bed. You find out at the printer.</p></div>
-  <div role="listitem"><span class="mono">DECISION</span><h3>WRITE THE MATERIAL AS A RULE</h3><p>Each material is one Grasshopper definition that draws it, checks it against the printer, writes its property card and exports the file. All fifteen are wired the same way.</p></div>
-  <div role="listitem"><span class="mono">RESULT</span><h3>NINE PRINT-READY FILES</h3><p>Nine STLs and one G-code with print sheets, every check passing in the file, and the same rules applied to a shoe quarter, a robot shoulder and a car armrest.</p><em class="mono">Digital files and renders &middot; mass and time are estimates</em></div>
+  <div role="listitem"><span class="mono">DECISION</span><h3>WRITE THE MATERIAL AS A RULE</h3><p>No texture picked by eye. The printer&rsquo;s limits live inside the file: before export, every gap and bridge is measured against the nozzle.</p><ol class="cs-run" aria-label="What every definition does, in order"><li><b>01</b>RULE</li><li><b>02</b>CHECK</li><li><b>03</b>CARD</li><li><b>04</b>FILE</li></ol><p class="cs-chk mono"><span>SS01-B · STEP 06</span>CLEARANCE 0.57&nbsp;MM &ge; 0.5 <b>OK</b><br>LONGEST BRIDGE 6.4&nbsp;MM &le; 10 <b>OK</b></p></div>
+  <div role="listitem"><span class="mono">RESULT</span><h3>NINE PRINT-READY FILES</h3><ul class="cs-nine" aria-label="The nine materials, rendered from their print files"><li><img src="img/t/ss01-a_mesh_fine_top_t.webp" alt="SS01-A MESH FINE: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS01-A</span></li><li><img src="img/t/ss01-b_mesh_standard_top_t.webp" alt="SS01-B MESH STANDARD: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS01-B</span></li><li><img src="img/t/ss01-c_mesh_plated_top_t.webp" alt="SS01-C MESH PLATED: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS01-C</span></li><li><img src="img/t/ss02-a_skin_voronoi_top_t.webp" alt="SS02-A SKIN VORONOI: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS02-A</span></li><li><img src="img/t/ss02-b_skin_field_lines_top_t.webp" alt="SS02-B SKIN FIELD LINES: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS02-B</span></li><li><img src="img/t/ss02-c_skin_image_top_t.webp" alt="SS02-C SKIN IMAGE: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS02-C</span></li><li><img src="img/t/ss03-a_core_lattice_top_t.webp" alt="SS03-A CORE LATTICE: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS03-A</span></li><li><img src="img/t/ss03-b_core_honeycomb_top_t.webp" alt="SS03-B CORE HONEYCOMB: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS03-B</span></li><li><img src="img/t/ss03-c_core_one_line_top_t.webp" alt="SS03-C CORE ONE LINE: Cycles render of the print file, seen from above" width="360" height="360" loading="lazy" decoding="async"><span class="mono">SS03-C</span></li></ul><p>Nine STLs and one G-code with print sheets, every check passing in the file.</p><a class="cs-np mono" href="#first-prints">NOT PRINTED YET &middot; FIVE FIRST TEST PRINTS PLANNED &rarr;</a><em class="mono">Digital files and renders &middot; mass and time are estimates</em></div>
  </div>
  <div class="ssgo" aria-labelledby="ssgo-h">
   <div class="ssgo-h"><h3 id="ssgo-h">WHERE THE RULES GO · THREE PARTS</h3><span class="mono">same definitions · pointed at real products</span></div>
