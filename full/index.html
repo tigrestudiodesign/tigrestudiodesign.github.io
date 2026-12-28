@@ -1792,8 +1792,23 @@ a:focus-visible{outline-color:var(--or)}
  .egx-hon{font-size:11px;padding:8px 10px}}
 @media(min-width:1000px){.pf:has(.knx-hero){grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "b" "f";grid-template-rows:none;padding-top:4px}
  .pf:has(.knx-hero) .pf-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px}.pf:has(.knx-hero) .num{margin:0;order:2}.wrap.case.pf:has(.knx-hero) h1{font-size:clamp(40px,3.9vw,58px);line-height:1;margin:0 0 14px}
- .pf:has(.knx-hero) .pf-m>div{width:min(100%,calc((100svh - 200px)*16/9));margin-inline:auto}.pf:has(.knx-hero) .pf-m figcaption{width:min(100%,calc((100svh - 200px)*16/9));margin-inline:auto}
+ .pf:has(.knx-hero) .pf-m{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 28px;align-items:start;width:min(100%,calc((100svh - 250px)*16/9 + 328px));margin-inline:auto}.pf:has(.knx-hero) .pf-m>div{width:100%}.pf:has(.knx-hero) .pf-m figcaption{padding-top:0}
  .pf:has(.knx-hero) .pf-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 48px;align-items:start;margin-top:28px}.pf:has(.knx-hero) .pf-b .note{margin-top:0}}
+.knx-cs{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0;text-transform:none;letter-spacing:0;color:inherit;border-top:2px solid currentColor}
+.knx-cs li{padding:10px 0 11px;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);min-width:0}
+.knx-cs small{display:block;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#FF5A1F}
+.knx-cs h3{font:800 17px/1.05 var(--head,var(--sans));margin:5px 0 4px;text-transform:uppercase;color:var(--paper,#F2EEE6)}
+.knx-cs p{margin:0;font:400 14px/1.38 var(--sans);color:#C9C4BA}
+.knx-cs .knx-cst{font:400 11px/1.45 var(--mono);color:#A9A59C;margin-top:10px}
+.knx-cs-k{display:block;margin-top:16px;font:700 10px/1.2 var(--mono);letter-spacing:.14em;color:#FF5A1F}
+.knx-fold>summary{list-style:none;cursor:pointer;display:block;background:#0B0B0C;color:#F2EEE6;border-top:1px solid rgba(242,238,230,.18);border-bottom:1px solid rgba(242,238,230,.18)}
+.knx-fold>summary::-webkit-details-marker{display:none}
+.knx-fold>summary .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-block:28px}
+.knx-fold>summary b{font-family:var(--head);text-transform:uppercase;font-size:clamp(22px,2.2vw,32px);line-height:1}
+.knx-fold>summary b::after{content:" +";color:#FF5A1F}.knx-fold[open]>summary b::after{content:" –"}
+.knx-fold>summary span{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A9A59C;max-width:70ch}
+.knx-fold>summary:focus-visible{outline:2px solid #FF5A1F;outline-offset:-4px}
+@media(max-width:999px){.knx-cs{grid-template-columns:minmax(0,1fr);margin-top:12px}.knx-cs li{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:10px;padding:9px 0}.knx-cs small{grid-row:1/3;padding-top:3px}.knx-cs h3{margin:0 0 3px;font-size:15px}.knx-cs p{font-size:13px}.knx-cs .knx-cst{grid-column:1/-1}.knx-fold>summary .wrap{padding-block:22px}}
 .knx-ph{margin-top:28px}
 .knx-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 22%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .knx-pr li{background:var(--white);padding:14px 18px 16px;min-width:0}.knx-pr b{font:700 11px var(--mono);color:var(--accent-text,#AD3409)}.knx-pr h3{font-size:clamp(17px,1.4vw,21px);text-transform:uppercase;margin:6px 0 6px;line-height:1.05}.knx-pr p{margin:0;font-size:14.5px;line-height:1.42}
@@ -3924,14 +3939,13 @@ function mountKN(){
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go()}},{threshold:.3});io.observe(B)}else go()}
 }
 /* knit-nodes · case card, what it proves, how a sleeve would be made (plan, not a build) */
-const knxCase=()=>`<section class="band light bc-c60s knx-c60"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
- <div class="bc-c60" role="list" aria-label="The case in 60 seconds">
-  <div class="bc-c60c" role="listitem"><small>Who</small><h3>Knit on a moving part</h3><p>A designer choosing a knit for a joint that bends and swells: here a robotic X-joint, later HESTIA.</p></div>
-  <div class="bc-c60c" role="listitem"><small>Problem</small><h3>A flat swatch hides it</h3><p>Same yarn, different loops, very different stretch, and it only shows on a real form.</p></div>
-  <div class="bc-c60c" role="listitem"><small>Decision</small><h3>One loop, ten rules, one joint</h3><p>One loop equation, ten stitch rules, each knitted in the round on the same joint and coloured by stretch used.</p></div>
-  <div class="bc-c60c" role="listitem"><small>Result</small><h3>10 sleeves, 692 rounds</h3><p>A ranked chart: rib uses 78% of its stretch capacity, cable 214%. Rhino 9 + Python, Cycles.</p><p class="bc-c60t">Digital study. Values are rule-of-thumb, not lab data; no knitted sample or stretch test on this page.</p></div>
- </div>
- <p class="bc-c60h knx-ph"><b>WHAT THIS PROVES</b><span>For a footwear, soft-goods or textile team</span></p>
+const knxCs=()=>`<b class="knx-cs-k">THE CASE IN 60 SECONDS</b><ul class="knx-cs" aria-label="The case in 60 seconds">
+  <li><small>Who</small><h3>Knit on a moving part</h3><p>A designer choosing a knit for a joint that bends and swells: here a robotic X-joint, later HESTIA.</p></li>
+  <li><small>Problem</small><h3>A flat swatch hides it</h3><p>Same yarn, different loops, very different stretch, and it only shows on a real form.</p></li>
+  <li><small>Decision</small><h3>One loop, ten rules, one joint</h3><p>One loop equation, ten stitch rules, each knitted in the round on the same joint and coloured by stretch used.</p></li>
+  <li><small>Result</small><h3>10 sleeves, 692 rounds</h3><p>A ranked chart: rib uses 78% of its stretch capacity, cable 214%. Rhino 9 + Python, Cycles.</p><p class="knx-cst">Digital study. Values are rule-of-thumb, not lab data; no knitted sample or stretch test on this page.</p></li>
+ </ul>`;
+const knxCase=()=>`<section class="band light bc-c60s knx-c60"><div class="wrap"><p class="bc-c60h"><b>WHAT THIS PROVES</b><span>For a footwear, soft-goods or textile team</span></p>
  <ol class="knx-pr">
   <li><b>01</b><h3>Pick a knit by the job</h3><p>Ten constructions ranked on one part; HESTIA uses the ranking zone by zone.</p></li>
   <li><b>02</b><h3>Script a material library</h3><p>One rule table, zero hand-drawn loops: a new stitch or gauge is a parameter.</p></li>
@@ -3999,7 +4013,7 @@ function knPage(){
  ${pfHead({k:`New · Personal Study / CMF &amp; Computational Textiles`,h:`Computational Couture: Knit Nodes`,m:`Ten knit structures, one robotic joint · Rhino 9 + Python`,
   n:`Knit is a structure, not just a surface: the same yarn behaves very differently depending on how its loops interlock. I wanted to see that difference on a real part instead of a flat swatch, so every knit is fitted to the same cuff and has to stretch over the same bulging X-joint.`,
   f:[[`Role`,`Solo: modelling, scripting, behaviour model, rendering`],[`Tools`,`Rhino 9 · Python 3 / RhinoCommon · Blender Cycles`],[`Output`,`10 knits · 692 rounds · behaviour chart`],[`Focus`,`Material behaviour, textile CMF`]],
-  ar:'16/9',pa:'1',img:KN.hero,alt:KN.hero[3],ph:['../img/kn__n_strain_rib1.webp',800,1000,'Rib 1×1 knit sleeve on the robotic X-joint, coloured by how much of its stretch each round uses'],tag:'<span class="knx-hero">Colour = stretch used · Blue low, red high</span>'})}
+  ar:'16/9',pa:'1',img:KN.hero,alt:KN.hero[3],ph:['../img/kn__n_strain_rib1.webp',800,1000,'Rib 1×1 knit sleeve on the robotic X-joint, coloured by how much of its stretch each round uses'],tag:'<span class="knx-hero">Colour = stretch used · Blue low, red high</span>'+knxCs()})}
  <section class="band alt bc-film" aria-labelledby="knf-h"><div class="wrap"><p class="bcf-k"><span><b id="knf-h">THE FILM</b> · KNIT NODES IN 68 SECONDS</span><span>NARRATED FILM · SYNTHETIC VOICE · RENDERED FROM THE MODEL</span></p>
   <figure data-tl-off><video playsinline preload="none" poster="../img/kn__film_poster.webp" width="1280" height="720" onplay="bcFilm(this,1)" onended="bcFilm(this,0)" aria-label="KNIT NODES, a 68-second narrated film: who the study is for, why a flat swatch hides stretch, one loop equation and ten stitch rules on one joint, rib 1×1 sleeves knitted in the round onto the X-joint and coloured by stretch used, rib against cable, how a sleeve would be made, the CMF and what is not proven yet"><source src="../img/kn__film.mp4" type="video/mp4"><track kind="captions" src="../img/kn__film.vtt" srclang="en" label="English" default></video><button type="button" class="bcf-play" onclick="bcFilm(this,2)" aria-label="Play the 68-second KNIT NODES film with sound"><i aria-hidden="true"></i>PLAY FILM · 1:08</button></figure>
   <p class="bcf-n">Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · stills are the page's own renders. The shot of the rib 1×1 sleeves going onto the joint was rendered for this film in Blender Cycles, rebuilt from the rules published on this page (the loop equation, the rib rule, 20 stitches and 84 rounds a sleeve, rods at 60°); it is a new build, not the original Rhino mesh, so loops and bulge differ a little from the renders above.</p>
@@ -4019,7 +4033,8 @@ function knPage(){
   ${knLib()}
  </div></section>
 
- <section class="band dark section" style="padding-top:0"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Ten Knits, One Node</h2><p class="sh-sub">Same X-joint / Same cuff / Colour shows how much stretch the bulge uses</p>
+ <details class="knx-fold" id="kn-study"><summary class="band"><div class="wrap"><b>The Full Study</b><span>Ten knits on one node · the six-step process · stretch used per knit · close-ups · clay and wire passes</span></div></summary>
+ <section class="band dark section" style="padding-top:48px"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Ten Knits, One Node</h2><p class="sh-sub">Same X-joint / Same cuff / Colour shows how much stretch the bulge uses</p>
   <p class="intro" style="margin-top:24px">Each library swatch is knitted in the round onto the same robotic joint. Switch to the material view to see the structures in plain white yarn: stiffer knits pull the sleeve slimmer.</p>
   ${knNodes()}
  </div></section>
@@ -4027,7 +4042,6 @@ function knPage(){
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Process</h2><p class="sh-sub">Six steps / One rule table / Every loop generated</p>
   <ol class="rs-steps">${KN.steps.map(([h,t],i)=>`<li><b>${n2(i)}</b><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
  </div></section>
- ${knxMake()}
 
  <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Material Behaviour</h2><p class="sh-sub">How much of each knit's stretch the node uses</p>
   ${knBars()}
@@ -4044,6 +4058,8 @@ function knPage(){
   <div class="kn-duo">${fig(KN.clay)}${fig(KN.wire)}</div>
   <details class="knw-old"><summary>Earlier render of the white sleeve</summary>${fig(KN.node)}</details>
  </div></section>
+ </details>
+ ${knxMake()}
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Why It Matters For CMF</h2><p class="sh-sub">What this study proves</p>
   <div class="pra"><div><small>Material</small><h3>Structure Changes Behaviour</h3><p>The same yarn reads soft, braced or open depending on its construction, and the study makes that visible on a real part, not a flat swatch.</p></div>
