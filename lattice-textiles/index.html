@@ -86,6 +86,15 @@ html[data-theme=light] .chain{background:#d6d2ca;border-color:#d6d2ca}html[data-
  .hero.pf .c60-in .c60g p small{margin-top:6px}
  .hero.pf .lede{max-width:72ch;margin-top:28px}
 }
+/* desktop: the material board takes the big column and the full height of title, tagline and stats (Dec 28 2026, b170) */
+@media(min-width:1000px){
+ .hero.pf>.wrap{grid-template-columns:minmax(0,.3fr) minmax(0,.7fr);grid-template-areas:"top img" "h1 img" "tag img" "stats img" "c60 c60" "lede lede" "chain chain";grid-template-rows:auto auto auto 1fr auto auto auto}
+ .hero.pf .hero-top{flex-direction:column;gap:6px;margin-bottom:18px}
+ .hero.pf h1{font-size:clamp(48px,4.9vw,84px)}
+ .hero.pf .tag{margin-bottom:0}
+ .hero.pf .hero-img{align-self:start}
+ .hero.pf .hero-img img{aspect-ratio:16/9;object-fit:cover}
+}
 /* case in 60 seconds + make */
 .c60{padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line)}
 .c60-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
