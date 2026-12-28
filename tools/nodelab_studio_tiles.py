@@ -11,6 +11,9 @@ existing colour, so every part's shadow meets the part instead of landing on a w
 V10's electropolished plate gets a slightly softer finish and a bigger, dimmer reflection card so it shows a gradient
 rather than a hard white band. View transform Standard.
 
+b172 (Dec 28): V09 twill rebuilt as flat light/dark tow bands (near-black dark tows) at a larger repeat with the gloss from the
+clear coat only; V08 ash: grain along each tube, fine noise figure on the node face, dark glue lines of the ply stack.
+
 usage: python3 tools/nodelab_studio_tiles.py OUTDIR [V01 V02 ...]     env SPP (96) W H (1400 933) KEY FILL RIM
 """
 import sys, os, math
@@ -40,16 +43,16 @@ def twill_image():
     fx = (x % px) / px; fy = (y % px) / px
     # inside a tow: brightness varies across its width (round tow) and fibre streaks along it
     rng = np.random.default_rng(3)
-    streak_v = rng.normal(0, 1, n)[x] * .04
-    streak_h = rng.normal(0, 1, n)[y] * .04
-    warp = .30 + .22 * np.sin(np.pi * fx) + streak_v
-    weft = .16 + .14 * np.sin(np.pi * fy) + streak_h
+    streak_v = rng.normal(0, 1, n)[x] * .015
+    streak_h = rng.normal(0, 1, n)[y] * .015
+    warp = .55 + .08 * np.sin(np.pi * fx) + streak_v  # b172: tows read as flat bands so the 2x2 steps run diagonally
+    weft = .012 + .015 * np.sin(np.pi * fy) + streak_h
     v = np.where(warp_on_top, warp, weft)
     edge = np.minimum(np.minimum(fx, 1 - fx), np.minimum(fy, 1 - fy))
-    v = v * (0.75 + 0.25 * np.clip(edge * 10, 0, 1))
+    v = v * (0.9 + 0.1 * np.clip(edge * 10, 0, 1))
     v = np.clip(v, 0, 1)
     img = bpy.data.images.new('twill', n, n, alpha=False)
-    v = .012 + v * float(os.environ.get('TWV', .16))
+    v = .008 + v * float(os.environ.get('TWV', .26))
     rgba = np.stack([v * .92, v * .95, v, np.ones_like(v)], -1).astype(np.float32)
     img.pixels.foreach_set(rgba[::-1].ravel()); img.pack()
     return img
@@ -116,15 +119,57 @@ def fibre_tex(col_a, col_b, scale=90.):
     return f
 
 
+def ash_tex(axis, scale, distort, plies=None, light='#DCCDB0', dark='#BCA27E'):
+    """b172 ash: fine figure (soft SIN bands, high-frequency), open pores, optional dark glue lines of a ply stack along Y.
+    Blender wave period = 0.314/scale local units: scale 12.5 gives about six plies over the 0.15-unit node thickness."""
+    def f(nt, b, tc):
+        if axis == 'NOISE':  # node face: fine streaky figure from stretched noise (grain along Z), no regular stripes
+            mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, scale * .08)
+            nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+            wv = nt.nodes.new('ShaderNodeTexNoise'); wv.inputs['Scale'].default_value = 1; wv.inputs['Detail'].default_value = 8
+            wv.inputs['Roughness'].default_value = .62; wv.inputs['Distortion'].default_value = distort
+            nt.links.new(mp.outputs['Vector'], wv.inputs['Vector'])
+        else:
+            wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = axis; wv.wave_profile = 'SIN'
+            wv.inputs['Scale'].default_value = scale; wv.inputs['Distortion'].default_value = distort
+            wv.inputs['Detail'].default_value = 6; wv.inputs['Detail Scale'].default_value = 2.5; wv.inputs['Detail Roughness'].default_value = .6
+            nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+        ramp = nt.nodes.new('ShaderNodeValToRGB')
+        ramp.color_ramp.elements[0].color = lin(dark); ramp.color_ramp.elements[1].color = lin(light)
+        ramp.color_ramp.elements[0].position = .15; ramp.color_ramp.elements[1].position = .85
+        nt.links.new(wv.outputs['Fac'], ramp.inputs['Fac'])
+        col = ramp.outputs['Color']
+        pore = nt.nodes.new('ShaderNodeTexNoise'); pore.inputs['Scale'].default_value = 420; pore.inputs['Detail'].default_value = 2
+        nt.links.new(tc.outputs['Object'], pore.inputs['Vector'])
+        pm = nt.nodes.new('ShaderNodeMapRange'); pm.inputs['From Min'].default_value = .62; pm.inputs['From Max'].default_value = .7
+        pm.inputs['To Min'].default_value = 1; pm.inputs['To Max'].default_value = .82
+        nt.links.new(pore.outputs['Fac'], pm.inputs['Value'])
+        m1 = nt.nodes.new('ShaderNodeMix'); m1.data_type = 'RGBA'; m1.blend_type = 'MULTIPLY'; m1.inputs['Factor'].default_value = 1
+        nt.links.new(col, m1.inputs[6]); nt.links.new(pm.outputs[0], m1.inputs[7]); col = m1.outputs[2]
+        if plies:
+            pw = nt.nodes.new('ShaderNodeTexWave'); pw.wave_type = 'BANDS'; pw.bands_direction = 'Y'; pw.wave_profile = 'SAW'
+            pw.inputs['Scale'].default_value = plies; pw.inputs['Distortion'].default_value = 0
+            nt.links.new(tc.outputs['Object'], pw.inputs['Vector'])
+            gl = nt.nodes.new('ShaderNodeMapRange'); gl.inputs['From Min'].default_value = 0; gl.inputs['From Max'].default_value = .28
+            gl.inputs['To Min'].default_value = .06; gl.inputs['To Max'].default_value = 1
+            nt.links.new(pw.outputs['Fac'], gl.inputs['Value'])
+            m2 = nt.nodes.new('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.blend_type = 'MULTIPLY'; m2.inputs['Factor'].default_value = 1
+            nt.links.new(col, m2.inputs[6]); nt.links.new(gl.outputs[0], m2.inputs[7]); col = m2.outputs[2]
+        nt.links.new(col, b.inputs['Base Color'])
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .05; bp.inputs['Distance'].default_value = .0003
+        nt.links.new(wv.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return f
+
+
 TWILL = None
 
 
 def carbon_tex(nt, b, tc):
     im = nt.nodes.new('ShaderNodeTexImage'); im.image = TWILL; im.projection = 'BOX'; im.projection_blend = .25
-    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (24, 24, 24)  # one 8-tow repeat = 42 mm (5 mm tows)
+    mp = nt.nodes.new('ShaderNodeMapping'); TS = float(os.environ.get('TWS', 7)); mp.inputs['Scale'].default_value = (TS, TS, TS)  # b172: one 8-tow repeat ~ 0.125 local units (the glb carries a 0.386 object scale), like the first V09 tile
     nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], im.inputs['Vector'])
     nt.links.new(im.outputs['Color'], b.inputs['Base Color'])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .08
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .03
     nt.links.new(im.outputs['Color'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
 
 
@@ -150,10 +195,16 @@ def mats_for(code):
                 3: principled('culm_node', '#A08656', .45, coat=.4, coat_rough=.25), 4: seat(),
                 5: principled('powder', '#E4E4E2', .34, bump=(700, .06))}
     if code == 'V08':
-        ash = lambda n: principled(n, '#C3B099', .62, tex=wood_tex('#B49A78', '#D8C8AA', 'X', 6, 1.6, plies=110, bump=.08))
-        return {2: ash('ash_tube'), 3: seat(), 4: ash('ash_node')}
+        # b172: tubes take Y bands so the grain runs along every tube lying in the frame plane; the node face takes fine
+        # X figure and the ply stack shows as dark glue lines on its edges
+        tm = principled('ash_tube', '#C3B099', .78, tex=ash_tex('Y', float(os.environ.get('ASHT', 34)), 2.5, light='#D0BC98', dark='#B0936C'))
+        tm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = .35  # oiled, not lacquered: no hot band on the tube
+        return {2: tm, 3: seat(),
+                4: principled('ash_node', '#C3B099', .66, tex=ash_tex('NOISE', float(os.environ.get('ASHN', 45)), .6, plies=float(os.environ.get('PLY', 12.5)), light='#D8C29C', dark='#B4956A')),}
     if code == 'V09':
-        return {2: principled('carbon', '#2A2B2E', .3, coat=1, coat_rough=.03, tex=carbon_tex)}
+        cm = principled('carbon', '#2A2B2E', .45, coat=1, coat_rough=.015, tex=carbon_tex)
+        cm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = .08  # b172: the gloss comes from the clear coat, not a grey resin sheen
+        return {2: cm}
     if code == 'V10':
         return {2: principled('ss', '#C9CBCD', float(os.environ.get('SSR', .22)), metal=1), 3: seat()}
 
