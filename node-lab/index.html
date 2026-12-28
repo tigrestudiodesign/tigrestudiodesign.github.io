@@ -1027,13 +1027,13 @@ const D=document,W=window,J=W.NL.joints,LS=W.NL.loads,$=id=>D.getElementById(id)
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const plate=$('plate'),cv=$('cv');
 let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('pLoad').textContent='3D not available here';throw e}
-r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;
 const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);
 /* studio environment: a dim room with one big softbox on the key side, a strip behind on the rim side and a small top card,
    so gloss tubes reflect a softbox shape with a lit side and a dark side instead of a uniform room */
-const studioEnv=()=>{const e=new THREE.Scene(),geo=new THREE.BoxGeometry(1,1,1),em=(c,i)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide});
- const room=new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.MeshBasicMaterial({color:new THREE.Color(0x4a4640).multiplyScalar(1.0),side:THREE.BackSide}));e.add(room);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),em(0x5a554e,1.0));floor.rotation.x=-Math.PI/2;floor.position.y=-2.2;e.add(floor);
+const studioEnv=(k=1)=>{const e=new THREE.Scene(),geo=new THREE.BoxGeometry(1,1,1),em=(c,i)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide});
+ const room=new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.MeshBasicMaterial({color:new THREE.Color(0x4a4640).multiplyScalar(k),side:THREE.BackSide}));e.add(room);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),em(0x5a554e,k));floor.rotation.x=-Math.PI/2;floor.position.y=-2.2;e.add(floor);
  const box=(w,h,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),em(c,i));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
  box(5.5,4.5,-5.6,3.6,2.4,0xfff3e6,5.2);  /* key softbox, left of camera, high */
  box(1.0,6.0,4.8,1.6,-4.6,0xffffff,4.0);  /* rim strip, behind right */
@@ -1041,13 +1041,15 @@ const studioEnv=()=>{const e=new THREE.Scene(),geo=new THREE.BoxGeometry(1,1,1),
  box(3.5,3.0,6.2,.6,3.2,0xe8eeff,.55);    /* small fill card, right of camera */
  return e};
 const ENV=pm.fromScene(studioEnv(),.03).texture;scene.environment=ENV;
+/* electropolished steel mirrors the whole room, so it gets a brighter copy of the same studio (white walls round the set) */
+const ENVB=pm.fromScene(studioEnv(3.2),.03).texture,OWNENV=[];
 const cam=new THREE.PerspectiveCamera(32,1,.01,50);
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;ctl.autoRotate=!RM;ctl.autoRotateSpeed=1.1;
 /* studio light (Dec 28): one soft key from the left of the camera casting a soft shadow on an invisible floor,
    low fill, a rim from behind, reflections turned down so the tubes show a lit side and a shadow side.
    Lights follow the camera (placeLights), so the lighting holds while the joint spins. */
 scene.environmentIntensity=.85;
-const key=new THREE.DirectionalLight(0xfff4e8,3.1);key.position.set(-2.4,2.6,1.1);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=9;key.shadow.bias=-.0004;key.shadow.normalBias=.002;scene.add(key);
+const key=new THREE.DirectionalLight(0xfff4e8,3.1);key.position.set(-2.4,2.6,1.1);key.castShadow=true;key.shadow.mapSize.set(512,512);key.shadow.radius=12;key.shadow.blurSamples=25;key.shadow.bias=-.0004;key.shadow.normalBias=.002;scene.add(key);
 const fill=new THREE.DirectionalLight(0xe8eeff,.28);scene.add(fill);
 const rim=new THREE.DirectionalLight(0xffffff,2.4);scene.add(rim);
 const kTarget=new THREE.Object3D();scene.add(kTarget);key.target=kTarget;fill.target=kTarget;rim.target=kTarget;
@@ -1057,22 +1059,77 @@ const shadowFloor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMa
 const poolTex=(()=>{const c=D.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
 const pool=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:poolTex,color:0xf2eee6,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));pool.rotation.x=-Math.PI/2;pool.position.y=-.0004;floorG.add(pool);
 const darkMode=()=>{const t=D.documentElement.dataset.theme;return t?t==='dark':!matchMedia('(prefers-color-scheme: light)').matches};
-const floorLook=()=>{const dk=darkMode();pool.material.opacity=dk?.16:.0;shadowFloor.material.opacity=dk?.55:.34};floorLook();W.addEventListener('tigre-theme',floorLook);
+const floorLook=()=>{const dk=darkMode();pool.material.opacity=dk?.22:.0;shadowFloor.material.opacity=dk?.55:.34};floorLook();W.addEventListener('tigre-theme',floorLook);
 const _r=new THREE.Vector3(),_u=new THREE.Vector3(),_b=new THREE.Vector3(),_p=new THREE.Vector3();
 const LP=[[key,-1.3,2.7,.8],[fill,1.5,.15,.9],[rim,.9,1.1,-1.8]];
 const placeLights=()=>{_b.copy(cam.position).sub(ctr);_b.y=0;if(_b.lengthSq()<1e-9)_b.set(0,0,1);_b.normalize();_u.set(0,1,0);_r.crossVectors(_u,_b).normalize();
- LP.forEach(([l,a,bu,c])=>{_p.set(0,0,0).addScaledVector(_r,a).addScaledVector(_u,bu).addScaledVector(_b,c).normalize().multiplyScalar(fitR*4);l.position.copy(ctr).add(_p)});scene.environmentRotation.y=Math.atan2(_b.x,_b.z)};
+ LP.forEach(([l,a,bu,c])=>{_p.set(0,0,0).addScaledVector(_r,a).addScaledVector(_u,bu).addScaledVector(_b,c).normalize().multiplyScalar(fitR*4);l.position.copy(ctr).add(_p)});scene.environmentRotation.y=Math.atan2(_b.x,_b.z);OWNENV.forEach(m=>m.envMapRotation.y=scene.environmentRotation.y)};
 const stage=new THREE.Group();scene.add(stage);
 const loader=new GLTFLoader(),cache={},pend={},META=new WeakMap(),STUDIO=new WeakMap(),HEATM=new WeakMap(),EDGES=new WeakMap();
 let mode='studio',lcShow=-1,fitR=1,ctr=new THREE.Vector3(),first=true;
 const centre=o=>{const wrap=new THREE.Group(),b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3());o.position.sub(c);wrap.add(o);wrap.updateMatrixWorld(true);return wrap};
-const prep=g=>{const wrap=centre(g.scene),meshes=[];wrap.traverse(m=>{if(m.isMesh)meshes.push(m)});let node=null,best=0,post=null,py=-1e9;
+/* FINISHES (Dec 28): each joint wears the finish from its own CMF row (section 04B) instead of one shared satin.
+   Keys are the glb material slots: the node, the tubes, the black seat tube. Values follow the CMF targets:
+   gloss >=85 GU -> clear coat, roughness ~.05; satin 25-35 GU -> ~.3; matte <=10-20 GU -> .55-.8; electropolish -> mirror. */
+const TW=(()=>{const c=D.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),n=8,u=128/n;  /* 2x2 twill: tow over two, under two, stepped */
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const warp=((x+y)%4)<2,gr=g.createLinearGradient(x*u,y*u,warp?x*u+u:x*u,warp?y*u:y*u+u);
+  gr.addColorStop(0,warp?'#1d1e21':'#141517');gr.addColorStop(.5,warp?'#3e4146':'#26282b');gr.addColorStop(1,warp?'#1d1e21':'#141517');g.fillStyle=gr;g.fillRect(x*u,y*u,u,u)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+const GRN=(()=>{const c=D.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,256,256);  /* fine open grain for oiled ash / blasted metal */
+ for(let i=0;i<2600;i++){const x=Math.random()*256,y=Math.random()*256,l=4+Math.random()*26,v=Math.random()<.5?110:150;g.strokeStyle=`rgba(${v},${v},${v},.35)`;g.lineWidth=.6+Math.random();g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y+(Math.random()-.5)*2);g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+/* ash grain: long wavy darker lines on a near-white base, multiplied over the CMF hex */
+const WD=(()=>{const c=D.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#f4f1ec';g.fillRect(0,0,256,256);
+ for(let i=0;i<70;i++){const y0=Math.random()*256,a=.08+Math.random()*.22,w=.6+Math.random()*2.2;g.strokeStyle=`rgba(120,92,60,${a})`;g.lineWidth=w;g.beginPath();for(let x=-4;x<=260;x+=8){const y=y0+Math.sin(x/37+i)*2.2+Math.sin(x/11+i*3)*.6;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+/* box-projected UVs (the Rhino glbs carry none) so a weave or grain can sit on the surface at a real scale */
+const boxUV=(geo,per)=>{if(geo.attributes.uv)return;const P=geo.attributes.position,N=geo.attributes.normal,uv=new Float32Array(P.count*2),v=new THREE.Vector3(),n=new THREE.Vector3();
+ for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);n.fromBufferAttribute(N,i);const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z);let a,b;
+  if(ax>=ay&&ax>=az){a=v.y;b=v.z}else if(ay>=az){a=v.x;b=v.z}else{a=v.x;b=v.y}uv[i*2]=a/per;uv[i*2+1]=b/per}
+ geo.setAttribute('uv',new THREE.BufferAttribute(uv,2))};
+const FP={
+ satinMetal:(c)=>({color:c,metalness:1,roughness:.3,clearcoat:.6,clearcoatRoughness:.32,envMapIntensity:1.55}),
+ glossPaint:(c)=>({color:c,metalness:0,roughness:.38,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1}),
+ blastAnod:(c)=>({color:c,metalness:1,roughness:.55,grain:.25,envMapIntensity:1.45}),
+ rawTi:(c)=>({color:c,metalness:1,roughness:.5,anisotropy:.4,grain:.2,envMapIntensity:1.5}),
+ etchTi:(c)=>({color:c,metalness:1,roughness:.58,grain:.3,envMapIntensity:1.35}),
+ satinClear:(c)=>({color:c,metalness:0,roughness:.62,clearcoat:.55,clearcoatRoughness:.3,sheen:.3,sheenColor:c,envMapIntensity:.8}),
+ powder:(c)=>({color:c,metalness:0,roughness:.42,clearcoat:.35,clearcoatRoughness:.2,grain:.15,envMapIntensity:.8}),
+ oiledWood:(c)=>({color:c,map:'wd',metalness:0,roughness:.82,specularIntensity:.35,grain:.6,envMapIntensity:.6}),
+ carbon:()=>({color:0xffffff,map:'tw',metalness:0,roughness:.42,anisotropy:.5,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1}),
+ electro:(c)=>({color:c,metalness:1,roughness:.1,envMap:'b',envMapIntensity:1}),
+ blackGloss:()=>({color:0x111214,metalness:0,roughness:.35,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1})};
+const FIN={
+ V01:{Material_4:['satinMetal',0xA5A5A7],Material_2:['glossPaint',0x175B43],Material_3:['blackGloss']},
+ V02:{Material_2:['glossPaint',0xDE6948],Material_3:['blackGloss']},
+ V03:{Material_3:['blastAnod',0xC2C4C6],Material_2:['blackGloss']},
+ V04:{Material_3:['rawTi',0xAAA8A7],Material_2:['rawTi',0xB4B2B0]},
+ V05:{Material_3:['etchTi',0x757371],Material_2:['rawTi',0xB4B2B0]},
+ V06:{Material_5:['satinClear',0xAE8557],Material_2:['satinClear',0xCAB18C],Material_3:['satinClear',0xB89A6A],Material_4:['blackGloss']},
+ V07:{Material_5:['powder',0xE9E8E4],Material_2:['satinClear',0xC2A674],Material_3:['satinClear',0xB89A6A],Material_4:['blackGloss']},
+ V08:{Material_4:['oiledWood',0xC3B099],Material_2:['oiledWood',0xC9B497],Material_3:['blackGloss']},
+ V09:{Material_2:['carbon']},
+ V10:{Material_2:['electro',0xC9CBCD],Material_3:['blackGloss']}};
+/* the weave is laid triplanar in the part's own space, so it does not smear along the tubes */
+const triMap=(o,per)=>{o.tri=pm=>{pm.onBeforeCompile=sh=>{sh.uniforms.uPer={value:per};
+ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position;vON=normal;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vON;uniform float uPer;').replace('#include <map_fragment>',
+ 'vec3 bw=pow(abs(normalize(vON)),vec3(4.));bw/=(bw.x+bw.y+bw.z);vec4 tx=texture2D(map,vOP.yz/uPer)*bw.x+texture2D(map,vOP.xz/uPer)*bw.y+texture2D(map,vOP.xy/uPer)*bw.z;diffuseColor*=tx;')};
+ pm.customProgramCacheKey=()=>'tri'+per.toFixed(4)}};
+const finMat=(f,m)=>{const o=FP[f[0]](new THREE.Color(f[1]||0xffffff));const gr=o.grain;delete o.grain;
+ let sz=1;if(o.map||gr){m.geometry.computeBoundingBox();sz=m.geometry.boundingBox.getSize(new THREE.Vector3()).length();boxUV(m.geometry,o.map==='tw'?sz/26:sz/9)}
+ if(o.map==='tw'){o.map=TW;triMap(o,sz/24)}else if(o.map==='wd'){o.map=WD;triMap(o,sz/5)}
+ if(gr){o.bumpMap=GRN;o.bumpScale=gr}
+ if(o.sheenColor)o.sheenColor=o.sheenColor.clone().lerp(new THREE.Color(1,1,1),.4);
+ if(o.envMap==='b')o.envMap=ENVB;const tri=o.tri;delete o.tri;const pm=new THREE.MeshPhysicalMaterial(o);if(o.envMap)OWNENV.push(pm);pm.side=THREE.DoubleSide;if(tri)tri(pm);return pm};
+const prep=(g,code)=>{const wrap=centre(g.scene),meshes=[];wrap.traverse(m=>{if(m.isMesh)meshes.push(m)});let node=null,best=0,post=null,py=-1e9;
  meshes.forEach(m=>{const mt=m.material,col=mt.color,lum=(col.r+col.g+col.b)/3;mt.side=THREE.DoubleSide;mt.envMapIntensity=.6;m.castShadow=true;
   if(mt.name==='Material_0'){m.visible=false;m.userData.skip=1;return}
   if(mt.name==='Material_1'){col.setRGB(.42,.42,.43);mt.metalness=.35;mt.roughness=.42}
   else if(lum<.15){mt.metalness=.2;mt.roughness=.5}
   else{mt.metalness=lum>.6&&Math.abs(col.r-col.b)<.05?.85:.15;mt.roughness=mt.metalness>.5?.22:.38}
-  STUDIO.set(m,mt);const n=m.geometry.attributes.position.count;if(n>best){best=n;node=m}
+  {const f=FIN[code]&&FIN[code][mt.name];if(f){const pm=finMat(f,m);pm.name=mt.name;m.material=pm}}
+  STUDIO.set(m,m.material);const n=m.geometry.attributes.position.count;if(n>best){best=n;node=m}
   const bb=new THREE.Box3().setFromObject(m);if(lum<.15&&bb.max.y>py&&n<5000){py=bb.max.y;post=bb.getCenter(new THREE.Vector3()).setY(bb.max.y)}});
  if(!post){const bb=new THREE.Box3().setFromObject(wrap);post=new THREE.Vector3(0,bb.max.y,0)}
  META.set(wrap,{meshes,node,post});return wrap};
@@ -1095,7 +1152,7 @@ const fit=reset=>{const b=new THREE.Box3();stage.children.forEach(w=>w.traverse(
  if(reset){const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect);const d=fitR/Math.sin(Math.min(vf,hf))*.8;cam.position.copy(ctr).add(new THREE.Vector3(.45,.18,1).normalize().multiplyScalar(d))}
  cam.near=fitR/50;cam.far=fitR*40;cam.updateProjectionMatrix();ctl.minDistance=fitR*.4;ctl.maxDistance=fitR*5};
 const get=(code,util)=>{const k=code+(util?'u':'');return new Promise((res,rej)=>{if(cache[k])return res(cache[k]);if(pend[k])return pend[k].push([res,rej]);pend[k]=[[res,rej]];
- loader.load(`models/${code}${util?'_util':''}.glb`,g=>{cache[k]=util?prepU(g):prep(g);pend[k].forEach(p=>p[0](cache[k]));delete pend[k]},e=>{if(code!==wantA)return;const t=e.total||1;$('pBar').style.transform=`scaleX(${t>1?e.loaded/t:.5})`;$('pLoad').textContent=`Loading ${(e.loaded/1048576).toFixed(1)} MB`},er=>{pend[k].forEach(p=>p[1](er));delete pend[k]})})};
+ loader.load(`models/${code}${util?'_util':''}.glb`,g=>{cache[k]=util?prepU(g):prep(g,code);pend[k].forEach(p=>p[0](cache[k]));delete pend[k]},e=>{if(code!==wantA)return;const t=e.total||1;$('pBar').style.transform=`scaleX(${t>1?e.loaded/t:.5})`;$('pLoad').textContent=`Loading ${(e.loaded/1048576).toFixed(1)} MB`},er=>{pend[k].forEach(p=>p[1](er));delete pend[k]})})};
 let wantA=null,token=0;
 const lcTxt=()=>{const k=$('loadKey');if(lcShow<0){k.hidden=true;return}const l=LS[lcShow],j=J[W.NLstate().sel];k.hidden=false;k.innerHTML=`${l.id} · ${l.name}<b>${j.code} sags ${j.saddle_deflection_mm[l.id].toFixed(2)} mm</b>Fx ${l.Fx_kN} · Fy ${l.Fy_kN} · Fz ${l.Fz_kN} kN at the saddle`};
 const pct=(a,b)=>{const p=Math.round((b-a)/a*100);return (p>0?'+':'')+p+'%'};
