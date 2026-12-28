@@ -191,6 +191,16 @@ tr{cursor:pointer}tr.on td{color:var(--hot-ink)}tbody tr:hover td{background:col
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
 .card:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--hot)}.card:hover img{transform:scale(1.06)}
 .card .tx{padding:10px 12px 12px}
+.lightnote{font-size:11px;line-height:1.55;letter-spacing:.02em;color:var(--muted);margin:14px 0 0;max-width:820px}
+.lightnote b{display:block;color:var(--hot-ink);letter-spacing:.12em;margin-bottom:2px}
+.earl{margin-top:14px;border:1px solid var(--line);background:var(--card)}
+.earl summary{cursor:pointer;padding:12px 14px;font:700 11px var(--mono);letter-spacing:.12em;list-style:none}
+.earl summary::-webkit-details-marker{display:none}
+.earl summary::before{content:"+ ";color:var(--hot-ink)}.earl[open] summary::before{content:"– "}
+.earl .eg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 14px 14px}
+.earl figure{margin:0}.earl img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.earl figcaption{font:600 9.5px var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:4px}
+@media(max-width:620px){.earl .eg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card b{font:700 11px var(--mono);letter-spacing:.1em;color:var(--hot-ink)}
 .card h3{font-size:21px;margin-top:4px}
 .card p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
@@ -658,6 +668,8 @@ footer{padding:36px 0 calc(60px + env(safe-area-inset-bottom,0px))}footer .wrap{
   <div class="sh"><p class="num">04 / The ten</p><div><h2 id="h-ten" class="rv">Fifty years of joints</h2><p class="lead rv" data-pro="From a 1970s brazed lug to printed titanium, bamboo, CNC ash and folded stainless. <b>Open any joint</b> to see how force runs through it.">Steel from the 1970s, printed titanium, bamboo, wood, carbon and folded steel. <b>Tap any joint</b> to see where the force goes inside it.</p></div></div>
   <div class="flt rv"><div class="chips" id="fv" role="group" aria-label="Filter by verdict"></div><div class="chips" id="ff" role="group" aria-label="Filter by material"></div></div>
   <div class="grid" id="grid"></div>
+  <p class="lightnote mono"><b>ONE STUDIO, TEN JOINTS</b>Same camera, lens and light for all ten: soft key from the upper left, fill at about a tenth, a thin rim from the right on the joint only, and the backdrop set right behind the joint so every tube and node casts its shadow where it sits (for this shot the far seat stay is pressed back towards the frame plane, a depth-only change the camera cannot see). Rendered in Cycles from the viewer models, with the finishes from the CMF table below.</p>
+  <details class="earl"><summary>EARLIER TILES · FIRST RENDERS, EVEN LIGHT</summary><div class="eg"><figure><img src="img/V01_hero.webp" alt="Cromo Lug, earlier render" loading="lazy" width="1400" height="933"><figcaption>V01 · CROMO LUG</figcaption></figure><figure><img src="img/V02_hero.webp" alt="Fillet Fat, earlier render" loading="lazy" width="1400" height="933"><figcaption>V02 · FILLET FAT</figcaption></figure><figure><img src="img/V03_hero.webp" alt="Alu Gusset, earlier render" loading="lazy" width="1400" height="933"><figcaption>V03 · ALU GUSSET</figcaption></figure><figure><img src="img/V04_hero.webp" alt="Ti Tree, earlier render" loading="lazy" width="1400" height="933"><figcaption>V04 · TI TREE</figcaption></figure><figure><img src="img/V05_hero.webp" alt="Ti Voronoi, earlier render" loading="lazy" width="1400" height="933"><figcaption>V05 · TI VORONOI</figcaption></figure><figure><img src="img/V06_hero.webp" alt="Bamboo Hemp, earlier render" loading="lazy" width="1400" height="933"><figcaption>V06 · BAMBOO HEMP</figcaption></figure><figure><img src="img/V07_hero.webp" alt="Bamboo Spider, earlier render" loading="lazy" width="1400" height="933"><figcaption>V07 · BAMBOO SPIDER</figcaption></figure><figure><img src="img/V08_hero.webp" alt="Ash Block, earlier render" loading="lazy" width="1400" height="933"><figcaption>V08 · ASH BLOCK</figcaption></figure><figure><img src="img/V09_hero.webp" alt="Carbon Mono, earlier render" loading="lazy" width="1400" height="933"><figcaption>V09 · CARBON MONO</figcaption></figure><figure><img src="img/V10_hero.webp" alt="Hex Origami, earlier render" loading="lazy" width="1400" height="933"><figcaption>V10 · HEX ORIGAMI</figcaption></figure></div></details>
 
   <div class="ins" id="ins">
    <div class="ilft">
@@ -892,7 +904,7 @@ subs.push(drawPC);
 /* the ten grid */
 const FAM={V01:'Steel',V02:'Steel',V03:'Aluminium',V04:'Titanium',V05:'Titanium',V06:'Plant',V07:'Plant',V08:'Plant',V09:'Carbon',V10:'Steel'};
 let fv='ALL',ff='ALL';
-$('grid').innerHTML=J.map((j,i)=>`<button class="card" type="button" data-i="${i}"><span class="im"><img src="img/${j.code}_hero.webp" alt="${esc(cap(j.name))}: ${esc(j.subtitle)}" loading="lazy" width="1400" height="933"></span><span class="verdict ${j.verdict}">${j.verdict}</span><span class="tx"><b>${j.code} · ${j.node_mass_g} g</b><h3>${esc(cap(j.name))}</h3><p>${esc(j.subtitle)}</p></span></button>`).join('');
+$('grid').innerHTML=J.map((j,i)=>`<button class="card" type="button" data-i="${i}"><span class="im"><img src="img/${j.code}_studio.webp" alt="${esc(cap(j.name))}: ${esc(j.subtitle)}" loading="lazy" width="1400" height="933"></span><span class="verdict ${j.verdict}">${j.verdict}</span><span class="tx"><b>${j.code} · ${j.node_mass_g} g</b><h3>${esc(cap(j.name))}</h3><p>${esc(j.subtitle)}</p></span></button>`).join('');
 const applyF=()=>D.querySelectorAll('.card').forEach(c=>{const j=J[+c.dataset.i];c.hidden=!((fv==='ALL'||j.verdict===fv)&&(ff==='ALL'||FAM[j.code]===ff))});
 const mk=(id,vals,set)=>{$(id).innerHTML=vals.map(v=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v==='ALL'}">${v==='ALL'?'All':v.toLowerCase()}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));applyF()})};
 mk('fv',['ALL','PASS','MARGINAL'],v=>fv=v);mk('ff',['ALL','Steel','Aluminium','Titanium','Plant','Carbon'],v=>ff=v);
