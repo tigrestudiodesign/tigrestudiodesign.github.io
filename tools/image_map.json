@@ -753,6 +753,7 @@
 "img/hs__hand.webp": 729,
 "img/hs__flex.webp": 1295,
 "img/hs2__knee.webp": 1490,
+"img/hs7__sleeve.webp": 1738,
 "img/hs__thermal.webp": 2880,
 "img/hs__exploded.webp": 2880,
 "img/hs4__assembly.webp": 2880,
@@ -977,7 +978,7 @@
 "img/stripe-band.webp": 3840
 },
 "knit-nodes": {
-"img/kn__01_hero.webp": 3072,
+"img/kn__01_hero.webp": 2402,
 "img/kn__n_strain_rib1.webp": 1370,
 "img/kn__cw_paper.webp": 1416,
 "img/kn__cw_slate.webp": 1416,
@@ -1635,6 +1636,7 @@
 "img/hs6__hand.webp": 1295,
 "img/hs6__hero.webp": 1264,
 "img/hs6__living.webp": 1920,
+"img/hs7__sleeve.webp": 1738,
 "img/hs__board.webp": 1800,
 "img/hs__cmf.webp": 1600,
 "img/hs__exploded.webp": 1600,
