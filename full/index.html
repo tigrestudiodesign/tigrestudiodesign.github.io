@@ -3463,6 +3463,22 @@ const HSX={
 };
 function hsxStyle(){return `<style>
 .hsx-c60 .bc-c60c p{font-size:15px}
+.hsv{margin-top:30px;padding-top:22px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.hsv-h{font-size:26px;line-height:1.05;margin:0;text-transform:uppercase}.hsv-s{font:400 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin:6px 0 18px}
+.hsv-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.hsv-f{margin:0}.hsv-i{position:relative;background:#2B2926}.hsv-i img{display:block;width:100%;height:auto}
+.hsv-i span{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;white-space:nowrap}
+.hsv-i span::after{content:"";width:1px;height:12px;background:#F2EEE6}.hsv-i b{font:700 11px/1 var(--mono);background:#FF5A1F;color:#0B0B0C;padding:3px 5px}
+.hsv-i em{font:700 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#F2EEE6}
+.hsv-f figcaption{font:400 12px/1.5 var(--mono);opacity:.8;margin-top:10px}.hsv-f figcaption b{color:#FF5A1F;margin-right:6px}
+.hsv-t dl{margin:0}.hsv-t dt{font:700 11px var(--mono);letter-spacing:.08em;color:#FF5A1F;margin:0 0 4px}.hsv-t dd{margin:0 0 16px;font-size:14px;line-height:1.45}
+.hsv-w{margin-top:16px;overflow-x:auto}.hsv-tb{width:100%;min-width:640px}.hsv-tb caption{caption-side:top;text-align:left;font:400 11px/1.4 var(--mono);opacity:.8;padding-bottom:8px}
+.hsv-tb th,.hsv-tb td{font-size:13px;vertical-align:top}
+table.tbl.hsv-tb td,table.tbl.hsv-tb tbody th{padding:5px 14px 5px 0;line-height:1.35}table.tbl.hsv-tb thead th{padding:4px 14px 6px 0}table.tbl.hsv-tb tbody th small{display:inline;opacity:1;margin:0 6px 0 0}.hsv-tb th[scope=row] small{display:block;font:700 10px var(--mono);color:#FF5A1F}
+.hsv-tb td:last-child{font-family:var(--mono);text-align:right;white-space:nowrap}.hsv-sum th,.hsv-sum td{font-weight:700;border-top:1px solid currentColor}.hsv-tool td,.hsv-tool th{opacity:.8}
+.hsv-pm{display:none}
+@media (max-width:760px){.hsv-g{grid-template-columns:minmax(0,1fr);gap:16px}.hsv-h{font-size:21px}.hsv-i em{display:none}.hsv-i span{transform:translate(-50%,-40%)}.hsv-i span::after{display:none}.hsv-t dd{font-size:13.5px}
+.hsv-tb{min-width:0}.hsv-tb thead th:nth-child(2),.hsv-tb tbody td:nth-child(2){display:none}.hsv-pm{display:block;font:400 11px/1.35 var(--mono);opacity:.75;margin-top:3px}table.tbl.hsv-tb tbody th{white-space:normal}.hsv-sum td,.hsv-tool td{font-size:12px}}
 .hsx-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 22%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .hsx-pr li{background:var(--white);padding:14px 16px 16px;min-width:0}.hsx-pr b{font:700 11px var(--mono);color:var(--accent-text,#AD3409)}.hsx-pr h3{font-size:17px;text-transform:uppercase;margin:6px 0 4px;line-height:1.1}.hsx-pr p{margin:0;font-size:14px;line-height:1.4}
 .hsx-ph{margin-top:26px}
@@ -3587,6 +3603,25 @@ function hsPage(){
   <p class="intro">A knee bending 120° asks the outside of a sleeve for 142 mm more fabric. A flat knit would have to stretch 95 %; a rib sleeve with 6–7 mm pleats unfolds that length first and stays under a 30 % strain limit. The same check flagged the shoulder and elbow: the inside of the bend has no room for a pleat stack, so those get an open mesh gusset instead.</p>
   <div class="el-two" style="padding-top:24px"><figure class="el-fig">${im(I.flex,'Flex-zone sheet: rib pleat section, strain versus knee angle for flat and pleated sleeves, and a joint table with pinch margins')}<figcaption>03 · First-pass geometry from the model's joint radii. FEA and a 10,000-cycle stretch test come next.</figcaption></figure>
   ${fig(['../img/hs2__knee.webp?v=4',1000,1250],'Knee in slate-moss rib: the pleats are the stored length.','hs-tall')}</div>
+  <div class="hsv">
+   <h3 class="hsv-h">ONE FOREARM SLEEVE, TAKEN APART</h3><p class="hsv-s">4 parts / 228 mm long / slides off over the wrist once the hand is off</p>
+   <div class="hsv-g"><figure class="hsv-f"><div class="hsv-i">${im(['../img/hs7__sleeve.webp',2220,980],'One HESTIA forearm sleeve pulled apart along its own axis, numbered 01 to 04: a warm-white PC/ABS snap shell in two halves with champagne snap posts, a birch spacer-mesh tube with open holes, the oatmeal knit sleeve bound in champagne at both ends, and the curved terracotta grip patch with silicone dots, on a dark studio floor')}<span style="left:15.1%;top:15.2%"><b>01</b><em>SNAP SHELL</em></span><span style="left:34.6%;top:27.8%"><b>02</b><em>SPACER MESH</em></span><span style="left:57.3%;top:42.2%"><b>03</b><em>KNIT SLEEVE</em></span><span style="left:83.1%;top:61.5%"><b>04</b><em>GRIP PATCH</em></span></div>
+    <figcaption><b>EXPLODED · ONE AXIS · ORDER IT COMES APART</b> Rendered from the Blender model (tools/hestia_render.py, shot “sleeve”). Sizes are the robot’s forearm: 228 mm long, 94 mm across the knit at the elbow, 77 mm at the wrist; the wall is the stack stated above, 2 mm knit over 6 mm spacer mesh over a 2 mm shell.</figcaption></figure>
+   <div class="hsv-t"><dl>
+    <dt>HOW IT ATTACHES</dt><dd>Four snaps: two moulded posts at the elbow end of the shell, two at the wrist end, sockets sewn into the sleeve’s bound edges. Pull-off TARGET 20–40 N for the whole sleeve, the same as a chest panel. To wash: hands off (step 08 in reverse), unsnap the four points, slide the sleeve over the wrist end.</dd>
+    <dt>FIT TARGETS</dt><dd>Knit sleeve 3 % under the mesh circumference so it sits taut, ±2 % after 5 washes · spacer mesh 6 ±0.5 mm · shell posts ±0.3 mm to the model · shell halves meet on a 0.8 mm split line.</dd>
+    <dt>FIRST TWO TESTS · NOT DONE YET</dt><dd>01 Martindale on the grip patch and the jersey: TARGET ≥ 40,000 rubs. 02 Snap pull-off: the sleeve off and on 500 times on a forearm jig: TARGET stays inside 20–40 N. Nothing here has been knitted, moulded or measured.</dd>
+   </dl></div></div>
+   <div class="hsv-w"><table class="tbl hsv-tb"><caption>Process per part at 2,000 sleeves a year (1,000 robots × 2) · unit costs are ESTIMATES from typical rates, not quotes</caption>
+    <thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">Process (plan)</th><th scope="col">Unit ESTIMATE</th></tr></thead>
+    <tbody><tr><th scope="row"><small>01</small>Snap shell</th><td>PC/ABS · warm white #EDEBE6</td><td>Two half shells, 2 mm wall, 1° draft, both halves in one shot of a 2-cavity aluminium tool<small class="hsv-pm">PC/ABS · warm white #EDEBE6</small></td><td>$3.40</td></tr>
+    <tr><th scope="row"><small>02</small>Spacer mesh</th><td>6 mm 3D warp-knit spacer · birch #958E82</td><td>Die-cut from the roll, butt seam heat-sealed into a tube<small class="hsv-pm">6 mm 3D warp-knit spacer · birch #958E82</small></td><td>$1.30</td></tr>
+    <tr><th scope="row"><small>03</small>Knit sleeve</th><td>Recycled PES / wool jersey · oatmeal #B9A787</td><td>Knit as a seamless tube on a flatbed, champagne binding at both ends, four snap sockets sewn in<small class="hsv-pm">Recycled PES / wool jersey · oatmeal #B9A787</small></td><td>$6.20</td></tr>
+    <tr><th scope="row"><small>04</small>Grip patch</th><td>Seed knit + silicone dots · terracotta #B65A3A</td><td>Knit flat, dots screen-printed and heat-cured, linked into the sleeve’s inner face with a flat seam<small class="hsv-pm">Seed knit + silicone dots · terracotta #B65A3A</small></td><td>$1.80</td></tr>
+    <tr><th scope="row"><small>+</small>Assembly</th><td>—</td><td>Join the patch, sew the sockets, fit-check on a shell, pack</td><td>$2.10</td></tr>
+    <tr class="hsv-sum"><th scope="row">Per sleeve</th><td></td><td>Sum of the five rows above · two sleeves per robot = $29.60</td><td>$14.80</td></tr>
+    <tr class="hsv-tool"><th scope="row">Tooling, once</th><td></td><td>Shell tool, not in the unit cost: about $7.00 a sleeve if paid off over the first 2,000</td><td>$14,000</td></tr></tbody></table></div>
+  </div>
  </div></section>
 
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Heat + Sound</h2><p class="sh-sub">The skin insulates / So the vents do the work</p>

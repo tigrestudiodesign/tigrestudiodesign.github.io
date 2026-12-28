@@ -1,6 +1,6 @@
 """HESTIA - soft-textile domestic humanoid (original design, Agility-class proportions). Tigre Studio 2026.
 usage: python3 hestia.py <shot> <out.png> [res_x] [res_y] [spp]
-shots: hero, heroH (Dec 27 2026: PNEUMA-type five-finger hands, one arm raised, bound seams), handH, back, living, knee, hand, exploded, exploded2, assembly, zones
+shots: hero, heroH (Dec 27 2026: PNEUMA-type five-finger hands, one arm raised, bound seams), handH, back, living, knee, hand, exploded, exploded2, assembly, zones, sleeve (Dec 28 2026: one forearm sleeve taken apart on its axis)
 """
 import sys, math, os
 import numpy as np
@@ -968,6 +968,160 @@ if SHOT == 'trio':
     for x0, pal in zip(DOCKS, ('sand', 'warm', 'graphite')):
         P.clear(); P.update(PALS[pal]); M = mkM(); robot(off=(x0, 0, 0))
     launch_stage(); cam((0.0, -4.9, 0.85), (0.0, 0, 0.9), 42)
+
+if SHOT == 'sleeve':
+    # Dec 28 2026: one forearm flex sleeve taken apart on its own axis. The sizes come from the stand-pose arm in
+    # robot(): the forearm is the arm path from t 0.58 (below the elbow rib) to t 0.96 (the champagne cuff), and its
+    # outside radius is the arm profile there. The stack is the one the page states: 2 mm knit over a 6 mm spacer
+    # mesh over a 2 mm PC/ABS shell. Parts are laid on the floor in a line, in the order they come off.
+    import bmesh, json
+    from bpy_extras.object_utils import world_to_camera_view
+    x = 0.235
+    actrl = [(x * 0.8, 0.0, 1.38), (x, 0.0, 1.33), (x * 1.1, 0.025, 1.08), (x * 1.08, -0.06, 0.88), (x * 1.06, -0.08, 0.83)]
+    aprof = lambda t: lerpk(t, [(0, 0.062), (0.15, 0.06), (0.4, 0.05), (0.5, 0.048), (0.75, 0.044), (1, 0.038)]) * rounded(t, 0.03, 0.6)
+    pth = catmull(actrl, 400); sl = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pth, axis=0), axis=1))]); AL = sl[-1]
+    T0, T1 = 0.58, 0.96; FL = (T1 - T0) * AL                     # forearm length along the arm path
+    rof = lambda u: aprof(T0 + (T1 - T0) * u)                     # outside radius of the skin at u in [0, 1]
+    KN, MS, SH = 0.002, 0.006, 0.002
+    info = dict(arm_len_mm=round(AL * 1000, 1), forearm_len_mm=round(FL * 1000, 1), r_elbow_mm=round(rof(0) * 1000, 2), r_wrist_mm=round(rof(1) * 1000, 2))
+    print('SLEEVE', info)
+    M['shell'] = plain('PC-ABS shell', '#EDEBE6', 0.42, coat=0.15)
+    M['champ'] = plain('champagne anodised', '#B49C74', rough=0.32, metal=1.0, aniso=0.3)
+    gm, gnt, gb = node_mat('grip dots'); tc = gnt.nodes.new('ShaderNodeTexCoord'); vo = gnt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 260; vo.inputs['Randomness'].default_value = .2
+    gnt.links.new(tc.outputs['Object'], vo.inputs['Vector']); rp = gnt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .28; rp.color_ramp.elements[1].position = .36
+    rp.color_ramp.elements[0].color = hexc('#C8673F'); rp.color_ramp.elements[1].color = hexc('#A04A2C'); gnt.links.new(vo.outputs['Distance'], rp.inputs['Fac']); gnt.links.new(rp.outputs['Color'], gb.inputs['Base Color'])
+    gb.inputs['Roughness'].default_value = .6; gb.inputs['Sheen Weight'].default_value = .25; bp_ = gnt.nodes.new('ShaderNodeBump'); bp_.invert = True; bp_.inputs['Strength'].default_value = .5; bp_.inputs['Distance'].default_value = .0006
+    gnt.links.new(rp.outputs['Color'], bp_.inputs['Height']); gnt.links.new(bp_.outputs['Normal'], gb.inputs['Normal']); M['grip'] = gm
+    # spacer mesh: the planar dot grid streaks on a tube, so a 3D cell pattern of open holes (~2 mm) instead
+    vm_, vnt, vb = node_mat('spacer mesh 3D'); tc2 = vnt.nodes.new('ShaderNodeTexCoord'); v2 = vnt.nodes.new('ShaderNodeTexVoronoi'); v2.inputs['Scale'].default_value = 170; v2.inputs['Randomness'].default_value = 0.0
+    vnt.links.new(tc2.outputs['Object'], v2.inputs['Vector']); r2 = vnt.nodes.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].position = .30; r2.color_ramp.elements[1].position = .38
+    r2.color_ramp.elements[0].color = hexc('#2E2C29'); r2.color_ramp.elements[1].color = hexc(P['birch']); vnt.links.new(v2.outputs['Distance'], r2.inputs['Fac']); vnt.links.new(r2.outputs['Color'], vb.inputs['Base Color'])
+    vb.inputs['Roughness'].default_value = .85; vb.inputs['Sheen Weight'].default_value = .35; b2 = vnt.nodes.new('ShaderNodeBump'); b2.inputs['Strength'].default_value = .6; b2.inputs['Distance'].default_value = .001
+    vnt.links.new(r2.outputs['Color'], b2.inputs['Height']); vnt.links.new(b2.outputs['Normal'], vb.inputs['Normal']); M['vent'] = vm_
+    for mn in ('oatmeal knit',):
+        for nd in bpy.data.materials[mn].node_tree.nodes:
+            if nd.type == 'BUMP': nd.inputs['Strength'].default_value = 0.7
+
+    def shellpart(name, r_in, r_out, mat, a0=0.0, a1=2 * math.pi, u0=0.0, u1=1.0, nu=90, na=128, lip=0.0):
+        """a thick-walled sleeve (or an arc of one) along +X from u0 to u1 of the forearm; radii are functions of u.
+        Rounded ends: a half-round lip joins inner and outer walls."""
+        us = np.linspace(u0, u1, nu); closed = (a1 - a0) >= 2 * math.pi - 1e-6
+        angs = np.linspace(a0, a1, na, endpoint=not closed)
+        verts = []; faces = []; A = len(angs)
+        def ring(u, r):
+            return [(u * FL, r * math.cos(a), r * math.sin(a)) for a in angs]
+        # wall rings: outer from u0->u1, rounded end, inner from u1->u0, rounded end
+        prof = []
+        e = 6
+        for u in us: prof.append((u, r_out(u)))
+        for k in range(1, e):
+            th = math.pi * k / e; uc = us[-1]; rm = (r_out(uc) + r_in(uc)) / 2; hw = (r_out(uc) - r_in(uc)) / 2
+            prof.append((uc + math.sin(th) * hw / FL * 0.9, rm + math.cos(th) * hw))
+        for u in us[::-1]: prof.append((u, r_in(u)))
+        for k in range(1, e):
+            th = math.pi * k / e; uc = us[0]; rm = (r_out(uc) + r_in(uc)) / 2; hw = (r_out(uc) - r_in(uc)) / 2
+            prof.append((uc - math.sin(th) * hw / FL * 0.9, rm - math.cos(th) * hw))
+        Pn = len(prof)
+        for (u, r) in prof: verts += ring(u, r)
+        for i in range(Pn):
+            i2 = (i + 1) % Pn
+            for j in range(A if closed else A - 1):
+                j2 = (j + 1) % A
+                faces.append((i * A + j, i * A + j2, i2 * A + j2, i2 * A + j))
+        if not closed:   # close the two long side edges of an arc
+            for side in (0, A - 1):
+                c = [i * A + side for i in range(Pn)]
+                cen = np.mean([verts[k] for k in c], axis=0); verts.append(tuple(cen)); ci = len(verts) - 1
+                for i in range(Pn):
+                    a, b = c[i], c[(i + 1) % Pn]
+                    faces.append((ci, b, a) if side == 0 else (ci, a, b))
+        ob = build(name, np.array(verts), faces, [0] * len(faces), [M[mat] if isinstance(mat, str) else mat])
+        return ob
+
+    ro = lambda u: rof(u)
+    parts = {}
+    # 01 SNAP SHELL: two half shells (split on the side plane, 0.8 mm gap), 2 mm wall, four moulded snap posts
+    r_sh_o = lambda u: ro(u) - KN - MS; r_sh_i = lambda u: ro(u) - KN - MS - SH
+    g = 0.0008
+    sh = []
+    for k, (a0, a1) in enumerate(((0 + g / 0.04, math.pi - g / 0.04), (math.pi + g / 0.04, 2 * math.pi - g / 0.04))):
+        sh.append(shellpart('shell%d' % k, r_sh_i, r_sh_o, 'shell', a0, a1, 0.02, 0.98, nu=70, na=80))
+    for u in (0.08, 0.92):
+        for a in (0.5 * math.pi + 0.0, 1.5 * math.pi):
+            r = r_sh_o(u)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0042, segments=32, ring_count=16, location=(u * FL, r * math.cos(a), r * math.sin(a)))
+            s = bpy.context.object; s.scale = (1, 1, 0.75) if False else (1, 1, 1); s.data.materials.append(M['champ']); bpy.ops.object.shade_smooth(); sh.append(s)
+    parts['shell'] = sh
+    # 02 SPACER MESH: one die-cut sheet rolled to a tube, 6 mm
+    parts['mesh'] = [shellpart('mesh', lambda u: ro(u) - KN - MS, lambda u: ro(u) - KN, 'vent', 0.0, 2 * math.pi, 0.04, 0.96, nu=70, na=128)]
+    # 03 KNIT SLEEVE: oatmeal jersey tube, 2 mm, bound at both ends in champagne, a window on the inner face for the grip
+    GA0, GA1 = math.radians(200), math.radians(340)          # the grip arc: under and inside of the forearm
+    GU0, GU1 = 0.16, 0.86
+    kn = shellpart('knit', lambda u: ro(u) - KN, ro, 'oat', 0.0, 2 * math.pi, 0.0, 1.0, nu=110, na=160)
+    parts['knit'] = [kn]
+    for u in (0.0, 1.0):
+        parts['knit'].append(torus('bind%d' % int(u), (u * FL + (0.002 if u == 0 else -0.002), 0, 0), (1, 0, 0), ro(u) - 0.001, 0.0028, 'champ', n=128, m=16))
+    # 04 GRIP PATCH: seed knit + silicone dots, the inner arc, 1.5 mm, joined to the sleeve with a flat seam
+    parts['grip'] = [shellpart('grip', lambda u: ro(u) - 0.0002, lambda u: ro(u) + 0.0013, 'grip', GA0, GA1, GU0, GU1, nu=80, na=70)]
+
+    # surface patterns in sleeve coordinates (along the axis, around the arc): 3D object-space patterns cut by a
+    # tube draw contour rings (wood grain) and patchy dot rows, which read as moire at page size
+    AXZ0 = rof(0) + 0.0016
+    def cylco(nt):
+        tc_ = nt.nodes.new('ShaderNodeTexCoord'); sp_ = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc_.outputs['Object'], sp_.inputs[0])
+        dz = nt.nodes.new('ShaderNodeMath'); dz.operation = 'SUBTRACT'; dz.inputs[1].default_value = AXZ0; nt.links.new(sp_.outputs['Z'], dz.inputs[0])
+        at = nt.nodes.new('ShaderNodeMath'); at.operation = 'ARCTAN2'; nt.links.new(dz.outputs[0], at.inputs[0]); nt.links.new(sp_.outputs['Y'], at.inputs[1])
+        ml = nt.nodes.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = 0.043; nt.links.new(at.outputs[0], ml.inputs[0])
+        cb = nt.nodes.new('ShaderNodeCombineXYZ'); nt.links.new(sp_.outputs['X'], cb.inputs[0]); nt.links.new(ml.outputs[0], cb.inputs[1]); return cb.outputs[0]
+    for mat_ in (M['oat'], M['vent'], M['grip']):
+        nt = mat_.node_tree; cv = cylco(nt)
+        for lk in list(nt.links):
+            if lk.from_node.type in ('MAPPING', 'TEX_COORD') and lk.to_node.type in ('TEX_NOISE', 'TEX_WAVE', 'TEX_VORONOI') and lk.from_socket != cv:
+                to = lk.to_socket; nt.links.remove(lk); nt.links.new(cv, to)
+        for nd in nt.nodes:
+            if nd.type == 'TEX_WAVE' and nd.bands_direction == 'Z': nd.bands_direction = 'Y'
+    # lay out: one axis (X), the four parts pulled off along it in the order they come apart, coaxial with the
+    # forearm; the axis sits at the sleeve's own height so the outer parts touch the floor and the inner ones hover
+    # a few mm, then the whole line is turned on the floor so it recedes from the camera.
+    order = [('shell', 'SNAP SHELL'), ('mesh', 'SPACER MESH'), ('knit', 'KNIT SLEEVE'), ('grip', 'GRIP PATCH')]
+    D = float(os.environ.get('STEP', '1.12')) * FL
+    from mathutils import Matrix
+    rotx = math.radians(float(os.environ.get('ROTX', '-110')))
+    AXZ = rof(0) + 0.0016
+    labels = []
+    for i, (key, nm) in enumerate(order):
+        for ob in parts[key]:
+            ob.data.transform(Matrix.Translation(Vector(ob.location)) @ Matrix.Rotation(rotx, 4, 'X')); ob.location = (0, 0, 0)
+            ob.data.transform(Matrix.Translation((i * D - 1.5 * D - FL / 2, 0, AXZ)))
+        labels.append((key, nm))
+    piv = bpy.data.objects.new('line', None); bpy.context.collection.objects.link(piv)
+    for ob in [o for k in parts for o in parts[k]]: ob.parent = piv
+    piv.rotation_euler[2] = math.radians(float(os.environ.get('ROTZ', '-18')))
+    # floor + sweep: dark graded sweep, matte (no specular), so contact shadows read
+    sw = cyc('#2B2926'); sw.scale = (0.25, 0.25, 0.25)
+    swb = sw.data.materials[0].node_tree.nodes['Principled BSDF']; swb.inputs['Specular IOR Level'].default_value = 0.0; swb.inputs['Roughness'].default_value = 1.0
+    world('#1A1918', float(os.environ.get('AMB', '0.06')))
+    KEY = float(os.environ.get('KEY', '0.35'))
+    rc = bpy.data.collections.new('sleeve'); sc.collection.children.link(rc)
+    for ob in [o for k in parts for o in parts[k]]:
+        for c in ob.users_collection: c.objects.unlink(ob)
+        rc.objects.link(ob)
+    area('key', tuple(float(v) for v in os.environ.get('KEYP', '-0.85,-0.3,0.5').split(',')), (0, 0, 0.03), 0.6, 110 * KEY, '#FFF1E0')
+    area('fill', (0.7, -0.6, 0.25), (0, 0, 0.03), 0.8, 7 * KEY, '#EEF2FF')
+    r1 = area('rim', (0.25, 0.55, 0.32), (0, 0, 0.04), 0.12, 70 * KEY, '#FFE3C6', sy=1.2); r1.light_linking.receiver_collection = rc
+    area('wall', (0, 0.25, 0.6), (0, 0.45, 0.05), 0.5, 10 * KEY, '#FFD9BF')
+    CAMP = tuple(float(v) for v in os.environ.get('CAM', '0.05,-0.62,0.34').split(','))
+    LOOK = tuple(float(v) for v in os.environ.get('LOOK', '0,0,0.035').split(','))
+    c = cam(CAMP, LOOK, float(os.environ.get('LENS', '50')))
+    sc.view_settings.exposure = float(os.environ.get('EXPO', '0.0'))
+    bpy.context.view_layer.update()
+    labs = []
+    for i, (key, nm) in enumerate(labels):
+        obs = parts[key]; ws = [ob.matrix_world @ v.co for ob in obs for v in ob.data.vertices]
+        cx = sum(w.x for w in ws) / len(ws); cy = sum(w.y for w in ws) / len(ws); zt = max(w.z for w in ws)
+        p = world_to_camera_view(sc, c, Vector((cx, cy, zt + 0.004)))
+        labs.append(dict(i=i + 1, key=key, x=round(p.x * 100, 2), y=round((1 - p.y) * 100, 2)))
+    json.dump(dict(labels=labs, info=info), open(OUT + '.json', 'w')); print('LABELS', labs)
 
 if SHOT == 'hero':
     pass
