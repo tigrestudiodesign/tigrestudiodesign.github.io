@@ -787,7 +787,8 @@ def launch_stage(dock=True):
     if dock:
         for (x0) in DOCKS:
             bpy.ops.mesh.primitive_cylinder_add(radius=0.42, depth=0.03, vertices=160, location=(x0, -0.04, 0.015)); dk = bpy.context.object
-            dk.data.materials.append(plain('dock glass', '#0A0A0B', 0.06, coat=1.0)); bv = dk.modifiers.new('b', 'BEVEL'); bv.width = 0.008; bv.segments = 5; bpy.ops.object.shade_smooth()
+            dk.data.materials.append(plain('dock glass', '#0A0A0B', 0.06, coat=1.0) if os.environ.get('DOCK') != 'satin' else plain('dock satin', '#151517', 0.45, coat=0.3));   # Dec 29 2026: DOCK=satin, a satin smoked top so the soles cast a readable contact shadow
+            bv = dk.modifiers.new('b', 'BEVEL'); bv.width = 0.008; bv.segments = 5; bpy.ops.object.shade_smooth()
             rm = bpy.data.materials.get('dock light') or plain('dock light', '#F2C79A', 0.3)
             rb = rm.node_tree.nodes['Principled BSDF']; rb.inputs['Emission Color'].default_value = hexc('#F2C79A'); rb.inputs['Emission Strength'].default_value = 7
             bpy.ops.mesh.primitive_torus_add(major_radius=0.40, minor_radius=0.0035, location=(x0, -0.04, 0.031), major_segments=160, minor_segments=12)
