@@ -357,6 +357,14 @@ footer a{text-decoration:underline;text-underline-offset:.2em}
 #cmf .xs li>i{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:#FF5A1F;color:#0B0B0C;font:700 13px/30px var(--mono);font-style:normal;text-align:center}
 #cmf .xs b{font:700 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 #cmf .xs span{font-size:15px;line-height:1.45}
+#cmf .xev{border-top:1px solid var(--line);background:var(--ground)}
+#cmf .xev>summary{cursor:pointer;list-style:none;display:flex;gap:10px;justify-content:space-between;padding:10px 12px;font:700 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+#cmf .xev>summary::-webkit-details-marker{display:none}
+#cmf .xev>summary em{font-style:normal;font-weight:500;color:var(--muted);margin-left:auto}
+#cmf .xev>summary::after{content:"+";color:var(--hot-ink)}#cmf .xev[open]>summary::after{content:"–"}
+#cmf .xev p{font:500 12px/1.5 var(--mono);color:var(--muted);margin:0;padding:10px 12px}
+#cmf .xp .xl em{font-style:normal;font:500 12px var(--mono);color:var(--hot-ink)}
+#cmf .xs em.xpr{font-style:normal;font:500 11px var(--mono);color:var(--hot-ink)}
 #cmf .xs li.xo>i{background:transparent;border:1px dashed var(--muted);color:var(--muted);line-height:28px}
 #cmf .xm{grid-column:1/-1;border:1px solid var(--line);background:var(--ground)}
 #cmf .xm>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font:700 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
@@ -378,14 +386,15 @@ footer a{text-decoration:underline;text-underline-offset:.2em}
 </style>
 <p class="xk">Product development · ball 08, lookout deck</p>
 <h3 id="h-xp">HOW ONE BALL GOES TOGETHER</h3>
-<p class="xl">Three parts on one vertical axis: the canopy lifts off the top ring, the deck drops out of the middle ring, the steel frame stays between them. <b>Same frame lines and hole recipe as the 3D model above, exploded and rendered in Cycles.</b> Nothing here has been built.</p>
+<p class="xl">Four parts on one vertical axis: the canopy lifts highest, the deck below it, the welded frame on its foot flanges, and the four anchor plates on the ground. <b>Same frame lines and hole recipe as the 3D model above, with the hubs, hems, eyelets and base plates from the park render, exploded and rendered in Cycles.</b> As in the park render, holes that would cut into the 105 mm hem band are left out, so the canopy keeps 6 of its 11 holes and the deck drops a few at its rim. The stack is a diagram: the 4 m deck cannot drop in from above, so it would go in folded and be laced on from inside the frame <em>(proposed)</em>. Hubs, hems and anchors are proposed; nothing here has been built.</p>
 <div class="xg">
-<figure class="xf" data-td-off><div class="xi"><img src="img/exploded_08.webp" width="1500" height="1600" loading="lazy" alt="Exploded view of Space Ball 08 on a grey studio sweep: the salmon-orange perforated canopy floats above the off-white steel frame, the octagonal perforated deck floats below it casting a dotted hole shadow on the floor, thin orange dashed guide lines join each panel to the frame nodes it is laced to"><span class="xn" style="left:66.9%;top:23.0%">1</span><span class="xn" style="left:71.3%;top:49.5%">2</span><span class="xn" style="left:35.6%;top:81.2%">3</span></div><figcaption>Ball 08 · 4 m across · canopy, 40 tubes and 17 welded nodes, deck · dashed lines = where each panel laces on · Cycles, studio light</figcaption></figure>
+<figure class="xf" data-td-off><div class="xi"><img src="img/exploded_08b.webp" width="1500" height="1600" loading="lazy" alt="Exploded view of Space Ball 08 on a grey studio sweep: at the top the salmon-orange perforated square canopy, below it the octagonal perforated deck, both with a hemmed edge and a row of metal eyelets; under them the off-white steel frame with a round cast hub at every node and four short foot posts on round flanges; on the floor four galvanised anchor plates with four bolts each; thin orange dashed guides join each panel corner to its frame node and each foot to its plate"><span class="xn" style="left:65.8%;top:17.2%">1</span><span class="xn" style="left:73.2%;top:61.2%">2</span><span class="xn" style="left:37.6%;top:39.0%">3</span><span class="xn" style="left:30.2%;top:78.1%">4</span></div><figcaption>Ball 08 · 4 m across · canopy, deck, 40 tubes on 17 cast hubs, 4 anchor plates · dashed lines = where each panel laces on and each foot bolts down · Cycles, studio light</figcaption>
+<details class="xev"><summary>Earlier version · Dec 24 <em>bare frame, no hardware</em></summary><img src="img/exploded_08.webp" width="1500" height="1600" loading="lazy" alt="Earlier exploded view of Space Ball 08: the canopy floats above the bare off-white frame, the octagonal deck sits on the floor below it, dashed guide lines join the panels to the frame"><p>The first exploded view: same frame lines and hole recipe with no hem band (so all 11 canopy holes show), bare tube ends, no hubs and no anchors, with the frame floating above the deck.</p></details></figure>
 <ol class="xs" aria-label="Parts in the exploded view">
 <li><i>1</i><b>Canopy · textile</b><span>2 × 2 m square on the top ring, holes from the gradient recipe, laced to four tubes.</span></li>
-<li><i>2</i><b>Frame · steel</b><span>40 tubes, 17 welded nodes. The one part all ten balls share.</span></li>
+<li><i>2</i><b>Frame · steel</b><span>40 tubes, 17 welded nodes, each closed by a round cast hub with a weld ring <em class="xpr">proposed</em>. The one part all ten balls share.</span></li>
 <li><i>3</i><b>Deck · textile</b><span>Octagon 4 m across on the middle ring, laced to the eight middle-ring tubes. It carries the kids.</span></li>
-<li class="xo"><i>4</i><b>Anchors · proposed</b><span>Four base nodes bolted to round plates. Not in the Grasshopper model; drawn in the park render above.</span></li>
+<li><i>4</i><b>Anchors · proposed</b><span>Four galvanised plates with four bolts each, set in the footings; each foot flange drops onto one. Not in the Grasshopper model.</span></li>
 </ol>
 <details class="xm"><summary>Make plan, per part <em>TARGETS · NOT TESTED</em></summary>
 <div class="xt">
