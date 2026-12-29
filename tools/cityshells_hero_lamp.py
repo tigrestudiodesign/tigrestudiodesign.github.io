@@ -15,6 +15,7 @@ usage: python3.11 tools/cityshells_hero_lamp.py <out.png> [slug W H spp]
 """
 import sys, json, math, os
 TABLE = os.environ.get('TABLE') == '1'
+ENDS = os.environ.get('ENDS') == '1'   # b181: ribs stop ~12 mm inside the shade edge with a rounded fade-out nose; shade edge rounded
 import numpy as np
 from scipy.interpolate import RBFInterpolator
 import bpy
@@ -126,8 +127,11 @@ LO, HI_X, HI_Y = 0.0, 998.0, 1000.0
 
 HUB = 70.0   # roof cm: ribs end inside the aluminium hub collar around the LED
 
+INSET = 30.0 if ENDS else 0.0   # roof cm (30 cm = 12 mm on the lamp): how far inside the shade edge a rib must stop
+
+
 def clip_runs(P):
-    inside = (P[:, 0] > LO) & (P[:, 0] < HI_X) & (P[:, 1] > LO) & (P[:, 1] < HI_Y)
+    inside = (P[:, 0] > LO + INSET) & (P[:, 0] < HI_X - INSET) & (P[:, 1] > LO + INSET) & (P[:, 1] < HI_Y - INSET)
     inside &= np.hypot(P[:, 0] - 500, P[:, 1] - 500) > HUB
     runs, cur = [], []
     for k, ok in enumerate(inside):
@@ -163,9 +167,23 @@ def sweep(P2):
     edge = np.minimum.reduce([P2[:, 0] - LO, HI_X - P2[:, 0], P2[:, 1] - LO, HI_Y - P2[:, 1]])
     u = np.clip(edge / 60.0, 0.0, 1.0)
     depth = 0.17 + 0.83 * (u * u * (3 - 2 * u))
+    wid = np.ones(n)
+    if ENDS:
+        # a rib that stops short of the edge fades out over its last 22 mm (55 roof cm): depth to 0 on a quarter-circle
+        # nose, width to 55 %, so it dies into the underside of the shade instead of ending as a square stub
+        L = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P2, axis=0), axis=1))])
+        for k_end, dist in ((0, L), (n - 1, L[-1] - L)):
+            ex, ey = P2[k_end]
+            e_end = min(ex - LO, HI_X - ex, ey - LO, HI_Y - ey)
+            if e_end < INSET + 6.0:
+                f = np.clip(dist / 55.0, 0.0, 1.0)
+                nose = np.sqrt(np.clip(1 - (1 - f) ** 2, 0, 1))
+                depth = np.minimum(depth, np.maximum(nose, 0.0) * 1.0)
+                wid = np.minimum(wid, 0.55 + 0.45 * nose)
+        depth = np.maximum(depth, 0.0)
     for k in range(n):
         dn = -EMBED + (PROF[:, 1:2] + EMBED) * depth[k]
-        ring = P[k] + PROF[:, 0:1] * B[k] - dn * U[k]
+        ring = P[k] + PROF[:, 0:1] * wid[k] * B[k] - dn * U[k]
         rings.append(ring)
     # flush ends: slide the end rings along the tangent onto the shade edge plane
     for k, sgn in ((0, -1), (n - 1, 1)):
@@ -174,6 +192,8 @@ def sweep(P2):
         x, y = P2[k]
         cand = [(x - LO, 0, (LO - 500) * S), (HI_X - x, 0, (HI_X - 500) * S), (y - LO, 1, (LO - 500) * S), (HI_Y - y, 1, (HI_Y - 500) * S)]
         dist, ax, val = min(cand)
+        if ENDS:
+            continue
         if dist < 6.0 and abs(t[ax]) > 0.15:
             s = (val - ring[:, ax]) / t[ax]
             rings[k] = ring + s[:, None] * t
@@ -304,6 +324,32 @@ def mesh(name, verts, faces, mat, smooth=True):
 root = bpy.data.objects.new('lamp', None); bpy.context.collection.objects.link(root)
 shade = mesh('shade', shade_v, shade_f, M_SHADE)
 so = shade.modifiers.new('wall', 'SOLIDIFY'); so.thickness = SHADE_T; so.offset = 1.0; so.use_even_offset = True
+if ENDS:   # rolled edge: a 5 mm round bead swept round the shade outline, centred on the 2 mm wall (a rolled hem)
+    BR = float(os.environ.get('BEAD_R', 0.0025)); NB = 24
+    side = np.linspace(0, 1, 400, endpoint=False)
+    loop = np.concatenate([np.column_stack([gx[0] + (gx[-1] - gx[0]) * side, np.full_like(side, gy[0])]),
+                           np.column_stack([np.full_like(side, gx[-1]), gy[0] + (gy[-1] - gy[0]) * side]),
+                           np.column_stack([gx[-1] - (gx[-1] - gx[0]) * side, np.full_like(side, gy[-1])]),
+                           np.column_stack([np.full_like(side, gx[0]), gy[-1] - (gy[-1] - gy[0]) * side])])
+    Pb = to_lamp(np.column_stack([loop, zsm(loop[:, 0], loop[:, 1])]))
+    Nb = surf_normal(loop[:, 0], loop[:, 1])
+    C = Pb + Nb * (SHADE_T * 0.5)
+    n = len(C); bv, bf = [], []
+    for k in range(n):
+        tin = C[k] - C[k - 1]; tout = C[(k + 1) % n] - C[k]
+        tin /= np.linalg.norm(tin); tout /= np.linalg.norm(tout)
+        T = tin + tout; T /= np.linalg.norm(T)
+        miter = 1.0 / max(0.5, float(np.dot(T, tout)))
+        Bv = np.cross(T, Nb[k]); Bv /= np.linalg.norm(Bv); Uv = np.cross(Bv, T)
+        for j in range(NB):
+            a = 2 * math.pi * j / NB
+            bv.append(tuple(C[k] + BR * (math.cos(a) * Bv * miter + math.sin(a) * Uv)))
+    for k in range(n):
+        for j in range(NB):
+            a0, a1 = k * NB + j, k * NB + (j + 1) % NB
+            b0, b1 = ((k + 1) % n) * NB + j, ((k + 1) % n) * NB + (j + 1) % NB
+            bf.append((a0, a1, b1, b0))
+    bead = mesh('bead', bv, bf, M_SHADE)
 ribs = mesh('ribs', rib_v, rib_f, M_RIB)
 ribs.data.set_sharp_from_angle(angle=math.radians(50))
 hub = mesh('hub', hub_v, hub_f, M_ALU)
@@ -325,7 +371,7 @@ def cyl(name, r, h, mat, loc, verts=64, bevel=0.0):
 cap = cyl('cap', 0.017, 0.026, M_ALU, (0, 0, crown + SHADE_T + 0.013), bevel=0.0015)
 collar = cyl('collar', 0.024, 0.004, M_ALU, (0, 0, crown + SHADE_T + 0.002), bevel=0.001)
 led = cyl('led', 0.024, 0.003, M_LED, (0, 0, crown - 0.0025))
-for o in (shade, ribs, hub, cap, collar, led):
+for o in (shade, ribs, hub, cap, collar, led) + ((bead,) if ENDS else ()):
     o.parent = root
 
 LAMP_Z = 1.32 if TABLE else 1.78
@@ -371,7 +417,7 @@ fo.location = (0.6, -1.6, 0.9); aim(fo, tgt)
 for li in (ko, ro):
     try:
         coll = bpy.data.collections.new('lamp_parts_' + li.name)
-        for o in (shade, ribs, hub, cap, collar, cord, canopy):
+        for o in (shade, ribs, hub, cap, collar, cord, canopy) + ((bead,) if ENDS else ()):
             coll.objects.link(o)
         li.light_linking.receiver_collection = coll
     except Exception as ex:
