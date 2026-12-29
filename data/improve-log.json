@@ -4301,5 +4301,17 @@
 {"date": "2026-12-29", "project": "SOFT SYSTEMS EVO", "change": "New FIG F.3, HOW IT FIXES TO THE DOOR, in THE LATTICE UP CLOSE: a proposed fixing modelled round the E9 print file (printed TPU flange, a PC/ABS bezel that clamps it, eight snap legs through the door-card substrate), shown as a Cycles section through a snap leg with call-outs and a Cycles view of the corner in its bezel. Labelled proposed, not printed or tested; the make plan's fixing row now points to it.", "files": ["soft-systems/evo/index.html", "soft-systems/evo/img/form_fixing.webp", "soft-systems/evo/img/form_bezel.webp", "tools/softevo_fixing_render.py"]},
 {"date": "2026-12-29", "project": "node-kit", "change": "NODE KIT: the live 3D bike's STUDIO light is now a product-shot set-up: a studio softbox environment that turns with the camera, a side key with a soft floor shadow, weak fill and a rim from behind, so the gloss tubes carry a line highlight. Each part now has the finish of the page's CMF table (85 GU clear on frame and lugs, matte tyres, saddle, grips and clip shoes, bead-blasted rails). Golden hour and Night ride unchanged.", "files": ["node-kit/nodekit.js"]},
 {"date": "2026-12-29", "project": "SOFT SYSTEMS EVO", "change": "FIG F.3 (how the armrest fixes to the door, proposed): the bezel now has a stepped crown with a 1 mm reveal groove and a finger-relief service notch cut through its outer shoulder into the door; the section and corner view are re-rendered in Cycles and a close-up of the snap leg hooked under the substrate sits beside the section. The first-version renders moved into a labelled fold-out.", "files": ["soft-systems/evo/index.html", "soft-systems/evo/img/form_fixing2.webp", "soft-systems/evo/img/form_barb.webp", "soft-systems/evo/img/form_bezel2.webp", "tools/softevo_fixing_render.py", "tools/softevo_form_callouts.py"]},
-{"date": "2026-12-29", "project": "node-kit", "change": "NODE KIT: the live 3D bike's STUDIO preset gets a graded warm-grey backdrop in light mode and a stronger side key with less ambient fill, so the default Bone frame shows a lit top and a shaded underside instead of blending into the stage. Golden hour and Night ride unchanged.", "files": ["node-kit/index.html", "node-kit/nodekit.js"]}
+{"date": "2026-12-29", "project": "node-kit", "change": "NODE KIT: the live 3D bike's STUDIO preset gets a graded warm-grey backdrop in light mode and a stronger side key with less ambient fill, so the default Bone frame shows a lit top and a shaded underside instead of blending into the stage. Golden hour and Night ride unchanged.", "files": ["node-kit/index.html", "node-kit/nodekit.js"]},
+ {
+  "date": "2026-12-29",
+  "project": "cabina-01",
+  "change": "CABINA 01: the accelerator and brake are now mounted in all three hero colourways. Re-rendered in Blender Cycles from the same v3_C model, camera and light: the brake hangs on an arm from a pedal box bolted to the toe board under the dash, and the accelerator is floor-hinged on a hinge barrel in a housing on the floor. The pads have not moved. The Dec 26 heroes moved to a labelled fold-out. Nothing removed.",
+  "files": [
+   "cabina-01/index.html",
+   "cabina-01/img/r13_signal.webp",
+   "cabina-01/img/r13_glacier.webp",
+   "cabina-01/img/r13_oxide.webp",
+   "tools/cabina_v3_pedals.py"
+  ]
+ }
 ]
