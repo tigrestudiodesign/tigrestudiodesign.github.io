@@ -4313,5 +4313,6 @@
    "cabina-01/img/r13_oxide.webp",
    "tools/cabina_v3_pedals.py"
   ]
- }
+ },
+{"date": "2026-12-29", "project": "rt-03", "change": "RT-03: new first-screen hero from the CAD model with the same light and camera: knob labels and ticks engraved 1.2 mm and paint-filled graphite, key icons shown as their second moulded shot, and four graphite caps over the key-tray screws. The previous hero joins the labelled EARLIER HEROES fold-out.", "files": ["rt-03/index.html", "rt-03/img/hero3.webp", "tools/rt03_render.py"]}
 ]

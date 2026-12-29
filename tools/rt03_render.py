@@ -1,5 +1,5 @@
 """TIGRE RT-03 · renders from the CAD solids (Dec 2026). Tigre Studio. Same studio as rt01_render.py, plus posed joints (rig in model.json).
-usage: python3.11 tools/rt03_render.py <hero|hero2|macro|night|under|back|exploded|trio|plates> <out.png> [W H spp]"""
+usage: [REV3=1] python3.11 tools/rt03_render.py <hero|hero2|hero3|macro|night|under|back|exploded|trio|plates> <out.png> [W H spp]"""
 import sys, os, json, gzip, math
 import bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
@@ -34,7 +34,25 @@ def mesh(name, src, file):
     if file not in BUF: BUF[file] = gzip.open(f'{D}/{file}').read()
     e = src[name]; raw = BUF[file]; v = np.frombuffer(raw, '<u2', e['v'][1]*4, e['v'][0]).reshape(-1, 4)[:, :3]/65535*np.array(e['s'])+np.array(e['lo'])
     f = np.frombuffer(raw, '<u2' if e['i'][2] == 2 else '<u4', e['i'][1], e['i'][0]).reshape(-1, 3)
+    LEG[name] = None
+    if REV3 and (name == 'body' or name.startswith('key_')) and name != 'key_tray':   # Dec 29 rev 3: legends deeper (body) and marked for a second colour
+        v = v.copy(); N = np.array([0, -0.61566, 0.78801]) if name == 'body' else np.array([0., 0., 1.])
+        top, flo = (34.895, 34.295) if name == 'body' else (13.6, 13.0); d = v @ N; tv = v[f]; td = d[f]
+        sel = (td.min(1) > flo-.03) & (td.max(1) < top+.012) & (np.abs(td-flo) < .015).any(1)
+        if name != 'body': sel &= (np.abs(tv[:, :, 0]).max(1) < 7.2) & (np.abs(tv[:, :, 1]).max(1) < 7.2)
+        if name == 'body':
+            mv = np.unique(f[sel]); mv = mv[np.abs(d[mv]-flo) < .015]; v[mv] -= N*.6   # 0.6 -> 1.2 mm deep
+        LEG[name] = sel
+        if name == 'body':   # planar deck and legend floors shaded flat: no interpolation hairlines across the long deck triangles
+            tv = v[f]; nn = np.cross(tv[:, 1]-tv[:, 0], tv[:, 2]-tv[:, 0]); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12); FLAT[name] = (nn @ N) > .999
     me = bpy.data.meshes.new(name); me.from_pydata((v*S).tolist(), [], f.tolist()); me.update(); BUF[name] = me; return me
+LEG = {}; FLAT = {}; REV3 = os.environ.get('REV3') == '1'
+def caps(Mt):   # rev 3: low graphite cover caps over the four tray screws (7 mm, 0.6 mm proud, 0.25 mm edge round)
+    cm = mat('cap', '#2E3034', .5, grain=.04)
+    for o in [o for o in parts if o.name.startswith('tray_screws')]:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=3.5*S, depth=.6*S, location=(0, 0, 0)); c = bpy.context.object
+        bv = c.modifiers.new('b', 'BEVEL'); bv.width = .25*S; bv.segments = 4; bv.limit_method = 'ANGLE'
+        c.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, .3*S)); c.data.materials.append(cm); smooth(c); parts.append(c)
 parts = []
 def smooth(o):
     bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(30)); o.select_set(False)
@@ -56,6 +74,12 @@ def product(cw='paper', at=(0, 0, 0), yaw=0, ex=0, only=None, pose=None, eyes=1,
         t = m.translation.copy(); m.translation = t+Vector(b['o'])+Vector(EX.get(b['b'], [0, 0, 0]))*ex
         if b['b'] in LINK: m = G[LINK[b['b']]] @ m
         m.translation = m.translation*S; o.matrix_world = R @ m; o.data.materials.clear(); o.data.materials.append(Mt(b['m'])); smooth(o); parts.append(o)
+        if LEG.get(b['m']) is not None:
+            ink = mat('legend'+cw+b['m'], '#F2EEE6' if cw != 'paper' else ('#2A2C31' if b['m'] == 'key_off' else '#3A3D42'), .55, grain=.03); o.data.materials.append(ink)
+            o.data.polygons.foreach_set('material_index', LEG[b['m']].astype(np.int32))
+        if FLAT.get(b['m']) is not None:
+            us = np.zeros(len(o.data.polygons), dtype=bool); o.data.polygons.foreach_get('use_smooth', us); o.data.polygons.foreach_set('use_smooth', us & ~FLAT[b['m']])
+    if REV3: caps(Mt)
 def cove(col, y0, z0=0, r=4, w=60):
     prof = [(-60, 0)]+[(y0+r*math.sin(a), r-r*math.cos(a)) for a in [i*math.pi/80 for i in range(41)]]+[(y0+r, 60)]
     bm = bmesh.new(); A = [bm.verts.new((-w, y, z+z0)) for y, z in prof]; B = [bm.verts.new((w, y, z+z0)) for y, z in prof]
@@ -76,7 +100,7 @@ FOOT = 0; EXPO = 0
 def studio(k=1, key=420, fill=70, rim=180, side=1, look=(0, 0, .8)):
     soft((-4.6*k*side, -4.2*k, 6.2*k), look, 4*k, 3*k, key*k*k, '#FFF6EA'); soft((6*k*side, -3.5*k, 2.4*k), look, 4*k, 4*k, fill*k*k, '#EAF1FF'); soft((1*k*side, 5*k, 5.5*k), look, 5*k, 1.4*k, rim*k*k)
 P = dict(ring=22)
-if SHOT == 'hero2':   # Dec 27 relight: same pose and camera as 'hero'; darker cove, stronger key from the left, weak fill, rim, low world
+if SHOT in ('hero2', 'hero3'):   # hero3 = hero2 with REV3 legends and tray caps. Dec 27 relight: same pose and camera as 'hero'; darker cove, stronger key from the left, weak fill, rim, low world
     E = lambda k, v: float(os.environ.get(k, v))
     product(yaw=math.radians(-20), pose=P, look=-1); cove(os.environ.get('COVE', '#9E978A'), 4); world(os.environ.get('WORLD', '#BDB7AB'), E('AMB', .18))
     L = (0, 0, .5)   # key: smaller box low on the left so it rakes across the front and top; fill cut back; rim from behind
