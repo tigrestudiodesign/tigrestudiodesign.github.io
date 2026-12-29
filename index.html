@@ -870,6 +870,13 @@ const P=[
   idea:'Write the upper as seven modules in millimetres. The size changes the number of passes, never the spacing, and only numbers that close as a single line are allowed.',
   out:'Fourteen sizes with the main gap held at 6 mm, a robot path checked for tool clearance, a parts list by size and a four-page factory manual. A digital concept: not made or worn yet.',
   pair:[['hilo/img/robot.webp','The robot lays the strike zone'],['hilo/img/sizes.webp','US 6, 8, 10 and 13 from one recipe']]},
+ {slug:'paramo',nw:1,t:'PÁRAMO',d:'Speculative design · Houdini · World building',y:'2026',img:'img/sel__paramo.webp',alt:'An invented Bogotá at night, with lit towers around a giant glass drop held by a blue flower',link:'paramo/',
+  sub:'One drop of water, from a leaf in the Colombian highlands to Bogotá. The route is real. The architecture isn\u2019t.',
+  role:'Concept, story and art direction',tools:'Houdini with Claude · Karma · JavaScript',
+  brief:'Most of Bogotá\u2019s water comes from a cold, foggy highland that few people ever see. Make it visible, and ask what a city could learn from it.',
+  idea:'Follow one drop through six worlds. Each one shows something real, then adds one thing that doesn\u2019t exist yet. The orange light is always the water moving.',
+  out:'Six worlds, a kit of eight set pieces, step-by-step build boards and the Houdini definition of each one. My first Houdini explorations.',
+  pair:[['paramo/img/throat.webp','A tunnel that is alive'],['paramo/img/reservoir.webp','A flower that drinks from the lake']]},
  {slug:'trama',nw:1,t:'TRAMA',d:'Industrial design · Textile · Bike',y:'2026',img:'img/sel__trama.webp',alt:'A bike saddle woven in orange, blue and yellow threads, with no foam, on a black post',link:'trama/',
   sub:'A mountain e-bike whose saddle has no foam: one woven cover does the work. The third chapter after Node Lab and Node Kit.',
   role:'Concept, textile and product design, art direction',tools:'CAD as code with Claude · Substance 3D Stager · Blender · JavaScript',
@@ -1166,8 +1173,8 @@ if(hasGSAP){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);if(lenis)lenis.on(
 else{let t0=performance.now();const loop=n=>{tick(n/1000,n-t0);t0=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 if(RM)field.frame(0);
 
-const TOP=['irbis','mosh','hilo','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-evo','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
-{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','mosh','hilo','jv-pattern-study','basecamp','trama','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems','soft-evo'].includes(p.slug)?1:0})}
+const TOP=['irbis','paramo','mosh','hilo','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-evo','soft-systems','brosrob','lattice-textiles','texture-lab','cabina-01','node-lab','pinta-01','jk-harrington','ohm-01','city-shells'];/* selected work, in order; the rest is the archive */
+{const k=p=>{const i=TOP.indexOf(p.slug);return i<0?99:i};P.sort((a,b)=>k(a)-k(b));P.forEach(p=>{p.nw=['irbis','paramo','mosh','hilo','jv-pattern-study','basecamp','trama','tg-01','rt-01','rt-02','rt-03','enchufa','attractor-systems','soft-evo'].includes(p.slug)?1:0})}
 /* ---------------- work index + preview ---------------- */
 const idx=D.getElementById('idx');
 const ARCV=W.__ARCV;
@@ -1301,10 +1308,10 @@ D.addEventListener('visibilitychange',()=>{if(!hasGSAP)return;D.hidden?gsap.tick
 <script>
 (()=>{const cv=document.getElementById('defnCv');if(!cv)return;const AV=window.__ARCV||[];const P=(window.__TP||[]).filter(p=>!AV.includes(p.slug));const ctx=cv.getContext('2d');const R=document.documentElement;const sec=document.querySelector('.defn');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
+const CANON=[['Rhino 9',/^rhino( 9)?$/i],['Grasshopper',/grasshopper/i],['Karamba3D',/karamba/i],['Houdini',/houdini/i],['Kangaroo',/kangaroo/i],['Galapagos',/galapagos/i],['Blender',/blender/i],['Python',/python/i],['C#',/^c#$/i],['three.js',/three\.js/i],['Vizcom',/vizcom/i],['Midjourney',/midjourney/i],['KeyShot',/keyshot/i],['JavaScript',/javascript/i],['Claude',/claude/i],['Web Audio',/web audio/i]];
 const PAL=['#FF3D00','#2D7BEF','#FCA000','#81176C','#E92100','#58BFE6','#0138F8','#EE4100','#A30F47','#1C2FDA','#226BF1','#4DAEE8','#FF8A00','#7BD34A','#F5D000'];
 const toolsOf=p=>{const out=new Set();(p.tools||'').split('·').map(x=>x.trim()).forEach(t=>{for(const [n,re] of CANON)if(re.test(t))out.add(n)});return [...out]};
-const TOPN=['irbis','hilo','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','texture-lab','cabina-01'];/* phones: the selected work only, so every name can be read */
+const TOPN=['irbis','paramo','hilo','pantera','jv-pattern-study','basecamp','trama','tg-01','tg-3','rt-03','rt-02','rt-01','enchufa','attractor-systems','soft-systems','brosrob','texture-lab','cabina-01'];/* phones: the selected work only, so every name can be read */
 const projects=(innerWidth<760?P.filter(p=>TOPN.includes(p.slug)):P).map((p,i)=>({kind:'p',i,slug:p.slug,t:(p.t||'').toUpperCase(),d:p.d||'',disc:(p.d||'').split('·')[0].trim(),img:p.img,role:p.role||'',sub:p.sub||'',tools:toolsOf(p),x:0,y:0,vx:0,vy:0,w:0,h:44,pulse:0}));
 const cnt={};projects.forEach(p=>p.tools.forEach(t=>cnt[t]=(cnt[t]||0)+1));
 const tools=CANON.map(c=>c[0]).filter(n=>cnt[n]).map((n,k)=>({kind:'t',name:n,n:cnt[n],col:PAL[k%PAL.length],x:0,y:0,vx:0,vy:0,w:0,h:30,pulse:0}));
