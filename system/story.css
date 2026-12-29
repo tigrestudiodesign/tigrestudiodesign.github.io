@@ -1,0 +1,13 @@
+/* HOW IT GOT HERE: the honest version history, one row of images per project. Works on any case page, light or dark. */
+.hst{--hl:color-mix(in srgb,currentColor 26%,transparent)}
+.hst .hst-r{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:26px 20px}
+.hst .hst-r li{margin:0;padding:0;list-style:none}
+.hst .hst-r img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);object-fit:contain;background:#0B0B0C;scale:none!important;translate:none!important;animation:none!important}
+.hst .hst-r h3{font-size:clamp(20px,1.7vw,27px);line-height:1.12;margin:16px 0 8px;text-transform:none;letter-spacing:-.01em}
+.hst .hst-r p,.hst .hst-x p{font-size:16.5px;line-height:1.5;margin:0;max-width:52ch;opacity:.86}
+.hst .hst-r .st{display:block;font-size:15px;font-weight:700;margin-top:14px;opacity:.8}
+.hst .hst-r .st+h3{margin-top:4px}
+.hst .hst-x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:38px}
+.hst .hst-x div{border-top:2px solid currentColor;padding:14px 0 24px}
+.hst .hst-x h3{font-size:clamp(19px,1.5vw,24px);line-height:1.15;margin:0 0 8px;text-transform:none;letter-spacing:-.01em}
+@media(max-width:760px){.hst .hst-r{grid-template-columns:minmax(0,1fr)}.hst .hst-x{grid-template-columns:minmax(0,1fr)}}
