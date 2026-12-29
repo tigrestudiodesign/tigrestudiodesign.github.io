@@ -9,7 +9,9 @@ Perforations and T marks come from the same drawing. Nothing here is a photo of 
 
 Lighting (Dec 23 b): low camera (32 deg), one large soft key from the left, fill about a tenth of it,
 a back rim linked to the parts only, and a mat that darkens toward the back so far edges read.
-Hero: JV_DIST=1.6 ... OUT.png 40 1440x940 -> jv-pattern-study/img/jv-tr01-kit-lit.webp
+Hero (to Dec 28): JV_DIST=1.6 ... OUT.png 40 1440x940 -> jv-pattern-study/img/jv-tr01-kit-lit.webp (now in the fold-out)
+Hero (b186, Dec 29): JV_EXR=1 JV_DIST=1.6 JV_STUDIO=1 JV_KX=0.75 JV_KY=0.15 JV_KZ=1.5 JV_KMUL=0.5 JV_RIMMUL=1.5 JV_MORTAR=#ADAAA4 JV_LINE100=#A39F99 ... OUT.exr 64 1440x940,
+  then python3 tools/jv_knee.py OUT.exr img/jv-tr01-kit-studio.webp -0.6 0.86 40,110,1400,900
 Colourways: JV_CW=paper|ink|ember JV_DIST=1.6 ... OUT.png 40 1200x784 -> jv-pattern-study/img/jv-tr01-cw-<name>.webp
 
 Run:  /usr/bin/python3.11 tools/jv_cutkit_render.py OUT.png [samples] [WxH]
@@ -28,6 +30,7 @@ U = 0.002083  # metres per SVG unit
 import os
 ELEV = float(os.environ.get('JV_ELEV', 32)); DIST = float(os.environ.get('JV_DIST', 1.6)); LENS = float(os.environ.get('JV_LENS', 85))
 KEY = float(os.environ.get('JV_KEY', 58)); RIM = float(os.environ.get('JV_RIM', 28))
+STUDIO = os.environ.get('JV_STUDIO') == '1'  # b186 product light for the hero (see the light block)
 
 src = open(HERE + '/jv-pattern-study/index.html', encoding='utf-8').read()
 a = src.find('aria-label="JV-TR01 step 6"'); b = src.find('</svg>', a)
@@ -254,6 +257,11 @@ cm = nt.nodes.new('ShaderNodeCombineColor'); nt.links.new(mr.outputs[0], cm.inpu
 nt.links.new(cm.outputs[0], mul.inputs[7])
 nt.links.new(mul.outputs[2], bsdf.inputs['Base Color'])
 matob.data.materials.append(mm)
+if STUDIO:
+    # b186: a cleaner neutral mat (less warm dust), graded darker toward the back so far edges read
+    br.inputs['Color1'].default_value = srgb('#B4B1AB'); br.inputs['Color2'].default_value = srgb('#B4B1AB')
+    br.inputs['Mortar'].default_value = srgb(os.environ.get('JV_MORTAR', '#A6A39D')); mix2.inputs[7].default_value = srgb(os.environ.get('JV_LINE100', '#9C9892'))
+    mr.inputs['To Max'].default_value = float(os.environ.get('JV_BACK', 0.34))
 if os.environ.get('JV_TGT'):
     # macro: a darker mat so the #0B0B0C parts read black against it, and less sheen on the matte microfibre
     mr.inputs['To Min'].default_value = float(os.environ.get('JV_MATK', 1.0)); mr.inputs['To Max'].default_value = float(os.environ.get('JV_MATK', 1.0))
@@ -329,6 +337,13 @@ if MACRO:
     area('key', (lx - 0.85, ly + 0.30, 0.42), 0.6, KEY * float(os.environ.get('JV_MKEY', 0.22)), color=(1.0, 0.97, 0.92), look=tgt, sy=0.35)
     area('fill', (lx + 0.7, ly - 0.6, 0.45), 0.7, KEY * 0.024, look=tgt)
     rim = area('rim', (lx + 0.25, ly + 0.55, 0.16), 0.35, RIM * 0.3, color=(1.0, 0.98, 0.95), look=tgt, sy=0.12)
+elif STUDIO:
+    # b186 product light: a smaller, closer key so each lifted part throws a crisp-edged contact shadow,
+    # fill under a tenth of it, a low back rim on the non-leather parts (on the flat leather it mirrors as a pink sheen)
+    # and a long strip box behind the kit for the leather's 12 GU sheen
+    area('key', (cxm - float(os.environ.get('JV_KX', 1.05)), cym + float(os.environ.get('JV_KY', 0.42)), float(os.environ.get('JV_KZ', 0.95))), float(os.environ.get('JV_KSIZE', 0.45)), KEY * float(os.environ.get('JV_KMUL', 0.75)), color=(1.0, 0.97, 0.93), sy=0.3)
+    area('fill', (cxm + 1.6, cym - 1.3, 0.9), 1.4, KEY * float(os.environ.get('JV_FILL', 0.05)))
+    rim = area('rim', (cxm + 0.35, cym + 1.05, 0.22), 0.9, RIM * float(os.environ.get('JV_RIMMUL', 1.3)), color=(1.0, 0.99, 0.97), sy=0.12)
 else:
     area('key', (cxm - 1.7, cym + 0.55, 1.15), 1.3, KEY, color=(1.0, 0.97, 0.92), sy=0.8)
     area('fill', (cxm + 1.6, cym - 1.3, 0.9), 1.4, KEY * 0.09)
@@ -336,7 +351,7 @@ else:
 pc = bpy.data.collections.new('parts')
 for o in list(sc.collection.objects):
     # leather is left out: the low rim put a pink sheen on its coat and broke the EMBER orange
-    if o.type in ('MESH', 'FONT') and o is not matob and not (o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'leather'):
+    if o.type in (('MESH',) if STUDIO else ('MESH', 'FONT')) and o is not matob and not (o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'leather'):
         pc.objects.link(o)
 rim.light_linking.receiver_collection = pc
 if MACRO:
@@ -356,5 +371,7 @@ if MACRO:
 
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = 'PNG'
+if os.environ.get('JV_EXR') == '1':   # b186: linear EXR so tools/jv_knee.py can roll highlights off above a knee
+    sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_depth = '32'
 bpy.ops.render.render(write_still=True)
 print('WROTE', OUT)
