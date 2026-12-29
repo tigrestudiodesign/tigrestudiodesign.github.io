@@ -1,0 +1,15 @@
+piece,part,quantity,material,size,total_length_mm,weight_kg
+Chair,"Steel tube, one closed curve, one weld",1,Steel tube 28 x 3 mm,4356 mm along the centre,4356,8.06
+Chair,Rope for the turns,20,Braided rope 15 mm,27.9 m,27859,
+Chair,Rope for the spokes,64,Braided rope 15 mm,25.1 m,25143,
+Chair,Lashing for the rim and the crossing,1,Orange cord 5 mm,about 14 m,,
+Table,Rings,2,Steel tube 22 x 1.5 mm,radius 210 and 190,2513,1.91
+Table,Leaning rods,3,Steel tube 16 x 1.5 mm,520.2 mm each,1561,0.84
+Table,Straight cords,108,Braided cord 9 mm,535.5 mm each plus knots,57836,
+Table,Round top,1,"Tempered glass 10 mm, polished edge",460 mm diameter,,4.15
+Lamp,"Leg: base, post and arch in one tube",1,Steel tube 28 x 3 mm,"3200 mm along the centre, bends R230, R90 and R123",3200,5.92
+Lamp,Shade rings,3,Steel rod 10 mm,"radius 150, 78 and 110",2124,1.31
+Lamp,Leaning rods,3,Steel rod 6 mm,434.0 mm each,1302,0.29
+Lamp,Thread for the turns,36,Stretch cord 5.5 mm,25.1 m,25081,
+Lamp,Upright threads,48,Stretch cord 5.5 mm,21.9 m,21948,
+Lamp,LED bulb,1,"Globe 80 mm, cool to the touch",to be chosen,,

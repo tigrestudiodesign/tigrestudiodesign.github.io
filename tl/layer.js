@@ -53,6 +53,7 @@
   var P = [
     ['/irbis/', 'IRBIS TR-01', 'A trainer from pattern to mold', 'tl/thumbs/p/irbis.webp', 'Footwear', 'fw'],
     ['/paramo/', 'PÁRAMO', 'What if a city drank like a plant?', 'tl/thumbs/p/paramo.webp', 'Speculative · Houdini', 'md'],
+    ['/tres-vueltas/', 'TRES VUELTAS', 'Three pieces, one weave', 'tl/thumbs/p/tres-vueltas.webp', 'Furniture · Simulation', 'md'],
     ['/hilo/', 'HILO FB-01', 'A football boot from one thread', 'tl/thumbs/p/hilo.webp', 'Footwear · Computational', 'fw'],
     ['/pantera/', 'PANTERA', 'A basketball boot, pattern first', 'tl/thumbs/p/pantera.webp', 'Footwear · Pattern', 'fw'],
     ['/jv-pattern-study/', 'JV PATTERN STUDY', 'Three uppers, last to cut parts', 'tl/thumbs/p/jv.webp', 'Footwear · Pattern', 'fw'],
