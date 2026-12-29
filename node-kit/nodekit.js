@@ -43,8 +43,8 @@ const scene=new THREE.Scene();const pmrem=new THREE.PMREMGenerator(r);const ROOM
    so the gloss tubes carry a long softbox highlight with a lit side and a dark side instead of a uniform room. It turns with the camera
    (placeStudio), so the light holds while the bike spins. Golden hour and Night ride keep the room environment and their own suns. */
 const STUDIO_ENV=(()=>{const e=new THREE.Scene(),em=(c,i)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide});
- e.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.MeshBasicMaterial({color:0x8a857c,side:THREE.BackSide})));
- const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,20),em(0x7a756d,1));fl.rotation.x=-Math.PI/2;fl.position.y=-1.6;e.add(fl);
+ e.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.MeshBasicMaterial({color:0x36342f,side:THREE.BackSide})));
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,20),em(0x2e2c29,1));fl.rotation.x=-Math.PI/2;fl.position.y=-1.6;e.add(fl);
  const card=(w,h,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),em(c,i));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
  card(6.5,3.2,-5.4,3.4,3.0,0xfff3e6,6.5);  /* key softbox: left of camera, high, long so tubes catch a long highlight */
  card(1.0,6.0,4.6,1.8,-4.8,0xffffff,3.6);  /* rim strip, behind right */
@@ -69,7 +69,7 @@ sun.position.set(.5,5,1.3);
 /* STUDIO: key from the left of the camera and above, weak fill from the right, rim from behind, all placed relative to the camera every frame */
 const sfill=new THREE.DirectionalLight(0xe8eeff,.3);scene.add(sfill);const sTgt=new THREE.Object3D();sTgt.position.set(.09,.45,0);scene.add(sTgt);const oTgt=sun.target;sun.target=sTgt;sfill.target=sTgt;rim.target=sTgt;
 const _sr=new THREE.Vector3(),_su=new THREE.Vector3(0,1,0),_sb=new THREE.Vector3(),_sp=new THREE.Vector3();
-const SLP=[[sun,-1.2,3.1,1.25,3.4],[sfill,1.6,.35,.9,4],[rim,1.0,1.05,-1.9,4]];
+const SLP=[[sun,-1.6,2.4,1.4,3.4],[sfill,1.6,.35,.9,4],[rim,1.0,1.05,-1.9,4]];
 let studioOn=true;const placeStudio=()=>{if(!studioOn)return;_sb.copy(cam.position).sub(sTgt.position);_sb.y=0;if(_sb.lengthSq()<1e-9)_sb.set(0,0,1);_sb.normalize();_sr.crossVectors(_su,_sb).normalize();
  SLP.forEach(([l,a,b,c,d])=>{_sp.set(0,0,0).addScaledVector(_sr,a).addScaledVector(_su,b).addScaledVector(_sb,c).normalize().multiplyScalar(d);l.position.copy(sTgt.position).add(_sp)});scene.environmentRotation.y=Math.atan2(_sb.x,_sb.z)};
 const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);  /* Z-up model into Y-up scene */
@@ -273,9 +273,9 @@ D.querySelectorAll('[data-way]').forEach(b=>b.addEventListener('click',()=>{S.co
 
 /* light scenes */
 const fill=scene.children.find(o=>o.isHemisphereLight),lamp=new THREE.PointLight(0xffa040,0,3);lamp.position.set(.75,.95,.05);scene.add(lamp);
-const SC2={studio:{s:[0xfff4e8,2.6],h:.3,e:1.0,p:[.5,5,1.3],g:.24,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
+const SC2={studio:{s:[0xfff4e8,4.6],h:.14,e:1.0,p:[.5,5,1.3],g:.24,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
 /* switching presets: STUDIO uses the studio environment and the camera-relative key, fill and rim; Golden hour and Night ride get back the room environment, their sun aimed at the origin and the fixed rim, as before */
-const studioLook=on=>{studioOn=on;scene.environment=on?STUDIO_ENV:ROOM_ENV;scene.environmentRotation.y=0;sfill.intensity=on?.45:0;sun.shadow.radius=on?7:2.5;const ms=on?768:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}sun.target=on?sTgt:oTgt;rim.target=on?sTgt:oTgt;if(!on)rim.position.set(-2.2,1.7,-2.8);placeStudio()};
+const studioLook=on=>{studioOn=on;scene.environment=on?STUDIO_ENV:ROOM_ENV;scene.environmentRotation.y=0;sfill.intensity=on?.26:0;sun.shadow.radius=on?7:2.5;const ms=on?768:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}sun.target=on?sTgt:oTgt;rim.target=on?sTgt:oTgt;if(!on)rim.position.set(-2.2,1.7,-2.8);placeStudio()};
 studioLook(true);r.toneMappingExposure=SC2.studio.e;fill.intensity=SC2.studio.h;sun.color.set(SC2.studio.s[0]);sun.intensity=SC2.studio.s[1];
 /* floor strength per light and theme: on the dark studio stage a 22% black shadow disappears, so it runs darker there and the rim comes up */
 let curSc='studio';const darkUI=()=>{const t=D.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&!matchMedia('(prefers-color-scheme: light)').matches)};
