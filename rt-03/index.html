@@ -14,6 +14,7 @@
 <link rel="preload" as="image" href="img/hero3.webp" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
 <script>try{var t=localStorage.getItem('tigre-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* Dec 29: two equal inside views in the anatomy band */.shots .w6{grid-column:span 6}.shots .w6 img{height:clamp(260px,34vw,520px)}@media(max-width:640px){.shots .w6{grid-column:1/-1}}</style>
 <style>/* RT-03 CMF block, same pattern as trama/ */
 .tcmf{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .tcmf-k{font:500 11px/1.3 var(--mono);letter-spacing:.14em;color:var(--hot-ink);margin:0}
@@ -98,7 +99,7 @@
  <div><h3>The object</h3><p>A small deck that sits on a desk or a sideboard. One hand, no phone, no menus.</p></div>
  <div><h3>The problem</h3><p>Dimming a lamp now means unlocking a phone, finding an app and waiting. Guests can't do it at all.</p></div>
  <div><h3>The decision</h3><p>One control per idea. The ring dims, the knobs tune, the keys call a whole scene, and one orange key turns everything off.</p></div>
- <div><h3>The result</h3><p>82 parts, 18 of them printed, and no soldering. It has been checked on screen. Nothing is built, and its program still has to be written.</p></div>
+ <div><h3>The result</h3><p>89 parts, 18 of them printed, and no soldering. It has been checked on screen. Nothing is built, and its program still has to be written.</p></div>
 </div>
 
 <style>.tfilm{background:#E9E4DA;color:#0B0B0C;padding:clamp(22px,4vw,56px) clamp(16px,5vw,72px);border-bottom:1px solid var(--line)}.tfilm .tfw{max-width:1280px;margin:0 auto}.tfilm .tfk{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;color:#4F4B45;margin-bottom:12px}.tfilm .tfk b{color:#B02C00}.tfilm figure{position:relative;margin:0;border:1px solid #CFC8BB;border-radius:6px;overflow:hidden;background:#000}.tfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9}.tfilm .tfn{font-size:11px;line-height:1.5;color:#4F4B45;margin:10px 0 0;max-width:90ch}.tfilm .mono{font-family:"JetBrains Mono",ui-monospace,monospace}html[data-theme=dark] .tfilm{background:#0B0B0C;color:#F2EEE6}html[data-theme=dark] .tfilm .tfk,html[data-theme=dark] .tfilm .tfn{color:#A8A39A}html[data-theme=dark] .tfilm .tfk b{color:#FF5A26}html[data-theme=dark] .tfilm figure{border-color:#2A2A2C}.tfilm .tfplay{position:absolute;left:clamp(10px,2.5vw,32px);bottom:clamp(10px,2.5vw,32px);display:flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;border:0;border-radius:999px;background:#FF5A1F;color:#0B0B0C;font:700 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}.tfilm .tfplay:hover,.tfilm .tfplay:focus-visible{background:#F2EEE6;outline:2px solid #FF5A1F;outline-offset:3px}.tfilm .tfplay i{display:block;width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}.tfilm .tfplay[hidden]{display:none}.tfilm video::cue{font-size:clamp(15px,2vw,26px);line-height:1.3}@media(max-width:600px){.tfilm .tfplay{gap:8px;padding:10px 14px 10px 10px;font-size:11px;letter-spacing:.08em}.tfilm .tfplay i{border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}</style>
@@ -106,7 +107,7 @@
  <div class="tfk mono"><span><b id="tfilm-h">THE FILM</b> · RT-03 IN 78 SECONDS</span><span>NARRATED FILM · SYNTHETIC VOICE · RENDERED FROM THE MODEL</span></div>
  <figure data-tl-off><video playsinline preload="none" poster="img/film.webp" width="1280" height="720" aria-label="RT-03, a 78-second narrated film: why dimming a lamp takes a phone, a small deck for one hand and no menus, one control per idea, the 82 CAD parts coming apart, seven plug-in boards and no soldering, four print plates, what the checks changed, the two orange parts and what is not built yet">
   <source src="img/film.mp4" type="video/mp4"><track kind="captions" src="img/film.vtt" srclang="en" label="English" default></video><button type="button" class="tfplay" aria-label="Play the 78-second RT-03 film with sound"><i aria-hidden="true"></i>PLAY FILM · 1:18</button></figure>
- <p class="tfn mono">Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · every picture is rendered from the RT-03 CAD model; the shot of the deck coming apart into its 82 parts was rendered for this film in Blender Cycles, with the same materials, light and part offsets as the renders and the exploded view on this page.</p>
+ <p class="tfn mono">Sound on · captions in English · voice: Kokoro open-source text-to-speech (bf_emma), not a real person · every picture is rendered from the RT-03 CAD model; the shot of the deck coming apart into its 82 parts (the film was made before the cables and plugs were modelled on Dec 29) was rendered for this film in Blender Cycles, with the same materials, light and part offsets as the renders and the exploded view on this page.</p>
 </div></section>
 <script>(function(){var f=document.querySelector(".tfilm figure");if(!f)return;var v=f.querySelector("video"),b=f.querySelector(".tfplay");b.addEventListener("click",function(){v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});});v.addEventListener("play",function(){b.hidden=true;v.controls=true});v.addEventListener("ended",function(){b.hidden=false});})();</script>
 
@@ -131,7 +132,7 @@
 </div></section>
 
 <section id="live" class="band"><div class="wrap">
- <div class="sh"><h2>Take it apart</h2><p>All 82 parts of the CAD model. Turn it, pull it open, look through it. <b>Click any part</b> to see what it is and how it's made.</p></div>
+ <div class="sh"><h2>Take it apart</h2><p>All 89 parts of the CAD model, cables included. Turn it, pull it open, look through it. <b>Click any part</b> to see what it is and how it's made.</p></div>
  <div class="live">
   <div class="stage" id="stage"><div class="load">Loading the model</div><span class="hint">Drag to turn</span></div>
   <div class="side">
@@ -145,7 +146,7 @@
  </div>
  <div class="shots" style="margin-top:clamp(32px,4vw,60px)">
   <figure class="fig w7"><img class="tr" src="img/macro.webp" width="1800" height="1125" loading="lazy" alt="Close view on orange: the big ring around two white eyes, three knobs and a row of white keys ending in an orange one"><figcaption><b>The ring and the eyes.</b> The ring is 84 mm across, so your whole hand can turn it. The face stays upright.</figcaption></figure>
-  <figure class="fig w5"><img src="img/under.webp" width="1800" height="1125" loading="lazy" alt="RT-03 upside down with its floor off, showing the key boards, the knob boards, a plug hub and the back of the screen"><figcaption><b>Underneath.</b> The floor comes off with nine screws. Every board plugs into the next one.</figcaption></figure>
+  <figure class="fig w5"><img src="img/under-cables.webp" width="1800" height="1125" loading="lazy" alt="RT-03 upside down with its floor off, showing the key boards, the knob boards, the plug hub, the back of the screen and the cables that join them"><figcaption><b>Underneath.</b> The floor comes off with nine screws. Every board plugs into the next one.</figcaption></figure>
   <figure class="fig w5"><img src="img/back.webp" width="1800" height="1125" loading="lazy" alt="The plain white back of RT-03 on deep blue, with one small slot for the cable"><figcaption><b>Back.</b> One slot, one USB cable. Wall power never comes inside.</figcaption></figure>
   <figure class="fig w7"><img src="img/night.webp" width="1800" height="1125" loading="lazy" alt="RT-03 in a dark room, lit warm from one side, its eyes half closed"><figcaption><b>Night.</b> The screen is the only thing that glows. In the night scene its eyes get sleepy.</figcaption></figure>
  </div>
@@ -160,7 +161,12 @@
 
 <section id="anatomy" class="band"><div class="wrap">
  <div class="sh"><h2>Anatomy</h2><p>RT-01's idea, lying down: one outline pushed out to 208 mm and closed by two side cheeks. Everything else hangs from it.</p></div>
- <div class="xp"><div class="xp-i" id="xi"><img class="tr" src="img/exploded.webp" width="1800" height="1350" loading="lazy" alt="Exploded view of RT-03: ring, knobs and keys above, side cheeks left and right, boards and floor below"></div><ol class="pl" id="xl"></ol></div>
+ <div class="xp"><div class="xp-i" id="xi"><img class="tr" src="img/exploded-inside.webp" width="1800" height="1350" loading="lazy" alt="Exploded view of RT-03: ring, knobs and keys above, side cheeks left and right; under the body the electronics as one layer, the round screen, three knob boards, the hub and two key boards still joined by their cables; the floor and feet at the bottom"></div><ol class="pl" id="xl"></ol></div>
+ <div class="shots" style="margin-top:clamp(28px,3.5vw,52px)">
+  <figure class="fig w6"><img src="img/cutaway.webp" style="object-position:40% 50%" width="1800" height="1200" loading="lazy" alt="RT-03 cut open, seen from behind: the back wall and the left part of the body are cut away, cut edges in orange. The three teal knob boards hang under the sloped deck their knobs sit on, the hub with its plugs sits on the inner wall, and coloured four-wire cables run from the hub up to each board; one passes through a hole in the inner wall toward the keys"><figcaption><b>Cut open, from behind.</b> The back and left side are cut away; orange is the cut. The knob boards hang from the slope, the hub sits on the inner wall and six stock cables run plug to plug: three of 100 mm, two of 200 mm and the hub’s own. The two long ones pass through holes in the inner wall. Sockets, plugs and chips are drawn to approximate outlines. Nothing here is built yet.</figcaption></figure>
+  <figure class="fig w6"><img src="img/guts.webp" width="1600" height="1230" loading="lazy" alt="Only the electronics of RT-03, as installed, seen from behind: the round screen with its USB-C plug and cable loop, the grey hub with four Grove plugs on its face, three knob boards with their small plugs, and the two key boards, all joined by coloured cables"><figcaption><b>Just the electronics, from behind.</b> Same positions as inside the deck. The USB cable loops up behind the screen and down to the back wall, where a clamp (not shown here) holds it, so a tug should stop at the clamp, not at the plug.</figcaption></figure>
+ </div>
+ <details class="tcd" style="margin-top:22px"><summary><span class="tcd-k">+ 2 IMAGES</span><span class="tcd-t">BEFORE THE CABLES</span><span class="tcd-m">Dec 27 exploded view and underside, boards drawn as plain blocks</span></summary><img src="img/exploded.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Earlier exploded view of RT-03, Dec 27: boards drawn as plain blocks, no cables" style="display:block;width:100%;height:auto;margin:0 0 16px"><img src="img/under.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Earlier underside view of RT-03, Dec 27: boards without cables" style="display:block;width:100%;height:auto;margin:0 0 16px"></details>
 </div></section>
 
 <section id="electronics" class="band"><div class="wrap">

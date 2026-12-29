@@ -1,5 +1,5 @@
 """TIGRE RT-03 · renders from the CAD solids (Dec 2026). Tigre Studio. Same studio as rt01_render.py, plus posed joints (rig in model.json).
-usage: [REV3=1] python3.11 tools/rt03_render.py <hero|hero2|hero3|macro|night|under|back|exploded|trio|plates> <out.png> [W H spp]"""
+usage: [REV3=1] python3.11 tools/rt03_render.py <hero|hero2|hero3|macro|night|under|back|exploded|cutaway|guts|trio|plates> <out.png> [W H spp]"""
 import sys, os, json, gzip, math
 import bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
@@ -27,6 +27,7 @@ def mats(cw, glow=0):
     c = CW[cw]; R = {k: mat(k+cw, c[k], .46 if k != 'hot' else .4, grain=.05, coat=.1 if k == 'hot' else 0) for k in c}; st = mat('steel', '#B9BEC5', .28, 1)
     X = dict(dial=mat('glass', '#0B0C0E', .12, coat=1), face=mat('eyes', '#FFF3DC', .4, emit=glow or 1.6), dial_ring=st, sensor=mat('pcb', '#1F6F78', .38, coat=.4), hub=mat('hub', '#C9CCD1', .45), stem=mat('stem', '#C8322C', .4), foot=mat('rubber', '#1B1C1F', .85))
     X['key_board'] = X['sensor']; X['switch'] = mat('sw', '#2A2C31', .4)
+    nyl = mat('nylon', '#E8E1CF', .55, spec=.3); X.update(qt_socket=nyl, qt_plug=nyl, grove_socket=nyl, grove_plug=nyl, usb_plug=mat('usbo', '#26272B', .5), chip=mat('chip', '#141518', .35), led=mat('led', '#F4F1EA', .25, coat=.5), passive=mat('passive', '#2B2620', .4))   # Dec 29: the inside
     return lambda k: X.get(k) or (st if 'screw' in k or 'nut' in k else R[ROLE.get(k, 'dark')])
 BUF = {}
 def mesh(name, src, file):
@@ -74,6 +75,11 @@ def product(cw='paper', at=(0, 0, 0), yaw=0, ex=0, only=None, pose=None, eyes=1,
         t = m.translation.copy(); m.translation = t+Vector(b['o'])+Vector(EX.get(b['b'], [0, 0, 0]))*ex
         if b['b'] in LINK: m = G[LINK[b['b']]] @ m
         m.translation = m.translation*S; o.matrix_world = R @ m; o.data.materials.clear(); o.data.materials.append(Mt(b['m'])); smooth(o); parts.append(o)
+        e = J['meshes'][b['m']]
+        if e.get('w'):   # Dec 29: cables, one colour per wire
+            o.data.materials.clear(); idx = []
+            for n, (cnt, col) in enumerate(zip(e['w'], e['wc'])): o.data.materials.append(mat(f'wire{col}', col, .42, spec=.45)); idx += [n]*cnt
+            o.data.polygons.foreach_set('material_index', np.array(idx, np.int32))
         if LEG.get(b['m']) is not None:
             ink = mat('legend'+cw+b['m'], '#F2EEE6' if cw != 'paper' else ('#2A2C31' if b['m'] == 'key_off' else '#3A3D42'), .55, grain=.03); o.data.materials.append(ink)
             o.data.polygons.foreach_set('material_index', LEG[b['m']].astype(np.int32))
@@ -120,7 +126,42 @@ elif SHOT == 'under':
     for o in parts: o.matrix_world = RR @ o.matrix_world
     z = min((o.matrix_world @ Vector(c)).z for o in parts for c in o.bound_box); cove('#C9C3B7', 5, z); world('#DAD6CC', .6); studio(1, key=420, fill=120, look=(0, 0, .5)); soft((0, -1, 6), (0, 0, .5), 2, 2, 160); aim((.4, -4.2, 6.2), (0, .05, .5), 78)
 elif SHOT == 'exploded':
-    product(ex=1); world('#E9E5DB', .5); cove('#D8D2C6', 12, -3.2, r=7, w=80); studio(1.7, key=420, fill=110, rim=170, look=(0, 0, .4)); aim((6.75, -13.6, 5.35), (.4, -.42, .15), 107)
+    product(ex=1); world('#E9E5DB', .5); cove('#D8D2C6', 12, -3.2, r=7, w=80); studio(1.7, key=420, fill=110, rim=170, look=(0, 0, .4)); aim((6.75, -13.6, 5.35), (.4, -.3, -.12), float(os.environ.get('LENS', 98)))
+elif SHOT == 'cutaway':   # Dec 29: the inside in place, seen from behind and below the slope. Shell cut away left of x = X0 (object space), except the sloped deck the knob boards hang from; cut faces orange
+    E = lambda k, v: float(os.environ.get(k, v)); X0 = E('X0', 8)*S
+    product(pose=P, look=-1, yaw=math.radians(E('YAW', 0)))
+    for o in parts:
+        n = o.name.split('[')[0]
+        if n == 'left_cheek' or o.name in ('cheek_screws[3]', 'cheek_screws[4]', 'cheek_screws[5]'): o.hide_render = True; continue
+        if n not in ('body', 'key_tray'): continue
+        cut = mat('cutface', '#FF5A1F', .6)
+        for i, m0 in enumerate(o.data.materials):
+            m = m0.copy(); nt = m.node_tree; out = nt.nodes['Material Output']; sh = out.inputs['Surface'].links[0].from_socket
+            g = nt.nodes.new('ShaderNodeNewGeometry'); tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
+            def M(op, a, b):
+                n = nt.nodes.new('ShaderNodeMath'); n.operation = op
+                for i, v in enumerate((a, b)):
+                    if isinstance(v, (int, float)): n.inputs[i].default_value = v
+                    else: nt.links.new(v, n.inputs[i])
+                return n.outputs[0]
+            dd = M('ADD', M('MULTIPLY', M('SUBTRACT', sp.outputs['Y'], 19.249*S), -.61566), M('MULTIPLY', M('SUBTRACT', sp.outputs['Z'], 59.32*S), .78801))   # height above the deck plane
+            keep = M('MAXIMUM', M('MULTIPLY', M('GREATER_THAN', dd, -4.5*S), M('GREATER_THAN', sp.outputs['Y'], -14*S)), M('MULTIPLY', M('MULTIPLY', M('GREATER_THAN', sp.outputs['Y'], -14.5*S), M('LESS_THAN', sp.outputs['Y'], -9.2*S)), M('LESS_THAN', sp.outputs['Z'], 36*S))) if os.environ.get('KEEPDECK', '1') == '1' else 0
+            lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'MULTIPLY'; nt.links.new(M('LESS_THAN', sp.outputs['X'], X0), lt.inputs[0])
+            if keep == 0: lt.inputs[1].default_value = 1
+            else: nt.links.new(M('SUBTRACT', 1, keep), lt.inputs[1])
+            cf = nt.nodes.new('ShaderNodeBsdfPrincipled'); cf.inputs['Base Color'].default_value = lin('#E8531C'); cf.inputs['Roughness'].default_value = .7
+            m1 = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(M('MULTIPLY', g.outputs['Backfacing'], M('MAXIMUM', M('LESS_THAN', M('ABSOLUTE', M('SUBTRACT', sp.outputs['X'], X0), 0), 3*S), M('LESS_THAN', M('ABSOLUTE', M('ADD', dd, 4.5*S), 0), 2.5*S))), m1.inputs[0]); nt.links.new(sh, m1.inputs[1]); nt.links.new(cf.outputs[0], m1.inputs[2])
+            tr = nt.nodes.new('ShaderNodeBsdfTransparent'); m2 = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(lt.outputs[0], m2.inputs[0]); nt.links.new(m1.outputs[0], m2.inputs[1]); nt.links.new(tr.outputs[0], m2.inputs[2])
+            nt.links.new(m2.outputs[0], out.inputs['Surface']); o.data.materials[i] = m
+    cove(os.environ.get('COVE', '#B8B1A4'), 4); world(os.environ.get('WORLD', '#CFC9BD'), E('AMB', .3)); L = (-.3, 0, .35)
+    soft((-E('KX', 3.4), -E('KY', 2.6), E('KZ', 3.2)), L, 1.6, 1.6, E('KEY', 260), '#FFF6EA'); soft((5, -4, 2.5), L, 3, 3, E('FILL', 22), '#EAF1FF'); soft((1, 5, 5), L, 5, 1.4, E('RIM', 200))
+    aim((E('CX', -4.6), E('CY', -6.2), E('CZ', 4.4)), (E('LX', -.28), E('LY', .02), E('LZ', .3)), E('LENS', 92))
+elif SHOT == 'guts':   # Dec 29: only the electronics, assembled as installed, seen from behind (turned 180 degrees) so the hub's sockets and the screen's plugs face the camera
+    E = lambda k, v: float(os.environ.get(k, v)); EL = ('dial', 'face', 'dial_ring', 'sensors', 'key_boards', 'hub', 'wire_')
+    product(yaw=math.radians(E('YAW', 200)), only=lambda b: b.startswith(EL) and not b.startswith('hub_screws'), look=-1)
+    z = min((o.matrix_world @ Vector(c)).z for o in parts for c in o.bound_box); cove(os.environ.get('COVE', '#C7C0B3'), 4, z); world(os.environ.get('WORLD', '#D6D0C4'), E('AMB', .3)); L = (0, 0, .3)
+    soft((-E('KX', 3.2), -E('KY', 2.8), E('KZ', 3.4)), L, 1.4, 1.4, E('KEY', 220), '#FFF6EA'); soft((5, -4, 2.5), L, 3, 3, E('FILL', 20), '#EAF1FF'); soft((1, 5, 5), L, 5, 1.4, E('RIM', 220))
+    aim((E('CX', -1.2), E('CY', -6.4), E('CZ', 3.9)), (E('LX', 0), E('LY', 0), E('LZ', .28)), E('LENS', 88))
 elif SHOT == 'trio':
     for i, c in enumerate(('ink', 'paper', 'signal')): product(c, at=((i-1)*262, abs(i-1)*42, 0), yaw=math.radians((1-i)*-13), pose=dict(ring=30*i-20))
     cove('#B9B4A9', 6); world('#DAD6CC', .45); studio(1.6, key=360, fill=80); aim((0, -13.6, 5.6), (0, .1, .34), 63)
