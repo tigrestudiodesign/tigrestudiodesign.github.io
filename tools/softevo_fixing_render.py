@@ -24,7 +24,7 @@ M_LAT = mat('lat', '#54575E', .60, spec=.32)
 M_MID = mat('mid', '#FF4A12', .60, spec=.32)
 M_FIRM = mat('firm', '#FFB62E', .60, spec=.32)
 M_TPU = mat('tpu', '#1B1C1F', .80, spec=.3)          # plate + flange, matte 4 GU
-M_BEZ = mat('bez', os.environ.get('F_BEZC', '#8A857E'), E('BEZR', .38), metal=E('BEZM', 0), spec=.5, coat=.2)   # PC/ABS moulded in colour, satin warm grey          # PC/ABS, satin nickel plate (PVD look), ~35 GU target
+M_BEZ = mat('bez', os.environ.get('F_BEZC', '#8A857E'), E('BEZR', .38), metal=E('BEZM', 0), spec=E('BEZS', .5), coat=E('BEZCOAT', .2))   # PC/ABS moulded in colour, satin warm grey          # PC/ABS, satin nickel plate (PVD look), ~35 GU target
 M_DOOR = mat('door', '#E2DBCE', .55, spec=.35)        # stand-in door card, cream
 M_SUB = mat('sub', '#3A3B3E', .7)                     # substrate (PP-T20 stand-in), grey
 CUT = {'tpu': mat('cut_tpu', '#4A4C52', .9), 'bez': mat('cut_bez', '#D9D3C8', .5), 'door': mat('cut_door', '#7D7871', .9)}
@@ -78,6 +78,11 @@ flange = loft('flange', [(-0.2, -0.8), (6.0, -0.8), (6.0, 0.5), (5.7, 0.8), (0.9
 # ---- 2 bezel (PC/ABS, plated): clamps the flange top, steps over the pocket edge onto the door surface
 BZ = [(0.95, 0.85), (6.3, 0.85), (6.3, -0.8), (7.6, -0.8), (7.6, 0.3), (9.2, 0.3), (9.2, 2.05), (11.6, 2.05), (11.9, 2.35),
       (11.5, 2.95), (10.4, 3.4), (8.5, 3.6), (3.4, 3.6), (1.9, 3.4), (1.2, 2.9), (0.95, 2.2)]
+if os.environ.get('F_BZV', '1') == '2':
+    # rev 2 (b194): stepped crown + 0.6 mm reveal groove between crown and a lower outer shoulder
+    BZ = [(0.95, 0.85), (6.3, 0.85), (6.3, -0.8), (7.6, -0.8), (7.6, 0.3), (9.2, 0.3), (9.2, 2.05), (11.6, 2.05), (11.9, 2.35),
+          (11.75, 2.75), (11.3, 3.0), (9.05, 3.0), (9.0, 2.95), (9.0, E('GRV', 2.5)), (E('GI', 8.4), E('GRV', 2.5)), (E('GI', 8.4), 3.3), (E('GI', 8.4) - .25, 3.6), (E('GI', 8.4) - .8, 3.72),
+          (3.4, 3.72), (1.9, 3.5), (1.2, 2.95), (0.95, 2.2)]
 bezel = loft('bezel', BZ, M_BEZ)
 # ---- 3 snap legs on the bezel skirt (offset 6.3..7.6), barb hooks under the substrate (z -3.3)
 legs = []
@@ -107,6 +112,14 @@ for x, y, nx, ny in LEGPTS:
     sl = box('slot', (x + nx * 7.05, y + ny * 7.05, -2.05), (1.9 if nx == 0 else 2.6, 2.6 if nx == 0 else 1.9, 4.0) if False else
              ((8.6, 1.9, 4.0) if nx == 0 else (1.9, 8.6, 4.0)), M_SUB)
     md = floor.modifiers.new('slot', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = sl; md.solver = 'EXACT'; sl.hide_render = True; sl.hide_viewport = True
+# ---- service notch (b194): a dished relief in the door surface and the bezel's outer shoulder, so a trim tool or nail can lift the bezel
+if os.environ.get('F_NOTCH'):
+    nx_, ny_, nz_ = [float(t) for t in os.environ['F_NOTCH'].split(',')]
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=1, location=(nx_ * U, ny_ * U, nz_ * U)); ns = bpy.context.object
+    ns.scale = (E('NSX', 9) * U, E('NSY', 6) * U, E('NSZ', 3.2) * U); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ns.hide_render = True; ns.hide_viewport = True
+    for o in (door, bezel):
+        md = o.modifiers.new('notch', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = ns; md.solver = 'EXACT'
 # ---- the print file
 import trimesh
 tm = trimesh.load(STL); parts = tm.split(only_watertight=False)
@@ -146,6 +159,9 @@ for o in list(sc.objects):
         for p in o.data.polygons:
             if SEC and abs(p.center.x - XC * U) < 1e-6: p.use_smooth = False
         if hasattr(o.data, 'set_sharp_from_angle'): o.data.set_sharp_from_angle(angle=math.radians(40))
+        if os.environ.get('F_NOTCH') and o.name == 'door':   # long boolean slivers on the flat door top shade as streaks: keep flat faces flat
+            for p in o.data.polygons:
+                if p.normal.z > 0.9995: p.use_smooth = False
 # ---- table under the sample (catches the contact shadow)
 bpy.ops.mesh.primitive_plane_add(size=3, location=(.12, .04, E('FLZ', -5.62) * U)); fl = bpy.context.object
 fl.data.materials.append(mat('table', os.environ.get('F_FLC', '#BDB6A9'), .85, spec=.25))
