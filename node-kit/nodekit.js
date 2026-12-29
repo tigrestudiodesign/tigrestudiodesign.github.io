@@ -37,8 +37,22 @@ const ttA=nrm(HTT.clone().sub(SC)),dtA=nrm(HTB.clone().sub(BB)),htA=nrm(HTT.clon
 /* ---------- renderer ---------- */
 const stage=$('stage'),cv=$('cv');
 const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
-r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+const scene=new THREE.Scene();const pmrem=new THREE.PMREMGenerator(r);const ROOM_ENV=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+/* STUDIO light (Dec 29): a dim studio with one big softbox on the key side, a strip behind on the rim side, a top card and a small fill card,
+   so the gloss tubes carry a long softbox highlight with a lit side and a dark side instead of a uniform room. It turns with the camera
+   (placeStudio), so the light holds while the bike spins. Golden hour and Night ride keep the room environment and their own suns. */
+const STUDIO_ENV=(()=>{const e=new THREE.Scene(),em=(c,i)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide});
+ e.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.MeshBasicMaterial({color:0x8a857c,side:THREE.BackSide})));
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,20),em(0x7a756d,1));fl.rotation.x=-Math.PI/2;fl.position.y=-1.6;e.add(fl);
+ const card=(w,h,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),em(c,i));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+ card(6.5,3.2,-5.4,3.4,3.0,0xfff3e6,6.5);  /* key softbox: left of camera, high, long so tubes catch a long highlight */
+ card(1.0,6.0,4.6,1.8,-4.8,0xffffff,3.6);  /* rim strip, behind right */
+ card(9.0,1.2,-1.0,3.6,8.5,0xfff6ec,7.0);  /* long strip just above and behind the camera: the line of light along every gloss tube */
+ card(7.0,1.0,0,7.0,-4.5,0xffffff,4.0);   /* high strip beyond the bike: the edge on top of the tubes */
+ card(3.2,2.6,6.0,.8,3.4,0xe8eeff,.45);    /* small fill card, right of camera */
+ return pmrem.fromScene(e,.03).texture})();
+scene.environment=STUDIO_ENV;
 const cam=new THREE.PerspectiveCamera(32,1,.05,40);
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;ctl.minDistance=.6;ctl.maxDistance=6;ctl.maxPolarAngle=Math.PI*.52;ctl.target.set(.08,.5,0);
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(2.5,4,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-1.6,right:1.6,top:1.6,bottom:-1.6,near:.5,far:12});scene.add(sun);
@@ -52,6 +66,12 @@ const blob=(x,z,w,d)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new T
 const floorBody=blob(.09,0,2.1,.62),floorTyres=[blob(-.415,0,.3,.085),blob(.6,0,.3,.085)];
 const rim=new THREE.DirectionalLight(0xffffff,.9);rim.position.set(-2.2,1.7,-2.8);scene.add(rim);
 sun.position.set(.5,5,1.3);
+/* STUDIO: key from the left of the camera and above, weak fill from the right, rim from behind, all placed relative to the camera every frame */
+const sfill=new THREE.DirectionalLight(0xe8eeff,.3);scene.add(sfill);const sTgt=new THREE.Object3D();sTgt.position.set(.09,.45,0);scene.add(sTgt);const oTgt=sun.target;sun.target=sTgt;sfill.target=sTgt;rim.target=sTgt;
+const _sr=new THREE.Vector3(),_su=new THREE.Vector3(0,1,0),_sb=new THREE.Vector3(),_sp=new THREE.Vector3();
+const SLP=[[sun,-1.2,3.1,1.25,3.4],[sfill,1.6,.35,.9,4],[rim,1.0,1.05,-1.9,4]];
+let studioOn=true;const placeStudio=()=>{if(!studioOn)return;_sb.copy(cam.position).sub(sTgt.position);_sb.y=0;if(_sb.lengthSq()<1e-9)_sb.set(0,0,1);_sb.normalize();_sr.crossVectors(_su,_sb).normalize();
+ SLP.forEach(([l,a,b,c,d])=>{_sp.set(0,0,0).addScaledVector(_sr,a).addScaledVector(_su,b).addScaledVector(_sb,c).normalize().multiplyScalar(d);l.position.copy(sTgt.position).add(_sp)});scene.environmentRotation.y=Math.atan2(_sb.x,_sb.z)};
 const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);  /* Z-up model into Y-up scene */
 
 /* ---------- materials ---------- */
@@ -61,9 +81,10 @@ const weaveTex=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h
 const hempTex=canvasTex(128,512,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle='rgba(80,60,30,.35)';g.lineWidth=2;for(let y=-200;y<h+200;y+=6){g.beginPath();g.moveTo(0,y);g.lineTo(w,y+60);g.stroke()}});
 const M={};
 const mk=(k,o)=>M[k]=new THREE.MeshPhysicalMaterial({roughness:.45,metalness:0,clearcoat:0,...o});
-mk('frame',{roughness:.35,clearcoat:.5,clearcoatRoughness:.2});mk('joint',{roughness:.32,metalness:.5});mk('clip',{roughness:.55});mk('latch',{roughness:.4});
-mk('steel',{color:0xC9CBCE,roughness:.22,metalness:1});mk('damper',{color:0x1C1C1E,roughness:.75});mk('tyre',{color:0x1A1A1A,roughness:.85});mk('wall',{roughness:.75});
-mk('rim',{color:0x2C2D30,roughness:.3,metalness:.8});mk('spoke',{color:0xB8BABD,roughness:.3,metalness:1});mk('black',{color:0x151516,roughness:.5,metalness:.2});mk('touch',{roughness:.55});
+/* finish per part from the page's CMF table (60 deg GU design targets): frame and lugs painted under an 85 GU clear, clip shoe 15 GU, latch tab 30 GU, saddle and grips 10 GU, tyre walls 5 GU */
+mk('frame',{roughness:.34,clearcoat:1,clearcoatRoughness:.05});mk('joint',{roughness:.34,metalness:.05,clearcoat:1,clearcoatRoughness:.05});mk('clip',{roughness:.62});mk('latch',{roughness:.42});
+mk('steel',{color:0xC9CBCE,roughness:.22,metalness:1});mk('rail',{color:0xBFC2C6,roughness:.5,metalness:1});/* 316 dovetail rail, bead blasted 20 GU */mk('damper',{color:0x1C1C1E,roughness:.75});mk('tyre',{color:0x1A1A1A,roughness:.85,envMapIntensity:.35});mk('wall',{roughness:.88,envMapIntensity:.45});
+mk('rim',{color:0x2C2D30,roughness:.3,metalness:.8});mk('spoke',{color:0xB8BABD,roughness:.3,metalness:1});mk('black',{color:0x151516,roughness:.5,metalness:.2});mk('touch',{roughness:.72});
 mk('acc',{roughness:.25,clearcoat:.4});mk('lid',{color:0xF4F1EA,roughness:.4});mk('silicone',{color:0xFF3D00,roughness:.6});mk('wire',{color:0x2F3133,roughness:.35,metalness:.7});mk('rack',{color:0x1E1F21,roughness:.35,metalness:.5});mk('pod',{roughness:.45,clearcoat:.2});
 mk('hemp',{color:0xC9A86A,roughness:.85,map:hempTex});
 
@@ -135,7 +156,7 @@ function buildFrame(){const st=STYLES[S.style],t=st.tube,g=new THREE.Group();
  for(const ax of [RA,FA]){torus(ax,WR-.016,.016,M.tyre,g);torus(ax,WR-.03,.006,M.wall,g);torus(ax,WR-.034,.009,M.rim,g);tube(ax.clone().add(V(0,-.05,0)),ax.clone().add(V(0,.05,0)),.03,M.black,g);
   const sg=new THREE.BufferGeometry(),pts=[];for(let k=0;k<28;k++){const a=k/28*Math.PI*2,s=k%2?1:-1;pts.push(ax.x,s*.03,ax.z,ax.x+Math.cos(a)*(WR-.04),0,ax.z+Math.sin(a)*(WR-.04))}sg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.add(new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xB8BABD})))}
  /* stainless rails */
- CL=clipPoints(t);for(const k in CL){const m=mesh(dovetailGeo,M.steel,g);m.applyMatrix4(basis(CL[k].p,CL[k].n,CL[k].ax))}
+ CL=clipPoints(t);for(const k in CL){const m=mesh(dovetailGeo,M.rail,g);m.applyMatrix4(basis(CL[k].p,CL[k].n,CL[k].ax))}
  /* name on the top tube, both sides */
  const a=SC.clone().add(V(.01,0,-.004)),b=HTT.clone().add(V(-.012,0,-.012)),L=a.distanceTo(b);
  const nameTex=canvasTex(512,2048,(c,w,h)=>{c.clearRect(0,0,w,h);c.save();c.translate(w*.25,h/2);c.rotate(-Math.PI/2);c.fillStyle=S.ink;c.font='400 150px Anton, Impact, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(S.name,0,0);c.restore();c.save();c.translate(w*.75,h/2);c.rotate(Math.PI/2);c.fillStyle=S.ink;c.font='400 150px Anton, Impact, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(S.name,0,0);c.restore()});
@@ -238,7 +259,7 @@ r.setAnimationLoop(()=>{if(!vis)return;
  if(fly){const k=Math.min(1,(performance.now()-fly.s)/(RM?1:900)),e=1-Math.pow(1-k,3);cam.position.lerpVectors(fly.p0,fly.p,e);ctl.target.lerpVectors(fly.t0,fly.t,e);if(k>=1)fly=null}
  if(Math.abs(pop-popT)>.001){pop+=(popT-pop)*(RM?1:.12);applyPop()}
  runIntro();
- ctl.update();r.render(scene,cam)});
+ ctl.update();placeStudio();r.render(scene,cam)});
 
 /* ---------- loads section (first-pass beam model + clip hand calcs) ---------- */
 fetch('data/frame_check.json').then(r=>r.json()).then(d=>{
@@ -252,11 +273,14 @@ D.querySelectorAll('[data-way]').forEach(b=>b.addEventListener('click',()=>{S.co
 
 /* light scenes */
 const fill=scene.children.find(o=>o.isHemisphereLight),lamp=new THREE.PointLight(0xffa040,0,3);lamp.position.set(.75,.95,.05);scene.add(lamp);
-const SC2={studio:{s:[0xffffff,1.6],h:.45,e:1,p:[.5,5,1.3],g:.24,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
+const SC2={studio:{s:[0xfff4e8,2.6],h:.3,e:1.0,p:[.5,5,1.3],g:.24,l:0},golden:{s:[0xffc27a,2.4],h:.3,e:1.05,p:[3.5,1.4,1.5],g:.3,l:0},night:{s:[0x8fb0ff,.55],h:.12,e:1.15,p:[-2,3,2],g:.35,l:1.6}};
+/* switching presets: STUDIO uses the studio environment and the camera-relative key, fill and rim; Golden hour and Night ride get back the room environment, their sun aimed at the origin and the fixed rim, as before */
+const studioLook=on=>{studioOn=on;scene.environment=on?STUDIO_ENV:ROOM_ENV;scene.environmentRotation.y=0;sfill.intensity=on?.45:0;sun.shadow.radius=on?7:2.5;const ms=on?768:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}sun.target=on?sTgt:oTgt;rim.target=on?sTgt:oTgt;if(!on)rim.position.set(-2.2,1.7,-2.8);placeStudio()};
+studioLook(true);r.toneMappingExposure=SC2.studio.e;fill.intensity=SC2.studio.h;sun.color.set(SC2.studio.s[0]);sun.intensity=SC2.studio.s[1];
 /* floor strength per light and theme: on the dark studio stage a 22% black shadow disappears, so it runs darker there and the rim comes up */
 let curSc='studio';const darkUI=()=>{const t=D.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&!matchMedia('(prefers-color-scheme: light)').matches)};
 const FLOOR={studio:[[.24,.26,.5,.9],[.62,.6,.9,1.5]],golden:[[.3,.32,.55,.7],[.3,.32,.55,.7]],night:[[.35,.5,.8,1.3],[.35,.5,.8,1.3]]};
 const floorTone=()=>{const [g,b,t,rm]=FLOOR[curSc][darkUI()?1:0];ground.material.opacity=g;floorBody.material.opacity=b;floorTyres.forEach(m=>m.material.opacity=t);rim.intensity=rm};
 floorTone();new MutationObserver(floorTone).observe(D.documentElement,{attributes:true,attributeFilter:['data-theme']});try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',floorTone)}catch(e){}
-D.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc,c=SC2[k];sun.color.set(c.s[0]);sun.intensity=c.s[1];fill.intensity=c.h;r.toneMappingExposure=c.e;sun.position.set(...c.p);curSc=k;floorTone();lamp.intensity=c.l;
+D.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc,c=SC2[k];sun.color.set(c.s[0]);sun.intensity=c.s[1];fill.intensity=c.h;r.toneMappingExposure=c.e;sun.position.set(...c.p);curSc=k;studioLook(k==='studio');floorTone();lamp.intensity=c.l;
  stage.classList.toggle('golden',k==='golden');stage.classList.toggle('night',k==='night');D.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
