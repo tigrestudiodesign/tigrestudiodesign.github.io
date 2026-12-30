@@ -1816,6 +1816,15 @@ a:focus-visible{outline-color:var(--or)}
 .knx-as{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}
 .knx-as li{background:#111113;padding:12px 12px 14px;min-width:0}.knx-as b{font:700 11px var(--mono);color:#FF5A1F}.knx-as h3{font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}.knx-as p{margin:0;font-size:13px;line-height:1.35;color:#C9C4BA}
 .knx-tb th[scope=row]{font-weight:700;white-space:nowrap}.knx-tb td,.knx-tb th{padding-right:14px;vertical-align:top}.knx-tb td:nth-child(4){color:#FF5A1F;font-family:var(--mono);font-size:12px}
+.knx-ex{margin:40px 0 0}.knx-ex .knx-h3{margin:0 0 12px}.knx-ex-im{position:relative;background:#CFC8BB}.knx-ex-im img{display:block;width:100%;height:auto}
+.knx-ex-n{position:absolute;transform:translate(-50%,-100%);font:700 11px/1 var(--mono);color:#0B0B0C;background:#FF5A1F;padding:5px 7px;white-space:nowrap;letter-spacing:.04em;pointer-events:none}
+.knx-ex-n span{text-transform:uppercase}.knx-ex-n.dn{transform:translate(-50%,0)}
+.knx-ex-k{list-style:none;margin:1px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}
+.knx-ex-k li{background:#111113;padding:12px 12px 14px;min-width:0}.knx-ex-k b{font:700 11px var(--mono);color:#FF5A1F}.knx-ex-k h4{font-family:var(--head);font-size:15px;text-transform:uppercase;margin:6px 0 4px;line-height:1.05}
+.knx-ex-k p{margin:0;font-size:13px;line-height:1.35;color:#C9C4BA}.knx-ex-k small{display:block;margin-top:4px;font:400 11px/1.4 var(--mono);color:#8F8A80;text-transform:uppercase}
+@media(min-width:900px){.knx-ex-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}.knx-ex-g .knx-ex-k{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;margin:0;border:0}.knx-ex-g .knx-ex-k li{padding:9px 12px}.knx-ex-g .knx-ex-k h4{margin:3px 0 2px}.knx-ex-g .knx-ex-k small{margin-top:2px}.knx-ex-g .knx-ex-im{align-self:start}}
+.knx-ex figcaption{font:400 12px/1.5 var(--mono);color:#C9C4BA;margin:10px 0 0;max-width:110ch}.knx-ex figcaption b{color:#FF5A1F;margin-right:8px}
+@media(max-width:760px){.knx-ex-n{padding:3px 5px;font-size:10px}.knx-ex-n span{display:none}.knx-ex-k{grid-template-columns:minmax(0,1fr)}.knx-ex-k li{display:grid;grid-template-columns:24px 92px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 10px}.knx-ex-k h4{margin:0;font-size:13px}.knx-ex-k p{font-size:12px}.knx-ex figcaption{font-size:11px}}
 .knx-pp{display:none}.knx-h3{font-family:var(--head);text-transform:uppercase;font-size:22px;margin:48px 0 8px}
 .knx-ts{list-style:none;margin:8px 0 0;padding:0}.knx-ts li{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:16px;padding:10px 0;border-top:1px solid rgba(242,238,230,.22);font-size:15px}
 .knx-ts b{text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.06em}.knx-ts i{font:400 12px/1.4 var(--mono);font-style:normal;color:#FF5A1F;text-align:right}
@@ -4038,8 +4047,20 @@ const knwWays=()=>{const f=(n,w,h,alt,t,c)=>`<figure>${im(['../img/kn__cw_'+n+'.
  <div class="knw-2">${f('seam',1600,1200,'Close-up of the crotch of the X: ribs of one sleeve meet the ribs of the other along a linked seam with no gap','THE SEAM','Two tubes meet on one line. The yarn stops there and a linked seam closes it.')}${f('cuff',1600,1200,'Close-up of a coral ribbed cuff over the end of a satin grey strut with a chamfer, a shallow groove and a recessed bore','THE CUFF','Six rounds in coral and a finished edge. The strut has a chamfer, a groove and a bore.')}</div>
  <p class="knw-n"><b>WHAT YOU ARE LOOKING AT</b> A new Blender model built from the rules on this page: the same loop equation, stitch count and rounds. A solid form now fills the bulge under the knit. It is a render. Nothing has been knitted.</p>
 </div></section>`};
+/* knit-nodes · the sleeve taken apart (render of the plan, tools/kn_exploded.py) */
+const KNE=[['01','X-joint form','Two crossing struts · satin grey #96989E','3D-print the form from the model, sand, satin prime',77.9,13],
+ ['02','Sleeve A','Yarn · matte white #F0EEE8, two-ply','Knit as a tube on a V-bed machine; counts from the model',58.7,20],
+ ['03','Sleeve B','Same yarn, the tube for the other strut','Knit as a tube on a V-bed machine; counts from the model',41.1,22],
+ ['04','Crotch join','Same yarn, on the line where the two tubes meet','Link or hand-sew where the model trims the inner yarn',19.5,37],
+ ['05','Cuffs','Same yarn, the last rounds of each tube','Finish as the shared cuff, fit over the strut ends',64.2,72,1]];
+const knxEx=()=>`<figure class="knx-ex"><h3 class="knx-h3">THE SLEEVE, TAKEN APART</h3>
+ <div class="knx-ex-g"><div class="knx-ex-im">${im(['../img/kn__exploded.webp',1800,1000],'Exploded view of the knit joint, pulled apart along one line: the satin grey X-shaped form on the right, then two matte white rib sleeves, each open where the other sleeve takes over at the crotch, then the white yarn line of the crotch join on the left')}
+ ${KNE.map(([n,h,,,x,y,dn])=>`<b class="knx-ex-n${dn?' dn':''}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}<span> ${h}</span></b>`).join('')}</div>
+ <ol class="knx-ex-k">${KNE.map(([n,h,m,p])=>`<li><b>${n}</b><h4>${h}</h4><p>${m}<small>${p}</small></p></li>`).join('')}</ol></div>
+ <figcaption><b>RENDER OF THE PLAN</b> Blender Cycles, from the same rebuilt model as the PAPER colourway above. Numbers and names follow the part table below. The parts sit apart along one line in the order they go on; 04 is the line where the two sleeves are linked. Nothing has been knitted, printed or linked.</figcaption></figure>`;
 const knxMake=()=>`<section class="band dark section knx-mk"><div class="wrap"><h2 class="sh-title" style="font-size:32px">How A Sleeve Would Be Made</h2><p class="sh-sub">Parts / Process / Order / TARGET tolerances / Planned tests</p>
  <p class="knx-hon"><b>PLAN, NOT A BUILD</b> The script, the counts and the renders are real. Processes are my plan, every tolerance is a TARGET and every test is planned. Behaviour values are rule-of-thumb, not lab data: these tests are how I would check them.</p>
+ ${knxEx()}
  <ol class="knx-as" aria-label="Making order">${KNX.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
  <div class="knx-tw"><table class="tbl knx-tb"><thead><tr><th scope="col">Part</th><th scope="col">Material · colour</th><th scope="col">Process (plan)</th><th scope="col">TARGET tolerance</th></tr></thead>
  <tbody>${KNX.parts.map(([a,b,c,d])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>
