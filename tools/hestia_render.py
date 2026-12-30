@@ -212,7 +212,7 @@ def tube(name, ctrl, prof, zones, ring=40, n=160, ref=(1, 0, 0), sx=None, expo=2
             k = abs(math.sin(math.pi * s[i] / rib[0])) ** 0.7
             f = 1 + rib[1] * (k - 0.5)
         for c0_, s0_, c_, s_ in zip(ca, sa, se(ca), se(sa)):
-            ff = f if (ribw is None or not z[3]) else 1 + ribw(c0_, s0_) * rib[1] * (k - 0.5)
+            ff = f if (ribw is None or not z[3]) else 1 + ribw(c0_, s0_, p + N[i] * rx * c_ + B[i] * ry * s_) * rib[1] * (k - 0.5)
             verts.append(p + N[i] * rx * ff * c_ + B[i] * ry * ff * s_)
         ringz.append(keys.index(z[2]))
     verts = np.array(verts); faces = []; fm = []
@@ -270,9 +270,30 @@ def torus(name, center, axis, R, r, mat, n=64, m=16):
 def _sstep(a, b, x):
     u = min(1.0, max(0.0, (x - a) / (b - a))); return u * u * (3 - 2 * u)
 
-def torso_ribw(ca, sa):
-    """quilting weight around the torso: full on the front, flat under the flank and back vent panels"""
-    return 1.0 - max(_sstep(0.55, 0.8, abs(ca)), _sstep(0.35, 0.6, sa))
+# Dec 29 2026 form pass: a chest yoke panel on the front of the torso (shield outline, dip at the sternum).
+# Outline in (x, z) local to the robot: superellipse with a parabolic dip on the lower half.
+SHAPED = os.environ.get('SHAPED', '1') == '1'
+CH = dict(zc=1.318, hh=0.058, hw=0.138, dip=0.066, NE=5.0, tap=0.12)   # tap: wider at the shoulders than at the sternum
+ROBOT_O = [np.zeros(3)]
+def chest_norm(x, z):
+    hwf = 1.0; dz = z - CH['zc']; nrm = 1.0
+    for _ in range(5):
+        a = x / (CH['hw'] * hwf)
+        b = dz / (CH['hh'] + CH['dip'] * max(0.0, 1 - abs(a))) if dz < 0 else dz / CH['hh']
+        nrm = (abs(a) ** CH['NE'] + abs(b) ** CH['NE']) ** (1.0 / CH['NE'])
+        hwf = 1 + CH['tap'] * max(-1.0, min(1.0, b / max(nrm, 1e-6)))
+    return nrm
+
+def torso_ribw(ca, sa, pt=None, z=None):
+    """quilting weight around the torso: full on the front, flat under the flank and back vent panels
+    (and, in the shaped version, flat under the chest yoke)"""
+    w = 1.0 - max(_sstep(0.55, 0.8, abs(ca)), _sstep(0.35, 0.6, sa))
+    if SHAPED and sa < 0:
+        if pt is not None: x, zz = pt[0] - ROBOT_O[0][0], pt[2] - ROBOT_O[0][2]
+        else: x, zz = None, z
+        if x is not None and zz is not None:
+            w *= _sstep(1.0, 1.12, chest_norm(x, zz))
+    return w
 
 def vent_panel(o, tprof, side, z0=0.99, L=0.46, expo=2.6, rib=(0.075, 0.035), lift=0.0015):
     """a vent panel on the torso flank (x+/x-) or back (y+): rounded-rectangle outline, conforming to the
@@ -334,6 +355,108 @@ def vent_panel(o, tprof, side, z0=0.99, L=0.46, expo=2.6, rib=(0.075, 0.035), li
     pip = build('vent_edge_' + side, np.array(pv), pf, [0] * len(pf), [mi('moss')])
     return [pan, pip]
 
+def piping(name, pts, bases, pr=0.0035, m=14, mat='moss'):
+    """a closed round cord through pts; bases are the matching points on the surface under it"""
+    pts = np.array(pts); n = len(pts); pv = []; pf = []
+    for i in range(n):
+        tg = pts[(i + 1) % n] - pts[i - 1]; tg /= np.linalg.norm(tg)
+        nrm = pts[i] - bases[i]; nrm -= tg * np.dot(nrm, tg); nrm /= np.linalg.norm(nrm); bn = np.cross(tg, nrm)
+        for k in range(m):
+            b_ = 2 * math.pi * k / m; pv.append(pts[i] + (nrm * math.cos(b_) + bn * math.sin(b_)) * pr)
+    for i in range(n):
+        for k in range(m):
+            a = i * m + k; b_ = ((i + 1) % n) * m + k; c = ((i + 1) % n) * m + (k + 1) % m; d = i * m + (k + 1) % m
+            pf.append((a, b_, c, d))
+    return build(name, np.array(pv), pf, [0] * len(pf), [mi(mat)])
+
+def radial_panel(name, surf, outline, mat, lift, thick=0.002, ring=200, rr=30, pr=0.0035, pmat='moss', crown=0.0, wall=None, roll0=0.86):
+    """fill a closed outline(r, th) -> (u, v) with rings, map through surf(u, v, off), solidify, add piping.
+    wall=None: the Dec 29 profile (lift + a crown that stops at r=0.75).
+    wall=h (Dec 30 retry): a pillow: the edge rolls up from the body (piping sits at its foot) to a side wall
+    h high by r~0.88, then crowns smoothly to h + crown in the middle; C1-smooth everywhere, so no dent rings."""
+    ths = np.linspace(0, 2 * math.pi, ring, endpoint=False)
+    def h(r):
+        if wall is None: return lift + crown * (1 - min(1.0, r / 0.75) ** 2)
+        roll = _sstep(1.0, roll0, r)                      # 0 at the edge, 1 inside r=roll0
+        return 0.0009 + wall * roll + crown * (1 - r * r) ** 2
+    u0, v0 = outline(0.0, 0.0)
+    verts = [surf(u0, v0, h(0.0))]; faces = []
+    for i in range(1, rr + 1):
+        r = (i / rr) ** (0.8 if wall is None else 0.6)
+        for th in ths:
+            u, v = outline(r, th); verts.append(surf(u, v, h(r)))
+    for j in range(ring): faces.append((0, 1 + j, 1 + (j + 1) % ring))
+    for i in range(rr - 1):
+        a0 = 1 + i * ring; a1 = a0 + ring
+        for j in range(ring): faces.append((a0 + j, a1 + j, a1 + (j + 1) % ring, a0 + (j + 1) % ring))
+    if wall is not None:
+        # make the faces wind outward, so SOLIDIFY (offset -1) grows into the body, not out of it (the thigh outline
+        # runs the other way round from the chest one, which buried the thigh piping under a 5 mm thicker pad)
+        V = np.array(verts); f = faces[ring * (rr // 2)]
+        fn = np.cross(V[f[1]] - V[f[0]], V[f[3]] - V[f[0]]); uu, vv = outline(0.5, 0.0)
+        if np.dot(fn, surf(uu, vv, 0.01) - surf(uu, vv, 0.0)) < 0: faces = [tuple(reversed(q)) for q in faces]
+    pan = build(name, np.array(verts), faces, [0] * len(faces), [mi(mat)])
+    if wall is not None and pmat == 'moss':
+        # the rib-knit moss material is mapped for the sleeves; on a thin cord with no UVs it samples pale, so the
+        # piping gets its own plain slate-moss cord material (same colour, matte, a little sheen)
+        if 'pipe' not in M: M['pipe'] = plain('piping cord moss', P['moss'], 0.6, sheen=0.3)
+        pmat = 'pipe'
+    if wall is not None: pan.modifiers.new('ss', 'SUBSURF').levels = 1; pan.modifiers['ss'].render_levels = 1
+    sol = pan.modifiers.new('s', 'SOLIDIFY'); sol.thickness = thick; sol.offset = -1
+    pts = []; bases = []
+    # retry 2 (Dec 30): the piping sits on the top edge of the wall (the seam between the panel face and its
+    # rolled side), so it shows on every side of the panel, also the side that faces away from the camera
+    rp = 1.0 if wall is None else min(1.0, roll0 + 0.025)
+    for th in ths:
+        u, v = outline(rp, th)
+        pts.append(surf(u, v, (lift + pr * 0.2) if wall is None else h(rp) + pr * 0.35)); bases.append(surf(u, v, 0.0))
+    return [pan, piping(name + '_edge', pts, bases, pr=pr, mat=pmat)]
+
+def chest_yoke(o, tprof, z0=0.99, L=0.46, expo=2.6):
+    """front chest yoke: smooth knit panel 2 mm proud on the flattened front of the torso, bound edge"""
+    se = lambda c: np.sign(c) * np.abs(c) ** (2.0 / expo)
+    def surf(u, z, off):
+        t = (z - z0) / L; rx, ry = tprof(t)
+        ca = np.clip(np.sign(u) * (abs(u) / rx) ** (expo / 2.0), -1, 1); sa = -math.sqrt(max(0.0, 1 - ca * ca))
+        p = np.array((rx * se(ca), ry * se(sa), z))
+        nx = np.sign(p[0]) * abs(p[0] / rx) ** (expo - 1) / rx; ny = np.sign(p[1]) * abs(p[1] / ry) ** (expo - 1) / ry
+        nn = np.array((nx, ny, 0.0)); nn /= max(1e-9, np.linalg.norm(nn))
+        return np.array(o) + p + nn * off
+    NE = CH['NE']
+    def outline(r, th):
+        c, s_ = math.cos(th), math.sin(th)
+        C = np.sign(c) * abs(c) ** (2 / NE); S = np.sign(s_) * abs(s_) ** (2 / NE)
+        u = r * CH['hw'] * (1 + CH['tap'] * S) * C; a = C
+        hz = CH['hh'] + (CH['dip'] * max(0.0, 1 - abs(a)) if S < 0 else 0.0)   # V: a point under the sternum tab
+        return u, CH['zc'] + r * S * hz
+    return radial_panel('chest_yoke', surf, outline, 'oat', 0.0028, thick=0.006, rr=44, pr=0.0026, crown=float(os.environ.get('CH_CROWN', '0.003')), wall=float(os.environ.get('CH_WALL', '0.007')), roll0=float(os.environ.get('CH_ROLL', '0.9')))
+
+PADW = (float(os.environ.get('PADW0', '0.50')), 0.18)   # Dec 30: half-width in radians at the hip / taper to the knee (was 0.64 / 0.24): outline ~1 cm inside the thigh silhouette
+def thigh_pad(tag, ctrl, prof, n=200, t0=0.155, t1=0.395, phi0=None, ref=(1, 0, 0)):
+    """front thigh pad on the leg sleeve: tapered outline (wide at the hip, narrow above the knee), 2.5 mm proud, bound edge"""
+    if phi0 is None: phi0 = math.radians(float(os.environ.get('PADPHI', '90')))
+    path = catmull(ctrl, n)
+    seg = np.linalg.norm(np.diff(path, axis=0), axis=1); sl = np.concatenate([[0], np.cumsum(seg)]); T = sl / sl[-1]
+    tang = np.gradient(path, axis=0); tang /= np.linalg.norm(tang, axis=1)[:, None]
+    r0 = np.array(ref, float); N = []; nn = r0 - tang[0] * np.dot(r0, tang[0]); nn /= np.linalg.norm(nn)
+    for i in range(len(path)):
+        nn = nn - tang[i] * np.dot(nn, tang[i]); nn /= np.linalg.norm(nn); N.append(nn.copy())
+    N = np.array(N); B = np.cross(tang, N)
+    def at(t):
+        i = np.clip(np.searchsorted(T, t) - 1, 0, len(T) - 2); f = (t - T[i]) / max(1e-9, T[i + 1] - T[i])
+        P_ = path[i] * (1 - f) + path[i + 1] * f; n_ = N[i] * (1 - f) + N[i + 1] * f; b_ = B[i] * (1 - f) + B[i + 1] * f
+        return P_, n_ / np.linalg.norm(n_), b_ / np.linalg.norm(b_)
+    def surf(phi, t, off):
+        P_, n_, b_ = at(t); d = n_ * math.cos(phi) + b_ * math.sin(phi); return P_ + d * (prof(t) + off)
+    tc = (t0 + t1) / 2; ht = (t1 - t0) / 2; NE = 4.0
+    def outline(r, th):
+        c, s_ = math.cos(th), math.sin(th)
+        C = np.sign(c) * abs(c) ** (2 / NE); S = np.sign(s_) * abs(s_) ** (2 / NE)
+        t = tc - r * ht * S                                   # S>0 = top (smaller t is higher up the leg)
+        w = PADW[0] - PADW[1] * (t - t0) / (t1 - t0)                # half-width in radians: wide at the hip, narrow at the knee
+        return phi0 + r * w * C, t
+    return radial_panel('thigh_pad' + tag, surf, outline, 'oat', 0.0026, thick=0.005, rr=44, pr=0.0026, crown=float(os.environ.get('TP_CROWN', '0.003')), wall=float(os.environ.get('TP_WALL', '0.004')))
+
 # ---------------------------------------------------------------- the robot
 POSE = 'carry' if SHOT == 'living' else 'stand'
 HANDS = SHOT in ('heroH', 'handH') or os.environ.get('HANDS') == 'knit'
@@ -387,6 +510,7 @@ def bind(tag, ctrl, prof, t, mat='champ', r=.0030, n=200, grow=.002, up=(1, 0, 0
     return torus('bind' + tag, path[i], tg, prof(t) + grow, r, mat, n=96, m=14)
 def robot(off=(0, 0, 0), explode=0.0):
     o = np.array(off, float); parts = []
+    ROBOT_O[0] = o
     # torso: wide soft superellipse, vents on the flanks, terracotta sternum tab
     def tprof(t):
         w = lerpk(t, [(0, 0.15), (0.25, 0.165), (0.62, 0.205), (0.86, 0.2), (1, 0.16)])
@@ -399,6 +523,7 @@ def robot(off=(0, 0, 0), explode=0.0):
                       ring=64, n=140, ref=(1, 0, 0), expo=2.6, rib=(0.075, 0.035), ribw=torso_ribw))
     for side in ('x+', 'x-', 'y+'):
         parts += vent_panel(o, tprof, side)
+    if SHAPED and SHOT != 'zones': parts += chest_yoke(o, tprof)
     # sternum touch tab: a soft terracotta pill, the one place to tap or guide
     parts.append(tube('tab', [o + (-0.06, -0.143, 1.29), o + (0.06, -0.143, 1.29)], lambda t: (0.02 * rounded(t, 0.35, 0.3), 0.008 * rounded(t, 0.35, 0.3)),
                       [(0, 1, 'terra', False)], ring=32, n=40, ref=(0, 0, 1), expo=2.2))
@@ -451,6 +576,7 @@ def robot(off=(0, 0, 0), explode=0.0):
         prof = lambda t: lerpk(t, [(0, 0.05), (0.06, 0.054), (0.11, 0.08), (0.3, 0.074), (0.44, 0.06), (0.5, 0.058), (0.56, 0.06), (0.66, 0.063), (0.8, 0.05), (0.92, 0.038), (1, 0.034)]) * rounded(t, 0.03, 0.6)
         zones = [(0, 0.06, 'moss', False), (0.06, 0.13, 'moss', True), (0.13, 0.42, 'oat', False), (0.42, 0.56, 'moss', True), (0.56, 0.9, 'birch', False), (0.9, 1, 'moss', True)]
         parts.append(tube('leg%d' % sgn, ctrl, prof, zones, ring=40, n=200, rib=(0.0115, 0.13)))
+        if SHAPED and SHOT != 'zones': parts += thigh_pad('%d' % sgn, ctrl, prof)
         if HANDS:
             for tb in (.42, .56, .9): parts.append(bind('l%d%s' % (sgn, tb), ctrl, prof, tb))
         # foot: soft rounded pad, champagne heel tab
@@ -575,7 +701,9 @@ if SHOT in ('heroH', 'handH'):
     for mn in ('oatmeal knit', 'birch knit'):
         for nd in bpy.data.materials[mn].node_tree.nodes:
             if nd.type == 'BUMP': nd.inputs['Strength'].default_value = 0.10 if SHOT == 'heroH' else .3
-    if SHOT == 'heroH': cam((1.95, -3.55, 1.25), (0.02, -.04, 0.915), 70)
+    if SHOT == 'heroH' and os.environ.get('CAMH'):   # inspection camera: "x,y,z;lx,ly,lz;lens" (checks only, same light)
+        _c = [tuple(float(v) for v in q.split(',')) for q in os.environ['CAMH'].split(';')]; cam(_c[0], _c[1], _c[2][0])
+    elif SHOT == 'heroH': cam((1.95, -3.55, 1.25), (0.02, -.04, 0.915), 70)
     else:
         c_ = cam((0.98, -1.05, 1.45), (0.215, -0.30, 1.12), 92); c_.data.dof.use_dof = True; c_.data.dof.focus_distance = (Vector((0.98, -1.05, 1.45)) - Vector((0.235, -0.33, 1.13))).length; c_.data.dof.aperture_fstop = 5.6
 
@@ -1138,6 +1266,10 @@ if os.environ.get('RAYDBG'):
     for pt in [(0.3, -0.5, 0.01), (0.2, 0.0, 1.0), (-0.5, 0.5, 0.01)]:
         hit = sc.ray_cast(dg, Vector(pt) + Vector((0,0,0.02)), -dl)
         print(pt, hit[0], hit[4].name if hit[0] else None)
+    raise SystemExit
+if os.environ.get('PDBG'):
+    for ob in sc.objects:
+        if ob.name.startswith(('thigh_pad', 'chest_yoke')): print('OBJ', ob.name, len(ob.data.vertices), [m.name for m in ob.data.materials], ob.hide_render, tuple(round(v,3) for v in ob.dimensions))
     raise SystemExit
 os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
 sc.render.filepath = OUT
