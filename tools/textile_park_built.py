@@ -29,17 +29,19 @@ def path(pts, r, m, cyc=False):
     c = bpy.data.curves.new('p', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 4; s = c.splines.new('POLY'); s.points.add(len(pts) - 1)
     for i, p in enumerate(pts): s.points[i].co = (*p, 1)
     s.use_cyclic_u = cyc; o = bpy.data.objects.new('p', c); sc.collection.objects.link(o); c.materials.append(m); return o
-up = V3((0, 0, LIFT))
+up = V3((0, 0, LIFT)); sys.path.insert(0, HERE); import textile_park_node as TN; WELD = TN.weld_mat(lin, '#EEECEB')
+SOCK = {}                                                           # node -> sockets (dir, length, radius); hardware proposed, see textile_park_node.py
 for a, b in FRAME:
-    a, b = V3(a) + up, V3(b) + up; d = (b - a).normalized(); tube(a, b, TR, FR)
-    for p, s in ((a, 1), (b, -1)):
-        q = p + d * s * (HUB * .86); bpy.ops.mesh.primitive_torus_add(major_radius=TR + .001, minor_radius=.0055, major_segments=48, minor_segments=10, location=q); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); add(o, FR)
+    a3, b3 = V3(a) + up, V3(b) + up; d = (b3 - a3).normalized(); tube(a3, b3, TR, FR)
+    for p, u in ((tuple(a), d), (tuple(b), -d)): SOCK.setdefault(p, []).append((tuple(u), TN.LS, TN.RS)); TN.bead(V3(p) + up, u, TN.LS, TR, WELD)
 for p in NODES:
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=56, ring_count=28, radius=HUB, location=V3(p) + up); add(bpy.context.object, FR)
-    if abs(p[2]) < 1e-3:                                             # foot: short post, plate, four bolts
+    ss = SOCK.get(tuple(p), [])
+    if abs(p[2]) < 1e-3: ss = ss + [((0, 0, -1), LIFT - .027 if 'FE' not in globals() else .092, .052)]
+    TN.node(V3(p) + up, ss, FR)
+    if abs(p[2]) < 1e-3:                                             # foot: short post, plate, four bolts with washer and nut
         x, y = p[0], p[1]; tube((x, y, .02), (x, y, LIFT), .045, FR); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.17, depth=.018, location=(x, y, .018)); o = bpy.context.object; bv = o.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 3; bv.limit_method = 'ANGLE'; add(o, FR)
         for k in range(4):
-            t = math.pi / 4 + k * math.pi / 2; bx, by = x + .125 * math.cos(t), y + .125 * math.sin(t); bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=.017, depth=.014, location=(bx, by, .034)); add(bpy.context.object, ZN, False); tube((bx, by, .03), (bx, by, .052), .009, ZN, 20)
+            t = math.pi / 4 + k * math.pi / 2; bx, by = x + .125 * math.cos(t), y + .125 * math.sin(t); TN.bolt(bx, by, .027, ZN)
 R = parse(B['recipe']); act = feats(B['feature']); INS = .105
 def panel(name, slack):
     poly, to3, fr = P[name]; n = len(poly); cx = sum(p[0] for p in poly) / n; cy = sum(p[1] for p in poly) / n; ap = min(dpoly(poly, (cx, cy)), 9)
