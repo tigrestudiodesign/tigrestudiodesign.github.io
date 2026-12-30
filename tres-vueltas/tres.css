@@ -99,3 +99,26 @@
 @media(max-width:860px){.tvm,.tvm-low{grid-template-columns:minmax(0,1fr)}.tvm-fig{max-width:440px}}
 @media(max-width:520px){.tvm-fig img{border-radius:0 28px 0 0}.tvm-parts li{grid-template-columns:34px minmax(0,1fr);padding:13px 0}.tvm-parts span{font-size:15px}.tvm-cost table{font-size:14.5px}}
 .tvd-night>figure{margin:8px 0 28px}
+/* Dec 30 2026 (b209): the case in 60 seconds in the hero. Desktop: under the title in the left column. Phone: right under the image */
+.tv60{background:#0B0B0C;color:#F2EEE6;padding:6px var(--pad) 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;order:3}
+.tv60-h{margin:0 0 6px;font:800 11px/1.2 var(--mono,monospace);letter-spacing:.14em;color:#9A948A}
+.tv60>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(242,238,230,.22)}
+.tv60>div>span{font:800 11px/1.3 var(--mono,monospace);letter-spacing:.14em;color:#FF6A33}
+.tv60>div>p{margin:0;font-size:15px;line-height:1.38;color:#E6E1D8}
+.tv60 a{color:#F2EEE6;text-decoration:underline;text-decoration-color:#FF6A33;text-underline-offset:3px}
+@media(max-width:860px){.phw.tv .phw-t{order:1}.phw.tv>img{order:2}.tv60{padding-top:18px}}
+@media(min-width:861px) and (max-width:1299px){
+.phw.tv{height:auto;grid-template-rows:min(clamp(540px,calc(100svh - 110px),860px),52vw) auto}
+.tv60{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;padding:0 var(--pad) 26px}
+.tv60-h{grid-column:1/-1;padding-top:16px}
+.tv60>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1300px){
+.phw.tv{grid-template-rows:minmax(0,1fr) auto}
+.phw.tv>img{grid-row:1/span 2}
+.phw.tv .phw-t{grid-row:1;align-self:end;padding-bottom:clamp(14px,1.6vw,24px);gap:16px}
+.phw.tv h1{font-size:clamp(44px,4.7vw,92px)}
+.tv60{grid-column:1;grid-row:2;align-self:start;padding:0 clamp(20px,2.6vw,44px) clamp(20px,2.4vw,40px) var(--pad)}
+.tv60>div{padding:7px 0}
+.tv60>div>p{font-size:14.5px}
+}
