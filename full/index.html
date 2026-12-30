@@ -5090,6 +5090,13 @@ const TZX={
 .tzx-tb th[scope=row]{white-space:nowrap}.tzx-tb td,.tzx-tb th{padding-right:14px;vertical-align:top}.tzx-tb .t{color:var(--accent-text,#AD3409);font-family:var(--mono);font-size:12px}
 .tzx-ph,.tzx-tsp{display:none}
 .tzx-h3{font-size:20px;text-transform:uppercase;margin:36px 0 0}
+.tzx-cs{margin:8px 0 0;max-width:1100px}.tzx-cs .tzx-cn{font:400 12px/1.5 var(--mono);margin:0 0 10px;max-width:90ch}.tzx-cs .tzx-cn b{color:var(--accent-text,#AD3409);margin-right:8px}
+.tzx-ct{width:100%;border-collapse:collapse;font-size:14px}.tzx-ct th,.tzx-ct td{text-align:left;padding:7px 12px 7px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);vertical-align:top}
+.tzx-ct thead th{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-top:0;border-bottom:2px solid currentColor}.tzx-ct th[scope=row]{font:700 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tzx-ct .n{text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap;padding-right:0;padding-left:12px}.tzx-ct td.n:last-child{font-weight:700}
+.tzx-ct tfoot th,.tzx-ct tfoot td{border-top:1px solid color-mix(in srgb,currentColor 40%,transparent)}.tzx-ct tfoot tr.tot th,.tzx-ct tfoot tr.tot td{border-top:2px solid currentColor;font-weight:700;font-size:15px}.tzx-ct tfoot tr.tot td.n{color:var(--accent-text,#AD3409)}
+.tzx-cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;margin:16px 0 0}.tzx-cg h4{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}.tzx-cg ul{list-style:none;margin:0;padding:0;font-size:14px}.tzx-cg li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}.tzx-cg li span:last-child{font-family:var(--mono);font-size:13px;white-space:nowrap}.tzx-cg p{margin:0;font-size:14px;line-height:1.45}
+@media(max-width:760px){.tzx-ct .w{display:none}.tzx-ct{font-size:13px}.tzx-ct th,.tzx-ct td{padding:6px 6px 6px 0}.tzx-ct .n{padding-left:6px;font-size:12px}.tzx-ct th[scope=row]{font-size:10.5px;white-space:normal}.tzx-cg{grid-template-columns:minmax(0,1fr)}.tzx-cs .tzx-cn{font-size:11px}}
 .tzx-ts{list-style:none;margin:8px 0 0;padding:0}.tzx-ts li{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,auto);gap:16px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
 .tzx-ts b{text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.06em}.tzx-ts i{font:400 12px/1.4 var(--mono);font-style:normal;color:var(--accent-text,#AD3409);text-align:right;max-width:30ch}
 @media(max-width:1100px){.tzx-as{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -5116,6 +5123,19 @@ const TZX={
   ['Lip band','Woven faja band, 8.5 mm','Bound over the top edge of the braid after the upper is stitched on','Width 8.5 ±0.3 mm · hides the upper-to-braid stitch line'],
   ['Stitching','Waxed thread','Upper hand-stitched to the braid edge on the last, alpargata-style','Pitch 6 ±1 mm · every stitch through the top braid row']],
  steps:[['Braid','Braid, coil and stitch the fique midsole'],['Outsole','Cement the rubber to the braid'],['Paint','Paint and fix the manta, cut panels'],['Weave','Weave the leather vamp'],['Close','Join toe, vamp, heel and lining, piping in the topline'],['Last + sew','Upper on the last, hand-stitched to the braid'],['Bind','Lip band over the braid edge'],['Finish','Faja strap, heel tab, clean and check']],
+ cost:{batch:200,rate:4,scrap:8,rows:[
+  ['Midsole','Fique fibre about 0.4 kg, waxed thread',1.60,3.0],
+  ['Outsole','Rubber compound, cement',1.40,0.3],
+  ['Toe cap + heel','Cotton manta, pigment, backing',1.40,1.0],
+  ['Vamp','Veg-tan leather about 1.5 sq ft, backing',7.90,1.5],
+  ['Lining','Cotton twill about 0.2 m',0.80,0],
+  ['Piping','Gold PVD cord about 0.9 m',1.50,0],
+  ['Strap','Faja band about 0.6 m',1.80,0.3],
+  ['Heel tab','Cast brass, hammered, gold PVD, two per pair',3.50,0.2],
+  ['Lip band','Faja band about 1.6 m',1.60,0.5],
+  ['Stitching','Waxed thread',0.40,0],
+  ['Assembly','Close, last, hand-sew to the braid, finish (steps 05, 06, 08)',0,2.5]],
+  tool:[['Lasts, 8 sizes, one pair each',480],['Outsole cutting dies, 8 sizes',440],['Outsole texture plate',600],['Heel tab casting pattern',250]]},
  tests:[['Wet + dry','Soak the sole unit 30 minutes, dry 24 hours, measure: fique swells and shrinks with water','TARGET length change ≤ 2 %, braid stays closed'],
   ['Midsole set','Wear a pair for a week, measure heel and ball height','TARGET height loss ≤ 2 mm'],
   ['Sole bond','Peel the rubber from the braid on a cut sample','TARGET ≥ 3 N/mm'],
@@ -5132,7 +5152,18 @@ const tzxMake=()=>`<section class="band light section tzx-mk"><div class="wrap">
  <h3 class="tzx-h3">What I Would Test First</h3>
  <ol class="tzx-ts">${TZX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>${g}</i></li>`).join('')}</ol>
  <div class="tzx-ph tzx-tsp">${TZX.tests.map(([h,t,g])=>`<details><summary><b>${h}</b><span>${g}</span></summary><dl><dt>Planned test</dt><dd>${t}</dd></dl></details>`).join('')}</div>
+ ${tzxCost()}
 </div></section>`;
+const tzxCost=()=>{const C=TZX.cost,f=v=>'$'+v.toFixed(2),mat=C.rows.reduce((a,r)=>a+r[2],0),hrs=C.rows.reduce((a,r)=>a+r[3],0),lab=hrs*C.rate,sub=mat+lab,scr=sub*C.scrap/100,tot=sub+scr,tl=C.tool.reduce((a,t)=>a+t[1],0);
+ return `<h3 class="tzx-h3">Cost Per Pair · Estimate</h3>
+ <div class="tzx-cs"><p class="tzx-cn"><b>ESTIMATE, NOT A QUOTE</b>My planning numbers for a batch of ${C.batch} pairs made by hand in a small workshop: workshop labour at $${C.rate.toFixed(2)} an hour, ${C.scrap} % added for scrap and rejects, prices in US dollars before shipping, duty and packaging. No workshop has priced it yet.</p>
+ <table class="tzx-ct"><thead><tr><th scope="col">Part</th><th scope="col" class="w">What goes in</th><th scope="col" class="n">Material</th><th scope="col" class="n">Labour</th><th scope="col" class="n">Per pair</th></tr></thead>
+ <tbody>${C.rows.map(([p,w,m,h])=>`<tr><th scope="row">${p}</th><td class="w">${w}</td><td class="n">${m?f(m):'–'}</td><td class="n">${h?h.toFixed(1)+' h':'–'}</td><td class="n">${f(m+h*C.rate)}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">Subtotal</th><td class="w"></td><td class="n">${f(mat)}</td><td class="n">${hrs.toFixed(1)} h</td><td class="n">${f(sub)}</td></tr>
+ <tr><th scope="row">Scrap ${C.scrap} %</th><td class="w"></td><td class="n"></td><td class="n"></td><td class="n">${f(scr)}</td></tr>
+ <tr class="tot"><th scope="row">Per pair</th><td class="w">ESTIMATE · ${C.batch} pairs</td><td class="n"></td><td class="n"></td><td class="n">${f(tot)}</td></tr></tfoot></table>
+ <div class="tzx-cg"><div><h4>One-off tooling · estimate, not in the pair price</h4><ul>${C.tool.map(([t,v])=>`<li><span>${t}</span><span>$${v.toLocaleString('en-US')}</span></li>`).join('')}<li><b>Total</b><b style="font-family:var(--mono);font-size:13px">$${tl.toLocaleString('en-US')}</b></li></ul></div>
+ <div><h4>What drives the cost</h4><p>Hand work is ${Math.round(lab/sub*100)} % of the pair before scrap, and the fique braid alone takes ${C.rows[0][3].toFixed(1)} of the ${hrs.toFixed(1)} hours. The first thing to price would be machine-braided fique tape, coiled and stitched by hand, against the fully hand-braided sole.</p></div></div></div>`};
 const CS={
  'trenza-alpargata':{sub:'Moncler-level finish, Muisca roots',
   hf:(p,hero,label,facts)=>`${TZX.css}<section class="band dark tzx-hf"><div class="wrap">
