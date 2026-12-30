@@ -13,6 +13,7 @@ import numpy as np, rhino3dm as r3
 from mathutils import Vector, Matrix
 from shapely.geometry import Polygon, Point, box
 OUT, RX, RY, SPP, DIR = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+V2 = os.environ.get('V2', '1') == '1'   # v2 (Dec 30, b224): flat fused band, flattened thread, needle holes; V2=0 gives the first render
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; K = .01   # 1 unit = 100 mm
 CX, CY = float(os.environ.get('CX', '1418')), float(os.environ.get('CY', '86'))   # window centre, file mm
 WIN = 50.   # half size of the modelled window, mm
@@ -178,12 +179,13 @@ mt = bpy.data.meshes.new('tulle'); mt.from_pydata(VV, [], ED); mt.update()
 t = bpy.data.objects.new('tulle', mt); bpy.context.collection.objects.link(t); t.scale = (K, K, K)
 wm = t.modifiers.new('wf', 'WIREFRAME'); wm.thickness = .16; wm.use_even_offset = True; wm.use_relative_offset = False; wm.offset = 0; mt.shade_smooth(); t.data.materials.append(tu)
 # sealed (hot-cut) tulle edge: a 0.35 mm fused rim on the TEDGE line
-def tube(P, Z, rad, mt_, name, nseg=8):
+def tube(P, Z, rad, mt_, name, nseg=8, flat=1.):
     V = []; F = []
     T_, N_ = frame(P)
+    if flat != 1.: nseg = 12
     for p, tv, nv, z in zip(P, T_, N_, Z):
         for k in range(nseg):
-            a = 2*math.pi*k/nseg; V.append((p[0] + nv[0]*rad*math.cos(a), p[1] + nv[1]*rad*math.cos(a), z + rad*math.sin(a)))
+            a = 2*math.pi*k/nseg; V.append((p[0] + nv[0]*rad*math.cos(a), p[1] + nv[1]*rad*math.cos(a), z + rad*flat*math.sin(a)))
     for i in range(len(P)-1):
         for k in range(nseg): k2 = (k+1) % nseg; F.append([i*nseg+k, i*nseg+k2, (i+1)*nseg+k2, (i+1)*nseg+k])
     F.append(list(range(nseg))[::-1]); F.append(list(range((len(P)-1)*nseg, len(P)*nseg)))
@@ -191,23 +193,48 @@ def tube(P, Z, rad, mt_, name, nseg=8):
 # sealed (hot-cut) edge band: the last 1.1 mm of net fused flat, so the cut line is clean and no cell end sticks out
 EG = ring_pts(TEDGE - .55, .3); _, EN = frame(EG); V = []; F = []
 for p_, n_ in zip(EG, EN):
-    for off, z in ((-.55, BT+.04), (-.50, BT+.17), (.50, BT+.17), (.55, BT+.04)): V.append((p_[0]+n_[0]*off, p_[1]+n_[1]*off, z))
+    if V2: prof_s = ((-.60, BT+.015), (-.45, BT+.05), (-.2, BT+.065), (.2, BT+.065), (.45, BT+.05), (.55, BT+.03), (.58, BT+.01))   # v2: fused FLAT, 0.05 mm proud, feathered into the net
+    else: prof_s = ((-.55, BT+.04), (-.50, BT+.17), (.50, BT+.17), (.55, BT+.04))
+    for off, z in prof_s: V.append((p_[0]+n_[0]*off, p_[1]+n_[1]*off, z))
+ns_ = len(prof_s)
 for i in range(len(EG)-1):
-    for k in range(3): F.append([i*4+k, i*4+k+1, (i+1)*4+k+1, (i+1)*4+k])
-F.append([0, 1, 2, 3][::-1]); F.append([(len(EG)-1)*4+k for k in range(4)])
-seal = mat('seal', '#37393D', .55, grain=.4, gscale=90, sheen=.3, bev=.05); put('seal', mesh_of('seal', V, F), seal)
+    for k in range(ns_-1): F.append([i*ns_+k, i*ns_+k+1, (i+1)*ns_+k+1, (i+1)*ns_+k])
+F.append(list(range(ns_))[::-1]); F.append([(len(EG)-1)*ns_+k for k in range(ns_)])
+seal = mat('seal', '#37393D', .78 if V2 else .55, grain=.25 if V2 else .4, gscale=90, sheen=.45 if V2 else .3, bev=.02 if V2 else .05); so_ = put('seal', mesh_of('seal', V, F), seal)
 # LOCKSTITCH ROW at STI: 2.6 mm stitches, 0.6 mm gaps (needle holes), thread 0.42 mm, ends dipping into the lap
 th = mat('thread', os.environ.get('THC', '#FF5A1F'), .5, grain=.2, gscale=120, sheen=.3, bev=.05)
+holes = []
 SR = ring_pts(STI, .1); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(SR, axis=0), axis=1))])
 nst = 0
 for a in np.arange(s[0] + .8, s[-1] - SL, SL):
-    seg = (s >= a) & (s <= a + SL - .6)
+    a0, a1 = (a - .26, a + SL - .34) if V2 else (a, a + SL - .6)   # v2: each stitch runs hole to hole
+    seg = (s >= a0) & (s <= a1)
     P = SR[seg]
     if len(P) < 4: continue
-    u = (s[seg] - a)/(SL - .6)
-    Z = BT + .04 + .05*np.sin(np.pi*u)**.5 - .40*(1-np.sin(np.pi*u)**.25)   # pulled tight: the crown sits in the net, the ends go down into the lap
-    tube(P, Z, .21, th, 'st'); nst += 1
+    u = (s[seg] - a0)/(a1 - a0)
+    if V2:
+        Z = BT + .02 + .03*np.sin(np.pi*u)**.5 - .55*(1-np.sin(np.pi*u)**.2)   # v2: pulled flat, ends drop into the needle holes
+        tube(P, Z, .23, th, 'st', flat=.62)
+        holes.append(SR[np.argmin(np.abs(s - (a + SL - .3)))])
+    else:
+        Z = BT + .04 + .05*np.sin(np.pi*u)**.5 - .40*(1-np.sin(np.pi*u)**.25)   # pulled tight: the crown sits in the net, the ends go down into the lap
+        tube(P, Z, .21, th, 'st')
+    nst += 1
 print('stitches', nst)
+if V2 and holes:
+    # needle holes: one 0.5 mm hole per gap, punched through the quarter, rim rounded by the backer's bevel
+    cut = bpy.data.meshes.new('holes'); bmh = bmesh.new()
+    for hp in holes + [SR[np.argmin(np.abs(s - (s[0] + .8 - .3)))]]:
+        r_ = bmesh.ops.create_cone(bmh, cap_ends=True, segments=20, radius1=.38, radius2=.38, depth=3.0)
+        bmesh.ops.translate(bmh, verts=r_['verts'], vec=(hp[0], hp[1], BT))
+    bmh.to_mesh(cut); bmh.free(); co_ = bpy.data.objects.new('holes', cut); bpy.context.collection.objects.link(co_); co_.scale = (K, K, K); co_.hide_render = True
+    bo_ = bko.modifiers.new('holes', 'BOOLEAN'); bo_.operation = 'DIFFERENCE'; bo_.object = co_; bo_.solver = 'EXACT'
+    bpy.context.view_layer.objects.active = bko
+    bpy.ops.object.modifier_move_to_index(modifier='holes', index=0)
+    # a dark recess under each hole so it reads as a hole at page size
+    hm = mat('hole', '#141414', .9, bev=.0)
+    for hp in holes:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=.37*K, depth=.05*K, location=(hp[0]*K, hp[1]*K, .2*K)); bpy.context.object.data.materials.append(hm)
 # bed: neutral graded stage under everything
 bd = bpy.data.materials.new('bed'); bd.use_nodes = True; bb = bd.node_tree.nodes['Principled BSDF']; bb.inputs['Base Color'].default_value = hexc('#525458'); bb.inputs['Roughness'].default_value = .8; bb.inputs['Specular IOR Level'].default_value = .25
 bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, -.00002)); bpy.context.object.data.materials.append(bd)
