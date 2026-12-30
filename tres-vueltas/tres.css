@@ -68,3 +68,34 @@
  .tvc-p{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tvc-p em,.tvc-p b{margin:0}
 }
 @media (max-width:520px){.tvc-ways{gap:12px}.tvc-ways img{border-radius:0 28px 0 0}.tvc-ways figcaption{grid-template-columns:1fr;font-size:14px}.tvc-sw{justify-self:start}}
+
+/* HOW THE CHAIR IS MADE (Dec 30 2026): exploded view, parts in order, estimated cost, first tests */
+.tvm{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,3.4vw,56px);align-items:center}
+.tvm-fig{margin:0;position:relative}
+.tvm-fig img{display:block;width:100%;height:auto;border-radius:0 48px 0 0;scale:none!important;translate:none!important;animation:none!important}
+.tvm-n{position:absolute;transform:translate(-50%,-50%);font:800 12px/1 var(--mono,monospace);letter-spacing:.06em;color:#0B0B0C;background:#F2EEE6;border:2px solid #FF5A1F;border-radius:999px;padding:6px 7px;pointer-events:none}
+.tvm-fig figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted)}
+.tvm-parts{list-style:none;margin:0;padding:0}
+.tvm-parts li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line,rgba(128,128,128,.35))}
+.tvm-parts li:first-child{border-top:2px solid var(--ink)}
+.tvm-parts em{font:800 13px/1.5 var(--mono,monospace);font-style:normal;color:var(--hot-ink,#E04A10);letter-spacing:.08em}
+.tvm-parts b{display:block;font:900 clamp(20px,1.7vw,26px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:8px}
+.tvm-parts span{display:block;font-size:16px;line-height:1.45;color:var(--muted)}
+.tvm-parts small{display:block;margin-top:8px;font:700 11px/1.45 var(--mono,monospace);letter-spacing:.06em;color:var(--ink)}
+.tvm-low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);margin-top:clamp(36px,4.4vw,72px)}
+.tvm-low h3{font-size:clamp(22px,2vw,32px);margin:0 0 6px}
+.tvm-tag{font:800 11px/1.3 var(--mono,monospace);letter-spacing:.12em;color:var(--hot-ink,#E04A10);margin:0 0 14px}
+.tvm-cost table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.35}
+.tvm-cost th{text-align:left;font-weight:500;color:var(--muted);padding:9px 12px 9px 0;border-top:1px solid var(--line,rgba(128,128,128,.35))}
+.tvm-cost td{text-align:right;font:700 15px/1.35 var(--mono,monospace);padding:9px 0;border-top:1px solid var(--line,rgba(128,128,128,.35));white-space:nowrap;color:var(--ink)}
+.tvm-cost tr:first-child th,.tvm-cost tr:first-child td{border-top:2px solid var(--ink)}
+.tvm-cost .tvm-sum th,.tvm-cost .tvm-sum td{border-top:2px solid var(--ink);color:var(--ink);font-weight:800}
+.tvm-cost .tvm-once th,.tvm-cost .tvm-once td{font-size:14px;color:var(--muted)}
+.tvm-tests ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.tvm-tests li{counter-increment:t;position:relative;padding:10px 0 12px 38px;border-top:1px solid var(--line,rgba(128,128,128,.35));font-size:16px;line-height:1.45;color:var(--muted)}
+.tvm-tests li:first-child{border-top:2px solid var(--ink)}
+.tvm-tests li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:12px;font:800 12px/1.4 var(--mono,monospace);color:var(--hot-ink,#E04A10)}
+.tvm-tests li b{color:var(--ink)}
+@media(max-width:860px){.tvm,.tvm-low{grid-template-columns:minmax(0,1fr)}.tvm-fig{max-width:440px}}
+@media(max-width:520px){.tvm-fig img{border-radius:0 28px 0 0}.tvm-parts li{grid-template-columns:34px minmax(0,1fr);padding:13px 0}.tvm-parts span{font-size:15px}.tvm-cost table{font-size:14.5px}}
+.tvd-night>figure{margin:8px 0 28px}
