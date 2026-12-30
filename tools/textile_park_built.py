@@ -1,7 +1,7 @@
 """TEXTILE PARK: one Space Ball as it would stand, late afternoon. Frame lines, node positions, hole recipe and colour come from the page's own
 data (#park-data); 80 mm tube as in the Karamba model. New here, and proposed (not in the Grasshopper file): cast hubs with weld rings, base plates
 with four bolts, a doubled hem with eyelets, rope lacing, rubber ring, bench and ball for scale. The deck hangs 60 mm slack, empty.
-usage: python3.11 tools/textile_park_built.py park.json BALL_INDEX OUT.png [W H SPP]   env VIEW hero|hem"""
+usage: python3.11 tools/textile_park_built.py park.json BALL_INDEX OUT.png [W H SPP]   env VIEW hero|hem|foot|probe (PROBE=camx,y,z,targetx,y,z,lens)"""
 import os, sys, math, json, random
 HERE = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[:]; src = open(os.path.join(HERE, 'textile_park_exploded.py')).read()
 OUT = A[3]; W, H, SPP = (int(x) for x in (A[4:7] or (1000, 625, 24))); VIEW = os.environ.get('VIEW', 'hero')
@@ -29,17 +29,19 @@ def path(pts, r, m, cyc=False):
     c = bpy.data.curves.new('p', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 4; s = c.splines.new('POLY'); s.points.add(len(pts) - 1)
     for i, p in enumerate(pts): s.points[i].co = (*p, 1)
     s.use_cyclic_u = cyc; o = bpy.data.objects.new('p', c); sc.collection.objects.link(o); c.materials.append(m); return o
-up = V3((0, 0, LIFT))
+up = V3((0, 0, LIFT)); sys.path.insert(0, HERE); import textile_park_node as TN; WELD = TN.weld_mat(lin, '#EEECEB')
+SOCK = {}                                                           # node -> sockets (dir, length, radius); hardware proposed, see textile_park_node.py
 for a, b in FRAME:
-    a, b = V3(a) + up, V3(b) + up; d = (b - a).normalized(); tube(a, b, TR, FR)
-    for p, s in ((a, 1), (b, -1)):
-        q = p + d * s * (HUB * .86); bpy.ops.mesh.primitive_torus_add(major_radius=TR + .001, minor_radius=.0055, major_segments=48, minor_segments=10, location=q); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); add(o, FR)
+    a3, b3 = V3(a) + up, V3(b) + up; d = (b3 - a3).normalized(); tube(a3, b3, TR, FR)
+    for p, u in ((tuple(a), d), (tuple(b), -d)): SOCK.setdefault(p, []).append((tuple(u), TN.LS, TN.RS)); TN.bead(V3(p) + up, u, TN.LS, TR, WELD)
 for p in NODES:
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=56, ring_count=28, radius=HUB, location=V3(p) + up); add(bpy.context.object, FR)
-    if abs(p[2]) < 1e-3:                                             # foot: short post, plate, four bolts
+    ss = SOCK.get(tuple(p), [])
+    if abs(p[2]) < 1e-3: ss = ss + [((0, 0, -1), LIFT - .027 if 'FE' not in globals() else .092, .052)]
+    TN.node(V3(p) + up, ss, FR)
+    if abs(p[2]) < 1e-3:                                             # foot: short post, plate, four bolts with washer and nut
         x, y = p[0], p[1]; tube((x, y, .02), (x, y, LIFT), .045, FR); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.17, depth=.018, location=(x, y, .018)); o = bpy.context.object; bv = o.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 3; bv.limit_method = 'ANGLE'; add(o, FR)
         for k in range(4):
-            t = math.pi / 4 + k * math.pi / 2; bx, by = x + .125 * math.cos(t), y + .125 * math.sin(t); bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=.017, depth=.014, location=(bx, by, .034)); add(bpy.context.object, ZN, False); tube((bx, by, .03), (bx, by, .052), .009, ZN, 20)
+            t = math.pi / 4 + k * math.pi / 2; bx, by = x + .125 * math.cos(t), y + .125 * math.sin(t); TN.bolt(bx, by, .027, ZN)
 R = parse(B['recipe']); act = feats(B['feature']); INS = .105
 def panel(name, slack):
     poly, to3, fr = P[name]; n = len(poly); cx = sum(p[0] for p in poly) / n; cy = sum(p[1] for p in poly) / n; ap = min(dpoly(poly, (cx, cy)), 9)
@@ -69,14 +71,14 @@ def panel(name, slack):
     for f in o.data.polygons: f.use_smooth = True
     z3 = lambda q: V3(to3(*q)) + up + V3((0, 0, zf(*q)))
     path([z3(q) for q in E], .013, HEM, True)
-    # eyelets every ~160 mm and one rope laced round the tube
+    # eyelets every ~160 mm and one rope laced round the tube, starting 300 mm from each node so the rope stays clear of the socket and bead
     for i in range(n):
-        a, b = V3((*poly[i], 0)), V3((*poly[(i + 1) % n], 0)); L = (b - a).length; cnt = int((L - .30) / .15); pts = []; nrm = (V3((cx, cy, 0)) - (a + b) / 2); d2 = (b - a).normalized(); nrm = (nrm - d2 * nrm.dot(d2)).normalized(); seg = E[i * 24:(i + 1) * 24] + [E[((i + 1) * 24) % len(E)]]
+        a, b = V3((*poly[i], 0)), V3((*poly[(i + 1) % n], 0)); L = (b - a).length; cnt = int((L - .60) / .15); pts = []; nrm = (V3((cx, cy, 0)) - (a + b) / 2); d2 = (b - a).normalized(); nrm = (nrm - d2 * nrm.dot(d2)).normalized(); seg = E[i * 24:(i + 1) * 24] + [E[((i + 1) * 24) % len(E)]]
         for j in range(cnt + 1):
-            t = (.15 + j * (L - .30) / cnt) / L; w = seg[min(23, int(t * 24))]; w2 = seg[min(24, int(t * 24) + 1)]; f = t * 24 - int(t * 24); e = V3((w[0] + (w2[0] - w[0]) * f, w[1] + (w2[1] - w[1]) * f, 0)) + nrm * .032
+            t = (.30 + j * (L - .60) / cnt) / L; w = seg[min(23, int(t * 24))]; w2 = seg[min(24, int(t * 24) + 1)]; f = t * 24 - int(t * 24); e = V3((w[0] + (w2[0] - w[0]) * f, w[1] + (w2[1] - w[1]) * f, 0)) + nrm * .032
             c = a.lerp(b, t); T = V3(to3(*c[:2])) + up; e3 = z3(e[:2]); inn = (V3(to3(*(c + nrm)[:2])) - V3(to3(*c[:2]))).normalized(); axs = (V3(to3(*b[:2])) - V3(to3(*a[:2]))).normalized(); upv = inn.cross(axs).normalized(); upv = upv if upv.z >= 0 else -upv
             bpy.ops.mesh.primitive_torus_add(major_radius=.012, minor_radius=.0035, major_segments=28, minor_segments=8, location=e3 + upv * .002); g = bpy.context.object; g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = upv.to_track_quat('Z', 'Y'); add(g, ZN)
-            stp = axs * (L - .30) / cnt; rr = TR + .0065
+            stp = axs * (L - .60) / cnt; rr = TR + .0065
             pts.append(e3 - upv * .012); pts.append(e3 + upv * .012)
             for h in range(13): an = math.radians(35 + h * 24); pts.append(T + stp * (.12 + .60 * h / 12) + (inn * math.cos(an) + upv * math.sin(an)) * rr)
         path(pts[:-13], .006, ROPE)
@@ -110,6 +112,8 @@ nt.links.new(sk.outputs[0], nt.nodes['Background'].inputs[0]); nt.nodes['Backgro
 s = bpy.data.lights.new('sun', 'SUN'); s.energy = 4.6; s.angle = math.radians(.9); s.color = lin('#FFE3BE')[:3]; so = bpy.data.objects.new('sun', s); sc.collection.objects.link(so); so.rotation_euler = (V3((0, 0, 0)) - V3((-6.2, -5.2, 5.0))).to_track_quat('-Z', 'Y').to_euler()
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
 if VIEW == 'hero': co.location = (2.9, -8.1, 3.75); tg = V3((-.05, 0, 1.52)); cam.lens = 45; fs = 1.6; fd = 7.4
+elif VIEW == 'probe': q = [float(x) for x in os.environ['PROBE'].split(',')]; co.location = q[:3]; tg = V3(q[3:6]); cam.lens = q[6]; fs = 64; fd = 3
+elif VIEW == 'foot': co.location = (1.62, -1.98, .66); tg = V3((1.0, -1.0, .11)); cam.lens = 58; fs = 8; fd = (tg - V3(co.location)).length
 else: co.location = (-.95, -4.05, 2.35); tg = V3((.42, -1.78, 1.50)); cam.lens = 60; fs = 5.6; fd = 2.55
 co.rotation_euler = (tg - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.dof.use_dof = True; cam.dof.focus_distance = fd; cam.dof.aperture_fstop = fs
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 7; sc.cycles.adaptive_threshold = .02
