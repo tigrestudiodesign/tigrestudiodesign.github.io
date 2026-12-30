@@ -83,6 +83,41 @@ def sleeve(col, name, C, rmax=.172, flat=.168, ramp=.05, cap_end=False, m=TPE, s
     sd = o.modifiers.new('SUAVE', 'SUBSURF'); sd.levels = sd.render_levels = 1
     return o
 
+def glide(col, name, C, length_n=120, seg=96, m=TPE):
+    '''shaped clip-on glide (Dec 30 2026, b218): teardrop section - 2 mm wall over the top of the tube, full under it and
+    cut flat as a floor skid (about 16 mm wide); a lengthwise parting line at each side (two-half mould); two grip ribs
+    across the top; tapered lead-ins that close onto the tube at both ends. Targets, not a sampled part.'''
+    C, Ltot = resample([V(p) for p in C], length_n); rings = []
+    RAMP = .07; SKID = .168
+    ribs = (.30, .70); RIBW = .022; RIBH = .007
+    for i, c in enumerate(C):
+        s = Ltot * i / (length_n - 1); e = min(s, Ltot - s); fpos = s / Ltot
+        q = min(e / RAMP, 1.); q = q * q * (3 - 2 * q)
+        T, N1, N2 = frame(C, i); ring = []
+        rib = max(0., 1 - abs(fpos - ribs[0]) * Ltot / RIBW * 2) + max(0., 1 - abs(fpos - ribs[1]) * Ltot / RIBW * 2)
+        rib = min(rib, 1.); rib = rib * rib * (3 - 2 * rib)
+        for k in range(seg):
+            th = 2 * math.pi * k / seg; sn, cn = math.sin(th), math.cos(th)
+            lo = max(0., -sn) ** .8
+            ru = .160 + .046 * lo; rv = .160 + .034 * lo
+            top = max(0., sn - .25) / .75
+            ru += RIBH * rib * top; rv += RIBH * rib * top
+            pl = max(0., 1 - abs(sn) / .045)                     # parting line groove at the two sides
+            ru -= .0035 * pl * q
+            ru = TR + .002 + (ru - TR - .002) * q; rv = TR + .002 + (rv - TR - .002) * q
+            p = c + ru * cn * N1 + rv * sn * N2
+            if p.z < c.z - SKID: p.z = c.z - SKID
+            ring.append(p)
+        rings.append(ring)
+    v = [p for ring in rings for p in ring]; f = []
+    for i in range(len(rings) - 1):
+        for k in range(seg): f.append((i * seg + k, i * seg + (k + 1) % seg, (i + 1) * seg + (k + 1) % seg, (i + 1) * seg + k))
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in v], [], f)
+    for p in me.polygons: p.use_smooth = True
+    me.materials.append(m); o = bpy.data.objects.new(name, me); col.objects.link(o)
+    sd = o.modifiers.new('SUAVE', 'SUBSURF'); sd.levels = sd.render_levels = 1
+    return o
+
 def window(P, i0, length):
     'points of polyline P from index i0 along about length units (both directions half)'
     P = [V(p) for p in P]; out = [P[i0]]; a = i0; s = 0
@@ -95,7 +130,7 @@ def window(P, i0, length):
 S = F.silla(M); cs = S
 LZ = F.lazo(); base = [i for i, p in enumerate(LZ) if abs(p.z - .14) < 1e-4]
 for j, fr_ in enumerate((.2, .5, .8)):
-    sleeve(cs, 'SILLA DESLIZADOR %d' % j, window(LZ, base[int(fr_ * (len(base) - 1))], .55))
+    (glide if ARGS.get('old') != '1' else sleeve)(cs, 'SILLA DESLIZADOR %d' % j, window(LZ, base[int(fr_ * (len(base) - 1))], .55))
 # --- table: bumpers between top ring and glass, glass lifted onto them
 BUMP_A = [math.radians(40 + 120 * j) for j in range(3)]
 _lc = F.lazos_curvas
@@ -135,7 +170,7 @@ for j, a in enumerate(BUMP_A):
 LA = F.lampara(M, 0.04, 'LAMPARA DIA'); PT = F.pata()
 sleeve(LA, 'LAMPARA TAPON PISO', list(reversed([V(p) for p in PT[:6]])), cap_end=True, ramp=.04, n=24)
 sleeve(LA, 'LAMPARA TAPON ARRIBA', [V(p) for p in PT[-4:]], rmax=.162, flat=9, cap_end=True, ramp=.035, n=20)
-for j, i0 in enumerate((70, 135)): sleeve(LA, 'LAMPARA DESLIZADOR %d' % j, window(PT, i0, .55))
+for j, i0 in enumerate((70, 135)): (glide if ARGS.get('old') != '1' else sleeve)(LA, 'LAMPARA DESLIZADOR %d' % j, window(PT, i0, .55))
 
 sc = bpy.data.scenes.new('CONTACTO ' + VIEW); bpy.context.window.scene = sc
 pieces = bpy.data.collections.new('PIEZAS'); sc.collection.children.link(pieces)
