@@ -737,6 +737,7 @@
 "img/stripe-band.webp": 3840
 },
 "basecamp-manual": {
+"img/bc3__hero.webp": 1654,
 "img/bm__p08.webp": 2880,
 "img/bm__p01.webp": 2880,
 "img/bm__p02.webp": 2880,
@@ -1184,9 +1185,11 @@
 "img/ar__still_hero_lid1.webp": 1074,
 "img/ar__still_plancha.webp": 1416,
 "img/ar__real_cup.webp": 1416,
+"img/ar__still_plancha_v2.webp": 1416,
 "img/ar__still_plancha_v1.webp": 1416,
 "img/ar__still_store.webp": 2880,
 "img/ar__pack_exploded.webp": 2400,
+"img/ar__pack_exploded_v2.webp": 2400,
 "img/ar__pack_exploded_v1.webp": 2400,
 "img/ar__pack_seal.webp": 1416,
 "img/ar__pack_lid2.webp": 1416,
@@ -1353,6 +1356,7 @@
 "img/stripe-band.webp": 3840
 },
 "bm-flip": {
+"img/bc3__hero.webp": 1654,
 "img/bm__p08.webp": 2880,
 "img/bm__p01.webp": 2880,
 "img/bm__p02.webp": 2880,
@@ -1655,6 +1659,7 @@
 "img/ar__ng_sq_stack.webp": 551,
 "img/ar__pack_exploded.webp": 1600,
 "img/ar__pack_exploded_v1.webp": 1600,
+"img/ar__pack_exploded_v2.webp": 1600,
 "img/ar__pack_lid.webp": 1416,
 "img/ar__pack_lid2.webp": 1416,
 "img/ar__pack_seal.webp": 1416,
@@ -1673,6 +1678,7 @@
 "img/ar__still_hero_lid1.webp": 1074,
 "img/ar__still_plancha.webp": 1416,
 "img/ar__still_plancha_v1.webp": 1416,
+"img/ar__still_plancha_v2.webp": 1416,
 "img/ar__still_store.webp": 1920,
 "img/ar__store.webp": 1600,
 "img/ar__storefront.webp": 1416,
@@ -1697,7 +1703,7 @@
 "img/bc2__top.webp": 1200,
 "img/bc3__back.webp": 1287,
 "img/bc3__exploded.webp": 1495,
-"img/bc3__hero.webp": 1562,
+"img/bc3__hero.webp": 1654,
 "img/bm__p01.webp": 1600,
 "img/bm__p02.webp": 1600,
 "img/bm__p03.webp": 1600,
