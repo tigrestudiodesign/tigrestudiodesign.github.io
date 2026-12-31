@@ -143,7 +143,24 @@ def area(loc, sx, sy, p, col='#FFFFFF'):
     l = bpy.data.lights.new('a', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]
     o = bpy.data.objects.new('a', l); sc.collection.objects.link(o); o.visible_camera = False; o.location = loc; o.rotation_euler = (C-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 K = float(E('KEY', .62))
-area((-17, -11, Z0+13), 7, 7, 8200*K, '#FFF1E0'); area((17, 6, Z0+7), 3, 14, 3800*K, '#E4ECFF'); area((3, -3, Z0+24), 10, 10, 1500*K)
+if E('LIGHT', 'even') == 'product':                              # b227: product light. One big soft key from the left side, no top light,
+    # fill = the dim world only, a thin rim from behind-right that only the product sees (light linking), the sweep falls off into shade.
+    wd.node_tree.nodes['Background'].inputs[1].default_value = float(E('WORLD', .035))
+    prod = bpy.data.collections.new('prod'); sc.collection.children.link(prod)
+    for o in list(sc.collection.objects):
+        if o.type in ('CURVE', 'MESH') and o.name.split('.')[0] != 'cove': prod.objects.link(o)
+    def light(loc, sx, sy, p, col='#FFFFFF', link=False):
+        l = bpy.data.lights.new('a', 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = p; l.color = lin(col)[:3]
+        o = bpy.data.objects.new('a', l); sc.collection.objects.link(o); o.visible_camera = False; o.location = loc
+        o.rotation_euler = (C-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        if link: o.light_linking.receiver_collection = prod
+        return o
+    KP = float(E('KP', 9000)); RP = float(E('RP', 2600)); kx, ky, kz = (float(v) for v in E('KL', '-15,-6,6').split(','))
+    light((kx, ky, Z0+kz), 9, 13, KP, '#FFF3E6')
+    rx, ry, rz = (float(v) for v in E('RL', '13,11,5').split(','))
+    light((rx, ry, Z0+rz), 1.2, 16, RP, '#F4F7FF', link=True)
+else:
+    area((-17, -11, Z0+13), 7, 7, 8200*K, '#FFF1E0'); area((17, 6, Z0+7), 3, 14, 3800*K, '#E4ECFF'); area((3, -3, Z0+24), 10, 10, 1500*K)
 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
 V = {'full': (C+Vector((0, 0, -.25)), 40.5, -68, 13, 68, 11), 'seam': None, 'cuff': None}[VIEW]
@@ -156,4 +173,5 @@ cam.dof.use_dof = True; cam.dof.focus_distance = dist-(1.2 if VIEW == 'full' els
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 4
 sc.cycles.adaptive_threshold = .015
 sc.render.resolution_x, sc.render.resolution_y = W, H; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(E('EXP', 0))
+if E('EXR'): sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_depth = '32'
 sc.render.filepath = OUT; bpy.ops.render.render(write_still=True); print('DONE', OUT)
