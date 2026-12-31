@@ -24,12 +24,13 @@ bag, cup, arepa, setdress, area, plain, link = g['bag'], g['cup'], g['arepa'], g
 setdress()
 T = .024
 # bag children in build order: body, crease L, crease R, front print, flap 1, flap 2, top, seal
-# cup children: wall, base disc, lid bead (torus), lid dome, sip boss
+# cup children: wall, base disc, rim curl, then the lid parts (named 'lid shell', 'lid sip', 'lid slot')
 if VIEW == 'exploded':
     b = bag((-.16, .07, T), -18)
-    seal = b.children[-1]; seal.location.y -= .085; seal.location.z += .02          # seal pulled off the fold, toward camera
+    seal = [o for o in b.children if o.data and o.data.materials and o.data.materials[0].name.startswith('seal')][-1]; seal.location.y -= .085; seal.location.z += .02          # seal pulled off the fold, toward camera
     c = cup((.15, .0, T), 105)
-    for o in c.children[2:]: o.location.z += .07                                     # lid (bead, dome, sip boss) lifted 70 mm
+    for o in c.children:
+        if o.name.startswith('lid'): o.location.z += .07                             # lid (shell, sip boss, slot) lifted 70 mm
     arepa((-.005, -.07, T + .10), (math.radians(55), 0, .4))                           # the contents, lifted out of the bag
     cam_loc, tgt, lens, fs = (.0, -.92, .40), Vector((.0, .0, .15)), 50, 8
 elif VIEW == 'seal':
@@ -39,10 +40,18 @@ else:  # lid: half-section through cup wall, lid bead and dome
     c = cup((0, 0, T), 90)
     bpy.ops.mesh.primitive_cube_add(location=(0, -.1, T + .1)); k = bpy.context.object; k.scale = (.2, .1, .2)
     k.hide_render = True; k.hide_viewport = True
+    # a second, identical cutter carrying the paper-board colour, so the cut edge of the printed wall reads as board, not ink
+    bpy.ops.mesh.primitive_cube_add(location=(0, -.1, T + .1)); kp = bpy.context.object; kp.scale = (.2, .1, .2)
+    kp.data.materials.append(g['M_CUPIN']); kp.hide_render = True; kp.hide_viewport = True
     for o in c.children:
         if o.type != 'MESH': continue
-        bo = o.modifiers.new('half', 'BOOLEAN'); bo.object = k; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
-    cam_loc, tgt, lens, fs = (.10, -.30, T + .16), Vector((.028, 0, T + .11)), 100, 5.6
+        paper_wall = o.data.materials and o.data.materials[0] is g['M_CUP']
+        bo = o.modifiers.new('half', 'BOOLEAN'); bo.object = kp if paper_wall else k
+        if paper_wall: bo.material_mode = 'TRANSFER'
+        bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'; bo.use_self = True; bo.use_hole_tolerant = True
+    cam_loc = tuple(float(v) for v in os.environ.get('LCAM', '.06,-.30,%f' % (T + .15)).split(','))
+    tgt = Vector(tuple(float(v) for v in os.environ.get('LTGT', '.024,0,%f' % (T + .114)).split(',')))
+    lens, fs = float(os.environ.get('LLENS', 100)), float(os.environ.get('LFS', 22))
 
 area('key', (-.75, -.55, .7), (0, 0, .1), 1.1, 40, '#FFF6EC', sy=.7)
 area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, 9, '#EEF2FF')

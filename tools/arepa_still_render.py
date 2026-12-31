@@ -168,21 +168,65 @@ def bag(loc, rotz):
     return root
 
 
-# ---------- cup: 12 oz, tapered, wrap UV, domed lid
+# ---------- cup: 12 oz, tapered, wrap UV, rolled rim, lathed snap-on lid
 def cup(loc, rotz):
     Hc, R1, R2 = .118, .031, .045
-    bpy.ops.mesh.primitive_cone_add(vertices=128, radius1=R1, radius2=R2, depth=Hc, location=(0, 0, Hc / 2), end_fill_type='NOTHING')
+    bpy.ops.mesh.primitive_cone_add(vertices=128, radius1=R1, radius2=R1 + (R2 - R1) * (Hc - .004) / Hc, depth=Hc - .004, location=(0, 0, (Hc - .004) / 2), end_fill_type='NOTHING')  # the last 4 mm of wall are part of the rim roll below
     c = bpy.context.object; bpy.ops.object.shade_smooth(); link(c, M_CUP)
     sol = c.modifiers.new('s', 'SOLIDIFY'); sol.thickness = .0006; sol.material_offset = 1; c.data.materials.append(M_CUPIN)
     bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=R1 - .0005, depth=.002, location=(0, 0, .001)); link(bpy.context.object, M_CUPIN)
     parts = [c, bpy.context.object]
-    # lid: rim ring + raised dome + sip hole bump
-    bpy.ops.mesh.primitive_torus_add(major_radius=R2 + .0005, minor_radius=.0035, major_segments=128, minor_segments=24, location=(0, 0, Hc + .001))
-    t = bpy.context.object; bpy.ops.object.shade_smooth(); link(t, M_LID); parts.append(t)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=R2 - .001, depth=.011, location=(0, 0, Hc + .0065))
-    lid = bpy.context.object; bv = lid.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 6; bpy.ops.object.shade_smooth(); link(lid, M_LID); parts.append(lid)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=.009, depth=.004, location=(.028, 0, Hc + .013))
-    sip = bpy.context.object; b2 = sip.modifiers.new('b', 'BEVEL'); b2.width = .0015; b2.segments = 4; bpy.ops.object.shade_smooth(); link(sip, M_LID); parts.append(sip)
+    # rolled rim curl (Dec 30 2026): the top 4 mm of the paper wall continue up and roll outward into a hollow 2.4 mm curl
+    # (one lathed 0.4 mm skin, 330 deg of roll), so the wall and the curl are one piece of paper
+    rw = R1 + (R2 - R1) * (Hc - .004) / Hc; cc, cr0 = R2 + .0012, .0012
+    CP = [Vector((rw, 0, -.004)), Vector((rw + .0002, 0, -.0025))]
+    for k in range(0, 34):
+        a = math.radians(180 - k * 10); CP.append(Vector((cc + cr0 * math.cos(a), 0, -.001 + cr0 * math.sin(a))))
+    bmc = bmesh.new(); crings = []
+    for pt in CP:
+        crings.append([bmc.verts.new((pt.x * math.cos(2 * math.pi * j2 / 192), pt.x * math.sin(2 * math.pi * j2 / 192), pt.z)) for j2 in range(192)])
+    for a1, b1 in zip(crings, crings[1:]):
+        for j2 in range(192): bmc.faces.new((a1[j2], b1[j2], b1[(j2 + 1) % 192], a1[(j2 + 1) % 192]))
+    mec = bpy.data.meshes.new('curl'); bmc.to_mesh(mec); bmc.free()
+    rc = bpy.data.objects.new('cup curl', mec); bpy.context.collection.objects.link(rc); rc.location = (0, 0, Hc)
+    mec.polygons.foreach_set('use_smooth', [True] * len(mec.polygons))
+    rs = rc.modifiers.new('s', 'SOLIDIFY'); rs.thickness = .0004; rs.offset = 0
+    link(rc, M_CUPIN); parts.append(rc)
+    # lid (Dec 30 2026): one lathed thermoformed shell, 0.6 mm. Profile (r, z above the lip, m): recessed centre, raised ring,
+    # a plug that drops just inside the rim, a bead that rests on the rim curl, an outer wall that snaps 0.9 mm in under the curl, a flared skirt.
+    LP = [(0, .0078), (.020, .0078), (.0262, .0074), (.030, .006), (.0338, .0062), (.037, .010), (.0392, .0112), (.0414, .010),
+          (.0424, .004), (.0428, -.0010), (.0434, -.0013), (.0442, .0002), (.0452, .0010), (.0462, .0010), (.0474, .0006), (.0481, -.0006),
+          (.0481, -.0014), (.0472, -.0030), (.0481, -.0045), (.0486, -.0062), (.0494, -.0068)]
+    def cr(pts, n=10):
+        out = []
+        P = [pts[0]] + pts + [pts[-1]]
+        for i in range(1, len(P) - 2):
+            p0, p1, p2, p3 = [Vector((x, 0, z)) for x, z in P[i - 1:i + 3]]
+            for k in range(n):
+                t = k / n
+                out.append(.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+        out.append(Vector((pts[-1][0], 0, pts[-1][1]))); return out
+    prof = cr(LP); SEG = 192
+    bm = bmesh.new(); pole = bm.verts.new((0, 0, prof[0].z)); rings = []
+    for p in prof[1:]:
+        rings.append([bm.verts.new((p.x * math.cos(2 * math.pi * j / SEG), p.x * math.sin(2 * math.pi * j / SEG), p.z)) for j in range(SEG)])
+    for j in range(SEG): bm.faces.new((pole, rings[0][j], rings[0][(j + 1) % SEG]))
+    for a, b in zip(rings, rings[1:]):
+        for j in range(SEG): bm.faces.new((a[j], b[j], b[(j + 1) % SEG], a[(j + 1) % SEG]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new('lid'); bm.to_mesh(me); bm.free()
+    lid = bpy.data.objects.new('lid shell', me); bpy.context.collection.objects.link(lid); lid.location = (0, 0, Hc)
+    me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
+    if me.polygons[len(me.polygons) // 3].normal.z < 0: me.flip_normals()
+    sl = lid.modifiers.new('s', 'SOLIDIFY'); sl.thickness = .0006; sl.offset = -1
+    link(lid, M_LID); parts.append(lid)
+    # oval sip boss on the flat centre, with a dark drink slot
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.0075, depth=.003, location=(.0225, 0, Hc + .0078 + .001))
+    sip = bpy.context.object; sip.name = 'lid sip'; sip.scale = (1, 1.45, 1); bpy.ops.object.transform_apply(scale=True)
+    b2 = sip.modifiers.new('b', 'BEVEL'); b2.width = .0012; b2.segments = 4; bpy.ops.object.shade_smooth(); link(sip, M_LID); parts.append(sip)
+    bpy.ops.mesh.primitive_cube_add(location=(.0225, 0, Hc + .0078 + .0025)); sl2 = bpy.context.object; sl2.name = 'lid slot'
+    sl2.scale = (.0011, .0055, .0003); bpy.ops.object.transform_apply(scale=True); bv3 = sl2.modifiers.new('b', 'BEVEL'); bv3.width = .0003
+    link(sl2, plain('slot', '#0A0F2E', .6)); parts.append(sl2)
     root = bpy.data.objects.new('cup', None); bpy.context.collection.objects.link(root)
     for p in parts: p.parent = root
     root.location = loc; root.rotation_euler = (0, 0, math.radians(rotz))
