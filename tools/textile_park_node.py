@@ -18,11 +18,26 @@ def _cyl(P, u, L, r, rr=.004):
 def _smin(a, b, k):
     h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b * (1 - h) + a * h - k * h * (1 - h)
 
-def node(c, socks, m, name='node'):
-    """c: centre (Vector); socks: list of (unit dir, socket length, socket radius)."""
-    R = max(L for _, L, _ in socks) + .012; n = int(2 * R / STEP) + 1; g = np.linspace(-R, R, n)
+DRAFT = .05                                                         # boss draft, about 3 deg a side
+
+def _vcap(P, z0, z1, r, rr):
+    """vertical capped cylinder on the node axis from z0 to z1, radius r, all edges rounded by rr."""
+    rad = np.hypot(P[:, 0], P[:, 1]) - DRAFT * (z1 - P[:, 2])          # widens toward its foot: cast draft
+    dx = rad - (r - rr); dy = np.abs(P[:, 2] - (z0 + z1) / 2) - ((z1 - z0) / 2 - rr)
+    return np.minimum(np.maximum(dx, dy), 0) + np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) - rr
+
+def node(c, socks, m, name='node', boss=None):
+    """c: centre (Vector); socks: list of (unit dir, socket length, socket radius).
+    boss=(zb, rb, rf) (Dec 31): foot node. The ball core is replaced by a vertical cast boss of radius rb that runs flat down to
+    the plate top at zb (relative to c), with a 14 mm flange of radius rf at its foot, both blended in by the socket fillet."""
+    R = max([L for _, L, _ in socks] + ([-boss[0] + .012, boss[2] + .006] if boss else [])) + .012; n = int(2 * R / STEP) + 1; g = np.linspace(-R, R, n)
     X, Y, Z = np.meshgrid(g, g, g, indexing='ij'); P = np.c_[X.ravel(), Y.ravel(), Z.ravel()]
-    d = np.linalg.norm(P, axis=1) - RC
+    if boss:
+        zb, rb, rf = boss
+        d = _smin(_vcap(P, zb, .045, rb, .026), _vcap(P, zb, zb + .014, rf, .004), .016)
+        d = np.maximum(d, zb - P[:, 2])                                  # dead flat underside on the plate
+    else:
+        d = np.linalg.norm(P, axis=1) - RC
     U = [np.array(u, float) / np.linalg.norm(u) for u, _, _ in socks]
     for i, (u, L, r) in enumerate(socks):
         di = _cyl(P, U[i], L, r)

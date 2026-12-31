@@ -36,10 +36,13 @@ for a, b in FRAME:
     for p, u in ((tuple(a), d), (tuple(b), -d)): SOCK.setdefault(p, []).append((tuple(u), TN.LS, TN.RS)); TN.bead(V3(p) + up, u, TN.LS, TR, WELD)
 for p in NODES:
     ss = SOCK.get(tuple(p), [])
-    if abs(p[2]) < 1e-3: ss = ss + [((0, 0, -1), LIFT - .027 if 'FE' not in globals() else .092, .052)]
-    TN.node(V3(p) + up, ss, FR)
-    if abs(p[2]) < 1e-3:                                             # foot: short post, plate, four bolts with washer and nut
-        x, y = p[0], p[1]; tube((x, y, .02), (x, y, LIFT), .045, FR); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.17, depth=.018, location=(x, y, .018)); o = bpy.context.object; bv = o.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 3; bv.limit_method = 'ANGLE'; add(o, FR)
+    foot = abs(p[2]) < 1e-3
+    if foot and os.environ.get('FOOT', 'boss') != 'boss': ss = ss + [((0, 0, -1), LIFT - .027 if 'FE' not in globals() else .092, .052)]
+    TN.node(V3(p) + up, ss, FR, boss=(-(LIFT - .027), .080, .098) if foot and os.environ.get('FOOT', 'boss') == 'boss' else None)
+    if foot:                                                         # foot: cast boss (Dec 31; FOOT=post gives the Dec 30 post), plate, four bolts with washer and nut
+        x, y = p[0], p[1]
+        if os.environ.get('FOOT', 'boss') != 'boss': tube((x, y, .02), (x, y, LIFT), .045, FR)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.17, depth=.018, location=(x, y, .018)); o = bpy.context.object; bv = o.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 3; bv.limit_method = 'ANGLE'; add(o, FR)
         for k in range(4):
             t = math.pi / 4 + k * math.pi / 2; bx, by = x + .125 * math.cos(t), y + .125 * math.sin(t); TN.bolt(bx, by, .027, ZN)
 R = parse(B['recipe']); act = feats(B['feature']); INS = .105
