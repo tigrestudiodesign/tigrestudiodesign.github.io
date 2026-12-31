@@ -378,7 +378,10 @@ def radial_panel(name, surf, outline, mat, lift, thick=0.002, ring=200, rr=30, p
     def h(r):
         if wall is None: return lift + crown * (1 - min(1.0, r / 0.75) ** 2)
         roll = _sstep(1.0, roll0, r)                      # 0 at the edge, 1 inside r=roll0
-        return 0.0009 + wall * roll + crown * (1 - r * r) ** 2
+        # Dec 31 (third try): the edge ends INSIDE the body (EDGE0 below the surface), so the rolled foot dives into the
+        # sleeve and meets it on a clean intersection line: no sliver or crescent where a lifted edge sat on a faceted leg
+        e0 = float(os.environ.get('EDGE0', '-0.0025'))
+        return e0 + (wall + 0.0009 - e0) * roll + crown * (1 - r * r) ** 2
     u0, v0 = outline(0.0, 0.0)
     verts = [surf(u0, v0, h(0.0))]; faces = []
     for i in range(1, rr + 1):
@@ -525,7 +528,8 @@ def robot(off=(0, 0, 0), explode=0.0):
         parts += vent_panel(o, tprof, side)
     if SHAPED and SHOT != 'zones': parts += chest_yoke(o, tprof)
     # sternum touch tab: a soft terracotta pill, the one place to tap or guide
-    parts.append(tube('tab', [o + (-0.06, -0.143, 1.29), o + (0.06, -0.143, 1.29)], lambda t: (0.02 * rounded(t, 0.35, 0.3), 0.008 * rounded(t, 0.35, 0.3)),
+    _ty = float(os.environ.get('TABY', '-0.1545' if (SHAPED and SHOT != 'zones') else '-0.143'))   # Dec 31: on the shaped body the tab sits on the crowned chest panel, not under it
+    parts.append(tube('tab', [o + (-0.06, _ty, 1.29), o + (0.06, _ty, 1.29)], lambda t: (0.02 * rounded(t, 0.35, 0.3), 0.008 * rounded(t, 0.35, 0.3)),
                       [(0, 1, 'terra', False)], ring=32, n=40, ref=(0, 0, 1), expo=2.2))
     # waist flex: rib band between torso and pelvis
     parts.append(tube('waist', [o + (0, 0, 0.93), o + (0, 0, 1.02)], lambda t: (0.148, 0.105), [(0, 1, 'moss', True)], ring=64, n=40, expo=2.6, rib=(0.011, 0.12)))
