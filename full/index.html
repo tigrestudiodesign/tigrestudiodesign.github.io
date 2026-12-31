@@ -1111,6 +1111,26 @@ button.btn{cursor:pointer}
 .bm-raw{position:relative}.bm-card{background:#fff;border:1px solid #cfc8bb;border-radius:4px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.08);font-size:13px}
 .bm-card small{display:block;font:11px var(--mono);opacity:.6;margin-bottom:6px}.bm-card p{margin:0}.bm-mail{transform:rotate(-1.2deg)}.bm-sheet{transform:rotate(.8deg)}.bm-sketch{transform:rotate(-.6deg);background:#FFF7C9;font-family:'Comic Sans MS','Marker Felt',cursive}
 .bm-sheet table{border-collapse:collapse;width:100%;font:12px var(--mono)}.bm-sheet td,.bm-sheet th{border:1px solid #ddd;padding:3px 6px;text-align:left}
+.bmc{margin-top:28px}.bmc-pg{position:relative;background:#F2EEE6;color:#0B0B0C;border-radius:4px;padding:28px 64px 26px 32px;box-shadow:0 18px 44px rgba(0,0,0,.16);background-image:linear-gradient(rgba(11,11,12,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,12,.05) 1px,transparent 1px);background-size:20px 20px}
+.bmc-pg::after{content:'06';position:absolute;right:0;top:0;bottom:0;width:30px;background:#FF5A1F;color:#0B0B0C;font:700 11px var(--mono);writing-mode:vertical-rl;text-orientation:upright;display:flex;align-items:center;justify-content:center;border-radius:0 4px 4px 0;letter-spacing:0}
+.bmc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 10.5px var(--mono);letter-spacing:.12em;border-bottom:1.6px solid #0B0B0C;padding-bottom:8px}
+.bmc-h{font:900 26px/1.05 var(--display);margin:18px 0 6px;color:#0B0B0C}.bmc-p{font-size:14px;line-height:1.45;max-width:70ch;margin:0 0 6px;color:#0B0B0C}
+.bmc-pg :is(li,p,td,th,span,h3){color:#0B0B0C}.bm-sysf{margin-top:20px}.bm-sysf summary{font:700 13px var(--mono);letter-spacing:.08em}
+.bmc-tw{overflow-x:auto;max-width:100%}.bmc-t td,.bmc-t tbody th{padding-top:9px;padding-bottom:9px}.bmc-t{color:#0B0B0C}.bmc-t td,.bmc-t tbody th{font-size:13px}.bmc-t tbody th{min-width:130px;white-space:normal}.bmc-t tbody th small{display:block;font:400 10.5px var(--mono);color:#595959;margin-top:2px}
+.bmc-t .spc-chip small{color:#595959!important}.bmc-t .spc-chip{margin-right:0}.bmc-n{display:block;font:400 11px var(--mono);color:#595959}.bmc-v{font:700 12.5px var(--mono);white-space:nowrap}.bmc-t .why{min-width:200px}
+.bmc-ctq{display:inline-block;width:9px;height:9px;background:#FF5A1F;transform:rotate(45deg);margin:0 8px 1px 1px;vertical-align:middle}
+.bmc-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:26px}.bmc-foot .bm-k{color:#AD3409}
+.bmc-l{list-style:none;margin:0;padding:0}.bmc-l li{font-size:13.5px;line-height:1.4;padding:7px 0;border-top:1px solid rgba(11,11,12,.15)}.bmc-l b{display:inline-block;min-width:92px;font:700 11px var(--mono);letter-spacing:.08em}
+.bmc-g{display:grid;gap:8px}.bmc-g span{display:block;font-size:13.5px;line-height:1.4;padding:8px 12px;border-left:6px solid;background:rgba(255,255,255,.55)}.bmc-g b{display:block;font:700 11px var(--mono);letter-spacing:.1em}
+.g-a{border-color:#2E7D4F!important}.g-a b{color:#1F5F3A}.g-r{border-color:#E0A21B!important}.g-r b{color:#7A5400}.g-x{border-color:#C8321E!important}.g-x b{color:#A2271A}
+.bmc-note{font:400 11.5px/1.5 var(--mono);color:#3d3d3d;margin:22px 0 0;padding-top:12px;border-top:1px solid rgba(11,11,12,.2)}
+@media (max-width:900px){.bmc-pg{padding:18px 36px 18px 16px}.bmc-pg::after{width:20px}.bmc-h{font-size:20px}.bmc-p{font-size:13px}.bmc-foot{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+ .bmc-t thead{display:none}.bmc-t,.bmc-t tbody,.bmc-t td,.bmc-t tbody th{display:block;width:auto}.bmc-t tr{padding:10px 0;border-bottom:1px solid rgba(11,11,12,.2);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:12px;row-gap:2px}
+ .bmc-t td,.bmc-t tbody th{border:0!important;padding:1px 0!important;min-width:0!important;font-size:12.5px}.bmc-t tbody th{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.bmc-t tbody th small{margin:0}
+ .bmc-t td.why,.bmc-t td[data-l="Material · process"]{grid-column:1/-1;font-size:12px;line-height:1.35}.bmc-t td[data-l="Material · process"]{color:#595959}
+ .bmc-t td[data-l="Colour master"]{grid-column:1/-1}.bmc-t td[data-l="ΔE*ab vs master"]::before,.bmc-t td[data-l="Gloss 60° · texture"]::before{content:attr(data-l);display:block;font:700 9px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#595959;margin-top:2px}
+ .bmc-t .spc-chip{flex-wrap:wrap;white-space:normal;gap:0 8px}.bmc-t .bmc-n{display:inline;margin-left:6px}.bmc-t td[data-l="Colour master"] .bmc-n{display:none}.bmc-t td[data-l="Gloss 60° · texture"] .bmc-n{display:block;margin:0}
+ .bmc-l li{font-size:12.5px;padding:5px 0}.bmc-g span{font-size:12.5px;padding:6px 10px}.bmc-note{font-size:10.5px}}
 .bm-sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px}
 .bm-sw{display:grid;grid-template-columns:38px auto;column-gap:12px;margin-bottom:12px}.bm-sw i{grid-row:span 2;width:38px;height:38px;border-radius:4px;border:1px solid rgba(242,238,230,.35)}.bm-sw b{font:700 13px var(--mono)}.bm-sw span{font-size:13px;opacity:.75}
 .bm-t1{font:900 34px/1 var(--display);margin:0}.bm-t2{font-size:13px;opacity:.75;margin:6px 0 0}.bm-t3{font:700 12px var(--mono);letter-spacing:.06em;margin:16px 0 0}
@@ -3029,6 +3049,16 @@ const BM_PINS=[[79.6,3.2,'Document control','Every page carries the document num
  [2.4,73.6,'Critical to quality','The orange diamond marks a CTQ: measured on every lot, and out of spec means the lot is held. Same symbol, same meaning, in every manual.'],
  [84,73.6,'Tolerances, stated','Nominal and tolerance side by side, so the factory never has to ask how close is close enough.'],
  [53,95.4,'Footer','Status of the document and page count. A missing page is obvious at a glance.']];
+const BM_CMF=[
+ ['Shell + back cover','A',"Glass-filled PA · injection moulded, 2.5 mm walls",'#DDD4C2','Sand','≤ 1.0',8,2,'VDI 33 · matte',"The body you hold: matte and warm, so the signal colours read on it."],
+ ['Faceplate','A',"PC/ABS · moulded, scales pad-printed",'#222326','Graphite','≤ 1.0',18,3,'Polished tool, low sheen',"A dark ground keeps every printed scale readable."],
+ ['Light key + slider','A',"PC/ABS · moulded-in colour",'#FF5A1F','Signal orange','≤ 1.0',20,3,'Low sheen',"Orange means light. This is the colour master the speaker plate is matched to."],
+ ['Speaker plate','A',"Material open · ink print",'#FF5A1F','Signal orange','≤ 1.5 to key master',20,3,'Low sheen',"Two materials, one orange: matched to the key master, not to a number alone."],
+ ['Radio key','A',"PC/ABS · moulded-in colour",'#F1ECE1','Cream','≤ 1.0',20,3,'Low sheen',"Cream means radio, so the two big keys never look alike."],
+ ['SOS key','A',"Silicone · compression moulded",'#E8321A','SOS red','≤ 1.5',15,3,'Matte',"Emergency only. Silicone holds colour less tightly than PC/ABS, so the window is wider."],
+ ['Dial + lantern cap','A',"6061 aluminium · graphite anodise",'#3A3C40','Graphite anodise','≤ 1.5 cap to crank',30,5,'Bead blast, satin',"Anodise shifts lot to lot: the cap and the crank arm must match each other."],
+ ['Lantern diffuser','B',"Frosted PC · light-diffusing grade",'#EFE6D2','Off-white','≤ 2.0',45,5,'Satin, frosted',"The only gloss on the product, so the light source reads apart from the body."],
+ ['Feet + bumpers','C',"TPE · overmoulded",'#202124','Black','visual only',3,2,'Matte, grippy',"Underneath and out of sight: checked by eye against the master."]];
 function bmPage(){
  const tl=[['Kick-off','Scope, audience and chapter map agreed with engineering, product and the factory.'],['Gather & verify','CAD, specs, test data and time on the line. Nothing goes in that I have not seen or checked.'],['Draw','Exploded views, sections and process flows built from the CAD model, in one drawing language.'],['Write & review','Short sentences, numbered steps, stated tolerances. Engineering and QC sign off each chapter.'],['Pilot on the line','Operators use the draft during trial builds; every question they ask becomes an edit.'],['Train & release','On-site training, released under revision control, then kept current as the product changes.']];
  const sw=[['#0B0B0C','Ink','Text, outlines, callout lines'],['#F2EEE6','Paper','Page and clay parts'],['#FF5A1F','Signal orange','Focus part, CTQ, current chapter'],['#2E7D4F','Accept','QC grading'],['#E0A21B','Review','QC grading'],['#C8321E','Reject','QC grading']];
@@ -3046,14 +3076,14 @@ function bmPage(){
   <div class="bm-anat"><div class="bm-anat-img">${im(['../img/bm__p05_2x.webp',2400,1500],'Design requirements page with numbered pins')}${BM_PINS.map(([x,y,t],i)=>`<button type="button" class="bm-pin" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="${i+1}: ${esc(t)}">${i+1}</button>`).join('')}</div>
   <ol class="bm-notes">${BM_PINS.map(([,,t,d],i)=>`<li data-i="${i}"><b>${t.toUpperCase()}</b><span>${d}</span></li>`).join('')}</ol></div></div></section>
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">BEFORE → AFTER</h2><p class="sh-sub">What engineering hands over / what the factory gets</p>
-  <div class="bm-ba"><div class="bm-raw"><p class="bm-k">BEFORE · RAW INPUTS (EXAMPLE)</p>
+  <details class="more bm-sysf"><summary>OPEN BEFORE → AFTER · RAW INPUTS TO ONE PAGE</summary><div class="bm-ba"><div class="bm-raw"><p class="bm-k">BEFORE · RAW INPUTS (EXAMPLE)</p>
    <div class="bm-card bm-mail"><small>RE: RE: speaker plate rev 3</small><p>edge holes cracked in 2 of 5 drop samples. acoustics wants more open area in the middle though. can we just go bigger in the centre?? also 150 holes or 120, still not decided</p></div>
    <div class="bm-card bm-sheet"><small>plate_trials_v3.xlsx</small><table><tr><th>Ø ctr</th><th>Ø edge</th><th>web</th><th>drop</th></tr><tr><td>1.8</td><td>1.8</td><td>0.9</td><td>pass</td></tr><tr><td>2.2</td><td>2.2</td><td>0.4</td><td>FAIL</td></tr><tr><td>2.0</td><td>1.1</td><td>0.27</td><td>pass</td></tr></table></div>
    <div class="bm-card bm-sketch"><small>whiteboard photo</small><p>spiral? golden angle · min web 0.25 · 4 screws</p></div></div>
    <div class="bm-arrow" aria-hidden="true">→</div>
-   <figure class="kh-f bm-after">${im(BMP(6),'The speaker plate rule page')}<figcaption>AFTER · one page: the rule, the limits, the CTQs, drawn from the same formula the model uses.</figcaption></figure></div></div></section>
+   <figure class="kh-f bm-after">${im(BMP(6),'The speaker plate rule page')}<figcaption>AFTER · one page: the rule, the limits, the CTQs, drawn from the same formula the model uses.</figcaption></figure></div></details></div></section>
  <section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">THE SYSTEM</h2><p class="sh-sub">One drawing language / every manual / every factory</p>
-  <div class="bm-sys">
+  <details class="more bm-sysf"><summary>OPEN THE SYSTEM · COLOUR, TYPE, GRID, SYMBOLS</summary><div class="bm-sys">
    <div><p class="bm-k">COLOUR</p>${sw.map(([c,n,u])=>`<div class="bm-sw"><i style="background:${c}"></i><b>${n}</b><span>${u}</span></div>`).join('')}</div>
    <div><p class="bm-k">TYPE</p><p class="bm-t1">PAGE TITLES</p><p class="bm-t2">Inter Display Black · one question per page</p><p class="bm-t3">SPECS · TABLES · CALLOUTS: JETBRAINS MONO</p>
     <p class="bm-k" style="margin-top:28px">GRID</p><div class="bm-grid"></div><p class="bm-t2">20 px base grid, 60 px margins, chapter rail on the outer edge</p></div>
@@ -3063,7 +3093,19 @@ function bmPage(){
     <div class="bm-sym"><i class="s-tool">T10</i><b>Tool</b><span>Driver or fixture needed</span></div>
     <div class="bm-sym"><i class="s-num">3</i><b>Callout</b><span>Part number in the BOM</span></div>
     <div class="bm-sym"><i class="s-focus"></i><b>Focus part</b><span>The part this step is about</span></div>
-    <div class="bm-sym"><i class="s-line"></i><b>Line weights</b><span>1.6 outline · 1.2 callout · 1.1 dimension</span></div></div></div></div></section>
+    <div class="bm-sym"><i class="s-line"></i><b>Line weights</b><span>1.6 outline · 1.2 callout · 1.1 dimension</span></div></div></div></details></div></section>
+ <section class="band alt section" id="bm-cmf"><div class="wrap"><h2 class="sh-title" style="font-size:32px">THE CMF PAGE</h2><p class="sh-sub">Draft page 13 / what the factory matches colour and finish against, and how it is checked</p>
+  <div class="bmc"><div class="bmc-pg">
+   <div class="bmc-top"><span>BC-01 · CMF-01 · REV A · DRAFT</span><span>06 · METHOD OF MAKING</span></div>
+   <h3 class="bmc-h">COLOUR, MATERIAL, FINISH: WHAT GETS MATCHED</h3><p class="bmc-p">For the moulder, the anodiser and incoming QC. One row per visible part: the colour master, how far a part may drift from it, the gloss and the texture.</p>
+   <div class="bmc-tw"><table class="tbl bmc-t"><thead><tr><th>Part</th><th>Material · process</th><th>Colour master</th><th>ΔE*ab vs master</th><th>Gloss 60° · target · texture</th><th>Why</th></tr></thead><tbody>${BM_CMF.map(([pt,z,m,h,n,de,g,gt,tx,w])=>`<tr><th scope="row">${z==='A'?'<i class="bmc-ctq" title="Critical to quality"></i>':''}${pt}<small>${z} surface</small></th><td data-l="Material · process">${m}</td><td data-l="Colour master">${cmfChip(h)}<small class="bmc-n">${n}</small></td><td data-l="ΔE*ab vs master"><b class="bmc-v">${de}</b></td><td data-l="Gloss 60° · texture"><b class="bmc-v">${g} ± ${gt} GU</b><small class="bmc-n">${tx}</small></td><td data-l="Why" class="why">${w}</td></tr>`).join('')}</tbody></table></div>
+   <div class="bmc-foot">
+    <div><p class="bm-k">HOW IT IS CHECKED</p><ul class="bmc-l"><li><b>LIGHT</b>D65 light booth, 1,000 to 2,000 lux</li><li><b>VIEW</b>45°, 500 mm, 10 s per A surface</li><li><b>SURFACES</b>A seen in use · B sides and back · C inside or under</li><li><b>MEASURE</b>Spectrophotometer D65/10°, CIELAB · gloss meter at 60°</li><li><b>MASTERS</b>One signed plaque per colour and material at first shots, a copy on each side; light and dark limit samples for the orange</li></ul></div>
+    <div><p class="bm-k">GRADING · A SURFACES</p><div class="bmc-g"><span class="g-a"><b>ACCEPT</b>ΔE ≤ 1.0 and gloss in window</span><span class="g-r"><b>REVIEW</b>ΔE 1.0 to 2.0, or gloss out by up to 3 GU: hold, compare to the master in the booth</span><span class="g-x"><b>REJECT</b>ΔE over 2.0, a visible texture change, or a mismatch between two parts that sit side by side</span></div>
+     <p class="bm-k" style="margin-top:22px">COLOUR BY JOB</p><p class="bmc-p" style="margin:0">Sand is what you hold. Graphite is where you read. Orange is light and sound. Cream is radio. Red is SOS, alone on top. Metal is what you turn.</p></div>
+   </div>
+   <p class="bmc-note"><i class="bmc-ctq"></i> Critical to quality: measured every lot. All values are design targets for a draft page: this page is not in the 12-page PDF yet, and nothing has been moulded, anodised or measured. Hexes are the colours the CAD renders use; CIELAB is computed from them.</p>
+  </div></div></div></section>
  <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">HOW A MANUAL GETS MADE</h2><p class="sh-sub">Six steps / the same process I ran at Nike, from kick-off to factory training</p>
   <ol class="bm-tl">${tl.map(([t,d],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><b>${t.toUpperCase()}</b><p>${d}</p></li>`).join('')}</ol>
   <div class="ctas" style="margin-top:36px"><a class="btn" href="${BM.pdf}" download>Download the manual (PDF)</a><a class="btn" href="#documentation">See the 50+ Nike manuals</a><a class="btn" href="#basecamp">The BASECAMP product</a></div></div></section>
