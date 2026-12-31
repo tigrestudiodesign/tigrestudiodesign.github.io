@@ -2,6 +2,7 @@
 Reads one STL per body (mm, Z up, front toward -Y), exported from the 3D Builds design 'BASECAMP BC-01 radio'.
 usage: python3.11 tools/basecamp_cad_render.py <stl_dir> <hero|exploded|back|clay> <out.png> [W H spp]
 Writes <out.png>.json with the projected centre of each numbered group (for callouts).
+STLs (Dec 31): the CAD command's model.export to a .json with fine:true, then tools/tg3_built_parts.py built.json <stl_dir>.
 """
 import sys, os, json, math, glob
 import bpy, bmesh
@@ -99,8 +100,8 @@ def cove():
     for k in ('Color1', 'Color2'): br.inputs[k].default_value = lin(FLOOR)
     br.inputs['Mortar'].default_value = lin(GRIDC); L.new(tc.outputs['Object'], br.inputs['Vector'])
     # contact shadow helper: ambient occlusion darkens the floor under the feet
-    ao = N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .03; ao.samples = 16
-    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0; mr.inputs['From Max'].default_value = 1; mr.inputs['To Min'].default_value = .35; mr.inputs['To Max'].default_value = 1
+    ao = N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = float(os.environ.get('AOD', '.03')); ao.samples = 16
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0; mr.inputs['From Max'].default_value = 1; mr.inputs['To Min'].default_value = float(os.environ.get('AOMIN', '.35')); mr.inputs['To Max'].default_value = 1
     L.new(ao.outputs['AO'], mr.inputs['Value'])
     mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1
     L.new(br.outputs['Color'], mul.inputs['A']); L.new(mr.outputs['Result'], mul.inputs['B']); L.new(mul.outputs['Result'], b.inputs['Base Color'])
@@ -121,8 +122,17 @@ def area(name, loc, size, energy, col='#ffffff', tgt=(0, 0, .08), sx=None, link=
     if link: o.light_linking.receiver_collection = prod
     return o
 K = float(os.environ.get('KEY', '7'))
-# key: large soft box from camera-left, above; fill: weak, camera-right; rims: behind, linked to the product only
-if True:
+LS = os.environ.get('LIGHTSET', 'dec23')
+E = lambda k, d: float(os.environ.get(k, d))
+if LS == 'product':
+    # Dec 31 product light (manual-page hero: LIGHTSET=product AOMIN=.2 AOD=.04 FLOOR=#C9C3B7 WSTR=.03 EXP=-.1, 2000x1600, 80 spp): one big soft key from front-left above, so the front and top read lit and the crank-side face
+    # falls into shade (front/top about 1.8x the crank side); fill at 0.15 of the key's power, from the shaded side; a thin rim from behind-right linked to the product only, drawing the
+    # shell's back edge on the shaded side (keep it in front of the cove wall at y=.46 or it is blocked); no top light.
+    area('key', (E('KX', '-.45'), E('KY', '-.38'), E('KZ', '.62')), E('KS', '.7'), K, tgt=(0, 0, .07), sx=E('KSY', '.5'))
+    area('fill', (.62, -.3, .14), .5, K*E('FILL', '.15'), '#EEF3FF')
+    area('rim', (E('RX', '.07'), E('RY', '.40'), E('RZ', '.03')), E('RS', '.08'), K*E('RIM', '12'), tgt=(.06, 0, E('RTZ', '.06')), sx=E('RSY', '.2'), link=True)
+    area('rim2', (-.4, .38, .38), .2, K*E('RIM2', '.3'), tgt=(-.02, 0, .1), link=True)
+elif True:
     area('key', (-.5, -.42, .55), .55, K, tgt=(0, 0, .07), sx=.4)
     area('fill', (.62, -.3, .18), .5, K*.08, '#EEF3FF')
     area('rim', (.35, .45, .3), .22, K*.9, tgt=(.02, 0, .1), link=True)
