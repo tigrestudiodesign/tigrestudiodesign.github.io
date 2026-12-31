@@ -400,6 +400,8 @@
 "img/stripe-band.webp": 3840
 },
 "material-library": {
+"img/ml__board_hero.webp": 1656,
+"img/ml__board_ph.webp": 1080,
 "img/ml__board_vz.webp": 2880,
 "img/mlvz__pink_knit.webp": 1074,
 "img/ml__pink_knit.webp": 0,
@@ -2119,6 +2121,8 @@
 "img/ml__black_perf.webp": 320,
 "img/ml__black_sole.webp": 320,
 "img/ml__blue_knit.webp": 320,
+"img/ml__board_hero.webp": 1656,
+"img/ml__board_ph.webp": 1050,
 "img/ml__board_vz.webp": 2000,
 "img/ml__carbon.webp": 320,
 "img/ml__green_trac.webp": 320,
