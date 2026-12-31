@@ -88,9 +88,21 @@ if VIEW == 'exploded' and float(os.environ.get('PV_AREPA_RIM', 0)) > 0:
     fobj = fa if os.environ.get('PV_FOOD') == '1' else None
     if fobj is not None:
         c0 = fobj.location
-        area('arepa rim', tuple(float(v) for v in os.environ.get('PV_AREPA_RIM_LOC', '%f,%f,%f' % (c0.x + .25, c0.y + .45, c0.z + .30)).split(',')), (c0.x, c0.y, c0.z), .2, float(os.environ['PV_AREPA_RIM']), '#FFE8D0')
-        _linked('arepa rim', _meshes(fobj))
-        bpy.data.lights['arepa rim'].cycles.max_bounces = 0   # direct light only: no warm bounce off the arepa onto the counter
+        area('arepa rim', tuple(float(v) for v in os.environ.get('PV_AREPA_RIM_LOC', '%f,%f,%f' % (c0.x + .25, c0.y + .45, c0.z + .30)).split(',')), (c0.x, c0.y, c0.z), float(os.environ.get('PV_AREPA_RIM_SIZE', .2)), float(os.environ['PV_AREPA_RIM']), '#FFE8D0')   # b245: PV_AREPA_RIM_SIZE widens the rim so it wraps as a gradient, not an outline
+        if os.environ.get('PV_AREPA_RIM_SPOT'):
+            # b245: a soft spot in place of the area rim, aimed above the arepa's centre, so the rim fades out down the
+            # silhouette (a feathered pool of light) instead of drawing an even line along the lower edge over the counter
+            ro = bpy.data.objects['arepa rim']; L = bpy.data.lights['arepa rim']; e = os.environ.get
+            sp = bpy.data.lights.new('arepa rim spot', 'SPOT'); sp.energy = float(os.environ['PV_AREPA_RIM']) * float(e('PV_SPOT_MUL', .5))
+            sp.color = L.color; sp.shadow_soft_size = float(e('PV_SPOT_R', .08)); sp.spot_size = math.radians(float(e('PV_SPOT_DEG', 16))); sp.spot_blend = float(e('PV_SPOT_BLEND', 1))
+            so = bpy.data.objects.new('arepa rim spot', sp); bpy.context.collection.objects.link(so); so.location = ro.location
+            aim = Vector(tuple(float(v) for v in e('PV_SPOT_AIM', '0,0,.04').split(','))) + c0
+            so.rotation_euler = (aim - so.location).to_track_quat('-Z', 'Y').to_euler()
+            bpy.data.objects.remove(ro); rimname = 'arepa rim spot'
+        else:
+            rimname = 'arepa rim'
+        _linked(rimname, _meshes(fobj))
+        bpy.data.lights[rimname].cycles.max_bounces = 0   # direct light only: no warm bounce off the arepa onto the counter
 if VIEW == 'exploded' and float(os.environ.get('PV_SLAB', 0)) > 0:
     # b237: a soft overhead light that reaches the stone counter only: the parts block it, so the cup and bag sit on a real contact shadow
     slab = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('stone')][0]

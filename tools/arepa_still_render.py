@@ -337,7 +337,9 @@ if SHOT == 'plancha' and os.environ.get('PL_LIGHT') == '1':
     # dim cool fill; no top light, so every part keeps a shadow side and a contact shadow.
     e = lambda k, d: float(os.environ.get(k, d))
     area('key', (-.80, .10, .48), (0, 0, .04), .5, e('PL_KPOW', 30), '#FFF9F0', sy=.4)
-    area('sheen', (-.06, .50, .30), (-.03, -.05, T), .7, e('PL_SPOW', 14), '#FFF6EA', sy=.12)
+    # b245: PL_SHEEN_Z raises the strip so its mirror band lands on the near half of the iron (z .30 put it on the far half)
+    _sz = e('PL_SHEEN_Z', .30)
+    area('sheen', (-.06, .50, _sz), (-.03, e('PL_SHEEN_AIMY', -.05), T), .7, e('PL_SPOW', 14), '#FFF6EA', sy=e('PL_SHEEN_SY', .12))
     bpy.data.objects['sheen'].visible_diffuse = False   # specular only: the iron picks up the band, the arepas do not
     area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, e('PL_FPOW', 3), '#EEF2FF')
     area('rim', (.45, .40, .30), (.1, 0, .04), .25, e('PL_RPOW', 10), '#FFE8D0')
