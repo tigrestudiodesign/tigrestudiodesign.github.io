@@ -36,9 +36,7 @@
 "img/kn__01_hero.webp": 0,
 "img/ar__still_hero.webp": 0,
 "img/sy__st_cw_paper.webp": 0,
-"img/kp__cad_hero.webp": 0,
-"img/mood/machine.webp": 0,
-"img/mood/dial.webp": 0
+"img/kp__cad_hero.webp": 0
 },
 "work": {
 "img/stripe-hero.webp": 0,
@@ -1001,10 +999,12 @@
 "knit-nodes": {
 "img/kn__01_hero.webp": 2402,
 "img/kn__n_strain_rib1.webp": 1370,
-"img/kn__cw_paper.webp": 1416,
-"img/kn__cw_slate.webp": 1416,
+"img/kn__cw_paper_v2.webp": 1416,
+"img/kn__cw_slate_v2.webp": 1416,
 "img/kn__cw_seam.webp": 1416,
 "img/kn__cw_cuff.webp": 1416,
+"img/kn__cw_paper.webp": 1074,
+"img/kn__cw_slate.webp": 1074,
 "img/kn__lib_stockinette.webp": 548,
 "img/kn__lib_garter.webp": 548,
 "img/kn__lib_rib1.webp": 548,
@@ -2031,9 +2031,11 @@
 "img/kn__12_wire.webp": 1416,
 "img/kn__cw_back.webp": 1074,
 "img/kn__cw_cuff.webp": 1416,
-"img/kn__cw_paper.webp": 1416,
+"img/kn__cw_paper.webp": 1074,
+"img/kn__cw_paper_v2.webp": 1416,
 "img/kn__cw_seam.webp": 1416,
-"img/kn__cw_slate.webp": 1416,
+"img/kn__cw_slate.webp": 1074,
+"img/kn__cw_slate_v2.webp": 1416,
 "img/kn__exploded.webp": 1800,
 "img/kn__lib_cable.webp": 553,
 "img/kn__lib_chevron.webp": 553,
@@ -2158,8 +2160,6 @@
 "img/mlvz__trans_sole.webp": 1074,
 "img/mlvz__volt_wave.webp": 1074,
 "img/mlvz__white_rib.webp": 1074,
-"img/mood/dial.webp": 1456,
-"img/mood/machine.webp": 1680,
 "img/nt2__apart.webp": 1408,
 "img/nt2__chips.webp": 1303,
 "img/nt2__f_base.webp": 1133,
@@ -2452,8 +2452,6 @@
 "css": [
 "img/cb__co01.webp",
 "img/ka2/sprite_th.webp",
-"img/kp__cmf.webp",
-"img/mood/dial.webp",
-"img/mood/machine.webp"
+"img/kp__cmf.webp"
 ]
 }
