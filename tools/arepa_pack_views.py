@@ -108,6 +108,46 @@ if VIEW == 'exploded' and float(os.environ.get('PV_SLAB', 0)) > 0:
     slab = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('stone')][0]
     area('slab top', (.08, .0, float(os.environ.get('PV_SLAB_Z', .9))), (.08, .0, 0), float(os.environ.get('PV_SLAB_SIZE', .5)), float(os.environ['PV_SLAB']))
     _linked('slab top', [slab])
+if VIEW == 'exploded' and os.environ.get('PV_FOOD') == '1' and float(os.environ.get('PV_UNDER', 0)) > 0:
+    # b248: a small light straight above the floating arepa that reaches the counter only, so the arepa throws
+    # its own soft shadow directly beneath it and reads as held in the air, not as an offset smudge
+    slab = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('stone')][0]
+    fx, fy = fa.location.x, fa.location.y
+    area('under', (fx + float(os.environ.get('PV_UNDER_DX', 0)), fy + float(os.environ.get('PV_UNDER_DY', 0)), float(os.environ.get('PV_UNDER_Z', .5))), (fx, fy, 0), float(os.environ.get('PV_UNDER_SIZE', .08)), float(os.environ['PV_UNDER']))
+    _linked('under', [slab])
+    bpy.data.lights['under'].cycles.max_bounces = 0
+if VIEW == 'exploded' and os.environ.get('PV_FOOD') == '1' and float(os.environ.get('PV_AREPA_TOP', 0)) > 0:
+    # b248: a soft light from above, linked to the arepa only, so its face grades from a lit top edge to a darker lower edge
+    c0 = fa.location
+    area('arepa top', (c0.x - .05, c0.y - .10, c0.z + .45), (c0.x, c0.y, c0.z), float(os.environ.get('PV_AREPA_TOP_SIZE', .25)), float(os.environ['PV_AREPA_TOP']), '#FFF6EC')
+    _linked('arepa top', _meshes(fa))
+    bpy.data.lights['arepa top'].cycles.max_bounces = 0
+if VIEW == 'exploded' and float(os.environ.get('PV_WALL_LOW', 1)) < 1:
+    # b248: the back wall gets its own copy of the plaster, graded darker toward the counter line (PV_WALL_LOW is the
+    # brightness factor at the counter, 1.0 at PV_WALL_TOP metres up), so pale parts separate from it
+    pl = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('plaster')]
+    wall = [o for o in pl if abs(o.location.y - .55) < 1e-3][0]
+    for o in pl:   # the strip of plaster floor seen between the counter's back edge and the wall takes the counter-line value
+        if o is wall: continue
+        fm = o.data.materials[0].copy(); o.data.materials[0] = fm
+        fb = [n for n in fm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+        fl_link = [l for l in fm.node_tree.links if l.to_socket == fb.inputs['Base Color']][0]; fsrc = fl_link.from_socket
+        fmul = fm.node_tree.nodes.new('ShaderNodeMix'); fmul.data_type = 'RGBA'; fmul.blend_type = 'MULTIPLY'; fmul.inputs['Factor'].default_value = 1.0
+        v = float(os.environ['PV_WALL_LOW']); fmul.inputs[7].default_value = (v, v, v, 1)
+        fm.node_tree.links.remove(fl_link); fm.node_tree.links.new(fsrc, fmul.inputs[6]); fm.node_tree.links.new(fmul.outputs[2], fb.inputs['Base Color'])
+    wm = wall.data.materials[0].copy(); wall.data.materials[0] = wm; nt = wm.node_tree
+    bsdf = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    src_link = [l for l in nt.links if l.to_socket == bsdf.inputs['Base Color']][0]; src = src_link.from_socket
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sep.inputs[0])
+    # the wall plane is rotated 90 deg about X: its local Y runs up the wall (world Z)
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.clamp = True
+    mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = float(os.environ.get('PV_WALL_TOP', .55))
+    mr.inputs['To Min'].default_value = float(os.environ['PV_WALL_LOW']); mr.inputs['To Max'].default_value = 1.0
+    nt.links.new(sep.outputs['Y'], mr.inputs['Value'])
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+    nt.links.remove(src_link); nt.links.new(src, mul.inputs[6])
+    cmb = nt.nodes.new('ShaderNodeCombineColor'); [nt.links.new(mr.outputs['Result'], cmb.inputs[i]) for i in range(3)]
+    nt.links.new(cmb.outputs[0], mul.inputs[7]); nt.links.new(mul.outputs[2], bsdf.inputs['Base Color'])
 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 cam.lens = lens; co.location = cam_loc
