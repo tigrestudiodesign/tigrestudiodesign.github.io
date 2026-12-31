@@ -70,6 +70,33 @@ else:
     area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFD2A0')
     area('top', (0, 0, 1.2), (0, 0, 0), 1.0, 6)
 
+def _meshes(o):
+    out = [o] if o.type == 'MESH' else []
+    for ch in o.children: out += _meshes(ch)
+    return out
+
+
+def _linked(name, objs):
+    """b237: light linking, so a light reaches only the listed objects"""
+    col = bpy.data.collections.new(name + ' receivers')
+    for o in objs: col.objects.link(o)
+    bpy.data.objects[name].light_linking.receiver_collection = col
+
+
+if VIEW == 'exploded' and float(os.environ.get('PV_AREPA_RIM', 0)) > 0:
+    # b237: a thin warm rim from behind and above the floating arepa, linked to the arepa only, so its silhouette separates from the wall
+    fobj = fa if os.environ.get('PV_FOOD') == '1' else None
+    if fobj is not None:
+        c0 = fobj.location
+        area('arepa rim', tuple(float(v) for v in os.environ.get('PV_AREPA_RIM_LOC', '%f,%f,%f' % (c0.x + .25, c0.y + .45, c0.z + .30)).split(',')), (c0.x, c0.y, c0.z), .2, float(os.environ['PV_AREPA_RIM']), '#FFE8D0')
+        _linked('arepa rim', _meshes(fobj))
+        bpy.data.lights['arepa rim'].cycles.max_bounces = 0   # direct light only: no warm bounce off the arepa onto the counter
+if VIEW == 'exploded' and float(os.environ.get('PV_SLAB', 0)) > 0:
+    # b237: a soft overhead light that reaches the stone counter only: the parts block it, so the cup and bag sit on a real contact shadow
+    slab = [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('stone')][0]
+    area('slab top', (.08, .0, float(os.environ.get('PV_SLAB_Z', .9))), (.08, .0, 0), float(os.environ.get('PV_SLAB_SIZE', .5)), float(os.environ['PV_SLAB']))
+    _linked('slab top', [slab])
+
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 cam.lens = lens; co.location = cam_loc
 co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
@@ -79,6 +106,9 @@ sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; 
 sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('PV_THREADS', 1))
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('EXP', -0.55))
+if os.environ.get('PV_BORDER'):   # test renders of one region: x0,y0,x1,y1 as fractions
+    sc.render.use_border = True; sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = (float(v) for v in os.environ['PV_BORDER'].split(','))
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
 bpy.ops.render.render(write_still=True)
 print('DONE', OUT)

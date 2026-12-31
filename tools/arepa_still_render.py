@@ -285,10 +285,11 @@ T = .024   # slab top
 if SHOT == 'plancha':
     # the plancha: a seasoned cast-iron griddle, three arepas griddling, one opened on its queso; masa dough and queso fresco beside it
     import random; random.seed(4)
-    iron, nt, bi = newmat('cast iron'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 220; n.inputs['Detail'].default_value = 10
+    iron, nt, bi = newmat('cast iron'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = float(os.environ.get('PL_NSCALE', 220)); n.inputs['Detail'].default_value = float(os.environ.get('PL_NDETAIL', 10))
     ri = nt.nodes.new('ShaderNodeValToRGB'); ri.color_ramp.elements[0].color = lin('#0E0D0C'); ri.color_ramp.elements[1].color = lin('#2A2522')
-    nt.links.new(n.outputs['Fac'], ri.inputs['Fac']); nt.links.new(ri.outputs['Color'], bi.inputs['Base Color']); bi.inputs['Roughness'].default_value = .45; bi.inputs['Metallic'].default_value = .6
-    bpi = nt.nodes.new('ShaderNodeBump'); bpi.inputs['Strength'].default_value = .25; nt.links.new(n.outputs['Fac'], bpi.inputs['Height']); nt.links.new(bpi.outputs['Normal'], bi.inputs['Normal'])
+    nt.links.new(n.outputs['Fac'], ri.inputs['Fac']); nt.links.new(ri.outputs['Color'], bi.inputs['Base Color']); bi.inputs['Roughness'].default_value = float(os.environ.get('PL_IROUGH', .45)); bi.inputs['Metallic'].default_value = .6
+    # b237: PL_BUMP lowers the cast-iron tooth (b229 used .25, which read as gritty orange peel at 100%)
+    bpi = nt.nodes.new('ShaderNodeBump'); bpi.inputs['Strength'].default_value = float(os.environ.get('PL_BUMP', .25)); nt.links.new(n.outputs['Fac'], bpi.inputs['Height']); nt.links.new(bpi.outputs['Normal'], bi.inputs['Normal'])
     bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=.2, depth=.012, location=(-.03, .02, T + .006)); g = bpy.context.object
     bv = g.modifiers.new('b', 'BEVEL'); bv.width = .003; bv.segments = 3; bpy.ops.object.shade_smooth(); link(g, iron)
     bpy.ops.mesh.primitive_torus_add(major_radius=.2, minor_radius=.006, major_segments=160, minor_segments=20, location=(-.03, .02, T + .013)); bpy.ops.object.shade_smooth(); link(bpy.context.object, iron)
@@ -361,6 +362,7 @@ co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.use_dof = True; cam.dof.focus_distance = (tgt - co.location).length; cam.dof.aperture_fstop = fs
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
+if os.environ.get('THREADS'): sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ['THREADS'])
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('EXP', -.62))
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
