@@ -9,10 +9,12 @@ panel is wrapped up the side section by section: panel x -> the last's length 1:
 panel y -> arc length up the section from the feather line, island height -> along the surface normal at the island's centre (one direction per island). Lengths along and up the side
 are kept. The last is scaled x1.12 (253 -> 283 mm, about a men's UK 9) so the 250 mm panel ends short of the toe as a quarter does. The tulle is the outline filled as a sheet.
 usage: python3.11 tools/ss_panel_on_last.py OUT.png W H SPP PANEL_DIR LAST.3dm
-Page images soft-systems/img/ss_hero_last.webp: FEATHER=8 XOFF=12 LASTCOL=#7F7B75 CAM=1.6,5.0,1.95 LOOK=0,0,.37 LENS=55, 2400 x 1600, 128 spp, webp q86;
+b244 (Dec 31): edge-row islands scaled inside the outline (EDGEM 3.2, SMIN .4 for the page: 46 islands), islands subdivided to 1.2 mm and stood on per-point normals (SUBD), smoothed feather line (FSIG 9 mm),
+1.8 mm edge bead (BEAD), matte orange (ORR .55, ORC 0).
+Page images soft-systems/img/ss_hero_last.webp: FEATHER=12 XOFF=12 LASTCOL=#7F7B75 CAM=1.6,5.0,1.95 LOOK=0,0,.37 LENS=55, 2400 x 1600, 128 spp, webp q86;
 ss_hero_last_sq.webp: the same with LOOK=0,0,.33 LENS=62, 1200 x 1200.
-Env: CAM, LOOK, LENS, KEY, FILL, RIM, EXP, LASTSCALE, XOFF, FEATHER (deg), LASTCOL, SIDE (+1 or -1: which side of the last), FLIP (1 = panel's x reversed)."""
-import bpy, bmesh, sys, math, glob, os
+Env: EDGEM, SMIN, SUBD, FSIG, BEAD, ORR, ORC, CAM, LOOK, LENS, KEY, FILL, RIM, EXP, LASTSCALE, XOFF, FEATHER (deg), LASTCOL, SIDE (+1 or -1: which side of the last), FLIP (1 = panel's x reversed)."""
+import bpy, bmesh, sys, math, glob, os  # needs shapely (pip install shapely) since b244
 import numpy as np, rhino3dm as r3
 from mathutils import Vector
 from matplotlib.path import Path
@@ -42,6 +44,19 @@ def ring_arcs(R):
     seg = np.linalg.norm(d, axis=1); s = np.zeros(n); s[f+1:] = np.cumsum(seg[f:n-1])
     return R, s, f
 RINGS = [ring_arcs(G[i]) for i in range(NU)]
+# b244: the feather line jumps between neighbouring sections near the toe (index 77 -> 103 over 9 mm), which sheared the
+# panel's bottom corner there. Smooth the feather line's arc position along the last (Gaussian, FSIG mm) and re-measure.
+def _smooth_feather():
+    from scipy.ndimage import gaussian_filter1d
+    S0, SF = [], []
+    for R, s, f in RINGS:
+        d = np.linalg.norm(np.roll(R, -1, 0) - R, axis=1); a = np.r_[0, np.cumsum(d[:-1])]; S0.append(a); SF.append(a[f])
+    sig = E('FSIG', '9')[0] / max(1e-6, np.median(np.diff(XU)))
+    SFs = gaussian_filter1d(np.array(SF), sig, mode='nearest')
+    for i, (R, s, f) in enumerate(RINGS):
+        a = S0[i]; f2 = int(np.clip(np.searchsorted(a, SFs[i]), 0, len(a) - 2)); s2 = np.zeros_like(a); s2[f2:] = a[f2:] - SFs[i]
+        RINGS[i] = (R, s2, f2)
+if E('FSIG', '9')[0] > 0: _smooth_feather()
 x0, x1 = XU.min(), XU.max(); px0, px1 = None, None
 def onlast(P):
     """P: (n,3) panel points in mm (x along, y up from the straight edge, z height) -> world mm"""
@@ -64,8 +79,10 @@ def frame_normals(P, W):
     n = np.cross(ex, ey); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
     CEN = G[:, :-1, :].mean(1)                                            # centre of each section
     c = W - np.array([np.interp(W[:, 0], XU, CEN[:, k]) for k in range(3)]).T; c[:, 0] = 0
-    sgn = np.sign((n * c).sum(1)); sgn[sgn == 0] = 1
-    return n * sgn[:, None]
+    # b244: one global sign (the cross product is already consistent over the panel); a per-point flip against the section
+    # centre turned some normals inward near the bottom edge, sinking islands under the tulle
+    sgn = 1.0 if (n * c).sum() >= 0 else -1.0
+    return n * sgn
 
 # ---------- materials ----------
 def hexc(h): h = h.lstrip('#'); f = lambda c: c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4; return tuple(f(int(h[i:i+2], 16)/255) for i in (0, 2, 4)) + (1,)
@@ -82,7 +99,7 @@ def mat(n, col, rough=.5, coat=0, bump=0, scale=900, bev=0, sheen=0):
     if src: Lk.new(src, b.inputs['Normal'])
     return m
 # SIGNAL colourway, the page's COLOURWAY RULE (tools/ss_quarter_cw_render.py): ACTIVE grip bands 4-5, TRANSITION 2-3, HOLD flex, TULLE net
-or_ = mat('grip', '#E75A26', .42, coat=.15, bump=.10, bev=.25); mid = mat('mid', '#89462E', .48, bump=.10, bev=.25); gr = mat('flex', '#2E2E30', .55, bump=.12, bev=.22)
+or_ = mat('grip', '#E75A26', float(os.environ.get('ORR', '.55')), coat=float(os.environ.get('ORC', '0')), bump=.10, bev=.25); mid = mat('mid', '#89462E', .48, bump=.10, bev=.25); gr = mat('flex', '#2E2E30', .55, bump=.12, bev=.22)
 tu = mat('tulle', '#37393D', .9, sheen=.4); N = tu.node_tree.nodes; Lk = tu.node_tree.links; tc = N.new('ShaderNodeTexCoord'); vo = N.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 95; vo.inputs['Randomness'].default_value = .12
 Lk.new(tc.outputs['Object'], vo.inputs['Vector']); cr = N.new('ShaderNodeMath'); cr.operation = 'LESS_THAN'; cr.inputs[1].default_value = .13; Lk.new(vo.outputs[0], cr.inputs[0]); Lk.new(cr.outputs[0], N['Principled BSDF'].inputs['Alpha'])
 lastm = mat('last (stand-in)', os.environ.get('LASTCOL', '#B9B4AB'), .62, bump=.03, scale=300)
@@ -111,18 +128,50 @@ for o in m.Objects:
             for i in range(len(g.Faces)):
                 a = g.Faces[i]; F.append([a[0]+n, a[1]+n, a[2]+n] + ([a[3]+n] if a[3] != a[2] else []))
             break
+EDGEM = E('EDGEM', '1.4')[0]; SMIN = E('SMIN', '.5')[0]; NSC = [0]
+from shapely.geometry import Polygon, MultiPoint
+INNER = Polygon(OL - [0, py0]).buffer(-EDGEM)     # net outline in panel mm, EDGEM mm inside it
+def fits(Q): return INNER.contains(MultiPoint([tuple(q) for q in Q]))
 parts = []
 for k, (V, F) in B.items():
-    P = np.array(V); base = onlast(np.c_[P[:, :2], np.zeros(len(P))]); nr = frame_normals(np.c_[P[:, :2], np.zeros(len(P))], base)
-    # each island stands up along ONE normal (its own centre's), so its walls stay parallel and neighbours never lean into each other
-    for a, b in ISL[k]: c = nr[a:b].mean(0); nr[a:b] = c / np.linalg.norm(c)
+    P = np.array(V, float)
+    # edge row (b244): an island whose footprint reaches past the net outline (less EDGEM mm) is scaled about its own centre until
+    # it sits inside, so no island hangs over the net edge or butts into the next one at the crest
+    for a, b in ISL[k]:
+        xy = P[a:b, :2]; c0 = xy.mean(0); s = 1.0
+        while s > SMIN and not fits(c0 + (xy - c0) * s): s -= .02
+        if s < 1: P[a:b, :2] = c0 + (xy - c0) * s; P[a:b, 2] *= max(.6, s); NSC[0] += 1
+    # b244: island tops are large n-gons with points only on their rims; mapped onto the curved last their flat chords sag under
+    # the tulle. Subdivide every island (flat, in panel mm) to about SUBD mm edges first, so tops and bases bend with the last.
+    bm = bmesh.new(); vs = [bm.verts.new(tuple(v)) for v in P]
+    for f in F:
+        try: bm.faces.new([vs[i] for i in f])
+        except ValueError: pass
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    for _ in range(4):
+        long = [e for e in bm.edges if e.calc_length() > E('SUBD', '1.2')[0]]
+        if not long: break
+        bmesh.ops.subdivide_edges(bm, edges=long, cuts=1, use_grid_fill=False); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    P = np.array([v.co[:] for v in bm.verts]); F = [[v.index for v in f.verts] for f in bm.faces]; bm.free()
+    base = onlast(np.c_[P[:, :2], np.zeros(len(P))]); nr = frame_normals(np.c_[P[:, :2], np.zeros(len(P))], base)
+    # walls stand along the surface normal under each point, so the top follows the curve of the last (b240 used one per island)
     W = (base + nr * (P[:, 2:3] + TUL)) * K
     parts.append(link(want[k][0], W, F, want[k][1]))
 # tulle: the outline filled with a 1.5 mm triangle sheet
 OLs = OL - [0, py0]; path = Path(OLs); gx, gy = np.meshgrid(np.arange(px0, px1, 1.5), np.arange(0, OLs[:, 1].max(), 1.5)); Q = np.c_[gx.ravel(), gy.ravel()]
 Q = np.r_[Q[path.contains_points(Q, radius=-.4)], OLs]; tri = Delaunay(Q); cen = Q[tri.simplices].mean(1); keep = path.contains_points(cen)
 P = np.c_[Q, np.zeros(len(Q))]; base = onlast(P); nr = frame_normals(P, base); W = (base + nr * E('TULNET', '.5')[0]) * K
-net = link('tulle', W, [list(s) for s in tri.simplices[keep]], tu); parts.append(net)
+print('SCALED ISLANDS', NSC[0]); net = link('tulle', W, [list(s) for s in tri.simplices[keep]], tu); parts.append(net)
+# b244: edge bead, a 1.8 mm round graphite welt along the net outline (the page's proposed edge finish), sitting on the tulle
+if E('BEAD', '1.8')[0] > 0:
+    seg = np.r_[OLs, OLs[:1]]; pts = [seg[0]]
+    for a, b in zip(seg[:-1], seg[1:]):
+        n_ = max(1, int(np.linalg.norm(b - a) / .8)); pts += [a + (b - a) * t for t in np.linspace(0, 1, n_ + 1)[1:]]
+    pts = np.array(pts); P3 = np.c_[pts, np.zeros(len(pts))]; b3 = onlast(P3); n3 = frame_normals(P3, b3)
+    r = E('BEAD', '1.8')[0] / 2; Wb = (b3 + n3 * (r + .3)) * K
+    cu = bpy.data.curves.new('bead', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r * K; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    sp = cu.splines.new('POLY'); sp.points.add(len(Wb) - 1); [setattr(sp.points[i], 'co', (*Wb[i], 1)) for i in range(len(Wb))]; sp.use_cyclic_u = True
+    cu.materials.append(gr); bo = bpy.data.objects.new('bead', cu); bpy.context.collection.objects.link(bo); parts.append(bo)
 # the last (stand-in), as a mesh from the surface grid, capped at both ends
 GV = G[:, :-1, :].reshape(-1, 3) * K; nv = NV - 1; F = []
 for i in range(NU - 1):
