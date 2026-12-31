@@ -577,7 +577,10 @@ def robot(off=(0, 0, 0), explode=0.0):
         # Dec 2026 clean-up: the top of the leg used to be ribbed and as wide as the thigh inside the pelvis, so rib
         # rings poked out through the pelvis sides. Inside the pelvis the leg is now a slim smooth stub; the ribbed
         # hip sleeve starts at the pelvis hem and swells to the thigh below it.
-        prof = lambda t: lerpk(t, [(0, 0.05), (0.06, 0.054), (0.11, 0.08), (0.3, 0.074), (0.44, 0.06), (0.5, 0.058), (0.56, 0.06), (0.66, 0.063), (0.8, 0.05), (0.92, 0.038), (1, 0.034)]) * rounded(t, 0.03, 0.6)
+        # Dec 31: on the shaped body the thigh tapers in one smooth curve from hip to knee; the flat key at t=0.3 made
+        # a shoulder-and-dent in the outline right beside the thigh pad
+        _tk = [(0.11, 0.08), (0.44, 0.06)] if (SHAPED and SHOT != 'zones') else [(0.11, 0.08), (0.3, 0.074), (0.44, 0.06)]
+        prof = lambda t, _tk=_tk: lerpk(t, [(0, 0.05), (0.06, 0.054)] + _tk + [ (0.5, 0.058), (0.56, 0.06), (0.66, 0.063), (0.8, 0.05), (0.92, 0.038), (1, 0.034)]) * rounded(t, 0.03, 0.6)
         zones = [(0, 0.06, 'moss', False), (0.06, 0.13, 'moss', True), (0.13, 0.42, 'oat', False), (0.42, 0.56, 'moss', True), (0.56, 0.9, 'birch', False), (0.9, 1, 'moss', True)]
         parts.append(tube('leg%d' % sgn, ctrl, prof, zones, ring=40, n=200, rib=(0.0115, 0.13)))
         if SHAPED and SHOT != 'zones': parts += thigh_pad('%d' % sgn, ctrl, prof)
