@@ -330,10 +330,21 @@ else:
         AF.crumbs(5, [(.055, -.165, .016, 34), (-.02, -.165, .02, 14), (.085, -.12, .014, 12)], T, cl or AF.fmat('crumb', .8, .1))
 
 # window light: big soft key from front-left, warm; cool fill; hard little rim for the kraft edge
-area('key', (-.85, -.30, .62), (0, 0, .08), .55, 34, '#FFF9F0', sy=.45)
-area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, 9, '#EEF2FF')
-area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFE8D0')
-area('top', (0, 0, 1.2), (0, 0, 0), 1.0, 6)
+if SHOT == 'plancha' and os.environ.get('PL_LIGHT') == '1':
+    # b229 (Dec 30 2026): plancha in product light. Side key from the left, a little behind, so the char and crumb rake;
+    # a long strip softbox behind the griddle at the camera's mirror angle so the seasoned iron shows one soft sheen band;
+    # dim cool fill; no top light, so every part keeps a shadow side and a contact shadow.
+    e = lambda k, d: float(os.environ.get(k, d))
+    area('key', (-.80, .10, .48), (0, 0, .04), .5, e('PL_KPOW', 30), '#FFF9F0', sy=.4)
+    area('sheen', (-.06, .50, .30), (-.03, -.05, T), .7, e('PL_SPOW', 14), '#FFF6EA', sy=.12)
+    bpy.data.objects['sheen'].visible_diffuse = False   # specular only: the iron picks up the band, the arepas do not
+    area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, e('PL_FPOW', 3), '#EEF2FF')
+    area('rim', (.45, .40, .30), (.1, 0, .04), .25, e('PL_RPOW', 10), '#FFE8D0')
+else:
+    area('key', (-.85, -.30, .62), (0, 0, .08), .55, 34, '#FFF9F0', sy=.45)
+    area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, 9, '#EEF2FF')
+    area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFE8D0')
+    area('top', (0, 0, 1.2), (0, 0, 0), 1.0, 6)
 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 if SHOT == 'hero':

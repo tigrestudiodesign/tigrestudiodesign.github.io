@@ -31,7 +31,11 @@ if VIEW == 'exploded':
     c = cup((.15, .0, T), 105)
     for o in c.children:
         if o.name.startswith('lid'): o.location.z += .07                             # lid (shell, sip boss, slot) lifted 70 mm
-    arepa((-.005, -.07, T + .10), (math.radians(55), 0, .4))                           # the contents, lifted out of the bag
+    if os.environ.get('PV_FOOD') == '1':   # b229: the griddled arepa from tools/arepa_food.py, the same one as in the hero
+        sys.path.insert(0, HERE); import arepa_food as AF
+        fa = AF.arepa(11, step=float(os.environ.get('STEP', .00045))); fa.location = (-.005, -.07, T + .10); fa.rotation_euler = (math.radians(55), 0, .4)
+    else:
+        arepa((-.005, -.07, T + .10), (math.radians(55), 0, .4))                       # the contents, lifted out of the bag
     cam_loc, tgt, lens, fs = (.0, -.92, .40), Vector((.0, .0, .15)), 50, 8
 elif VIEW == 'seal':
     bag((0, .0, T), 32)
@@ -53,10 +57,18 @@ else:  # lid: half-section through cup wall, lid bead and dome
     tgt = Vector(tuple(float(v) for v in os.environ.get('LTGT', '.024,0,%f' % (T + .114)).split(',')))
     lens, fs = float(os.environ.get('LLENS', 100)), float(os.environ.get('LFS', 22))
 
-area('key', (-.75, -.55, .7), (0, 0, .1), 1.1, 40, '#FFF6EC', sy=.7)
-area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, 9, '#EEF2FF')
-area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFD2A0')
-area('top', (0, 0, 1.2), (0, 0, 0), 1.0, 6)
+if os.environ.get('PV_LIGHT') == 'hero':
+    # b229 (Dec 30 2026): the hero's window rig from arepa_still_render.py (smaller side key, dim cool fill,
+    # warm rim behind), with the key's power, the fill and an extra low rim set by env so the parts keep a lit and a shadow face
+    area('key', tuple(float(v) for v in os.environ.get('PV_KEY', '-.85,-.30,.62').split(',')), (0, 0, .08), .55, float(os.environ.get('PV_KPOW', 34)), '#FFF9F0', sy=.45)
+    area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, float(os.environ.get('PV_FPOW', 9)), '#EEF2FF')
+    area('rim', (.35, .45, .55), (0, 0, .12), .25, float(os.environ.get('PV_RPOW', 16)), '#FFE8D0')
+    area('top', (0, 0, 1.2), (0, 0, 0), 1.0, float(os.environ.get('PV_TPOW', 6)))
+else:
+    area('key', (-.75, -.55, .7), (0, 0, .1), 1.1, 40, '#FFF6EC', sy=.7)
+    area('fill', (.8, -.6, .25), (0, 0, .1), 1.4, 9, '#EEF2FF')
+    area('rim', (.35, .45, .55), (0, 0, .12), .25, 16, '#FFD2A0')
+    area('top', (0, 0, 1.2), (0, 0, 0), 1.0, 6)
 
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); sc.camera = co
 cam.lens = lens; co.location = cam_loc
@@ -64,9 +76,9 @@ co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
 cam.dof.use_dof = True; cam.dof.focus_distance = (tgt - co.location).length; cam.dof.aperture_fstop = fs
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
-sc.render.threads_mode = 'FIXED'; sc.render.threads = 1
+sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('PV_THREADS', 1))
 sc.render.resolution_x, sc.render.resolution_y = W, H
-sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = -0.55
+sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('EXP', -0.55))
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
 bpy.ops.render.render(write_still=True)
 print('DONE', OUT)
