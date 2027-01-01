@@ -1053,7 +1053,8 @@
 "img/kn__11_clay.webp": 1416,
 "img/kn__12_wire.webp": 1416,
 "img/kn__09_node_white.webp": 1074,
-"img/kn__exploded.webp": 2156,
+"img/kn__exploded_v2.webp": 2156,
+"img/kn__exploded.webp": 1120,
 "img/stripe-band.webp": 3840
 },
 "knit-curve-atlas": {
@@ -2072,7 +2073,8 @@
 "img/kn__cw_seam_v2.webp": 1416,
 "img/kn__cw_slate.webp": 1074,
 "img/kn__cw_slate_v2.webp": 1416,
-"img/kn__exploded.webp": 1800,
+"img/kn__exploded.webp": 1120,
+"img/kn__exploded_v2.webp": 1800,
 "img/kn__hero_lit_phone.webp": 1170,
 "img/kn__lib_cable.webp": 553,
 "img/kn__lib_chevron.webp": 553,
