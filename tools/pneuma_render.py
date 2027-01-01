@@ -2,7 +2,7 @@
 Every finger is built from the bend model in tools/pneuma_model.py (data/pneuma.json):
 constant curvature, woven layer on the palm side, power-mesh knit over a TPU bladder.
 usage: python3 tools/pneuma_render.py <shot> <out.png> [res_x] [res_y] [spp]
-shots: hero, heroC, exploded (EXPL=v2 LIGHT=product CAM=0.09,-0.36,0.21 WALLP=22: Jan 1 2027 dark-sweep version, img/pn4__exploded)
+shots: hero, heroC, exploded (EXPL=v2 LIGHT=product CAM=0.09,-0.36,0.21 WALLP=22 QUILTX=0.00062 KEYSHAPE=disk: Jan 1 2027 quilted shell, img/pn5__exploded; without QUILTX/KEYSHAPE: img/pn4__exploded)
        earlier: hero, heroC (Dec 27 2026: clay studio shared with HESTIA, quilted knit, slate-moss mug), top, top_open, sequence, exploded
 """
 import sys, math, os, json
@@ -20,7 +20,7 @@ K, EMAX = MOD['k'], MOD['eps_max']
 # hero close-up: the bound side seam is drawn a little wider and prouder so it reads as a bevelled edge at 1920 px
 BIND, BEAD, GATHER = (0.13, 0.0013, 0.00013) if SHOT == 'hero' else (0.12, 0.0011, 0.0) if SHOT == 'heroC' else (0.09, 0.0009, 0.00025)
 if os.environ.get('LIGHT') == 'product': GATHER = 0.0   # Dec 31 relight: keep the Nov smooth knit edge of these two shots
-QUILT = 0.00062 if SHOT == 'heroC' else 0.0   # stitched courses across the knit pocket: they stay visible under pressure
+QUILT = 0.00062 if SHOT == 'heroC' else float(os.environ.get('QUILTX', '0'))   # QUILTX (Jan 1 2027, exploded v2): same courses on the exploded knit shell; stitched courses across the knit pocket: they stay visible under pressure
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -536,6 +536,9 @@ if SHOT == 'exploded' and E('EXPL') == 'v2':
     wl.rotation_euler = (Vector((0.0, 1.4, float(E('WALLT', '0.35')))) - wl.location).to_track_quat('-Z', 'Y').to_euler()
     wl.data.size = 1.2; wl.data.energy = float(E('WALLP', '60'))
     if E('KEYF'): bpy.data.objects['key'].data.energy *= float(E('KEYF'))
+    if E('KEYSHAPE') == 'disk':   # Jan 1 2027: round key and fill, so the glossy bladder tip shows a soft round highlight instead of a hard square
+        kd = bpy.data.objects['key'].data; kd.shape = 'DISK'; kd.size = float(E('KEYD', '0.3'))
+        bpy.data.objects['fill'].data.shape = 'DISK'   # the square fill was the light square on the bladder tip face
 elif SHOT == 'exploded':
     paper_sweep(s=0.5)
     f = FING['Index']; L = f['L']; X0 = -0.045
