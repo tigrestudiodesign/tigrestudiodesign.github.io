@@ -5406,6 +5406,19 @@ const CS={
   skills:['Footwear modeling','NURBS surfacing','Part breakdown','CMF','Four-view checks'],
   st:['One part, one material:','the same breakdown','a tech pack uses.']},
  'f1-car':{sub:'Hundreds of parts that read as one form',
+  hf:(p,hero,label,facts)=>`<style>
+.f1x-hf .wrap{padding-block:2px 30px}.f1x-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;margin:0 0 14px}
+.f1x-top .num{margin:0 0 8px}.f1x-top h1{font-size:clamp(44px,5.2vw,84px);margin:0;line-height:.92}.f1x-top .meta{font-size:19px;border:0;padding:0 0 4px;max-width:48ch;text-align:right}
+.f1x-f{margin:0}.f1x-m{aspect-ratio:2.6/1}.f1x-m img.heroimg{animation:none;scale:none;translate:none;object-position:50% 72%}
+.f1x-f figcaption{color:#A9A59C;font:500 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}.f1x-f figcaption b{color:#FF5A1F;margin-right:6px}
+.f1x-b{padding-block:6px 40px}.f1x-b .note{margin-top:0}
+@media(max-width:760px){.f1x-top{gap:4px}.f1x-top h1{font-size:min(52px,12.5vw)}.f1x-top .meta{text-align:left;font-size:16px}.f1x-f{margin-inline:-16px}.f1x-m{aspect-ratio:1.5/1;border-radius:0}.f1x-m img.heroimg{object-position:22% 50%}.f1x-f figcaption{padding:10px 16px 0}}
+</style><section class="band dark f1x-hf"><div class="wrap">
+   <div class="f1x-top case"><div><p class="num">${p.isNew?'New · ':''}${label}${p.kind?' / '+p.kind:''}</p><h1>${esc(p.title)}</h1></div><p class="meta">${esc(p.meta)}</p></div>
+   <figure class="f1x-f"><div class="media tr-l f1x-m">${im(hero,hero[3],'heroimg')}</div><figcaption><b>FIG 0.1</b> Launch hero in the original Tigre livery · Blender Cycles render of the Rhino file</figcaption></figure>
+  </div></section>
+  <section class="band dark"><div class="wrap case f1x-b"><p class="note">${esc(p.note)}</p>
+   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>`,
   extra:()=>`<section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Launch Set</h2><p class="sh-sub">Side / Top / Clay</p>
    <div class="f1-set"><figure>${im(['../img/f1__r_side.webp',2000,760],'Side elevation in the Tigre livery')}<figcaption>Side elevation: the orange runs nose to cockpit, graphite takes the sidepods and engine cover.</figcaption></figure>
    <figure>${im(['../img/f1__r_top.webp',2000,960],'Top view in the Tigre livery')}<figcaption>Plan view: wing elements, suspension wishbones and the sidepod undercut.</figcaption></figure></div>
