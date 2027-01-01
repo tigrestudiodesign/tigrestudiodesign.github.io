@@ -737,7 +737,7 @@
 "img/stripe-band.webp": 3840
 },
 "basecamp-manual": {
-"img/bc3__hero_key.webp": 1654,
+"img/bc3__hero_key2.webp": 1654,
 "img/bm__p08.webp": 2880,
 "img/bm__p01.webp": 2880,
 "img/bm__p02.webp": 2880,
@@ -750,6 +750,7 @@
 "img/bm__p10.webp": 2880,
 "img/bm__p11.webp": 2880,
 "img/bm__p12.webp": 2880,
+"img/bc3__hero_key.webp": 1800,
 "img/bc3__hero.webp": 1800,
 "img/bm__p05_2x.webp": 1851,
 "img/stripe-band.webp": 3840
@@ -1362,7 +1363,7 @@
 "img/stripe-band.webp": 3840
 },
 "bm-flip": {
-"img/bc3__hero_key.webp": 1654,
+"img/bc3__hero_key2.webp": 1654,
 "img/bm__p08.webp": 2880,
 "img/bm__p01.webp": 2880,
 "img/bm__p02.webp": 2880,
@@ -1375,6 +1376,7 @@
 "img/bm__p10.webp": 2880,
 "img/bm__p11.webp": 2880,
 "img/bm__p12.webp": 2880,
+"img/bc3__hero_key.webp": 1800,
 "img/bc3__hero.webp": 1800,
 "img/bm__p05_2x.webp": 1851,
 "img/stripe-band.webp": 3840
@@ -1714,7 +1716,8 @@
 "img/bc3__back.webp": 1287,
 "img/bc3__exploded.webp": 1495,
 "img/bc3__hero.webp": 1800,
-"img/bc3__hero_key.webp": 1654,
+"img/bc3__hero_key.webp": 1800,
+"img/bc3__hero_key2.webp": 1654,
 "img/bm__p01.webp": 1600,
 "img/bm__p02.webp": 1600,
 "img/bm__p03.webp": 1600,
