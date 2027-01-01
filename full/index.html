@@ -5142,6 +5142,8 @@ const TZX={
 .tzx-f{margin:0}.tzx-m{aspect-ratio:2/1;width:min(100%,calc((100svh - 190px)*2));margin-inline:auto}.tzx-m img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .tzx-f figcaption{width:min(100%,calc((100svh - 190px)*2));margin:0 auto;color:#A9A59C;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}.tzx-f figcaption b{color:#FF5A1F;margin-right:6px}
 .tzx-b{padding-block:6px 40px}.tzx-b .meta{margin-top:0}
+.tzx-fd>summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);font:700 12px/1.3 var(--mono);letter-spacing:.08em;color:#FF5A1F}.tzx-fd[open]>summary{margin-bottom:18px}
+@media(max-width:760px){.tzx-c60.bc-c60s{padding-block:30px 34px}.tzx-c60 .bc-c60c{padding:12px 14px 14px;gap:6px}.tzx-c60 .bc-c60c p{font-size:14px}}
 .tzx-hon{font:400 12px/1.5 var(--mono);max-width:90ch;margin:20px 0 0;padding:10px 12px;border:1px solid var(--accent-text,#AD3409)}.tzx-hon b{color:var(--accent-text,#AD3409);margin-right:8px}
 .tzx-xp{margin:24px 0 0}.tzx-xp>div{position:relative;max-width:1100px}.tzx-xp img{display:block;width:100%;height:auto}.tzx-xp span{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0B0B0C;white-space:nowrap}.tzx-xp b{background:#FF5A1F;color:#0B0B0C;padding:4px 6px}.tzx-xp figcaption{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:10px}@media(max-width:600px){.tzx-xp span{font-size:10px;gap:5px}.tzx-xp b{padding:3px 4px}}
 .tzx-as{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 20%,transparent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
@@ -5229,8 +5231,16 @@ const CS={
    <div class="tzx-t case"><h1>Trenza Alpargata · Muisca</h1><p class="num">${p.isNew?'New · ':''}${label}${p.kind?' / '+p.kind:''}</p></div>
    <figure class="tzx-f"><div class="media tr-l tzx-m">${im(hero,hero[3],'heroimg')}</div><figcaption><b>FIG 0.1</b> Manta edition · Blender Cycles render from the Rhino last</figcaption></figure>
   </div></section>
-  <section class="band dark"><div class="wrap case tzx-b"><p class="meta">${esc(p.meta)}</p><p class="note">${esc(p.note)}</p>
-   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>`,
+  <section class="band light bc-c60s tzx-c60"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
+   <div class="bc-c60" role="list" aria-label="The case in 60 seconds">
+    <div class="bc-c60c" role="listitem"><small>Who</small><h3>A luxury house's CMF desk</h3><p>A CMF study at the level of a luxury house: my Rhino loafer last, rebuilt as a Colombian alpargata.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Problem</small><h3>Roots without appropriation</h3><p>An indigenous look is easy to borrow badly. Every motif has to be drawn new, not copied, and the community credited and paid.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Decision</small><h3>Research, then pattern, then material</h3><p>Read the Muisca mantas, spindle whorls and tumbaga goldwork, draw one pattern system, then give every part a material, finish and colour. Gold stays fixed, so the hardware reads as the brand.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Result</small><h3>Three editions from one file</h3><p>Manta, Tumbaga and Páramo rendered in Blender Cycles, one nine-material CMF spec, an exploded build and a cost-per-pair estimate.</p><p class="bc-c60t">Digital study. No sample made: nothing braided, moulded or stitched yet.</p></div>
+   </div>
+  </div></section>
+  <section class="band dark"><div class="wrap case tzx-b"><details class="tzx-fd"><summary>THE STUDY IN DETAIL · NOTE, LAST, REFERENCE, EDITIONS</summary><p class="meta">${esc(p.meta)}</p><p class="note">${esc(p.note)}</p>
+   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></details></div></section>`,
   extra:()=>{
    const ED=[['manta','MANTA','../img/tz__faja_manta.webp','../img/tz__r_hero_manta.webp','Algodón crudo ground, tierra and índigo paint, achiote accents, tobacco weave',['#E8DDC6','#4A2E1E','#23305E','#A8391C','#7A4320','#C9A04A']],
              ['tumbaga','TUMBAGA','../img/tz__faja_tumbaga.webp','../img/tz__r_hero_tumbaga.webp','Black ground painted in gold, oxblood accents, black weave: the goldwork edition',['#17140F','#C9A04A','#6E1F1A','#8C6A2E','#141210','#D8B25A']],
