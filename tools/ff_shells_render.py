@@ -10,6 +10,8 @@ Light: one large soft key from camera-left, weak fill (about a tenth), a dim ove
 linked to the shells only, graded sweep darker toward the back, contact shadows from the key.
 b256 (Jan 1 2027) three-quarter lead: PLACE="-.27,.06,150;0,-.04,152;.27,.06,146" CAM_EL=17 DIST=1.66 TGT_Z=.065, 1800x1200 96 spp EXR,
   toned EXPO=-1 KNEE=.86 with tools/tg3_hero_tone.py, cropped to rows 130-1130 (found-forms/img/shells_lit.webp).
+b267 (Jan 1 2027) two-lobed lead, net from tools/ff_shells_twolobe.py (HR=.28 WAIST=.16 BIGX=.52 BIGA=.74 HOLE_Z=.55 TILT=.14 LOAD=55):
+  LEN_MM=185 PLACE="-.255,.06,160;0,-.04,162;.255,.06,156" CAM_EL=26 DIST=1.74 TGT_Z=.05, 1800x1200 96 spp EXR, same tone and crop.
 usage: /usr/bin/python3.11 tools/ff_shells_render.py GEOM.json OUT.png|OUT.exr [W H SPP]   env KEY RIM EXPO CAM_EL CAM_AZ DIST LENS PLACE TGT_Y TGT_Z
 """
 import sys, os, math, json, numpy as np, bpy
@@ -24,8 +26,10 @@ def lin(h):
     c = [int(h[i:i+2], 16)/255 for i in (1, 3, 5)]
     return [x/12.92 if x <= .04045 else ((x+.055)/1.055)**2.4 for x in c]+[1]
 
-RI, SP = 9, 36
+RI, SP = G['shellNet'].get('RI', 9), G['shellNet'].get('SP', 36)   # b267: the two-lobed net (tools/ff_shells_twolobe.py) carries its own
 S = .075                       # net units -> metres: 2.48 units long -> 186 mm, rise 1.23 -> 92 mm
+if os.environ.get('LEN_MM'):   # b267: scale the net so its length is LEN_MM (the table's 185 mm TARGET)
+    _v = np.array(G['shellNet']['V'], float); S = float(os.environ['LEN_MM'])/1000/np.ptp(_v[:, 0])
 
 def principled(m):
     return m.node_tree.nodes['Principled BSDF']
