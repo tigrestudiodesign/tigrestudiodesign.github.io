@@ -3,7 +3,7 @@ Same published rules as the film shot (tools/film/kn_xjoint_film.py): the page's
 sleeve, 125 % stretch at the crown, rods at 60 degrees. What is new here is the join: a solid form fills the bulge under the knit, the two
 sleeves are blended into each other (smooth union), the yarn is cut on the line where they meet, and a linked two-ply seam closes that line.
 Cuffs get a finished edge. Yarn is real two-ply geometry. A new build from the page's rules, not Henry's Rhino mesh. Nothing here is knitted.
-usage: python3.11 tools/kn_colourways.py OUT.png   env WAY paper|slate  VIEW full|seam|cuff  W H SPP"""
+usage: python3.11 tools/kn_colourways.py OUT.png   env WAY paper|slate|strain  VIEW full|seam|cuff  W H SPP"""
 import sys, os, math, numpy as np, bpy, bmesh
 from mathutils import Vector
 OUT = sys.argv[1]; E = os.environ.get
@@ -11,7 +11,7 @@ WAY = E('WAY', 'paper'); VIEW = E('VIEW', 'full'); W = int(E('W', 800)); H = int
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 def lin(h):
     c = [int(h[i:i+2], 16)/255 for i in (1, 3, 5)]; return [x/12.92 if x <= .04045 else ((x+.055)/1.055)**2.4 for x in c] + [1]
-YARNC = {'paper': '#F0EEE8', 'slate': '#5A5A64'}[WAY]; CUFFC = {'paper': '#F0EEE8', 'slate': '#D6564A'}[WAY]
+YARNC = {'paper': '#F0EEE8', 'slate': '#5A5A64', 'strain': '#F0EEE8'}[WAY]; CUFFC = {'paper': '#F0EEE8', 'slate': '#D6564A', 'strain': '#F0EEE8'}[WAY]
 
 ST, RD, SR = 20, 84, 125
 R_ROD, HALF, OFF, AL = 1.0, 8.0, .45, math.radians(60)
@@ -105,7 +105,24 @@ def curves(name, polys, r, m):
         sp = cu.splines.new('POLY'); sp.points.add(len(P)-1); sp.points.foreach_set('co', np.c_[P, np.ones(len(P))].ravel())
     o = bpy.data.objects.new(name, cu); sc.collection.objects.link(o); cu.materials.append(m); o.location.z = Z0; return o
 my = mat('yarn', YARNC, .72, .4, .35); mc = mat('cuff', CUFFC, .72, .4, .35)
-curves('yarn', yarn, PLY, my); curves('cuff', cuff, .042, mc); curves('seam', seam, .043, my)
+CO = [curves('yarn', yarn, PLY, my), curves('cuff', cuff, .042, mc), curves('seam', seam, .043, my)]
+if WAY == 'strain':                                              # Jan 1 2027 (b254): yarn coloured by stretch used, the page's knRamp.
+    # stretch used = 78 % of rib 1x1 capacity (the page's number) x the bulge profile: 0 at the cuffs, 1 at the crown.
+    RAMP = [(0, (40, 90, 200)), (.45, (60, 180, 120)), (.9, (240, 210, 60)), (1.05, (240, 160, 48)), (1.25, (220, 50, 40))]
+    def ramp(u):
+        xs = [r[0] for r in RAMP]; return np.stack([np.interp(u, xs, [r[1][k] for r in RAMP]) for k in range(3)], -1)/255
+    ms = mat('strain', '#FFFFFF', .72, .4, .35); t = ms.node_tree; at = t.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'strain'
+    t.links.new(at.outputs['Color'], t.nodes['Principled BSDF'].inputs['Base Color'])
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in CO:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); P = np.empty(len(me.vertices)*3); me.vertices.foreach_get('co', P); P = P.reshape(-1, 3)
+        own = (di(P, 1) < di(P, 0)).astype(int); s = np.einsum('ij,ij->i', P-O[own], D[own])
+        u = .78*(rad(s)-RC)/(RN-RC); c = ramp(u); c = np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
+        ca = me.color_attributes.new('strain', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.c_[c, np.ones(len(c))].ravel())
+        me.materials.clear(); me.materials.append(ms)
+        for pg in me.polygons: pg.use_smooth = True
+        n = bpy.data.objects.new(o.name+'_m', me); sc.collection.objects.link(n); n.location = o.location; bpy.data.objects.remove(o)
+        print('strain', n.name, len(P), 'u max', round(float(u.max()), 3))
 
 # form: the bulge from the same field, pulled in under the yarn
 from skimage.measure import marching_cubes
