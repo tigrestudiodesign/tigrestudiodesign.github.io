@@ -18,6 +18,7 @@ MOD = json.load(open(f'{ROOT}/data/pneuma.json'))
 K, EMAX = MOD['k'], MOD['eps_max']
 # hero close-up: the bound side seam is drawn a little wider and prouder so it reads as a bevelled edge at 1920 px
 BIND, BEAD, GATHER = (0.13, 0.0013, 0.00013) if SHOT == 'hero' else (0.12, 0.0011, 0.0) if SHOT == 'heroC' else (0.09, 0.0009, 0.00025)
+if os.environ.get('LIGHT') == 'product': GATHER = 0.0   # Dec 31 relight: keep the Nov smooth knit edge of these two shots
 QUILT = 0.00062 if SHOT == 'heroC' else 0.0   # stitched courses across the knit pocket: they stay visible under pressure
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -376,6 +377,24 @@ def paper_sweep(col='#CFC6B8', s=0.3):
     area('fill', (0.9 * s, -0.7 * s, 0.5 * s), (0, 0, 0.1 * s), 1.0 * s, 40 * s * s, '#E8EEF8')
     area('top', (0, 0.1 * s, 1.4 * s), (0, 0, 0), 1.2 * s, 70 * s * s, '#FFFFFF')
 
+def product_light(product, s=0.5, sweep='#8F877B'):
+    """Dec 31 2026 (LIGHT=product): replaces paper_sweep's even light for the sequence and exploded shots.
+    One large soft key from the left side, fill ~1:10, thin rims linked to the product only, a sweep a shade darker than the page,
+    a low warm glow on the wall so the backdrop grades from dark floor to lighter wall."""
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
+    bpy.data.materials['sweep'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = hexc(sweep)
+    sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = float(E('WORLD', '0.02'))
+    sc.view_settings.exposure = float(E('EXPO', '-0.6'))
+    k = float(E('KEY', '1.0'))
+    area('key', (-0.9 * s, -0.55 * s, 0.75 * s), (0.02, 0, 0.07), 0.55 * s, 95 * s * s * k, '#FFF3E4', sy=0.4 * s)
+    area('fill', (0.9 * s, -0.8 * s, 0.25 * s), (0.02, 0, 0.07), 0.9 * s, 4.5 * s * s * k, '#E6ECF6')
+    rT = area('rimT', (0.1 * s, 0.55 * s, 0.6 * s), (0.02, 0, 0.08), 0.12 * s, 40 * s * s * k, '#FFE6C8', sy=0.9 * s)
+    rR = area('rimR', (0.8 * s, 0.45 * s, 0.25 * s), (0.02, 0, 0.07), 0.08 * s, 30 * s * s * k, '#DCE6FF', sy=0.6 * s)
+    for lo, nm in ((rT, 'lk_rimT'), (rR, 'lk_rimR')): link_to(lo, product, nm)
+    area('wall', (0.0, 0.1 * s, 0.05 * s), (0.0, 0.6 * s, 0.5 * s), 0.9 * s, 10 * s * s * k, '#F2D2B0')
+
+E = os.environ.get
+LIGHT = E('LIGHT', 'paper')
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 8; sc.render.resolution_x = RX; sc.render.resolution_y = RY
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -0.1
@@ -433,6 +452,10 @@ if SHOT == 'sequence':
         finger(f'idx{p}', f['L'], f['w'], f['h'], kappa_at(p, f['h']), (x, 0, 0.108), (1, 0, 0), (0, 0, -1), (0, 1, 0), p_kpa=p)
         tube_path(f'tube{p}', [(x - 0.024, 0, 0.115), (x - 0.04, 0.0, 0.11), (x - 0.05, 0.02, 0.02), (x - 0.06, 0.06, 0.002)], 0.002, M['tube'])
     cam((0.035, -0.8, 0.11), (0.035, 0, 0.072), 50)
+    if LIGHT == 'product':
+        # the darker sweep put a hard horizon reflection across the glossy stand posts: a softer test-stand finish spreads it into one tone
+        M['champ'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = float(E('STANDR', '0.6'))
+        product_light([o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'sweep' and not (o.data.materials and o.data.materials[0] == M['champ'])], s=0.5)
 if SHOT == 'exploded':
     paper_sweep(s=0.5)
     f = FING['Index']; L = f['L']; X0 = -0.045
@@ -440,7 +463,8 @@ if SHOT == 'exploded':
     for part, dz in lay:
         o = (X0, 0, 0.03 + dz)
         if part == 'bladder':
-            finger('bladder', L - 4, f['w'] - 3, f['h'], 0.0, o, (1, 0, 0), (0, 0, -1), (0, 1, 0), part='bladder')
+            bl = finger('bladder', L - 4, f['w'] - 3, f['h'], 0.0, o, (1, 0, 0), (0, 0, -1), (0, 1, 0), part='bladder')
+            if LIGHT == 'product' and bl: bl.modifiers.new('ss', 'SUBSURF').levels = 2
         elif part == 'knit':
             ob = finger('knit', L, f['w'], f['h'], 0.0, o, (1, 0, 0), (0, 0, -1), (0, 1, 0), pad=False)
             # open the pocket: drop the woven/edge faces so only the knit top shell shows
@@ -466,6 +490,7 @@ if SHOT == 'exploded':
     ring_band('barb', (X0 - 0.008, 0, 0.03 + 0.05 + 0.006), (1, 0, 0), 0.003, 0.016, M['champ'])
     tube_path('tube', [(X0 - 0.016, 0, 0.086), (X0 - 0.04, 0, 0.08), (X0 - 0.06, 0.02, 0.03), (X0 - 0.07, 0.06, 0.002)], 0.0022, M['tube'])
     cam((0.10, -0.30, 0.25), (0.0, 0.0, 0.07), 55)
+    if LIGHT == 'product': product_light([o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'sweep'], s=0.5)
 
 os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
 sc.render.filepath = OUT
