@@ -2,7 +2,8 @@
 Every finger is built from the bend model in tools/pneuma_model.py (data/pneuma.json):
 constant curvature, woven layer on the palm side, power-mesh knit over a TPU bladder.
 usage: python3 tools/pneuma_render.py <shot> <out.png> [res_x] [res_y] [spp]
-shots: hero, heroC (Dec 27 2026: clay studio shared with HESTIA, quilted knit, slate-moss mug), top, top_open, sequence, exploded
+shots: hero, heroC, exploded (EXPL=v2 LIGHT=product CAM=0.09,-0.36,0.21 WALLP=22: Jan 1 2027 dark-sweep version, img/pn4__exploded)
+       earlier: hero, heroC (Dec 27 2026: clay studio shared with HESTIA, quilted knit, slate-moss mug), top, top_open, sequence, exploded
 """
 import sys, math, os, json
 import numpy as np
@@ -467,7 +468,75 @@ if SHOT == 'sequence':
         M['champ'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = float(E('STANDR', '0.6'))
         product_light([o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'sweep' and not (o.data.materials and o.data.materials[0] in (M['champ'], M['stand']))], s=0.5)
         if E('KEYF'): bpy.data.objects['key'].data.energy *= float(E('KEYF'))   # key only: fingers brighter, fill and rims unchanged
-if SHOT == 'exploded':
+def outline_panel(name, L, w, thick, mat, origin, inset=0.0, n_s=60, n_cap=28):
+    """Jan 1 2027 (EXPL=v2): a flat cut part with the finger's own plan outline (same taper and rounded tip as finger()),
+    extruded to its thickness and edge-bevelled. L, w in metres; origin = root centre of the bottom face."""
+    def half(s):  # half width at station s (same taper as finger())
+        return w * (1 - 0.14 * s / L) / 2 - inset
+    cap = half(L) + inset
+    pts = []
+    for s in np.linspace(inset, L - cap, n_s): pts.append((s, -half(s)))
+    cx = L - cap; r = half(L - cap)
+    for a in np.linspace(-math.pi / 2, math.pi / 2, n_cap)[1:-1]:
+        pts.append((cx + (cap - inset) * math.cos(a), r * math.sin(a)))
+    for s in np.linspace(L - cap, inset, n_s): pts.append((s, half(s)))
+    ox, oy, oz = origin
+    n = len(pts); verts = [(ox + x, oy + y, oz) for x, y in pts] + [(ox + x, oy + y, oz + thick) for x, y in pts]
+    faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    ob = build(name, verts, faces, [0] * len(faces), [mat], smooth=False)
+    bv = ob.modifiers.new('b', 'BEVEL'); bv.width = min(thick * 0.45, 0.0005); bv.segments = 3; bv.limit_method = 'ANGLE'
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.uv.cube_project(cube_size=1.0); bpy.ops.object.mode_set(mode='OBJECT')
+    ob.select_set(False)
+    return ob, pts
+
+def stitch_line(name, pts, origin, z, mat, pitch=0.0028, dash=0.0017, r=0.00042):
+    """running stitch along a closed outline (list of (x, y)), one short capsule per stitch"""
+    P2 = np.array(pts + [pts[0]], float); seg = np.linalg.norm(np.diff(P2, axis=0), axis=1); cum = np.concatenate([[0], np.cumsum(seg)])
+    made = []
+    for t0 in np.arange(0, cum[-1] - dash, pitch):
+        def at(t):
+            i = min(np.searchsorted(cum, t, side='right') - 1, len(seg) - 1); u = (t - cum[i]) / max(seg[i], 1e-9)
+            q = P2[i] + u * (P2[i + 1] - P2[i]); return (origin[0] + q[0], origin[1] + q[1], z)
+        a, b = np.array(at(t0)), np.array(at(t0 + dash)); mid = (a + b) / 2; d = b - a; ln = np.linalg.norm(d)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=ln, location=tuple(mid))
+        c = bpy.context.object; c.rotation_mode = 'QUATERNION'; c.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(tuple(d / ln)))
+        c.data.materials.append(mat); made.append(c)
+    bpy.ops.object.select_all(action='DESELECT')
+    for c in made: c.select_set(True)
+    bpy.context.view_layer.objects.active = made[0]; bpy.ops.object.join(); j = bpy.context.object; j.name = name
+    bpy.ops.object.shade_smooth(); j.select_set(False)
+    return j
+
+if SHOT == 'exploded' and E('EXPL') == 'v2':
+    # Jan 1 2027: same four layers from the same finger table, on one vertical axis. Woven base and grip print cut to the finger's plan
+    # outline; the sewn edge (the seam the slate-moss binding later covers) shown as a running stitch just inside the woven edge; dark graded sweep for the dark band.
+    paper_sweep(s=float(E('SWEEPS', '2.4')))   # wide sweep radius: the floor bends into the wall with no visible line
+    f = FING['Index']; L = f['L'] / 1000; wm = f['w'] / 1000; X0 = -0.045
+    Z = dict(grip=0.030, woven=0.054, bladder=0.080, knit=0.112)
+    gp, _ = outline_panel('grip', L - 0.018, wm - 0.006, 0.0009, M['pad'], (X0 + 0.009, 0, Z['grip']))
+    wv, wpts = outline_panel('woven', L, wm * 0.98, 0.0007, M['birch'], (X0, 0, Z['woven']))
+    _, spts = outline_panel('tmp', L, wm * 0.98, 0.0007, M['birch'], (X0, 0, -1), inset=float(E('STITCHIN', '0.0018'))); bpy.data.objects.remove(bpy.data.objects['tmp'])
+    spts = [q for q in spts if q[0] > 0.0045]   # the root end stays open for the inlet: stitch runs round the sides and tip only
+    st = stitch_line('stitch', spts, (X0, 0), Z['woven'] + 0.0007, M['moss'])
+    bl = finger('bladder', f['L'] - 4, f['w'] - 3, f['h'], 0.0, (X0, 0, Z['bladder']), (1, 0, 0), (0, 0, -1), (0, 1, 0), part='bladder')
+    bl.modifiers.new('ss', 'SUBSURF').levels = 2
+    ob = finger('knit', f['L'], f['w'], f['h'], 0.0, (X0, 0, Z['knit']), (1, 0, 0), (0, 0, -1), (0, 1, 0), pad=False)
+    import bmesh
+    me = ob.data; bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.delete(bm, geom=[fc for fc in bm.faces if fc.material_index != 0], context='FACES'); bm.to_mesh(me); bm.free()
+    ob.modifiers.new('t', 'SOLIDIFY').thickness = 0.0008
+    ring_band('barb', (X0 - 0.008, 0, Z['bladder'] + 0.006), (1, 0, 0), 0.003, 0.016, M['champ'])
+    tube_path('tube', [(X0 - 0.016, 0, Z['bladder'] + 0.006), (X0 - 0.04, 0, Z['bladder']), (X0 - 0.06, 0.02, 0.03), (X0 - 0.07, 0.06, 0.002)], 0.0022, M['tube'])
+    cam(tuple(float(v) for v in E('CAM', '0.12,-0.34,0.22').split(',')), (0.0, 0.0, 0.072), float(E('LENS', '55')))
+    product_light([o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'sweep'], s=0.5, sweep=E('SWEEP', '#2B2825'))
+    # the wall glow sat on the floor at y = 0.05 and drew a lit/unlit line across the frame: on the wide sweep it comes from high up and
+    # grades the far wall instead (still linked to the sweep only)
+    wl = bpy.data.objects['wall']; wl.location = tuple(float(v) for v in E('WALLLOC', '0.05,0.1,0.9').split(','))
+    wl.rotation_euler = (Vector((0.0, 1.4, float(E('WALLT', '0.35')))) - wl.location).to_track_quat('-Z', 'Y').to_euler()
+    wl.data.size = 1.2; wl.data.energy = float(E('WALLP', '60'))
+    if E('KEYF'): bpy.data.objects['key'].data.energy *= float(E('KEYF'))
+elif SHOT == 'exploded':
     paper_sweep(s=0.5)
     f = FING['Index']; L = f['L']; X0 = -0.045
     lay = [('grip', 0.0), ('woven', 0.022), ('bladder', 0.05), ('knit', 0.085)]
