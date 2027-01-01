@@ -12,6 +12,11 @@ b256 (Jan 1 2027) three-quarter lead: PLACE="-.27,.06,150;0,-.04,152;.27,.06,146
   toned EXPO=-1 KNEE=.86 with tools/tg3_hero_tone.py, cropped to rows 130-1130 (found-forms/img/shells_lit.webp).
 b267 (Jan 1 2027) two-lobed lead, net from tools/ff_shells_twolobe.py (HR=.28 WAIST=.16 BIGX=.52 BIGA=.74 HOLE_Z=.55 TILT=.14 LOAD=55):
   LEN_MM=185 PLACE="-.255,.06,160;0,-.04,162;.255,.06,156" CAM_EL=26 DIST=1.74 TGT_Z=.05, 1800x1200 96 spp EXR, same tone and crop.
+b272 (Jan 1 2027) even grid: GRID_MM=12 draws the EX4 glazed grid as an image in net UV space (grid_mask): courses every GRID_MM up
+  from the foot, joints GRID_MM apart by arc length along each course, counted from the longest spoke (or SEAM); BAND_MM=4.5 sets the
+  EX6 orange band width in mm from each edge; COLLAR_MM leaves a plain glazed collar round the opening, edged by one grid line
+  (the courses run out at the opening at a slant, so without it they pack into fine lines there); LEAN fades a course line where it
+  leans into the spokes. b272 lead: LEAN=1.0 COLLAR_MM=8 GRID_MM=12 BAND_MM=4.5 (default), same camera/tone/crop as b267.
 usage: /usr/bin/python3.11 tools/ff_shells_render.py GEOM.json OUT.png|OUT.exr [W H SPP]   env KEY RIM EXPO CAM_EL CAM_AZ DIST LENS PLACE TGT_Y TGT_Z
 """
 import sys, os, math, json, numpy as np, bpy
@@ -56,15 +61,22 @@ def brick_grid():
         st = t.nodes.new('ShaderNodeMapRange'); st.inputs['From Min'].default_value = .018; st.inputs['From Max'].default_value = .034
         st.inputs['To Min'].default_value = 1; st.inputs['To Max'].default_value = 0; st.clamp = True
         t.links.new(fr.outputs[0], st.inputs['Value']); return st
-    a, c = line('X', SP), line('Y', RI)
-    mx = t.nodes.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; t.links.new(a.outputs[0], mx.inputs[0]); t.links.new(c.outputs[0], mx.inputs[1])
+    if os.environ.get('GRID_MM'):                 # b272: the grid comes from grid_mask(), sampled on the net's UVs
+        tx = t.nodes.new('ShaderNodeTexImage'); tx.image = grid_mask(); tx.extension = 'EXTEND'
+        t.links.new(uv.outputs['UV'], tx.inputs['Vector']); sr = t.nodes.new('ShaderNodeSeparateColor')
+        t.links.new(tx.outputs['Color'], sr.inputs['Color']); mx = sr; mxo = sr.outputs['Red']
+    else:
+        a, c = line('X', SP), line('Y', RI)
+    if not os.environ.get('GRID_MM'):
+        mx = t.nodes.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; t.links.new(a.outputs[0], mx.inputs[0]); t.links.new(c.outputs[0], mx.inputs[1])
+        mxo = mx.outputs[0]
     rr = t.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = .8; rr.inputs['To Max'].default_value = E('GRID_R', .30)
-    t.links.new(mx.outputs[0], rr.inputs['Value']); t.links.new(rr.outputs[0], b.inputs['Roughness'])
+    t.links.new(mxo, rr.inputs['Value']); t.links.new(rr.outputs[0], b.inputs['Roughness'])
     cc = t.nodes.new('ShaderNodeMapRange'); cc.inputs['To Min'].default_value = 0; cc.inputs['To Max'].default_value = E('GRID_COAT', .35)
-    t.links.new(mx.outputs[0], cc.inputs['Value']); t.links.new(cc.outputs[0], b.inputs['Coat Weight'])
+    t.links.new(mxo, cc.inputs['Value']); t.links.new(cc.outputs[0], b.inputs['Coat Weight'])
     b.inputs['Coat Roughness'].default_value = E('GRID_CR', .25)
     bm = t.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = .5; bm.inputs['Distance'].default_value = .00025
-    t.links.new(mx.outputs[0], bm.inputs['Height']); t.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+    t.links.new(mxo, bm.inputs['Height']); t.links.new(bm.outputs['Normal'], b.inputs['Normal'])
     return m
 
 def mint_banded():
@@ -81,6 +93,12 @@ def mint_banded():
     lo.inputs['To Min'].default_value = 1; lo.inputs['To Max'].default_value = 0; t.links.new(sep.outputs['Y'], lo.inputs['Value'])
     hi = t.nodes.new('ShaderNodeMapRange'); hi.inputs['From Min'].default_value = 1-bw-.006; hi.inputs['From Max'].default_value = 1-bw
     t.links.new(sep.outputs['Y'], hi.inputs['Value'])
+    if os.environ.get('GRID_MM'):                  # b272: the band is BAND_MM wide all round, measured on the surface from each edge
+        bm = E('BAND_MM', 4.5); ue = t.nodes.new('ShaderNodeUVMap'); ue.uv_map = 'edge'
+        se = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(ue.outputs['UV'], se.inputs['Vector'])
+        for nd, ax in ((lo, 'X'), (hi, 'Y')):
+            nd.inputs['From Min'].default_value = bm; nd.inputs['From Max'].default_value = bm+.5
+            nd.inputs['To Min'].default_value = 1; nd.inputs['To Max'].default_value = 0; t.links.new(se.outputs[ax], nd.inputs['Value'])
     mx = t.nodes.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; t.links.new(lo.outputs[0], mx.inputs[0]); t.links.new(hi.outputs[0], mx.inputs[1])
     ms = t.nodes.new('ShaderNodeMixShader'); out = t.nodes['Material Output']
     t.links.new(mx.outputs[0], ms.inputs['Fac']); t.links.new(b.outputs['BSDF'], ms.inputs[1]); t.links.new(o.outputs['BSDF'], ms.inputs[2])
@@ -107,6 +125,68 @@ def sweep_mat():
 V = np.array(G['shellNet']['V'], float); F = [tuple(f) for f in G['shellNet']['F']]
 V[:, :2] -= (V[:, :2].max(0)+V[:, :2].min(0))/2; V *= S
 
+# b272: DF = arc length (mm) up each spoke from the foot ring, DT = arc length down to the opening ring (EX6 band in mm).
+GRID = E('GRID_MM', 12)/1000
+_P = V.reshape(RI+1, SP, 3)
+_seg = np.linalg.norm(np.diff(_P, axis=0), axis=2)                      # along spokes, ring i -> i+1
+DT = np.vstack([np.zeros((1, SP)), np.cumsum(_seg, axis=0)])*1000       # from the opening (ring 0)
+DF = DT[-1:]-DT                                                          # from the foot (ring RI)
+
+def grid_mask(TW=2048, TH=1024, LW=.32):
+    """b272: the EX4 grid drawn as an image in the net's UV space, measured in mm on the shell. Courses: every GRID mm up
+    each spoke from the foot. Joints: along the middle line of each course, GRID mm apart by arc length (a closed course
+    gets a whole number of cells, so no left-over cell), counted from the longest spoke (the seam, turned from camera).
+    LW = half line width in mm."""
+    Pn = V.reshape(RI+1, SP, 3)*1000
+    u = np.arange(TW)/TW*SP; j0 = np.floor(u).astype(int); fu = (u-j0)[None, :, None]
+    v = np.linspace(0, RI, TH); i0 = np.minimum(np.floor(v).astype(int), RI-1); fv = (v-i0)[:, None, None]
+    A = Pn[i0][:, j0 % SP]; B = Pn[i0][:, (j0+1) % SP]; C = Pn[i0+1][:, j0 % SP]; D = Pn[i0+1][:, (j0+1) % SP]
+    Pt = (A*(1-fu)+B*fu)*(1-fv)+(C*(1-fu)+D*fu)*fv                      # (TH, TW, 3) bilinear on the net
+    dstep = np.linalg.norm(np.diff(Pt, axis=0), axis=2)
+    d = np.vstack([np.cumsum(dstep[::-1], axis=0)[::-1], np.zeros((1, TW))])   # mm up from the foot (row TH-1 = foot)
+    G = GRID*1000; rows = int(np.ceil(d.max()/G)); seam = int(np.argmax(d[0]))
+    if os.environ.get('SEAM'): seam = int(int(os.environ['SEAM'])*TW/SP) % TW
+    Jk = np.full((rows, TW), np.nan); Wk = np.ones(rows)*G
+    for k in range(rows):
+        dc = (k+.5)*G; ok = d[0] >= dc; Q = np.zeros((TW, 3))
+        for c in np.where(ok)[0]:
+            col = d[:, c]; r = np.searchsorted(-col, -dc); r = min(max(r, 1), TH-1)
+            a = (col[r-1]-dc)/(col[r-1]-col[r]+1e-9); Q[c] = Pt[r-1, c]+(Pt[r, c]-Pt[r-1, c])*a
+        order = np.roll(np.arange(TW), -seam)                           # columns from the seam going +u
+        seg = np.linalg.norm(Q[np.roll(order, -1)]-Q[order], axis=1)
+        if ok.all():
+            arc = np.concatenate([[0], np.cumsum(seg[:-1])]); L = arc[-1]+seg[-1]; n = max(3, round(L/G))
+            Jk[k, order] = arc*n/L; Wk[k] = L/n
+        else:
+            okr = ok[order]; arc = np.zeros(TW); run = True
+            for t in range(1, TW):                                       # + side from the seam
+                if not (run and okr[t]): run = False; break
+                arc[t] = arc[t-1]+seg[t-1]
+            Jk[k, order[:t if not run else TW]] = arc[:t if not run else TW]/G
+            a = 0.
+            for t in range(TW-1, 0, -1):                                 # - side from the seam
+                if not okr[t]: break
+                a -= seg[t]; Jk[k, order[t]] = a/G
+    kk = np.clip(np.floor(d/G).astype(int), 0, rows-1)
+    J = np.take_along_axis(Jk, kk, axis=0); Wj = Wk[kk]
+    dj = np.abs(J-np.round(J))*Wj; dj = np.where(np.isnan(dj), 99, dj)
+    dm = np.abs(d-np.round(d/G)*G)
+    # where a course runs out at the opening it turns almost along the spokes and its lines pack together: measure how far
+    # the course leans (mm of height gained per mm along the ring vs per mm up the spoke) and let the course line fade out there
+    gu = np.abs(np.roll(d, -1, 1)-np.roll(d, 1, 1))/(np.linalg.norm(np.roll(Pt, -1, 1)-np.roll(Pt, 1, 1), axis=2)+1e-6)
+    gv = np.abs(np.gradient(d, axis=0))/(np.linalg.norm(np.gradient(Pt, axis=0), axis=2)+1e-6)
+    lean = gu/(gv+1e-6); LEAN = E('LEAN', 0)
+    if LEAN > 0: dm = np.where(lean > LEAN, 99, dm); dj = np.where(lean > LEAN, 99, dj)
+    sm = lambda x: np.clip((LW+.12-x)/.24, 0, 1)
+    m = np.maximum(sm(dj), sm(dm))
+    CO = E('COLLAR_MM', 0)                                               # plain collar round the opening, edged by one line
+    if CO > 0:
+        dt = d[0][None, :]-d; m = np.where(dt < CO-LW-.12, 0, np.where(dt < CO, np.maximum(m*0, sm(np.abs(dt-CO))), np.maximum(m, sm(np.abs(dt-CO)))))
+    print('grid mask: courses', rows, 'seam col', seam, 'cell mm per course', [round(x, 1) for x in Wk])
+    img = bpy.data.images.new('grid mask', TW, TH, float_buffer=True, is_data=True)
+    px = np.ones((TH, TW, 4), np.float32); px[..., 0] = px[..., 1] = px[..., 2] = m
+    img.pixels.foreach_set(px.ravel()); img.pack(); return img
+
 def shell(name, body, edge=None):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in V], [], F); me.update()
     uvl = me.uv_layers.new(name='net')
@@ -116,6 +196,12 @@ def shell(name, body, edge=None):
             vi = me.loops[li].vertex_index; i, j = divmod(vi, SP)
             if j == 0 and max(js) == SP-1: j = SP               # the seam face takes u = 1
             uvl.data[li].uv = (j/SP, i/RI)
+    if os.environ.get('GRID_MM'):                        # b272: fields measured in mm on the net, for an even grid and fixed-width bands
+        uve = me.uv_layers.new(name='edge')
+        for p in me.polygons:
+            for li in p.loop_indices:
+                vi = me.loops[li].vertex_index; i, j = divmod(vi, SP)
+                uve.data[li].uv = (DF[i, j], DT[i, j])
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(body)
     if edge: me.materials.append(edge)
     me.polygons.foreach_set('use_smooth', [True]*len(me.polygons))
