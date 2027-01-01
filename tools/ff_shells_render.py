@@ -8,7 +8,9 @@ Each shell is the same net, smoothed (Catmull-Clark) and given a 4.5 mm slip-cas
 Nothing here has been cast: it is a render of the rule.
 Light: one large soft key from camera-left, weak fill (about a tenth), a dim overhead panel for the gloss to reflect, a rim from behind-right
 linked to the shells only, graded sweep darker toward the back, contact shadows from the key.
-usage: /usr/bin/python3.11 tools/ff_shells_render.py GEOM.json OUT.png|OUT.exr [W H SPP]   env KEY RIM EXPO CAM_EL CAM_AZ DIST LENS
+b256 (Jan 1 2027) three-quarter lead: PLACE="-.27,.06,150;0,-.04,152;.27,.06,146" CAM_EL=17 DIST=1.66 TGT_Z=.065, 1800x1200 96 spp EXR,
+  toned EXPO=-1 KNEE=.86 with tools/tg3_hero_tone.py, cropped to rows 130-1130 (found-forms/img/shells_lit.webp).
+usage: /usr/bin/python3.11 tools/ff_shells_render.py GEOM.json OUT.png|OUT.exr [W H SPP]   env KEY RIM EXPO CAM_EL CAM_AZ DIST LENS PLACE TGT_Y TGT_Z
 """
 import sys, os, math, json, numpy as np, bpy
 from mathutils import Vector
@@ -124,7 +126,10 @@ def shell(name, body, edge=None):
 A = shell('EX4 brick', brick_grid())
 B = shell('EX5 sunflower', glaze('sunflower gloss', '#F4B81A', .07, coat=.9, coat_r=.02))
 C = shell('EX6 mint', mint_banded(), glaze('orange edge', os.environ.get('EDGE_HEX', '#FF4A1C'), E('EDGE_R', .45), coat=.15, coat_r=.3))
-for o, (x, y, r) in zip((A, B, C), ((-.19, .05, 118), (0.0, -.03, E('SUN_ROT', 118)), (.19, .045, 104))):
+PLACE = ((-.19, .05, 118), (0.0, -.03, E('SUN_ROT', 118)), (.19, .045, 104))   # b255 end-on layout (default)
+if os.environ.get('PLACE'):                          # b256: "x,y,rot;x,y,rot;x,y,rot" e.g. a three-quarter layout that shows the length
+    PLACE = tuple(tuple(float(v) for v in t.split(',')) for t in os.environ['PLACE'].split(';'))
+for o, (x, y, r) in zip((A, B, C), PLACE):
     o.location = (x, y, 0); o.rotation_euler.z = math.radians(r)
 # make sure the wall sits on the floor: evaluate and lift by the lowest point
 dg = bpy.context.evaluated_depsgraph_get()
@@ -167,7 +172,7 @@ w.node_tree.nodes['Background'].inputs['Color'].default_value = (.02, .02, .021,
 # ---------- camera
 EL, AZ = math.radians(E('CAM_EL', 30)), math.radians(E('CAM_AZ', -6)); D = E('DIST', 1.32)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
-tgt = Vector((0, .005, .035))
+tgt = Vector((0, E('TGT_Y', .005), E('TGT_Z', .035)))
 cam.location = tgt + Vector((D*math.cos(EL)*math.sin(AZ), -D*math.cos(EL)*math.cos(AZ), D*math.sin(EL)))
 cam.rotation_euler = (tgt-cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.lens = E('LENS', 85); cam.data.sensor_width = 36
