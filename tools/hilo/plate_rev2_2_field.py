@@ -37,33 +37,41 @@ for (x,y,k) in pos:
 # ribs: spine forking to the studs, width and height tapering, rising into each boss
 def P(p): return np.array(p[:2],float)
 lines=[]
-sp=[(-1,22),(0,56),(1,110),(3,160)]
-lines.append((np.array(sp,float),[2.4,2.6,2.6,2.6],[3.0,2.8,2.6,2.6]))
-for p in pos[:7]:
-    m=((3+p[0])/2,(160+p[1])/2+6); lines.append((np.array([(3,160),m,P(p)]),[2.6,1.9,HB[p[2]]],[2.6,1.5,3.4]))
-for p in pos[7:9]: lines.append((np.array([(0,56),P(p)]),[2.6,HB[p[2]]],[2.6,3.4]))
-for p in pos[9:]: lines.append((np.array([(-1,30),P(p)]),[2.4,HB[p[2]]],[2.6,3.4]))
-S=[];H=[];W=[]
-for pts,hh,ww in lines:
-    seg=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; L=seg[-1]
-    tt=np.linspace(0,L,int(L/0.2)+2); S.append(np.c_[np.interp(tt,seg,pts[:,0]),np.interp(tt,seg,pts[:,1])])
-    H.append(np.interp(tt,seg,hh)); W.append(np.interp(tt,seg,ww))
-S=np.vstack(S);H=np.concatenate(H);W=np.concatenate(W)
-tree=cKDTree(S); G=np.c_[X2.ravel(),Y2.ravel()]
-dd,ii=tree.query(G,k=24,distance_upper_bound=8)
-ok=np.isfinite(dd); ii=np.where(ok,ii,0)
-q=np.where(ok,dd/W[ii],9)
-prof=np.where(q<1,np.sqrt(np.clip(1-q*q,0,1)),0)        # rounded top
-skirt=np.where((q>=.75)&(q<1.9),0.55*np.clip(1-(q-.75)/1.15,0,1)**2,0)  # fillet skirt
-rib=(H[ii]*np.maximum(prof,skirt*np.where(q<1,0,1))).max(1).reshape(X2.shape)
-rib*=sst(2.0,7.0,-sd2)                               # ribs fade before the edge
-hh=np.clip(.5+.5*(rib-boss)/1.2,0,1); E=np.maximum(rib,boss)+1.2*hh*(1-hh)*sst(0,0.6,np.minimum(rib,boss)); E=np.where(E<0.02,0,E)
-E*=sst(0.0,2.5,-sd2)
-E=nd.gaussian_filter(E,0.6)
 # ---- flex groove across the forefoot, on the metatarsal line ----
 ga=np.array([hw(181)[1]-4,181.]); gb=np.array([hw(196)[0]+4,196.])
 dv=gb-ga; tq=np.clip(((X2-ga[0])*dv[0]+(Y2-ga[1])*dv[1])/(dv@dv),0,1)
 dg=np.hypot(X2-(ga[0]+tq*dv[0]),Y2-(ga[1]+tq*dv[1]))
+sp=[(-1,22),(0,56),(1,110),(3,160)]
+lines.append((np.array(sp,float),[2.4,2.6,2.6,2.6],[3.0,2.8,2.6,2.6]))
+# rev 2.1: the spine still forks to the seven forefoot studs, but each branch leaves the spine at its own point
+# (staggered like a leaf vein) instead of all seven from one point, which drew a fan of wrinkles behind the groove
+order=sorted(range(7),key=lambda i:abs(pos[i][0]))
+for r,i in enumerate(order):
+    p=pos[i]; y0=128+5*r; x0=np.interp(y0,[110,160],[1,3])
+    m=(x0+(p[0]-x0)*0.45,y0+(p[1]-y0)*0.5); lines.append((np.array([(x0,y0),m,P(p)]),[2.0,1.9,HB[p[2]]],[2.2,1.6,3.4]))
+for p in pos[7:9]: lines.append((np.array([(0,56),P(p)]),[2.6,HB[p[2]]],[2.6,3.4]))
+for p in pos[9:]: lines.append((np.array([(-1,30),P(p)]),[2.4,HB[p[2]]],[2.6,3.4]))
+G=np.c_[X2.ravel(),Y2.ravel()]
+def ribprof(q):
+    # rev 2.1: one smooth bell (round crown, concave foot, zero slope at q=2): no shoulder line along the rib
+    return np.clip(1-(q/2.0)**2,0,1)**2
+ribs=[]
+for pts,hh,ww in lines:                               # each rib evaluated on its own (rev 2.1): no nearest-sample switching between ribs
+    seg=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; L=seg[-1]
+    tt=np.linspace(0,L,int(L/0.2)+2); S=np.c_[np.interp(tt,seg,pts[:,0]),np.interp(tt,seg,pts[:,1])]
+    H=np.interp(tt,seg,hh); W=np.interp(tt,seg,ww)
+    dd,ii=cKDTree(S).query(G,k=1,distance_upper_bound=10)
+    ok=np.isfinite(dd); ii=np.where(ok,ii,0)
+    ribs.append(np.where(ok,H[ii]*ribprof(np.where(ok,dd/W[ii],9)),0).reshape(X2.shape))
+R=np.array(ribs); p=5.0
+rib=(np.sum(np.clip(R,0,None)**p,axis=0))**(1/p)       # smooth union of the ribs where they fan out
+rib=np.minimum(rib,R.max(0)*1.05)
+rib*=sst(2.0,7.0,-sd2)                               # ribs fade before the edge
+rib*=sst(2.4,6.0,dg)                                 # rev 2.1: ribs stop short of the groove, so it runs clean across
+# rev 2.1: ribs and bosses joined by a smooth union (the old blend bump drew a notched ring where a rib met a boss)
+E=np.minimum((np.clip(rib,0,None)**6+np.clip(boss,0,None)**6)**(1/6),np.maximum(rib,boss)*1.06)
+E*=sst(0.0,2.5,-sd2)
+E=nd.gaussian_filter(E,2.2)
 # keep the groove off the bosses
 gmask=sst(0.3,1.0,4.6-boss)  # 1 away from bosses
 # ---- 3D fields ----
@@ -77,16 +85,13 @@ hrel=Z-zb3
 wf=((1-sst(7,12,np.abs(sd2)))[:,:,None]*(1-sst(6,11,np.abs(hrel)))).astype(np.float32)
 dl=dl*(1-wf)+dls*wf; del dls,wf
 th=FLOOR-1.0*sst(band3-5,band3,hrel)               # wall thins toward the top edge
+# rev 2.1: the studs' bosses and the ribs are grown out of the floor itself (floor thickness FLOOR+E below the
+# membrane) instead of a separate slab unioned on: no crease where a boss or rib meets the floor, no rings, no seam.
+E3=E[:,:,None]; zr3=zbr[:,:,None]
+th=th+E3*(1-sst(-1.0,0.5,hrel))
 shell=np.abs(dl-th/2)-th/2
 cut=hrel-band3                                       # <0 below the edge line
 plate=smax(shell,cut,0.6)
-# underside: solid between zb-FLOOR-E and zb-0.6 inside the footprint
-E3=E[:,:,None]
-zr3=zbr[:,:,None]
-under=np.maximum((zr3-FLOOR-E3+0.05)-Z, Z-(zr3-0.9))
-under=np.maximum(under,sd2[:,:,None]+3.0)
-under=np.maximum(under,(0.12-E)[:,:,None]*4)
-plate=smin(plate,under,0.9)
 # groove as a tube along the floor underside
 zc=(zbr-FLOOR-0.55)[:,:,None]
 groove=np.sqrt((dg[:,:,None]/1.35)**2+(Z-zc)**2)-1.55
@@ -96,6 +101,9 @@ plate=nd.gaussian_filter(plate.astype(np.float32),0.7)
 print('field ok')
 vv,ff,nn,_=measure.marching_cubes(plate.astype(np.float32),0.0,spacing=(RES,RES,RES))
 vv+= [xs[0],ys[0],zs[0]]
+import trimesh                                          # rev 2.1: volume-preserving smoothing takes the voxel ripple off
+tm=trimesh.Trimesh(vv,ff,process=True); trimesh.smoothing.filter_taubin(tm,lamb=0.5,nu=0.53,iterations=int(sys.argv[1]) if len(sys.argv)>1 else 12)
+vv,ff=np.asarray(tm.vertices),np.asarray(tm.faces)
 np.savez('plate_mesh.npz',V=vv,F=ff)
 # stud tips: records for Blender
 tips=[]

@@ -4,10 +4,11 @@ import bpy, bmesh, numpy as np, math, json, sys
 from mathutils import Vector, Matrix
 view=sys.argv[sys.argv.index('--')+1]; spp=int(sys.argv[sys.argv.index('--')+2]); out=sys.argv[sys.argv.index('--')+3]
 clay='--clay' in sys.argv
+RESF=int(sys.argv[sys.argv.index('--pct')+1]) if '--pct' in sys.argv else 100
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.samples=spp; sc.cycles.use_denoising=True
 sc.render.resolution_x,sc.render.resolution_y=1920,1080; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Base Contrast'
-sc.render.film_transparent=False
+sc.render.film_transparent=False; sc.render.resolution_percentage=RESF
 def hexrgb(h): return tuple(((int(h[i:i+2],16)/255)**2.2) for i in (0,2,4))
 def mat(n,h,r,coat=0,bump=0):
     m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
@@ -79,8 +80,8 @@ for k,(d,h) in enumerate(prof):
 me.from_pydata(V,[],Fs); sw=bpy.data.objects.new('sweep',me); sc.collection.objects.link(sw)
 cl0=cams[view][0] if 'cams' in dir() else None; sw.data.materials.append(bg); me.shade_smooth()
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(*hexrgb('B4B1AA'),1); w.node_tree.nodes['Background'].inputs['Strength'].default_value=.06
-def area(loc,tgt,sx,sy,E,col=(1,1,1),rimonly=False):
-    l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size=sx; l.size_y=sy; l.energy=E; l.color=col
+def area(loc,tgt,sx,sy,E,col=(1,1,1),rimonly=False,spec=1.0):
+    l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size=sx; l.size_y=sy; l.energy=E; l.color=col; l.specular_factor=spec
     o=bpy.data.objects.new('a',l); sc.collection.objects.link(o); o.location=loc
     d=Vector(tgt)-Vector(loc); o.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     return o
@@ -93,7 +94,9 @@ if view=='sole':
 else:
     area(C+Vector((.15,-.65,.45)),C,.9,.6,20)            # key from the front-left of camera
     area(C+Vector((.70,.25,.15)),C,.6,.4,2.5,(.93,.96,1))
-    area(C+Vector((-.45,.55,.30)),C,.9,.08,45,(1,.97,.93))  # rim behind the silhouette
+    # rim behind the silhouette. rev 2.1: no specular and hidden from glossy rays. Its mirror image in the inside of the plate, seen at
+    # this low camera's grazing angle, was the black-to-white smear; it still lights the backdrop behind the silhouette.
+    rim=area(C+Vector((-.45,.55,.30)),C,.9,.08,45,(1,.97,.93)); rim.data.specular_factor=0.0; rim.visible_glossy=False
 cam=bpy.data.cameras.new('c'); cam.lens=fl; co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); sc.camera=co
 co.location=C+Vector(cl); co.rotation_euler=(C-co.location).to_track_quat('-Z','Y').to_euler()
 sw.rotation_euler=(0,0,math.atan2(-cl[0],-cl[1])*-1); sw.location=(C.x,C.y,0)

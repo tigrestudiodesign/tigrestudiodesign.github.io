@@ -31,7 +31,8 @@ for i,x in enumerate(xc):
 print('coarse',time.time()-t0)
 ds=nd.zoom(D,cs,order=1)[:nx_,:ny,:nz].astype(np.float32)
 print(ds.shape,(nx_,ny,nz))
-band=np.abs(ds)<3.2; idx=np.argwhere(band); print('band',len(idx))
+band=np.abs(ds)<8.5;  # rev 2.1: wide enough that the coarse/fine switch never reaches the floor blend (it drew a seam along the arch)
+idx=np.argwhere(band); print('band',len(idx))
 for (i,j,k) in idx:
     p=Vector((xs[i],ys[j],zs[k])); h=T.find_nearest(p); d=p-h[0]; ds[i,j,k]=d.length*(1 if d.dot(h[1])>=0 else -1)
 print('fine',time.time()-t0)
