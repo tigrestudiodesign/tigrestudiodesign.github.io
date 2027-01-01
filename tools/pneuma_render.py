@@ -117,6 +117,7 @@ M = dict(
     ceramic=plain('glazed ceramic', '#EEE8DE', rough=0.12, coat=1.0, sheen=0.0),
     coffee=plain('coffee', '#1E120B', rough=0.05, coat=1.0),
     tube=plain('PU tube', '#D8D4CC', rough=0.25, trans=0.6),
+    stand=plain('graphite satin stand', os.environ.get('STANDC', '#3A3936'), rough=0.5, metal=0.6),
 )
 
 # ---------------------------------------------------------------- geometry
@@ -449,19 +450,23 @@ if SHOT == 'sequence':
     for i, p in enumerate(PS):
         x = -0.2 + i * 0.13
         # root clamp: champagne block; finger points +X, palm side down (-Z), width along Y
-        bpy.ops.mesh.primitive_cube_add(location=(x - 0.012, 0, 0.115)); cb = bpy.context.object; cb.scale = (0.012, 0.016, 0.014)
-        bv = cb.modifiers.new('b', 'BEVEL'); bv.width = 0.002; bv.segments = 3; cb.data.materials.append(M['champ'])
-        bpy.ops.mesh.primitive_cube_add(location=(x - 0.012, 0, 0.0575)); st = bpy.context.object; st.scale = (0.006, 0.006, 0.058); st.data.materials.append(M['champ'])
-        bpy.ops.mesh.primitive_cylinder_add(vertices=(128 if LIGHT == 'product' else 32), radius=0.022, depth=0.004, location=(x - 0.012, 0, 0.002)); bpy.context.object.data.materials.append(M['champ'])
+        SL = E('STAND') == 'slim'   # Jan 1 2027: slimmer, darker satin test stand so the fingers lead (render fixture, not a built rig)
+        SM = M['stand'] if SL else M['champ']
+        bpy.ops.mesh.primitive_cube_add(location=(x - 0.012, 0, 0.115)); cb = bpy.context.object; cb.scale = (0.010, 0.0135, 0.012) if SL else (0.012, 0.016, 0.014)
+        bv = cb.modifiers.new('b', 'BEVEL'); bv.width = 0.002; bv.segments = 3; cb.data.materials.append(SM)
+        bpy.ops.mesh.primitive_cube_add(location=(x - 0.012, 0, 0.0575)); st = bpy.context.object; st.scale = (0.0032, 0.0032, 0.058) if SL else (0.006, 0.006, 0.058); st.data.materials.append(SM)
+        if SL: bvs = st.modifiers.new('b', 'BEVEL'); bvs.width = 0.0009; bvs.segments = 3
+        bpy.ops.mesh.primitive_cylinder_add(vertices=(128 if LIGHT == 'product' else 32), radius=(0.018 if SL else 0.022), depth=0.004, location=(x - 0.012, 0, 0.002)); bpy.context.object.data.materials.append(SM)
         if LIGHT == 'product':   # Jan 1 2027: the same base disc, finely divided, smooth-shaded and edge-bevelled so its rim reads round in side light
             bd = bpy.context.object; bpy.ops.object.shade_smooth_by_angle(angle=0.7); bvd = bd.modifiers.new('b', 'BEVEL'); bvd.width = 0.0008; bvd.segments = 3; bvd.limit_method = 'ANGLE'
         finger(f'idx{p}', f['L'], f['w'], f['h'], kappa_at(p, f['h']), (x, 0, 0.108), (1, 0, 0), (0, 0, -1), (0, 1, 0), p_kpa=p)
-        tube_path(f'tube{p}', [(x - 0.024, 0, 0.115), (x - 0.04, 0.0, 0.11), (x - 0.05, 0.02, 0.02), (x - 0.06, 0.06, 0.002)], 0.002, M['tube'])
+        tube_path(f'tube{p}', [(x - (0.0215 if SL else 0.024), 0, 0.115), (x - 0.04, 0.0, 0.11), (x - 0.05, 0.02, 0.02), (x - 0.06, 0.06, 0.002)], 0.002, M['tube'])
     cam((0.035, -0.8, 0.11), (0.035, 0, 0.072), 50)
     if LIGHT == 'product':
         # the darker sweep put a hard horizon reflection across the glossy stand posts: a softer test-stand finish spreads it into one tone
         M['champ'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = float(E('STANDR', '0.6'))
-        product_light([o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'sweep' and not (o.data.materials and o.data.materials[0] == M['champ'])], s=0.5)
+        product_light([o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'sweep' and not (o.data.materials and o.data.materials[0] in (M['champ'], M['stand']))], s=0.5)
+        if E('KEYF'): bpy.data.objects['key'].data.energy *= float(E('KEYF'))   # key only: fingers brighter, fill and rims unchanged
 if SHOT == 'exploded':
     paper_sweep(s=0.5)
     f = FING['Index']; L = f['L']; X0 = -0.045
