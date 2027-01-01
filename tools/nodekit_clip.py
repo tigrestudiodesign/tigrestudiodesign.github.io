@@ -22,6 +22,7 @@ H = int(args[2]) if len(args) > 2 else 1000
 SPP = int(args[3]) if len(args) > 3 else 96
 CLAY = '--clay' in sys.argv
 ASSEMBLED = '--assembled' in sys.argv
+V1 = '--v1' in sys.argv   # Dec 27 2026 geometry (box stop, tab on the spring, free tether); default is rev 2 (Jan 1 2027)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -75,6 +76,20 @@ def prism_y(name, pts_xz, y0, y1):
     a = [bm.verts.new((x, y0, z)) for x, z in pts_xz]
     b = [bm.verts.new((x, y1, z)) for x, z in pts_xz]
     n = len(pts_xz)
+    bm.faces.new(a[::-1])
+    bm.faces.new(b)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return mesh_from_bm(bm, name)
+
+def prism_x(name, pts_yz, x0, x1):
+    """Extrude a closed YZ polygon along X."""
+    bm = bmesh.new()
+    a = [bm.verts.new((x0, y, z)) for y, z in pts_yz]
+    b = [bm.verts.new((x1, y, z)) for y, z in pts_yz]
+    n = len(pts_yz)
     bm.faces.new(a[::-1])
     bm.faces.new(b)
     for i in range(n):
@@ -190,7 +205,23 @@ boolean(sad, cut)
 
 # dovetail: narrow at the base, wide at the top (rail runs along Y, 40 mm)
 DT_B, DT_T, DT_H = 1.6, 2.2, 0.5
-rail = prism_y('rail', [(-DT_B / 2, 0.0), (DT_B / 2, 0.0), (DT_T / 2, DT_H), (-DT_T / 2, DT_H)], -2.0, 2.0)
+if V1:
+    rail = prism_y('rail', [(-DT_B / 2, 0.0), (DT_B / 2, 0.0), (DT_T / 2, DT_H), (-DT_T / 2, DT_H)], -2.0, 2.0)
+else:
+    # rev 2: the two top corners of the dovetail are rounded R 1 mm in the profile itself (not left to the bevel modifier)
+    def rounded_corner(p_prev, p, p_next, r, n=8):
+        a = (Vector(p_prev) - Vector(p)).normalized(); b = (Vector(p_next) - Vector(p)).normalized()
+        half = a.angle(b) / 2; d = r / math.tan(half)
+        t1 = Vector(p) + a * d; t2 = Vector(p) + b * d
+        c = Vector(p) + (a + b).normalized() * (r / math.sin(half))
+        a1 = math.atan2(t1.y - c.y, t1.x - c.x); a2 = math.atan2(t2.y - c.y, t2.x - c.x)
+        if a2 - a1 > math.pi: a2 -= 2 * math.pi
+        if a1 - a2 > math.pi: a2 += 2 * math.pi
+        return [(c.x + r * math.cos(a1 + (a2 - a1) * k / n), c.y + r * math.sin(a1 + (a2 - a1) * k / n)) for k in range(n + 1)]
+    P0, P1, P2, P3 = (-DT_B / 2, 0.0), (DT_B / 2, 0.0), (DT_T / 2, DT_H), (-DT_T / 2, DT_H)
+    prof = [P0, P1] + rounded_corner(P1, P2, P3, 0.1) + rounded_corner(P2, P3, P0, 0.1)
+    rail = prism_y('rail', prof, -2.0, 2.0)
+    # round the two ends of the rail too: 1 mm chamfer-round by the bevel below
 # join rail + saddle in one body (brazed), then soften every edge
 rail.select_set(True)
 sad.select_set(True)
@@ -199,13 +230,17 @@ bpy.ops.object.join()
 rail = bpy.context.view_layer.objects.active
 rail.name = 'rail'
 # stop at the +Y end the latch clicks over
-stop = box('stop', (1.0, 0.25, 0.28), (0, 1.86, DT_H + 0.13))
+if V1:
+    stop = box('stop', (1.0, 0.25, 0.28), (0, 1.86, DT_H + 0.13))
+else:
+    # rev 2: a ramped stop. The shoe slides on from the +Y end: the latch rides up the 13 mm ramp and drops behind the 5 mm square catch face.
+    stop = prism_x("stop", [(0.55, DT_H - 0.02), (1.98, DT_H - 0.02), (0.65, DT_H + 0.5), (0.55, DT_H + 0.48)], -0.5, 0.5)
 stop.select_set(True)
 rail.select_set(True)
 bpy.context.view_layer.objects.active = rail
 bpy.ops.object.join()
 rail = bpy.context.view_layer.objects.active
-edge_bevel(rail, 0.035, 3, 35)
+edge_bevel(rail, 0.035 if V1 else 0.075, 3 if V1 else 5, 35 if V1 else 25)   # rev 2: 0.75 mm round on the dovetail top and stop
 smooth(rail, 35)
 setmat(rail, M_RAIL)
 for o in bpy.context.selected_objects:
@@ -272,11 +307,11 @@ smooth(latch, 40)
 setmat(latch, M_SPRING)
 latch.select_set(False)
 
-tab = rounded_slab('tab', 2.4, 1.5, 0.62, 0.35, 0.18, 0.04, seg=10)
+tab = rounded_slab('tab', 2.4, 1.5 if V1 else 1.55, 0.62 if V1 else 0.74, 0.35, 0.18, 0.04 if V1 else 0.12, seg=10)
 tab.location = (0, -0.45, 0.0)
 # knurl: seven grooves across the top
 for i in range(7):
-    g = cyl('g', 0.06, 3.0, axis='X', loc=(0, -0.45 - 0.54 + i * 0.18, 0.64), seg=24)
+    g = cyl('g', 0.06, 3.0, axis='X', loc=(0, -0.45 - 0.54 + i * 0.18, 0.64 if V1 else 0.76), seg=24)
     boolean(tab, g)
 edge_bevel(tab, 0.02, 2, 40)
 smooth(tab, 40)
@@ -300,6 +335,9 @@ tc = bpy.data.curves.new('tether', 'CURVE')
 tc.dimensions = '3D'
 ts = tc.splines.new('BEZIER')
 tp = [(-4.35, 0, 0), (-4.9, 0.3, -0.9), (-4.1, 0.5, -1.7)]
+if not V1:
+    # rev 2: the 2 mm tether runs from the pull ring down to a moulded eyelet on the shoe's top face (set after the explode)
+    tp = [(-4.35, 0, 0), (-4.8, 0.25, -1.2), (-4.2, 0.55, -2.6)]
 ts.bezier_points.add(len(tp) - 1)
 for b_, c in zip(ts.bezier_points, tp):
     b_.co = c
@@ -323,12 +361,61 @@ shoe.location = (0, 0, Z_SHOE if GAP else -0.02)
 latch_base = (0, SY / 2 - 1.55, 0)
 Z_LATCH = (Z_SHOE + SZ + 2.0) if GAP else SZ - 0.08
 latch.location = (0, SY / 2 - 1.6, Z_LATCH)
-tab.location = (0, SY / 2 - 1.6 - 0.35, Z_LATCH + 0.04)
+if V1:
+    tab.location = (0, SY / 2 - 1.6 - 0.35, Z_LATCH + 0.04)
+else:
+    # rev 2: the tab is overmoulded round the flat end of the spring (strip runs through it 0.2 mm above its underside
+    # centre line) and a tapered collar on its +Y face grips the strip where it leaves the plastic.
+    tab.location = (0, SY / 2 - 1.6 - 0.5, Z_LATCH - 0.24)
+    col = rounded_slab('collar', 2.05, 0.5, 0.5, 0.18, 0.12, 0.08, seg=10, draft_deg=0.0)
+    for v in col.data.vertices:   # taper toward +Y: full section at the tab face, 70 % at the tip
+        t = (v.co.y + 0.25) / 0.5
+        v.co.x *= 1 - 0.3 * t
+        v.co.z = (v.co.z - 0.25) * (1 - 0.35 * t) + 0.25
+    col.location = (0, SY / 2 - 1.6 - 0.5 + 0.775 + 0.2, Z_LATCH - 0.25)
+    edge_bevel(col, 0.02, 2, 40)
+    smooth(col, 40)
+    setmat(col, M_TAB)
 Z_PIN = (Z_LATCH + 2.3) if GAP else 0.35
 for o, dx in ((pin, 0), (head, 0), (ring, 0), (teth, 0), (ferr, 0)):
     o.location.y += -2.55
     o.location.z += Z_PIN
     o.location.x += (0.0 if GAP else 0.0)
+
+if not V1:
+    # eyelet: a moulded bridge loop on the shoe's top face, -X side beside the latch pocket (moves with the shoe)
+    EY = Vector((-1.78, 1.9, SZ - 0.1))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.42, minor_radius=0.13, major_segments=64, minor_segments=16,
+                                     location=(EY.x, EY.y, shoe.location.z + EY.z), rotation=(0, math.pi / 2, 0))
+    eye = bpy.context.active_object
+    eye.name = 'eyelet'
+    base = rounded_slab('eyebase', 0.52, 1.25, 0.16, 0.2, 0.06, 0.0, seg=8)
+    base.location = (EY.x, EY.y, shoe.location.z + EY.z - 0.06)
+    for o in (eye, base):
+        smooth(o, 35)
+        setmat(o, M_SHOE)
+    # tether: from the ring down to the eyelet, a loose S; ends in a crimped loop through the eyelet
+    ring_w = Vector((-4.4, -2.55, Z_PIN))
+    eye_w = Vector((EY.x, EY.y, shoe.location.z + EY.z + 0.44))
+    pts = [ring_w, ring_w + Vector((-0.4, 0.6, -1.5)), Vector((-3.7, 0.2, (ring_w.z + eye_w.z) / 2 - 0.2)),
+           eye_w + Vector((-1.1, -0.3, 0.9)), eye_w + Vector((-0.1, 0, 0.05))]
+    ts.bezier_points.add(len(pts) - len(ts.bezier_points))
+    for b_, c in zip(ts.bezier_points, pts):
+        b_.co = c - teth.location
+        b_.handle_left_type = b_.handle_right_type = 'AUTO'
+    bpy.data.objects.remove(ferr, do_unlink=True)   # the crimp sits at the loop instead
+    ferr = cyl('ferrule', 0.1, 0.36, axis='Z', loc=(0, 0, 0), seg=32)
+    ferr.location = eye_w + Vector((-0.42, -0.1, 0.36))
+    ferr.rotation_euler = (math.radians(8), math.radians(-48), 0)
+    edge_bevel(ferr, 0.02, 2, 30)
+    smooth(ferr, 30)
+    setmat(ferr, M_PIN)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.26, minor_radius=0.055, major_segments=48, minor_segments=12,
+                                     location=eye_w + Vector((0, 0, -0.02)), rotation=(0, 0, 0))
+    lp = bpy.context.active_object
+    lp.name = 'tetherloop'
+    smooth(lp, 30)
+    setmat(lp, M_CABLE)
 
 # ---------- studio ----------
 sc.render.engine = 'CYCLES'
