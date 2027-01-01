@@ -6,7 +6,7 @@ globalThis.matchMedia=()=>({matches:false});globalThis.document={documentElement
 eval(s);const R=globalThis.__R,h=globalThis.__h,o={};
 const run=(S,r,n)=>{let k=0;while(r.step(S)&&k++<n);return S};
 o.coral=[0,1].map(seed=>{const S={seed,width:8.5};R.coral.init(S);run(S,R.coral,4000);return S.x.map((x,i)=>[x,S.y[i]])});
-const N=h.net();{const S={N,load:62};run(S,R.shells,4000)}const a=h.catmull(N.V,N.F),b=h.catmull(a.V,a.F);o.shell={V:b.V,F:b.F,rise:h.top(N)};
+const N=h.net();{const S={N,load:62};run(S,R.shells,4000)}const a=h.catmull(N.V,N.F),b=h.catmull(a.V,a.F);o.shell={V:b.V,F:b.F,rise:h.top(N)};o.shellNet={V:N.V,F:N.F};
 const grab=(r,S)=>{let g;h.setDraw((c,w,H,V,F)=>{g={V,F}});r.init(S);r.draw(S,null,600,400);return g};
 o.vase=grab(R.vase,{freq:3.5,amp:30});
 {const S={snap:24};R.clusters.init(S);run(S,R.clusters,500);o.beads=S.p.map(p=>[p[0],p[1]])}
