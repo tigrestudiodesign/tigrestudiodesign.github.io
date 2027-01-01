@@ -1,5 +1,7 @@
 """KNIT NODES: the sleeve taken apart (full/#knit-nodes, img/kn__exploded.webp). Derived from tools/kn_colourways.py: same geometry, parts offset along one line (form, sleeve A, sleeve B, seam).
 Run: WAY=paper BACK=#B9B2A6 VIEW=explode EXDIR=-0.55,-1,0 AZ=-50 EL=15 LENS=130 DIST=110 GAP=9.5 LOOKZ=-0.6 W=1800 H=1000 SPP=96 python3.11 tools/kn_exploded.py OUT.png
+Rev 2 form (two halves, 0.6 mm split gap, two M3 cap screws): add SPLIT=1 SGAP=.06 SK=.07 SZ=1.45 SZB=1.0 SG=.028. Side inset: same env plus VIEW=full TURN=-68 ONLYFORM=1 W=660 H=880,
+crop (150,40,560,770) to 210 px wide, pasted 40 px from the left and 22 px from the bottom with a 2 px #3A3836 frame.
 
 Same published rules as the film shot (tools/film/kn_xjoint_film.py): the page's loop equation, rib 1x1, 20 stitches a round, 84 rounds a
 sleeve, 125 % stretch at the crown, rods at 60 degrees. What is new here is the join: a solid form fills the bulge under the knit, the two
@@ -116,12 +118,63 @@ put(curves('seam', seam, .043, mc if E('SEAMC') else my), 'seam')
 
 # form: the bulge from the same field, pulled in under the yarn
 from skimage.measure import marching_cubes
-g = .085; ax = np.arange(-4.6, 4.6, g); az = np.arange(-5.6, 5.6, g); ay = np.arange(-3.6, 3.6, g)
-G = np.stack(np.meshgrid(ax, ay, az, indexing='ij'), -1); V = F(G, .13)
-v, f, _, _ = marching_cubes(V, 0, spacing=(g, g, g)); v += [ax[0], ay[0], az[0]]
-me = bpy.data.meshes.new('form'); me.from_pydata(v.tolist(), [], f[:, ::-1].tolist()); me.update()
-for p in me.polygons: p.use_smooth = True
-mr = mat('form', '#96989E', .42, 0, .05); fo = bpy.data.objects.new('form', me); sc.collection.objects.link(fo); me.materials.append(mr); fo.location.z = Z0
+mr = mat('form', '#96989E', .42, 0, .05)
+if not E('SPLIT'):
+    g = .085; ax = np.arange(-4.6, 4.6, g); az = np.arange(-5.6, 5.6, g); ay = np.arange(-3.6, 3.6, g)
+    G = np.stack(np.meshgrid(ax, ay, az, indexing='ij'), -1); V = F(G, .13)
+    v, f, _, _ = marching_cubes(V, 0, spacing=(g, g, g)); v += [ax[0], ay[0], az[0]]
+    me = bpy.data.meshes.new('form'); me.from_pydata(v.tolist(), [], f[:, ::-1].tolist()); me.update()
+    for p in me.polygons: p.use_smooth = True
+    fo = bpy.data.objects.new('form', me); sc.collection.objects.link(fo); me.materials.append(mr); fo.location.z = Z0
+else:
+    # SPLIT=1 (Jan 2027): the form drawn as a part. Two printed halves meet on the plane between the struts (y = 0)
+    # with a real gap (SGAP, default .05 = 0.5 mm) and rounded split edges (SK); two cap screws in counterbores on the
+    # front half clamp the halves over the struts. Same field, same offset, same bounds as the one-piece form.
+    def smax(a, b, k): h = np.clip(.5-.5*(b-a)/k, 0, 1); return a*h+b*(1-h)+k*h*(1-h)
+    SG = float(E('SGAP', .05))/2; SK = float(E('SK', .05)); g = float(E('SG', .045))
+    ax = np.arange(-4.6, 4.6, g); az = np.arange(-5.6, 5.6, g); ay = np.arange(-3.6, 3.6, g)
+    Fv = np.empty((len(ax), len(ay), len(az)), np.float32)
+    for i, x in enumerate(ax):
+        P = np.stack(np.meshgrid([x], ay, az, indexing='ij'), -1)[0]; Fv[i] = F(P, .13)
+    Y = ay[None, :, None].astype(np.float32); X = ax[:, None, None].astype(np.float32); Zg = az[None, None, :].astype(np.float32)
+    # screw axes: along +y through the front half, in the two crotch saddles (x = 0, z = +-SZ)
+    SZ = float(E('SZ', 1.55)); CBR, CBD = .33, .34
+    sc_pts = []
+    for zc in (SZ, -float(E('SZB', SZ))):
+        j = np.argmin(np.abs(az-zc)); i0 = np.argmin(np.abs(ax)); col = Fv[i0, :, j]; k0 = np.argmax(col < 0)
+        ys = ay[k0-1]+(ay[k0]-ay[k0-1])*col[k0-1]/(col[k0-1]-col[k0]); sc_pts.append((zc, float(ys)))
+    def half(sign):
+        V = smax(Fv, (SG-sign*Y), SK)
+        if sign < 0:
+            for zc, ys in sc_pts:
+                c = np.maximum(np.sqrt(X**2+(Zg-zc)**2)-CBR, Y-(ys+CBD)); V = smax(V, -c, float(E('CBK', .04)))
+        v, f, _, _ = marching_cubes(V, 0, spacing=(g, g, g)); v += [ax[0], ay[0], az[0]]
+        me = bpy.data.meshes.new('form'); me.from_pydata(v.tolist(), [], f[:, ::-1].tolist()); me.update()
+        for p in me.polygons: p.use_smooth = True
+        o = bpy.data.objects.new('form_'+('A' if sign > 0 else 'B'), me); sc.collection.objects.link(o); me.materials.append(mr); o.location.z = Z0
+    half(1); half(-1); del Fv
+    ms = mat('screw', E('SCREWC', '#9A9DA3'), .3, 0, 0); ms.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = .9
+    for zc, ys in sc_pts:                                          # ISO 4762 style cap head, hex socket, sits 0.4 mm under the rim
+        bm = bmesh.new(); NS = 64; HR, HH, CH = .27, .27, .03; top = ys+.04; bot = top+HH
+        prof = [(0, top), (HR-CH, top), (HR, top+CH), (HR, bot), (0, bot)]
+        rings = []
+        for r, y in prof:
+            if r == 0: rings.append([bm.verts.new((0, y, zc))]); continue
+            rings.append([bm.verts.new((r*math.cos(2*math.pi*n/NS), y, zc+r*math.sin(2*math.pi*n/NS))) for n in range(NS)])
+        for A, B in zip(rings[:-1], rings[1:]):
+            if len(A) == 1: [bm.faces.new((A[0], B[(n+1) % NS], B[n])) for n in range(NS)]; continue
+            if len(B) == 1: [bm.faces.new((A[n], A[(n+1) % NS], B[0])) for n in range(NS)]; continue
+            for n in range(NS): bm.faces.new((A[n], A[(n+1) % NS], B[(n+1) % NS], B[n]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); m = bpy.data.meshes.new('screw'); bm.to_mesh(m); bm.free()
+        o = bpy.data.objects.new('form_screw', m); sc.collection.objects.link(o); m.materials.append(ms); o.location.z = Z0
+        for p in m.polygons: p.use_smooth = True
+        m.set_sharp_from_angle(angle=math.radians(30))
+        hx = bpy.data.meshes.new('hex'); bm = bmesh.new()                 # 2.5 mm A/F hex socket cut with a boolean
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=.14, radius2=.14, depth=.3)
+        bm.to_mesh(hx); bm.free(); h = bpy.data.objects.new('hex', hx); sc.collection.objects.link(h)
+        h.rotation_euler = (math.radians(90), 0, 0); h.location = (0, top, zc+Z0)
+        bo = o.modifiers.new('sock', 'BOOLEAN'); bo.object = h; bo.operation = 'DIFFERENCE'; h.hide_render = True; h.hide_viewport = True
+    print('SCREWS', sc_pts)
 for i in range(2):                                              # rods: turned profile with chamfer, end recess and bore
     pr = [(0, HALF-.55), (.34, HALF-.55), (.34, HALF-.2), (.37, HALF-.17), (.60, HALF-.17), (.63, HALF-.14), (.63, HALF-.05), (.68, HALF), (.90, HALF), (.97, HALF-.035), (1.0, HALF-.11), (1.0, HALF-.62), (.985, HALF-.64), (.985, HALF-.70), (1.0, HALF-.72), (1.0, 3.6)]
     pr = pr+[(r, -h) for r, h in pr[::-1]]; bm = bmesh.new(); NS = 160
@@ -133,6 +186,10 @@ for i in range(2):                                              # rods: turned p
     for p in m.polygons: p.use_smooth = True
     m.set_sharp_from_angle(angle=math.radians(24)); o.rotation_euler = Vector((0, 0, 1)).rotation_difference(Vector(D[i])).to_euler(); o.location = O[i]+[0, 0, Z0]
 
+if E('ONLYFORM'):                                                # inset: the form alone (sleeves, seam yarn hidden)
+    for o in list(sc.objects):
+        if o.get('lay') in ('A', 'B', 'seam'): bpy.data.objects.remove(o, do_unlink=True)
+    LAY = {'form': 0}
 if E('TURN'):                                                    # look at the back: turn the product, not the camera (the sweep has a wall)
     from mathutils import Matrix
     bpy.context.view_layer.update(); T_ = Matrix.Rotation(math.radians(float(E('TURN'))), 4, 'Z')
