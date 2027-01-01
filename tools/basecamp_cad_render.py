@@ -132,6 +132,10 @@ if LS == 'product':
     area('fill', (.62, -.3, .14), .5, K*E('FILL', '.15'), '#EEF3FF')
     area('rim', (E('RX', '.07'), E('RY', '.40'), E('RZ', '.03')), E('RS', '.08'), K*E('RIM', '12'), tgt=(.06, 0, E('RTZ', '.06')), sx=E('RSY', '.2'), link=True)
     area('rim2', (-.4, .38, .38), .2, K*E('RIM2', '.3'), tgt=(-.02, 0, .1), link=True)
+    if E('BOUNCE', '0') > 0:
+        # Dec 31 b250: a low white bounce card in front, linked to the product only, lifts the lower shell and the front bezel
+        # (they read ~45% grey) without brightening the cove or flattening the key/crank-side ratio
+        area('bounce', (E('BX', '.05'), -.55, E('BZ', '.02')), E('BS', '.6'), K*E('BOUNCE', '0'), '#FFF6EA', tgt=(0, 0, .06), sx=.25, link=True)
 elif True:
     area('key', (-.5, -.42, .55), .55, K, tgt=(0, 0, .07), sx=.4)
     area('fill', (.62, -.3, .18), .5, K*.08, '#EEF3FF')
@@ -169,4 +173,8 @@ for o in parts:
     p = w2c(sc, co, c); O[o.name] = [round(p.x, 4), round(1-p.y, 4)]
 A['obj'] = O
 json.dump(A, open(os.path.abspath(OUT)+'.json', 'w'))
+if os.environ.get('EXR'):
+    # Dec 31 b250: scene-linear EXR, toned by tools/tg3_hero_tone.py (EXPO stops, soft knee) so the cream can be lifted
+    # about 1/3 stop without the lit top clipping; the view exposure is then ignored
+    sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_depth = '32'
 sc.render.filepath = os.path.abspath(OUT); bpy.ops.render.render(write_still=True)
