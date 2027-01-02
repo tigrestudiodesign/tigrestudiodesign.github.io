@@ -1605,6 +1605,7 @@ button.btn{cursor:pointer}
 @media(min-width:1000px){.bm-hd{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"h f" "n f" "d d" "c c"}.bm-hd h1{font-size:clamp(52px,5.4vw,84px)}.bm-hd .note{font-size:clamp(18px,1.5vw,22px);max-width:36ch}}
 /* BASECAMP · case in 60 seconds + per-part CMF table (bc- scoped) */
 .bc-c60s{padding-block:44px 52px}
+.bar-fd.section{padding-block:18px}.bar-fd .more summary{font:700 12px/1.3 var(--mono);letter-spacing:.08em}.bar-fd .more[open] summary{margin-bottom:8px}
 .bc-c60h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:0 0 16px;font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}.bc-c60h b{color:var(--accent-text,#AD3409)}.bc-c60h span{color:var(--muted);font-weight:400}
 .bc-c60{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:color-mix(in srgb,currentColor 22%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .bc-c60c{background:var(--white);padding:18px 18px 20px;display:grid;gap:8px;align-content:start;min-width:0}
@@ -5462,20 +5463,29 @@ const CS={
   show:['For 16 years I wrote the specs that turned footwear designs into factory parts. This is the same breakdown, but I drew the parts myself.','A model split this way maps straight onto a bill of materials and a colorway sheet: one part, one material, one callout.'],
   skills:['Footwear modeling','NURBS surfacing','Part breakdown','CMF','Four-view checks'],
   st:['One part, one material:','the same breakdown','a tech pack uses.']},
- 'f1-car':{sub:'Hundreds of parts that read as one form',
+ 'f1-car':{sub:'Hundreds of parts that read as one form',barFold:1,
   hf:(p,hero,label,facts)=>`<style>
 .f1x-hf .wrap{padding-block:2px 30px}.f1x-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;margin:0 0 14px}
 .f1x-top .num{margin:0 0 8px}.f1x-top h1{font-size:clamp(44px,5.2vw,84px);margin:0;line-height:.92}.f1x-top .meta{font-size:19px;border:0;padding:0 0 4px;max-width:48ch;text-align:right}
 .f1x-f{margin:0}.f1x-m{aspect-ratio:2.6/1}.f1x-m img.heroimg{animation:none;scale:none;translate:none;object-position:50% 72%}
 .f1x-f figcaption{color:#A9A59C;font:500 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 0 0}.f1x-f figcaption b{color:#FF5A1F;margin-right:6px}
-.f1x-b{padding-block:6px 40px}.f1x-b .note{margin-top:0}
+.f1x-b{padding-block:6px 30px}.f1x-fd>summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);font:700 12px/1.3 var(--mono);letter-spacing:.08em;color:#FF5A1F}.f1x-fd[open]>summary{margin-bottom:18px}.f1x-fd .note{margin-top:0}
+@media(max-width:760px){.f1x-c60.bc-c60s{padding-block:30px 34px}.f1x-c60 .bc-c60c{padding:12px 14px 14px;gap:6px}.f1x-c60 .bc-c60c p{font-size:14px}}
 @media(max-width:760px){.f1x-top{gap:4px}.f1x-top h1{font-size:min(52px,12.5vw)}.f1x-top .meta{text-align:left;font-size:16px}.f1x-f{margin-inline:-16px}.f1x-m{aspect-ratio:1.5/1;border-radius:0}.f1x-m img.heroimg{object-position:22% 50%}.f1x-f figcaption{padding:10px 16px 0}}
 </style><section class="band dark f1x-hf"><div class="wrap">
    <div class="f1x-top case"><div><p class="num">${p.isNew?'New · ':''}${label}${p.kind?' / '+p.kind:''}</p><h1>${esc(p.title)}</h1></div><p class="meta">${esc(p.meta)}</p></div>
    <figure class="f1x-f"><div class="media tr-l f1x-m">${im(hero,hero[3],'heroimg')}</div><figcaption><b>FIG 0.1</b> Launch hero in the original Tigre livery · Blender Cycles render of the Rhino file</figcaption></figure>
   </div></section>
-  <section class="band dark"><div class="wrap case f1x-b"><p class="note">${esc(p.note)}</p>
-   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>`,
+  <section class="band light bc-c60s f1x-c60"><div class="wrap"><p class="bc-c60h"><b>THE CASE IN 60 SECONDS</b><span>Who / Problem / Decision / Result</span></p>
+   <div class="bc-c60" role="list" aria-label="The case in 60 seconds">
+    <div class="bc-c60c" role="listitem"><small>Who</small><h3>A master's unit, one car</h3><p>Master in Parametric Design, Unit 1: model a current-generation F1 car from top, side and front references.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Problem</small><h3>Compound curves, tight joints</h3><p>F1 bodywork is all compound curvature and tight intersections, the same kind of geometry as midsoles, plates and multi-part tooling.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Decision</small><h3>Surfaces first, livery by part</h3><p>Built as surfaces and polysurfaces, with every livery panel its own part, not a decal, one material per part, and every boundary checked in wireframe and edge-shaded views.</p></div>
+    <div class="bc-c60c" role="listitem"><small>Result</small><h3>A launch set and a make plan</h3><p>261 objects rendered in Blender Cycles in two original Tigre liveries, plus a ten-part plan for how the body would be moulded, with TARGET gaps.</p><p class="bc-c60t">Surfacing study. Nothing moulded, printed or tested yet.</p></div>
+   </div>
+  </div></section>
+  <section class="band dark"><div class="wrap case f1x-b"><details class="f1x-fd"><summary>THE MODEL IN DETAIL · NOTE, COURSE, GEOMETRY, SOFTWARE</summary><p class="note">${esc(p.note)}</p>
+   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></details></div></section>`,
   extra:()=>`<section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Launch Set</h2><p class="sh-sub">Side / Top / Clay</p>
    <div class="f1-set"><figure>${im(['../img/f1__r_side.webp',2000,760],'Side elevation in the Tigre livery')}<figcaption>Side elevation: the orange runs nose to cockpit, graphite takes the sidepods and engine cover.</figcaption></figure>
    <details class="f1m-d f1-pv"><summary><b>PLAN VIEW</b>The same render without part tags · it is tagged by part in How The Body Would Be Made below</summary><figure style="margin:12px 0 0">${im(['../img/f1__r_top.webp',2000,960],'Top view in the Tigre livery')}<figcaption>Plan view: wing elements, suspension wishbones and the sidepod undercut.</figcaption></figure></details></div>
@@ -5768,9 +5778,9 @@ function casePage(list,i,sec,label){
   <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>
  <div class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="media tr-l${p.fit?' paper':''}">${im(hero,hero[3]||p.title,'heroimg')}</div></div></div>`}
 
- <section class="band light section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">Brief, Approach, Result</h2><p class="sh-sub">${esc(c.sub)}</p>
+ <section class="band light section${c.barFold?' bar-fd':''}"><div class="wrap">${c.barFold?'<details class="more"><summary>BRIEF, APPROACH, RESULT · IN FULL</summary>':''}<h2 class="sh-title" style="font-size:32px">Brief, Approach, Result</h2><p class="sh-sub">${esc(c.sub)}</p>
   <div class="pra">${[['Brief',c.b],['Approach',c.a],['Result',c.r]].map(([k,[h,t]])=>`<div><small>${k}</small><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>
- </div></section>
+ ${c.barFold?'</details>':''}</div></section>
 
  ${c.extra?c.extra(p):''}
  ${CMF_P[p.id]&&!CMF_P[p.id].inl?cmfSec(p.id,'alt'):''}
