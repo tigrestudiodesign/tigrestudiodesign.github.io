@@ -1154,7 +1154,7 @@ button.btn{cursor:pointer}
 @media (pointer:coarse),(max-width:600px){.social a,.wrap.rh>a,.wrap.foot a[href="#top"],.v19h .name,header a{position:relative}.social a::after,.wrap.rh>a::after,.wrap.foot a[href="#top"]::after{content:"";position:absolute;inset:-12px -8px}}@media (max-width:900px){.ts-dl{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media (max-width:900px){.ts-ex{grid-template-columns:1fr}.gl-pages.ts-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* v50: F1 */
-.f1-set{display:grid;gap:24px;padding-top:28px}.f1-set figure{margin:0}.f1-set img{display:block;width:100%;height:auto}.f1-set figcaption{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:8px}
+.f1-pv{border:1px solid rgba(242,238,230,.25);padding:10px 14px}.f1-pv summary{cursor:pointer;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}.f1-pv summary b{color:#FF5A1F;margin-right:8px}.f1-set{display:grid;gap:24px;padding-top:28px}.f1-set figure{margin:0}.f1-set img{display:block;width:100%;height:auto}.f1-set figcaption{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:8px}
 /* v49: penny loafer */
 .lf-bom{list-style:none;margin:0;padding:0;align-self:center}.lf-bom li{display:grid;grid-template-columns:44px 140px 1fr;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--grid)}
 .lf-bom b{font:700 12px ui-monospace,Menlo,monospace;background:#ff5a1f;color:#000;padding:3px 6px;justify-self:start}.lf-bom span{font-weight:700;text-transform:uppercase;letter-spacing:.03em}.lf-bom em{font-family:var(--serif);color:var(--muted)}
@@ -4128,6 +4128,63 @@ const knxMake=()=>`<section class="band dark section knx-mk"><div class="wrap"><
  <h3 class="knx-h3">What I Would Test First</h3>
  <ol class="knx-ts">${KNX.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol>
 </div></section>`;
+/* f1-car · how the body would be made (plan from a surfacing study, not a build). Markers sit on the real top render (img/f1__r_top.webp) */
+const F1M={parts:[
+ ['01','Front wing','Carbon prepreg, 2×2 twill face ply · clear coat','Autoclave in a split mould; elements bonded to the endplates','Slot gap between elements ±0.5 mm',8.6,14.5],
+ ['02','Nose cone','Carbon prepreg · Tigre Orange 2K clear','One-piece female mould; two quick-release pins to the chassis','Flush to chassis ±0.5 mm · 1.0 mm gap',16.5,43.4],
+ ['03','Chassis top','Carbon skins on aluminium honeycomb','Autoclave sandwich; the fixed datum every panel locates on','Datum part: all gaps measured from it',37,40.8],
+ ['04','Halo','Titanium tube · carbon fairing','Tube bent and welded; fairing bonded on top','Fairing gap to cockpit rim 1.0 mm',50.5,36.8],
+ ['05','Sidepods','Carbon prepreg · graphite 2K satin','Left and right from one mirrored mould; quick-release fasteners','1.0 ±0.3 mm gap to the engine cover',60,25.7],
+ ['06','Engine cover','Carbon prepreg · graphite 2K satin','Largest single panel; split line runs along the sidepod top edge','1.0 ±0.3 mm gap · flush ±0.5 mm',70,44.7],
+ ['07','Floor','Carbon prepreg, exposed twill','Flat laminate with a bonded edge; bolts to the chassis underside','Flat within 1 mm over its length',41,80.3],
+ ['08','Suspension','Carbon tube wishbones · titanium ends','Tubes cut to length, ends bonded in a jig','Pick-up points ±0.2 mm in the jig',25,33,1],
+ ['09','Rear wing','Carbon prepreg, exposed twill','Mainplane and flap moulded apart, bolted to the endplates','Slot gap ±0.5 mm',94.6,47,1],
+ ['10','Wheels · tyres','Forged magnesium, satin black · slick rubber','Bought-in parts, placed from the rim and tyre sizes','Bought in: no tooling',79.5,6.6,1]],
+ steps:[['Check the file','Every panel a closed polysurface, the nose and engine cover checked with zebra stripes, the gaps measured.'],
+  ['Add what a mould needs','A 1.0 mm split gap, a 15 mm return flange and at least 1° of draft on each panel. These are TARGETS; the Rhino file does not have them yet.'],
+  ['Moulds from the surfaces','Each panel surface offset by the laminate thickness and machined as a pattern; the mould is taken off it.'],
+  ['Lay up and cure','Prepreg plies in the moulds, vacuum bagged, autoclave cured.'],
+  ['Trim, fix and fit','Panels trimmed to the split lines, fasteners bonded in, each one fitted to the chassis top.'],
+  ['Paint by part','Colours and gloss from the CMF SPEC below: orange and graphite paint, carbon left bare under clear.']],
+ tests:[['File check','Open edges and gaps measured in Rhino on all body panels','0 open edges · every gap 1.0 mm'],
+  ['Draft check','Draft-angle analysis on every mould surface','≥ 1° everywhere, no undercuts'],
+  ['1:8 fit print','Nose, chassis top, sidepods and engine cover printed at 1:8 and fitted by hand','Even gaps, no step over 0.3 mm at scale'],
+  ['Flake spray-out','Orange metallic flake sprayed on a curved test panel','No mottling at 82 GU']]};
+const f1Make=()=>`<section class="band dark section f1m" aria-labelledby="f1m-h"><div class="wrap">
+<style>
+.f1m .f1m-hon{font:400 12px/1.5 var(--mono);max-width:92ch;margin:18px 0 0;padding:10px 12px;border:1px solid #FF5A1F}.f1m .f1m-hon b{color:#FF5A1F;margin-right:8px}
+.f1m-ex{margin:28px 0 0}.f1m-im{position:relative;background:#2a2a2c;aspect-ratio:2000/730;overflow:hidden}.f1m-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.f1m-n{position:absolute;transform:translate(-50%,-100%);font:700 11px/1 var(--mono);color:#0B0B0C;background:#FF5A1F;padding:5px 7px;white-space:nowrap;letter-spacing:.04em;pointer-events:none;box-shadow:0 0 0 1px #0B0B0C}
+.f1m-n span{text-transform:uppercase}.f1m-n.dn{transform:translate(-50%,0)}
+.f1m-k{list-style:none;margin:1px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}
+.f1m-k li{background:#111113;padding:10px 12px 12px;min-width:0;color:#F2EEE6}.f1m-k b{font:700 11px var(--mono);color:#FF5A1F}.f1m-k h3{font-family:var(--head);font-size:15px;text-transform:uppercase;margin:4px 0 3px;line-height:1.05;color:#F2EEE6}
+.f1m-k p{margin:0;font-size:13px;line-height:1.35;color:#C9C4BA}
+.f1m-ex figcaption{font:400 12px/1.5 var(--mono);color:#A9A59C;margin:10px 0 0;max-width:110ch}.f1m-ex figcaption b{color:#FF5A1F;margin-right:8px}
+.f1m-h3{font-family:var(--head);font-size:20px;text-transform:uppercase;margin:26px 0 12px}
+.f1m-as{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}
+.f1m-as li{background:#111113;padding:12px 14px;color:#F2EEE6}.f1m-as b{font:700 11px var(--mono);color:#FF5A1F}.f1m-as h4{font-family:var(--head);font-size:15px;text-transform:uppercase;margin:4px 0;color:#F2EEE6}.f1m-as p{margin:0;font-size:13px;line-height:1.4;color:#C9C4BA}
+.f1m-tw{overflow-x:auto;margin-top:14px}.f1m-tw table{min-width:720px}
+.f1m-d{margin-top:12px;border:1px solid rgba(242,238,230,.25);padding:10px 14px}.f1m-d summary{cursor:pointer;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}.f1m-d summary b{color:#FF5A1F;margin-right:8px}
+.f1m-ts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}
+.f1m-ts li{background:#111113;padding:12px 14px;display:grid;gap:4px;color:#F2EEE6}.f1m-ts b{font-family:var(--head);text-transform:uppercase;font-size:15px}.f1m-ts span{font-size:13px;color:#C9C4BA;line-height:1.4}.f1m-ts i{font:normal 500 11px/1.3 var(--mono);color:#FF5A1F;letter-spacing:.04em}
+.f1m-fit{font-size:15px;line-height:1.5;max-width:70ch;margin:22px 0 0}
+@media(min-width:900px){.f1m-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:1px;background:rgba(242,238,230,.2);border:1px solid rgba(242,238,230,.2)}.f1m-g .f1m-k{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;margin:0;border:0}.f1m-g .f1m-k li{padding:2px 12px;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:6px;align-content:center}.f1m-g .f1m-k li p{grid-column:2}.f1m-g .f1m-k h3{margin:0;font-size:13px;line-height:1.1}.f1m-g .f1m-k p{font-size:11px;line-height:1.25}.f1m-g .f1m-im{align-self:start}.f1m-ts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.f1m-n{padding:3px 4px;font-size:10px}.f1m-n span{display:none}.f1m-k{grid-template-columns:repeat(2,minmax(0,1fr))}.f1m-k li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:baseline;padding:7px 9px}.f1m-k h3{margin:0;font-size:12px}.f1m-k p{display:none}.f1m-as,.f1m-ts{grid-template-columns:minmax(0,1fr)}.f1m-ex figcaption{font-size:11px}}
+</style>
+ <h2 class="sh-title" id="f1m-h" style="font-size:32px">HOW THE BODY WOULD BE MADE</h2><p class="sh-sub">Ten parts / Process per part / Order / TARGET gaps / Planned tests</p>
+ <p class="f1m-hon"><b>PLAN, NOT A BUILD</b> A surfacing study from a course unit: nothing has been moulded, printed or tested. Processes are how a composite shop would make a body like this; every gap and tolerance is a TARGET.</p>
+ <figure class="f1m-ex"><div class="f1m-g"><div class="f1m-im">${im(['../img/f1__r_top.webp',2000,960],'Plan view of the car in the Tigre livery with ten numbered tags: front wing, orange nose cone, orange chassis top, halo, graphite sidepods, graphite engine cover, grey floor, suspension wishbones, rear wing, and wheels')}
+ ${F1M.parts.map(([n,h,,,,x,y,dn])=>`<b class="f1m-n${dn?' dn':''}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}<span> ${h}</span></b>`).join('')}</div>
+ <ol class="f1m-k">${F1M.parts.map(([n,h,m])=>`<li><b>${n}</b><h3>${h}</h3><p>${m}</p></li>`).join('')}</ol></div>
+ <figcaption><b>PART MAP</b> The plan-view render from the Launch Set above, tagged by part. Colour follows the split: orange nose and chassis top, graphite sidepods and engine cover, bare carbon wings and floor.</figcaption></figure>
+ <details class="f1m-d"><summary><b>MAKING ORDER</b>Six steps · file check, mould details, moulds, lay-up, fit, paint</summary>
+ <ol class="f1m-as" style="margin-top:12px">${F1M.steps.map(([h,t],i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><h4>${h}</h4><p>${t}</p></li>`).join('')}</ol></details>
+ <details class="f1m-d"><summary><b>PROCESS PER PART</b>Ten rows · material, process (plan), TARGET tolerance</summary><div class="f1m-tw"><table class="tbl"><thead><tr><th scope="col">Part</th><th scope="col">Material · finish</th><th scope="col">Process (plan)</th><th scope="col">TARGET</th></tr></thead>
+ <tbody>${F1M.parts.map(([n,h,m,p,t])=>`<tr><th scope="row">${n} ${h}</th><td>${m}</td><td>${p}</td><td>${t}</td></tr>`).join('')}</tbody></table></div></details>
+ <h3 class="f1m-h3">WHAT I WOULD TEST FIRST</h3>
+ <ol class="f1m-ts">${F1M.tests.map(([h,t,g])=>`<li><b>${h}</b><span>${t}</span><i>TARGET ${g}</i></li>`).join('')}</ol>
+ <p class="f1m-fit">The same work (split lines, flanges, draft and one datum part) goes into a helmet shell, a bike fairing or an appliance housing.</p>
+</div></section>`;
 function knPage(){
  const fig=(r,cls='')=>`<figure class="${cls}">${im(r,r[3])}<figcaption>${esc(r[3])}</figcaption></figure>`;
  return head('product','New')+`<main>
@@ -5421,10 +5478,10 @@ const CS={
    <dl class="facts">${facts.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>`,
   extra:()=>`<section class="band dark section"><div class="wrap"><h2 class="sh-title" style="font-size:32px">The Launch Set</h2><p class="sh-sub">Side / Top / Clay</p>
    <div class="f1-set"><figure>${im(['../img/f1__r_side.webp',2000,760],'Side elevation in the Tigre livery')}<figcaption>Side elevation: the orange runs nose to cockpit, graphite takes the sidepods and engine cover.</figcaption></figure>
-   <figure>${im(['../img/f1__r_top.webp',2000,960],'Top view in the Tigre livery')}<figcaption>Plan view: wing elements, suspension wishbones and the sidepod undercut.</figcaption></figure></div>
+   <details class="f1m-d f1-pv"><summary><b>PLAN VIEW</b>The same render without part tags · it is tagged by part in How The Body Would Be Made below</summary><figure style="margin:12px 0 0">${im(['../img/f1__r_top.webp',2000,960],'Top view in the Tigre livery')}<figcaption>Plan view: wing elements, suspension wishbones and the sidepod undercut.</figcaption></figure></details></div>
    <div class="duo" style="padding-top:24px"><figure>${im(['../img/f1__r_clay.webp',1600,900],'Clay render of the surfaces')}<figcaption>Clay pass: no paint, only surfaces. This is the Rhino work itself.</figcaption></figure>
    <figure>${im(['../img/f1__r_hero_bone.webp',1600,880],'Second livery: bone with orange accents')}<figcaption>Second livery, same file: bone primary, graphite secondary, orange accents. A material swap, not a remodel.</figcaption></figure></div>
-  </div></section>`,
+  </div></section>`+f1Make(),
   b:['A Car Built From Three Views','Model a current-generation F1 car from top, side and front references, with every livery panel as its own part, not a decal.'],
   a:['Surfaces First, Then Livery','The body was built as surfaces and polysurfaces: nose and front wing, halo, sidepods, floor, rear wing and wheels. Livery panels were split into their own parts, so colour is assigned by part, then every boundary was checked in wireframe and edge-shaded views.'],
   r:['A Team-Launch Set','The Rhino file went into Blender Cycles as-is: a dark launch studio, clear-coated carbon, metallic paint and two original liveries, from hero, front, rear, side, plan and cockpit.'],
