@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:09.184
+A full-size study of a 2025 Formula 1 car, 5.8 m long and built from 261 parts.
+
+2
+00:00:09.434 --> 00:00:11.695
+A fan study, not connected with the team.
+
+3
+00:00:13.345 --> 00:00:14.817
+Floor and diffuser.
+
+4
+00:00:15.067 --> 00:00:16.561
+The floor comes first.
+
+5
+00:00:16.811 --> 00:00:19.627
+It sets the length, the width and the height off the ground.
+
+6
+00:00:19.877 --> 00:00:24.015
+Draw the floor from above, extrude it thin, and loft the diffuser up at the back.
+
+7
+00:00:25.665 --> 00:00:26.455
+Body.
+
+8
+00:00:26.705 --> 00:00:29.521
+Nose, chassis, engine cover and two sidepods.
+
+9
+00:00:29.771 --> 00:00:32.181
+This is the skin that everything else meets.
+
+10
+00:00:32.431 --> 00:00:35.631
+Draw a cross section every half metre and loft through them.
+
+11
+00:00:35.881 --> 00:00:37.929
+Model one sidepod and mirror it.
+
+12
+00:00:39.579 --> 00:00:40.625
+Cockpit.
+
+13
+00:00:40.875 --> 00:00:43.371
+The tub, the headrest, the halo and the driver.
+
+14
+00:00:43.621 --> 00:00:45.327
+The helmet gives the scale.
+
+15
+00:00:45.577 --> 00:00:47.732
+Sweep the halo as one curved bar.
+
+16
+00:00:47.982 --> 00:00:50.457
+The helmet is a sphere, split for the visor.
+
+17
+00:00:52.107 --> 00:00:53.152
+Front wing.
+
+18
+00:00:53.402 --> 00:00:58.010
+One main plane, three flaps and two endplates, hung from the nose by two pylons.
+
+19
+00:00:58.260 --> 00:01:02.335
+Draw the wing section, scale and turn it along the span, and loft half of the wing.
+
+20
+00:01:02.585 --> 00:01:03.737
+Then mirror it.
+
+21
+00:01:05.387 --> 00:01:06.347
+Rear wing.
+
+22
+00:01:06.597 --> 00:01:10.607
+A main plane and a flap between two endplates, with two beam wings below.
+
+23
+00:01:10.857 --> 00:01:14.655
+Use the same wing section, this time between two flat endplates.
+
+24
+00:01:16.305 --> 00:01:17.883
+Suspension and brakes.
+
+25
+00:01:18.133 --> 00:01:22.613
+Twenty-four arms reach from the body to the uprights, with a brake drum at each wheel.
+
+26
+00:01:22.863 --> 00:01:26.959
+Draw lines from the body to the wheel and sweep a thin wing shape along each one.
+
+27
+00:01:28.609 --> 00:01:29.740
+Wheels.
+
+28
+00:01:29.990 --> 00:01:31.803
+Tyre, rim, covers and nut.
+
+29
+00:01:32.053 --> 00:01:34.869
+One wheel is built and then placed at the other corners.
+
+30
+00:01:35.119 --> 00:01:37.935
+Draw half the section of the tyre and revolve it.
+
+31
+00:01:38.185 --> 00:01:40.233
+Array the spokes, then copy the wheel.
+
+32
+00:01:41.883 --> 00:01:43.270
+Colour and graphics.
+
+33
+00:01:43.520 --> 00:01:47.957
+Lines, numbers and marks lie just above the body, each colour on its own layer.
+
+34
+00:01:48.207 --> 00:01:52.517
+Project lines and text onto the body, and lift them a millimetre so they show.
+
+35
+00:01:54.167 --> 00:01:58.049
+Take the car apart and find the three places where the body meets the floor.
+
+36
+00:01:59.699 --> 00:02:03.902
+A big model stays easy to work on when every part has a name and a layer.

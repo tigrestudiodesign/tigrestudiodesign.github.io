@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:06.240
+A pair of loafer mules built at real size, with a band, piping and stitching as separate parts.
+
+2
+00:00:07.890 --> 00:00:09.213
+Outsole.
+
+3
+00:00:09.463 --> 00:00:13.601
+A flat sole 9 mm thick, a little bigger than the shoe all round.
+
+4
+00:00:13.851 --> 00:00:18.331
+Trace the outline of the foot from above, fill it, and extrude it nine millimetres.
+
+5
+00:00:19.981 --> 00:00:20.728
+Footbed.
+
+6
+00:00:20.978 --> 00:00:22.642
+The part the foot rests on.
+
+7
+00:00:22.892 --> 00:00:25.516
+It sits on the outsole and curves up at the sides.
+
+8
+00:00:25.766 --> 00:00:29.478
+Offset the outline inwards, loft up to a second curve, and cap it.
+
+9
+00:00:31.128 --> 00:00:31.875
+Upper.
+
+10
+00:00:32.125 --> 00:00:34.194
+The vamp that covers the front of the foot.
+
+11
+00:00:34.444 --> 00:00:36.727
+The back stays open, which makes it a mule.
+
+12
+00:00:36.977 --> 00:00:42.161
+Draw the top line and a few cross sections, run a surface through them, then offset it for thickness.
+
+13
+00:00:43.811 --> 00:00:44.579
+Strap.
+
+14
+00:00:44.829 --> 00:00:46.429
+One band across the vamp.
+
+15
+00:00:46.679 --> 00:00:51.137
+Pull two curves onto the upper, split out the band between them, and offset it outwards.
+
+16
+00:00:52.787 --> 00:00:53.854
+Piping.
+
+17
+00:00:54.104 --> 00:00:56.963
+A thin tube follows the edges and hides the joints.
+
+18
+00:00:57.213 --> 00:01:00.349
+Duplicate the edge of the opening and put a pipe along it.
+
+19
+00:01:01.999 --> 00:01:03.001
+Heel tab.
+
+20
+00:01:03.251 --> 00:01:05.022
+A small blue tab at the back.
+
+21
+00:01:05.272 --> 00:01:07.128
+It is the only accent colour.
+
+22
+00:01:07.378 --> 00:01:10.557
+Take the back part of the same curve and give it a thicker pipe.
+
+23
+00:01:12.207 --> 00:01:13.060
+Stitching.
+
+24
+00:01:13.310 --> 00:01:16.915
+Rows of stitches along the strap, modelled as real geometry.
+
+25
+00:01:17.165 --> 00:01:20.771
+Model one stitch as a small pipe and array it along the strap.
+
+26
+00:01:21.021 --> 00:01:22.471
+Then mirror the whole shoe.
+
+27
+00:01:24.121 --> 00:01:27.087
+Take it apart and count how many pieces touch the foot.
+
+28
+00:01:28.737 --> 00:01:32.875
+Model each material as its own part, the way the shoe would be cut and sewn.

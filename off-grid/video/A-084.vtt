@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.467
+A party flyer built as a full 3D scene.
+
+2
+00:00:03.717 --> 00:00:07.258
+A raven and a rhino play records behind a booth with a lit sign.
+
+3
+00:00:08.908 --> 00:00:09.697
+Booth.
+
+4
+00:00:09.947 --> 00:00:12.422
+A cream shell with a pit for the two DJs.
+
+5
+00:00:12.672 --> 00:00:14.635
+It sets the size of the whole scene.
+
+6
+00:00:14.885 --> 00:00:18.511
+Draw the front panel, loft it back to a smaller one, and shell out the pit.
+
+7
+00:00:20.161 --> 00:00:21.591
+Screens and text.
+
+8
+00:00:21.841 --> 00:00:26.107
+The date is made of small lit dots, and the lines below are solid letters.
+
+9
+00:00:26.357 --> 00:00:28.405
+Extrude the text for the lower lines.
+
+10
+00:00:28.655 --> 00:00:31.685
+For the date, array a grid of dots and colour the lit ones.
+
+11
+00:00:33.335 --> 00:00:34.231
+Sign.
+
+12
+00:00:34.481 --> 00:00:36.315
+Two posts, a box and a rim.
+
+13
+00:00:36.565 --> 00:00:40.491
+The title stands in front as solid letters with a neon line round it.
+
+14
+00:00:40.741 --> 00:00:45.455
+Extrude a rounded box, stand the letters in front of it, and run a thin pipe round them.
+
+15
+00:00:47.105 --> 00:00:48.193
+Raven.
+
+16
+00:00:48.443 --> 00:00:51.473
+Helmet, goggles, beak and feathers, each a separate mesh.
+
+17
+00:00:51.723 --> 00:00:53.493
+Start from SubD spheres.
+
+18
+00:00:53.743 --> 00:00:56.623
+Pull one into a beak, and split another for the goggles.
+
+19
+00:00:58.273 --> 00:00:59.425
+Rhino.
+
+20
+00:00:59.675 --> 00:01:04.219
+A skin with patches cut through to a darker one, two horns and a pair of headphones.
+
+21
+00:01:04.469 --> 00:01:09.355
+Shape the head from a SubD box, sweep the horns, and cut the patches out of the outer skin.
+
+22
+00:01:11.005 --> 00:01:12.285
+Suits and drinks.
+
+23
+00:01:12.535 --> 00:01:15.607
+Harness, straps, chest boxes, hoses and two beers.
+
+24
+00:01:15.857 --> 00:01:18.139
+Small parts tell you who the characters are.
+
+25
+00:01:18.389 --> 00:01:22.165
+Pipe the straps, revolve the glasses, and keep the chest boxes simple.
+
+26
+00:01:23.815 --> 00:01:24.562
+Deck.
+
+27
+00:01:24.812 --> 00:01:27.799
+Two platters and a mixer with pads, knobs and faders.
+
+28
+00:01:28.049 --> 00:01:29.990
+One of each is drawn, then copied.
+
+29
+00:01:30.240 --> 00:01:34.037
+Build one platter, one knob and one fader, then copy them into place.
+
+30
+00:01:35.687 --> 00:01:39.399
+Take the scene apart and look at how few parts hold the two characters up.
+
+31
+00:01:41.049 --> 00:01:45.508
+Build a flyer as a scene, and one file gives you every angle and every format.

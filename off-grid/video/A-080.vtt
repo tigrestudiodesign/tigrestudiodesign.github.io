@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.768
+A desk keypad with five keys and a knob, modelled by hand in Rhino.
+
+2
+00:00:05.018 --> 00:00:06.959
+Pull it apart to see every piece.
+
+3
+00:00:08.609 --> 00:00:09.313
+Case.
+
+4
+00:00:09.563 --> 00:00:13.745
+One closed solid, 86 x 54 x 18 mm.
+
+5
+00:00:13.995 --> 00:00:15.872
+Everything else is placed from it.
+
+6
+00:00:16.122 --> 00:00:21.071
+Draw a rounded rectangle, extrude it, soften the edges, and cut the two wells for the keys.
+
+7
+00:00:22.721 --> 00:00:23.767
+Blue keys.
+
+8
+00:00:24.017 --> 00:00:31.185
+Four closed solids, 18 mm square and 8.5 mm high, 19 mm from centre to centre.
+
+9
+00:00:31.435 --> 00:00:36.107
+Loft from a big square to a smaller one, cap it, round the edges, and copy it three times.
+
+10
+00:00:37.757 --> 00:00:38.994
+Mint key.
+
+11
+00:00:39.244 --> 00:00:43.020
+The same size of key on its own layer, so it can take its own colour.
+
+12
+00:00:43.270 --> 00:00:46.449
+Copy one blue key to the right, then move it to its own layer.
+
+13
+00:00:48.099 --> 00:00:48.952
+Knob.
+
+14
+00:00:49.202 --> 00:00:54.343
+A closed solid 16 mm wide and 12 mm high, in the back right corner.
+
+15
+00:00:54.593 --> 00:00:56.044
+Start with a cylinder.
+
+16
+00:00:56.294 --> 00:00:59.665
+Array small cutters round it, subtract them, and chamfer the top.
+
+17
+00:01:01.315 --> 00:01:02.061
+Feet.
+
+18
+00:01:02.311 --> 00:01:04.829
+Four small discs, 8 mm wide.
+
+19
+00:01:05.079 --> 00:01:06.892
+They lift the case off the desk.
+
+20
+00:01:07.142 --> 00:01:09.766
+Draw one disc under a corner and mirror it twice.
+
+21
+00:01:11.416 --> 00:01:12.824
+USB port.
+
+22
+00:01:13.074 --> 00:01:15.975
+Two solids: the back of the socket and the tongue inside it.
+
+23
+00:01:16.225 --> 00:01:20.065
+Draw a small rounded slot, offset it, and extrude the back and the tongue.
+
+24
+00:01:21.715 --> 00:01:22.953
+Textured case.
+
+25
+00:01:23.203 --> 00:01:25.464
+The case again with a raised cell pattern.
+
+26
+00:01:25.714 --> 00:01:28.615
+It adds 0.75 mm to each side.
+
+27
+00:01:28.865 --> 00:01:33.196
+Offset the case outwards, split that skin with a cell pattern, and thicken the cells.
+
+28
+00:01:34.846 --> 00:01:39.945
+Take the keypad apart, then switch the texture off and see how much of its character goes with it.
+
+29
+00:01:41.595 --> 00:01:43.984
+Give every part or material its own layer.
+
+30
+00:01:44.234 --> 00:01:47.263
+Then you can hide, colour or export one part at a time.
